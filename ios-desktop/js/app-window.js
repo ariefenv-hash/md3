@@ -32,7 +32,7 @@ import { curOpenParams, curCloseParams, setAnimPresetId, scaleAnimSpeed, getAnim
 import { clamp, smoothstep, getIconRect } from './utils.js';
 import { createDynamicIconHTML } from './dynamic-icons.js';
 import { getAppIconSVG } from './app-icons.js';
-// v11.55 P1「动画先行」：hasAppInstance/deferAppInstanceBuild（首开构建延后两跳 rAF，
+// v11.56 P1「动画先行」：hasAppInstance/deferAppInstanceBuild（首开构建延后两跳 rAF，
 // 巨石模板解析不再阻塞开窗首帧）+ ensureAppInstance（快速切换/秒关同步抢建兑底，幂等）
 import { renderPageStack, isAppInstanceWarm, hasAppInstance, deferAppInstanceBuild, ensureAppInstance } from './page-stack.js';
 import { initialApps } from './apps-data.js';
@@ -85,7 +85,7 @@ let _lastRQx = null;
 let _lastRQy = null;
 // v7.7：景深模糊量化缓存 —— filter 自定义属性每帧变值都会触发全窗口
 // 重绘/重滤镜（关闭动画中位帧耗 33ms 的元凶），量化后每场动画至多改写十几次
-// （v11.55：高光通道 _lastGlowQ 随 rim/specular 层剔除一并退役）
+// （v11.56：高光通道 _lastGlowQ 随 rim/specular 层剔除一并退役）
 let _lastGenieQ = null;
 // #75：原生预设背景深度遮罩 opacity 量化缓存（0.01 一档，档位不变不写 style）
 let _lastScrimQ = 0;
@@ -219,7 +219,7 @@ export function render(progress, cx, cy) {
   // v7.23 cardZoom：全程不透明（渐隐关闭）——落位帧与卡片严丝合缝，settle 后
   // 窗口瞬时隐藏、卡片原位接管，杜绝「窗口淡出↔卡片淡入」中途透出暗背景的断裂带
   const closingFade = (state.isClosing && !cardZoom) ? smoothstep(p, 0.002, 0.12) : 1;
-  // v11.55：液态玻璃 rim/specular 高光层剔除（拟物感增强型高光，用户裁决）——
+  // v11.56：液态玻璃 rim/specular 高光层剔除（拟物感增强型高光，用户裁决）——
   // dom.windowGlowLayer 恒 null（index.html 元素删除），驱动面整体摘除，
   // 关闭尾段渐隐包络 closingFade 保留（阴影层同源消费）。
   // Genie 景深模糊（仅关闭末段收束期，峰值随设备档位）：v7.17 2px 步进量化
@@ -1136,7 +1136,7 @@ export function demoteCurrentAppToClosingActor(opts = null) {
   // 但新主窗口的 render 不能再被旧标记污染）
   state.shrinkToCard = false;
 
-  // v11.55 P1 兑底：首开实例构建可能仍在 deferred 队列（openApp 动画先行延后两跳），
+  // v11.56 P1 兑底：首开实例构建可能仍在 deferred 队列（openApp 动画先行延后两跳），
   // 快速切换降级路径需要旧应用内容立即在场 —— 同步抢建（幂等，在场零成本）
   try { ensureAppInstance(state.currentApp.id); } catch (e) { /* 无 pages 定义的应用无实例，跳过 */ }
 
@@ -1185,7 +1185,7 @@ export function demoteCurrentAppToClosingActor(opts = null) {
   shadowEl.className = 'window-shadow-layer closing-actor-shadow';
   shadowEl.style.zIndex = `${actorBaseZ}`;
   closingEl.style.zIndex = `${actorBaseZ + 1}`;
-  // v11.55：Actor 专属高光合成层随 rim/specular 层剔除退役（不创建，
+  // v11.56：Actor 专属高光合成层随 rim/specular 层剔除退役（不创建，
   // actor.glowEl 恒 undefined，parallel/dispose 全部守卫空转）
 
   // 严格 DOM 堆叠序：所有 Closing Actors 与其独立阴影恒定插入在主活动窗口及其阴影之前，
@@ -1708,7 +1708,7 @@ export function openApp(index, iconEl, customRect = null, opts = null) {
     }
   }
 
-  // v11.55 P1「动画先行」：首开 native 巨石（设置等）的实例构建延后两跳 rAF ——
+  // v11.56 P1「动画先行」：首开 native 巨石（设置等）的实例构建延后两跳 rAF ——
   // 旧实现同步 renderPageStack() 在 render(0) 前一次性解析巨石 innerHTML + 激活全部
   // 内联脚本，主线程被占 100~300ms，用户体感「点开设置先卡一下才能进去」。
   // 分流后：温热实例同步走原路径（零构建成本）；首开实例延后构建，延迟期间
@@ -1988,7 +1988,7 @@ export function closeApp(vx = 0, vy = 0, vs = 0, opts = null) {
   state.popInProgress = false; // 关闭应用：丢弃未完成的子页面返回状态
   state.isClosing = true;
 
-  // v11.55 P1 兑底：首开实例构建若仍在 deferred 队列（动画先行延后两跳），秒关路径
+  // v11.56 P1 兑底：首开实例构建若仍在 deferred 队列（动画先行延后两跳），秒关路径
   // 需要退场内容立即在场 —— 同步抢建（幂等，在场零成本）。置位后执行：#231 C5
   // 门卫要求关窗起手信号（isClosing=true）距函数入口恒在裸守卫段（结构锚 <600）
   if (state.currentApp) {

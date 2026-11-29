@@ -1,4 +1,4 @@
-// ==================== clock93-ring-exec.test.js — v11.55 响铃执行层（AOSP 逐值移植） ====================
+// ==================== clock93-ring-exec.test.js — v11.56 响铃执行层（AOSP 逐值移植） ====================
 // 验收三层（沿 clock93-ui-core.test.js 惯例）：
 //   ① 纯函数逻辑核 —— computeCrescendoVolume 与 AsyncRingtonePlayer.java L194-206 逐点相等；
 //      isAlarmDueAt 当秒单次触发；snoozeUntilMs += snooze 分钟；常量逐值（SettingsDAO L275/L284/L343）
@@ -109,12 +109,13 @@ describe('响铃层结构（AlarmActivity 全屏告警 + zh-strings.tsv 逐字�
 // ================================================================ ③ 接线锚（app.mjs 运行时）
 describe('响铃执行层接线（app.mjs）', () => {
   it('触发判定进主循环 sec 门（每秒一次，含贪睡再响）', () => {
-    expect(APP()).toContain('checkAlarmFiring(now); // v11.55 响铃执行层：当秒触发判定（含贪睡再响）');
+    expect(APP()).toContain('checkAlarmFiring(now); // v11.56 响铃执行层：当秒触发判定（含贪睡再响）');
     expect(APP()).toContain('const idx = snoozedAlarms.findIndex((s) => now >= s.atMs);');
     expect(APP()).toContain('if (ring.alarmId) return;'); // 响铃中不叠铃
   });
-  it('自动静默 armed：AUTO_SILENCE_DEFAULT_MIN 分钟超时 → stopRinging(true)', () => {
-    expect(APP()).toContain('ring.silenceTimer = setTimeout(() => stopRinging(true), C.AUTO_SILENCE_DEFAULT_MIN * 60000)');
+  it('自动静默 armed：autoSilenceMin 分钟超时 → stopRinging(true)；-1 永不不武装（KEY_AUTO_SILENCE 消费面）', () => {
+    expect(APP()).toContain('ring.silenceTimer = setTimeout(() => stopRinging(true), state.settings.autoSilenceMin * 60000);');
+    expect(APP()).toContain('if (state.settings.autoSilenceMin > 0) {');
     expect(APP()).toContain('AlarmStateManager L622-635 超时 → MISSED 态语义');
   });
   it('关闭语义：单次闹钟（days===0）停用（AlarmStateManager DISMISS L96-97 删除实例）', () => {
@@ -128,9 +129,10 @@ describe('响铃执行层接线（app.mjs）', () => {
     expect(APP()).toContain('if (live && !live.enabled) return;'); // 贪睡后闹钟被禁用 → 本次再响取消
   });
   it('音频真源消费：aosp/alarm-ringtone.js（auto=OGG 优先失败回落合成 / asset / synth）', () => {
-    expect(APP()).toContain("import { ALARM_RINGTONES, alarmRingtoneUrl, readAudioResourceMode } from '../../js/aosp/alarm-ringtone.js';");
+    expect(APP()).toContain("import { ALARM_RINGTONES, ALARM_ASSET_POOL, alarmRingtoneUrl, readAudioResourceMode } from '../../js/aosp/alarm-ringtone.js';");
     expect(APP()).toContain("readAudioResourceMode(window.localStorage)");
-    expect(APP()).toContain("alarmRingtoneUrl(ALARM_RINGTONES[0].id)");
+    expect(APP()).toContain('const sel = state.settings.alarmRingtone;'); // v11.56 DefaultRingtonePreference 消费面
+    expect(APP()).toContain('const url = alarmRingtoneUrl(sel) || alarmRingtoneUrl(ALARM_RINGTONES[0].id);'); // 缺省位=池首位
     expect(APP()).toContain('startSynthRing(crescendoSec); return;'); // synth 强制路径
     expect(RING_MOD()).toContain('export const ALARM_RINGTONES');
   });

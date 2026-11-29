@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "generated": "2026-11-29T03:24:24.991Z",
+  "generated": "2026-11-29T05:34:31.094Z",
   "method": "三态分诊（#316·#291 余量批）：抽取逻辑镜像 gen-test-prefix-inventory.mjs v2 三族正则；五态=断言位/守卫位/评论位（主轴）+输入位/伪影位（如实登记扩展）；跨候选优先级 artifact>guard>assertion>input>comment；处置全量 keep（守锚/守卫/数据面/伪影/历史实证）——评论位规范化仅限文档卫生头注不改账面。",
   "stats": {
-    "files": 27,
-    "refs": 37,
-    "assertion": 22,
+    "files": 28,
+    "refs": 38,
+    "assertion": 23,
     "guard": 7,
     "input": 5,
     "comment": 1,
@@ -46,6 +46,10 @@
     },
     {
       "file": "clock93-ring-exec.test.js",
+      "refs": 1
+    },
+    {
+      "file": "clock93-settings.test.js",
       "refs": 1
     },
     {
@@ -317,8 +321,21 @@
       "disposition": "keep（活断言源码锚/纯函数入参·守锚不动——#291 边界②，改即破坏锚语义）",
       "evidence": [
         {
-          "lineNo": 131,
-          "line": "    expect(APP()).toContain(\"import { ALARM_RINGTONES, alarmRingtoneUrl, readAudioResourceMode } from '../../js/aosp/alarm-ringtone.js';\");",
+          "lineNo": 132,
+          "line": "    expect(APP()).toContain(\"import { ALARM_RINGTONES, ALARM_ASSET_POOL, alarmRingtoneUrl, readAudioResourceMode } from '../../js/aosp/alarm-ringtone.js';\");",
+          "state": "assertion"
+        }
+      ]
+    },
+    {
+      "file": "clock93-settings.test.js",
+      "ref": "../js/m3-controls.js",
+      "state": "assertion",
+      "disposition": "keep（活断言源码锚/纯函数入参·守锚不动——#291 边界②，改即破坏锚语义）",
+      "evidence": [
+        {
+          "lineNo": 213,
+          "line": "    expect(APP()).toContain(\"import { initM3Switch, createM3Slider } from '../../js/m3-controls.js'\");",
           "state": "assertion"
         }
       ]
@@ -331,7 +348,7 @@
       "evidence": [
         {
           "lineNo": 302,
-          "line": "    expect(app).toContain(\"initM3Switch } from '../../js/m3-controls.js'\");",
+          "line": "    expect(app).toContain(\"initM3Switch, createM3Slider } from '../../js/m3-controls.js'\"); // v11.56 同源引擎 + 竖柄滑杆",
           "state": "assertion"
         }
       ]

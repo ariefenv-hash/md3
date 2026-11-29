@@ -1,6 +1,6 @@
 // ==================== clock93-core.mjs — Google Clock 9.3「Gastown」逻辑核（按源码从零重写） ====================
 //
-// v11.55 #330 返工：v11.55 的自创逻辑全部废弃，本文件逐条对齐反编译源码：
+// v11.56 #330 返工：v11.56 的自创逻辑全部废弃，本文件逐条对齐反编译源码：
 //   · 逻辑真源 = docs/reference/deskclock/*.java（AOSP DeskClock 模型，Google Clock 同源逻辑层）
 //     —— Timer.java 五态 / StopwatchModel.java 98 圈 / Weekdays.java 位掩码 / SettingsDAO.java snooze
 //     —— City.java 比较器（按当前 UTC 偏移（DST 实时）→ 名称）
@@ -59,8 +59,10 @@ export const GASTOWN93_SPEC = Object.freeze({
 /** 计时器预设分钟（布局 time_digit 逐字证据） */
 export const PRESET_MINUTES = GASTOWN93_SPEC.presetMinutes;
 
-/** 闹钟延后时长可选值（SettingsActivity 延后时长条目 5~30 分钟步进；缺省 10） */
-export const SNOOZE_CHOICES = [5, 10, 15, 20, 25, 30];
+/** 闹钟延后时长可选值（settings.xml snooze_duration_values 逐值 = 1..30 每分钟；缺省 10
+ *  = SettingsDAO.java L352 getString(KEY_ALARM_SNOOZE, "10")；zh-rCN arrays
+ *  snooze_duration_entries「1 分钟…30 分钟」逐字。v11.56 的「5..30 步进 5」与源码不符，本版翻面） */
+export const SNOOZE_CHOICES = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30];
 
 // ---------------------------------------------------------------- 星期（Weekdays.java）
 /** AOSP Weekdays.java 位掩码：Calendar.MONDAY=0x01 … Calendar.SUNDAY=0x40（逐字移植） */
@@ -113,7 +115,7 @@ export function formatDurationZh(mins) {
 // ---------------------------------------------------------------- 世界时钟（City.java 语义）
 /**
  * 城市时区偏移（分钟）——真实 IANA 时区 + DST 实时计算（City.java:
- * TimeZone.getOffset(now) 语义；v11.55 写死固定偏移已废弃）。
+ * TimeZone.getOffset(now) 语义；v11.56 写死固定偏移已废弃）。
  * Intl.DateTimeFormat timeZoneName='longOffset' → "GMT+09:00"。
  */
 export function cityOffsetMinutes(tzId, nowMs) {
@@ -199,16 +201,6 @@ export function makeAlarm({ id, h, m, days = 0, label = '', enabled = true, snoo
     enabled: !!enabled,
     snoozeMinutes: SNOOZE_CHOICES.includes(snoozeMinutes) ? snoozeMinutes : 10,
   };
-}
-
-/** 重复日文案：0x7f → 每天；0 → ''（真机单次闹钟不显示该行）；否则「周一、周三」 */
-export function describeDays(days) {
-  const d = days & 0x7f;
-  if (d === 0) return '';
-  if (d === 0x7f) return '每天';
-  const zh = ['周一', '周二', '周三', '周四', '周五', '周六', '周日'];
-  const bits = [0x01, 0x02, 0x04, 0x08, 0x10, 0x20, 0x40];
-  return zh.filter((_, i) => d & bits[i]).join('、');
 }
 
 /**
@@ -421,7 +413,7 @@ export function nextTab(current, dir = 1) {
   return TAB_ORDER[(i + (dir > 0 ? 1 : -1) + TAB_ORDER.length) % TAB_ORDER.length];
 }
 
-// ---------------------------------------------------------------- 响铃执行层（v11.55 · docs/reference/deskclock 逐值移植）
+// ---------------------------------------------------------------- 响铃执行层（v11.56 · docs/reference/deskclock 逐值移植）
 /** 响铃自动静默缺省分钟（SettingsDAO.java L343 getString(KEY_AUTO_SILENCE, "10")） */
 export const AUTO_SILENCE_DEFAULT_MIN = 10;
 /** 闹钟渐强缺省秒（SettingsDAO.java L275 getString(KEY_ALARM_CRESCENDO, "0") = 关） */
@@ -476,3 +468,145 @@ export function isAlarmDueAt(alarm, nowMs, localOffsetMin = 0) {
 export function snoozeUntilMs(nowMs, minutes) {
   return nowMs + minutes * 60000;
 }
+
+// ---------------------------------------------------------------- 设置页（v11.56 · SettingsActivity/SettingsDAO + settings.xml 逐值）
+// 真源链：① 结构 = AOSP res/xml/settings.xml（Android 17，三区段 时钟/闹钟/定时器）
+//         ② 键值缺省 = docs/reference/deskclock/SettingsDAO.java（getString 带缺省实参）
+//         ③ 条目数组 = AOSP arrays.xml 逐值（aosp-mirror 同源 fork 实拉）
+//         ④ zh 文案 = gastown93/zh-strings.tsv 逐字优先，缺项回落 AOSP zh-rCN arrays
+//
+// 以下四项不在本窗落地（诚实边界，取证/宿主语义缺口）——见 #330 交付帖：
+//   clock_style（9.3 Gastown 主钟仅数字形态，指针表盘零视觉取证，勿臆造）、
+//   automatic_home_clock/home_time_zone（家钟卡语义 + 时区 zh 标签清单未取证）、
+//   date_time（系统设置入口，web 无宿主）。
+
+/** 设置缺省值（键名注释 = AOSP SharedPreferences 键；storage 落 clock93-v1.settings） */
+export const SETTINGS_DEFAULTS = Object.freeze({
+  alarmRingtone: 'oxygen',       // KEY_DEFAULT_ALARM_RINGTONE_URI：缺省位 = 铃声池首位（v11.56 消费语义延续）
+  timerRingtone: 'timer_expire', // KEY_TIMER_RINGTONE：缺省 = R.raw.timer_expire（SettingsModel.getDefaultTimerRingtoneUri L134）
+  alarmCrescendoSec: 0,          // KEY_ALARM_CRESCENDO "0"（SettingsDAO.java L275）
+  timerCrescendoSec: 0,          // KEY_TIMER_CRESCENDO "0"（SettingsDAO.java L284）
+  autoSilenceMin: 10,            // KEY_AUTO_SILENCE "10"（SettingsDAO.java L343）；-1 = 永不（auto_silence_values 末位）
+  snoozeMin: 10,                 // KEY_ALARM_SNOOZE "10"（SettingsDAO.java L352）
+  volumeButton: '0',             // KEY_VOLUME_BUTTONS 缺省 DEFAULT_VOLUME_BEHAVIOR="0"（SettingsDAO.java L326-336）
+  timerVibrate: false,           // KEY_TIMER_VIBRATE false（SettingsDAO.java L237）
+  displaySeconds: false,         // KEY_CLOCK_DISPLAY_SECONDS false（SettingsDAO.java L153）
+  weekStart: 2,                  // KEY_WEEK_START：动态缺省 = locale 首日（SettingsDAO.java L293 getFirstDayOfWeek）——zh-CN = 周一
+  alarmVolumePct: 100,           // 闹钟音量（AlarmVolumePreference：设备 STREAM_ALARM 音量；web 映射响铃增益百分比）
+});
+
+/** 自动静默可选值（auto_silence_values 逐值：1/5/10/15/20/25 分钟 + -1=永不） */
+export const AUTO_SILENCE_CHOICES = Object.freeze([-1, 1, 5, 10, 15, 20, 25]);
+
+/** 音量按钮行为值（volume_button_setting_values 逐值 = ['1','2','0']，缺省 '0'） */
+export const VOLUME_BUTTON_VALUES = Object.freeze(['1', '2', '0']);
+/** 音量按钮行为条目（volume_button_setting_entries zh-rCN 逐字：1=暂停(SNOOZE) 2=关闭(DISMISS) 0=控制音量(NOTHING)；SettingsDAO.java L330-332 同映射） */
+export const VOLUME_BUTTON_LABELS = Object.freeze({ 1: '暂停', 2: '关闭', 0: '控制音量' });
+
+/** 一周首日可选值（week_start_values 逐值 = [7,1,2]，java Calendar：7=周六 1=周日 2=周一；缺省动态取 locale） */
+export const WEEK_START_VALUES = Object.freeze([7, 1, 2]);
+/** 一周首日条目（week_start_entries zh-rCN 逐字） */
+export const WEEK_START_LABELS = Object.freeze({ 7: '星期六', 1: '星期日', 2: '星期一' });
+
+/** 位掩码 → java Calendar 日序（CAL_DAY_TO_BIT 逆表；0x01=周一(2) … 0x40=周日(1)） */
+export const CAL_BIT_TO_JAVA = Object.freeze({ 0x01: 2, 0x02: 3, 0x04: 4, 0x08: 5, 0x10: 6, 0x20: 7, 0x40: 1 });
+
+/**
+ * locale 首日 → java Calendar 值（SettingsDAO.java L293 Calendar.getInstance().getFirstDayOfWeek()
+ * 语义；ICU weekInfo.firstDay 为 ISO 序 1=周一…7=周日，java = (iso % 7) + 1。
+ * zh-CN = ISO 1 → java 2（周一）；web 无 locale 宿主时回落 zh 惯例（周一）。
+ */
+export function firstDayOfWeekJava(localeTag = 'zh-CN') {
+  try {
+    const wi = new Intl.Locale(localeTag).weekInfo;
+    if (wi && Number.isFinite(wi.firstDay)) return (wi.firstDay % 7) + 1;
+  } catch (e) { /* weekInfo 不可用回落 */ }
+  return 2;
+}
+
+/**
+ * 一周按钮/描述扫描序（weekStart 起，java 日序，长 7）。
+ * java Calendar 日循环 = [2,3,4,5,6,7,1]（周一…周日）：
+ *   2 → [2,3,4,5,6,7,1]（周一…周日）；7 → [7,1,2,3,4,5,6]（周六…周五）；1 → [1,2,…,7]（周日…周六）。
+ */
+export function weekdayRing(javaStart) {
+  const JAVA_WEEK = [2, 3, 4, 5, 6, 7, 1]; // Calendar.SUNDAY=1 … SATURDAY=7，周一先行循环
+  const from = JAVA_WEEK.indexOf(WEEK_START_VALUES.includes(javaStart) ? javaStart : 2);
+  return Array.from({ length: 7 }, (_, i) => JAVA_WEEK[(from + i) % 7]);
+}
+
+/**
+ * 重复日文案（weekStart 决定扫描序；缺省周一先行，与 v11.56 及其测试锚零差）。
+ * 0x7f → 每天；0 → ''（真机单次闹钟不显示该行）；否则「周一、周三」。
+ */
+export function describeDays(days, weekStart = 2) {
+  const d = days & 0x7f;
+  if (d === 0) return '';
+  if (d === 0x7f) return '每天';
+  const bitToZh = { 0x01: '周一', 0x02: '周二', 0x04: '周三', 0x08: '周四', 0x10: '周五', 0x20: '周六', 0x40: '周日' };
+  return weekdayRing(weekStart)
+    .map((jd) => Object.keys(bitToZh).find((b) => CAL_BIT_TO_JAVA[b] === jd))
+    .filter((b) => d & Number(b))
+    .map((b) => bitToZh[b])
+    .join('、');
+}
+
+/** 设置面归一（缺省合并 + 值域钳制；未知键丢弃，ringtone 串原样透传由消费面回落） */
+export function makeSettings(partial = {}) {
+  const s = { ...SETTINGS_DEFAULTS, ...partial };
+  s.alarmCrescendoSec = CRESCENDO_CHOICES.includes(Number(s.alarmCrescendoSec)) ? Number(s.alarmCrescendoSec) : 0;
+  s.timerCrescendoSec = CRESCENDO_CHOICES.includes(Number(s.timerCrescendoSec)) ? Number(s.timerCrescendoSec) : 0;
+  s.autoSilenceMin = AUTO_SILENCE_CHOICES.includes(Number(s.autoSilenceMin)) ? Number(s.autoSilenceMin) : 10;
+  s.snoozeMin = SNOOZE_CHOICES.includes(Number(s.snoozeMin)) ? Number(s.snoozeMin) : 10;
+  s.volumeButton = VOLUME_BUTTON_VALUES.includes(String(s.volumeButton)) ? String(s.volumeButton) : '0';
+  s.weekStart = WEEK_START_VALUES.includes(Number(s.weekStart)) ? Number(s.weekStart) : 2;
+  const av = Math.round(Number(s.alarmVolumePct));
+  s.alarmVolumePct = Number.isFinite(av) ? Math.min(100, Math.max(0, av)) : SETTINGS_DEFAULTS.alarmVolumePct;
+  s.alarmRingtone = typeof s.alarmRingtone === 'string' && s.alarmRingtone ? s.alarmRingtone : 'oxygen';
+  s.timerRingtone = typeof s.timerRingtone === 'string' && s.timerRingtone ? s.timerRingtone : 'timer_expire';
+  s.timerVibrate = !!s.timerVibrate;
+  s.displaySeconds = !!s.displaySeconds;
+  return s;
+}
+
+/** 自动静默条目文案（auto_silence_entry_never「永不」9.3 zh 逐字；分钟态 zh-rCN arrays「N 分钟」） */
+export function autoSilenceLabel(min) {
+  return min < 0 ? '永不' : `${min} 分钟`;
+}
+
+/** 渐强条目文案（crescendo_entry_never「一律不」9.3 zh 逐字；秒态 zh-rCN arrays「N 秒」） */
+export function crescendoLabel(sec) {
+  return sec > 0 ? `${sec} 秒` : '一律不';
+}
+
+/** 渐强行摘要（crescendo_duration_summary「%1$s（仅限设备音效）」9.3 zh 逐字；关态显 一律不） */
+export function crescendoSummary(sec) {
+  return sec > 0 ? `${crescendoLabel(sec)}（仅限设备音效）` : '一律不';
+}
+
+/** 设置面 zh 文案（zh-strings.tsv 逐字优先，缺项 AOSP zh-rCN 逐字；测试对 tsv 行断言） */
+export const SETTINGS_STRINGS = Object.freeze({
+  title: '设置',                        // settings 0x7f1404fd / menu_item_settings 0x7f140386
+  catClock: '时钟',                     // clock_settings（AOSP zh-rCN；9.3 池无此键）
+  catAlarm: '闹钟',                     // alarm_settings 0x7f1401bd
+  catTimer: '定时器',                   // timer_settings 0x7f140585
+  defaultAlarmRingtone: '默认闹钟提示音', // default_alarm_ringtone_title 0x7f1402a0
+  timerSound: '定时器提示音',            // timer_sound 0x7f140589
+  timerVibrate: '定时器振动',            // timer_vibrate_title 0x7f140590
+  alarmVolume: '闹钟音量',              // alarm_volume_title 0x7f1401d0
+  autoSilence: '闹铃时长',              // auto_silence_title 0x7f1401f2
+  snoozeDuration: '延后时长',            // snooze_duration_title 0x7f140529
+  crescendo: '逐步增大音量',             // crescendo_duration_title 0x7f140294
+  volumeButtons: '闹钟振铃期间，音量按钮的功能', // volume_button_setting_title 0x7f1405ad
+  weekStart: '一周的第一天',             // week_start_title 0x7f1405f6
+  displaySeconds: '显示含秒数的时间',     // display_clock_seconds_pref 0x7f1402b5
+  silentRingtone: '静音',               // silent_ringtone_title 0x7f140518
+  playSound: '播放声音',                 // play_sound 0x7f1404ac
+  stopSound: '停止声音测试',             // stop_sound 0x7f14053b
+  ringtoneDescription: '铃声',          // ringtone_description 0x7f1404dd
+  timerDefaultName: '计时结束',          // default_timer_ringtone_title 0x7f1402a3 —— AOSP 兼作计时器缺省铃声显示名（SettingsActivity summary 语义）
+  back: '返回',                         // web 导航件（9.3 设置页返回键语义，文案自创标注）
+});
+
+/** 铃声选择器静音位 id（silent_ringtone_title 静音；alarm_silenced_silent_ringtone 语义 = 响铃层在场无声） */
+export const RINGTONE_SILENT = 'silent';

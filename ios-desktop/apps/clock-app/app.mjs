@@ -1,6 +1,6 @@
 // ==================== app.mjs — Google Clock 9.3「Gastown」DOM 接线（按源码从零重写） ====================
 //
-// v11.55 #330 返工：v11.55 自创交互面全部废弃。本模块只做接线，全部语义来自
+// v11.56 #330 返工：v11.56 自创交互面全部废弃。本模块只做接线，全部语义来自
 // clock93-core.mjs（AOSP 模型逐字）+ gastown93 布局证据：
 //   · 闹钟页 = 城市列表壳：主时钟帧（AutoSizing 56sp + 日期 + 下次闹钟行）+ 城市卡
 //     （fragment_world_clock / gastown_world_clock_item；城市按 City.java 比较器实时排序）
@@ -15,9 +15,9 @@ import * as C from './clock93-core.mjs';
 import { mountGastownNav } from './avd/gastown-nav.mjs';
 // 9.3 动效层：时长/缓动/几何逐值对照 gastown93 arsc 与 RippleShader.java（见文件头注释）
 import * as M93 from './g93-motion.mjs';
-import { initM3Switch } from '../../js/m3-controls.js'; // 安卓17 Expressive Switch 引擎（单一真源）
-// v11.55 响铃执行层：铃声资源真源（AOSP 元素系列 OGG 6 枚 + timer_expire.ogg，sha256 在测）
-import { ALARM_RINGTONES, alarmRingtoneUrl, readAudioResourceMode } from '../../js/aosp/alarm-ringtone.js';
+import { initM3Switch, createM3Slider } from '../../js/m3-controls.js'; // 安卓17 Expressive Switch / M3 竖柄滑杆引擎（单一真源）
+// v11.56 响铃执行层：铃声资源真源（AOSP 元素系列 OGG 6 枚 + timer_expire.ogg，sha256 在测）
+import { ALARM_RINGTONES, ALARM_ASSET_POOL, alarmRingtoneUrl, readAudioResourceMode } from '../../js/aosp/alarm-ringtone.js';
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => (window.__mdEscape ? window.__mdEscape(String(s)) : String(s).replace(/[&<>"']/g, (c) => (
@@ -67,7 +67,7 @@ function loadState() {
   return null;
 }
 
-/** v11.55 旧结构（days 数组 / 固定 offset 城市）一次性迁移到位掩码 + IANA tzId */
+/** v11.56 旧结构（days 数组 / 固定 offset 城市）一次性迁移到位掩码 + IANA tzId */
 function migrateLegacy(o) {
   const daysBit = (arr) => ((arr || []).reduce((m, d) => m | ({ 1: 0x01, 2: 0x02, 3: 0x04, 4: 0x08, 5: 0x10, 6: 0x20, 0: 0x40 }[d] || 0), 0));
   return {
@@ -104,6 +104,8 @@ if (!Array.isArray(state.alarms)) state.alarms = [];
 if (!Array.isArray(state.cities)) state.cities = [];
 if (!Array.isArray(state.timers)) state.timers = [];
 if (!state.bed) state.bed = { bedH: 22, bedM: 30, wakeH: 7, wakeM: 0, enabled: true };
+// v11.56 设置面（SettingsActivity 语义；缺省/钳制真源 core.makeSettings，落 clock93-v1.settings）
+state.settings = C.makeSettings(state.settings);
 
 let sw = { state: 4, elapsedMs: 0, lastStartMs: 0, laps: [], view: -1 }; // AOSP Stopwatch.State RESET=4/RUNNING=1/PAUSED=2
 let timerDraft = { digits: '000000' };
@@ -113,6 +115,7 @@ function save() {
   try {
     localStorage.setItem(KEY, JSON.stringify({
       alarms: state.alarms, cities: state.cities, bed: state.bed, tab: state.tab,
+      settings: state.settings, // v11.56 SettingsActivity 语义键值入存档
     }));
   } catch (e) { /* 隐私模式静默降级 */ }
 }
@@ -147,7 +150,7 @@ document.querySelectorAll('.gastown-nav .nav-item').forEach((it) => {
 });
 
 // ---------------------------------------------------------------- 闹钟页（gastown_alarm_time_collapsed 结构）
-// v11.55 拆分：renderAlarms = 结构重建（增删/开关/编辑交互路径）；tickAlarms =
+// v11.56 拆分：renderAlarms = 结构重建（增删/开关/编辑交互路径）；tickAlarms =
 // 每秒文本级增量（upcoming 文本值比对写入）。旧实现在主循环里每秒全量重建
 // innerHTML —— 全新 DOM 导致开关 transition 重放（「开关小球乱飞」根因之二：
 // 每秒一次小球从初始位置动画到选中位） + 每秒无谓重排，为性能杀手。
@@ -156,11 +159,10 @@ function renderAlarms() {
   const items = C.sortAlarms(state.alarms);
   $('alarmEmpty').hidden = items.length > 0; // no_alarms = 没有闹钟（zh 逐字）
   list.innerHTML = items.map((a) => {
-    const days = C.describeDays(a.days);
     const up = C.upcomingText(a, NOW(), LOCAL_OFFSET);
     return `<article class="g93-alarm-card" data-alarm="${esc(a.id)}">
       <div class="g93-alarm-head">
-        <span class="g93-alarm-days">${esc(days)}</span>
+        <span class="g93-alarm-days">${esc(C.describeDays(a.days, state.settings.weekStart))}</span>
         <span class="g93-alarm-upcoming" data-upcoming>${esc(up)}</span>
         ${a.label ? `<span class="g93-alarm-label">${esc(a.label)}</span>` : ''}
         <button type="button" class="g93-icon-btn" data-edit="${esc(a.id)}" aria-label="编辑闹钟">✎</button>
@@ -201,8 +203,11 @@ $('alarmList').addEventListener('click', (e) => {
 
 function alarmSheetBody(a) {
   const days = a ? a.days : 0;
-  const zhOrder = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
-  const bitOrder = [0x40, 0x01, 0x02, 0x04, 0x08, 0x10, 0x20];
+  // 一周首日序 = 设置面 week_start（week_start_values [7,1,2]；缺省 locale 首日，zh = 周一先行）。
+  // java Calendar 日 → WEEKDAY_ZH 下标：周日(1)→0 … 周六(7)→6，即 d-1（WEEKDAY_ZH 按 JS getDay 序）。
+  const ringDays = C.weekdayRing(state.settings.weekStart);
+  const zhOrder = ringDays.map((d) => C.WEEKDAY_ZH[d - 1]);
+  const bitOrder = ringDays.map((d) => Number(Object.keys(C.CAL_BIT_TO_JAVA).find((b) => C.CAL_BIT_TO_JAVA[b] === d)));
   return `
     <div class="g93-sheet-row"><span>时间</span><input type="time" id="sheetTime" value="${a ? C.formatAlarmTime(a.h, a.m) : '07:00'}"></div>
     <div class="g93-sheet-row"><span>名称</span><input type="text" id="sheetLabel" value="${a ? esc(a.label) : ''}" maxlength="32" placeholder="${esc('闹钟名称')}"></div>
@@ -211,7 +216,7 @@ function alarmSheetBody(a) {
       `<button type="button" class="g93-day${days & bitOrder[i] ? ' on' : ''}" data-bit="${bitOrder[i]}" aria-pressed="${!!(days & bitOrder[i])}">${d}</button>`).join('')}</div>
     <div class="g93-sheet-row"><span>延后时长</span>
       <select id="sheetSnooze" aria-label="延后时长">${C.SNOOZE_CHOICES.map((m) =>
-        `<option value="${m}" ${a && a.snoozeMinutes === m ? 'selected' : ''}>${m} 分钟</option>`).join('')}</select>
+        `<option value="${m}" ${(a && a.snoozeMinutes === m) || (!a && m === state.settings.snoozeMin) ? 'selected' : ''}>${m} 分钟</option>`).join('')}</select>
     </div>`;
 }
 
@@ -244,7 +249,7 @@ function openAlarmSheet(a) {
 }
 
 // ---------------------------------------------------------------- 世界时钟页（主时钟帧 + 城市卡）
-// v11.55 同闹钟页拆分：renderWorld = 结构重建（城市增删交互路径）；tickWorld =
+// v11.56 同闹钟页拆分：renderWorld = 结构重建（城市增删交互路径）；tickWorld =
 // 每秒文本级增量（时间/时差值比对写入），主循环不再每秒全量重建 innerHTML。
 function renderWorld() {
   const now = NOW();
@@ -303,10 +308,12 @@ function openCitySheet() {
 }
 
 // 主时钟帧（gastown_main_clock_frame：AutoSizing 56sp + 日期 + 下次闹钟行）
+// v11.56：display_clock_seconds 开关（缺省 false，SettingsDAO.java L153）→ 主钟含秒数
 function tickMainClock() {
   const now = NOW();
   const d = new Date(now);
-  $('mainClock').textContent = `${C.pad2(d.getHours())}:${C.pad2(d.getMinutes())}`;
+  const sec = state.settings.displaySeconds ? `:${C.pad2(d.getSeconds())}` : '';
+  $('mainClock').textContent = `${C.pad2(d.getHours())}:${C.pad2(d.getMinutes())}${sec}`;
   $('mainDateText').textContent = `${d.getFullYear()} 年 ${d.getMonth() + 1} 月 ${d.getDate()} 日 ${C.WEEKDAY_ZH[d.getDay()]}`;
   const next = C.sortAlarms(state.alarms.filter((a) => a.enabled))
     .map((a) => ({ a, at: C.nextAlarmAt(a, now, LOCAL_OFFSET) }))
@@ -505,11 +512,14 @@ $('bedEdit').addEventListener('click', () => {
 });
 
 // ---------------------------------------------------------------- 通用弹层
+// v11.56：opts.hideActions —— ListPreference 语义弹窗（点击即应用即关）隐藏底部 取消/确定；
+// 弹层关闭时同停铃声预览（RingtonePicker 预听链）。
 let sheetOk = null;
-function openSheet(title, body, onOk) {
+function openSheet(title, body, onOk, opts = {}) {
   $('sheetTitle').textContent = title;
   $('sheetBody').innerHTML = body;
   sheetOk = onOk;
+  $('sheetActions').hidden = !!opts.hideActions;
   $('sheetMask').hidden = false;
   $('sheetBody').querySelectorAll('.g93-day').forEach((b) => {
     b.addEventListener('click', () => {
@@ -518,7 +528,7 @@ function openSheet(title, body, onOk) {
     });
   });
 }
-function closeSheet() { $('sheetMask').hidden = true; sheetOk = null; }
+function closeSheet() { $('sheetMask').hidden = true; sheetOk = null; $('sheetActions').hidden = false; stopPreview(); }
 $('sheetCancel').addEventListener('click', closeSheet);
 $('sheetOk').addEventListener('click', () => { if (sheetOk) sheetOk(); closeSheet(); });
 $('sheetMask').addEventListener('click', (e) => { if (e.target === $('sheetMask')) closeSheet(); });
@@ -530,17 +540,18 @@ $('g93Fab').addEventListener('click', () => {
 
 window.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
-    if (!$('g93Menu').hidden) { closeMenu(); return; }
     if (!$('sheetMask').hidden) { closeSheet(); return; }
+    if (!$('g93Settings').hidden) { closeSettings(); return; } // v11.56 设置页先于菜单收起
+    if (!$('g93Menu').hidden) { closeMenu(); return; }
   }
-  if (!$('sheetMask').hidden) return;
+  if (!$('sheetMask').hidden || !$('g93Settings').hidden) return; // 设置页在场：方向键不切 tab
   if (e.key === 'ArrowRight') { selectTab(C.nextTab(state.tab, 1)); e.preventDefault(); }
   else if (e.key === 'ArrowLeft') { selectTab(C.nextTab(state.tab, -1)); e.preventDefault(); }
 });
 
 // ---------------------------------------------------------------- 顶栏溢出菜单（menu_item_* zh 逐字）
 // 9.3 Toolbar overflow 实锚（zh-strings.tsv L381-386：帮助/设置/发送反馈/
-// 开源许可/屏保/隐私权政策）；v11.55 半成品缺失即用户报告的「设置图标飞到
+// 开源许可/屏保/隐私权政策）；v11.56 半成品缺失即用户报告的「设置图标飞到
 // 哪里去了」。菜单项为系统级入口，桌面复刻仅展开/收起（不伪造行为）。
 function closeMenu() {
   $('g93Menu').hidden = true;
@@ -553,8 +564,11 @@ $('g93MenuBtn').addEventListener('click', (e) => {
   $('g93MenuBtn').setAttribute('aria-expanded', String(open));
 });
 $('g93Menu').addEventListener('click', (e) => {
-  if (!e.target.closest('[data-menu-item]')) return;
+  const item = e.target.closest('[data-menu-item]');
+  if (!item) return;
   closeMenu();
+  // v11.56：menu_item_settings「设置」→ SettingsActivity 语义全屏页（其馀系统级入口仅展开/收起）
+  if (item.dataset.menuItem === 'settings') openSettings();
 });
 document.addEventListener('click', (e) => {
   if ($('g93Menu').hidden) return;
@@ -562,7 +576,7 @@ document.addEventListener('click', (e) => {
   closeMenu();
 });
 
-// ---------------------------------------------------------------- 响铃执行层（v11.55 · AlarmKlaxon/AsyncRingtonePlayer/AlarmStateManager 逐值移植）
+// ---------------------------------------------------------------- 响铃执行层（v11.56 · AlarmKlaxon/AsyncRingtonePlayer/AlarmStateManager 逐值移植）
 // 触发：isAlarmDueAt 当秒判定（core）+ 贪睡再响（AlarmStateManager.setSnoozeState L438-444
 // 语义：实例时刻 += snooze 分钟）；呈现：AlarmActivity 全屏告警（#g93RingLayer，深底 #18181B）；
 // 音频：aosp/alarm-ringtone.js 资产真源（auto=OGG 优先失败回落合成 / asset / synth，#158 统一开关），
@@ -595,9 +609,12 @@ function startSynthRing(crescendoSec) {
   const AC = window.AudioContext || window.webkitAudioContext;
   if (!AC) return;
   const ctx = new AC();
-  const master = ctx.createGain(); master.connect(ctx.destination);
+  const master = ctx.createGain();
+  // v11.56 闹钟音量（AlarmVolumePreference）：独立增益级乘响铃链，不干扰渐强包络调度
+  const volGain = ctx.createGain(); volGain.gain.value = ringVolumeGain();
+  master.connect(volGain); volGain.connect(ctx.destination);
   scheduleCrescendoGain(master.gain, ctx.currentTime, crescendoSec);
-  ring.ctx = ctx; ring.nodes = { master };
+  ring.ctx = ctx; ring.nodes = { master, volGain };
   const chord = [261.63, 329.63, 392.0, 523.25];
   const hit = () => {
     const t0 = ctx.currentTime;
@@ -614,35 +631,53 @@ function startSynthRing(crescendoSec) {
   ring.loopTimer = setInterval(hit, 2200);
 }
 
-/** 资产铃声（OGG loop + 音量包络按 250ms 步进跟随 computeCrescendoVolume） */
+/** 资产铃声（OGG loop + 音量包络按 250ms 步进跟随 computeCrescendoVolume ×闹钟音量） */
 function startAssetRing(url, crescendoSec) {
   const audio = new Audio(url);
   audio.loop = true;
-  audio.volume = Math.max(0.0001, C.computeCrescendoVolume(0, crescendoSec * 1000));
+  audio.volume = Math.max(0.0001, Math.min(1, C.computeCrescendoVolume(0, crescendoSec * 1000) * ringVolumeGain()));
   audio.play().catch(() => { startSynthRing(crescendoSec); return; });
   ring.audio = audio;
   if (crescendoSec > 0) {
     ring.loopTimer = setInterval(() => {
       const elapsed = NOW() - ring.cresStartMs;
-      if (elapsed >= ring.cresDurMs) { audio.volume = 1; clearInterval(ring.loopTimer); ring.loopTimer = 0; return; }
-      audio.volume = Math.max(0.0001, C.computeCrescendoVolume(elapsed, ring.cresDurMs));
+      if (elapsed >= ring.cresDurMs) { audio.volume = ringVolumeGain(); clearInterval(ring.loopTimer); ring.loopTimer = 0; return; }
+      audio.volume = Math.max(0.0001, Math.min(1, C.computeCrescendoVolume(elapsed, ring.cresDurMs) * ringVolumeGain()));
     }, 250);
   }
 }
 
+/**
+ * 闹钟音量倍率（AlarmVolumePreference：设备 STREAM_ALARM 音量的 web 映射；0..100% → 0..1）。
+ * 应用点：合成 master→volGain 链 / 资产 audio.volume / 预听 —— 渐强包络之上独立乘。
+ */
+function ringVolumeGain() {
+  return Math.max(0, Math.min(1, state.settings.alarmVolumePct / 100));
+}
+
 function startRingAudio(crescendoSec) {
   const mode = readAudioResourceMode(window.localStorage);
-  const url = alarmRingtoneUrl(ALARM_RINGTONES[0].id); // DefaultRingtonePreference 缺省位=池首位（铃声选择器属设置页车道）
+  // v11.56 默认铃声消费（DefaultRingtonePreference 语义：KEY_DEFAULT_ALARM_RINGTONE_URI）。
+  // silent_ringtone_title 静音 = 响铃层在场无声（alarm_silenced_silent_ringtone 振动件语义）；
+  // 资源缺位回落池首位（v11.56 缺省位）。
+  const sel = state.settings.alarmRingtone;
+  if (sel === C.RINGTONE_SILENT) return;
+  const url = alarmRingtoneUrl(sel) || alarmRingtoneUrl(ALARM_RINGTONES[0].id);
+  if (!url) return;
   if (mode === 'synth') { startSynthRing(crescendoSec); return; }
-  if (mode === 'asset') { if (url) startAssetRing(url, crescendoSec); return; }
+  if (mode === 'asset') { startAssetRing(url, crescendoSec); return; }
   // auto：资产优先，播放失败回落合成（startAssetRing 内 catch 已回落）
-  if (url) startAssetRing(url, crescendoSec); else startSynthRing(crescendoSec);
+  startAssetRing(url, crescendoSec);
 }
 
 function stopRingAudio() {
   clearInterval(ring.loopTimer); ring.loopTimer = 0;
   if (ring.audio) { try { ring.audio.pause(); } catch (e) {} ring.audio = null; }
-  if (ring.nodes) { try { ring.nodes.master.disconnect(); } catch (e) {} ring.ctx.close(); ring.nodes = null; ring.ctx = null; }
+  if (ring.nodes) {
+    try { ring.nodes.master.disconnect(); } catch (e) {}
+    if (ring.nodes.volGain) { try { ring.nodes.volGain.disconnect(); } catch (e) {} }
+    ring.ctx.close(); ring.nodes = null; ring.ctx = null;
+  }
 }
 
 /** 触发响铃（AlarmActivity 全屏告警 + 音频 + 自动静默 armed） */
@@ -655,10 +690,14 @@ function startRinging(alarm, nowMs, snoozeCount) {
     ? `${C.RING_STRINGS.snoozed} ${snoozeCount} 次`
     : (C.describeDays(alarm.days) || '单次闹钟');
   $('g93RingLayer').hidden = false;
-  startRingAudio(C.ALARM_CRESCENDO_DEFAULT_SEC);
-  // 自动静默（SettingsDAO.java L343 缺省 10 分钟；AlarmStateManager L622-635 超时 → MISSED 态语义）
-  clearTimeout(ring.silenceTimer);
-  ring.silenceTimer = setTimeout(() => stopRinging(true), C.AUTO_SILENCE_DEFAULT_MIN * 60000);
+  // v11.56 渐强消费设置面（KEY_ALARM_CRESCENDO；缺省 0=关由 makeSettings 钳制保证）
+  startRingAudio(state.settings.alarmCrescendoSec);
+  // 自动静默（SettingsDAO.java L343 缺省 10 分钟；AlarmStateManager L622-635 超时 → MISSED 态语义；
+  // KEY_AUTO_SILENCE = -1「永不」→ 不武装超时）
+  if (state.settings.autoSilenceMin > 0) {
+    clearTimeout(ring.silenceTimer);
+    ring.silenceTimer = setTimeout(() => stopRinging(true), state.settings.autoSilenceMin * 60000);
+  }
 }
 
 /** 停铃收面：missed（自动静默超时）与 dismiss（手动停止）共用；
@@ -708,32 +747,275 @@ function checkAlarmFiring(now) {
 }
 
 /** 计时器到期音（AsyncRingtonePlayer 双播放器语义：TimerStream 独立；渐强缺省关
- *  SettingsDAO.java L284 KEY_TIMER_CRESCENDO "0"；synth 兜底 = 短促三连音） */
+ *  SettingsDAO.java L284 KEY_TIMER_CRESCENDO "0"；synth 兜底 = 短促三连音）。
+ *  v11.56 消费设置面：KEY_TIMER_RINGTONE（缺省 R.raw.timer_expire）/ silent 静音 /
+ *  KEY_TIMER_CRESCENDO 包络 / KEY_TIMER_VIBRATE 到期脉冲（web=单次 400ms，AOSP pattern 无取证）。 */
 let timerToneGuard = 0;
 function playTimerExpireTone() {
   const now = NOW();
   if (now - timerToneGuard < 1200) return; // 同批多计时器翻转只发一声
   timerToneGuard = now;
-  const mode = readAudioResourceMode(window.localStorage);
-  if (mode !== 'synth') {
-    const url = alarmRingtoneUrl('timer_expire');
-    if (url) { const a = new Audio(url); a.volume = 1; a.play().catch(() => {}); return; }
-    if (mode === 'asset') return;
+  if (state.settings.timerVibrate && typeof navigator !== 'undefined' && navigator.vibrate) {
+    try { navigator.vibrate(400); } catch (e) { /* 无振动宿主静默 */ }
   }
+  const sel = state.settings.timerRingtone;
+  if (sel === C.RINGTONE_SILENT) return; // 静音铃声：无音（振动开关独立生效）
+  const mode = readAudioResourceMode(window.localStorage);
+  const url = alarmRingtoneUrl(sel) || alarmRingtoneUrl('timer_expire'); // 缺省 R.raw.timer_expire（SettingsModel L134）
+  if (mode !== 'synth' && url) {
+    const a = new Audio(url);
+    a.volume = Math.max(0.0001, Math.min(1, ringVolumeGain()));
+    const cresMs = state.settings.timerCrescendoSec * 1000;
+    if (cresMs > 0) {
+      const startMs = NOW();
+      a.volume = Math.max(0.0001, C.computeCrescendoVolume(0, cresMs) * ringVolumeGain());
+      const iv = setInterval(() => {
+        const elapsed = NOW() - startMs;
+        if (elapsed >= cresMs || a.ended) { a.volume = Math.min(1, ringVolumeGain()); clearInterval(iv); return; }
+        a.volume = Math.max(0.0001, Math.min(1, C.computeCrescendoVolume(elapsed, cresMs) * ringVolumeGain()));
+      }, 250);
+      a.addEventListener('ended', () => clearInterval(iv), { once: true });
+    }
+    a.play().catch(() => {});
+    return;
+  }
+  if (mode === 'asset') return; // asset 强制 + 资源缺位 → 静默（#158 语义）
   const AC = window.AudioContext || window.webkitAudioContext;
   if (!AC) return;
   const ctx = new AC(), t0 = ctx.currentTime;
+  const master = ctx.createGain();
+  const volGain = ctx.createGain(); volGain.gain.value = ringVolumeGain();
+  master.connect(volGain); volGain.connect(ctx.destination);
+  const cresMs = state.settings.timerCrescendoSec * 1000;
+  if (cresMs > 0) {
+    for (let ts = 0; ts <= cresMs; ts += 250) {
+      master.gain.setValueAtTime(Math.max(0.0001, C.computeCrescendoVolume(ts, cresMs)), t0 + ts / 1000);
+    }
+    master.gain.setValueAtTime(1, t0 + cresMs / 1000 + 0.001);
+  } else {
+    master.gain.setValueAtTime(1, t0);
+  }
   [880, 880, 880].forEach((f, i) => {
     const o = ctx.createOscillator(), g = ctx.createGain();
     o.type = 'square'; o.frequency.setValueAtTime(f, t0 + i * 0.35);
     g.gain.setValueAtTime(0.18, t0 + i * 0.35);
     g.gain.exponentialRampToValueAtTime(0.0001, t0 + i * 0.35 + 0.12);
-    o.connect(g); g.connect(ctx.destination); o.start(t0 + i * 0.35); o.stop(t0 + i * 0.35 + 0.14);
+    o.connect(g); g.connect(master); o.start(t0 + i * 0.35); o.stop(t0 + i * 0.35 + 0.14);
   });
 }
 
 $('g93RingSnooze').addEventListener('click', snoozeRinging);
 $('g93RingDismiss').addEventListener('click', () => stopRinging(false));
+
+// ---------------------------------------------------------------- 设置页（v11.56 · SettingsActivity 语义全屏页）
+// 结构 = AOSP res/xml/settings.xml 三区段（时钟/闹钟/定时器）；区段/行文案 = core.SETTINGS_STRINGS
+// （zh-strings.tsv 逐字优先，缺项 AOSP zh-rCN）。层序 35 压主壳、被 sheet(40)/响铃层(60) 压。
+// ListPreference = 选项单（点击即应用即关，hideActions）；RingtonePicker = 取消/确定 + 逐行预听；
+// AlarmVolumePreference = 行内 M3 竖柄滑杆（createM3Slider 单一真源）+ 播放声音/停止声音测试预听。
+// 诚实边界（不在本页的 AOSP 行）：clock_style（指针形态零取证）/ automatic_home_clock /
+// home_time_zone（家钟卡与时区 zh 清单未取证）/ date_time（系统入口无宿主）/ 音量按钮行为面
+// （值落存档真实、设备音量键无宿主）——见 #330 交付帖。
+let previewAudio = null;
+
+function stopPreview() {
+  if (previewAudio) { try { previewAudio.pause(); } catch (e) {} previewAudio = null; }
+}
+
+/** 预听（RingtonePickerActivity 选中即播语义；音量 = 闹钟音量倍率） */
+function startPreview(url) {
+  stopPreview();
+  if (!url) return;
+  const a = new Audio(url);
+  a.volume = Math.max(0.0001, Math.min(1, ringVolumeGain()));
+  a.play().catch(() => {});
+  previewAudio = a;
+}
+
+/** 铃声显示名（池资产 = 文件基名专有名词；timer_expire 缺省位名 = default_timer_ringtone_title「计时结束」） */
+function ringtoneDisplayName(id) {
+  if (id === C.RINGTONE_SILENT) return C.SETTINGS_STRINGS.silentRingtone;
+  if (id === 'timer_expire') return C.SETTINGS_STRINGS.timerDefaultName;
+  const r = ALARM_ASSET_POOL.find((x) => x.id === id);
+  if (!r) return id;
+  return r.file.replace(/\.ogg$/, '');
+}
+
+function openSettings() {
+  $('g93Settings').hidden = false;
+  renderSettings();
+}
+function closeSettings() {
+  $('g93Settings').hidden = true;
+  stopPreview();
+}
+$('g93SettingsBack').addEventListener('click', closeSettings);
+
+/** 选项单（ListPreference 语义：条目点击即应用即关，无底部按钮） */
+function openChoiceSheet(title, entries, current, onPick) {
+  openSheet(title, `<div class="g93-choice-list" role="radiogroup" aria-label="${esc(title)}">${entries.map((en) => `
+    <button type="button" class="g93-choice${String(en.value) === String(current) ? ' on' : ''}" data-choice-value="${esc(en.value)}" role="radio" aria-checked="${String(en.value) === String(current)}">
+      <span class="g93-choice-name">${esc(en.label)}</span>
+      <span class="g93-choice-dot" aria-hidden="true"></span>
+    </button>`).join('')}</div>`, null, { hideActions: true });
+  $('sheetBody').querySelectorAll('[data-choice-value]').forEach((b) => {
+    b.addEventListener('click', () => {
+      onPick(b.dataset.choiceValue);
+      renderSettings(); // 行值同步（页面在弹层之下可见，重渲后新值立现）
+      closeSheet();
+    });
+  });
+}
+
+/** 铃声选择器（RingtonePicker 语义：取消/确定 + 逐行预听；池 = alarm 6 枚 / timer 7 枚 + 静音位） */
+function openRingtoneSheet(kind) {
+  const isAlarm = kind === 'alarm';
+  const key = isAlarm ? 'alarmRingtone' : 'timerRingtone';
+  const pool = isAlarm ? ALARM_RINGTONES : ALARM_ASSET_POOL;
+  const current = state.settings[key];
+  const pick = { value: current };
+  const rows = [{ id: C.RINGTONE_SILENT }].concat(pool.map((r) => ({ id: r.id })));
+  const body = `<div class="g93-choice-list" role="radiogroup" aria-label="${esc(C.SETTINGS_STRINGS.ringtoneDescription)}">${rows.map((r) => {
+    const on = r.id === pick.value;
+    return `<button type="button" class="g93-choice${on ? ' on' : ''}" data-ring-id="${esc(r.id)}" role="radio" aria-checked="${on}">
+      <span class="g93-choice-name">${esc(ringtoneDisplayName(r.id))}</span>
+      <span class="g93-choice-tools">
+        ${r.id !== C.RINGTONE_SILENT ? `<span class="g93-preview-btn" data-preview="${esc(r.id)}" role="button" tabindex="0" aria-label="${esc(C.SETTINGS_STRINGS.playSound)}" title="${esc(C.SETTINGS_STRINGS.playSound)}">▶</span>` : ''}
+        <span class="g93-choice-dot" aria-hidden="true"></span>
+      </span>
+    </button>`;
+  }).join('')}</div>`;
+  openSheet(isAlarm ? C.SETTINGS_STRINGS.defaultAlarmRingtone : C.SETTINGS_STRINGS.timerSound, body, () => {
+    if (pick.value !== state.settings[key]) {
+      state.settings[key] = pick.value;
+      save();
+    }
+    renderSettings();
+  });
+  const syncRows = () => {
+    $('sheetBody').querySelectorAll('[data-ring-id]').forEach((b) => {
+      const on = b.dataset.ringId === pick.value;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-checked', String(on));
+    });
+  };
+  $('sheetBody').querySelectorAll('[data-ring-id]').forEach((b) => {
+    b.addEventListener('click', (e) => {
+      if (e.target.closest('[data-preview]')) return;
+      pick.value = b.dataset.ringId;
+      syncRows();
+      // 选中即预听（静音位 = 停止预听，无音）
+      if (pick.value === C.RINGTONE_SILENT) stopPreview();
+      else startPreview(alarmRingtoneUrl(pick.value));
+    });
+  });
+  $('sheetBody').querySelectorAll('[data-preview]').forEach((b) => {
+    b.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const id = b.dataset.preview;
+      if (previewAudio && b.dataset.playing === '1') { stopPreview(); b.dataset.playing = '0'; b.textContent = '▶'; b.setAttribute('aria-label', C.SETTINGS_STRINGS.playSound); return; }
+      stopPreview();
+      $('sheetBody').querySelectorAll('[data-preview]').forEach((o) => { o.dataset.playing = '0'; o.textContent = '▶'; o.setAttribute('aria-label', C.SETTINGS_STRINGS.playSound); });
+      startPreview(alarmRingtoneUrl(id));
+      b.dataset.playing = '1';
+      b.textContent = '⏹';
+      b.setAttribute('aria-label', C.SETTINGS_STRINGS.stopSound);
+    });
+  });
+}
+
+/** 设置页渲染（行序 = AOSP settings.xml 区段序；已落地行见模块头注释） */
+function renderSettings() {
+  const s = state.settings;
+  const cat = (t) => `<div class="g93-set-cat">${esc(t)}</div>`;
+  const rowValue = (title, valueText, action) => `
+    <button type="button" class="g93-set-row" data-set="${action}">
+      <span class="g93-set-text"><span class="g93-set-title">${esc(title)}</span></span>
+      <span class="g93-set-value">${esc(valueText)}</span>
+    </button>`;
+  const rowSwitch = (id, title, checked) => `
+    <div class="g93-set-row is-static">
+      <span class="g93-set-text"><span class="g93-set-title">${esc(title)}</span></span>
+      <label class="md3-switch"><input type="checkbox" id="${id}" ${checked ? 'checked' : ''} aria-label="${esc(title)}"><span class="slider"><span class="thumb"></span></span></label>
+    </div>`;
+  $('g93SettingsTitle').textContent = C.SETTINGS_STRINGS.title;
+  $('g93SettingsBody').innerHTML =
+    cat(C.SETTINGS_STRINGS.catClock) +
+    rowSwitch('setClockSeconds', C.SETTINGS_STRINGS.displaySeconds, s.displaySeconds) +
+    cat(C.SETTINGS_STRINGS.catAlarm) +
+    rowValue(C.SETTINGS_STRINGS.defaultAlarmRingtone, ringtoneDisplayName(s.alarmRingtone), 'alarm-ringtone') +
+    `<div class="g93-set-row is-col is-static">
+      <div class="g93-volume-line" style="justify-content:space-between">
+        <span class="g93-set-title">${esc(C.SETTINGS_STRINGS.alarmVolume)}</span>
+        <span class="g93-set-value" id="alarmVolPct">${s.alarmVolumePct}%</span>
+      </div>
+      <div class="g93-volume-line">
+        <div id="alarmVolSlider" aria-label="${esc(C.SETTINGS_STRINGS.alarmVolume)}"></div>
+        <span class="g93-preview-btn" id="alarmVolPreview" role="button" tabindex="0" aria-label="${esc(C.SETTINGS_STRINGS.playSound)}">▶</span>
+      </div>
+    </div>` +
+    rowValue(C.SETTINGS_STRINGS.crescendo, C.crescendoSummary(s.alarmCrescendoSec), 'alarm-crescendo') +
+    rowValue(C.SETTINGS_STRINGS.autoSilence, C.autoSilenceLabel(s.autoSilenceMin), 'auto-silence') +
+    rowValue(C.SETTINGS_STRINGS.snoozeDuration, `${s.snoozeMin} 分钟`, 'snooze-min') +
+    rowValue(C.SETTINGS_STRINGS.volumeButtons, C.VOLUME_BUTTON_LABELS[s.volumeButton], 'volume-buttons') +
+    rowValue(C.SETTINGS_STRINGS.weekStart, C.WEEK_START_LABELS[s.weekStart], 'week-start') +
+    cat(C.SETTINGS_STRINGS.catTimer) +
+    rowValue(C.SETTINGS_STRINGS.timerSound, ringtoneDisplayName(s.timerRingtone), 'timer-ringtone') +
+    rowValue(C.SETTINGS_STRINGS.crescendo, C.crescendoSummary(s.timerCrescendoSec), 'timer-crescendo') +
+    rowSwitch('setTimerVibrate', C.SETTINGS_STRINGS.timerVibrate, s.timerVibrate);
+  $('g93SettingsBody').querySelectorAll('.md3-switch').forEach(initM3Switch);
+  // 闹钟音量滑杆（M3 竖柄单一真源；onChange 落设置面 + 值即时回写，预听按当前倍率出声）
+  createM3Slider($('alarmVolSlider'), {
+    min: 0, max: 100, step: 1, value: s.alarmVolumePct,
+    formatVal: (v) => `${Math.round(v)}%`,
+    onChange: (v) => {
+      state.settings.alarmVolumePct = Math.round(v);
+      $('alarmVolPct').textContent = `${Math.round(v)}%`;
+      save();
+    },
+  });
+  $('alarmVolPreview').addEventListener('click', () => {
+    const b = $('alarmVolPreview');
+    if (previewAudio) { stopPreview(); b.textContent = '▶'; b.setAttribute('aria-label', C.SETTINGS_STRINGS.playSound); return; }
+    const url = s.alarmRingtone === C.RINGTONE_SILENT ? alarmRingtoneUrl(ALARM_RINGTONES[0].id) : alarmRingtoneUrl(s.alarmRingtone);
+    startPreview(url);
+    b.textContent = '⏹';
+    b.setAttribute('aria-label', C.SETTINGS_STRINGS.stopSound);
+  });
+}
+
+// 设置页行点击（事件托底：innerHTML 重建不丢监听）
+$('g93SettingsBody').addEventListener('click', (e) => {
+  const btn = e.target.closest('[data-set]');
+  if (!btn) return;
+  const act = btn.dataset.set;
+  const s = state.settings;
+  if (act === 'alarm-ringtone') openRingtoneSheet('alarm');
+  else if (act === 'timer-ringtone') openRingtoneSheet('timer');
+  else if (act === 'alarm-crescendo') openChoiceSheet(C.SETTINGS_STRINGS.crescendo,
+    C.CRESCENDO_CHOICES.map((v) => ({ value: v, label: C.crescendoLabel(v) })), s.alarmCrescendoSec,
+    (v) => { s.alarmCrescendoSec = Number(v); save(); });
+  else if (act === 'timer-crescendo') openChoiceSheet(C.SETTINGS_STRINGS.crescendo,
+    C.CRESCENDO_CHOICES.map((v) => ({ value: v, label: C.crescendoLabel(v) })), s.timerCrescendoSec,
+    (v) => { s.timerCrescendoSec = Number(v); save(); });
+  else if (act === 'auto-silence') openChoiceSheet(C.SETTINGS_STRINGS.autoSilence,
+    C.AUTO_SILENCE_CHOICES.map((v) => ({ value: v, label: C.autoSilenceLabel(v) })), s.autoSilenceMin,
+    (v) => { s.autoSilenceMin = Number(v); save(); });
+  else if (act === 'snooze-min') openChoiceSheet(C.SETTINGS_STRINGS.snoozeDuration,
+    C.SNOOZE_CHOICES.map((v) => ({ value: v, label: `${v} 分钟` })), s.snoozeMin,
+    (v) => { s.snoozeMin = Number(v); save(); });
+  else if (act === 'volume-buttons') openChoiceSheet(C.SETTINGS_STRINGS.volumeButtons,
+    C.VOLUME_BUTTON_VALUES.map((v) => ({ value: v, label: C.VOLUME_BUTTON_LABELS[v] })), s.volumeButton,
+    (v) => { s.volumeButton = String(v); save(); });
+  else if (act === 'week-start') openChoiceSheet(C.SETTINGS_STRINGS.weekStart,
+    C.WEEK_START_VALUES.map((v) => ({ value: v, label: C.WEEK_START_LABELS[v] })), s.weekStart,
+    (v) => { s.weekStart = Number(v); save(); });
+});
+
+// 设置页开关（display_clock_seconds / timer_vibrate；change 托底）
+$('g93SettingsBody').addEventListener('change', (e) => {
+  if (e.target.id === 'setClockSeconds') { state.settings.displaySeconds = e.target.checked; save(); tickMainClock(); }
+  if (e.target.id === 'setTimerVibrate') { state.settings.timerVibrate = e.target.checked; save(); }
+});
 
 // ---------------------------------------------------------------- 主循环（单一 rAF；tick 全部经 Timer.java 语义）
 let lastClockSec = -1;
@@ -746,7 +1028,7 @@ function loop() {
       const next = C.timerExpireIfDue(t, now);
       if (next !== t) { state.timers[i] = next; flipped = true; }
     });
-    if (flipped) { renderTimerCards(); playTimerExpireTone(); } // v11.55：到期音（res/raw/timer_expire.ogg 真源）
+    if (flipped) { renderTimerCards(); playTimerExpireTone(); } // v11.56：到期音（res/raw/timer_expire.ogg 真源）
     else {
       $('timerCards').querySelectorAll('.g93-timer-card').forEach((card) => {
         const t = state.timers.find((x) => x.id === card.dataset.timer);
@@ -765,8 +1047,8 @@ function loop() {
   if (sec !== lastClockSec) {
     lastClockSec = sec;
     tickMainClock();
-    checkAlarmFiring(now); // v11.55 响铃执行层：当秒触发判定（含贪睡再响）
-    // v11.55：每秒文本级增量（值比对写），结构重建仅由交互路径触发 ——
+    checkAlarmFiring(now); // v11.56 响铃执行层：当秒触发判定（含贪睡再响）
+    // v11.56：每秒文本级增量（值比对写），结构重建仅由交互路径触发 ——
     // 旧版每秒 renderWorld/renderAlarms 全量 innerHTML 是「开关小球乱飞」
     // （transition 重放）与滚动帧抖动的共同根因。
     tickWorld(now);
@@ -816,8 +1098,11 @@ window.__clock93 = {
   swMain: () => $('swMain').click(), swLap: () => $('swLap').click(), swReset: () => $('swReset').click(),
   openAlarmSheet, openCitySheet,
   closeMenu,
+  // v11.56 设置页观测面（e2e/调试）：settings 只读 + 页面开关/渲染钩
+  settings: () => ({ ...state.settings }),
+  openSettings, closeSettings, renderSettings,
   motion: M93,   // g93 动效层（DUR/EASE/ringGeometry）
-  // v11.55 响铃执行层观测面（e2e/调试）：状态只读 + forceRing 强制触发（合成闹钟不落存档）
+  // v11.56 响铃执行层观测面（e2e/调试）：状态只读 + forceRing 强制触发（合成闹钟不落存档）
   ringing: () => (ring.alarmId ? { alarmId: ring.alarmId, snoozeCount: ring.snoozeCount } : null),
   snoozed: () => snoozedAlarms.map((x) => ({ ...x })),
   forceRing: (id, h = 0, m = 0) => {

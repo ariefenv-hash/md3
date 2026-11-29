@@ -9,7 +9,7 @@
 - 应用定义：**52**（iframe 41 / native 11）
 - core 出口（`window.__*Core` 范式）：**45** 个，被 vitest 消费 **45** 个（覆盖率 100%）
 - 应用档位：core-full **43** / core-gap **0** / ref-only **9** / zero-touch **0**（其中高频 P0 **0**）
-- 测试文件：337 个（tests/*.test.js）
+- 测试文件：338 个（tests/*.test.js）
 
 ## 应用 × core × 测试触达矩阵
 
@@ -18,13 +18,13 @@
 | messages | 信息 | iframe | messages | `chatbotCore`、`messagesRichCore` | 2/2 | 12 | 31 | core-full |
 | mail | 邮件 | native | — | — | — | 0 | 4 | ref-only |
 | photos | 相册 | iframe | photos | `photoCore` | 1/1 | 5 | 26 | core-full |
-| settings | 设置 | native | — | `settingsCore` | 1/1 | 0 | 124 | core-full |
+| settings | 设置 | native | — | `settingsCore` | 1/1 | 0 | 127 | core-full |
 | calendar | 日历 | iframe | calendar | `calendarCore` | 1/1 | 7 | 4 | core-full |
 | weather | 天气 | iframe | weather | `weatherCore` | 1/1 | 8 | 25 | core-full |
 | music | 音乐 | iframe | music | `lyricCore` | 1/1 | 10 | 40 | core-full |
 | calculator | 计算器 | iframe | calculator | `fxCore` | 1/1 | 5 | 18 | core-full |
 | camera | 相机 | iframe | camera | `cameraCore` | 1/1 | 8 | 33 | core-full |
-| map | 地图 | native | — | — | — | 0 | 129 | ref-only |
+| map | 地图 | native | — | — | — | 0 | 130 | ref-only |
 | notes | 备忘录 | iframe | notes | `notesCore` | 1/1 | 7 | 32 | core-full |
 | reminders | 提醒 | iframe | reminders | — | — | 6 | 16 | ref-only |
 | health | Fit | native | — | — | — | 0 | 7 | ref-only |
@@ -57,7 +57,7 @@
 | midiPlayer | MIDI 播放器 | iframe | midi-player | `midiPlayerCore` | 1/1 | 6 | 13 | core-full |
 | ocr | OCR 文字识别 | iframe | ocr | `ocrCore` | 1/1 | 5 | 24 | core-full |
 | stt | 语音转文字 | iframe | stt | `sttCore` | 1/1 | 3 | 23 | core-full |
-| radio | 收音机 | iframe | radio | `radioCore` | 1/1 | 3 | 26 | core-full |
+| radio | 收音机 | iframe | radio | `radioCore` | 1/1 | 3 | 27 | core-full |
 | driving | 驾考题库 | iframe | driving | `drivingCore` | 1/1 | 3 | 23 | core-full |
 | gravity | 重力沙盒 | iframe | gravity | `gravityCore` | 1/1 | 3 | 23 | core-full |
 | drawcircle | 画圆挑战 | iframe | drawcircle | `drawCircleCore` | 1/1 | 2 | 15 | core-full |
@@ -66,7 +66,7 @@
 | archive | 压缩解压 | iframe | archive | `archiveCore` | 1/1 | 2 | 21 | core-full |
 | pdf | PDF 阅读 | iframe | pdf | `pdfCore` | 1/1 | 2 | 18 | core-full |
 | chess | Chess | iframe | chess | `chessCore` | 1/1 | 6 | 32 | core-full |
-| clock93 | 时钟 9.3 | iframe | clock-app | — | — | 5 | 4 | ref-only |
+| clock93 | 时钟 9.3 | iframe | clock-app | — | — | 6 | 5 | ref-only |
 
 ## 共享层 core（零单应用归属，如实登记）
 

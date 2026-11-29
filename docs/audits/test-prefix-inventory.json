@@ -8,15 +8,15 @@
     "retirable-candidate": "退役候选：仅由 review 复核产生（人工确认），机器永不全自动判退役"
   },
   "counts": {
-    "total": 337,
-    "evergreen": 309,
+    "total": 338,
+    "evergreen": 310,
     "snapshot": 28,
     "review": 0,
     "retirable-candidate": 0,
-    "unversioned": 303
+    "unversioned": 304
   },
   "version_prefix_distribution": {
-    "(none)": 303,
+    "(none)": 304,
     "v1": 1,
     "v1037": 1,
     "v1153": 1,
@@ -1308,6 +1308,25 @@
         "cores": [],
         "missing": [
           "../js/aosp/alarm-ringtone.js"
+        ]
+      },
+      "note": "非版本前缀，已合常青命名范式"
+    },
+    {
+      "file": "clock93-settings.test.js",
+      "version": null,
+      "stem": "clock93-settings",
+      "tier": "evergreen",
+      "confidence": "high",
+      "evidence": {
+        "living_assets": [
+          "ios-desktop/apps/clock-app/clock93-core.mjs",
+          "ios-desktop/apps/clock-app/index.html",
+          "ios-desktop/apps/clock-app/app.mjs"
+        ],
+        "cores": [],
+        "missing": [
+          "../js/m3-controls.js"
         ]
       },
       "note": "非版本前缀，已合常青命名范式"
