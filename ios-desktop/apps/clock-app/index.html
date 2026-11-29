@@ -13,7 +13,7 @@
   <!-- 9.3 真字体：Google Sans Flex（OFL 实拉子集，#330 返工——Roboto Flex 退役） -->
   <link rel="stylesheet" href="../../assets/fonts/google-sans-flex.css">
   <style>
-  /* ==================== 9.3 Gastown 主壳（按源码从零重写 · v11.57） ====================
+  /* ==================== 9.3 Gastown 主壳（按源码从零重写 · v11.58） ====================
    * 规格单源：docs/reference/deskclock/gastown93/{README.md, layouts-resolved.txt,
    *   gastown-values.tsv, styles93 全量 bag（scripts/desc93-arsc.py 重放）}
    * 字体链（font-family XML 实证）：GMS 可下载字体 Google Sans Flex
@@ -227,6 +227,14 @@
   }
   .g93-timer-btn { width: auto; padding: 0 16px; }
 
+  /* ---------- 闹钟卡底行说明（alarm_card_silent/vibrate；scrim 停用罩层语义） ---------- */
+  .g93-alarm-note {
+    margin-top: 4px; font-size: calc(14px * var(--g93-fs, 1));
+    color: var(--md-on-surface-variant, #49454F);
+  }
+  .g93-alarm-card.is-off .g93-alarm-head,
+  .g93-alarm-card.is-off .g93-alarm-note { opacity: 0.56; }
+
   /* ---------- 秒表（时间顶部 + 中心圈速 106dp + 底部钮组：主钮 80 tertiary） ---------- */
   #swPage .g93-sw-time { text-align: center; margin-top: 16px; font-size: calc(clamp(56px, 16vw, 96px) * var(--g93-fs, 1)); }
   .g93-sw-center {
@@ -247,12 +255,15 @@
   }
   #lapListWrap { margin: 16px 0 0; }
   #lapList { list-style: none; margin: 0; padding: 0; }
+  /* ---------- 秒表圈速卡（gastown_stopwatch_lap_view：方卡 corner 20 + 纵向三行 tnum） ---------- */
   .g93-lap-row {
     display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    padding: 10px 8px; font-size: calc(16px * var(--g93-fs, 1)); border-bottom: 1px solid var(--md-outline-variant, #CAC4D0);
+    background: var(--md-surface-container, #F3EDF7); border-radius: 20px;
+    padding: 12px 16px; margin-bottom: 8px; font-size: calc(16px * var(--g93-fs, 1));
+    font-variant-numeric: tabular-nums;
   }
-  .g93-lap-row.best { color: var(--md-tertiary, #7D5260); }
-  .g93-lap-row.worst { color: var(--md-error, #B3261E); }
+  .g93-lap-row.best { color: var(--md-tertiary, #7D5260); background: var(--md-tertiary-container, #FFD8E4); }
+  .g93-lap-row.worst { color: var(--md-error, #B3261E); background: var(--md-error-container, #F9DEDC); }
 
   /* ---------- 就寝页（时间表卡 + 近期活动卡） ---------- */
   .g93-bed-card {
@@ -265,6 +276,32 @@
   .g93-bed-row .val { font-size: calc(32px * var(--g93-fs, 1)); }
   .g93-bed-duration { margin-top: 8px; font-size: calc(14px * var(--g93-fs, 1)); color: var(--md-on-surface-variant, #49454F); }
   .g93-bed-activity { margin-top: 8px; font-size: calc(14px * var(--g93-fs, 1)); color: var(--md-on-surface-variant, #49454F); padding: 12px 0; }
+
+  /* ---------- v11.58 就寝：引导态 + 摘要/重复行 + 助眠音效卡 ---------- */
+  .g93-bed-intro { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 48px 24px; }
+  .g93-bed-intro-graphic {
+    width: 96px; height: 96px; border-radius: 50%; background: var(--md-tertiary-container, #FFD8E4);
+    color: var(--md-on-tertiary-container, #31111D); display: flex; align-items: center; justify-content: center;
+  }
+  .g93-bed-intro-graphic svg { width: 48px; height: 48px; }
+  .g93-bed-intro-title { margin: 24px 0 0; font-size: calc(24px * var(--g93-fs, 1)); font-variation-settings: 'wght' 500, 'ROND' 100, 'wdth' 100; }
+  .g93-bed-intro-desc { margin: 12px 0 0; font-size: calc(16px * var(--g93-fs, 1)); color: var(--md-on-surface-variant, #49454F); }
+  .g93-bed-intro-btn {
+    margin-top: 24px; height: 44px; padding: 0 24px; border: 0; border-radius: 22px; cursor: pointer;
+    background: var(--md-primary, #6750A4); color: var(--md-on-primary, #FFFFFF);
+    font-family: inherit; font-size: calc(15px * var(--g93-fs, 1));
+    font-variation-settings: 'wght' 500, 'ROND' 100, 'wdth' 100;
+  }
+  .g93-bed-summary { margin-top: 8px; font-size: calc(13px * var(--g93-fs, 1)); color: var(--md-on-surface-variant, #49454F); }
+  .g93-bed-days { margin-top: 4px; font-size: calc(13px * var(--g93-fs, 1)); color: var(--md-outline, #79747E); }
+  .g93-bed-sound-row { border: 0; background: none; width: 100%; font-family: inherit; text-align: left; padding: 0; }
+  .g93-bed-sound-play {
+    margin-top: 12px; height: 44px; padding: 0 24px; border: 0; border-radius: 22px; cursor: pointer;
+    background: var(--md-tertiary-container, #FFD8E4); color: var(--md-on-tertiary-container, #31111D);
+    font-family: inherit; font-size: calc(15px * var(--g93-fs, 1));
+    font-variation-settings: 'wght' 500, 'ROND' 100, 'wdth' 100;
+  }
+  .g93-bed-sound-play:disabled { opacity: 0.38; }
 
   /* ---------- 空态 / 图标钮 / 弹层 ---------- */
   .g93-empty { text-align: center; color: var(--md-on-surface-variant, #49454F); padding: 32px 0; font-size: calc(14px * var(--g93-fs, 1)); }
@@ -293,11 +330,70 @@
     display: flex; align-items: center; justify-content: space-between; gap: 12px;
     min-height: 52px; font-size: calc(15px * var(--g93-fs, 1));
   }
+  /* v11.58 闹钟编辑层（alarm_detail_dialog_fragment）：大钟头 / 设置组容器 / 行内值 / 可点行 */
+  .g93-sheet-bigclock {
+    display: flex; align-items: baseline; gap: 16px; padding: 8px 0 4px;
+  }
+  .g93-sheet-bigclock-time { font-size: calc(56px * var(--g93-fs, 1)); line-height: 1.1; }
+  .g93-sheet-bigclock-edit {
+    border: 0; background: none; cursor: pointer; font-family: inherit;
+    color: var(--md-primary, #6750A4); font-size: calc(15px * var(--g93-fs, 1)); padding: 4px 8px;
+    border-radius: 16px;
+  }
+  .g93-sheet-bigclock-edit:hover { background: var(--md-surface-container-high, #ECE6F0); }
+  .g93-sheet-setting-group {
+    background: var(--md-surface-container-high, #ECE6F0); border-radius: 24px;
+    padding: 4px 16px; margin-top: 16px;
+  }
+  .g93-sheet-setting-group .g93-sheet-row { min-height: 56px; }
+  .g93-sheet-row-btn {
+    border: 0; background: none; width: 100%; font-family: inherit; cursor: pointer;
+    text-align: left; padding: 0; color: inherit;
+  }
+  .g93-sheet-value { color: var(--md-on-surface-variant, #49454F); text-align: right; }
+  .g93-sheet-ok {
+    height: 44px; padding: 0 24px; border: 0; border-radius: 22px; cursor: pointer;
+    background: var(--md-primary, #6750A4); color: var(--md-on-primary, #FFFFFF);
+    font-family: inherit; font-size: calc(15px * var(--g93-fs, 1));
+    font-variation-settings: 'wght' 500, 'ROND' 100, 'wdth' 100;
+  }
+  /* v11.58 城市卡 popup（popup_window_move_up/down/remove_city 语义层内菜单） */
+  .g93-city-card { position: relative; }
+  .g93-city-popup {
+    position: absolute; right: 8px; bottom: 8px; z-index: 4;
+    background: var(--md-surface-container-high, #ECE6F0); border-radius: 16px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.24); padding: 4px; display: flex; flex-direction: column;
+    min-width: 96px;
+  }
+  .g93-city-popup button {
+    border: 0; background: none; cursor: pointer; font-family: inherit;
+    font-size: calc(14px * var(--g93-fs, 1)); color: var(--md-on-surface, #1C1B1F);
+    padding: 10px 16px; text-align: left; border-radius: 12px; white-space: nowrap;
+  }
+  .g93-city-popup button:hover { background: var(--md-surface-container-highest, #E6E0E9); }
+  .g93-city-popup button:disabled { opacity: 0.38; cursor: default; }
+  /* v11.58 城市搜索行（city_list_item 56dp：名称 + 时刻 + 添加标） */
+  .g93-city-picker { display: flex; flex-direction: column; margin-top: 4px; }
+  .g93-city-item {
+    display: flex; align-items: center; gap: 12px; min-height: 56px;
+    border: 0; background: none; cursor: pointer; font-family: inherit; padding: 0 4px;
+    color: inherit; border-radius: 12px; text-align: left;
+  }
+  .g93-city-item:hover { background: var(--md-surface-container-high, #ECE6F0); }
+  .g93-city-item-name { flex: 1; font-size: calc(16px * var(--g93-fs, 1)); }
+  .g93-city-item-time { font-size: calc(15px * var(--g93-fs, 1)); color: var(--md-on-surface-variant, #49454F); font-variant-numeric: tabular-nums; }
+  .g93-city-item-add { color: var(--md-primary, #6750A4); font-size: calc(20px * var(--g93-fs, 1)); }
   .g93-sheet-row input, .g93-sheet-row select {
     font-family: inherit; font-size: calc(15px * var(--g93-fs, 1)); color: var(--md-on-surface, #1C1B1F);
     background: var(--md-surface-container-highest, #E6E0E9); border: 0; border-radius: 8px;
     padding: 10px 12px; text-align: right;
   }
+  /* v11.58 城市搜索输入（行内占满，左对齐；放在通用规则后避免被覆盖） */
+  .g93-sheet-row input[type="search"] { flex: 1; text-align: left; }
+  /* v11.58 sheet 动效挂接（motion-spec §六 bottom_sheet 150ms：translateY 20%→0 +
+     alpha 0→1，standard_decel [0,0,0,1]；scrim 同期淡入）——keyframes 本版前已定义 */
+  #sheetPanel.g93-sheet-up { animation: g93-sheet-up 150ms var(--md-easing-standard-decelerate, cubic-bezier(0, 0, 0, 1)) both; }
+  #sheetMask.g93-scrim-in { animation: g93-scrim-in 150ms linear both; }
   .g93-sheet-blocktitle { margin: 12px 0 4px; font-size: calc(13px * var(--g93-fs, 1)); color: var(--md-on-surface-variant, #49454F); }
   .g93-days { display: flex; gap: 4px; flex-wrap: wrap; }
   .g93-day {
@@ -322,7 +418,7 @@
   }
 
   /* ---------- 开关：引擎单一真源（css/md3-theme.css + js/m3-controls.js） ----------
-   * v11.57 修复「开关小球乱飞」根因一：本应用曾自写 .md3-switch 局部几何
+   * v11.58 修复「开关小球乱飞」根因一：本应用曾自写 .md3-switch 局部几何
    * （top:8px/left:8px/16px 球 + checked left:28px）与引擎坐标系
    * （left:-2px/top:50% + JS 弹簧 transform translate）叠加，同一只球被两套
    * 坐标系各写一半 → 位置互搏乱飞。局部几何删除，全局引擎单一真源接管；
@@ -330,7 +426,7 @@
 
   /* ---------- 顶栏溢出菜单（Toolbar overflow：menu_item_* zh 逐字） ----------
    * 9.3 主壳 AppBarLayout>Toolbar 带 overflow 菜单（menu_item_help 设置等
-   * zh-strings.tsv 逐字），v11.57 半成品缺失 = “设置图标飞到哪里去了”实锚。 */
+   * zh-strings.tsv 逐字），v11.58 半成品缺失 = “设置图标飞到哪里去了”实锚。 */
   #g93MenuBtn { margin-left: auto; margin-right: 8px; font-size: calc(18px * var(--g93-fs, 1)); letter-spacing: 2px; }
   #g93Menu {
     position: absolute; right: 8px; top: 56px; min-width: 180px;
@@ -346,7 +442,7 @@
   }
   #g93Menu button:hover { background: var(--md-surface-container-highest, #E6E0E9); }
 
-  /* ---------- 设置页（v11.57 · AOSP SettingsActivity 语义全屏页） ----------
+  /* ---------- 设置页（v11.58 · AOSP SettingsActivity 语义全屏页） ----------
    * 层序：app(0) < menu(30) < 设置页(35) < sheet(40) < 响铃层(60) ——
    * 设置页内嵌 ListPreference/RingtonePicker 复用 sheet（z40 压住本页，Android
    * ListPreference/PreferenceDialogFragmentCompat 弹窗语义同构）。 */
@@ -428,7 +524,7 @@
     #worldPage .g93-city-card { margin-right: 0; }
   }
   @media (orientation: landscape) and (min-width: 600px) {
-    /* v11.57 横屏重排（修复两个实锚 bug）：
+    /* v11.58 横屏重排（修复两个实锚 bug）：
      * ①「标题偏移右上角」根因 = 旧 row-reverse 把 header 排到最右列 → 标题贴右上；
      *   改 grid：header 恰在右列顶部横贯（AppBar 顶部语义），rail 独占左列全高
      *   （gastown_nav_bar_vertical NavigationRailView 约束 start/start·top/bottom 逐字）。
@@ -565,7 +661,7 @@
       bottom 为 nav-h+24px 属 Web 布局适配。
    ④ g93-ring-pop / card translateY / menu scale 无 arsc 对应，属 Web 近似，已标注。 */
 
-  /* ---------- 响铃执行层（v11.57 · AlarmActivity 全屏告警） ----------
+  /* ---------- 响铃执行层（v11.58 · AlarmActivity 全屏告警） ----------
    * 深底取 clock93.js bgColor #18181B（Gastown 冷启动深底同源）；文案 zh-strings.tsv 逐字
    * （alarm_alert_snooze_text「延后」/ alarm_alert_dismiss_text「停止」）；按钮胶囊 24px 全圆角。 */
   #g93RingLayer {
@@ -616,6 +712,10 @@
     <section class="g93-page" data-page="Timer" id="timerPage" aria-label="计时器">
       <div id="timerSetup">
         <div id="timerDisplay"></div>
+        <!-- v11.58 计时器名称（timer_label_view：timer_label_setting_title） -->
+        <div class="g93-sheet-row" id="timerNameRow" hidden>
+          <input type="text" id="timerName" maxlength="32" aria-label="计时器名称">
+        </div>
         <div id="timerKeypad" role="group" aria-label="计时器键盘"></div>
         <div id="timerPresets" aria-label="预设时长"></div>
         <button type="button" id="timerStart" aria-label="开始">开始</button>
@@ -637,21 +737,45 @@
       <div id="lapListWrap" hidden><ol id="lapList"></ol></div>
     </section>
     <section class="g93-page" data-page="Bedtime" id="bedPage" aria-label="就寝时间">
-      <div class="g93-bed-card">
-        <div class="g93-bed-title">时间表</div>
-        <div class="g93-bed-row">
-          <div><div class="when">就寝</div><div id="bedTime" class="val g93-time is-city">22:30</div></div>
-          <button type="button" class="g93-icon-btn" id="bedEdit" aria-label="调整就寝时间">✎</button>
+      <!-- v11.58 引导态（bedtime_onboarding_intro：title/description/开始使用，zh 逐字） -->
+      <div id="bedOnboarding" class="g93-bed-intro" hidden>
+        <div class="g93-bed-intro-graphic" aria-hidden="true">
+          <svg viewBox="0 0 48 48"><path fill="currentColor" d="M31,28a10,10 0 0,1 -10,-10a10,10 0 0,1 0.7,-3.6A11,11 0 1,0 34.9,29.3A10,10 0 0,1 31,28Z"/></svg>
         </div>
-        <div class="g93-bed-row">
-          <div><div class="when">起床</div><div id="wakeTime" class="val g93-time is-city">07:00</div></div>
-          <label class="md3-switch"><input type="checkbox" id="bedSwitch"><span class="slider"><span class="thumb"></span></span></label>
-        </div>
-        <div id="bedDuration" class="g93-bed-duration"></div>
+        <h3 class="g93-bed-intro-title">设置规律的就寝时间，改善睡眠质量</h3>
+        <p class="g93-bed-intro-desc">选择规律的就寝时间、放下设备并聆听舒缓的音效</p>
+        <button type="button" id="bedIntroStart" class="g93-bed-intro-btn">开始使用</button>
       </div>
-      <div class="g93-bed-card">
-        <div class="g93-bed-title">近期就寝时间的活动</div>
-        <div class="g93-bed-activity">您的就寝时间活动数据将于明天显示在此处</div>
+      <div id="bedMainCards" hidden>
+        <div class="g93-bed-card">
+          <div class="g93-bed-title">时间表</div>
+          <div class="g93-bed-row">
+            <div><div class="when">就寝</div><div id="bedTime" class="val g93-time is-city">22:30</div></div>
+            <button type="button" class="g93-icon-btn" id="bedEdit" aria-label="调整就寝时间">✎</button>
+          </div>
+          <div class="g93-bed-row">
+            <div><div class="when">起床时间</div><div id="wakeTime" class="val g93-time is-city">07:00</div></div>
+            <label class="md3-switch"><input type="checkbox" id="bedSwitch"><span class="slider"><span class="thumb"></span></span></label>
+          </div>
+          <div id="bedDuration" class="g93-bed-duration"></div>
+          <div id="bedSummary" class="g93-bed-summary"></div>
+          <div id="bedDays" class="g93-bed-days"></div>
+        </div>
+        <div class="g93-bed-card">
+          <div class="g93-bed-title">近期就寝时间的活动</div>
+          <div class="g93-bed-activity">您的就寝时间活动数据将于明天显示在此处</div>
+        </div>
+        <!-- v11.58 助眠音效卡（bedtime_card_title_sleep_sounds；三声场 + 时长 + 播放/暂停） -->
+        <div class="g93-bed-card">
+          <div class="g93-bed-title">助眠音效</div>
+          <button type="button" class="g93-sheet-row g93-bed-sound-row" id="bedSoundRow" aria-label="选择助眠音效">
+            <span>声场</span><span class="g93-sheet-value" id="bedSoundName">未选择</span>
+          </button>
+          <button type="button" class="g93-sheet-row g93-bed-sound-row" id="bedSoundLenRow" aria-label="选择音效时长">
+            <span>时长</span><span class="g93-sheet-value" id="bedSoundLen"></span>
+          </button>
+          <button type="button" class="g93-bed-sound-play" id="bedSoundPlay" aria-label="播放助眠音效" disabled>播放</button>
+        </div>
       </div>
     </section>
     <button type="button" id="g93Fab" aria-label="添加闹钟">
@@ -705,7 +829,7 @@
       <span class="g93-nav-label">就寝时间</span>
     </button>
   </nav>
-  <!-- v11.57 设置页：⋮ 菜单「设置」入口（menu_item_settings zh 逐字）→ SettingsActivity 语义全屏页。
+  <!-- v11.58 设置页：⋮ 菜单「设置」入口（menu_item_settings zh 逐字）→ SettingsActivity 语义全屏页。
        层序 35：压顶栏/导航（30）而被 sheet(40)/响铃层(60) 压 —— 内嵌选择弹窗复用 sheet 真源。 -->
   <section id="g93Settings" hidden aria-label="设置">
     <header class="g93-set-topbar">
@@ -718,13 +842,15 @@
     <div id="sheetPanel" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
       <h2 id="sheetTitle"></h2>
       <div id="sheetBody"></div>
+      <!-- v11.58 自定义按钮行（alarm_detail_dialog_fragment 底部 删除/保存；bedtime 确定走 sheetActions） -->
+      <div class="g93-sheet-actions" id="sheetCustomActions" hidden></div>
       <div class="g93-sheet-actions" id="sheetActions">
         <button type="button" id="sheetCancel">取消</button>
         <button type="button" id="sheetOk" class="primary">确定</button>
       </div>
     </div>
   </div>
-  <!-- v11.57 响铃执行层：AlarmActivity 全屏告警（文案 zh-strings.tsv 逐字：延后/停止） -->
+  <!-- v11.58 响铃执行层：AlarmActivity 全屏告警（文案 zh-strings.tsv 逐字：延后/停止） -->
   <section id="g93RingLayer" hidden aria-label="闹钟响铃" role="alertdialog" aria-modal="true">
     <div id="g93RingTime" class="g93-time">00:00</div>
     <div id="g93RingLabel"></div>
@@ -736,7 +862,7 @@
   </section>
 </div>
 <script type="module">
-  // v11.57 #330：五轴自由调节 → 主钟 time 域运行时覆盖（用户裁决：调节对象 = 锁屏
+  // v11.58 #330：五轴自由调节 → 主钟 time 域运行时覆盖（用户裁决：调节对象 = 锁屏
   // 大时钟 + 时钟应用主钟；city/paused/multi/setup 四域保留 AOSP 预设差异化语义）。
   // 真源 clock-axes.js（CLOCK_AXES_KEY 单一真源 + changed 事件跨页同步——与锁屏同源）
   import { loadClockAxes, CLOCK_AXES_CHANGED_EVENT, axesToCssString, axesFromStorageEvent } from '../../js/aosp/clock-axes.js';

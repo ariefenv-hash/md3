@@ -111,7 +111,7 @@ describe('v9.26 · E. 消费端接线（lock-screen.js + lock-screen.css）', ()
     expect(t).toContain("import { FontVariationUtils } from './aosp/font-variation-utils.js'");
     // v9.27 #186 二期：单实例 → 每视图独立实例（WeakMap 按元素缓存，AOSP TextAnimator
     // 同构；单实例消费双容器时第二容器因「同值重入零变化」拿不到注入——R50 实测复现）
-    expect(t).toContain('let clockVariationInstances = new WeakMap()'); // v11.57：轴变更整体换新实例族（let 替换引用等效清空防抖态）
+    expect(t).toContain('let clockVariationInstances = new WeakMap()'); // v11.58：轴变更整体换新实例族（let 替换引用等效清空防抖态）
     expect(t).toContain('inst = new FontVariationUtils()');
     expect(t).toContain('LOCK_CLOCK_VARIATION = { weight: 300, width: 100, opticalSize: 96 }');
     expect(t).toContain('timeEl.style.fontVariationSettings = s');
@@ -133,9 +133,9 @@ describe('v9.26 · E. 消费端接线（lock-screen.js + lock-screen.css）', ()
 describe('v9.26 · F. 版本真源', () => {
   test('F1 package.json 9.26.0（v9.26.0 → v9.26.0 滚动）', () => {
     const pkg = JSON.parse(src('package.json'));
-    expect(pkg.version).toBe('11.57.0');
+    expect(pkg.version).toBe('11.58.0');
   });
   test('F2 新增测试文件名版本对齐', () => {
-    expect(src('tests/font-variation.test.js')).toContain('v11.57');
+    expect(src('tests/font-variation.test.js')).toContain('v11.58');
   });
 });

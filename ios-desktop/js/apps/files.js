@@ -1208,7 +1208,7 @@ export default {
                       if (!blob) { snack('读取失败'); return; }
                       var fr = new FileReader();
                       fr.onload = function() {
-                        // v11.57 假转发摘除：noti 字段随 deliveryNotification 退役
+                        // v11.58 假转发摘除：noti 字段随 deliveryNotification 退役
                         emit('photo/captured', { id: 'fs' + Date.now(), type: 'image', src: String(fr.result), name: baseName(path) });
                         snack('已发送到相册');
                       };

@@ -275,7 +275,7 @@
       window.__system.share({ title: m.title || '便签分享', text, name: (m.title || '便签') + '.txt' });
       return;
     }
-    // v11.57 假转发摘除：payload 不再携带 noti（后台送达代发横幅车道全量退役，
+    // v11.58 假转发摘除：payload 不再携带 noti（后台送达代发横幅车道全量退役，
     // app-bus deliveryNotification 已删）；本应用内 toast 保留为即时直接反馈
     const payload = { title: m.title, text: m.content };
     if (window.__system) window.__system.emit('share/memo', payload, 'msg');

@@ -156,9 +156,8 @@ const timerFlip = await page.evaluate(() => new Promise((res) => {
   w.__clock93.selectTab('Timer', { silent: true });
   w.__clock93.keypad('5'); // digitsToSeconds('5') = 5 秒
   w.__clock93.startTimer();
-  // 9.3 语义：startTimer 建 RESET 态卡片，由卡片启动钮点火（Timer.java 五态）
-  const toggle = d.querySelector('.g93-timer-card [data-timer-toggle]');
-  if (toggle) toggle.click();
+  // v11.58 语义重锚：startTimer = TimerModel start（RESET → RUNNING 直接点火，真机 START
+  // 按钮即倒计时；旧版 push RESET 卡需手动 toggle 点火已翻面——倒计时根本不走的 bug 修复）
   const t0 = Date.now();
   const poll = () => {
     const card = d.querySelector('.g93-timer-card');

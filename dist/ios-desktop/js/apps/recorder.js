@@ -644,7 +644,7 @@ import{ICONS as e}from"../icons.js";import"../app-icons.js";import{requestPermis
                 var entry = null;
                 try { entry = V().stat && V().stat(path); } catch (err) {}
                 var dur = entry && entry.meta && entry.meta.duration ? ' \xB7 ' + fmtSec(entry.meta.duration) : '';
-                // v11.57 \u5047\u8F6C\u53D1\u6458\u9664\uFF1Anoti \u5B57\u6BB5\u968F app-bus deliveryNotification \u9000\u5F79
+                // v11.58 \u5047\u8F6C\u53D1\u6458\u9664\uFF1Anoti \u5B57\u6BB5\u968F app-bus deliveryNotification \u9000\u5F79
                 emit('files/share', {
                   name: baseName(path),
                   text: '\uFF08\u8BED\u97F3\u5F55\u97F3\uFF09' + baseName(path) + dur,

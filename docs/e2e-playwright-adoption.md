@@ -262,3 +262,11 @@ CI 面由直跑通道+定时 sweep run 覆盖同面。**复评触发条件**（�
 | `e2e-v1157-back-font.mjs` | A | 头注实读「v11.57 返回门闸 + 字体大小真实浏览器核验」：设置页字体大小行（时钟区段首行/值标准）→ 选择单四档（小/标准/大/特大 + ListPreference 隐藏按钮）→ 档位切换三面一致（行值/设置面/存档）+ --g93-fs 变量 + 主钟 computed font-size 逐档实测（56→61.6→72.8→47.6→56）→ PB_STATE 自报（boot 初报 false / 设置页开 true / 关 false）→ PB_TRIGGER_BACK 消费（设置页收/应用不关）→ 宿主 nav-bar 真实返回键 .nvb-back 路由（sysBack getActivePBTarget 分支）→ PB_GESTURE end+commit 消费（弹层关）→ Escape 链不回归；退出码 0/1；自建 http 静态服（源码档）；未接 npm scripts / workflows CI 直跑通道 → 会话级按需取证（同 e2e-clock93-ring/settings 形态） | **A→B** |
 
 清单随树再生：**total 221→222（新增 1 件）/ 再生实测 A=4 不变 / B=217→218 / C=0 规则性不变**（F2 锚按 total 222 / A 4 / B 218 演进并保留防裸改断言；评审批纠偏 A→B 与 ring/settings 批同律，真常青注册表待升格批统一收口）。生成件 `docs/audits/e2e-inventory.json` 已随树再生入库。
+
+### §7.3 新脚本入库评审批（2026-11-29 · v11.58 时钟全功能落地卷）
+
+| 脚本 | 机械档 | 实读依据 | 裁决 |
+| --- | --- | --- | --- |
+| `e2e-clock93-v1158.mjs` | A | 头注实读「v11.58 全功能落地真实浏览器核验」：闹钟编辑 sheet 9.3 化（大钟头/修改钮/音效行/振动开关/底部 删除+保存 + sheet 动效类挂接 + 返回门闸 canBack）→ per-alarm 铃声（默认位+静音位+池 8 行 → 静音+振动 → 卡片底行 仅振动/静音 面态）→ per-alarm 响铃消费（静音闹钟响铃层在场/响铃层不在返回链/停止收面）→ 计时器名称行 + 到期停止（timer_stop → RESET）→ Bedtime 首访引导卡 zh 逐字 → 开始使用翻面 → 摘要行 wakeup_alarm_time_and_sleep_duration → 编辑弹层（周选择器 7 枚/提醒通知子弹层/起床行）→ 助眠音效三声场 + 时长 → 城市搜索 sheet（placeholder 逐字/过滤/点行即添加/插入位=偏移序）→ popup 上移下移双向/移除；退出码 0/1；自建 http 静态服（源码档）；未接 npm scripts / workflows CI 直跑通道 → 会话级按需取证（同 e2e-clock93-ring/settings 形态） | **A→B** |
+
+清单随树再生：**total 222→223（新增 1 件）/ 再生实测 A=4→5（本脚本机械档 A：文件名 v1158 在中部不入 vNNN- 前缀规则，与 ring/settings 同律）/ B=218 不变 / C=0 规则性不变**（F2 锚按 total 223 / A 5 / B 218 演进并保留防裸改断言；评审批裁决 A→B 记档，真常青注册表待升格批统一收口）。生成件 `docs/audits/e2e-inventory.json` 已随树再生入库。

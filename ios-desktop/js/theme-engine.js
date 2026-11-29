@@ -18,7 +18,7 @@ import { pushSubPage } from './page-stack.js';
 // 写路径走 window.__lockClockFaces 钩子零 import 解耦——theme-engine↔lock-screen
 // 已有 video-wallpaper 运行时环，新增静态边有环化风险，事件总线同 v9.77 惯例）
 import { CLOCK_FACES, CLOCK_FONT_SOURCES, LOCK_CLOCK_FACE_KEY, CLOCK_FONT_KEY, buildFaceHTML } from './aosp/clock-faces.js';
-import { CLOCK_AXIS_RANGES, CLOCK_AXIS_ORDER, CLOCK_AXES_DEFAULT, CLOCK_AXES_PRESETS, loadClockAxes, saveClockAxes, axesToCssString, CLOCK_AXES_CHANGED_EVENT, axesFromStorageEvent } from './aosp/clock-axes.js'; // v11.57 #330：五轴自由调节面板（deskclock 9.3 真值预设档）
+import { CLOCK_AXIS_RANGES, CLOCK_AXIS_ORDER, CLOCK_AXES_DEFAULT, CLOCK_AXES_PRESETS, loadClockAxes, saveClockAxes, axesToCssString, CLOCK_AXES_CHANGED_EVENT, axesFromStorageEvent } from './aosp/clock-axes.js'; // v11.58 #330：五轴自由调节面板（deskclock 9.3 真值预设档）
 // v11.50 #101：AI 生成表盘面板（参数化生成核 + 逐维度锁定/重掷——纯叶子零环）
 import { watchfaceGenStore, GEN_DIMENSIONS, dimensionValueLabel } from './aosp/watchface-generator.js';
 import { ensureClockFontLoaded } from './clock-font-loader.js';
@@ -1725,7 +1725,7 @@ export function initWallpaperPage(container) {
   }
 
 
-  // ==================== v11.57 #330：五轴自由调节面板（超越源码交付） ====================
+  // ==================== v11.58 #330：五轴自由调节面板（超越源码交付） ====================
   // deskclock 9.3 只对每级 typescale 预设一版轴参数（style-bag 72 条全录
   // docs/reference/deskclock-9.3/）——md3 超越点：五轴（ROND/opsz/slnt/wdth/wght）
   // 用户自由调节，锁屏大时钟 + 时钟应用主钟全局同步（clock-axes.js 单一真源）。

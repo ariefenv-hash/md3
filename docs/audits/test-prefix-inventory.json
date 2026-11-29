@@ -8,15 +8,15 @@
     "retirable-candidate": "退役候选：仅由 review 复核产生（人工确认），机器永不全自动判退役"
   },
   "counts": {
-    "total": 338,
-    "evergreen": 310,
+    "total": 339,
+    "evergreen": 311,
     "snapshot": 28,
     "review": 0,
     "retirable-candidate": 0,
-    "unversioned": 304
+    "unversioned": 305
   },
   "version_prefix_distribution": {
-    "(none)": 304,
+    "(none)": 305,
     "v1": 1,
     "v1037": 1,
     "v1153": 1,
@@ -1350,6 +1350,24 @@
         "missing": [
           "../js/m3-controls.js"
         ]
+      },
+      "note": "非版本前缀，已合常青命名范式"
+    },
+    {
+      "file": "clock93-v1158.test.js",
+      "version": null,
+      "stem": "clock93-v1158",
+      "tier": "evergreen",
+      "confidence": "high",
+      "evidence": {
+        "living_assets": [
+          "ios-desktop/apps/clock-app/clock93-core.mjs",
+          "ios-desktop/apps/clock-app/app.mjs",
+          "ios-desktop/apps/clock-app/index.html",
+          "docs/reference/deskclock/gastown93/zh-strings.tsv"
+        ],
+        "cores": [],
+        "missing": []
       },
       "note": "非版本前缀，已合常青命名范式"
     },

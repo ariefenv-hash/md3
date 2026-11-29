@@ -152,7 +152,7 @@ describe('9.3 逻辑核 · 纯函数（AOSP 模型逐字）', () => {
     expect(C.keypadReducer(s, '00').digits).toBe('345600');
     expect(C.keypadReducer(s, 'x').digits).toBe('123456');
     expect(C.keypadReducer(s, 'clear').digits).toBe('000000');
-    // AOSP 允许 90 分钟输入（v11.57 的 m/s 钳 59 已废弃）
+    // AOSP 允许 90 分钟输入（v11.58 的 m/s 钳 59 已废弃）
     expect(C.digitsToSeconds('009000')).toBe(5400);
     expect(C.digitsToSeconds('000061')).toBe(61);
     expect(C.timerColumns('123456')).toEqual([
@@ -180,7 +180,7 @@ describe('9.3 逻辑核 · 纯函数（AOSP 模型逐字）', () => {
     expect(C.formatLap(2300)).toBe('00:02');
   });
 
-  it('就寝：跨零点时长（v11.57 假活动条已废弃）+ tab 键盘循环', () => {
+  it('就寝：跨零点时长（v11.58 假活动条已废弃）+ tab 键盘循环', () => {
     expect(C.bedtimeDurationMinutes(22, 30, 7, 0)).toBe(510);
     expect(C.bedtimeDurationMinutes(7, 0, 7, 0)).toBe(0);
     expect(C.nextTab('Alarm', 1)).toBe('World');
@@ -299,7 +299,7 @@ describe('9.3 主壳 · 规格逐字锚', () => {
     expect(h).toContain('href="../../css/md3-theme.css"');
     expect(h).toContain('class="md3-switch"');
     expect(h).toContain('class="slider"><span class="thumb"');
-    expect(app).toContain("initM3Switch, createM3Slider } from '../../js/m3-controls.js'"); // v11.57 同源引擎 + 竖柄滑杆
+    expect(app).toContain("initM3Switch, createM3Slider } from '../../js/m3-controls.js'"); // v11.58 同源引擎 + 竖柄滑杆
     expect(app).toContain("querySelectorAll('.md3-switch').forEach(initM3Switch)");
     expect(app).toContain('data-toggle=');
     // A17 组件本体的逐值锚
@@ -325,7 +325,7 @@ describe('9.3 时钟 · 桌面注册', () => {
     expect(d).toContain("id: 'clock93'");
     expect(d).toContain("iframeAppContent('apps/clock-app/index.html')");
     expect(read('ios-desktop/js/apps-data.js')).toContain("import clock93 from './apps/clock93.js'");
-    expect(read('ios-desktop/js/apps-data.js')).toContain('clock93, // v11.57 #330');
+    expect(read('ios-desktop/js/apps-data.js')).toContain('clock93, // v11.58 #330');
     expect(read('ios-desktop/js/app-icons.js')).toContain("APP_ICONS['clock93']");
     expect(d).not.toContain('clock_app');
   });

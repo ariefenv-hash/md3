@@ -1,4 +1,4 @@
-// ==================== clock-axes.js — 时钟可变字体五轴调节（v11.57 · #330 超越源码交付） ====================
+// ==================== clock-axes.js — 时钟可变字体五轴调节（v11.58 · #330 超越源码交付） ====================
 /**
  * 单一实现线：五轴状态域（ROND/opsz/slnt/wdth/wght）+ 预设档真值 + 跨页同步。
  *
@@ -111,7 +111,7 @@ export function loadClockAxes() {
 }
 
 /** 轴参数落盘 + 广播（单一真源写入口）。
- *  同步双通道（v11.57 架构注）：同文档走 CustomEvent（lock-screen 主文档即时跟随）；
+ *  同步双通道（v11.58 架构注）：同文档走 CustomEvent（lock-screen 主文档即时跟随）；
  *  跨 iframe（settings/clock-app 各自独立文档）走原生 storage 事件——同源 iframe
  *  对 localStorage 写入自动收到 storage（不含写入者自身），消费方按 axesFromStorageEvent 过滤。 */
 export function saveClockAxes(partial) {

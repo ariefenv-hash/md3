@@ -64,7 +64,7 @@ describe('v169 app-bus.js：broadcastSystem + 生命周期 relay 三相', () => 
     const seg = BUS.slice(BUS.indexOf('export function broadcastSystem'), BUS.indexOf('export function onBusEvent'));
     expect(seg).not.toContain('deliveryNotification');
     expect(seg).not.toContain('addSystemNotification');
-    // v11.57 假转发摘除演进重锚：deliveryNotification 全量退役后，静默性升格为全文件级
+    // v11.58 假转发摘除演进重锚：deliveryNotification 全量退役后，静默性升格为全文件级
     // ——负向锚走调用点级（词面在注释中合法保留退役史记录，不算实现残留）
     expect(BUS).not.toMatch(/deliveryNotification\s*\(/);
     expect(BUS).not.toMatch(/addSystemNotification\s*\(/);
@@ -97,9 +97,9 @@ describe('v169 源事件面：page-stack closed + bg-freeze paused/resumed 保�
     expect(FREEZE).toContain("new CustomEvent('app-resume', { detail: { appId } })");
   });
 
-  it('既有投递语义零触碰：BUS_EMIT 路由 / 后台送达静默（v11.57 假转发摘除）/ flushPendingForIframe', () => {
+  it('既有投递语义零触碰：BUS_EMIT 路由 / 后台送达静默（v11.58 假转发摘除）/ flushPendingForIframe', () => {
     expect(BUS).toContain("if (!d || d.type !== 'BUS_EMIT' || !d.event) return;");
-    // v11.57 假转发摘除重锚：deliveryNotification 退役（旧锚「应用间消息横幅保持」随车道删除）
+    // v11.58 假转发摘除重锚：deliveryNotification 退役（旧锚「应用间消息横幅保持」随车道删除）
     expect(BUS).not.toContain('function deliveryNotification(');
     // 未送达排队补投语义保持；后台送达分支不再调用通知
     expect(BUS).toContain('export function flushPendingForIframe');

@@ -58,9 +58,9 @@ describe('v8.19 · #41 图标拖拽与页面滚动解耦', () => {
     expect(fn).not.toContain('= 48;'); // 旧边缘区退役
   });
 
-  test('lift 动画体系在位（放大 + 深层投影，v7.84 → v11.57 白 rim 剔除）：拖起跟手仍 1:1', () => {
+  test('lift 动画体系在位（放大 + 深层投影，v7.84 → v11.58 白 rim 剔除）：拖起跟手仍 1:1', () => {
     const css = src('ios-desktop/css/desktop.css');
-    // v11.57 拟物高光剔除：外圈白色 drop-shadow（0 0 16px rgba(255,255,255,.15)）与
+    // v11.58 拟物高光剔除：外圈白色 drop-shadow（0 0 16px rgba(255,255,255,.15)）与
     // 1px 白 rim（0 0 0 1px rgba(255,255,255,.25)）退役；浮起语义 = 黑投影 + JS 放大，不变。
     expect(css).toMatch(/\.app-icon\.dragging-active,[^]*?filter: drop-shadow\(0 20px 30px rgba\(0, 0, 0, 0\.55\)\);/s);
     expect(css).not.toContain('drop-shadow(0 0 16px rgba(255, 255, 255, 0.15))');

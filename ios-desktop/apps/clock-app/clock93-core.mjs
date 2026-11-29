@@ -1,6 +1,6 @@
 // ==================== clock93-core.mjs — Google Clock 9.3「Gastown」逻辑核（按源码从零重写） ====================
 //
-// v11.57 #330 返工：v11.57 的自创逻辑全部废弃，本文件逐条对齐反编译源码：
+// v11.58 #330 返工：v11.58 的自创逻辑全部废弃，本文件逐条对齐反编译源码：
 //   · 逻辑真源 = docs/reference/deskclock/*.java（AOSP DeskClock 模型，Google Clock 同源逻辑层）
 //     —— Timer.java 五态 / StopwatchModel.java 98 圈 / Weekdays.java 位掩码 / SettingsDAO.java snooze
 //     —— City.java 比较器（按当前 UTC 偏移（DST 实时）→ 名称）
@@ -61,7 +61,7 @@ export const PRESET_MINUTES = GASTOWN93_SPEC.presetMinutes;
 
 /** 闹钟延后时长可选值（settings.xml snooze_duration_values 逐值 = 1..30 每分钟；缺省 10
  *  = SettingsDAO.java L352 getString(KEY_ALARM_SNOOZE, "10")；zh-rCN arrays
- *  snooze_duration_entries「1 分钟…30 分钟」逐字。v11.57 的「5..30 步进 5」与源码不符，本版翻面） */
+ *  snooze_duration_entries「1 分钟…30 分钟」逐字。v11.58 的「5..30 步进 5」与源码不符，本版翻面） */
 export const SNOOZE_CHOICES = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30];
 
 // ---------------------------------------------------------------- 星期（Weekdays.java）
@@ -115,7 +115,7 @@ export function formatDurationZh(mins) {
 // ---------------------------------------------------------------- 世界时钟（City.java 语义）
 /**
  * 城市时区偏移（分钟）——真实 IANA 时区 + DST 实时计算（City.java:
- * TimeZone.getOffset(now) 语义；v11.57 写死固定偏移已废弃）。
+ * TimeZone.getOffset(now) 语义；v11.58 写死固定偏移已废弃）。
  * Intl.DateTimeFormat timeZoneName='longOffset' → "GMT+09:00"。
  */
 export function cityOffsetMinutes(tzId, nowMs) {
@@ -190,8 +190,14 @@ export function worldOffsetText(tzId, nowMs, localOffsetMin) {
 }
 
 // ---------------------------------------------------------------- 闹钟（Alarm.java / Weekdays.java）
-/** 建闹钟（位掩码 days；label；snooze 分钟缺省 10 —— SettingsDAO 缺省） */
-export function makeAlarm({ id, h, m, days = 0, label = '', enabled = true, snoozeMinutes = GASTOWN93_SPEC.defaultSnoozeMinutes }) {
+/**
+ * 建闹钟（位掩码 days；label；snooze 分钟缺省 10 —— SettingsDAO 缺省）。
+ * v11.58 per-alarm 字段（alarm_detail_dialog_fragment 语义）：
+ *   ringtone —— 本闹钟铃声（'' = 跟随全局默认 KEY_DEFAULT_ALARM_RINGTONE_URI 链；
+ *               静音位 RINGTONE_SILENT 共用池 id）；消费面 resolveAlarmRingtone。
+ *   vibrate  —— 本闹钟振动（AlarmActivity 振动链；AOSP Alarm.vibrate 缺省 false，标注同源缺省）。
+ */
+export function makeAlarm({ id, h, m, days = 0, label = '', enabled = true, snoozeMinutes = GASTOWN93_SPEC.defaultSnoozeMinutes, ringtone = '', vibrate = false }) {
   return {
     id: String(id),
     h: ((Math.trunc(h) % 24) + 24) % 24,
@@ -200,7 +206,28 @@ export function makeAlarm({ id, h, m, days = 0, label = '', enabled = true, snoo
     label: String(label || ''),
     enabled: !!enabled,
     snoozeMinutes: SNOOZE_CHOICES.includes(snoozeMinutes) ? snoozeMinutes : 10,
+    ringtone: typeof ringtone === 'string' ? ringtone : '',
+    vibrate: !!vibrate,
   };
+}
+
+/**
+ * 本闹钟铃声实态（AlarmActivity/Klaxon 消费链）：per-alarm 优先，空值回落全局默认
+ * （DefaultRingtonePreference 语义）；缺位回落池首位与 v11.58 消费面同构。
+ */
+export function resolveAlarmRingtone(alarm, settings = {}) {
+  if (alarm && typeof alarm.ringtone === 'string' && alarm.ringtone) return alarm.ringtone;
+  return (settings && settings.alarmRingtone) || 'oxygen';
+}
+
+/**
+ * 闹钟卡底行说明（alarm_card_silent/vibrate zh 逐字；FlexboxLayout 底行语义）：
+ *   铃声实态 = 静音且振动开 → 仅振动；静音且振动关 → 静音；其余 → ''（真机不显示）。
+ */
+export function alarmCardNote(alarm, settings = {}) {
+  if (!alarm) return '';
+  if (resolveAlarmRingtone(alarm, settings) !== RINGTONE_SILENT) return '';
+  return alarm.vibrate ? ALARM_STRINGS.cardVibrate : ALARM_STRINGS.cardSilent;
 }
 
 /**
@@ -396,6 +423,88 @@ export function bedtimeDurationMinutes(bedH, bedM, wakeH, wakeM) {
   return (wake - bed + 1440) % 1440;
 }
 
+/**
+ * v11.58 就寝页全功能（bedtime_dialog_fragment_template + 卡群真值）：
+ *   days       —— 重复日位掩码（bedtime_dialog 含 weekdays_selector；缺省全选 = 每天沿用闹钟表单缺省语义，推断标注）
+ *   reminderMin —— 就寝前提醒（bedtime_reminder_entries 逐值 15/30/45min/1h/Off；缺省 Off 标注推断）
+ *   soundId    —— 助眠音效（sleep_sound_title_contemplation/deep_space/waves 三声场；'' = 未选）
+ *   soundMin   —— 音效时长（sleep_sound_length_entries 逐值 10/20/30/40/50min/1h；缺省第二位标注推断）
+ *   onboarded  —— 引导态翻面（bedtime_onboarding_intro：首访引导卡 → 开始使用）
+ */
+export function makeBed(p = {}) {
+  return {
+    bedH: 22, bedM: 30, wakeH: 7, wakeM: 0, enabled: true,
+    days: 0x7f, reminderMin: 0, soundId: '', soundMin: 20, onboarded: false,
+    ...p,
+  };
+}
+
+/** 就寝提醒可选值（bedtime_reminder_entries 逐值 = [15,30,45,60,0]；0=Off 末位） */
+export const BEDTIME_REMINDER_CHOICES = Object.freeze([15, 30, 45, 60, 0]);
+/** 提醒条目文案（分钟态 zh 惯例「N 分钟」；1h「1 小时」；Off「关闭」——zh-strings 无逐值行，回落 AOSP zh-rCN 惯例） */
+export function bedtimeReminderLabel(min) {
+  if (!min || min <= 0) return '关闭';
+  if (min === 60) return '1 小时';
+  return `${min} 分钟`;
+}
+
+/** 助眠音效声场（sleep_sound_title_* zh 逐字；音色 = WebAudio 合成自创，无 APK 资产取证） */
+export const SLEEP_SOUND_CHOICES = Object.freeze([
+  { id: 'contemplation', name: '沉思' },
+  { id: 'deep_space', name: '深邃的太空' },
+  { id: 'waves', name: '海浪' },
+]);
+/** 音效时长可选值（sleep_sound_length_entries 逐值 = [10,20,30,40,50,60] 分钟） */
+export const SLEEP_SOUND_LENGTH_CHOICES = Object.freeze([10, 20, 30, 40, 50, 60]);
+/** 音效时长条目（60 → 1 小时；zh 惯例回落标注同提醒行） */
+export function sleepSoundLengthLabel(min) {
+  return min === 60 ? '1 小时' : `${min} 分钟`;
+}
+
+/** 就寝页 zh 文案（zh-strings.tsv 逐字；缺项 AOSP zh-rCN 惯例回落标注） */
+export const BEDTIME_STRINGS = Object.freeze({
+  title: '就寝时间',                       // menu_bedtime 0x7f14037f
+  cardSchedule: '时间表',                  // bedtime_card_title_schedule 0x7f140209
+  cardActivity: '近期就寝时间的活动',        // bedtime_card_title_activity_sleep 0x7f140205
+  cardSounds: '助眠音效',                  // bedtime_card_title_sleep_sounds 0x7f14020a
+  wakeLabel: '起床时间',                   // bedtime_wake 0x7f140225
+  introTitle: '设置规律的就寝时间，改善睡眠质量',  // bedtime_onboarding_intro_title 0x7f14021d
+  introDesc: '选择规律的就寝时间、放下设备并聆听舒缓的音效', // bedtime_onboarding_intro_description 0x7f14021c
+  introButton: '开始使用',                 // bedtime_onboarding_intro_button 0x7f14021b
+  reminderLabel: '提醒通知',               // bedtime_reminder_label 0x7f140222
+  soundPlaying: '正在播放助眠音效',          // sleep_sound_playing 0x7f14051f
+  soundPaused: '已暂停播放助眠音效',        // sleep_sound_paused 0x7f14051e
+  disabledExplanation: '未设置就寝时间',     // bedtime_disabled_explanation 0x7f140212
+});
+
+/** 闹钟编辑层 zh 文案（alarm_detail_dialog_fragment 真值；ringtone_label zh 逐字 = 音效） */
+export const ALARM_STRINGS = Object.freeze({
+  ringtone: '音效',            // ringtone_label 0x7f1404de
+  vibrate: '振动',             // alarm_vibrate 0x7f1401cb
+  labelTitle: '闹钟名称',       // alarm_label_setting_title 0x7f1401a6
+  delete: '删除',              // delete_button_text 0x7f1402a4
+  save: '保存',                // save_button_text 0x7f1404e3
+  edit: '修改',                // alarm_edit 0x7f14019b
+  cardSilent: '静音',          // alarm_card_silent 0x7f140196
+  cardVibrate: '仅振动',        // alarm_card_vibrate 0x7f140198
+});
+
+/** 计时器补行 zh 文案（timer_label_setting_title / timer_stop 逐字） */
+export const TIMER_STRINGS = Object.freeze({
+  labelTitle: '计时器名称',  // timer_label_setting_title 0x7f14056d
+  stop: '停止',             // timer_stop 0x7f14058c
+});
+
+/** 城市管理 zh 文案（popup_window_* / city_search_empty / cities_activity_title 逐字） */
+export const CITY_STRINGS = Object.freeze({
+  addCity: '添加城市',   // button_cities 0x7f14023d
+  searchEmpty: '搜索城市', // city_search_empty 0x7f14026c
+  citiesTitle: '城市',    // cities_activity_title 0x7f140264
+  moveUp: '上移',        // popup_window_move_up_city 0x7f1404b4
+  moveDown: '下移',      // popup_window_move_down_city 0x7f1404b2
+  remove: '移除城市',     // popup_window_remove_city 0x7f1404b6
+});
+
 /** 9.3 字体轴串（序与源 fontVariationSettings 串逐字同构；含家族层 opsz；
  *  CRSV/FILL/GRAD/HEXP 为 GMS 件轴，OFL 发行缺列——浏览器对未注册轴静默忽略） */
 export function fontVariation(axes = GASTOWN93_SPEC.fontAxes) {
@@ -413,7 +522,7 @@ export function nextTab(current, dir = 1) {
   return TAB_ORDER[(i + (dir > 0 ? 1 : -1) + TAB_ORDER.length) % TAB_ORDER.length];
 }
 
-// ---------------------------------------------------------------- 响铃执行层（v11.57 · docs/reference/deskclock 逐值移植）
+// ---------------------------------------------------------------- 响铃执行层（v11.58 · docs/reference/deskclock 逐值移植）
 /** 响铃自动静默缺省分钟（SettingsDAO.java L343 getString(KEY_AUTO_SILENCE, "10")） */
 export const AUTO_SILENCE_DEFAULT_MIN = 10;
 /** 闹钟渐强缺省秒（SettingsDAO.java L275 getString(KEY_ALARM_CRESCENDO, "0") = 关） */
@@ -469,7 +578,7 @@ export function snoozeUntilMs(nowMs, minutes) {
   return nowMs + minutes * 60000;
 }
 
-// ---------------------------------------------------------------- 设置页（v11.57 · SettingsActivity/SettingsDAO + settings.xml 逐值）
+// ---------------------------------------------------------------- 设置页（v11.58 · SettingsActivity/SettingsDAO + settings.xml 逐值）
 // 真源链：① 结构 = AOSP res/xml/settings.xml（Android 17，三区段 时钟/闹钟/定时器）
 //         ② 键值缺省 = docs/reference/deskclock/SettingsDAO.java（getString 带缺省实参）
 //         ③ 条目数组 = AOSP arrays.xml 逐值（aosp-mirror 同源 fork 实拉）
@@ -482,7 +591,7 @@ export function snoozeUntilMs(nowMs, minutes) {
 
 /** 设置缺省值（键名注释 = AOSP SharedPreferences 键；storage 落 clock93-v1.settings） */
 export const SETTINGS_DEFAULTS = Object.freeze({
-  alarmRingtone: 'oxygen',       // KEY_DEFAULT_ALARM_RINGTONE_URI：缺省位 = 铃声池首位（v11.57 消费语义延续）
+  alarmRingtone: 'oxygen',       // KEY_DEFAULT_ALARM_RINGTONE_URI：缺省位 = 铃声池首位（v11.58 消费语义延续）
   timerRingtone: 'timer_expire', // KEY_TIMER_RINGTONE：缺省 = R.raw.timer_expire（SettingsModel.getDefaultTimerRingtoneUri L134）
   alarmCrescendoSec: 0,          // KEY_ALARM_CRESCENDO "0"（SettingsDAO.java L275）
   timerCrescendoSec: 0,          // KEY_TIMER_CRESCENDO "0"（SettingsDAO.java L284）
@@ -542,7 +651,7 @@ export function weekdayRing(javaStart) {
 }
 
 /**
- * 重复日文案（weekStart 决定扫描序；缺省周一先行，与 v11.57 及其测试锚零差）。
+ * 重复日文案（weekStart 决定扫描序；缺省周一先行，与 v11.58 及其测试锚零差）。
  * 0x7f → 每天；0 → ''（真机单次闹钟不显示该行）；否则「周一、周三」。
  */
 export function describeDays(days, weekStart = 2) {
