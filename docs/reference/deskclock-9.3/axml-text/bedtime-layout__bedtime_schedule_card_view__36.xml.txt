@@ -1,0 +1,15 @@
+<!-- FILE deskclock-9.3-mining/bedtime-layout/bedtime_schedule_card_view__36.xml -->
+<androidx.constraintlayout.widget.ConstraintLayout layout_width="-1" layout_height="-2">
+  <androidx.constraintlayout.widget.Guideline orientation="1" id="@ref/0x7f0b011d" layout_width="-2" layout_height="-2" layout_constraintGuide_percent="@dim/0x3f000000">
+  </androidx.constraintlayout.widget.Guideline>
+  <TextView textSize="@color/0x00000b02" textColor="@0x01010038/t02" gravity="@0x00000011/t11" id="@ref/0x7f0b00cf" layout_width="@color/0x00000001" layout_height="-2" layout_marginTop="@ref/0x7f070076" text="@ref/0x7f14037f" textAllCaps="true" importantForAccessibility="2" fontFamily="@ref/0x7f090034" layout_constraintEnd_toStartOf="@ref/0x7f0b011d" layout_constraintStart_toStartOf="0" layout_constraintTop_toTopOf="0">
+  </TextView>
+  <com.android.deskclock.common.ui.texttime.TextTime textAppearance="@ref/0x7f15059d" gravity="@0x00000011/t11" id="@ref/0x7f0b00c4" background="@0x7f04058a/t02" focusable="true" layout_width="@color/0x00000001" layout_height="-2" maxLines="1" layout_constraintBottom_toTopOf="@ref/0x7f0b04d9" layout_constraintEnd_toStartOf="@ref/0x7f0b011d" layout_constraintStart_toStartOf="0" layout_constraintTop_toBottomOf="@ref/0x7f0b00cf">
+  </com.android.deskclock.common.ui.texttime.TextTime>
+  <TextView textSize="@color/0x00000b02" textColor="@0x01010038/t02" gravity="@0x00000011/t11" id="@ref/0x7f0b0604" layout_width="@color/0x00000001" layout_height="-2" layout_marginTop="@ref/0x7f070076" text="@ref/0x7f140225" textAllCaps="true" importantForAccessibility="2" fontFamily="@ref/0x7f090034" layout_constraintEnd_toEndOf="0" layout_constraintStart_toEndOf="@ref/0x7f0b011d" layout_constraintTop_toTopOf="0">
+  </TextView>
+  <com.android.deskclock.common.ui.texttime.TextTime textAppearance="@ref/0x7f15059d" gravity="@0x00000011/t11" id="@ref/0x7f0b0603" background="@0x7f04058a/t02" focusable="true" layout_width="@color/0x00000001" layout_height="-2" maxLines="1" layout_constraintBottom_toBottomOf="@ref/0x7f0b00c4" layout_constraintEnd_toEndOf="0" layout_constraintStart_toEndOf="@ref/0x7f0b011d" layout_constraintTop_toTopOf="@ref/0x7f0b00c4">
+  </com.android.deskclock.common.ui.texttime.TextTime>
+  <TextView textSize="@color/0x00000e02" textColor="@0x01010038/t02" id="@ref/0x7f0b04d9" background="@0x7f04058a/t02" layout_width="-2" layout_height="-2" layout_marginTop="@color/0x00000801" layout_marginBottom="@color/0x00000801" fontFamily="@ref/0x7f090034" layout_constraintBottom_toBottomOf="0" layout_constraintEnd_toEndOf="0" layout_constraintStart_toStartOf="0" layout_constraintTop_toBottomOf="@ref/0x7f0b00c4">
+  </TextView>
+</androidx.constraintlayout.widget.ConstraintLayout>

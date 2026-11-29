@@ -1,0 +1,3 @@
+<!-- FILE deskclock-9.3-mining/switch-drawable/$mtrl_switch_thumb_pressed_unchecked__0__YN1.xml -->
+<objectAnimator interpolator="@ref/0x7f0d000e" duration="@ref/0x7f0c0076" valueFrom="@ref/0x7f1403d4" valueTo="@ref/0x7f1403d5" valueType="2" propertyName="pathData">
+</objectAnimator>

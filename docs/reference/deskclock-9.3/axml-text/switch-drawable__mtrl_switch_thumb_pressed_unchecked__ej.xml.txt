@@ -1,0 +1,5 @@
+<!-- FILE deskclock-9.3-mining/switch-drawable/mtrl_switch_thumb_pressed_unchecked__ej.xml -->
+<animated-vector drawable="@ref/0x7f0802bf">
+  <target name="@ref/0x7f1403d3" animation="@ref/0x7f0800ab">
+  </target>
+</animated-vector>

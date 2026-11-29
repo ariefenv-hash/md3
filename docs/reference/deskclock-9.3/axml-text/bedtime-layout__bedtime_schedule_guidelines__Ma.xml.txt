@@ -1,0 +1,7 @@
+<!-- FILE deskclock-9.3-mining/bedtime-layout/bedtime_schedule_guidelines__Ma.xml -->
+<merge>
+  <androidx.constraintlayout.widget.Guideline orientation="1" id="@ref/0x7f0b01f2" layout_width="-2" layout_height="-2" layout_constraintGuide_end="@ref/0x7f070077">
+  </androidx.constraintlayout.widget.Guideline>
+  <androidx.constraintlayout.widget.Guideline orientation="1" id="@ref/0x7f0b04ff" layout_width="-2" layout_height="-2" layout_constraintGuide_begin="@ref/0x7f070078">
+  </androidx.constraintlayout.widget.Guideline>
+</merge>

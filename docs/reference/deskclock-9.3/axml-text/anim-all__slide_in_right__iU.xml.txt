@@ -1,0 +1,7 @@
+<!-- FILE deskclock-9.3-mining/anim-all/slide_in_right__iU.xml -->
+<set>
+  <translate duration="@ref/0x010e0001" fromXDelta="@0x40000031/t06" toXDelta="@dim/0x00000000">
+  </translate>
+  <alpha duration="@ref/0x010e0001" fromAlpha="@dim/0x00000000" toAlpha="@dim/0x3f800000">
+  </alpha>
+</set>

@@ -1,0 +1,3 @@
+<!-- FILE deskclock-9.3-mining/switch-drawable/$mtrl_switch_thumb_unchecked_checked__1__KT.xml -->
+<objectAnimator duration="@ref/0x7f0c0075" startOffset="@ref/0x7f0c0074" valueFrom="@ref/0x7f1403d2" valueTo="@ref/0x7f1403d1" valueType="2" propertyName="pathData">
+</objectAnimator>

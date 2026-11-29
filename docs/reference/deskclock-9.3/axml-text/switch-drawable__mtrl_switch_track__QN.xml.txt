@@ -1,0 +1,5 @@
+<!-- FILE deskclock-9.3-mining/switch-drawable/mtrl_switch_track__QN.xml -->
+<vector height="@ref/0x7f070693" width="@ref/0x7f070694" viewportWidth="@ref/0x7f0c007a" viewportHeight="@ref/0x7f0c0079">
+  <path name="track" fillColor="@0xffffffff/t1c" pathData="@ref/0x7f1403d7">
+  </path>
+</vector>

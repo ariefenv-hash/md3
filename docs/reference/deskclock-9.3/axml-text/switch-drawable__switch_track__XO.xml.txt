@@ -1,0 +1,7 @@
+<!-- FILE deskclock-9.3-mining/switch-drawable/switch_track__XO.xml -->
+<shape height="@color/0x00001c01" width="@ref/0x7f070750" shape="0">
+  <solid color="@ref/0x0106000b">
+  </solid>
+  <corners radius="@color/0x00020001">
+  </corners>
+</shape>

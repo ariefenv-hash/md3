@@ -1,0 +1,5 @@
+<!-- FILE deskclock-9.3-mining/anim-all/m3_side_sheet_enter_from_right__8a.xml -->
+<set interpolator="@0x7f04049c/t02" duration="275">
+  <translate fromXDelta="@0x00000100/t06" toXDelta="@dim/0x00000000">
+  </translate>
+</set>

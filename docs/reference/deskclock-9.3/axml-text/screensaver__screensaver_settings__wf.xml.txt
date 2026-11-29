@@ -1,0 +1,5 @@
+<!-- FILE deskclock-9.3-mining/screensaver/screensaver_settings__wf.xml -->
+<FrameLayout layout_width="-1" layout_height="-1">
+  <fragment name="com.android.deskclock.screensaver.settings.ScreensaverSettingsActivity$PrefsFragment" id="@ref/0x7f0b02de" layout_width="-1" layout_height="-1">
+  </fragment>
+</FrameLayout>

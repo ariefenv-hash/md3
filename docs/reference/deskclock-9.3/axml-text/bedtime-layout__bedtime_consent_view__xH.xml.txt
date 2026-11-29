@@ -1,0 +1,13 @@
+<!-- FILE deskclock-9.3-mining/bedtime-layout/bedtime_consent_view__xH.xml -->
+<androidx.constraintlayout.widget.ConstraintLayout layout_gravity="@0x00000011/t11" id="@ref/0x7f0b015b" layout_width="-1" layout_height="-2">
+  <include layout="@ref/0x7f0e0035">
+  </include>
+  <TextView textSize="@color/0x00000e02" textColor="@0x7f04014f/t02" layout_gravity="@0x00000010/t11" id="@ref/0x7f0b00c7" layout_width="@color/0x00000001" layout_height="-2" text="@ref/0x7f140211" layout_constraintEnd_toEndOf="@ref/0x7f0b01f2" layout_constraintStart_toStartOf="@ref/0x7f0b04ff" layout_constraintTop_toTopOf="0">
+  </TextView>
+  <androidx.constraintlayout.helper.widget.Flow id="@ref/0x7f0b00f8" layout_width="@color/0x00000001" layout_height="-2" layout_marginTop="@ref/0x7f07006d" constraint_referenced_ids="bedtime_consent_button_cancel,bedtime_consent_button_confirm" flow_horizontalAlign="1" flow_horizontalGap="@color/0x00001601" flow_wrapMode="1" layout_constraintEnd_toEndOf="@ref/0x7f0b01f2" layout_constraintTop_toBottomOf="@ref/0x7f0b00c7">
+  </androidx.constraintlayout.helper.widget.Flow>
+  <Button textSize="@color/0x00000e02" textColor="@0x7f040123/t02" id="@ref/0x7f0b00c5" layout_width="-2" layout_height="-2" text="@ref/0x7f14028f" textAllCaps="false" fontFamily="@ref/0x7f090041" style="@0x7f040091/t02">
+  </Button>
+  <Button id="@ref/0x7f0b00c6" layout_width="-2" layout_height="-2" text="@ref/0x7f14023e" style="@ref/0x7f1501ce">
+  </Button>
+</androidx.constraintlayout.widget.ConstraintLayout>

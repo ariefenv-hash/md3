@@ -1,0 +1,7 @@
+<!-- FILE deskclock-9.3-mining/anim-all/m3_motion_fade_enter__51.xml -->
+<set interpolator="@ref/0x7f0d0010" duration="@ref/0x7f0c0051" shareInterpolator="true">
+  <alpha fromAlpha="@dim/0x00000000" toAlpha="@dim/0x3f800000">
+  </alpha>
+  <scale pivotX="@0x40000030/t06" pivotY="@0x40000030/t06" fromXScale="@dim/0x3f4ccccd" toXScale="@dim/0x3f800000" fromYScale="@dim/0x3f4ccccd" toYScale="@dim/0x3f800000">
+  </scale>
+</set>

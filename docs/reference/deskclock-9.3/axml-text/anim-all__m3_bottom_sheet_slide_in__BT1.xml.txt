@@ -1,0 +1,7 @@
+<!-- FILE deskclock-9.3-mining/anim-all/m3_bottom_sheet_slide_in__BT1.xml -->
+<set interpolator="@ref/0x7f0d000e" duration="@ref/0x7f0c0051">
+  <translate fromYDelta="@0x19999a31/t06" toYDelta="@dim/0x00000000">
+  </translate>
+  <alpha fromAlpha="@dim/0x00000000" toAlpha="@dim/0x3f800000">
+  </alpha>
+</set>

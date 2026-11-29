@@ -1,0 +1,7 @@
+<!-- FILE deskclock-9.3-mining/font/gm3_variable_headline_medium__ko.xml -->
+<font-family fontProviderAuthority="com.google.android.gms.fonts" fontProviderCerts="@ref/0x7f03000a" fontProviderPackage="com.google.android.gms" fontProviderSystemFontFamily="variable-headline-medium">
+  <fallback fontProviderQuery="Google Sans Flex" fontProviderSystemFontFamily="google-sans-flex" fontVariationSettings="'CRSV' 0, 'FILL' 0, 'GRAD' 0, 'HEXP' 0, 'ROND' 0, 'opsz' 28, 'slnt' 0, 'wdth' 100, 'wght' 400">
+  </fallback>
+  <fallback fontProviderQuery="Google Sans" fontProviderSystemFontFamily="google-sans">
+  </fallback>
+</font-family>

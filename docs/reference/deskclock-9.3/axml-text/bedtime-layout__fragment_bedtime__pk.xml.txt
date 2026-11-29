@@ -1,0 +1,21 @@
+<!-- FILE deskclock-9.3-mining/bedtime-layout/fragment_bedtime__pk.xml -->
+<FrameLayout layout_width="-1" layout_height="-1">
+  <android.support.v7.widget.RecyclerView scrollbarStyle="@0x02000000/t11" id="@ref/0x7f0b0118" paddingBottom="@color/0x00001001" visibility="2" scrollbars="@0x00000200/t11" saveEnabled="false" clipToPadding="false" layout_width="-1" layout_height="-1" paddingHorizontal="@ref/0x7f070108" layout_constraintBottom_toBottomOf="0" layout_constraintEnd_toEndOf="0" layout_constraintStart_toStartOf="0" layout_constraintTop_toBottomOf="@ref/0x7f0b00c4" style="@ref/0x7f1501bd">
+  </android.support.v7.widget.RecyclerView>
+  <ScrollView id="@ref/0x7f0b00d3" visibility="2" layout_width="-1" layout_height="-1" fillViewport="true" fadeScrollbars="false">
+    <androidx.constraintlayout.widget.ConstraintLayout layout_width="-1" layout_height="-2">
+      <androidx.constraintlayout.widget.Guideline orientation="1" id="@ref/0x7f0b04ff" layout_width="-2" layout_height="-2" layout_constraintGuide_percent="@ref/0x7f0a0001">
+      </androidx.constraintlayout.widget.Guideline>
+      <androidx.constraintlayout.widget.Guideline orientation="1" id="@ref/0x7f0b01f2" layout_width="-2" layout_height="-2" layout_constraintGuide_percent="@ref/0x7f0a0000">
+      </androidx.constraintlayout.widget.Guideline>
+      <TextView textSize="@color/0x00001802" textColor="@0x7f040130/t02" gravity="@0x00000011/t11" id="@ref/0x7f0b00d5" layout_width="@color/0x00000001" layout_height="-2" layout_marginTop="@color/0x00000401" text="@ref/0x7f14021d" layout_constraintBottom_toTopOf="@ref/0x7f0b00d4" layout_constraintEnd_toEndOf="@ref/0x7f0b01f2" layout_constraintStart_toStartOf="@ref/0x7f0b04ff" layout_constraintTop_toTopOf="0" layout_constraintVertical_chainStyle="0">
+      </TextView>
+      <TextView textSize="@color/0x00001002" textColor="@0x7f04014f/t02" gravity="@0x00000011/t11" id="@ref/0x7f0b00d4" layout_width="@color/0x00000001" layout_height="-2" layout_marginTop="@color/0x00000401" text="@ref/0x7f14021c" fontFamily="@ref/0x7f090041" layout_constraintBottom_toTopOf="@ref/0x7f0b00d1" layout_constraintEnd_toEndOf="@ref/0x7f0b01f2" layout_constraintStart_toStartOf="@ref/0x7f0b04ff" layout_constraintTop_toBottomOf="@ref/0x7f0b00d5">
+      </TextView>
+      <ImageView id="@ref/0x7f0b00d1" layout_width="@color/0x00000001" layout_height="@color/0x00000001" layout_marginTop="@color/0x00000401" src="@ref/0x7f08020c" scaleType="7" importantForAccessibility="2" layout_constraintBottom_toTopOf="@ref/0x7f0b00d9" layout_constraintDimensionRatio="@ref/0x7f14021a" layout_constraintEnd_toEndOf="0" layout_constraintHeight_max="@ref/0x7f070074" layout_constraintStart_toStartOf="0" layout_constraintTop_toBottomOf="@ref/0x7f0b00d4" layout_constraintWidth_max="@ref/0x7f070075">
+      </ImageView>
+      <Button id="@ref/0x7f0b00d9" layout_width="-2" layout_height="-2" layout_marginTop="@color/0x00000401" layout_marginBottom="@color/0x00000401" text="@ref/0x7f14021b" textAllCaps="false" fontFamily="@ref/0x7f090041" paddingVertical="@color/0x00001001" layout_constraintBottom_toBottomOf="0" layout_constraintEnd_toEndOf="0" layout_constraintStart_toStartOf="0" layout_constraintTop_toBottomOf="@ref/0x7f0b00d1">
+      </Button>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+  </ScrollView>
+</FrameLayout>

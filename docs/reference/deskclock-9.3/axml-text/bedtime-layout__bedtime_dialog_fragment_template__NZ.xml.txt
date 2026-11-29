@@ -1,0 +1,27 @@
+<!-- FILE deskclock-9.3-mining/bedtime-layout/bedtime_dialog_fragment_template__NZ.xml -->
+<androidx.core.widget.NestedScrollView layout_width="-1" layout_height="-1" fillViewport="true">
+  <androidx.constraintlayout.widget.ConstraintLayout id="@ref/0x7f0b00cc" layout_width="-1" layout_height="-2">
+    <include layout="@ref/0x7f0e003e">
+    </include>
+    <ImageView id="@ref/0x7f0b01dd" layout_width="@color/0x00003c01" layout_height="@color/0x00000401" layout_marginTop="@color/0x00000c01" src="@ref/0x7f080178" importantForAccessibility="2" layout_constraintEnd_toEndOf="0" layout_constraintStart_toStartOf="0" layout_constraintTop_toTopOf="0">
+    </ImageView>
+    <LinearLayout id="@ref/0x7f0b00cf" layout_width="-2" layout_height="-2" layout_marginTop="@color/0x00001401" importantForAccessibility="2" layout_constraintStart_toStartOf="@ref/0x7f0b013d" layout_constraintTop_toBottomOf="@ref/0x7f0b01dd">
+      <ImageView id="@ref/0x7f0b028a" layout_width="@color/0x00001201" layout_height="@color/0x00001201" importantForAccessibility="2" tint="@0x01010038/t02" tintMode="5">
+      </ImageView>
+      <TextView textSize="@color/0x00000b02" textColor="@0x01010038/t02" gravity="@0x00000010/t11" id="@ref/0x7f0b02a3" layout_width="-2" layout_height="-2" minHeight="@color/0x00001201" textAllCaps="true" importantForAccessibility="2" fontFamily="@ref/0x7f090034" layout_marginStart="@color/0x00000801">
+      </TextView>
+    </LinearLayout>
+    <include id="@ref/0x7f0b013d" layout_width="-2" layout_height="-2" layout_marginStart="@color/0x00001801" layout_marginEnd="@color/0x00001801" layout_constraintStart_toStartOf="0" layout_constraintTop_toBottomOf="@ref/0x7f0b00cf" layout="@ref/0x7f0e0025">
+    </include>
+    <com.google.android.material.materialswitch.MaterialSwitch id="@ref/0x7f0b05b5" focusable="true" layout_width="-2" layout_height="-2" minWidth="@ref/0x7f070284" minHeight="@ref/0x7f070284" layout_constraintBottom_toBottomOf="@ref/0x7f0b013d" layout_constraintEnd_toEndOf="@ref/0x7f0b01f2" layout_constraintTop_toTopOf="@ref/0x7f0b013d">
+    </com.google.android.material.materialswitch.MaterialSwitch>
+    <include id="@ref/0x7f0b044f" layout_width="@color/0x00000001" layout_height="@ref/0x7f070284" layout_marginTop="@color/0x00001001" layout_constraintEnd_toEndOf="0" layout_constraintStart_toStartOf="0" layout_constraintTop_toBottomOf="@ref/0x7f0b013d" layout="@ref/0x7f0e0180">
+    </include>
+    <View id="@ref/0x7f0b0607" background="@0x7f040158/t02" layout_width="@color/0x00000001" layout_height="@ref/0x7f0702b4" layout_marginTop="@color/0x00001001" importantForAccessibility="2" layout_constraintEnd_toEndOf="0" layout_constraintStart_toStartOf="0" layout_constraintTop_toBottomOf="@ref/0x7f0b044f">
+    </View>
+    <ViewStub id="@ref/0x7f0b00cd" layout_width="@color/0x00000001" layout_height="-2" layout_marginTop="@color/0x00000401" layout_marginBottom="@color/0x00001001" layout_constraintBottom_toBottomOf="0" layout_constraintEnd_toEndOf="0" layout_constraintStart_toStartOf="0" layout_constraintTop_toBottomOf="@ref/0x7f0b0607">
+    </ViewStub>
+    <TextView textSize="@color/0x00001002" textColor="@ref/0x7f060082" gravity="@0x00000011/t11" id="@ref/0x7f0b01cc" layout_width="-2" layout_height="-2" fontFamily="@ref/0x7f090041" paddingStart="@color/0x00002401" paddingEnd="@color/0x00002401" layout_constraintBottom_toBottomOf="0" layout_constraintEnd_toEndOf="0" layout_constraintStart_toStartOf="0" layout_constraintTop_toBottomOf="@ref/0x7f0b0607">
+    </TextView>
+  </androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.core.widget.NestedScrollView>

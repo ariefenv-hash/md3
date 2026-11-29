@@ -1,0 +1,81 @@
+<!-- FILE deskclock-9.3-mining/bedtime-layout/bedtime_activity_card_view__09.xml -->
+<androidx.constraintlayout.widget.ConstraintLayout layout_gravity="@0x00000011/t11" id="@ref/0x7f0b0256" layout_width="-1" layout_height="-2">
+  <include layout="@ref/0x7f0e0035">
+  </include>
+  <LinearLayout gravity="@0x00000010/t11" orientation="0" id="@ref/0x7f0b0099" background="@ref/0x7f080103" layout_width="-2" layout_height="-2" minHeight="@ref/0x7f070284" layout_constraintEnd_toEndOf="@ref/0x7f0b01f2" layout_constraintTop_toTopOf="0">
+    <TextView textSize="@color/0x00000e02" textColor="@0x7f04014b/t02" id="@ref/0x7f0b012b" layout_width="-2" layout_height="-2" layout_marginTop="@color/0x00000601" layout_marginBottom="@color/0x00000601" fontFamily="@ref/0x7f090041" layout_marginStart="@color/0x00000801" layout_marginEnd="@color/0x00000801">
+    </TextView>
+    <ImageView id="@ref/0x7f0b0128" visibility="2" layout_width="@color/0x00001201" layout_height="@color/0x00001201" layout_marginTop="@color/0x00000701" layout_marginBottom="@color/0x00000701" layout_marginEnd="@color/0x00000801">
+    </ImageView>
+    <ImageView id="@ref/0x7f0b0129" visibility="2" layout_width="@color/0x00001201" layout_height="@color/0x00001201" layout_marginTop="@color/0x00000701" layout_marginBottom="@color/0x00000701" layout_marginEnd="@color/0x00000801">
+    </ImageView>
+    <ImageView id="@ref/0x7f0b012a" visibility="2" layout_width="@color/0x00001201" layout_height="@color/0x00001201" layout_marginTop="@color/0x00000701" layout_marginBottom="@color/0x00000701" layout_marginEnd="@color/0x00000801">
+    </ImageView>
+  </LinearLayout>
+  <ImageView id="@ref/0x7f0b01d3" layout_width="@color/0x00000101" layout_height="@color/0x00000001" importantForAccessibility="2" elevation="@color/0x00000201" layout_constraintBottom_toTopOf="@ref/0x7f0b0606" layout_constraintEnd_toEndOf="@ref/0x7f0b0191" layout_constraintStart_toStartOf="@ref/0x7f0b0191" layout_constraintTop_toBottomOf="@ref/0x7f0b0099" srcCompat="@ref/0x7f080177">
+  </ImageView>
+  <ImageView id="@ref/0x7f0b00ce" layout_width="@color/0x00001201" layout_height="@color/0x00001201" importantForAccessibility="2" layout_marginStart="@color/0x00001301" layout_marginEnd="@color/0x00001301" layout_constraintBottom_toBottomOf="@ref/0x7f0b00d0" layout_constraintStart_toStartOf="0" layout_constraintTop_toTopOf="@ref/0x7f0b00d0" srcCompat="@ref/0x7f0802ff" tint="@0x01010038/t02" tintMode="5">
+  </ImageView>
+  <ImageView id="@ref/0x7f0b0605" layout_width="@color/0x00001201" layout_height="@color/0x00001201" importantForAccessibility="2" layout_marginStart="@color/0x00001301" layout_marginEnd="@color/0x00001301" layout_constraintBottom_toBottomOf="@ref/0x7f0b0606" layout_constraintStart_toStartOf="0" layout_constraintTop_toTopOf="@ref/0x7f0b0606" srcCompat="@ref/0x7f0802f2" tint="@0x01010038/t02" tintMode="5">
+  </ImageView>
+  <View id="@ref/0x7f0b00d0" background="@0x7f04017e/t02" layout_width="@color/0x00000001" layout_height="@ref/0x7f0702b4" layout_marginTop="@color/0x00000c01" importantForAccessibility="2" layout_constraintEnd_toEndOf="@ref/0x7f0b01f2" layout_constraintStart_toEndOf="@ref/0x7f0b04ff" layout_constraintTop_toBottomOf="@ref/0x7f0b0099">
+  </View>
+  <View id="@ref/0x7f0b0606" background="@0x7f04017e/t02" layout_width="@color/0x00000001" layout_height="@ref/0x7f0702b4" importantForAccessibility="2" layout_constraintEnd_toEndOf="@ref/0x7f0b01f2" layout_constraintStart_toEndOf="@ref/0x7f0b04ff" layout_constraintTop_toBottomOf="@ref/0x7f0b018b">
+  </View>
+  <com.android.deskclock.bedtime.ActivityVisualizerView id="@ref/0x7f0b018b" layout_constraintEnd_toStartOf="@ref/0x7f0b018c" layout_constraintStart_toEndOf="@ref/0x7f0b04ff" layout_constraintTop_toBottomOf="@ref/0x7f0b00d0" style="@ref/0x7f150001">
+  </com.android.deskclock.bedtime.ActivityVisualizerView>
+  <com.android.deskclock.bedtime.ActivityVisualizerView id="@ref/0x7f0b018c" layout_constraintBottom_toBottomOf="@ref/0x7f0b018b" layout_constraintEnd_toStartOf="@ref/0x7f0b018d" layout_constraintStart_toEndOf="@ref/0x7f0b018b" layout_constraintTop_toTopOf="@ref/0x7f0b018b" style="@ref/0x7f150001">
+  </com.android.deskclock.bedtime.ActivityVisualizerView>
+  <com.android.deskclock.bedtime.ActivityVisualizerView id="@ref/0x7f0b018d" layout_constraintBottom_toBottomOf="@ref/0x7f0b018b" layout_constraintEnd_toStartOf="@ref/0x7f0b018e" layout_constraintStart_toEndOf="@ref/0x7f0b018c" layout_constraintTop_toTopOf="@ref/0x7f0b018b" style="@ref/0x7f150001">
+  </com.android.deskclock.bedtime.ActivityVisualizerView>
+  <com.android.deskclock.bedtime.ActivityVisualizerView id="@ref/0x7f0b018e" layout_constraintBottom_toBottomOf="@ref/0x7f0b018b" layout_constraintEnd_toStartOf="@ref/0x7f0b018f" layout_constraintStart_toEndOf="@ref/0x7f0b018d" layout_constraintTop_toTopOf="@ref/0x7f0b018b" style="@ref/0x7f150001">
+  </com.android.deskclock.bedtime.ActivityVisualizerView>
+  <com.android.deskclock.bedtime.ActivityVisualizerView id="@ref/0x7f0b018f" layout_constraintBottom_toBottomOf="@ref/0x7f0b018b" layout_constraintEnd_toStartOf="@ref/0x7f0b0190" layout_constraintStart_toEndOf="@ref/0x7f0b018e" layout_constraintTop_toTopOf="@ref/0x7f0b018b" style="@ref/0x7f150001">
+  </com.android.deskclock.bedtime.ActivityVisualizerView>
+  <com.android.deskclock.bedtime.ActivityVisualizerView id="@ref/0x7f0b0190" layout_constraintBottom_toBottomOf="@ref/0x7f0b018b" layout_constraintEnd_toStartOf="@ref/0x7f0b0191" layout_constraintStart_toEndOf="@ref/0x7f0b018f" layout_constraintTop_toTopOf="@ref/0x7f0b018b" style="@ref/0x7f150001">
+  </com.android.deskclock.bedtime.ActivityVisualizerView>
+  <com.android.deskclock.bedtime.ActivityVisualizerView id="@ref/0x7f0b0191" contentDescription="@ref/0x7f1401c7" layout_constraintBottom_toBottomOf="@ref/0x7f0b018b" layout_constraintEnd_toStartOf="@ref/0x7f0b01f2" layout_constraintStart_toEndOf="@ref/0x7f0b0190" layout_constraintTop_toTopOf="@ref/0x7f0b018b" style="@ref/0x7f150001">
+  </com.android.deskclock.bedtime.ActivityVisualizerView>
+  <View id="@ref/0x7f0b019c" background="@0x7f04017e/t02" layout_width="@ref/0x7f0702b4" layout_height="@ref/0x7f070073" importantForAccessibility="2" layout_constraintStart_toStartOf="@ref/0x7f0b0606" layout_constraintTop_toBottomOf="@ref/0x7f0b0606">
+  </View>
+  <View id="@ref/0x7f0b019d" background="@0x7f04017e/t02" layout_width="@ref/0x7f0702b4" layout_height="@ref/0x7f070073" importantForAccessibility="2" layout_constraintEnd_toStartOf="@ref/0x7f0b018c" layout_constraintStart_toEndOf="@ref/0x7f0b018b" layout_constraintTop_toBottomOf="@ref/0x7f0b0606">
+  </View>
+  <View id="@ref/0x7f0b019e" background="@0x7f04017e/t02" layout_width="@ref/0x7f0702b4" layout_height="@ref/0x7f070073" importantForAccessibility="2" layout_constraintEnd_toStartOf="@ref/0x7f0b018d" layout_constraintStart_toEndOf="@ref/0x7f0b018c" layout_constraintTop_toBottomOf="@ref/0x7f0b0606">
+  </View>
+  <View id="@ref/0x7f0b019f" background="@0x7f04017e/t02" layout_width="@ref/0x7f0702b4" layout_height="@ref/0x7f070073" importantForAccessibility="2" layout_constraintEnd_toStartOf="@ref/0x7f0b018e" layout_constraintStart_toEndOf="@ref/0x7f0b018d" layout_constraintTop_toBottomOf="@ref/0x7f0b0606">
+  </View>
+  <View id="@ref/0x7f0b01a0" background="@0x7f04017e/t02" layout_width="@ref/0x7f0702b4" layout_height="@ref/0x7f070073" importantForAccessibility="2" layout_constraintEnd_toStartOf="@ref/0x7f0b018f" layout_constraintStart_toEndOf="@ref/0x7f0b018e" layout_constraintTop_toBottomOf="@ref/0x7f0b0606">
+  </View>
+  <View id="@ref/0x7f0b01a1" background="@0x7f04017e/t02" layout_width="@ref/0x7f0702b4" layout_height="@ref/0x7f070073" importantForAccessibility="2" layout_constraintEnd_toStartOf="@ref/0x7f0b0190" layout_constraintStart_toEndOf="@ref/0x7f0b018f" layout_constraintTop_toBottomOf="@ref/0x7f0b0606">
+  </View>
+  <View id="@ref/0x7f0b01a2" background="@0x7f04017e/t02" layout_width="@ref/0x7f0702b4" layout_height="@ref/0x7f070073" importantForAccessibility="2" layout_constraintEnd_toStartOf="@ref/0x7f0b0191" layout_constraintStart_toEndOf="@ref/0x7f0b0190" layout_constraintTop_toBottomOf="@ref/0x7f0b0606">
+  </View>
+  <View id="@ref/0x7f0b01a3" background="@0x7f04017e/t02" layout_width="@ref/0x7f0702b4" layout_height="@ref/0x7f070073" importantForAccessibility="2" layout_constraintEnd_toEndOf="@ref/0x7f0b0606" layout_constraintTop_toBottomOf="@ref/0x7f0b0606">
+  </View>
+  <TextView textSize="@ref/0x7f0702a0" textColor="@0x01010038/t02" layout_gravity="@0x00000010/t11" id="@ref/0x7f0b0192" layout_width="-2" layout_height="-2" singleLine="true" importantForAccessibility="2" layout_constraintEnd_toEndOf="@ref/0x7f0b019c" layout_constraintStart_toStartOf="@ref/0x7f0b019c" layout_constraintTop_toBottomOf="@ref/0x7f0b019c">
+  </TextView>
+  <TextView textSize="@ref/0x7f0702a0" textColor="@0x01010038/t02" layout_gravity="@0x00000010/t11" id="@ref/0x7f0b0193" layout_width="-2" layout_height="-2" singleLine="true" importantForAccessibility="2" layout_constraintEnd_toEndOf="@ref/0x7f0b019d" layout_constraintStart_toStartOf="@ref/0x7f0b019d" layout_constraintTop_toBottomOf="@ref/0x7f0b019d">
+  </TextView>
+  <TextView textSize="@ref/0x7f0702a0" textColor="@0x01010038/t02" layout_gravity="@0x00000010/t11" id="@ref/0x7f0b0194" layout_width="-2" layout_height="-2" singleLine="true" importantForAccessibility="2" layout_constraintEnd_toEndOf="@ref/0x7f0b019e" layout_constraintStart_toStartOf="@ref/0x7f0b019e" layout_constraintTop_toBottomOf="@ref/0x7f0b019e">
+  </TextView>
+  <TextView textSize="@ref/0x7f0702a0" textColor="@0x01010038/t02" layout_gravity="@0x00000010/t11" id="@ref/0x7f0b0195" layout_width="-2" layout_height="-2" singleLine="true" importantForAccessibility="2" layout_constraintEnd_toEndOf="@ref/0x7f0b019f" layout_constraintStart_toStartOf="@ref/0x7f0b019f" layout_constraintTop_toBottomOf="@ref/0x7f0b019f">
+  </TextView>
+  <TextView textSize="@ref/0x7f0702a0" textColor="@0x01010038/t02" layout_gravity="@0x00000010/t11" id="@ref/0x7f0b0196" layout_width="-2" layout_height="-2" singleLine="true" importantForAccessibility="2" layout_constraintEnd_toEndOf="@ref/0x7f0b01a0" layout_constraintStart_toStartOf="@ref/0x7f0b01a0" layout_constraintTop_toBottomOf="@ref/0x7f0b01a0">
+  </TextView>
+  <TextView textSize="@ref/0x7f0702a0" textColor="@0x01010038/t02" layout_gravity="@0x00000010/t11" id="@ref/0x7f0b0197" layout_width="-2" layout_height="-2" singleLine="true" importantForAccessibility="2" layout_constraintEnd_toEndOf="@ref/0x7f0b01a1" layout_constraintStart_toStartOf="@ref/0x7f0b01a1" layout_constraintTop_toBottomOf="@ref/0x7f0b01a1">
+  </TextView>
+  <TextView textSize="@ref/0x7f0702a0" textColor="@0x01010038/t02" layout_gravity="@0x00000010/t11" id="@ref/0x7f0b0198" layout_width="-2" layout_height="-2" singleLine="true" importantForAccessibility="2" layout_constraintEnd_toEndOf="@ref/0x7f0b01a2" layout_constraintStart_toStartOf="@ref/0x7f0b01a2" layout_constraintTop_toBottomOf="@ref/0x7f0b01a2">
+  </TextView>
+  <TextView textSize="@ref/0x7f0702a0" textColor="@0x01010038/t02" layout_gravity="@0x00000010/t11" id="@ref/0x7f0b0199" layout_width="-2" layout_height="-2" singleLine="true" importantForAccessibility="2" layout_constraintEnd_toEndOf="@ref/0x7f0b01a3" layout_constraintStart_toStartOf="@ref/0x7f0b01a3" layout_constraintTop_toBottomOf="@ref/0x7f0b01a3">
+  </TextView>
+  <androidx.constraintlayout.helper.widget.Flow id="@ref/0x7f0b02a4" layout_width="@color/0x00000001" layout_height="-2" constraint_referenced_ids="screen_time_label,in_bed_label" flow_horizontalBias="@dim/0x00000000" flow_wrapMode="1" layout_constraintBottom_toTopOf="@ref/0x7f0b00cb" layout_constraintEnd_toEndOf="@ref/0x7f0b01f2" layout_constraintStart_toEndOf="@ref/0x7f0b04ff" layout_constraintTop_toBottomOf="@ref/0x7f0b0199">
+  </androidx.constraintlayout.helper.widget.Flow>
+  <TextView textSize="@color/0x00000e02" textColor="@0x7f04014b/t02" layout_gravity="@0x00000010/t11" id="@ref/0x7f0b0499" layout_width="-2" layout_height="-2" text="@ref/0x7f1404e6" drawablePadding="@color/0x00000801" drawableStart="@ref/0x7f08021e" layout_marginStart="@color/0x00000801" drawableTint="@0x7f04015a/t02" paddingVertical="@color/0x00000801" layout_constrainedWidth="true">
+  </TextView>
+  <TextView textSize="@color/0x00000e02" textColor="@0x7f04014b/t02" layout_gravity="@0x00000010/t11" id="@ref/0x7f0b028d" layout_width="-2" layout_height="-2" text="@ref/0x7f14032f" drawablePadding="@color/0x00000801" drawableStart="@ref/0x7f08021e" layout_marginStart="@color/0x00000801" drawableTint="@0x7f040180/t02" paddingVertical="@color/0x00000801" layout_constrainedWidth="true">
+  </TextView>
+  <include id="@ref/0x7f0b00cb" layout_width="-1" layout_height="-2" layout_constraintBottom_toBottomOf="0" layout_constraintEnd_toEndOf="0" layout_constraintStart_toEndOf="0" layout_constraintTop_toBottomOf="@ref/0x7f0b02a4" layout="@ref/0x7f0e0037">
+  </include>
+  <TextView textSize="@color/0x00000e02" textColor="@0x7f04014b/t02" gravity="@0x00000011/t11" id="@ref/0x7f0b009a" visibility="2" layout_width="@color/0x0000be01" layout_height="@color/0x00000001" text="@ref/0x7f1401fc" fontFamily="@ref/0x7f090041" layout_constraintBottom_toTopOf="@ref/0x7f0b0606" layout_constraintEnd_toEndOf="0" layout_constraintStart_toStartOf="0" layout_constraintTop_toBottomOf="@ref/0x7f0b00d0">
+  </TextView>
+</androidx.constraintlayout.widget.ConstraintLayout>

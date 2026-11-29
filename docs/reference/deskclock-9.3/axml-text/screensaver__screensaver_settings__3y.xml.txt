@@ -1,0 +1,7 @@
+<!-- FILE deskclock-9.3-mining/screensaver/screensaver_settings__3y.xml -->
+<PreferenceScreen title="@ref/0x7f1404e7">
+  <ListPreference entries="@ref/0x7f030008" title="@ref/0x7f140270" key="screensaver_clock_style" summary="%s" defaultValue="@ref/0x7f1402a1" dialogTitle="@ref/0x7f140270" entryValues="@ref/0x7f030009">
+  </ListPreference>
+  <CheckBoxPreference title="@ref/0x7f1403eb" key="screensaver_night_mode" summary="@ref/0x7f1403ea" defaultValue="false">
+  </CheckBoxPreference>
+</PreferenceScreen>

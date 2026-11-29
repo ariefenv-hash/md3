@@ -1,0 +1,9 @@
+<!-- FILE deskclock-9.3-mining/switch-drawable/mtrl_switch_thumb_unchecked_checked__DG1.xml -->
+<animated-vector drawable="@ref/0x7f0802c2">
+  <set interpolator="@ref/0x7f0d000e" shareInterpolator="true">
+    <target name="@ref/0x7f1403d3" animation="@ref/0x7f0800ac">
+    </target>
+    <target name="@ref/0x7f1403d3" animation="@ref/0x7f0800ad">
+    </target>
+  </set>
+</animated-vector>

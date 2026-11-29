@@ -1,0 +1,7 @@
+<!-- FILE deskclock-9.3-mining/font/gm3_variable_body_large_emphasized__ZP.xml -->
+<font-family fontProviderAuthority="com.google.android.gms.fonts" fontProviderCerts="@ref/0x7f03000a" fontProviderPackage="com.google.android.gms" fontProviderSystemFontFamily="variable-body-large-emphasized">
+  <fallback fontProviderQuery="Google Sans Flex" fontProviderSystemFontFamily="google-sans-flex" fontVariationSettings="'CRSV' 0, 'FILL' 0, 'GRAD' 0, 'HEXP' 0, 'ROND' 100, 'opsz' 16, 'slnt' 0, 'wdth' 100, 'wght' 500">
+  </fallback>
+  <fallback fontProviderQuery="Google Sans Text:500" fontProviderSystemFontFamily="google-sans-text-medium">
+  </fallback>
+</font-family>

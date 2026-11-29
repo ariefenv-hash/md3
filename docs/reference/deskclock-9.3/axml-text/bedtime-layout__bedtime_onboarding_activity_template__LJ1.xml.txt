@@ -1,0 +1,37 @@
+<!-- FILE deskclock-9.3-mining/bedtime-layout/bedtime_onboarding_activity_template__LJ1.xml -->
+<ScrollView fitsSystemWindows="true" layout_width="-1" layout_height="-1" fillViewport="true">
+  <androidx.constraintlayout.widget.ConstraintLayout layout_width="-1" layout_height="-2">
+    <include layout="@ref/0x7f0e007c">
+    </include>
+    <androidx.constraintlayout.widget.Guideline orientation="1" id="@ref/0x7f0b01f2" layout_width="-2" layout_height="-2" layout_constraintGuide_percent="@ref/0x7f0a0000">
+    </androidx.constraintlayout.widget.Guideline>
+    <androidx.constraintlayout.widget.Guideline orientation="1" id="@ref/0x7f0b04ff" layout_width="-2" layout_height="-2" layout_constraintGuide_percent="@ref/0x7f0a0001">
+    </androidx.constraintlayout.widget.Guideline>
+    <LinearLayout orientation="1" id="@ref/0x7f0b00d2" layout_width="@color/0x00000001" layout_height="-2" style="@ref/0x7f1501be">
+      <ImageView layout_gravity="@0x00000011/t11" id="@ref/0x7f0b00cf" layout_width="@color/0x00001801" layout_height="@color/0x00001801" importantForAccessibility="2" layout_constraintTop_toTopOf="0" tint="@0x7f040130/t02" tintMode="5">
+      </ImageView>
+      <TextView textSize="@color/0x00001802" textColor="@0x7f040130/t02" gravity="@0x00000011/t11" id="@ref/0x7f0b00dc" layout_width="-1" layout_height="-2" layout_marginTop="@color/0x00001201" layout_marginHorizontal="@color/0x00001801">
+      </TextView>
+    </LinearLayout>
+    <androidx.constraintlayout.widget.ConstraintLayout id="@ref/0x7f0b00da" background="@ref/0x7f080127" layout_width="@color/0x00000001" layout_height="-2" paddingVertical="@color/0x00001001" layout_constraintBottom_toTopOf="@ref/0x7f0b00d7" layout_constraintVertical_chainStyle="2" style="@ref/0x7f1501c0">
+      <ImageView id="@ref/0x7f0b0318" background="@ref/0x7f080135" padding="@color/0x00000c01" layout_width="@ref/0x7f070284" layout_height="@ref/0x7f070284" contentDescription="@ref/0x7f14021e" layout_constraintBottom_toBottomOf="@ref/0x7f0b054a" layout_constraintEnd_toStartOf="@ref/0x7f0b054a" layout_constraintStart_toStartOf="0" layout_constraintTop_toTopOf="@ref/0x7f0b054a" srcCompat="@ref/0x7f080303" tint="@0x7f04014f/t02" tintMode="5">
+      </ImageView>
+      <include id="@ref/0x7f0b054a" layout_width="-2" layout_height="-2" layout_marginHorizontal="@color/0x00000401" layout_constraintEnd_toStartOf="@ref/0x7f0b040a" layout_constraintStart_toEndOf="@ref/0x7f0b0318" layout_constraintTop_toTopOf="0" layout="@ref/0x7f0e0025">
+      </include>
+      <ImageView id="@ref/0x7f0b040a" background="@ref/0x7f080135" padding="@color/0x00000c01" layout_width="@ref/0x7f070284" layout_height="@ref/0x7f070284" contentDescription="@ref/0x7f14021f" layout_constraintBottom_toBottomOf="@ref/0x7f0b054a" layout_constraintEnd_toEndOf="0" layout_constraintStart_toEndOf="@ref/0x7f0b054a" layout_constraintTop_toTopOf="@ref/0x7f0b054a" srcCompat="@ref/0x7f0802f1" tint="@0x7f04014f/t02" tintMode="5">
+      </ImageView>
+      <TextView textSize="@color/0x00001002" textColor="@0x7f040130/t02" id="@ref/0x7f0b04d9" visibility="2" layout_width="-2" layout_height="-2" layout_marginTop="@color/0x00000801" fontFamily="@ref/0x7f090034" layout_marginStart="@color/0x00000c01" layout_marginEnd="@color/0x00000c01" layout_constraintEnd_toEndOf="0" layout_constraintStart_toStartOf="0" layout_constraintTop_toBottomOf="@ref/0x7f0b054a">
+      </TextView>
+      <include id="@ref/0x7f0b044f" layout_width="@color/0x00000001" layout_height="@ref/0x7f070284" layout_marginTop="@color/0x00001001" layout_constraintEnd_toEndOf="0" layout_constraintStart_toStartOf="0" layout_constraintTop_toBottomOf="@ref/0x7f0b04d9" layout="@ref/0x7f0e0180">
+      </include>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+    <ViewStub id="@ref/0x7f0b00d7" layout_width="@color/0x00000001" layout_height="-2" layout_marginTop="@color/0x00000401" layout_marginBottom="@color/0x00001001" layout_constraintBottom_toTopOf="@ref/0x7f0b00d8" layout_constraintTop_toBottomOf="@ref/0x7f0b00da" style="@ref/0x7f1501bf">
+    </ViewStub>
+    <androidx.constraintlayout.helper.widget.Flow layout_width="@color/0x00000001" layout_height="-2" layout_marginTop="@ref/0x7f0706b8" layout_marginBottom="@ref/0x7f0706b5" layout_marginStart="@ref/0x7f0706b7" layout_marginEnd="@ref/0x7f0706b6" constraint_referenced_ids="bedtime_onboarding_skip,bedtime_onboarding_next" flow_horizontalStyle="1" flow_wrapMode="1" layout_constraintBottom_toBottomOf="0" layout_constraintEnd_toEndOf="0" layout_constraintStart_toStartOf="0">
+    </androidx.constraintlayout.helper.widget.Flow>
+    <Button id="@ref/0x7f0b00d8" layout_width="-2" layout_height="-2" minWidth="@ref/0x7f0706b9" minHeight="@ref/0x7f070284" text="@ref/0x7f14051a" textAllCaps="false" style="@0x7f040433/t02">
+    </Button>
+    <Button id="@ref/0x7f0b00d6" layout_width="-2" layout_height="-2" minWidth="@ref/0x7f0706b9" minHeight="@ref/0x7f070284" text="@ref/0x7f1403e7" textAllCaps="false">
+    </Button>
+  </androidx.constraintlayout.widget.ConstraintLayout>
+</ScrollView>

@@ -1,0 +1,3 @@
+<!-- FILE deskclock-9.3-mining/screensaver/screensaver_info__nh.xml -->
+<dream settingsActivity="com.android.deskclock.screensaver.settings.ScreensaverSettingsActivity" previewImage="@ref/0x7f08031b">
+</dream>

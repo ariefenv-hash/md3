@@ -1,0 +1,5 @@
+<!-- FILE deskclock-9.3-mining/anim-all/m3_motion_fade_exit__9p.xml -->
+<set interpolator="@ref/0x7f0d000f" duration="@ref/0x7f0c0054" shareInterpolator="true">
+  <alpha fromAlpha="@dim/0x3f800000" toAlpha="@dim/0x00000000">
+  </alpha>
+</set>

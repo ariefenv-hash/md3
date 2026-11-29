@@ -1,0 +1,15 @@
+<!-- FILE deskclock-9.3-mining/bedtime-layout/bedtime_card__PR.xml -->
+<com.google.android.material.card.MaterialCardView layout_width="-1" layout_height="-2" style="@ref/0x7f150233">
+  <LinearLayout orientation="1" layout_width="-1" layout_height="-2" layout_marginTop="@color/0x00001001" layout_marginBottom="@color/0x00001401">
+    <LinearLayout orientation="0" layout_width="-1" layout_height="-2">
+      <ImageView layout_gravity="@0x00000011/t11" id="@ref/0x7f0b0110" layout_width="@color/0x00001801" layout_height="@color/0x00001801" scaleType="3" importantForAccessibility="2" layout_marginStart="@color/0x00001001" layout_marginEnd="@color/0x00001001">
+      </ImageView>
+      <TextView textSize="@color/0x00001002" textColor="@0x01010036/t02" layout_gravity="@0x00000010/t11" id="@ref/0x7f0b0117" layout_width="@color/0x00000001" layout_height="-2" layout_weight="@dim/0x3f800000" fontFamily="@ref/0x7f090041" textDirection="5">
+      </TextView>
+      <ImageButton id="@ref/0x7f0b010e" layout_width="-2" layout_height="-2" minWidth="@ref/0x7f070284" minHeight="@ref/0x7f070284" tint="@0x01010038/t02" tintMode="5">
+      </ImageButton>
+    </LinearLayout>
+    <FrameLayout id="@ref/0x7f0b010f" layout_width="-1" layout_height="-2">
+    </FrameLayout>
+  </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

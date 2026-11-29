@@ -1,0 +1,3 @@
+<!-- FILE deskclock-9.3-mining/anim-all/audio_animation_animation_interpolator_0__3r.xml -->
+<pathInterpolator pathData="M 0.0,0.0 c 0.902592854345,0.0 0.154332561647,1.0 1.0,1.0">
+</pathInterpolator>

@@ -1,0 +1,5 @@
+<!-- FILE deskclock-9.3-mining/screensaver/screensaver_icon__8O.xml -->
+<vector height="@color/0x00001801" width="@color/0x00001801" viewportWidth="@dim/0x42400000" viewportHeight="@dim/0x42400000">
+  <path fillColor="@ref/0x7f060bbd" pathData="M22.1,20c0,-1.8 0.6,-3.5 1.5,-5c-4.8,0.2 -8.7,4.2 -8.7,9c0,5 4.1,9 9,9c3.1,0 5.8,-1.6 7.5,-4C26.2,29 22.1,25 22.1,20z">
+  </path>
+</vector>

@@ -1,0 +1,13 @@
+<!-- FILE deskclock-9.3-mining/bedtime-layout/bedtime_morning_settings__MD.xml -->
+<androidx.constraintlayout.widget.ConstraintLayout id="@ref/0x7f0b00d7" paddingBottom="@color/0x00000801" layout_width="-1" layout_height="-2">
+  <include id="@ref/0x7f0b0419" layout_width="-1" layout_height="-2" layout_marginTop="@color/0x00000801" layout_constraintTop_toTopOf="0" layout="@ref/0x7f0e003c">
+  </include>
+  <include id="@ref/0x7f0b0417" layout_width="-1" layout_height="-2" layout_marginTop="@color/0x00000801" layout_constraintTop_toBottomOf="@ref/0x7f0b0419" layout="@ref/0x7f0e003c">
+  </include>
+  <include id="@ref/0x7f0b041b" layout_width="-1" layout_height="-2" layout_marginTop="@color/0x00000801" layout_constraintTop_toBottomOf="@ref/0x7f0b0417" layout="@ref/0x7f0e003c">
+  </include>
+  <include id="@ref/0x7f0b041c" layout_width="-1" layout_height="-2" layout_marginTop="@color/0x00000801" layout_constraintTop_toBottomOf="@ref/0x7f0b041b" layout="@ref/0x7f0e003c">
+  </include>
+  <TextView textAppearance="@ref/0x7f150427" gravity="@0x00800013/t11" id="@ref/0x7f0b0627" background="@0x7f04058a/t02" focusable="true" visibility="2" layout_width="@color/0x00000001" layout_height="-2" layout_marginTop="@color/0x00000801" drawablePadding="@color/0x00001401" textAlignment="5" paddingStart="@color/0x00001401" paddingEnd="@color/0x00001001" paddingVertical="@color/0x00000801" layout_constraintEnd_toEndOf="0" layout_constraintHeight_min="@color/0x00004001" layout_constraintStart_toStartOf="0" layout_constraintTop_toBottomOf="@ref/0x7f0b041c">
+  </TextView>
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,3 @@
+<!-- FILE deskclock-9.3-mining/font/google_sans__W9.xml -->
+<font-family fontProviderAuthority="com.google.android.gms.fonts" fontProviderQuery="Google Sans" fontProviderPackage="com.google.android.gms" fontProviderCerts="@ref/0x7f03000a" fontProviderSystemFontFamily="google-sans" fontProviderAuthority="com.google.android.gms.fonts" fontProviderCerts="@ref/0x7f03000a" fontProviderPackage="com.google.android.gms" fontProviderQuery="Google Sans" fontProviderSystemFontFamily="google-sans">
+</font-family>

@@ -1,0 +1,7 @@
+<!-- FILE deskclock-9.3-mining/switch-drawable/abc_switch_thumb_material__7H.xml -->
+<selector>
+  <item state_checked="true" drawable="@ref/0x7f0800bd">
+  </item>
+  <item drawable="@ref/0x7f0800bc">
+  </item>
+</selector>

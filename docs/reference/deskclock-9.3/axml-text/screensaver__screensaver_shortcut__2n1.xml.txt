@@ -1,0 +1,7 @@
+<!-- FILE deskclock-9.3-mining/screensaver/screensaver_shortcut__2n1.xml -->
+<adaptive-icon>
+  <background drawable="@ref/0x7f060bbc">
+  </background>
+  <foreground drawable="@ref/0x7f08031a">
+  </foreground>
+</adaptive-icon>

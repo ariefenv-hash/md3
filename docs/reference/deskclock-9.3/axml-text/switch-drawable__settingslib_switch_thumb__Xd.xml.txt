@@ -1,0 +1,11 @@
+<!-- FILE deskclock-9.3-mining/switch-drawable/settingslib_switch_thumb__Xd.xml -->
+<layer-list>
+  <item left="@color/0x00000401" top="@color/0x00000401" right="@color/0x00000401" bottom="@color/0x00000401">
+    <shape shape="1">
+      <size height="@color/0x00001401" width="@color/0x00001401">
+      </size>
+      <solid color="@ref/0x7f060bac">
+      </solid>
+    </shape>
+  </item>
+</layer-list>

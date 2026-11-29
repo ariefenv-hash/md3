@@ -1,0 +1,27 @@
+<!-- FILE deskclock-9.3-mining/switch-drawable/mtrl_switch_thumb__cA1.xml -->
+<animated-selector height="@ref/0x7f070692" width="@ref/0x7f070692">
+  <item state_pressed="true" id="@ref/0x7f0b0425" drawable="@ref/0x7f0802bf">
+  </item>
+  <item state_checked="true" id="@ref/0x7f0b0127" drawable="@ref/0x7f0802bc">
+  </item>
+  <item id="@ref/0x7f0b0624" drawable="@ref/0x7f0802bc" state_with_icon="true">
+  </item>
+  <item id="@ref/0x7f0b05e2" drawable="@ref/0x7f0802c2">
+  </item>
+  <transition drawable="@ref/0x7f0802c0" toId="@ref/0x7f0b0127" fromId="@ref/0x7f0b0425">
+  </transition>
+  <transition drawable="@ref/0x7f0802c0" toId="@ref/0x7f0b0624" fromId="@ref/0x7f0b0425">
+  </transition>
+  <transition drawable="@ref/0x7f0802c1" toId="@ref/0x7f0b05e2" fromId="@ref/0x7f0b0425">
+  </transition>
+  <transition drawable="@ref/0x7f0802bd" toId="@ref/0x7f0b0425" fromId="@ref/0x7f0b0127">
+  </transition>
+  <transition drawable="@ref/0x7f0802be" toId="@ref/0x7f0b05e2" fromId="@ref/0x7f0b0127">
+  </transition>
+  <transition drawable="@ref/0x7f0802bd" toId="@ref/0x7f0b0425" fromId="@ref/0x7f0b0624">
+  </transition>
+  <transition drawable="@ref/0x7f0802c4" toId="@ref/0x7f0b0425" fromId="@ref/0x7f0b05e2">
+  </transition>
+  <transition drawable="@ref/0x7f0802c3" toId="@ref/0x7f0b0127" fromId="@ref/0x7f0b05e2">
+  </transition>
+</animated-selector>

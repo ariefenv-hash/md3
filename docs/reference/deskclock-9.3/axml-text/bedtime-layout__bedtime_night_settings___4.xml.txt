@@ -1,0 +1,9 @@
+<!-- FILE deskclock-9.3-mining/bedtime-layout/bedtime_night_settings___4.xml -->
+<LinearLayout orientation="1" id="@ref/0x7f0b00d7" paddingBottom="@color/0x00000801" layout_width="-1" layout_height="-2">
+  <include id="@ref/0x7f0b0416" layout_width="-1" layout_height="-2" layout_marginTop="@color/0x00000801" layout_constraintTop_toBottomOf="@ref/0x7f0b00da" layout="@ref/0x7f0e003c">
+  </include>
+  <include id="@ref/0x7f0b041d" layout_width="-1" layout_height="-2" layout_marginTop="@color/0x00000801" layout_constraintTop_toBottomOf="@ref/0x7f0b0416" layout="@ref/0x7f0e003c">
+  </include>
+  <include id="@ref/0x7f0b041a" visibility="2" layout_width="-1" layout_height="-2" layout_marginTop="@color/0x00000801" layout_constraintTop_toBottomOf="@ref/0x7f0b041d" layout="@ref/0x7f0e003c">
+  </include>
+</LinearLayout>

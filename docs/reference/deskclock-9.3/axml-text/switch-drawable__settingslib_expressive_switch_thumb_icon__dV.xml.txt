@@ -1,0 +1,7 @@
+<!-- FILE deskclock-9.3-mining/switch-drawable/settingslib_expressive_switch_thumb_icon__dV.xml -->
+<selector>
+  <item state_checked="true" drawable="@ref/0x7f080329">
+  </item>
+  <item state_checked="false" drawable="@ref/0x7f08032b">
+  </item>
+</selector>

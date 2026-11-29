@@ -1,0 +1,15 @@
+<!-- FILE deskclock-9.3-mining/bedtime-layout/bedtime_cough_snore__-3.xml -->
+<FrameLayout visibility="2" layout_width="-1" layout_height="-2">
+  <Button id="@ref/0x7f0b00db" layout_width="-2" layout_height="-2" layout_marginTop="@color/0x00000801" text="@ref/0x7f140210" layout_marginStart="@ref/0x7f070071">
+  </Button>
+  <androidx.constraintlayout.widget.ConstraintLayout id="@ref/0x7f0b00c9" layout_width="-1" layout_height="-2">
+    <View id="@ref/0x7f0b00ca" background="@0x01010031/t02" layout_width="@color/0x00000001" layout_height="@color/0x00000401" importantForAccessibility="2" layout_constraintEnd_toEndOf="0" layout_constraintStart_toStartOf="0" layout_constraintTop_toTopOf="0">
+    </View>
+    <ImageView id="@ref/0x7f0b0110" layout_width="@color/0x00001201" layout_height="@color/0x00001201" scaleType="3" importantForAccessibility="2" layout_marginHorizontal="@color/0x00001301" layout_marginVertical="@color/0x00000f01" layout_constraintStart_toStartOf="0" layout_constraintTop_toBottomOf="@ref/0x7f0b00ca" srcCompat="@ref/0x7f0802ff" tint="@0x01010038/t02" tintMode="5">
+    </ImageView>
+    <TextView textSize="@color/0x00001002" textColor="@0x01010036/t02" gravity="@0x00000010/t11" id="@ref/0x7f0b0117" layout_width="@color/0x00000001" layout_height="@ref/0x7f070284" text="@ref/0x7f140210" singleLine="true" fontFamily="@ref/0x7f090041" textDirection="5" layout_marginStart="@color/0x00001301" layout_constraintStart_toEndOf="@ref/0x7f0b0110" layout_constraintTop_toBottomOf="@ref/0x7f0b00ca">
+    </TextView>
+    <include id="@ref/0x7f0b00c8" layout_width="@color/0x00000001" layout_height="-2" layout_constraintEnd_toEndOf="0" layout_constraintStart_toStartOf="0" layout_constraintTop_toBottomOf="@ref/0x7f0b0117" layout="@ref/0x7f0e0036">
+    </include>
+  </androidx.constraintlayout.widget.ConstraintLayout>
+</FrameLayout>

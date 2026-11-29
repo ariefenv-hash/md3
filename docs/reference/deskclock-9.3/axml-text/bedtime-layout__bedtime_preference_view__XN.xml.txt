@@ -1,0 +1,11 @@
+<!-- FILE deskclock-9.3-mining/bedtime-layout/bedtime_preference_view__XN.xml -->
+<androidx.constraintlayout.widget.ConstraintLayout background="@0x7f04058a/t02" paddingTop="@color/0x00000801" paddingBottom="@color/0x00000801" layout_width="-1" layout_height="-2">
+  <ImageView id="@ref/0x7f0b0414" layout_width="@color/0x00001801" layout_height="@color/0x00001801" scaleType="3" importantForAccessibility="2" layout_marginStart="@color/0x00001401" layout_constraintBottom_toBottomOf="0" layout_constraintStart_toStartOf="0" layout_constraintTop_toTopOf="0">
+  </ImageView>
+  <TextView textSize="@color/0x00001002" textColor="@0x01010036/t02" id="@ref/0x7f0b0415" layout_width="@color/0x00000001" layout_height="-2" textDirection="5" layout_marginStart="@color/0x00001401" layout_constraintBottom_toTopOf="@ref/0x7f0b0418" layout_constraintEnd_toStartOf="@ref/0x7f0b0126" layout_constraintStart_toEndOf="@ref/0x7f0b0414" layout_constraintTop_toTopOf="0" layout_constraintVertical_chainStyle="2">
+  </TextView>
+  <TextView textSize="@color/0x00000e02" textColor="@0x01010038/t02" ellipsize="3" id="@ref/0x7f0b0418" layout_width="@color/0x00000001" layout_height="-2" maxLines="2" textDirection="5" layout_marginStart="@color/0x00001401" layout_marginEnd="@color/0x00001401" layout_constraintBottom_toBottomOf="0" layout_constraintEnd_toStartOf="@ref/0x7f0b0126" layout_constraintStart_toEndOf="@ref/0x7f0b0414" layout_constraintTop_toBottomOf="@ref/0x7f0b0415">
+  </TextView>
+  <CheckBox id="@ref/0x7f0b0126" background="@ref/0x0106000d" focusable="true" visibility="2" saveEnabled="false" layout_width="-2" layout_height="-2" layout_centerVertical="true" importantForAccessibility="2" layout_marginStart="@color/0x00000401" layout_alignParentEnd="true" paddingHorizontal="@ref/0x7f070084" layout_constraintBottom_toBottomOf="0" layout_constraintEnd_toEndOf="0" layout_constraintTop_toTopOf="0">
+  </CheckBox>
+</androidx.constraintlayout.widget.ConstraintLayout>

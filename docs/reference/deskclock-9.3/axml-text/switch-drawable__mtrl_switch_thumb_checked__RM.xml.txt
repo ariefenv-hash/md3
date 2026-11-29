@@ -1,0 +1,7 @@
+<!-- FILE deskclock-9.3-mining/switch-drawable/mtrl_switch_thumb_checked__RM.xml -->
+<vector height="@ref/0x7f070692" width="@ref/0x7f070692" viewportWidth="@ref/0x7f0c0078" viewportHeight="@ref/0x7f0c0078">
+  <group name="@ref/0x7f1403d0" pivotX="@ref/0x7f0c0077" pivotY="@ref/0x7f0c0077">
+    <path name="@ref/0x7f1403d3" fillColor="@0xffffffff/t1c" pathData="@ref/0x7f1403d1">
+    </path>
+  </group>
+</vector>

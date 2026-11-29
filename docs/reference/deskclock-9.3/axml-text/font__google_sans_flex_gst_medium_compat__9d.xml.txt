@@ -1,0 +1,7 @@
+<!-- FILE deskclock-9.3-mining/font/google_sans_flex_gst_medium_compat__9d.xml -->
+<font-family fontProviderAuthority="com.google.android.gms.fonts" fontProviderCerts="@ref/0x7f03000a" fontProviderPackage="com.google.android.gms">
+  <fallback fontProviderQuery="Google Sans Flex" fontProviderSystemFontFamily="google-sans-flex">
+  </fallback>
+  <fallback fontProviderQuery="Google Sans Text:500" fontProviderSystemFontFamily="google-sans-text-medium">
+  </fallback>
+</font-family>

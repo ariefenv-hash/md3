@@ -1,0 +1,3 @@
+<!-- FILE deskclock-9.3-mining/anim-all/linear_indeterminate_line2_tail_interpolator__aJ1.xml -->
+<pathInterpolator controlX1="@dim/0x3dcccccd" controlY1="@dim/0x00000000" controlX2="@dim/0x3ee66666" controlY2="@dim/0x3f800000">
+</pathInterpolator>
