@@ -1760,3 +1760,15 @@
 - **生成件随树再生**：test-coverage-matrix（52 应用 core 45/45）/ test-prefix-inventory 337 / e2e-inventory 220 / missing-refs-triage parity 0（注意再生顺序：全部源码改完最后再生，F2 标题改动曾致矩阵二次漂移）
 - **门禁终账**：vitest **6279/6279·337 全绿** + check:comments 过 + typecheck rc=0 + build（precache 391）+ check:dist 过 + dist-parity 5/5 + e2e:dist 45/45 + e2e-clock93-ring 12/12
 - **断点交接**：①响铃层音频缺真铃音选择 UI（默认池首位 Oxygen.ogg；铃声选择器=设置页 DefaultRingtonePreference 车道，与 9.3 设置页同批）②渐强/自动静默常量已逐值入 core，UI 暴露面待 9.3 设置页（勿臆造 9.3 不存在的控件）③响铃触发依赖 rAF sec 门——后台冻结期错过不补（MISSED 略），与真机进程模型一致已注释存档
+
+## 2026-11-29 窗 · v11.56 clock93 设置页移植（§14 方针线用户指令：「当前重点仍然是处理时钟 9.3」——v11.55 断点交接①②铃声选择 UI + 渐强/自动静默 UI 暴露落地）
+
+- **真值链四路考证**：结构 = AOSP res/xml/settings.xml（Android 17 同源 fork GrapheneOS main 实拉，googlesource/CDN 沙箱不通换通道）；键值缺省 = docs/reference/deskclock/SettingsDAO.java（L134/L237/L275/L284/L326-336/L343/L352/L153/L293 带缺省实参逐值）；条目数组 = AOSP arrays.xml 实拉（auto_silence_values 1/5/10/15/20/25+-1 / snooze_duration_values 1..30 / crescendo_values 0+5..60 / volume_button_setting_values ['1','2','0'] / week_start_values [7,1,2]）；zh 文案 = gastown93/zh-strings.tsv 逐字优先（18 条 0x 锚）+ AOSP zh-rCN arrays 补缺（时钟区段/暂停/关闭/控制音量/星期六日一/5 秒..60 秒/N 分钟）
+- **设置页**（⋮ menu_item_settings → SettingsActivity 语义全屏页，层序 35 压主壳、被 sheet40/ring60 压——ListPreference/RingtonePicker 复用 sheet 真源）：三区段序 = settings.xml 原序（时钟/闹钟/定时器）；十二行 = 默认闹钟提示音（池 6 枚+静音，选中即预听）/闹钟音量（AlarmVolumePreference 行内 M3 竖柄滑杆 createM3Slider 单一真源+预听）/逐步增大音量×2/闹铃时长/延后时长/音量按钮功能/一周的第一天/显示含秒数的时间/定时器提示音/定时器振动
+- **消费面全接线**：默认铃声→startRingAudio（silent=响铃层在场无声、缺位回落池首位）；闹钟音量→volGain 独立增益级（合成 master→volGain 链/资产 audio.volume/预听三面同源，渐强包络独立乘）；渐强闹钟/计时器→startRingAudio/playTimerExpireTone 包络入参；自动静默→armed 门（-1 永不=不武装）；延后→新闹钟缺省（SNOOZE_CHOICES 翻面 1..30，v11.55 的 5..30 步进勘误）；计时器振动→到期翻转帧 navigator.vibrate 400ms 单脉冲（AOSP pattern 无取证=自创标注）；weekStart→闹钟表单日序+describeDays（顺修 java 日→WEEKDAY_ZH 下标 d-1 映射 bug）；含秒数→主钟 HH:MM:SS
+- **诚实边界（settings.xml 余行不落地，勿臆造）**：clock_style（9.3 Gastown 主钟仅数字形态，指针表盘零视觉取证）/automatic_home_clock+home_time_zone（家钟卡语义+时区 zh 清单未取证）/date_time（系统入口无宿主）/音量按钮行为面（值落存档真实、设备音量键无宿主）；闹钟每铃铃声（sheet 无铃声行）待后续车道
+- **测试**：tests/clock93-settings.test.js 29 项三层（core 值逐值+zh tsv 行断言/结构锚层序 35+三区段+行序/消费面接线锚）；scripts/e2e-clock93-settings.mjs 24 项 ALL PASS；ring-exec 两锚重锚（消费面改写）/ui-core import 锚/v1153 Escape 收起序重锚（弹层→设置页→菜单）/e2e-playwright-skeleton F2 演进 221/4/217（adoption §7.3 v11.56 评审批登记 A→B）
+- **生成件随树再生 8 件**：矩阵/test-prefix 338/e2e-inventory 221/triage parity 0/dup/hex 1102/storage-keys 139（settings 入既有 clock93-v1 无新键）/monolith——矩阵因后置重锚补一轮再生（「全部改完最后再生」教训沿用）
+- **门禁终账**：vitest **6307/6307·338 全绿** + check:comments 过 + typecheck rc=0 + build precache 392 + check:dist 过 + dist-parity 5/5 + e2e:dist 45/45 + e2e:sweep 52/52 GREEN + ring e2e 12/12 + settings e2e 24/24
+- **滚版**：roll-version.py 11.55→11.56（68 文件）+ CSS/根 html 版本锚补扫 6 文件（扫描面不含 .css 缺口与上窗同款，扩面建议仍留产线裁决）
+- **断点交接**：①闹钟每铃铃声（9.3 逐闹钟铃声车道待取证）②ringtone_search_empty 搜索音乐云声面未落（无通道）③设置页入场动效未做（无 arsc 取证）④clock_style/家钟两行等取证齐后按本页行范式补落
