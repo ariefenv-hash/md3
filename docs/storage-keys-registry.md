@@ -2,9 +2,9 @@
 
 > **数据真源**：`docs/audits/storage-keys-registry.json`（生成件单真源）← `node scripts/gen-storage-keys-registry.mjs`（再生）/ `--check`（逐字节校验）。本文为人读版，随树再生。
 > 扫描口径：Pass1 直接调用点字面键 + Pass2 键常量定义（同文件须有 localStorage 访问）；排除 `apps/_shared/vendor/`（第三方库内部键：highlight/epub 等，非项目命名空间）、`dist/`、`*.test.*`。
-> 卡面证据（v10.72，18 种）→ 本表（v11.37 #322 现值 **138 键**；#283 处置②六批收编 37+F 档豁免 2 + #322 新增命名空间键 1）：键名面随 41 应用+11 native 扩张增长 5.8 倍，四套并存问题面同步收窄——本表即处置②收编与③硬门禁的基线。
+> 卡面证据（v10.72，18 种）→ 本表（v11.37 #322 现值 **138 键**；#283 处置②六批收编 37+F 档豁免 2 + #322 新增命名空间键 1；v11.55 随树再生存档 #330 五轴 `ios-desktop:clock-axes-v1` +1 = 139）：键名面随 41 应用+11 native 扩张增长 5.8 倍，四套并存问题面同步收窄——本表即处置②收编与③硬门禁的基线。
 
-## 总账（v11.37 #322 现值：138 键）
+## 总账（v11.37 #322 现值：139 键；v11.55 登记 #330 clock-axes-v1）
 
 | 分组 | 键数 | 说明 |
 | --- | --- | --- |
@@ -101,6 +101,8 @@
 | `ios-desktop:weather-relocate-min-v1` | constant | `ios-desktop/apps/weather/index.html` |
 | `ios-desktop:calevents-v1` | constant/direct | `ios-desktop/apps/calendar/index.html` 写端 + `ios-desktop/apps/clock-app/app.mjs` 读端回落 |
 | `ios-desktop:calnotes-v2` | constant | `ios-desktop/apps/calendar/index.html` 写端 + `ios-desktop/js/cal-sync.js` 读端回落 |
+| `ios-desktop:clock93-v1` | constant | `ios-desktop/apps/clock-app/app.mjs`（v11.52 #330 引入，v11.55 登记补账） |
+| `ios-desktop:clock-axes-v1` | constant | `ios-desktop/js/aosp/clock-axes.js`（v11.54 #330 五轴自由调节持久化键） |
 
 | `ios-desktop:books-progress-v1` | constant | `ios-desktop/apps/books/index.html` |
 | `ios-desktop:books-settings-v1` | constant | `ios-desktop/apps/books/index.html` |

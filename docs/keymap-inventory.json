@@ -299,7 +299,7 @@
       "note": ""
     },
     {
-      "site": "js/theme-engine.js:1319",
+      "site": "js/theme-engine.js:1320",
       "target": "element",
       "capture": false,
       "keys": [],
@@ -307,7 +307,7 @@
       "note": ""
     },
     {
-      "site": "js/theme-engine.js:1460",
+      "site": "js/theme-engine.js:1461",
       "target": "element",
       "capture": false,
       "keys": [
@@ -481,16 +481,16 @@
     {
       "key": " ",
       "op": "===",
-      "site": "js/theme-engine.js:1319",
-      "contextSite": "js/theme-engine.js:1319",
+      "site": "js/theme-engine.js:1320",
+      "contextSite": "js/theme-engine.js:1320",
       "contextTarget": "element",
       "contextCapture": false
     },
     {
       "key": " ",
       "op": "===",
-      "site": "js/theme-engine.js:1461",
-      "contextSite": "js/theme-engine.js:1460",
+      "site": "js/theme-engine.js:1462",
+      "contextSite": "js/theme-engine.js:1461",
       "contextTarget": "element",
       "contextCapture": false
     },
@@ -745,16 +745,16 @@
     {
       "key": "Enter",
       "op": "===",
-      "site": "js/theme-engine.js:1319",
-      "contextSite": "js/theme-engine.js:1319",
+      "site": "js/theme-engine.js:1320",
+      "contextSite": "js/theme-engine.js:1320",
       "contextTarget": "element",
       "contextCapture": false
     },
     {
       "key": "Enter",
       "op": "===",
-      "site": "js/theme-engine.js:1461",
-      "contextSite": "js/theme-engine.js:1460",
+      "site": "js/theme-engine.js:1462",
+      "contextSite": "js/theme-engine.js:1461",
       "contextTarget": "element",
       "contextCapture": false
     },
@@ -1069,8 +1069,8 @@
     "dKey": {
       "bound": false,
       "lockScreenKeydownSites": 0,
-      "unlockGestureAnchor": "js/lock-screen.js:675",
-      "verdict": "成立：全树 0 处 'd'/'D' 键面消费 + lock-screen.js 0 处 keydown 注册 + 解锁唯一沿 = pointerdown 手势/按钮（js/lock-screen.js:675）→ 解锁手势-only，D 键不解锁为设计意图（#305 实测根因闭环）"
+      "unlockGestureAnchor": "js/lock-screen.js:713",
+      "verdict": "成立：全树 0 处 'd'/'D' 键面消费 + lock-screen.js 0 处 keydown 注册 + 解锁唯一沿 = pointerdown 手势/按钮（js/lock-screen.js:713）→ 解锁手势-only，D 键不解锁为设计意图（#305 实测根因闭环）"
     },
     "aKey": {
       "bound": false,
@@ -1080,7 +1080,7 @@
     "spaceSites": 8
   },
   "boundary": {
-    "scannedFiles": 282,
+    "scannedFiles": 283,
     "appLayerFiles": 71,
     "iframeDirs": 41,
     "nativeApps": 71

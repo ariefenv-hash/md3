@@ -16,7 +16,7 @@
 
 ## ② 键绑定注册表（keydown 注册点 × 消费键面）
 
-扫描集：ios-desktop/js 全树 282 个 .js（含 aosp/ 与 apps/）。target 三类：document / window / element（组件内焦点层）。键面 = 注册块内 `*.key === 'X'` 字面比较（lower-case 比较已归一登记）。
+扫描集：ios-desktop/js 全树 283 个 .js（含 aosp/ 与 apps/）。target 三类：document / window / element（组件内焦点层）。键面 = 注册块内 `*.key === 'X'` 字面比较（lower-case 比较已归一登记）。
 
 | 注册点 | target | capture | 消费键面 | 注册行前注释尾注（verbatim） |
 |---|---|---|---|---|
@@ -47,8 +47,8 @@
 | js/sidebubble.js:571 | document | true | （无键面比较——行为性监听） |  |
 | js/sound-haptics.js:387 | document | false | （无键面比较——行为性监听） |  |
 | js/taskbar.js:394 | document | false | Escape |  |
-| js/theme-engine.js:1319 | element | false | （无键面比较——行为性监听） |  |
-| js/theme-engine.js:1460 | element | false | Space | Enter |  |
+| js/theme-engine.js:1320 | element | false | （无键面比较——行为性监听） |  |
+| js/theme-engine.js:1461 | element | false | Space | Enter |  |
 | js/volume-dialog.js:576 | document | false | Escape |  |
 | js/volume-dialog.js:810 | window | false | AudioVolumeDown | AudioVolumeMute | AudioVolumeUp | Escape | VolumeDown | VolumeMute | VolumeUp | 音量键（浏览器媒体键：Chrome key = AudioVolumeUp/Down/Mute，Windows 旧版 = VolumeUp/Down） |
 | js/widget-board.js:1174 | element | false | Space | Enter |  |
@@ -74,8 +74,8 @@
 | Space | === | js/folder.js:156 | js/folder.js:155 | element | bubble |
 | Space | === | js/folder.js:384 | js/folder.js:383 | element | bubble |
 | Space | === | js/quick-settings.js:755 | （移位/具名处理器） |  |  |
-| Space | === | js/theme-engine.js:1319 | js/theme-engine.js:1319 | element | bubble |
-| Space | === | js/theme-engine.js:1461 | js/theme-engine.js:1460 | element | bubble |
+| Space | === | js/theme-engine.js:1320 | js/theme-engine.js:1320 | element | bubble |
+| Space | === | js/theme-engine.js:1462 | js/theme-engine.js:1461 | element | bubble |
 | Space | === | js/widget-board.js:1175 | js/widget-board.js:1174 | element | bubble |
 | / | === | js/performance.js:66 | （移位/具名处理器） |  |  |
 | ArrowDown | === | js/search-service.js:367 | js/search-service.js:366 | element | bubble |
@@ -107,8 +107,8 @@
 | Enter | === | js/folder.js:384 | js/folder.js:383 | element | bubble |
 | Enter | === | js/quick-settings.js:755 | （移位/具名处理器） |  |  |
 | Enter | === | js/search-service.js:379 | js/search-service.js:366 | element | bubble |
-| Enter | === | js/theme-engine.js:1319 | js/theme-engine.js:1319 | element | bubble |
-| Enter | === | js/theme-engine.js:1461 | js/theme-engine.js:1460 | element | bubble |
+| Enter | === | js/theme-engine.js:1320 | js/theme-engine.js:1320 | element | bubble |
+| Enter | === | js/theme-engine.js:1462 | js/theme-engine.js:1461 | element | bubble |
 | Enter | === | js/widget-board.js:1175 | js/widget-board.js:1174 | element | bubble |
 | Escape | !== | js/apps/music.js:29 | js/apps/music.js:28 | document | bubble |
 | Escape | !== | js/sidebubble.js:504 | （移位/具名处理器） |  |  |
@@ -157,7 +157,7 @@
 
 ## ⑤ 裁决面（源码实证，扫描数据派生）
 
-- **D 键解锁**：成立：全树 0 处 'd'/'D' 键面消费 + lock-screen.js 0 处 keydown 注册 + 解锁唯一沿 = pointerdown 手势/按钮（js/lock-screen.js:675）→ 解锁手势-only，D 键不解锁为设计意图（#305 实测根因闭环）
+- **D 键解锁**：成立：全树 0 处 'd'/'D' 键面消费 + lock-screen.js 0 处 keydown 注册 + 解锁唯一沿 = pointerdown 手势/按钮（js/lock-screen.js:713）→ 解锁手势-only，D 键不解锁为设计意图（#305 实测根因闭环）
 
 - **A 键锁屏感**：成立：全树 0 处 'a'/'A' 键面消费；锁屏任意 keydown 仅 activity 标记（js/aod-ui.js:132）→ 实测「A：锁屏感」= 键盘无解锁沿的必然结果，非绑定行为
 

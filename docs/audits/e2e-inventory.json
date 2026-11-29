@@ -9,10 +9,10 @@
   },
   "read_only_pledge": "本清单为只读盘点：对 230 家裸脚本（生成时点现值）零删除零改写零改名；既有三通道（npm e2e:dist / npm e2e:sweep / 直跑）零触碰",
   "counts": {
-    "A": 2,
+    "A": 3,
     "B": 217,
     "C": 0,
-    "total": 219
+    "total": 220
   },
   "scripts": [
     {
@@ -30,6 +30,19 @@
       "referencedByNpm": true,
       "referencedByWorkflows": true,
       "head": "e2e-app-sweep.mjs — 全应用 sweep 自动化（#300）"
+    },
+    {
+      "file": "scripts/e2e-clock93-ring.mjs",
+      "basename": "e2e-clock93-ring.mjs",
+      "tier": "A",
+      "tierOverride": "",
+      "vPrefix": false,
+      "lines": 180,
+      "importsPlaywright": true,
+      "writesArtifacts": [],
+      "referencedByNpm": false,
+      "referencedByWorkflows": false,
+      "head": "e2e-clock93-ring.mjs — v11.54 响铃执行层 真实浏览器核验"
     },
     {
       "file": "scripts/e2e-dist-smoke.mjs",

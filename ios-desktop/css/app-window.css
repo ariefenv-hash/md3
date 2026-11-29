@@ -56,9 +56,9 @@
   z-index: 539; /* 紧贴 .app-window(540) 之下，恒定高于全部 closing-actor(501~538) */
 }
 
-/* ==================== 液态玻璃边缘高光合成层（v7.17 → v11.53 剔除） ====================
+/* ==================== 液态玻璃边缘高光合成层（v7.17 → v11.55 剔除） ====================
  * v7.17 曾以独立兄弟层承载 rim 高光 + specular 渐变（iOS 26 风格过渡层）；
- * v11.53 按用户裁决整体剔除 —— 「为了增强拟物感的高光，对拟物和扁平两边基本
+ * v11.55 按用户裁决整体剔除 —— 「为了增强拟物感的高光，对拟物和扁平两边基本
  * 都没啥作用效果」。dom.windowGlowLayer 置 null（index.html 元素删除），
  * app-window.js / app-window-parallel.js 全部 glow 驱动守卫空转零开销。 */
 .app-window.open {
@@ -311,7 +311,7 @@
 }
 
 
-/* ==================== v11.53 P2 开合动画期 backdrop 浮层合成器降级 ==================== */
+/* ==================== v11.55 P2 开合动画期 backdrop 浮层合成器降级 ==================== */
 /* 语义：bg-freeze.setAnimFreezeLock(true) 在 openApp/closeApp 同步挂 html.ios-anim-freeze、
    finishAnim 解锁瞬间摘除（异常路径由 app-window 冻结锁 finally 兜底保证解锁）。
    动画期窗口飞越 dock / widget 卡 / 文件夹浮层上方，这些半透毛玻璃层每帧重采样

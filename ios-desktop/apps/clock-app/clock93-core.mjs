@@ -1,6 +1,6 @@
 // ==================== clock93-core.mjs — Google Clock 9.3「Gastown」逻辑核（按源码从零重写） ====================
 //
-// v11.53 #330 返工：v11.53 的自创逻辑全部废弃，本文件逐条对齐反编译源码：
+// v11.55 #330 返工：v11.55 的自创逻辑全部废弃，本文件逐条对齐反编译源码：
 //   · 逻辑真源 = docs/reference/deskclock/*.java（AOSP DeskClock 模型，Google Clock 同源逻辑层）
 //     —— Timer.java 五态 / StopwatchModel.java 98 圈 / Weekdays.java 位掩码 / SettingsDAO.java snooze
 //     —— City.java 比较器（按当前 UTC 偏移（DST 实时）→ 名称）
@@ -113,7 +113,7 @@ export function formatDurationZh(mins) {
 // ---------------------------------------------------------------- 世界时钟（City.java 语义）
 /**
  * 城市时区偏移（分钟）——真实 IANA 时区 + DST 实时计算（City.java:
- * TimeZone.getOffset(now) 语义；v11.53 写死固定偏移已废弃）。
+ * TimeZone.getOffset(now) 语义；v11.55 写死固定偏移已废弃）。
  * Intl.DateTimeFormat timeZoneName='longOffset' → "GMT+09:00"。
  */
 export function cityOffsetMinutes(tzId, nowMs) {
@@ -419,4 +419,60 @@ export function nextTab(current, dir = 1) {
   const i = TAB_ORDER.indexOf(current);
   if (i < 0) return TAB_ORDER[0];
   return TAB_ORDER[(i + (dir > 0 ? 1 : -1) + TAB_ORDER.length) % TAB_ORDER.length];
+}
+
+// ---------------------------------------------------------------- 响铃执行层（v11.55 · docs/reference/deskclock 逐值移植）
+/** 响铃自动静默缺省分钟（SettingsDAO.java L343 getString(KEY_AUTO_SILENCE, "10")） */
+export const AUTO_SILENCE_DEFAULT_MIN = 10;
+/** 闹钟渐强缺省秒（SettingsDAO.java L275 getString(KEY_ALARM_CRESCENDO, "0") = 关） */
+export const ALARM_CRESCENDO_DEFAULT_SEC = 0;
+/** 计时器渐强缺省秒（SettingsDAO.java L284 getString(KEY_TIMER_CRESCENDO, "0") = 关） */
+export const TIMER_CRESCENDO_DEFAULT_SEC = 0;
+/** 渐强时长可选项（SettingsActivity crescendo_values 逐值：0=关 + 5..60 秒步进 5；
+ *  zh-strings.tsv crescendo_entries「渐强关闭/5 秒…60 秒」） */
+export const CRESCENDO_CHOICES = [0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60];
+
+/** 响铃层文案（zh-strings.tsv 逐字：alarm_alert_snooze_text「延后」/ alarm_alert_dismiss_text
+ *  「停止」/ alarm_alert_snooze_until「延后至%s」/ alarm_alert_snoozed_text「已延后」） */
+export const RING_STRINGS = Object.freeze({
+  snooze: '延后',
+  dismiss: '停止',
+  snoozeUntilPrefix: '延后至',
+  snoozed: '已延后',
+});
+
+/**
+ * 渐强音量包络（AsyncRingtonePlayer.java L194-206 computeVolume 逐字）：
+ *   fractionComplete = 1 - (stopTime - currentTime) / duration
+ *   （elapsedCrescendoTime = stopTime - currentTime 为距渐强完成的剩余时间，
+ *     故 fractionComplete 等价于已进行时间占比）；
+ *   gain dB = (fractionComplete * 40) - 40（-40dB 近无声 → 0dB 全量）；
+ *   volume = 10^(gain / 20)。
+ * duration <= 0（渐强关闭）→ 恒 1（不缩放）。
+ */
+export function computeCrescendoVolume(elapsedMs, durationMs) {
+  if (!durationMs || durationMs <= 0) return 1;
+  const fractionComplete = elapsedMs / durationMs;
+  const gain = (fractionComplete * 40) - 40;
+  return Math.pow(10, gain / 20);
+}
+
+/**
+ * 闹钟当秒触发判定：把时钟回退 1s 再求 nextAlarmAt，命中 (nowMs - 1000, nowMs]
+ * 即为「该秒触发」——每秒 tick 单次判定语义，同一闹钟不会跨秒重复触发。
+ * 贪睡态由调用方另册（snoozed 数组），本函数只判常规到期。
+ */
+export function isAlarmDueAt(alarm, nowMs, localOffsetMin = 0) {
+  if (!alarm || !alarm.enabled) return false;
+  // 探针回退 2s：nextAlarmAt 严格取「严格未来」时刻，闹钟目标恒为 X:X0:00.000 整秒界，
+  // 而 tick 门落在整秒界后 ~0-16ms —— 回退 1s 会让目标秒界 <= 探针被跳过（E2E 实证）。
+  // 命中窗 1100ms：秒界时刻在 (nowMs-1100, nowMs] 内即为「本 tick 该触发」，
+  // 每秒恰好一个 tick 调用 → 单次触发；冻结丢秒（rAF 断流）语义 = 错过不补（MISSED 略）。
+  const atBack = nextAlarmAt(alarm, nowMs - 2000, localOffsetMin);
+  return atBack > 0 && atBack <= nowMs && (nowMs - atBack) <= 1100;
+}
+
+/** 贪睡再响时刻（AlarmStateManager.setSnoozeState L438-444：实例响铃时刻 += snooze 分钟） */
+export function snoozeUntilMs(nowMs, minutes) {
+  return nowMs + minutes * 60000;
 }

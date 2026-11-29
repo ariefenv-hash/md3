@@ -28,7 +28,7 @@
   -webkit-backdrop-filter: blur(20px) saturate(180%);
   backdrop-filter: blur(20px) saturate(180%);
   border: 1px solid rgba(255, 255, 255, 0.14);
-  /* v11.53 border-top 亮边高光剔除（拟物增强，用户裁决）：四边统一 0.14 */
+  /* v11.55 border-top 亮边高光剔除（拟物增强，用户裁决）：四边统一 0.14 */
   border-radius: 26px;
   box-shadow: 0 12px 36px rgba(0, 0, 0, 0.36);
   pointer-events: auto;

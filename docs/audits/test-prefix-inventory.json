@@ -8,17 +8,18 @@
     "retirable-candidate": "退役候选：仅由 review 复核产生（人工确认），机器永不全自动判退役"
   },
   "counts": {
-    "total": 335,
-    "evergreen": 307,
+    "total": 337,
+    "evergreen": 309,
     "snapshot": 28,
     "review": 0,
     "retirable-candidate": 0,
-    "unversioned": 302
+    "unversioned": 303
   },
   "version_prefix_distribution": {
-    "(none)": 302,
+    "(none)": 303,
     "v1": 1,
     "v1037": 1,
+    "v1153": 1,
     "v150": 1,
     "v219": 1,
     "v223": 1,
@@ -1288,6 +1289,26 @@
         ],
         "cores": [],
         "missing": []
+      },
+      "note": "非版本前缀，已合常青命名范式"
+    },
+    {
+      "file": "clock93-ring-exec.test.js",
+      "version": null,
+      "stem": "clock93-ring-exec",
+      "tier": "evergreen",
+      "confidence": "high",
+      "evidence": {
+        "living_assets": [
+          "ios-desktop/apps/clock-app/clock93-core.mjs",
+          "ios-desktop/apps/clock-app/index.html",
+          "ios-desktop/apps/clock-app/app.mjs",
+          "ios-desktop/js/aosp/alarm-ringtone.js"
+        ],
+        "cores": [],
+        "missing": [
+          "../js/aosp/alarm-ringtone.js"
+        ]
       },
       "note": "非版本前缀，已合常青命名范式"
     },
@@ -5180,6 +5201,26 @@
         "missing": []
       },
       "note": "名称含快照/闸门信号 token → 推定交付时点快照；若内容实引行为契约则复核上调 evergreen"
+    },
+    {
+      "file": "v1153-switch-ripple-port.test.js",
+      "version": "v1153",
+      "stem": "switch-ripple-port",
+      "tier": "evergreen",
+      "confidence": "high",
+      "evidence": {
+        "living_assets": [
+          "ios-desktop/js/aosp/ripple-engine.js",
+          "ios-desktop/js/m3-controls.js",
+          "ios-desktop/css/md3-theme.css",
+          "ios-desktop/apps/clock-app/index.html",
+          "ios-desktop/apps/clock-app/app.mjs",
+          "ios-desktop/css/dynamic-icons.css"
+        ],
+        "cores": [],
+        "missing": []
+      },
+      "note": "内容实引现存资产（ios-desktop/js/aosp/ripple-engine.js 等14）→ 行为锚"
     },
     {
       "file": "v150-readme-version.test.js",

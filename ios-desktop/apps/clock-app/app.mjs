@@ -1,6 +1,6 @@
 // ==================== app.mjs — Google Clock 9.3「Gastown」DOM 接线（按源码从零重写） ====================
 //
-// v11.53 #330 返工：v11.53 自创交互面全部废弃。本模块只做接线，全部语义来自
+// v11.55 #330 返工：v11.55 自创交互面全部废弃。本模块只做接线，全部语义来自
 // clock93-core.mjs（AOSP 模型逐字）+ gastown93 布局证据：
 //   · 闹钟页 = 城市列表壳：主时钟帧（AutoSizing 56sp + 日期 + 下次闹钟行）+ 城市卡
 //     （fragment_world_clock / gastown_world_clock_item；城市按 City.java 比较器实时排序）
@@ -16,6 +16,8 @@ import { mountGastownNav } from './avd/gastown-nav.mjs';
 // 9.3 动效层：时长/缓动/几何逐值对照 gastown93 arsc 与 RippleShader.java（见文件头注释）
 import * as M93 from './g93-motion.mjs';
 import { initM3Switch } from '../../js/m3-controls.js'; // 安卓17 Expressive Switch 引擎（单一真源）
+// v11.55 响铃执行层：铃声资源真源（AOSP 元素系列 OGG 6 枚 + timer_expire.ogg，sha256 在测）
+import { ALARM_RINGTONES, alarmRingtoneUrl, readAudioResourceMode } from '../../js/aosp/alarm-ringtone.js';
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => (window.__mdEscape ? window.__mdEscape(String(s)) : String(s).replace(/[&<>"']/g, (c) => (
@@ -65,7 +67,7 @@ function loadState() {
   return null;
 }
 
-/** v11.53 旧结构（days 数组 / 固定 offset 城市）一次性迁移到位掩码 + IANA tzId */
+/** v11.55 旧结构（days 数组 / 固定 offset 城市）一次性迁移到位掩码 + IANA tzId */
 function migrateLegacy(o) {
   const daysBit = (arr) => ((arr || []).reduce((m, d) => m | ({ 1: 0x01, 2: 0x02, 3: 0x04, 4: 0x08, 5: 0x10, 6: 0x20, 0: 0x40 }[d] || 0), 0));
   return {
@@ -145,7 +147,7 @@ document.querySelectorAll('.gastown-nav .nav-item').forEach((it) => {
 });
 
 // ---------------------------------------------------------------- 闹钟页（gastown_alarm_time_collapsed 结构）
-// v11.53 拆分：renderAlarms = 结构重建（增删/开关/编辑交互路径）；tickAlarms =
+// v11.55 拆分：renderAlarms = 结构重建（增删/开关/编辑交互路径）；tickAlarms =
 // 每秒文本级增量（upcoming 文本值比对写入）。旧实现在主循环里每秒全量重建
 // innerHTML —— 全新 DOM 导致开关 transition 重放（「开关小球乱飞」根因之二：
 // 每秒一次小球从初始位置动画到选中位） + 每秒无谓重排，为性能杀手。
@@ -242,7 +244,7 @@ function openAlarmSheet(a) {
 }
 
 // ---------------------------------------------------------------- 世界时钟页（主时钟帧 + 城市卡）
-// v11.53 同闹钟页拆分：renderWorld = 结构重建（城市增删交互路径）；tickWorld =
+// v11.55 同闹钟页拆分：renderWorld = 结构重建（城市增删交互路径）；tickWorld =
 // 每秒文本级增量（时间/时差值比对写入），主循环不再每秒全量重建 innerHTML。
 function renderWorld() {
   const now = NOW();
@@ -538,7 +540,7 @@ window.addEventListener('keydown', (e) => {
 
 // ---------------------------------------------------------------- 顶栏溢出菜单（menu_item_* zh 逐字）
 // 9.3 Toolbar overflow 实锚（zh-strings.tsv L381-386：帮助/设置/发送反馈/
-// 开源许可/屏保/隐私权政策）；v11.53 半成品缺失即用户报告的「设置图标飞到
+// 开源许可/屏保/隐私权政策）；v11.55 半成品缺失即用户报告的「设置图标飞到
 // 哪里去了」。菜单项为系统级入口，桌面复刻仅展开/收起（不伪造行为）。
 function closeMenu() {
   $('g93Menu').hidden = true;
@@ -560,6 +562,179 @@ document.addEventListener('click', (e) => {
   closeMenu();
 });
 
+// ---------------------------------------------------------------- 响铃执行层（v11.55 · AlarmKlaxon/AsyncRingtonePlayer/AlarmStateManager 逐值移植）
+// 触发：isAlarmDueAt 当秒判定（core）+ 贪睡再响（AlarmStateManager.setSnoozeState L438-444
+// 语义：实例时刻 += snooze 分钟）；呈现：AlarmActivity 全屏告警（#g93RingLayer，深底 #18181B）；
+// 音频：aosp/alarm-ringtone.js 资产真源（auto=OGG 优先失败回落合成 / asset / synth，#158 统一开关），
+// 渐强 = computeCrescendoVolume 包络（AsyncRingtonePlayer.java L194-206 逐式；250ms 步进调度）；
+// 自动静默：SettingsDAO.java L343 缺省 10 分钟，到点停铃（AlarmStateManager L622-635 超时转
+// MISSED 态语义）；关闭：DISMISS（L96-97 删除实例）→ 单次闹钟（days===0）停用。
+const ring = {
+  alarmId: null, snoozeCount: 0, firedAtMs: 0,
+  silenceTimer: 0, loopTimer: 0, cresDurMs: 0, cresStartMs: 0,
+  audio: null, gain: null, ctx: null,           // asset 路径：<audio> + 音量包络定时器
+  nodes: null,                                   // synth 路径：WebAudio 声部
+};
+let snoozedAlarms = []; // [{ alarmId, atMs, snoozeCount }]（内存态，不入存档——与真机实例语义一致）
+
+/** 渐强包络落盘（250ms 步进 setValueAtTime；crescendoSec<=0 关闭=恒 1） */
+function scheduleCrescendoGain(gainParam, ctxNow, crescendoSec) {
+  const durMs = crescendoSec * 1000;
+  ring.cresDurMs = durMs;
+  ring.cresStartMs = NOW();
+  gainParam.cancelScheduledValues(ctxNow);
+  if (durMs <= 0) { gainParam.setValueAtTime(1, ctxNow); return; }
+  for (let ts = 0; ts <= durMs; ts += 250) {
+    gainParam.setValueAtTime(Math.max(0.0001, C.computeCrescendoVolume(ts, durMs)), ctxNow + ts / 1000);
+  }
+  gainParam.setValueAtTime(1, ctxNow + durMs / 1000 + 0.001);
+}
+
+/** 合成铃音（资源缺位/asset 模式静默失败/synth 强制时的兜底；音频资源语义见 alarm-ringtone.js 头注） */
+function startSynthRing(crescendoSec) {
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return;
+  const ctx = new AC();
+  const master = ctx.createGain(); master.connect(ctx.destination);
+  scheduleCrescendoGain(master.gain, ctx.currentTime, crescendoSec);
+  ring.ctx = ctx; ring.nodes = { master };
+  const chord = [261.63, 329.63, 392.0, 523.25];
+  const hit = () => {
+    const t0 = ctx.currentTime;
+    chord.forEach((f, i) => {
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = 'sine'; o.frequency.setValueAtTime(f, t0 + i * 0.15);
+      g.gain.setValueAtTime(0.01, t0 + i * 0.15);
+      g.gain.linearRampToValueAtTime(0.28, t0 + i * 0.15 + 0.1);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + i * 0.15 + 0.75);
+      o.connect(g); g.connect(master); o.start(t0 + i * 0.15); o.stop(t0 + i * 0.15 + 0.8);
+    });
+  };
+  hit();
+  ring.loopTimer = setInterval(hit, 2200);
+}
+
+/** 资产铃声（OGG loop + 音量包络按 250ms 步进跟随 computeCrescendoVolume） */
+function startAssetRing(url, crescendoSec) {
+  const audio = new Audio(url);
+  audio.loop = true;
+  audio.volume = Math.max(0.0001, C.computeCrescendoVolume(0, crescendoSec * 1000));
+  audio.play().catch(() => { startSynthRing(crescendoSec); return; });
+  ring.audio = audio;
+  if (crescendoSec > 0) {
+    ring.loopTimer = setInterval(() => {
+      const elapsed = NOW() - ring.cresStartMs;
+      if (elapsed >= ring.cresDurMs) { audio.volume = 1; clearInterval(ring.loopTimer); ring.loopTimer = 0; return; }
+      audio.volume = Math.max(0.0001, C.computeCrescendoVolume(elapsed, ring.cresDurMs));
+    }, 250);
+  }
+}
+
+function startRingAudio(crescendoSec) {
+  const mode = readAudioResourceMode(window.localStorage);
+  const url = alarmRingtoneUrl(ALARM_RINGTONES[0].id); // DefaultRingtonePreference 缺省位=池首位（铃声选择器属设置页车道）
+  if (mode === 'synth') { startSynthRing(crescendoSec); return; }
+  if (mode === 'asset') { if (url) startAssetRing(url, crescendoSec); return; }
+  // auto：资产优先，播放失败回落合成（startAssetRing 内 catch 已回落）
+  if (url) startAssetRing(url, crescendoSec); else startSynthRing(crescendoSec);
+}
+
+function stopRingAudio() {
+  clearInterval(ring.loopTimer); ring.loopTimer = 0;
+  if (ring.audio) { try { ring.audio.pause(); } catch (e) {} ring.audio = null; }
+  if (ring.nodes) { try { ring.nodes.master.disconnect(); } catch (e) {} ring.ctx.close(); ring.nodes = null; ring.ctx = null; }
+}
+
+/** 触发响铃（AlarmActivity 全屏告警 + 音频 + 自动静默 armed） */
+function startRinging(alarm, nowMs, snoozeCount) {
+  ring.alarmId = alarm.id; ring.snoozeCount = snoozeCount; ring.firedAtMs = nowMs;
+  const d = new Date(nowMs);
+  $('g93RingTime').textContent = `${C.pad2(d.getHours())}:${C.pad2(d.getMinutes())}`;
+  $('g93RingLabel').textContent = alarm.label || '闹钟';
+  $('g93RingSub').textContent = snoozeCount > 0
+    ? `${C.RING_STRINGS.snoozed} ${snoozeCount} 次`
+    : (C.describeDays(alarm.days) || '单次闹钟');
+  $('g93RingLayer').hidden = false;
+  startRingAudio(C.ALARM_CRESCENDO_DEFAULT_SEC);
+  // 自动静默（SettingsDAO.java L343 缺省 10 分钟；AlarmStateManager L622-635 超时 → MISSED 态语义）
+  clearTimeout(ring.silenceTimer);
+  ring.silenceTimer = setTimeout(() => stopRinging(true), C.AUTO_SILENCE_DEFAULT_MIN * 60000);
+}
+
+/** 停铃收面：missed（自动静默超时）与 dismiss（手动停止）共用；
+ *  单次闹钟（days===0）按 AlarmStateManager DISMISS/超时语义停用（参考源 L96-97 删除实例）。 */
+function stopRinging(missed = false) {
+  clearTimeout(ring.silenceTimer); ring.silenceTimer = 0;
+  stopRingAudio();
+  const a = state.alarms.find((x) => x.id === ring.alarmId);
+  if (a && a.days === 0) { a.enabled = false; save(); renderAlarms(); }
+  ring.alarmId = null; ring.snoozeCount = 0;
+  $('g93RingLayer').hidden = true;
+}
+
+/** 贪睡（AlarmStateManager.setSnoozeState L438-444：snoozeMinutes 来自闹钟缺省 10 分） */
+function snoozeRinging() {
+  const a = state.alarms.find((x) => x.id === ring.alarmId);
+  clearTimeout(ring.silenceTimer); ring.silenceTimer = 0;
+  stopRingAudio();
+  // 快照语义（AOSP AlarmInstance 自带响铃时刻）：贪睡再响以快照为准，不受闹钟后续编辑影响；
+  // 合成闹钟（forceRing 测试钩）同样可贪睡 —— 状态表查无记录时以缺省 10 分建实例
+  const snap = a || C.makeAlarm({ id: ring.alarmId || 'x', h: 0, m: 0 });
+  snoozedAlarms.push({
+    alarmId: snap.id,
+    atMs: C.snoozeUntilMs(NOW(), snap.snoozeMinutes || C.GASTOWN93_SPEC.defaultSnoozeMinutes),
+    snoozeCount: ring.snoozeCount + 1,
+    alarm: snap,
+  });
+  ring.alarmId = null; ring.snoozeCount = 0;
+  $('g93RingLayer').hidden = true;
+}
+
+/** 当秒触发判定（主循环 sec 门内调用）：常规到期 + 贪睡再响；响铃中不叠铃 */
+function checkAlarmFiring(now) {
+  if (ring.alarmId) return;
+  const idx = snoozedAlarms.findIndex((s) => now >= s.atMs);
+  if (idx >= 0) {
+    const s = snoozedAlarms.splice(idx, 1)[0];
+    // 快照优先（贪睡后闹钟被删/改不影响本次再响——AlarmInstance 实例语义）；
+    // 状态表记录存在且已禁用 → 本次再响取消
+    const live = state.alarms.find((x) => x.id === s.alarmId);
+    if (live && !live.enabled) return;
+    startRinging(live || s.alarm, now, s.snoozeCount);
+    return;
+  }
+  const due = state.alarms.find((x) => C.isAlarmDueAt(x, now, LOCAL_OFFSET));
+  if (due) startRinging(due, now, 0);
+}
+
+/** 计时器到期音（AsyncRingtonePlayer 双播放器语义：TimerStream 独立；渐强缺省关
+ *  SettingsDAO.java L284 KEY_TIMER_CRESCENDO "0"；synth 兜底 = 短促三连音） */
+let timerToneGuard = 0;
+function playTimerExpireTone() {
+  const now = NOW();
+  if (now - timerToneGuard < 1200) return; // 同批多计时器翻转只发一声
+  timerToneGuard = now;
+  const mode = readAudioResourceMode(window.localStorage);
+  if (mode !== 'synth') {
+    const url = alarmRingtoneUrl('timer_expire');
+    if (url) { const a = new Audio(url); a.volume = 1; a.play().catch(() => {}); return; }
+    if (mode === 'asset') return;
+  }
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return;
+  const ctx = new AC(), t0 = ctx.currentTime;
+  [880, 880, 880].forEach((f, i) => {
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = 'square'; o.frequency.setValueAtTime(f, t0 + i * 0.35);
+    g.gain.setValueAtTime(0.18, t0 + i * 0.35);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + i * 0.35 + 0.12);
+    o.connect(g); g.connect(ctx.destination); o.start(t0 + i * 0.35); o.stop(t0 + i * 0.35 + 0.14);
+  });
+}
+
+$('g93RingSnooze').addEventListener('click', snoozeRinging);
+$('g93RingDismiss').addEventListener('click', () => stopRinging(false));
+
 // ---------------------------------------------------------------- 主循环（单一 rAF；tick 全部经 Timer.java 语义）
 let lastClockSec = -1;
 function loop() {
@@ -571,7 +746,7 @@ function loop() {
       const next = C.timerExpireIfDue(t, now);
       if (next !== t) { state.timers[i] = next; flipped = true; }
     });
-    if (flipped) { renderTimerCards(); }
+    if (flipped) { renderTimerCards(); playTimerExpireTone(); } // v11.55：到期音（res/raw/timer_expire.ogg 真源）
     else {
       $('timerCards').querySelectorAll('.g93-timer-card').forEach((card) => {
         const t = state.timers.find((x) => x.id === card.dataset.timer);
@@ -590,7 +765,8 @@ function loop() {
   if (sec !== lastClockSec) {
     lastClockSec = sec;
     tickMainClock();
-    // v11.53：每秒文本级增量（值比对写），结构重建仅由交互路径触发 ——
+    checkAlarmFiring(now); // v11.55 响铃执行层：当秒触发判定（含贪睡再响）
+    // v11.55：每秒文本级增量（值比对写），结构重建仅由交互路径触发 ——
     // 旧版每秒 renderWorld/renderAlarms 全量 innerHTML 是「开关小球乱飞」
     // （transition 重放）与滚动帧抖动的共同根因。
     tickWorld(now);
@@ -641,4 +817,11 @@ window.__clock93 = {
   openAlarmSheet, openCitySheet,
   closeMenu,
   motion: M93,   // g93 动效层（DUR/EASE/ringGeometry）
+  // v11.55 响铃执行层观测面（e2e/调试）：状态只读 + forceRing 强制触发（合成闹钟不落存档）
+  ringing: () => (ring.alarmId ? { alarmId: ring.alarmId, snoozeCount: ring.snoozeCount } : null),
+  snoozed: () => snoozedAlarms.map((x) => ({ ...x })),
+  forceRing: (id, h = 0, m = 0) => {
+    const a = state.alarms.find((x) => x.id === String(id)) || C.makeAlarm({ id: String(id || 'x'), h, m, days: 0x7f, label: '响铃测试' });
+    startRinging(a, NOW(), 0);
+  },
 };

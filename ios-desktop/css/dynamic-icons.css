@@ -16,7 +16,7 @@
 
 .dynamic-clock-icon img {
   position: absolute;
-  /* v11.53 修复「动态图标比别的图标小一圈」：adaptive-icon 的 108dp 画布经
+  /* v11.55 修复「动态图标比别的图标小一圈」：adaptive-icon 的 108dp 画布经
    * launcher mask 裁出中心 72dp 可视区（72/108 = 66.7%，Pixel Launcher 圆形
    * mask 标准），web 版此前把整幅 432×432 原样塞进 icon-box，画布外围未被
    * mask 裁剪 → 表盘主体（蓝盘直径仅画布 46%）显得比其他图标小一圈。

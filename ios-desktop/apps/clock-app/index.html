@@ -13,7 +13,7 @@
   <!-- 9.3 真字体：Google Sans Flex（OFL 实拉子集，#330 返工——Roboto Flex 退役） -->
   <link rel="stylesheet" href="../../assets/fonts/google-sans-flex.css">
   <style>
-  /* ==================== 9.3 Gastown 主壳（按源码从零重写 · v11.53） ====================
+  /* ==================== 9.3 Gastown 主壳（按源码从零重写 · v11.55） ====================
    * 规格单源：docs/reference/deskclock/gastown93/{README.md, layouts-resolved.txt,
    *   gastown-values.tsv, styles93 全量 bag（scripts/desc93-arsc.py 重放）}
    * 字体链（font-family XML 实证）：GMS 可下载字体 Google Sans Flex
@@ -322,7 +322,7 @@
   }
 
   /* ---------- 开关：引擎单一真源（css/md3-theme.css + js/m3-controls.js） ----------
-   * v11.53 修复「开关小球乱飞」根因一：本应用曾自写 .md3-switch 局部几何
+   * v11.55 修复「开关小球乱飞」根因一：本应用曾自写 .md3-switch 局部几何
    * （top:8px/left:8px/16px 球 + checked left:28px）与引擎坐标系
    * （left:-2px/top:50% + JS 弹簧 transform translate）叠加，同一只球被两套
    * 坐标系各写一半 → 位置互搏乱飞。局部几何删除，全局引擎单一真源接管；
@@ -330,7 +330,7 @@
 
   /* ---------- 顶栏溢出菜单（Toolbar overflow：menu_item_* zh 逐字） ----------
    * 9.3 主壳 AppBarLayout>Toolbar 带 overflow 菜单（menu_item_help 设置等
-   * zh-strings.tsv 逐字），v11.53 半成品缺失 = “设置图标飞到哪里去了”实锚。 */
+   * zh-strings.tsv 逐字），v11.55 半成品缺失 = “设置图标飞到哪里去了”实锚。 */
   #g93MenuBtn { margin-left: auto; margin-right: 8px; font-size: 18px; letter-spacing: 2px; }
   #g93Menu {
     position: absolute; right: 8px; top: 56px; min-width: 180px;
@@ -358,7 +358,7 @@
     #worldPage .g93-city-card { margin-right: 0; }
   }
   @media (orientation: landscape) and (min-width: 600px) {
-    /* v11.53 横屏重排（修复两个实锚 bug）：
+    /* v11.55 横屏重排（修复两个实锚 bug）：
      * ①「标题偏移右上角」根因 = 旧 row-reverse 把 header 排到最右列 → 标题贴右上；
      *   改 grid：header 恰在右列顶部横贯（AppBar 顶部语义），rail 独占左列全高
      *   （gastown_nav_bar_vertical NavigationRailView 约束 start/start·top/bottom 逐字）。
@@ -494,6 +494,27 @@
    ③ FAB margin 原值 gastown_fab_margin=16dp；#g93Fab 既有 right:16px 已对齐，
       bottom 为 nav-h+24px 属 Web 布局适配。
    ④ g93-ring-pop / card translateY / menu scale 无 arsc 对应，属 Web 近似，已标注。 */
+
+  /* ---------- 响铃执行层（v11.55 · AlarmActivity 全屏告警） ----------
+   * 深底取 clock93.js bgColor #18181B（Gastown 冷启动深底同源）；文案 zh-strings.tsv 逐字
+   * （alarm_alert_snooze_text「延后」/ alarm_alert_dismiss_text「停止」）；按钮胶囊 24px 全圆角。 */
+  #g93RingLayer {
+    position: fixed; inset: 0; z-index: 60;
+    background: #18181B; color: #FFFFFF;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 12px; text-align: center; padding: 24px;
+  }
+  #g93RingLayer[hidden] { display: none; }
+  #g93RingTime { font-size: var(--g93-main-clock); }
+  #g93RingLabel { font-size: 24px; font-variation-settings: 'wght' 500, 'ROND' 100, 'wdth' 100; }
+  #g93RingSub { font-size: 14px; color: rgba(255,255,255,0.62); }
+  .g93-ring-actions { display: flex; gap: 12px; margin-top: 32px; }
+  .g93-ring-actions button {
+    min-width: 132px; height: 48px; padding: 0 24px; border: 0; border-radius: 24px; cursor: pointer;
+    font-family: inherit; font-size: 16px; font-variation-settings: 'wght' 500, 'ROND' 100, 'wdth' 100;
+  }
+  #g93RingSnooze { background: rgba(255,255,255,0.14); color: #FFFFFF; }
+  #g93RingDismiss { background: #B3261E; color: #FFFFFF; }
 </style>
 </head>
 <body>
@@ -624,9 +645,19 @@
       </div>
     </div>
   </div>
+  <!-- v11.55 响铃执行层：AlarmActivity 全屏告警（文案 zh-strings.tsv 逐字：延后/停止） -->
+  <section id="g93RingLayer" hidden aria-label="闹钟响铃" role="alertdialog" aria-modal="true">
+    <div id="g93RingTime" class="g93-time">00:00</div>
+    <div id="g93RingLabel"></div>
+    <div id="g93RingSub"></div>
+    <div class="g93-ring-actions">
+      <button type="button" id="g93RingSnooze">延后</button>
+      <button type="button" id="g93RingDismiss">停止</button>
+    </div>
+  </section>
 </div>
 <script type="module">
-  // v11.54 #330：五轴自由调节 → 主钟 time 域运行时覆盖（用户裁决：调节对象 = 锁屏
+  // v11.55 #330：五轴自由调节 → 主钟 time 域运行时覆盖（用户裁决：调节对象 = 锁屏
   // 大时钟 + 时钟应用主钟；city/paused/multi/setup 四域保留 AOSP 预设差异化语义）。
   // 真源 clock-axes.js（CLOCK_AXES_KEY 单一真源 + changed 事件跨页同步——与锁屏同源）
   import { loadClockAxes, CLOCK_AXES_CHANGED_EVENT, axesToCssString, axesFromStorageEvent } from '../../js/aosp/clock-axes.js';

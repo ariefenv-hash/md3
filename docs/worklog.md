@@ -1748,3 +1748,15 @@
 - **CI v11.48 终态回读**：cc568877 Deploy to GitHub Pages **completed/success**（内嵌 vitest 门禁过）+ pages build and deployment 5e7e4c5f success（gh-pages 已部署）——本窗交付链 CI 侧全绿确认
 - **R169 窗终账**：批24 v11.48（cc568877·交付帖 6904112848）+ 加餐B sweep 52/52 + CI 回读——§7.5「完成 = 实现+单测+验收+议题更新」全条满足；剩余 R<35min 收工（<40min 不开新重型边界内自然终止）
 - **R170 续点**：#284 watchdog（读闸结论见上）/calibration/dispatcher 三簇按表序 + recent-apps/pull-panels/settings.js settingsApp 主体/qs-actions 车道独立窗 · pending-verification 真机核面（#318/#323/#325/#327/#322）· #283 批 6b 待用户裁决 · 基线 6475·344
+
+## 2026-11-29 窗 · v11.54 clock93 响铃执行层移植（asset-drop 线用户指令插队：「回归 md3e 模拟器：时钟进一步完善 + 反编译与移植」）
+
+- **范围裁决**：并行 v11.5x 产线已完成 clock93 UI 交互核心（#330 返工卷），本轮补齐其**响铃执行层**缺口——触发/呈现/音频/贪睡/自动静默全链在库参考源逐值移植（docs/reference/deskclock/：AsyncRingtonePlayer.java L194-206 computeVolume、SettingsDAO.java L275/L284/L343、AlarmStateManager.java L438-444/L622-635/L96-97、AlarmKlaxon.java L56-57），零臆造值
+- **core**（clock93-core.mjs 纯函数段新增）：AUTO_SILENCE_DEFAULT_MIN=10 / ALARM|TIMER_CRESCENDO_DEFAULT_SEC=0 / CRESCENDO_CHOICES 0+5..60 / computeCrescendoVolume（dB -40→0 线性 10^(gain/20) 起点 0.01 终点 1 逐点相等锚）/ isAlarmDueAt（探针回退 2s+1100ms 命中窗——nextAlarmAt 严格未来语义下回退 1s 会跳过整秒界目标，E2E 实证后修正）/ snoozeUntilMs / RING_STRINGS（zh-strings.tsv 逐字：延后/停止/已延后/延后至）
+- **app.mjs**：ring 状态机（startRinging/stopRinging/snoozeRinging/checkAlarmFiring/playTimerExpireTone）+ 渐强双路径（synth=WebAudio 250ms 步进 setValueAtTime 调度 / asset=<audio> volume 步进跟随）+ 贪睡快照语义（AlarmInstance 实例语义：快照入册、禁用取消、合成闹钟可贪睡）+ 单次闹钟 days===0 停用落存档（DISMISS 删实例）+ 计时器到期音 1200ms 同批守卫 + 消费 js/aosp/alarm-ringtone.js（auto=OGG 优先失败回落合成/#158 统一开关，资源池 Oxygen 等真源快照）+ __clock93 观测面扩展（ringing/snoozed/forceRing）
+- **index.html**：#g93RingLayer 全屏告警层（AlarmActivity 语义、深底 #18181B 与 clock93.js bgColor 同源、z-index 60 压 sheet 40、文案逐字锚、role=alertdialog）
+- **测试**：tests/clock93-ring-exec.test.js 20 项三层（公式逐点相等/常量逐值/触发窗单次/星期掩码过滤/文案与结构逐字/接线与观测面锚）；scripts/e2e-clock93-ring.mjs 12 项全 PASS（forceRing→层在场→贪睡入册→停止→真实触发链 61s 相位等待→DISMISS 停用落存档→计时器到期翻转→零 pageerror）；e2e-inventory 随再生 220 件 + adoption §7.3 评审批登记（A→B 纠偏）+ F2 锚演进 220/3/217
+- **滚版**：roll-version.py 11.53→11.54（56 文件+pkg 11.54.0）+ **补充教训**：滚版扫描面不含 .css/根 index.html，而 CSS 注释含跨文件版本锚（app-window.css v11.53 P2 降级段标记被 anim-first-freeze.test.js 断言）→ 漏滚 2 红——本轮补扫 6 文件，建议 roll-version.py 扫描面扩 .css（留给产线窗口裁决）
+- **生成件随树再生**：test-coverage-matrix（52 应用 core 45/45）/ test-prefix-inventory 337 / e2e-inventory 220 / missing-refs-triage parity 0（注意再生顺序：全部源码改完最后再生，F2 标题改动曾致矩阵二次漂移）
+- **门禁终账**：vitest **6279/6279·337 全绿** + check:comments 过 + typecheck rc=0 + build（precache 391）+ check:dist 过 + dist-parity 5/5 + e2e:dist 45/45 + e2e-clock93-ring 12/12
+- **断点交接**：①响铃层音频缺真铃音选择 UI（默认池首位 Oxygen.ogg；铃声选择器=设置页 DefaultRingtonePreference 车道，与 9.3 设置页同批）②渐强/自动静默常量已逐值入 core，UI 暴露面待 9.3 设置页（勿臆造 9.3 不存在的控件）③响铃触发依赖 rAF sec 门——后台冻结期错过不补（MISSED 略），与真机进程模型一致已注释存档
