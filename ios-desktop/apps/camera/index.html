@@ -1240,16 +1240,17 @@
       }
 
       // 应用总线：新照片同步到相册应用（camera → photo 联动，见桌面 js/app-bus.js）
-      // 相册在后台时桌面代发通知横幅；未启动则在下次打开时补投
+      // 静默送达（v11.57 假转发摘除：后台相册不再代发横幅）；未启动则在下次打开时补投
       if (item.type === 'image' && window.__system) {
         try {
+          // v11.57 假转发摘除：noti 字段随 app-bus deliveryNotification 退役
+          // （拍摄后相册同步不再弹「照片已同步到相册」横幅；打开相册即见结果）
           window.__system.emit('photo/captured', {
             id: item.id,
             type: 'image',
             src: item.dataUrl,
             name: window.__cameraCore.photoVfsName(item),
-            time: item.time,
-            noti: { title: '照片已同步到相册', desc: '相机拍摄 · ' + item.time }
+            time: item.time
           }, 'photo');
         } catch (e) {}
       }

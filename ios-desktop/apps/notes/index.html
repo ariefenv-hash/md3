@@ -275,7 +275,9 @@
       window.__system.share({ title: m.title || '便签分享', text, name: (m.title || '便签') + '.txt' });
       return;
     }
-    const payload = { title: m.title, text: m.content, noti: { title: '备忘录已分享到信息', desc: m.title } };
+    // v11.57 假转发摘除：payload 不再携带 noti（后台送达代发横幅车道全量退役，
+    // app-bus deliveryNotification 已删）；本应用内 toast 保留为即时直接反馈
+    const payload = { title: m.title, text: m.content };
     if (window.__system) window.__system.emit('share/memo', payload, 'msg');
     else if (window.parent && window.parent !== window) {
       try { window.parent.postMessage({ type: 'BUS_EMIT', event: 'share/memo', payload, target: 'msg' }, '*'); } catch (e) {}

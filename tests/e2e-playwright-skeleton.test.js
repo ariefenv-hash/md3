@@ -242,11 +242,11 @@ describe('F 组 · 批 4 收官对账（卡面三建议全兑现 / 终态注册�
     expect(DOC).toContain('全兑现');
   });
 
-  it('F2 卡面建议②兑现锚：清单终态注册表 A=4/B=217/C=0 · total=221（§7.3 新脚本入库后演进值——升格批命中时随评审卷演进重锚；v11.56 e2e-clock93-settings 入库 +1，评审登记=adoption §7.3 2026-11-29 批）', () => {
+  it('F2 卡面建议②兑现锚：清单终态注册表 A=4/B=218/C=0 · total=222（§7.3 新脚本入库后演进值——升格批命中时随评审卷演进重锚；v11.57 e2e-clock93-settings 入库 +1 / v11.57 e2e-v1157-back-font 入库 +1，评审登记=adoption §7.3 2026-11-29 批）', () => {
     const c = ARTIFACT.counts;
-    expect(c.total).toBe(221);
+    expect(c.total).toBe(222);
     expect(c.A).toBe(4);
-    expect(c.B).toBe(217);
+    expect(c.B).toBe(218);
     expect(c.C).toBe(0);
     // 防裸改数值：任何终态重锚都必须先在评审卷登记实读依据
     expect(DOC).toContain('§7.3 新脚本入库评审批');

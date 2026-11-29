@@ -693,10 +693,10 @@ export default {
                 var entry = null;
                 try { entry = V().stat && V().stat(path); } catch (err) {}
                 var dur = entry && entry.meta && entry.meta.duration ? ' · ' + fmtSec(entry.meta.duration) : '';
+                // v11.57 假转发摘除：noti 字段随 app-bus deliveryNotification 退役
                 emit('files/share', {
                   name: baseName(path),
                   text: '（语音录音）' + baseName(path) + dur,
-                  noti: { title: '录音分享到信息', desc: baseName(path) },
                 });
                 toast('已发送到信息');
               });

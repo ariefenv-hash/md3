@@ -254,3 +254,11 @@ CI 面由直跑通道+定时 sweep run 覆盖同面。**复评触发条件**（�
 | `e2e-clock93-settings.mjs` | A | 头注实读「v11.56 设置页真实浏览器核验」：⋮ 菜单「设置」→ 全屏设置页（三区段序）→ 行清单逐字 10 行 → 含秒数开关主钟 HH:MM:SS → 铃声选择器（池 7 枚/选中即预听/确定三面一致/重开选中态/取消不改值）→ 延后时长 ListPreference 即应用即关 → 闹铃时长 永不 → week_start 星期六驱动表单日序 → 音量滑杆 M3 竖柄根 + 预听钮态翻转 → 计时器铃声池含「计时结束」→ 返回钮/Escape 双路径收页；退出码 0/1；自建 http 静态服（源码档）；未接 npm scripts / workflows CI 直跑通道 → 会话级按需取证（同 e2e-clock93-ring 形态） | **A→B** |
 
 清单随树再生：**total 220→221（新增 1 件）/ 再生实测 A=3→4 / B=217 不变 / C=0 规则性不变**（F2 锚按 total 221 / A 4 / B 217 演进并保留防裸改断言；评审批纠偏 A→B 与 ring 批同律，真常青注册表待升格批统一收口）。生成件 `docs/audits/e2e-inventory.json` 已随树再生入库。
+
+### §7.3 新脚本入库评审批（2026-11-29 · v11.57 返回门闸 + 字体大小卷）
+
+| 脚本 | 机械档 | 实读依据 | 裁决 |
+| --- | --- | --- | --- |
+| `e2e-v1157-back-font.mjs` | A | 头注实读「v11.57 返回门闸 + 字体大小真实浏览器核验」：设置页字体大小行（时钟区段首行/值标准）→ 选择单四档（小/标准/大/特大 + ListPreference 隐藏按钮）→ 档位切换三面一致（行值/设置面/存档）+ --g93-fs 变量 + 主钟 computed font-size 逐档实测（56→61.6→72.8→47.6→56）→ PB_STATE 自报（boot 初报 false / 设置页开 true / 关 false）→ PB_TRIGGER_BACK 消费（设置页收/应用不关）→ 宿主 nav-bar 真实返回键 .nvb-back 路由（sysBack getActivePBTarget 分支）→ PB_GESTURE end+commit 消费（弹层关）→ Escape 链不回归；退出码 0/1；自建 http 静态服（源码档）；未接 npm scripts / workflows CI 直跑通道 → 会话级按需取证（同 e2e-clock93-ring/settings 形态） | **A→B** |
+
+清单随树再生：**total 221→222（新增 1 件）/ 再生实测 A=4 不变 / B=217→218 / C=0 规则性不变**（F2 锚按 total 222 / A 4 / B 218 演进并保留防裸改断言；评审批纠偏 A→B 与 ring/settings 批同律，真常青注册表待升格批统一收口）。生成件 `docs/audits/e2e-inventory.json` 已随树再生入库。

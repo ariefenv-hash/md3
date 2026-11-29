@@ -4433,10 +4433,10 @@
         "living_assets": [
           "ios-desktop/index.html",
           "ios-desktop/js/notifications.js",
-          "ios-desktop/js/app-bus.js",
           "ios-desktop/js/share-sheet.js",
           "ios-desktop/js/permissions.js",
-          "ios-desktop/js/status-bar.js"
+          "ios-desktop/js/status-bar.js",
+          "ios-desktop/js/iframe-app.js"
         ],
         "cores": [],
         "missing": []

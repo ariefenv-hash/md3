@@ -1,4 +1,4 @@
-// ==================== v1153-switch-ripple-port.test.js — v11.56 四线交付锚 ====================
+// ==================== v1153-switch-ripple-port.test.js — v11.57 四线交付锚 ====================
 // 用户指令四条：① asset-drop 涟漪移植直接拿过来用（去降采样）②开关小球乱飞修复
 // ③时钟横屏半成品修复（标题右上/FAB 跑左/设置图标丢失）+ 动态图标小一圈
 // ④全仓拟物感增强型高光剔除。锚定三层：引擎语义（AOSP 逐字）/ 接线结构 / 剔除断言。
@@ -23,7 +23,7 @@ const DESKTOP = () => read('ios-desktop/css/desktop.css');
 const APPICONS = () => read('ios-desktop/js/app-icons.js');
 
 // ================================================================ ① 涟漪引擎（asset-drop 第 24 轮入库）
-describe('v11.56 涟漪引擎入库（asset-drop aosp-ripple-port → aosp/ripple-engine.js）', () => {
+describe('v11.57 涟漪引擎入库（asset-drop aosp-ripple-port → aosp/ripple-engine.js）', () => {
   it('AOSP RippleAnimationSession 常量逐字（ENTER 450/EXIT 375/noise 7000→32/RADIUS 2.3/density 2.1）', () => {
     const E = ENGINE();
     expect(E).toContain('AOSP_ENTER_ANIM_DURATION = 450');
@@ -100,7 +100,7 @@ describe('v11.56 涟漪引擎入库（asset-drop aosp-ripple-port → aosp/rippl
 });
 
 // ================================================================ ② 开关星斑状态层接线
-describe('v11.56 开关星斑状态层（官方 md-switch 40×40 几何 + asset-drop 着色器）', () => {
+describe('v11.57 开关星斑状态层（官方 md-switch 40×40 几何 + asset-drop 着色器）', () => {
   it('m3-controls 接线锚：engine import + canvas 状态层 + pointerdown spawn + onEnd release', () => {
     const C = CONTROLS();
     expect(C).toContain("from './aosp/ripple-engine.js'");
@@ -129,7 +129,7 @@ describe('v11.56 开关星斑状态层（官方 md-switch 40×40 几何 + asset-
 });
 
 // ================================================================ ③ 时钟应用修复
-describe('v11.56 时钟 9.3 半成品修复（横屏布局/开关乱飞/overflow 菜单）', () => {
+describe('v11.57 时钟 9.3 半成品修复（横屏布局/开关乱飞/overflow 菜单）', () => {
   it('局部 .md3-switch 冲突几何已删除（乱飞根因一：两套坐标系叠加）', () => {
     const H = CLOCK_HTML();
     expect(H).not.toContain('.md3-switch .thumb');
@@ -171,13 +171,13 @@ describe('v11.56 时钟 9.3 半成品修复（横屏布局/开关乱飞/overflow
     expect(A).toContain('function closeMenu()');
     expect(A).toContain("g93MenuBtn").length ? expect(A).toContain("g93MenuBtn") : null;
     expect(A).toContain("aria-expanded");
-    // Escape 收起序：弹层 → 设置页 → 菜单（v11.56 设置页入层序：sheet40 > settings35 > menu30）
+    // Escape 收起序：弹层 → 设置页 → 菜单（v11.57 设置页入层序：sheet40 > settings35 > menu30）
     expect(A).toMatch(/Escape'[\s\S]{0,120}closeSheet\(\)[\s\S]{0,120}closeSettings\(\)[\s\S]{0,120}closeMenu\(\)/);
   });
 });
 
 // ================================================================ ④ 动态图标 mask 对齐
-describe('v11.56 动态时钟图标 launcher mask 对齐（小一圈修复）', () => {
+describe('v11.57 动态时钟图标 launcher mask 对齐（小一圈修复）', () => {
   it('72/108 mask 缩放：img 150% 铺满 + inset -25%（中心 2/3 可视区放大）', () => {
     const C = ICONS_CSS();
     expect(C).toMatch(/\.dynamic-clock-icon img \{[\s\S]*?width: 150%;[\s\S]*?left: -25%;[\s\S]*?top: -25%;/);
@@ -193,7 +193,7 @@ describe('v11.56 动态时钟图标 launcher mask 对齐（小一圈修复）', 
 });
 
 // ================================================================ ⑤ 拟物感增强型高光剔除
-describe('v11.56 拟物高光剔除（用户裁决：对拟物与扁平两侧均无作用）', () => {
+describe('v11.57 拟物高光剔除（用户裁决：对拟物与扁平两侧均无作用）', () => {
   it('窗口 rim/specular 高光层整体退役：DOM 元素 + CSS 规则 + 双文件驱动面', () => {
     expect(INDEX()).not.toContain('id="windowGlowLayer"');
     expect(AW_CSS()).not.toMatch(/^\.window-glow-layer \{/m);

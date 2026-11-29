@@ -2102,6 +2102,47 @@ body[data-shade-mode="dual"] .dual-invocation-zone {
   .dual-panel { border-radius: 36px; }
 }
 
+/* ==================== v11.57 classic 统一 Shade 平板收敛（用户指令车道） ====================
+   用户实测判定：≥600px 视口下 classic 统一 Shade（通知场景 + QS 场景同一通栏画布）
+   被拉伸到全屏宽，占地方且空间利用效率低。收敛形态 = 顶中浮动卡：
+   · 宽度 min(600dp, 视口-32px) —— 与 OverlayShade.shade_panel_width=600dp /
+     dual 浮动面板 .dual-panel width:min(600px,50vw) 同源同构（single shade 的
+     TopCenter 对应形态；dual 分家为 TopStart/TopEnd 左右浮动）；
+   · 圆角 36px = sw600dp desktop_sizing（上方 dual-panel 同款断点同值）；
+   · 底面 var(--md-surface-container) 与 dual-panel 同 token（classic 手机窄屏
+     维持全屏通栏无底面语义不变，本收敛仅 ≥600px 生效）；
+   · 高度改内容自适配（max-height 100% 上限 + .panel-scroll flex 收缩滚动），
+     消除「通栏拉满 + 下方大面积空置」的低效占面；
+   · scrim（.pull-panels-overlay 暗化）与 .pp-blur-underlay 全屏毛玻璃不变
+     （shade depth 语义：面板收敛≠背景收敛）；
+   · 磁贴网格 shape 由 resolveGridShape 按视口解析（形状基准 = 视口限定符，
+     非面板尺寸），本收敛零影响；QQS FLIP 位姿插值按运行时 rect 实测，自适配。
+   落位实现：约束容器为 .pull-panels-track（JS 手势只直写 canvas/qqs 磁贴/通知条
+   transform，track 无容器级直写——collision audit 在案），列宽随轨道 100% 收敛。 */
+@media (min-width: 600px) {
+  .pull-panels-track {
+    top: calc(var(--md-status-bar-height, 30px) + 4px);
+    height: calc(100% - var(--md-status-bar-height, 30px) - 24px);
+    width: min(600px, calc(100vw - 32px));
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  .shade-column,
+  .pull-panels-track > .qs-column {
+    height: auto;
+    max-height: 100%;
+    background: var(--md-surface-container, rgba(28, 30, 34, 0.94));
+    border-radius: 36px;
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45);
+  }
+  /* QS 叠加列 inset:0 的 bottom 解除（height:auto 内容自适配，顶端对齐同 shade 列） */
+  .pull-panels-track > .qs-column { bottom: auto; }
+  /* 通知滚动区随列改内容自适配：flex-basis 0 在 auto 高容器中无自由空间可分
+     （basis 0 + grow 只分配剩余空间 → 塌缩 0，通知列表消失——平板实拍取证）；
+     改 basis auto（内容高）+ shrink 1，触 max-height 时收缩出滚动，手机窄屏不生效 */
+  .shade-column .panel-scroll { flex: 0 1 auto; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .dual-panel,
   .dual-scrim,

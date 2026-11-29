@@ -1208,20 +1208,21 @@ export default {
                       if (!blob) { snack('读取失败'); return; }
                       var fr = new FileReader();
                       fr.onload = function() {
-                        emit('photo/captured', { id: 'fs' + Date.now(), type: 'image', src: String(fr.result), name: baseName(path), noti: { title: '文件已保存到相册', desc: baseName(path) } });
+                        // v11.57 假转发摘除：noti 字段随 deliveryNotification 退役
+                        emit('photo/captured', { id: 'fs' + Date.now(), type: 'image', src: String(fr.result), name: baseName(path) });
                         snack('已发送到相册');
                       };
                       fr.readAsDataURL(blob);
                     });
                   } else if (target === 'notes') {
                     V().readText(path).then(function(text) {
-                      emit('files/share', { name: baseName(path), text: text || '', noti: { title: '文件分享到便签', desc: baseName(path) } });
+                      emit('files/share', { name: baseName(path), text: text || '' });
                       snack('已发送到便签');
                     });
                   } else {
                     var isTxt = (entry.mime || '').indexOf('text/') === 0 || entry.mime === 'application/json';
                     var send = function(textPart) {
-                      emit('files/share', { name: baseName(path), text: textPart, noti: { title: '文件分享到信息', desc: baseName(path) } });
+                      emit('files/share', { name: baseName(path), text: textPart });
                       snack('已发送到信息');
                     };
                     if (isTxt) V().readText(path).then(send); else send('（文件）' + baseName(path) + ' · ' + fmtBytes(entry.size || 0));

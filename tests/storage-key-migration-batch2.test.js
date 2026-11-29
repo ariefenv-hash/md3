@@ -42,7 +42,7 @@ describe('#283 批次2 常量收编（B 档游戏域 8 键）', () => {
     expect(iCall).toBeGreaterThan(iConst);
   });
 
-  it('生成器分档：139 = ios-desktop 94 / settings 6 / android17 1 / bare 38（v11.56 #330 clock-axes-v1 收编后快照演进；史：bare 不降系设计使然）', () => {
+  it('生成器分档：139 = ios-desktop 94 / settings 6 / android17 1 / bare 38（v11.57 #330 clock-axes-v1 收编后快照演进；史：bare 不降系设计使然）', () => {
     const j = JSON.parse(read('docs/audits/storage-keys-registry.json'));
     expect(j.totals).toMatchObject({ all: 139, 'ios-desktop': 94, settings: 6, android17: 1, bare: 38 });
     const names = j.groups['ios-desktop'].map((x) => x.name);

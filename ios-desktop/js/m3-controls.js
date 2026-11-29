@@ -315,7 +315,7 @@ export function initM3Switch(labelEl) {
 
   // 初始绑定：无动画落到当前态静息几何（与 CSS 回退落位同值，零跳变）。
   // 声明顺序：isDown/moved/visualX 必须先于本行 —— snapTo→render→syncStateLayerPos
-  // →currentVisualX 闭包读 moved/visualX，声明前置规避 TDZ（v11.56 星斑状态层接入引入）。
+  // →currentVisualX 闭包读 moved/visualX，声明前置规避 TDZ（v11.57 星斑状态层接入引入）。
   snapTo(...restGeo(input.checked));
 
   // ---- #70 引擎侧兜底：拦截 input.checked property 赋值 ----

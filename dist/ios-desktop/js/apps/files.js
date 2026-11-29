@@ -1135,20 +1135,21 @@ var s={home:'<path d="M4 11l8-7 8 7"/><path d="M6 9.5V20h12V9.5"/>',sparkle:'<pa
                       if (!blob) { snack('\u8BFB\u53D6\u5931\u8D25'); return; }
                       var fr = new FileReader();
                       fr.onload = function() {
-                        emit('photo/captured', { id: 'fs' + Date.now(), type: 'image', src: String(fr.result), name: baseName(path), noti: { title: '\u6587\u4EF6\u5DF2\u4FDD\u5B58\u5230\u76F8\u518C', desc: baseName(path) } });
+                        // v11.57 \u5047\u8F6C\u53D1\u6458\u9664\uFF1Anoti \u5B57\u6BB5\u968F deliveryNotification \u9000\u5F79
+                        emit('photo/captured', { id: 'fs' + Date.now(), type: 'image', src: String(fr.result), name: baseName(path) });
                         snack('\u5DF2\u53D1\u9001\u5230\u76F8\u518C');
                       };
                       fr.readAsDataURL(blob);
                     });
                   } else if (target === 'notes') {
                     V().readText(path).then(function(text) {
-                      emit('files/share', { name: baseName(path), text: text || '', noti: { title: '\u6587\u4EF6\u5206\u4EAB\u5230\u4FBF\u7B7E', desc: baseName(path) } });
+                      emit('files/share', { name: baseName(path), text: text || '' });
                       snack('\u5DF2\u53D1\u9001\u5230\u4FBF\u7B7E');
                     });
                   } else {
                     var isTxt = (entry.mime || '').indexOf('text/') === 0 || entry.mime === 'application/json';
                     var send = function(textPart) {
-                      emit('files/share', { name: baseName(path), text: textPart, noti: { title: '\u6587\u4EF6\u5206\u4EAB\u5230\u4FE1\u606F', desc: baseName(path) } });
+                      emit('files/share', { name: baseName(path), text: textPart });
                       snack('\u5DF2\u53D1\u9001\u5230\u4FE1\u606F');
                     };
                     if (isTxt) V().readText(path).then(send); else send('\uFF08\u6587\u4EF6\uFF09' + baseName(path) + ' \xB7 ' + fmtBytes(entry.size || 0));

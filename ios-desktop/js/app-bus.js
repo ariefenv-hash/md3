@@ -10,16 +10,18 @@
 //
 // 投递语义（对齐 Android"后台收到消息"的系统直觉）：
 //   1. 目标实例存活且可见（前台 / 分屏窗格）→ 静默送达，由应用自行刷新 UI
-//   2. 目标实例存活但在后台（display:none 常驻内存）→ 送达 + 桌面代发一条通知横幅
+//   2. 目标实例存活但在后台（display:none 常驻内存）→ 静默送达
+//      （v11.57 用户指令：后台送达不再代发通知横幅——历史上「X 分享到 Y」/
+//       「照片已同步到相册」类横幅是用户刚完成的操作的回声，结果打开目标应用
+//       立即可见，通知中心里只余噪音；Android 真机同样不为应用间数据投递发通知）
 //   3. 目标实例不存在 → 消息进入排队队列，待实例下次挂载（__syncIframeApp 钩子）补投
 //
 // 已实装的首批联动场景：
 //   - notes --share/memo--> msg      便签一键分享为"自我对话与备忘"里的新消息
 //   - camera --photo/captured--> photo  相机拍照后相册自动出现新照片
 
-import { addSystemNotification } from './notifications.js';
-import { ICONS } from './icons.js';
-import { getAppIconSVG, hasAppIcon } from './app-icons.js';
+// v11.57 假转发摘除：addSystemNotification/ICONS/getAppIconSVG/hasAppIcon 四 import
+// 随 deliveryNotification 一并退役（唯一消费点在案）。
 import { initialApps } from './apps-data.js';
 
 const MAX_PENDING_PER_APP = 24; // 每应用排队上限，防止 dataURL 级大消息无限堆积
@@ -29,16 +31,6 @@ const pendingDeliveries = new Map();
 
 /** 父窗口模块订阅表：event → Set<handler(payload, { from, target })> */
 const parentListeners = new Map();
-
-function escapeHtml(s) {
-// v11.50 #240：单源委托——转义实现收敛 apps/_shared/sanitize.js escapeHtml（本文件正则链退役，负向锚 tests/v240）
-  return window.__mdEscape(s);
-}
-
-function appNameOf(appId) {
-  const app = initialApps.find((a) => a.id === appId);
-  return app ? app.name : (appId || '未知应用');
-}
 
 /** 根据事件源 window 反查所属应用 id（常驻实例容器 + 分屏窗格双向扫描） */
 // v7.19 起导出：share-sheet.js 的 SHARE_OPEN / OPEN_APP 深链路由需要同样的来源反查
@@ -90,32 +82,6 @@ function postToApp(appId, envelope) {
   return { delivered, visible };
 }
 
-/** 事件 → 后台代发通知（文案优先取发送者在 payload.noti 中自带的内容） */
-function deliveryNotification(appId, event, payload, from) {
-  // 系统同步类事件（如世界时钟钉选回填）不产生用户通知：payload.__silent = true
-  if (payload && payload.__silent) return;
-  const noti = (payload && payload.noti) || null;
-  const title = (noti && noti.title) || `${appNameOf(from) || '某应用'} 分享到 ${appNameOf(appId)}`;
-  let desc = (noti && noti.desc) || '';
-  if (!desc) {
-    if (event === 'share/memo') desc = String((payload && (payload.title || payload.text)) || '').slice(0, 60) || '收到一条便签分享';
-    else if (event === 'photo/captured') desc = '相机拍摄的照片已同步到相册';
-    else if (event === 'files/share') desc = '收到一个来自「文件」的分享内容';
-    else desc = '收到一条跨应用消息';
-  }
-  addSystemNotification({
-    id: 'bus-' + Date.now() + '-' + Math.floor(Math.random() * 1e4),
-    app: appNameOf(appId),
-    appId,
-    // 通知图标与桌面保持一致：优先取目标应用的真实桌面图标，无则回退系统 info 图标
-    iconSvg: hasAppIcon(appId) ? getAppIconSVG(appId) : ICONS.notification_system,
-    title: escapeHtml(title),
-    desc: escapeHtml(desc),
-    time: '刚刚',
-    category: '应用联动 / App Link',
-  });
-}
-
 function queueFor(appId, entry) {
   if (!pendingDeliveries.has(appId)) pendingDeliveries.set(appId, []);
   const list = pendingDeliveries.get(appId);
@@ -124,7 +90,7 @@ function queueFor(appId, entry) {
 }
 
 /**
- * 定向投递：目标可见 → 静默送达；存活但在后台 → 送达并代发通知；
+ * 定向投递：目标可见 → 静默送达；存活但在后台 → 静默送达（v11.57 起不代发横幅）；
  * 实例不存在 → 排队，等实例挂载后由 flushPendingForIframe 补投。
  */
 export function emitToApp(appId, event, payload, from) {
@@ -132,10 +98,10 @@ export function emitToApp(appId, event, payload, from) {
   // v7.6：相机拍照同步落入虚拟文件系统 /photos —— 此前照片只存在相机应用自己的
   // localStorage 相册里，「文件」管理器的 photos 目录永远看不到拍摄产物
   if (event === 'photo/captured' && from === 'camera') persistCapturedPhoto(payload);
-  const { delivered, visible } = postToApp(appId, { type: 'BUS_DELIVER', event, payload, from });
-  if (delivered && !visible) {
-    deliveryNotification(appId, event, payload, from);
-  } else if (!delivered) {
+  const { delivered } = postToApp(appId, { type: 'BUS_DELIVER', event, payload, from });
+  // v11.57 假转发摘除：后台送达不再代发通知横幅（deliveryNotification 全量退役），
+  // 投递本身保持静默；未送达仍走排队补投
+  if (!delivered) {
     queueFor(appId, { event, payload, from, at: Date.now() });
   }
 }
@@ -160,21 +126,21 @@ function persistCapturedPhoto(payload) {
   } catch (e) { /* 存储不可用（配额满/IDB 异常）时相机相册仍保有原片 */ }
 }
 
-/** 广播给全部"存活"应用（除发送者）；广播不排队——只影响当前活跃实例 */
+/** 广播给全部"存活"应用（除发送者）；广播不排队——只影响当前活跃实例（静默投递，不代发横幅） */
 export function broadcast(event, payload, from, exceptAppId) {
   const seen = new Set();
   document.querySelectorAll('.app-instance-wrapper, [data-bus-app-id]').forEach((el) => {
     const appId = el.getAttribute('data-bus-app-id') || (el.id || '').replace('app-instance-', '');
     if (!appId || appId === exceptAppId || seen.has(appId)) return;
     seen.add(appId);
-    const { delivered, visible } = postToApp(appId, { type: 'BUS_DELIVER', event, payload, from });
-    if (delivered && !visible) deliveryNotification(appId, event, payload, from);
+    postToApp(appId, { type: 'BUS_DELIVER', event, payload, from });
   });
 }
 
 /** v9.94 #169：系统级静默广播原语（生命周期等控制面事件专用）——
- *  与 broadcast() 同一 BUS_DELIVER 投递语义（from='system'），但**不代发后台通知横幅**
- *  （deliveryNotification 面向应用间消息；paused/closed 触发横幅是噪音）。 */
+ *  与 broadcast() 同一 BUS_DELIVER 投递语义（from='system'），静默投递不代发横幅
+ *  （v11.57 假转发摘除后 broadcast/deliveryNotification 全链无横幅；本原语保留独立
+ *  语义标注：生命周期控制面事件永不面向用户呈现）。 */
 export function broadcastSystem(event, payload) {
   const seen = new Set();
   document.querySelectorAll('.app-instance-wrapper, [data-bus-app-id]').forEach((el) => {

@@ -189,7 +189,7 @@
     {
       "path": "ios-desktop/css/pull-panels.css",
       "kind": "css",
-      "lines": 2582,
+      "lines": 2623,
       "threshold": 3000,
       "exceeds3000": false,
       "exempt": false,
@@ -264,17 +264,21 @@
           "text": "v7.85 Panels 面板模式弹层"
         },
         {
-          "line": 2120,
+          "line": 2105,
+          "text": "v11.57 classic 统一 Shade 平板收敛（用户指令车道）"
+        },
+        {
+          "line": 2161,
           "text": "v7.88 音量对话框（res/layout/volume_dialog.xml 1:1）"
         },
         {
-          "line": 2473,
+          "line": 2514,
           "text": "v9.81 #203 PagedTileLayout 分页布局"
         }
       ],
       "counts": {
-        "banners": 19,
-        "ruleBlocks": 272
+        "banners": 20,
+        "ruleBlocks": 275
       }
     },
     {
@@ -1002,7 +1006,7 @@
   ],
   "totals": {
     "files": 6,
-    "lines": 14926,
+    "lines": 14967,
     "over3000": 1,
     "violations": 0,
     "exemptHits": 1

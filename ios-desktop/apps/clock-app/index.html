@@ -13,7 +13,7 @@
   <!-- 9.3 真字体：Google Sans Flex（OFL 实拉子集，#330 返工——Roboto Flex 退役） -->
   <link rel="stylesheet" href="../../assets/fonts/google-sans-flex.css">
   <style>
-  /* ==================== 9.3 Gastown 主壳（按源码从零重写 · v11.56） ====================
+  /* ==================== 9.3 Gastown 主壳（按源码从零重写 · v11.57） ====================
    * 规格单源：docs/reference/deskclock/gastown93/{README.md, layouts-resolved.txt,
    *   gastown-values.tsv, styles93 全量 bag（scripts/desc93-arsc.py 重放）}
    * 字体链（font-family XML 实证）：GMS 可下载字体 Google Sans Flex
@@ -80,7 +80,7 @@
   .g93-topbar {
     flex: 0 0 auto; display: flex; align-items: center;
     height: 56px; padding: 0 0 0 24px;
-    font-size: 22px; font-variation-settings: 'wght' 400, 'ROND' 100, 'wdth' 100;
+    font-size: calc(22px * var(--g93-fs, 1)); font-variation-settings: 'wght' 400, 'ROND' 100, 'wdth' 100;
   }
 
   /* ---------- 页容器 ---------- */
@@ -113,7 +113,7 @@
     width: 56px; height: 32px; border-radius: 16px; top: calc(50% - 30px);
     background: var(--md-secondary-container, #E8DEF8);
   }
-  .nav-item .g93-nav-label { font-size: 12px; line-height: 16px; position: relative; }
+  .nav-item .g93-nav-label { font-size: calc(12px * var(--g93-fs, 1)); line-height: 16px; position: relative; }
   /* AVD 播放期：隐藏静态双态，交由 .gastown-avd-overlay 承载（gastown-nav.mjs 接线） */
   .gastown-avd-overlay { position: absolute; inset: 0; display: none; }
   .gastown-avd-overlay svg { width: 100%; height: 100%; display: block; }
@@ -139,21 +139,21 @@
   }
   .g93-alarm-head {
     display: flex; align-items: center; flex-wrap: wrap; gap: 8px;
-    min-height: 48px; font-size: 14px; color: var(--md-on-surface-variant, #49454F);
+    min-height: 48px; font-size: calc(14px * var(--g93-fs, 1)); color: var(--md-on-surface-variant, #49454F);
   }
   .g93-alarm-label { opacity: 0.84; } /* label α0.84（布局逐字） */
   .g93-alarm-upcoming::before { content: '·'; margin-right: 8px; }
   .g93-alarm-head .g93-alarm-days:empty, .g93-alarm-head .g93-alarm-label:empty { display: none; }
   .g93-alarm-head .g93-icon-btn { margin-left: auto; }
   .g93-alarm-mainrow { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; }
-  .g93-alarm-time { font-size: var(--g93-alarm-time); } /* 36sp TextTime */
+  .g93-alarm-time { font-size: calc(var(--g93-alarm-time) * var(--g93-fs, 1)); } /* 36sp TextTime */
   .g93-alarm-time.is-paused { color: var(--md-on-surface-variant, #49454F); }
 
   /* ---------- 主时钟帧（gastown_main_clock_frame：56sp + 日期 + 下次闹钟） ---------- */
   .g93-main-clock-frame { text-align: center; padding: 24px 0 8px; }
-  .g93-main-clock { font-size: var(--g93-main-clock); }
-  .g93-main-date { margin-top: 4px; font-size: 14px; color: var(--md-on-surface-variant, #49454F); }
-  .g93-main-nextalarm { margin-top: 8px; font-size: 14px; color: var(--md-on-surface-variant, #49454F); }
+  .g93-main-clock { font-size: calc(var(--g93-main-clock) * var(--g93-fs, 1)); }
+  .g93-main-date { margin-top: 4px; font-size: calc(14px * var(--g93-fs, 1)); color: var(--md-on-surface-variant, #49454F); }
+  .g93-main-nextalarm { margin-top: 8px; font-size: calc(14px * var(--g93-fs, 1)); color: var(--md-on-surface-variant, #49454F); }
 
   /* ---------- 城市卡（gastown_world_clock_item：24sp 名 + 16sp 时差 + 57sp 右列） ---------- */
   .g93-city-card {
@@ -161,24 +161,24 @@
     padding: 16px 20px 4px; margin: 8px 0;
     display: flex; align-items: center; justify-content: space-between;
   }
-  .g93-city-name { font-size: var(--g93-city-name); font-variation-settings: 'wght' 500, 'ROND' 100, 'wdth' 100; }
-  .g93-city-offset { margin-top: 4px; font-size: 16px; color: var(--md-on-surface-variant, #49454F); }
+  .g93-city-name { font-size: calc(var(--g93-city-name) * var(--g93-fs, 1)); font-variation-settings: 'wght' 500, 'ROND' 100, 'wdth' 100; }
+  .g93-city-offset { margin-top: 4px; font-size: calc(16px * var(--g93-fs, 1)); color: var(--md-on-surface-variant, #49454F); }
   .g93-city-right { display: flex; align-items: center; gap: 8px; }
-  .g93-city-clock { font-size: var(--g93-city-clock); }
+  .g93-city-clock { font-size: calc(var(--g93-city-clock) * var(--g93-fs, 1)); }
 
   /* ---------- 计时器：设置态（200sp 三列 + 单位 16sp + 键盘 + 预设 5/10/30/45） ---------- */
   #timerSetup { max-width: 480px; margin: 0 auto; }
   #timerDisplay { display: flex; justify-content: center; align-items: flex-end; gap: 8px; margin-top: 8px; }
   .g93-timer-col { display: flex; flex-direction: column; align-items: center; flex: 1; }
   .g93-timer-col .v {
-    font-size: clamp(72px, 26vw, var(--g93-timer-setup)); /* AutoSizing 200sp 收敛 */
+    font-size: calc(clamp(72px, 26vw, var(--g93-timer-setup)) * var(--g93-fs, 1)); /* AutoSizing 200sp 收敛 */
     line-height: 1;
   }
-  .g93-timer-col .u { font-size: 16px; color: var(--md-on-surface-variant, #49454F); margin-top: 8px; }
+  .g93-timer-col .u { font-size: calc(16px * var(--g93-fs, 1)); color: var(--md-on-surface-variant, #49454F); margin-top: 8px; }
   #timerKeypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 16px; }
   .g93-key {
     height: 64px; border: 0; border-radius: 20px; background: transparent; cursor: pointer;
-    font-family: inherit; font-size: 28px; color: var(--md-on-surface, #1C1B1F);
+    font-family: inherit; font-size: calc(28px * var(--g93-fs, 1)); color: var(--md-on-surface, #1C1B1F);
     font-variation-settings: 'wght' 400, 'ROND' 100, 'wdth' 100;
   }
   .g93-key:active { background: var(--md-surface-container-highest, #E6E0E9); }
@@ -188,13 +188,13 @@
     border-radius: 50%; border: 0; cursor: pointer;
     background: var(--md-surface-container-high, #ECE6F0); color: var(--md-on-surface, #1C1B1F);
     display: flex; flex-direction: column; align-items: center; justify-content: center;
-    font-family: inherit; font-size: 25px;
+    font-family: inherit; font-size: calc(25px * var(--g93-fs, 1));
   }
-  .g93-preset .u { font-size: 11px; color: var(--md-outline, #79747E); margin-top: 2px; }
+  .g93-preset .u { font-size: calc(11px * var(--g93-fs, 1)); color: var(--md-outline, #79747E); margin-top: 2px; }
   #timerStart {
     width: 100%; height: 56px; margin-top: 16px; border: 0; border-radius: 28px; cursor: pointer;
     background: var(--md-primary, #6750A4); color: var(--md-on-primary, #FFFFFF);
-    font-family: inherit; font-size: 16px; font-variation-settings: 'wght' 500, 'ROND' 100, 'wdth' 100;
+    font-family: inherit; font-size: calc(16px * var(--g93-fs, 1)); font-variation-settings: 'wght' 500, 'ROND' 100, 'wdth' 100;
   }
   #timerStart:disabled { opacity: 0.38; }
 
@@ -214,42 +214,42 @@
     position: absolute; inset: 0; display: flex; flex-direction: column;
     align-items: center; justify-content: center; text-align: center;
   }
-  .g93-timer-text { font-size: clamp(48px, 17vw, var(--g93-timer-text)); }
-  .g93-timer-label { margin-top: 8px; font-size: 16px; color: var(--md-on-surface-variant, #49454F); }
-  .g93-timer-state { font-size: 16px; font-variation-settings: 'wght' 500, 'ROND' 100, 'wdth' 100; }
+  .g93-timer-text { font-size: calc(clamp(48px, 17vw, var(--g93-timer-text)) * var(--g93-fs, 1)); }
+  .g93-timer-label { margin-top: 8px; font-size: calc(16px * var(--g93-fs, 1)); color: var(--md-on-surface-variant, #49454F); }
+  .g93-timer-state { font-size: calc(16px * var(--g93-fs, 1)); font-variation-settings: 'wght' 500, 'ROND' 100, 'wdth' 100; }
   .g93-timer-actions { display: flex; align-items: center; gap: 16px; margin-top: 16px; }
   .g93-timer-btn, .g93-icon-round {
     width: 48px; height: 48px; border-radius: var(--g93-timer-btn-r, 512px); border: 0; cursor: pointer;
     background: var(--md-surface-container-highest, #E6E0E9);
     color: var(--md-on-surface, #1C1B1F);
-    font-family: inherit; font-size: 16px; padding: 0;
+    font-family: inherit; font-size: calc(16px * var(--g93-fs, 1)); padding: 0;
     font-variation-settings: 'wght' 500, 'ROND' 100, 'wdth' 100;
   }
   .g93-timer-btn { width: auto; padding: 0 16px; }
 
   /* ---------- 秒表（时间顶部 + 中心圈速 106dp + 底部钮组：主钮 80 tertiary） ---------- */
-  #swPage .g93-sw-time { text-align: center; margin-top: 16px; font-size: clamp(56px, 16vw, 96px); }
+  #swPage .g93-sw-time { text-align: center; margin-top: 16px; font-size: calc(clamp(56px, 16vw, 96px) * var(--g93-fs, 1)); }
   .g93-sw-center {
     display: flex; align-items: center; justify-content: center; gap: 12px;
     min-height: 106px; margin-top: 8px;
   }
-  .g93-sw-center .g93-icon-round { background: transparent; font-size: 20px; }
+  .g93-sw-center .g93-icon-round { background: transparent; font-size: calc(20px * var(--g93-fs, 1)); }
   .g93-sw-center .g93-icon-round:disabled { opacity: 0.38; }
-  #lapCurrent { display: flex; align-items: baseline; gap: 12px; font-size: 16px; color: var(--md-on-surface-variant, #49454F); }
-  #lapCurrent .g93-lap-time { font-size: 24px; color: var(--md-on-surface, #1C1B1F); }
+  #lapCurrent { display: flex; align-items: baseline; gap: 12px; font-size: calc(16px * var(--g93-fs, 1)); color: var(--md-on-surface-variant, #49454F); }
+  #lapCurrent .g93-lap-time { font-size: calc(24px * var(--g93-fs, 1)); color: var(--md-on-surface, #1C1B1F); }
   .g93-sw-buttons { display: flex; align-items: center; justify-content: center; gap: 24px; margin-top: 16px; }
   .g93-sw-buttons .g93-icon-round { background: var(--md-surface-container-highest, #E6E0E9); }
   #swMain {
     width: 80px; height: 80px; border-radius: 28px; border: 0; cursor: pointer;
     background: var(--md-tertiary-container, #FFD8E4); color: var(--md-on-tertiary-container, #31111D);
-    font-family: inherit; font-size: 16px;
+    font-family: inherit; font-size: calc(16px * var(--g93-fs, 1));
     font-variation-settings: 'wght' 500, 'ROND' 100, 'wdth' 100;
   }
   #lapListWrap { margin: 16px 0 0; }
   #lapList { list-style: none; margin: 0; padding: 0; }
   .g93-lap-row {
     display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    padding: 10px 8px; font-size: 16px; border-bottom: 1px solid var(--md-outline-variant, #CAC4D0);
+    padding: 10px 8px; font-size: calc(16px * var(--g93-fs, 1)); border-bottom: 1px solid var(--md-outline-variant, #CAC4D0);
   }
   .g93-lap-row.best { color: var(--md-tertiary, #7D5260); }
   .g93-lap-row.worst { color: var(--md-error, #B3261E); }
@@ -259,23 +259,23 @@
     background: var(--md-surface-container-low, #F7F2FA); border-radius: var(--g93-card-r);
     padding: 20px; margin: 8px 0;
   }
-  .g93-bed-title { font-size: 16px; font-variation-settings: 'wght' 500, 'ROND' 100, 'wdth' 100; }
+  .g93-bed-title { font-size: calc(16px * var(--g93-fs, 1)); font-variation-settings: 'wght' 500, 'ROND' 100, 'wdth' 100; }
   .g93-bed-row { display: flex; align-items: center; justify-content: space-between; margin-top: 16px; min-height: 48px; }
-  .g93-bed-row .when { font-size: 14px; color: var(--md-on-surface-variant, #49454F); }
-  .g93-bed-row .val { font-size: 32px; }
-  .g93-bed-duration { margin-top: 8px; font-size: 14px; color: var(--md-on-surface-variant, #49454F); }
-  .g93-bed-activity { margin-top: 8px; font-size: 14px; color: var(--md-on-surface-variant, #49454F); padding: 12px 0; }
+  .g93-bed-row .when { font-size: calc(14px * var(--g93-fs, 1)); color: var(--md-on-surface-variant, #49454F); }
+  .g93-bed-row .val { font-size: calc(32px * var(--g93-fs, 1)); }
+  .g93-bed-duration { margin-top: 8px; font-size: calc(14px * var(--g93-fs, 1)); color: var(--md-on-surface-variant, #49454F); }
+  .g93-bed-activity { margin-top: 8px; font-size: calc(14px * var(--g93-fs, 1)); color: var(--md-on-surface-variant, #49454F); padding: 12px 0; }
 
   /* ---------- 空态 / 图标钮 / 弹层 ---------- */
-  .g93-empty { text-align: center; color: var(--md-on-surface-variant, #49454F); padding: 32px 0; font-size: 14px; }
+  .g93-empty { text-align: center; color: var(--md-on-surface-variant, #49454F); padding: 32px 0; font-size: calc(14px * var(--g93-fs, 1)); }
   #alarmEmpty {
     display: flex; flex-direction: column; align-items: center; justify-content: center;
-    gap: 8px; font-size: 28px; padding: 48px 0; color: var(--md-on-surface-variant, #49454F);
+    gap: 8px; font-size: calc(28px * var(--g93-fs, 1)); padding: 48px 0; color: var(--md-on-surface-variant, #49454F);
   }
   #alarmEmpty[hidden] { display: none; }
   .g93-icon-btn {
     background: none; border: 0; cursor: pointer; color: var(--md-on-surface-variant, #49454F);
-    width: 40px; height: 40px; border-radius: 50%; font-size: 16px;
+    width: 40px; height: 40px; border-radius: 50%; font-size: calc(16px * var(--g93-fs, 1));
   }
   .g93-icon-btn:hover { background: var(--md-surface-container-highest, #E6E0E9); }
   #sheetMask {
@@ -288,33 +288,33 @@
     width: 100%; max-width: 480px; padding: 20px 24px 24px; max-height: 82%;
     overflow-y: auto; color: var(--md-on-surface, #1C1B1F);
   }
-  #sheetTitle { margin: 0 0 12px; font-size: 20px; font-variation-settings: 'wght' 500, 'ROND' 100, 'wdth' 100; }
+  #sheetTitle { margin: 0 0 12px; font-size: calc(20px * var(--g93-fs, 1)); font-variation-settings: 'wght' 500, 'ROND' 100, 'wdth' 100; }
   .g93-sheet-row {
     display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    min-height: 52px; font-size: 15px;
+    min-height: 52px; font-size: calc(15px * var(--g93-fs, 1));
   }
   .g93-sheet-row input, .g93-sheet-row select {
-    font-family: inherit; font-size: 15px; color: var(--md-on-surface, #1C1B1F);
+    font-family: inherit; font-size: calc(15px * var(--g93-fs, 1)); color: var(--md-on-surface, #1C1B1F);
     background: var(--md-surface-container-highest, #E6E0E9); border: 0; border-radius: 8px;
     padding: 10px 12px; text-align: right;
   }
-  .g93-sheet-blocktitle { margin: 12px 0 4px; font-size: 13px; color: var(--md-on-surface-variant, #49454F); }
+  .g93-sheet-blocktitle { margin: 12px 0 4px; font-size: calc(13px * var(--g93-fs, 1)); color: var(--md-on-surface-variant, #49454F); }
   .g93-days { display: flex; gap: 4px; flex-wrap: wrap; }
   .g93-day {
     width: 44px; height: 44px; border-radius: 50%; border: 0; cursor: pointer;
     background: var(--md-surface-container-highest, #E6E0E9); color: var(--md-on-surface-variant, #49454F);
-    font-family: inherit; font-size: 13px;
+    font-family: inherit; font-size: calc(13px * var(--g93-fs, 1));
   }
   .g93-day.on { background: var(--md-primary, #6750A4); color: var(--md-on-primary, #FFFFFF); }
   .g93-sheet-danger {
     margin-top: 16px; width: 100%; height: 48px; border: 0; border-radius: 24px; cursor: pointer;
     background: transparent; color: var(--md-error, #B3261E);
-    font-family: inherit; font-size: 15px;
+    font-family: inherit; font-size: calc(15px * var(--g93-fs, 1));
   }
   .g93-sheet-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 20px; }
   .g93-sheet-actions button {
     height: 44px; padding: 0 20px; border: 0; border-radius: 22px; cursor: pointer;
-    background: transparent; color: var(--md-primary, #6750A4); font-family: inherit; font-size: 15px;
+    background: transparent; color: var(--md-primary, #6750A4); font-family: inherit; font-size: calc(15px * var(--g93-fs, 1));
   }
   .g93-sheet-actions button.primary {
     background: var(--md-primary, #6750A4); color: var(--md-on-primary, #FFFFFF);
@@ -322,7 +322,7 @@
   }
 
   /* ---------- 开关：引擎单一真源（css/md3-theme.css + js/m3-controls.js） ----------
-   * v11.56 修复「开关小球乱飞」根因一：本应用曾自写 .md3-switch 局部几何
+   * v11.57 修复「开关小球乱飞」根因一：本应用曾自写 .md3-switch 局部几何
    * （top:8px/left:8px/16px 球 + checked left:28px）与引擎坐标系
    * （left:-2px/top:50% + JS 弹簧 transform translate）叠加，同一只球被两套
    * 坐标系各写一半 → 位置互搏乱飞。局部几何删除，全局引擎单一真源接管；
@@ -330,8 +330,8 @@
 
   /* ---------- 顶栏溢出菜单（Toolbar overflow：menu_item_* zh 逐字） ----------
    * 9.3 主壳 AppBarLayout>Toolbar 带 overflow 菜单（menu_item_help 设置等
-   * zh-strings.tsv 逐字），v11.56 半成品缺失 = “设置图标飞到哪里去了”实锚。 */
-  #g93MenuBtn { margin-left: auto; margin-right: 8px; font-size: 18px; letter-spacing: 2px; }
+   * zh-strings.tsv 逐字），v11.57 半成品缺失 = “设置图标飞到哪里去了”实锚。 */
+  #g93MenuBtn { margin-left: auto; margin-right: 8px; font-size: calc(18px * var(--g93-fs, 1)); letter-spacing: 2px; }
   #g93Menu {
     position: absolute; right: 8px; top: 56px; min-width: 180px;
     background: var(--md-surface-container, #F3EDF7); border-radius: 12px;
@@ -342,11 +342,11 @@
   #g93Menu button {
     display: block; width: 100%; text-align: left; padding: 0 20px; height: 44px;
     line-height: 44px; background: none; border: 0; cursor: pointer;
-    font-family: inherit; font-size: 15px; color: var(--md-on-surface, #1C1B1F);
+    font-family: inherit; font-size: calc(15px * var(--g93-fs, 1)); color: var(--md-on-surface, #1C1B1F);
   }
   #g93Menu button:hover { background: var(--md-surface-container-highest, #E6E0E9); }
 
-  /* ---------- 设置页（v11.56 · AOSP SettingsActivity 语义全屏页） ----------
+  /* ---------- 设置页（v11.57 · AOSP SettingsActivity 语义全屏页） ----------
    * 层序：app(0) < menu(30) < 设置页(35) < sheet(40) < 响铃层(60) ——
    * 设置页内嵌 ListPreference/RingtonePicker 复用 sheet（z40 压住本页，Android
    * ListPreference/PreferenceDialogFragmentCompat 弹窗语义同构）。 */
@@ -361,11 +361,11 @@
     padding: 12px 16px 12px 8px; flex: 0 0 auto;
   }
   .g93-set-topbar h2 {
-    margin: 0; font-size: 22px; font-variation-settings: 'wght' 500, 'ROND' 100, 'wdth' 100;
+    margin: 0; font-size: calc(22px * var(--g93-fs, 1)); font-variation-settings: 'wght' 500, 'ROND' 100, 'wdth' 100;
   }
   .g93-set-body { flex: 1; overflow-y: auto; padding: 0 16px 40px; }
   .g93-set-cat {
-    font-size: 14px; padding: 18px 8px 8px;
+    font-size: calc(14px * var(--g93-fs, 1)); padding: 18px 8px 8px;
     color: var(--md-primary, #6750A4);
     font-variation-settings: 'wght' 500, 'ROND' 100, 'wdth' 100;
   }
@@ -381,10 +381,10 @@
     flex-direction: column; align-items: stretch; gap: 8px; padding: 12px 8px;
   }
   .g93-set-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-  .g93-set-title { font-size: 16px; line-height: 1.35; }
-  .g93-set-summary { font-size: 13px; color: var(--md-on-surface-variant, #49454F); }
+  .g93-set-title { font-size: calc(16px * var(--g93-fs, 1)); line-height: 1.35; }
+  .g93-set-summary { font-size: calc(13px * var(--g93-fs, 1)); color: var(--md-on-surface-variant, #49454F); }
   .g93-set-value {
-    font-size: 14px; color: var(--md-on-surface-variant, #49454F);
+    font-size: calc(14px * var(--g93-fs, 1)); color: var(--md-on-surface-variant, #49454F);
     flex: 0 0 auto; max-width: 46%; text-align: right;
     overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
   }
@@ -395,7 +395,7 @@
     display: flex; align-items: center; justify-content: space-between; gap: 12px;
     width: 100%; min-height: 52px; padding: 8px 4px;
     background: none; border: 0; border-bottom: 1px solid var(--md-outline-variant, #CAC4D0);
-    font-family: inherit; font-size: 15px; text-align: left; cursor: pointer;
+    font-family: inherit; font-size: calc(15px * var(--g93-fs, 1)); text-align: left; cursor: pointer;
     color: var(--md-on-surface, #1C1B1F);
   }
   .g93-choice-tools { display: flex; align-items: center; gap: 10px; flex: 0 0 auto; }
@@ -411,7 +411,7 @@
   .g93-choice.on .g93-choice-name { color: var(--md-primary, #6750A4); font-variation-settings: 'wght' 500, 'ROND' 100, 'wdth' 100; }
   .g93-preview-btn {
     width: 36px; height: 36px; border-radius: 50%; display: inline-flex;
-    align-items: center; justify-content: center; font-size: 14px;
+    align-items: center; justify-content: center; font-size: calc(14px * var(--g93-fs, 1));
     color: var(--md-on-primary-container, #21005D); background: var(--md-primary-container, #EADDFF);
     cursor: pointer; user-select: none;
   }
@@ -420,7 +420,7 @@
   @media (min-height: 600px) { .g93-page { padding-bottom: 140px; } }
   @media (min-height: 800px) {
     .g93-main-clock-frame { padding-top: 40px; }
-    .g93-timer-text { font-size: clamp(64px, 20vw, var(--g93-timer-text)); }
+    .g93-timer-text { font-size: calc(clamp(64px, 20vw, var(--g93-timer-text)) * var(--g93-fs, 1)); }
   }
   @media (min-width: 1536px) {
     #worldPage { display: none; }
@@ -428,7 +428,7 @@
     #worldPage .g93-city-card { margin-right: 0; }
   }
   @media (orientation: landscape) and (min-width: 600px) {
-    /* v11.56 横屏重排（修复两个实锚 bug）：
+    /* v11.57 横屏重排（修复两个实锚 bug）：
      * ①「标题偏移右上角」根因 = 旧 row-reverse 把 header 排到最右列 → 标题贴右上；
      *   改 grid：header 恰在右列顶部横贯（AppBar 顶部语义），rail 独占左列全高
      *   （gastown_nav_bar_vertical NavigationRailView 约束 start/start·top/bottom 逐字）。
@@ -565,7 +565,7 @@
       bottom 为 nav-h+24px 属 Web 布局适配。
    ④ g93-ring-pop / card translateY / menu scale 无 arsc 对应，属 Web 近似，已标注。 */
 
-  /* ---------- 响铃执行层（v11.56 · AlarmActivity 全屏告警） ----------
+  /* ---------- 响铃执行层（v11.57 · AlarmActivity 全屏告警） ----------
    * 深底取 clock93.js bgColor #18181B（Gastown 冷启动深底同源）；文案 zh-strings.tsv 逐字
    * （alarm_alert_snooze_text「延后」/ alarm_alert_dismiss_text「停止」）；按钮胶囊 24px 全圆角。 */
   #g93RingLayer {
@@ -575,13 +575,13 @@
     gap: 12px; text-align: center; padding: 24px;
   }
   #g93RingLayer[hidden] { display: none; }
-  #g93RingTime { font-size: var(--g93-main-clock); }
-  #g93RingLabel { font-size: 24px; font-variation-settings: 'wght' 500, 'ROND' 100, 'wdth' 100; }
-  #g93RingSub { font-size: 14px; color: rgba(255,255,255,0.62); }
+  #g93RingTime { font-size: calc(var(--g93-main-clock) * var(--g93-fs, 1)); }
+  #g93RingLabel { font-size: calc(24px * var(--g93-fs, 1)); font-variation-settings: 'wght' 500, 'ROND' 100, 'wdth' 100; }
+  #g93RingSub { font-size: calc(14px * var(--g93-fs, 1)); color: rgba(255,255,255,0.62); }
   .g93-ring-actions { display: flex; gap: 12px; margin-top: 32px; }
   .g93-ring-actions button {
     min-width: 132px; height: 48px; padding: 0 24px; border: 0; border-radius: 24px; cursor: pointer;
-    font-family: inherit; font-size: 16px; font-variation-settings: 'wght' 500, 'ROND' 100, 'wdth' 100;
+    font-family: inherit; font-size: calc(16px * var(--g93-fs, 1)); font-variation-settings: 'wght' 500, 'ROND' 100, 'wdth' 100;
   }
   #g93RingSnooze { background: rgba(255,255,255,0.14); color: #FFFFFF; }
   #g93RingDismiss { background: #B3261E; color: #FFFFFF; }
@@ -705,7 +705,7 @@
       <span class="g93-nav-label">就寝时间</span>
     </button>
   </nav>
-  <!-- v11.56 设置页：⋮ 菜单「设置」入口（menu_item_settings zh 逐字）→ SettingsActivity 语义全屏页。
+  <!-- v11.57 设置页：⋮ 菜单「设置」入口（menu_item_settings zh 逐字）→ SettingsActivity 语义全屏页。
        层序 35：压顶栏/导航（30）而被 sheet(40)/响铃层(60) 压 —— 内嵌选择弹窗复用 sheet 真源。 -->
   <section id="g93Settings" hidden aria-label="设置">
     <header class="g93-set-topbar">
@@ -724,7 +724,7 @@
       </div>
     </div>
   </div>
-  <!-- v11.56 响铃执行层：AlarmActivity 全屏告警（文案 zh-strings.tsv 逐字：延后/停止） -->
+  <!-- v11.57 响铃执行层：AlarmActivity 全屏告警（文案 zh-strings.tsv 逐字：延后/停止） -->
   <section id="g93RingLayer" hidden aria-label="闹钟响铃" role="alertdialog" aria-modal="true">
     <div id="g93RingTime" class="g93-time">00:00</div>
     <div id="g93RingLabel"></div>
@@ -736,7 +736,7 @@
   </section>
 </div>
 <script type="module">
-  // v11.56 #330：五轴自由调节 → 主钟 time 域运行时覆盖（用户裁决：调节对象 = 锁屏
+  // v11.57 #330：五轴自由调节 → 主钟 time 域运行时覆盖（用户裁决：调节对象 = 锁屏
   // 大时钟 + 时钟应用主钟；city/paused/multi/setup 四域保留 AOSP 预设差异化语义）。
   // 真源 clock-axes.js（CLOCK_AXES_KEY 单一真源 + changed 事件跨页同步——与锁屏同源）
   import { loadClockAxes, CLOCK_AXES_CHANGED_EVENT, axesToCssString, axesFromStorageEvent } from '../../js/aosp/clock-axes.js';

@@ -1,4 +1,4 @@
-// ==================== clock93-settings.test.js — v11.56 设置页（SettingsActivity 语义） ====================
+// ==================== clock93-settings.test.js — v11.57 设置页（SettingsActivity 语义） ====================
 // 验收三层（沿 clock93-ring-exec.test.js 惯例）：
 //   ① 纯函数逻辑核 —— SETTINGS_DEFAULTS 键值缺省逐值（SettingsDAO.java L134/L237/L275/L284/L326-336/
 //      L343/L352/L153/L293）；条目数组 = AOSP arrays.xml 逐值（auto_silence/snooze_duration/
@@ -23,7 +23,7 @@ const ZH = () => read('docs/reference/deskclock/gastown93/zh-strings.tsv');
 // ================================================================ ① 纯函数逻辑核
 describe('设置核 · 缺省值（SettingsDAO.java 逐值）', () => {
   it('SETTINGS_DEFAULTS 十一键逐值', () => {
-    expect(C.SETTINGS_DEFAULTS.alarmRingtone).toBe('oxygen');       // 缺省位=池首位（v11.56 消费语义）
+    expect(C.SETTINGS_DEFAULTS.alarmRingtone).toBe('oxygen');       // 缺省位=池首位（v11.57 消费语义）
     expect(C.SETTINGS_DEFAULTS.timerRingtone).toBe('timer_expire'); // SettingsModel.getDefaultTimerRingtoneUri R.raw.timer_expire
     expect(C.SETTINGS_DEFAULTS.alarmCrescendoSec).toBe(0);          // L275 getString(KEY_ALARM_CRESCENDO, "0")
     expect(C.SETTINGS_DEFAULTS.timerCrescendoSec).toBe(0);          // L284 getString(KEY_TIMER_CRESCENDO, "0")
@@ -50,7 +50,7 @@ describe('设置核 · 缺省值（SettingsDAO.java 逐值）', () => {
     expect(C.WEEK_START_LABELS[1]).toBe('星期日');
     expect(C.WEEK_START_LABELS[2]).toBe('星期一');
   });
-  it('延后时长翻面 = snooze_duration_values 1..30 每分钟（v11.56 的 5..30 步进与源码不符）', () => {
+  it('延后时长翻面 = snooze_duration_values 1..30 每分钟（v11.57 的 5..30 步进与源码不符）', () => {
     expect(C.SNOOZE_CHOICES).toEqual(Array.from({ length: 30 }, (_, i) => i + 1));
     const a = C.makeAlarm({ id: 's3', h: 6, m: 0, snoozeMinutes: 3 }); // 3 分钟合法（翻面后真值域内）
     expect(a.snoozeMinutes).toBe(3);
@@ -66,7 +66,7 @@ describe('设置核 · 缺省值（SettingsDAO.java 逐值）', () => {
     expect(C.weekdayRing(1)).toEqual([1, 2, 3, 4, 5, 6, 7]); // 周日…周六
     expect(C.weekdayRing(99)).toEqual([2, 3, 4, 5, 6, 7, 1]); // 非法值回落周一先行
   });
-  it('describeDays weekStart：缺省序与 v11.56 锚零差，非缺省序随周首翻面', () => {
+  it('describeDays weekStart：缺省序与 v11.57 锚零差，非缺省序随周首翻面', () => {
     expect(C.describeDays(0x05)).toBe('周一、周三');
     expect(C.describeDays(0x60)).toBe('周六、周日');
     expect(C.describeDays(0x7f)).toBe('每天');
@@ -156,7 +156,7 @@ describe('设置页结构（SettingsActivity 全屏页 + 层序）', () => {
 describe('设置页接线（app.mjs）', () => {
   it('设置面入状态：makeSettings 归一 + save() 落 clock93-v1.settings', () => {
     expect(APP()).toContain('state.settings = C.makeSettings(state.settings);');
-    expect(APP()).toContain('settings: state.settings, // v11.56 SettingsActivity 语义键值入存档');
+    expect(APP()).toContain('settings: state.settings, // v11.57 SettingsActivity 语义键值入存档');
   });
   it('菜单「设置」→ openSettings（menu_item_settings 语义）+ Escape 收起序 弹层>设置页>菜单', () => {
     expect(APP()).toContain("if (item.dataset.menuItem === 'settings') openSettings();");
@@ -207,7 +207,8 @@ describe('设置页接线（app.mjs）', () => {
     expect(APP()).toContain('openSheet(title, `<div class="g93-choice-list" role="radiogroup" aria-label="${esc(title)}">${entries.map((en) => `');
     expect(APP()).toContain("{ hideActions: true }");
     expect(APP()).toContain("$('sheetActions').hidden = !!opts.hideActions;");
-    expect(APP()).toContain('function closeSheet() { $(\'sheetMask\').hidden = true; sheetOk = null; $(\'sheetActions\').hidden = false; stopPreview(); }');
+    // v11.57 演进重锚：closeSheet 追加 reportBackState()（返回门闸 canBack 同步宿主）
+    expect(APP()).toContain("function closeSheet() { $('sheetMask').hidden = true; sheetOk = null; $('sheetActions').hidden = false; stopPreview(); reportBackState(); }");
   });
   it('音量滑杆 = M3 竖柄引擎单一真源 + 预听 播放声音/停止声音测试', () => {
     expect(APP()).toContain("import { initM3Switch, createM3Slider } from '../../js/m3-controls.js'");
@@ -249,6 +250,44 @@ describe('设置页接线（app.mjs）', () => {
   it('观测面：settings 只读 + openSettings/closeSettings/renderSettings 钩', () => {
     expect(APP()).toContain('settings: () => ({ ...state.settings }),');
     expect(APP()).toContain('openSettings, closeSettings, renderSettings,');
+  });
+
+  it('v11.57 字体大小：core 档位/条目/钳制 + 缺省 1（md3 扩展车道诚实标注）', () => {
+    expect(CORE()).toContain('export const FONT_SCALE_CHOICES = Object.freeze([0.85, 1, 1.1, 1.3]);');
+    expect(CORE()).toContain("export const FONT_SCALE_LABELS = Object.freeze({ 0.85: '小', 1: '标准', 1.1: '大', 1.3: '特大' });");
+    expect(CORE()).toContain('fontScale: 1,');
+    expect(CORE()).toMatch(/s\.fontScale = FONT_SCALE_CHOICES\.includes\(Number\(s\.fontScale\)\) \? Number\(s\.fontScale\) : SETTINGS_DEFAULTS\.fontScale;/);
+    expect(CORE()).toContain("fontScale: '字体大小'");
+  });
+  it('v11.57 字体大小消费面：--g93-fs 落根元素 + 设置行 + 选择单接线 + boot 恢复', () => {
+    expect(APP()).toContain("document.documentElement.style.setProperty('--g93-fs', String(state.settings.fontScale));");
+    expect(APP()).toContain("rowValue(C.SETTINGS_STRINGS.fontScale, C.FONT_SCALE_LABELS[s.fontScale] || '标准', 'font-scale') +");
+    expect(APP()).toContain("if (act === 'font-scale') openChoiceSheet(C.SETTINGS_STRINGS.fontScale,");
+    expect(APP()).toContain('applyFontScale(); // v11.57 字体大小：boot 恢复用户档位（存档 makeSettings 钳制后）');
+  });
+  it('v11.57 返回门闸：PB 协议自报 + 层序消费（sheet→settings→menu 与 Escape 链同构）', () => {
+    expect(APP()).toContain("window.parent.postMessage({ type: 'PB_STATE', canBack: !!backTarget() }, '*')");
+    expect(APP()).toContain("if (d.type === 'PB_TRIGGER_BACK') { consumeBack(); return; }");
+    expect(APP()).toContain("if (d.type === 'PB_GESTURE' && d.phase === 'end' && d.commit) consumeBack();");
+    // 层序单一真源：backTarget 与 Escape 收起链同序
+    const bt = APP().indexOf('function backTarget()');
+    const esc = APP().indexOf("if (!$('sheetMask').hidden) { closeSheet(); return; }");
+    expect(bt).toBeGreaterThan(-1);
+    expect(esc).toBeGreaterThan(-1);
+    expect(APP()).toContain("if (!$('sheetMask').hidden) return 'sheet';");
+    expect(APP()).toContain("if (!$('g93Settings').hidden) return 'settings';");
+    expect(APP()).toContain("if (!$('g93Menu').hidden) return 'menu';");
+    // 开合面全部同步宿主：openSheet/closeSheet/openSettings/closeSettings/closeMenu
+    expect(APP().match(/reportBackState\(\);/g).length).toBeGreaterThanOrEqual(7);
+  });
+  it('v11.57 字号乘子 CSS：全部 font-size 声明 calc 化（零裸 px 残留）', () => {
+    const idx = HTML();
+    const sizes = idx.match(/font-size:[^;]+;/g) || [];
+    expect(sizes.length).toBeGreaterThanOrEqual(55);
+    const bare = sizes.filter((s) => !s.includes('calc(') && !s.includes('var(--g93-fs'));
+    expect(bare).toEqual([]);
+    expect(idx).toContain('font-size: calc(var(--g93-main-clock) * var(--g93-fs, 1))');
+    expect(idx).toContain('font-size: calc(clamp(72px, 26vw, var(--g93-timer-setup)) * var(--g93-fs, 1))');
   });
   it('纯函数核纪律：core 保持零 DOM / 零 Date.now / 零 Math.random', () => {
     const core = CORE();

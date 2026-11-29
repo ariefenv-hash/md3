@@ -367,3 +367,43 @@ describe('v241-dialog E：边界', () => {
     expect(dlg.size()).toBe(0);
   });
 });
+
+// ---------- F. v11.57 返回门闸桥（PB 协议：返回键/边缘手势先关弹层） ----------
+describe('v1157-dialog F：返回门闸桥（PB_STATE 上报 + PB_TRIGGER_BACK/PB_GESTURE 消费）', () => {
+  it('F1 popBack 导出面在册：与 Escape 同动作单一真源（出栈+焦点还原+onClose）', () => {
+    expect(typeof dlg.popBack).toBe('function');
+    const op = openerFixture();
+    const layer = layerFixture();
+    let closed = 0;
+    dlg.open(layer, { onClose: () => { closed++; } });
+    expect(dlg.size()).toBe(1);
+    expect(dlg.popBack()).toBe(true);
+    expect(dlg.size()).toBe(0);
+    expect(closed).toBe(1);
+    expect(document.activeElement).toBe(op); // 焦点还原
+  });
+
+  it('F2 popBack 栈空幂等 false（根层交还宿主关窗语义不误吞）', () => {
+    expect(dlg.size()).toBe(0);
+    expect(dlg.popBack()).toBe(false);
+  });
+
+  it('F3 上报/消费通道静态锚：PB_STATE postMessage + PB_TRIGGER_BACK/PB_GESTURE 监听 + 回退转发', () => {
+    // 上报：簿记变化即 postMessage（window.parent !== window 才发；srcdoc 模块静默跳过）
+    expect(DLG_SRC).toContain("window.parent.postMessage({ type: 'PB_STATE', canBack: stack.length > 0 || nav }, '*')");
+    // OR 组合：同页共存 PBNav（photos/calendar 双车道）任一可返回即 canBack=true
+    expect(DLG_SRC).toContain('stack.length > 0 || nav');
+    expect(DLG_SRC).toContain('window.PBNav.canBack');
+    // 消费：宿主返回键 + 边缘手势提交；簿记栈空转交 PBNav（先弹层后视图完整返回序）
+    expect(DLG_SRC).toContain("if (d.type === 'PB_TRIGGER_BACK') { if (!popBack()) forwardToNav(); return; }");
+    expect(DLG_SRC).toContain("if (d.type === 'PB_GESTURE' && d.phase === 'end' && d.commit) { if (!popBack()) forwardToNav(); }");
+    expect(DLG_SRC).toContain('function forwardToNav()');
+    // Escape 分支收敛到 popBack 单一真源（v11.57 起与返回键/手势同动作）
+    expect(DLG_SRC).toContain('popBack(); // v11.57：与返回键/手势同动作（出栈+焦点还原+onClose），单一真源');
+  });
+
+  it('F4 接线应用零改动即得返回先关弹层：簿记 open/close 双端上报锚', () => {
+    expect(DLG_SRC).toContain('reportPBState(); // v11.57 返回门闸桥：簿记变化即同步宿主 canBack');
+    expect(DLG_SRC).toMatch(/function close\(layer\) \{[\s\S]{0,300}reportPBState\(\); \/\/ v11\.57 返回门闸桥/);
+  });
+});
