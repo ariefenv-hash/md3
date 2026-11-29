@@ -625,6 +625,20 @@
     </div>
   </div>
 </div>
+<script type="module">
+  // v11.54 #330：五轴自由调节 → 主钟 time 域运行时覆盖（用户裁决：调节对象 = 锁屏
+  // 大时钟 + 时钟应用主钟；city/paused/multi/setup 四域保留 AOSP 预设差异化语义）。
+  // 真源 clock-axes.js（CLOCK_AXES_KEY 单一真源 + changed 事件跨页同步——与锁屏同源）
+  import { loadClockAxes, CLOCK_AXES_CHANGED_EVENT, axesToCssString, axesFromStorageEvent } from '../../js/aosp/clock-axes.js';
+  function applyUserAxes() {
+    // 全轴覆盖主钟域（slnt 0 无视觉副作用，一致性优先）
+    document.documentElement.style.setProperty('--g93-axes-time', axesToCssString(loadClockAxes()));
+  }
+  applyUserAxes();
+  document.addEventListener(CLOCK_AXES_CHANGED_EVENT, applyUserAxes);
+  // 跨 iframe 通道：设置页（独立文档）写 localStorage → 本页 storage 事件跟随
+  window.addEventListener('storage', (e) => { if (axesFromStorageEvent(e)) applyUserAxes(); });
+</script>
 <script type="module" src="./app.mjs"></script>
 </body>
 </html>

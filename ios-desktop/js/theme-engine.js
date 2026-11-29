@@ -18,6 +18,7 @@ import { pushSubPage } from './page-stack.js';
 // 写路径走 window.__lockClockFaces 钩子零 import 解耦——theme-engine↔lock-screen
 // 已有 video-wallpaper 运行时环，新增静态边有环化风险，事件总线同 v9.77 惯例）
 import { CLOCK_FACES, CLOCK_FONT_SOURCES, LOCK_CLOCK_FACE_KEY, CLOCK_FONT_KEY, buildFaceHTML } from './aosp/clock-faces.js';
+import { CLOCK_AXIS_RANGES, CLOCK_AXIS_ORDER, CLOCK_AXES_DEFAULT, CLOCK_AXES_PRESETS, loadClockAxes, saveClockAxes, axesToCssString, CLOCK_AXES_CHANGED_EVENT, axesFromStorageEvent } from './aosp/clock-axes.js'; // v11.54 #330：五轴自由调节面板（deskclock 9.3 真值预设档）
 // v11.50 #101：AI 生成表盘面板（参数化生成核 + 逐维度锁定/重掷——纯叶子零环）
 import { watchfaceGenStore, GEN_DIMENSIONS, dimensionValueLabel } from './aosp/watchface-generator.js';
 import { ensureClockFontLoaded } from './clock-font-loader.js';
@@ -1720,6 +1721,120 @@ export function initWallpaperPage(container) {
         if (window.showSystemToast && f) window.showSystemToast('时钟字体：' + f.label);
       }
       renderFontGrid();
+    });
+  }
+
+
+  // ==================== v11.54 #330：五轴自由调节面板（超越源码交付） ====================
+  // deskclock 9.3 只对每级 typescale 预设一版轴参数（style-bag 72 条全录
+  // docs/reference/deskclock-9.3/）——md3 超越点：五轴（ROND/opsz/slnt/wdth/wght）
+  // 用户自由调节，锁屏大时钟 + 时钟应用主钟全局同步（clock-axes.js 单一真源）。
+  // 滑杆手柄 = 竖条形态（AospExpressiveSlider 手柄语义：4dp×44dp 竖条圆角——
+  // 全站铁律「即使是设置滑块也带手柄，绝不用默认圆点」）。
+  if (clockFontGrid && !document.getElementById('clockAxesPanel')) {
+    const AX_META = { ROND: '圆度', opsz: '光学尺寸', slnt: '倾斜', wdth: '宽度', wght: '字重' };
+    const ax = loadClockAxes();
+    const fmt = (v) => (Math.round(v * 10) / 10).toString();
+    clockFontGrid.insertAdjacentHTML('afterend', `
+      <style>
+        /* 五轴滑杆：竖条手柄（铁律合规——4dp 宽 44dp 高圆角条，非默认圆点） */
+        #clockAxesPanel .axis-slider { -webkit-appearance: none; appearance: none; flex: 1; height: 44px; background: transparent; cursor: pointer; min-width: 0; }
+        #clockAxesPanel .axis-slider::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: var(--md-surface-container-highest, rgba(128,128,128,0.25)); }
+        #clockAxesPanel .axis-slider::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 6px; height: 40px; margin-top: -18px; border-radius: 3px; background: var(--md-primary, hsl(215 85% 55%)); border: none; box-shadow: 0 1px 3px rgba(0,0,0,0.3); }
+        #clockAxesPanel .axis-slider::-moz-range-track { height: 4px; border-radius: 2px; background: var(--md-surface-container-highest, rgba(128,128,128,0.25)); }
+        #clockAxesPanel .axis-slider::-moz-range-thumb { width: 6px; height: 40px; border-radius: 3px; background: var(--md-primary, hsl(215 85% 55%)); border: none; }
+        #clockAxesPanel .axis-chip { border: 1.5px solid var(--md-outline-variant, rgba(128,128,128,0.35)); background: var(--md-surface-container, rgba(128,128,128,0.08)); color: var(--md-on-surface); border-radius: 999px; padding: 5px 12px; font-size: 11.5px; cursor: pointer; white-space: nowrap; }
+        #clockAxesPanel .axis-chip:active { transform: scale(0.96); }
+        #clockAxesPanel .axis-row { display: flex; align-items: center; gap: 12px; }
+        #clockAxesPanel .axis-label { width: 64px; font-size: 11.5px; color: var(--md-on-surface-variant); flex-shrink: 0; }
+        #clockAxesPanel .axis-val { width: 44px; text-align: right; font-size: 11.5px; font-variant-numeric: tabular-nums; color: var(--md-on-surface-variant); flex-shrink: 0; }
+      </style>
+      <div id="clockAxesPanel" data-test="clock-axes-panel" style="margin-top:14px;padding:14px;border-radius:16px;background:var(--md-surface-container-low,rgba(128,128,128,0.06));">
+        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;">
+          <div style="font-size:13px;font-weight:600;color:var(--md-on-surface);">五轴自由调节<span style="font-size:10.5px;font-weight:400;color:var(--md-on-surface-variant);margin-left:8px;">Google Sans Flex 可变字体 · 锁屏大时钟与时钟应用全局同步</span></div>
+          <button id="axesResetBtn" data-test="axes-reset" style="border:none;background:transparent;color:var(--md-primary);font-size:11.5px;cursor:pointer;flex-shrink:0;">恢复默认</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:16px;margin:10px 0 12px;">
+          <div id="axesPreview" data-test="axes-preview" style="min-width:150px;padding:10px 16px;border-radius:14px;background:var(--md-surface-container-high,rgba(128,128,128,0.10));font-family:'GoogleSansFlex',monospace;font-size:44px;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--md-on-surface);">10:08</div>
+          <div id="axesCssOut" style="font-size:10px;font-variant-numeric:tabular-nums;color:var(--md-on-surface-variant);word-break:break-all;flex:1;min-width:0;"></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          ${CLOCK_AXIS_ORDER.map((k) => {
+            const r = CLOCK_AXIS_RANGES[k];
+            return '<div class="axis-row"><span class="axis-label">' + (AX_META[k] || k) + ' <span style="opacity:0.6;font-variant-numeric:tabular-nums;">' + k + '</span></span>'
+              + '<input class="axis-slider" type="range" data-axis="' + k + '" data-test="axes-slider-' + k + '" min="' + r.min + '" max="' + r.max + '" step="' + r.step + '" value="' + ax[k] + '" aria-label="' + (AX_META[k] || k) + '轴">'
+              + '<span class="axis-val" data-axisval="' + k + '">' + fmt(ax[k]) + '</span></div>';
+          }).join('')}
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
+          ${CLOCK_AXES_PRESETS.map((p) => '<button class="axis-chip" data-preset="' + p.id + '" data-test="axes-preset-' + p.id + '" title="' + p.note + '">' + p.label + '</button>').join('')}
+        </div>
+        <div style="font-size:10px;color:var(--md-on-surface-variant);margin-top:8px;">预设档 = deskclock 9.3 源码轴真值（style 名见 title 悬浮）</div>
+      </div>
+    `);
+    const panelEl = document.getElementById('clockAxesPanel');
+    const previewEl = panelEl.querySelector('#axesPreview');
+    const cssOutEl = panelEl.querySelector('#axesCssOut');
+    const paint = (axes) => {
+      const css = axesToCssString(axes);
+      previewEl.style.fontVariationSettings = css;
+      cssOutEl.textContent = css;
+      CLOCK_AXIS_ORDER.forEach((k) => {
+        const vEl = panelEl.querySelector('[data-axisval="' + k + '"]');
+        if (vEl) vEl.textContent = fmt(axes[k]);
+      });
+    };
+    paint(ax);
+    // 滑杆拖动 → saveClockAxes（真源写入 + CustomEvent/storage 双通道广播三消费方）
+    panelEl.addEventListener('input', (e) => {
+      const sl = e.target.closest('.axis-slider');
+      if (!sl) return;
+      const k = sl.getAttribute('data-axis');
+      const cur = loadClockAxes();
+      cur[k] = Number(sl.value);
+      const next = saveClockAxes(cur);
+      paint(next);
+    });
+    // 预设档点选（整组轴应用 + toast 溯源）
+    panelEl.addEventListener('click', (e) => {
+      const chip = e.target.closest('[data-preset]');
+      if (chip) {
+        const p = CLOCK_AXES_PRESETS.find((x) => x.id === chip.getAttribute('data-preset'));
+        if (p) {
+          const next = saveClockAxes(p.axes);
+          paint(next);
+          CLOCK_AXIS_ORDER.forEach((k) => {
+            const sl = panelEl.querySelector('[data-axis="' + k + '"]');
+            if (sl) sl.value = next[k];
+          });
+          if (window.showSystemToast) window.showSystemToast('预设：' + p.label + '（' + p.note + '）');
+        }
+        return;
+      }
+      if (e.target.closest('#axesResetBtn')) {
+        const next = saveClockAxes(CLOCK_AXES_DEFAULT);
+        paint(next);
+        CLOCK_AXIS_ORDER.forEach((k) => {
+          const sl = panelEl.querySelector('[data-axis="' + k + '"]');
+          if (sl) sl.value = next[k];
+        });
+        if (window.showSystemToast) window.showSystemToast('五轴已恢复锁屏基线');
+      }
+    });
+    // 跨页跟手（时钟应用/其它文档写 store → 本面板滑杆与预览刷新）
+    const onAxesChanged = (detail) => {
+      paint(detail || loadClockAxes());
+      CLOCK_AXIS_ORDER.forEach((k) => {
+        const sl = panelEl.querySelector('[data-axis="' + k + '"]');
+        const cur = loadClockAxes();
+        if (sl) sl.value = cur[k];
+      });
+    };
+    panelEl.closest('[data-page], .settings-page, body') && document.addEventListener(CLOCK_AXES_CHANGED_EVENT, (e) => { if (panelEl.isConnected) onAxesChanged(e.detail); });
+    window.addEventListener('storage', (e) => {
+      if (!panelEl.isConnected) { window.removeEventListener('storage', arguments.callee); return; }
+      const ax2 = axesFromStorageEvent(e);
+      if (ax2) onAxesChanged(ax2);
     });
   }
 

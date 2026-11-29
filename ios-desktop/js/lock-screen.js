@@ -22,6 +22,7 @@ import { mountLockQuote, refreshLockQuoteDay } from './lock-quotes.js'; // v8.37
 import { FontVariationUtils } from './aosp/font-variation-utils.js'; // v9.26 #186：可变字体四轴管线（FontVariationUtils.kt 逐字移植）
 import { ClockSize, ClockSizeSetting, resolveDisplayedClockSize, applyDoubleLineGate, switchToClock } from './aosp/clock-size.js'; // v9.27 #186 二期：ClockSize 双档 + DYNAMIC 策略（ClockSize.kt/KeyguardClockSwitch.java 逐字同构）
 import { FontInterpolator, makeFontRecord, axesToCssString } from './aosp/font-interpolator.js'; // v9.36 #145：可变字体轴插值引擎（FontInterpolator.kt 230 行逐字移植）
+import { loadClockAxes, CLOCK_AXES_CHANGED_EVENT, axesFromStorageEvent, axesToCssString as axesStoreToCssString } from './aosp/clock-axes.js'; // v11.54 #330：五轴自由调节 store（ROND/opsz/slnt/wdth/wght；与 clock-font-v1 分键三域分离）
 import { MAX_NOTIF_ICONS_ON_LOCKSCREEN } from './aosp/heads-up-timing.js'; // v9.94 #197：max_notif_icons_on_lockscreen=3
 import { lockscreenGate, needsRedaction, redactedView, readLockMode, REDACTED_CARD_CLASS } from './aosp/notification-redaction.js'; // v11.50 #206：锁屏脱敏判定链（3×3 矩阵 + publicVersion 回退 + 设置三态同源直读）
 import { playSfx } from './sound-haptics.js'; // v9.94 #36：解锁/上锁音（AOSP Unlock/Lock.ogg 原厂采样）
@@ -117,12 +118,27 @@ function ensureRobotoFlexFont() {
 // 同构正解：isUpdated 状态属视图，单实例消费双容器会因「同值重入零变化」令第二容器
 // 永远拿不到注入（R50 实测复现：小钟拿到 wght 300，大钟空串跳过）。实例级行为不变：
 // 首调注入、重入零变化返回空串不重写 style（防抖语义保留）。
-const clockVariationInstances = new WeakMap();
+let clockVariationInstances = new WeakMap(); // let（v11.54：轴变更时整体换新实例族——WeakMap 无 clear，替换引用等效清空防抖态）
+// v11.54 #330：LOCK_CLOCK_VARIATION 从硬编码降级为「store 缺载回退基线」——
+// 五轴真源迁移 clock-axes.js（CLOCK_AXES_KEY 单一真源，设置页可调、跨页同步）；
+// 原常量值（weight300/width100/opsz96）保留为 CLOCK_AXES_DEFAULT 缺省语义。
 const LOCK_CLOCK_VARIATION = { weight: 300, width: 100, opticalSize: 96 };
+/** v11.54：store 五轴 → FontVariationUtils 管线入参 + slnt 消费端直写。
+ *  slnt 不在 FontVariationUtils.kt 原版四轴（kt L5-8 只有 wght/wdth/opsz/ROND）——
+ *  逐字移植域不扩轴，slnt 由本消费层拼串（md3 映射裁决，诚实标注非源码口径） */
+function lockClockAxesParams() {
+  const ax = loadClockAxes();
+  return {
+    params: { weight: ax.wght, width: ax.wdth, opticalSize: ax.opsz, roundness: ax.ROND },
+    slnt: ax.slnt,
+  };
+}
 function applyClockVariation() {
   if (!lockEl) return;
   // v9.27 #186 二期：四轴管线同值双容器消费（小/大钟同链路；AOSP 按钟面配置各带
   // variation，md3 单管线同值映射，逐钟面差异化轴值属 ClockController 配置域）
+  // v11.54 #330：轴值改读五轴 store（设置页实时同步；WeakMap 防抖语义保留）
+  const { params, slnt } = lockClockAxesParams();
   const timeEls = lockEl.querySelectorAll('.lock-clock, .lock-clock-large');
   timeEls.forEach((timeEl) => {
     let inst = clockVariationInstances.get(timeEl);
@@ -130,7 +146,9 @@ function applyClockVariation() {
       inst = new FontVariationUtils();
       clockVariationInstances.set(timeEl, inst);
     }
-    const s = inst.updateFontVariation(LOCK_CLOCK_VARIATION);
+    let s = inst.updateFontVariation(params);
+    if (s && slnt) s = s + ", 'slnt' " + slnt; // slnt 消费端直写（见上注）
+    else if (slnt) s = "'slnt' " + slnt; // 四轴零变化但 slnt 有值时仍注入（显式写回非清空裁决）
     if (s) timeEl.style.fontVariationSettings = s;
   });
 }
@@ -151,16 +169,22 @@ function applyClockVariation() {
 //     裁决——同 v8.96 三阈值「工程调优自定值」口径
 //   - wdth/opsz 两轴全程恒定（100/96）：fold 语义只动 wght（#145 正文可见效果
 //     「字重连续变细/变粗」），且两轴基线值有 v9.26 锚（LOCK_CLOCK_VARIATION）
-const FOLD_START_AXES = makeFontRecord([
-  { tag: 'wght', styleValue: 300 },
-  { tag: 'wdth', styleValue: 100 },
-  { tag: 'opsz', styleValue: 96 },
-]); // v9.26 LOCK_CLOCK_VARIATION 同值基线（wght/wdth/opsz 三轴，ROND 不做——#145 裁决 issuecomment-6554563607）
-const FOLD_END_AXES = makeFontRecord([
-  { tag: 'wght', styleValue: 100 },
-  { tag: 'wdth', styleValue: 100 },
-  { tag: 'opsz', styleValue: 96 },
-]);
+// v11.54 #330：fold 基线从模块级常量改为「按五轴 store 动态构造」——用户调轴后
+// fold 起点/终点跟随（终点 wght 100 下界裁决保留，其余四轴起点=终点随 store 恒定插值）。
+// 事件时 refreshFoldAxes() 重建（热路径零每次构造开销，60fps lerp 读缓存记录）。
+function buildFoldAxesRecords() {
+  const ax = loadClockAxes();
+  const start = [
+    { tag: 'wght', styleValue: ax.wght },
+    { tag: 'wdth', styleValue: ax.wdth },
+    { tag: 'opsz', styleValue: ax.opsz },
+    { tag: 'ROND', styleValue: ax.ROND },
+  ];
+  const end = start.map((a) => (a.tag === 'wght' ? { tag: 'wght', styleValue: 100 } : { ...a }));
+  return { start: makeFontRecord(start), end: makeFontRecord(end) };
+}
+let FOLD_AXES = buildFoldAxesRecords(); // { start, end }（v11.54 替代原 FOLD_START_AXES/FOLD_END_AXES 硬编码）
+function refreshFoldAxes() { FOLD_AXES = buildFoldAxesRecords(); }
 const clockFontInterpolator = new FontInterpolator(); // FontInterpolator.kt L90（默认 FontCacheImpl 两级 LRU：interp 10 条 + varFont 10 条）
 let foldApplied = false; // fold 运行时覆盖态标志：p→0 时恢复注入基线（显式写回非清空——大钟 CSS 无静态 font-variation-settings，清空会回落 Roboto Flex 默认 wght 400 变粗 bug）
 
@@ -172,7 +196,7 @@ function applyClockFold(foldFraction) {
   if (p <= 0) {
     if (foldApplied) {
       foldApplied = false;
-      const base = axesToCssString(FOLD_START_AXES.axes); // 恢复注入基线（'wght' 300, 'wdth' 100, 'opsz' 96）
+      const base = axesToCssString(FOLD_AXES.start.axes); // 恢复注入基线（五轴 store 当前值，v11.54 动态）
       lockEl.querySelectorAll('.lock-clock, .lock-clock-large').forEach((el) => {
         el.style.fontVariationSettings = base;
       });
@@ -180,7 +204,7 @@ function applyClockFold(foldFraction) {
     return;
   }
   foldApplied = true;
-  const rec = clockFontInterpolator.lerp(FOLD_START_AXES, FOLD_END_AXES, p); // FontInterpolator.kt L92 逐字：帧量化缓存 + wght 连续插值
+  const rec = clockFontInterpolator.lerp(FOLD_AXES.start, FOLD_AXES.end, p); // FontInterpolator.kt L92 逐字：帧量化缓存 + wght 连续插值（基线随 store，v11.54）
   const css = axesToCssString(rec.axes);
   // 两钟都 fold（animateFoldToAod L477-478 两钟都调；隐藏容器写入无害）
   lockEl.querySelectorAll('.lock-clock, .lock-clock-large').forEach((el) => {
@@ -328,6 +352,20 @@ document.addEventListener(FACE_CHANGED_EVENT, (e) => {
 });
 document.addEventListener(CLOCK_FONT_CHANGED_EVENT, () => {
   if (lockEl && isLocked) applyLockClockFont();
+});
+// v11.54 #330：五轴变更跟随——WeakMap 实例清空（isUpdated 同值防抖会吞掉事件后的
+// 重注入，必须重建实例强制全量重写）+ fold 基线重建 + 锁屏可见时立即重渲基线
+document.addEventListener(CLOCK_AXES_CHANGED_EVENT, () => {
+  clockVariationInstances = new WeakMap(); // 替换实例族 = 防抖态清空（WeakMap 无 clear API）
+  refreshFoldAxes();
+  if (lockEl && isLocked && !foldApplied) applyClockVariation();
+});
+// 跨 iframe 通道：设置页（独立文档）写 localStorage → 主文档 storage 事件跟随（同源）
+window.addEventListener('storage', (e) => {
+  if (!axesFromStorageEvent(e)) return;
+  clockVariationInstances = new WeakMap();
+  refreshFoldAxes();
+  if (lockEl && isLocked && !foldApplied) applyClockVariation();
 });
 // #187 全局字体变更（font-changed 由 wallpaper.js 广播）→ 'user' 时钟字体跟随
 window.addEventListener('font-changed', () => {
