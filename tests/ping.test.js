@@ -278,7 +278,8 @@ describe('v8.44 #60 页面源码锚：TTFB 计时与状态机', () => {
   it('在线目标不可信面：动态输出全 textContent，全页零 innerHTML', () => {
     expect(PAGE_SRC).not.toMatch(/\.innerHTML\s*=/);
     expect(PAGE_SRC).toMatch(/row\.textContent = text/);
-    expect(PAGE_SRC).toMatch(/toastEl\.textContent = msg/);
+    // #268 组件统一化：toast 委托 __mdToast 单源，textContent 安全纪律由共享模块同款保证（本页零 toastEl 直写）
+    expect(PAGE_SRC).toMatch(/window\.__mdToast\.show\(msg\)/);
     expect(PAGE_SRC).toMatch(/b\.textContent = norm \? norm\.host : e\.url/);
   });
 

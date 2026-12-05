@@ -35,6 +35,12 @@ body.light-theme {
    * 仅 2.28:1（<3:1）。组件级单列，不影响全局 outline 消费面（见 md3-theme.css :root 注释）。 */
   --md-switch-unselected-handle: #74777f;
   --md-outline-variant: hsl(var(--md-h) 18% 82%);
+  /* 反色组（M3 反转面角色，Snackbar/Toast 语义）：浅色 IS=N20 / IOS=N95（基准谱
+   * #313033/#F4EFF4 tone 映射）——与 apps/_shared/md3-tokens.css 浅色块同键同值；
+   * 宿主侧消费面 installer-app.css 此前回退字面，现收编单令牌。 */
+  --md-inverse-surface: hsl(var(--md-h) 22% 20%);
+  --md-inverse-on-surface: hsl(var(--md-h) 22% 95%);
+  --md-inverse-primary: hsl(var(--md-h) 82% 36%);
   --md-accent: hsl(var(--md-h) 85% 40%);
   --md-accent-container: hsl(var(--md-h) 88% 90%);
 

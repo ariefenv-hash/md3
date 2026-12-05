@@ -162,7 +162,9 @@ describe('v245 E · 批 2「基础/进阶档」动效补齐守护（R128 窗 · 
     expect(sc).toContain('@keyframes sc-list-in');
     expect(sc).toContain('animation:sc-list-in var(--md-duration-medium,400ms)');
     expect(sc).toContain('var(--md-easing-spring-fast-effects, cubic-bezier(0.31,0.94,0.34,1))');
-    expect(sc).toContain('.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}');
+    // #268 组件统一化：本地 .toast.show 曲线退役——toast 动效曲线改由 _shared/md3-toast.js
+    // 单源承接（var(--md-duration-short)+var(--md-easing-standard)，B4 令牌化锚在 md3-toast.test.js）
+    expect(sc).toContain('<script src="../_shared/md3-toast.js"></script>');
     // code-editor：sheet 模态 + 侧栏面板入场 + toast 曲线
     const ce = app('code-editor');
     expect(ce).toContain('@keyframes ce-sheet-in');

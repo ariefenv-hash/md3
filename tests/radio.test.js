@@ -324,10 +324,13 @@ describe('v8.54 #61 页面接线（源码锚）', () => {
   });
   it('e2e 测试锚 data-test 齐备', () => {
     ['rd-badge', 'rd-banner', 'rd-dial', 'rd-name', 'rd-meta', 'rd-play', 'rd-vol', 'rd-auto',
-     'rd-url', 'rd-urlplay', 'rd-list', 'rd-count', 'rd-refresh', 'rd-src', 'rd-toast',
+     'rd-url', 'rd-urlplay', 'rd-list', 'rd-count', 'rd-refresh', 'rd-src',
      'rd-ico-play', 'rd-ico-pause'].forEach((t) => {
       expect(PAGE_SRC.includes(`data-test="${t}"`), t).toBe(true);
     });
+    // #268 组件统一化：rd-toast 本地 DOM 退役（共享 md3-toast 容器运行时挂 data-test）——
+    // e2e 钩子仍在，静态锚翻面为适配层 testId 透传字面
+    expect(PAGE_SRC).toContain("{ testId: 'rd-toast' }");
   });
 });
 

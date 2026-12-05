@@ -24,7 +24,7 @@ const DLG_SRC = read('aosp-desktop/apps/_shared/dialog-a11y.js');
 const A11Y_SRC = read('aosp-desktop/apps/_shared/a11y.js');
 
 // #241 建议2 接线面（首批七应用 + 加餐一段 code-editor/clock-app + 加餐三段 books/calculator/contacts/notes + 加餐四段 translate，采用率只增不减）
-const DLG_APPS = ['game2048', 'dice', 'threes', 'stocks', 'camera', 'reminders', 'safari', 'code-editor', 'books', 'calculator', 'contacts', 'notes', 'translate', 'calendar', 'messages'];
+const DLG_APPS = ['game2048', 'dice', 'threes', 'stocks', 'camera', 'reminders', 'safari', 'code-editor', 'books', 'calculator', 'contacts', 'notes', 'translate', 'calendar', 'messages', 'chess', 'midi-player', 'ocr', 'typing'];
 const INCLUDE_SNIPPET = '<script src="../_shared/dialog-a11y.js"></script>';
 
 // ---------- 模块级：happy-dom 真跑 dialog-a11y.js（幂等装载一次） ----------
@@ -165,11 +165,11 @@ describe('v241-dialog A：核心三件套（happy-dom 真跑）', () => {
 
 // ---------- B. 接线锚（七应用静态断言） ----------
 describe('v241-dialog B：接线锚（七应用只增不减）', () => {
-  it('B1 七应用引入行全量在位（含 #241 标记注释防误删）', () => {
+  it('B1 接线应用引入行全量在位（含 #241/#268 标记注释防误删）', () => {
     for (const app of DLG_APPS) {
       const html = read(`aosp-desktop/apps/${app}/index.html`);
       expect(html.includes(INCLUDE_SNIPPET), `${app} 缺 dialog-a11y.js 引入行`).toBe(true);
-      expect(/dialog-a11y\.js"><\/script>\s*<!--\s*#241/.test(html), `${app} 引入行缺 #241 注释`).toBe(true);
+      expect(/dialog-a11y\.js"><\/script>\s*<!--\s*(?:#241|#268)/.test(html), `${app} 引入行缺 #241/#268 注释`).toBe(true);
     }
   });
 
@@ -177,6 +177,21 @@ describe('v241-dialog B：接线锚（七应用只增不减）', () => {
     const s = read('aosp-desktop/apps/game2048/index.html');
     expect(s).toContain("window.__mdDialogA11y.open($('#modal'), { onClose: closeModal })");
     expect(s).toContain("function closeModal(){ $('#modal').classList.remove('active'); if (window.__mdDialogA11y) window.__mdDialogA11y.close($('#modal')); }");
+  });
+
+  // #268 组件统一化·弹层三件套补线四家（B 组追加，采用率只增不减口径内）
+  it('B-x #268 四家双端簿记（chess 升变 sheet / midi·ocr 导入 sheet / typing 成绩 sheet）', () => {
+    const chess = read('aosp-desktop/apps/chess/index.html');
+    expect(chess).toContain('window.__mdDialogA11y.open(mask, { onClose: closePromoSheet })');
+    expect(chess).toContain('window.__mdDialogA11y.close(mask)');
+    for (const app of ['midi-player', 'ocr']) {
+      const s = read(`aosp-desktop/apps/${app}/app.mjs`);
+      expect(s).toContain('window.__mdDialogA11y.open(mask, { onClose: closeSheet })');
+      expect(s).toContain('window.__mdDialogA11y.close(mask)');
+    }
+    const typing = read('aosp-desktop/apps/typing/index.html');
+    expect(typing).toContain("window.__mdDialogA11y.open($('panel'), { onClose: hidePanel })");
+    expect(typing).toContain("window.__mdDialogA11y.close($('panel'))");
   });
 
   it('B3 dice：toggleModal opening 判定双端簿记', () => {
@@ -320,10 +335,11 @@ describe('v241-dialog D：#242 登记一致性与注释防误删', () => {
     expect(reg).toContain('__mdDialogA11y');
   });
 
-  it('D2 引入行注释含「#241」+「弹层三件套」防误删', () => {
+  it('D2 引入行注释含「#241/#268」+「弹层三件套」防误删', () => {
     for (const app of DLG_APPS) {
       const html = read(`aosp-desktop/apps/${app}/index.html`);
-      expect(html, app).toContain('#241 建议2：弹层三件套');
+      expect(html, app).toContain('弹层三件套');
+      expect(/(?:#241 建议2：弹层三件套|#268 组件统一化·弹层三件套)/.test(html), app).toBe(true);
     }
   });
 });
@@ -368,7 +384,7 @@ describe('v241-dialog E：边界', () => {
   });
 });
 
-// ---------- F. v11.60 返回门闸桥（PB 协议：返回键/边缘手势先关弹层） ----------
+// ---------- F. v11.61 返回门闸桥（PB 协议：返回键/边缘手势先关弹层） ----------
 describe('v1157-dialog F：返回门闸桥（PB_STATE 上报 + PB_TRIGGER_BACK/PB_GESTURE 消费）', () => {
   it('F1 popBack 导出面在册：与 Escape 同动作单一真源（出栈+焦点还原+onClose）', () => {
     expect(typeof dlg.popBack).toBe('function');
@@ -398,12 +414,12 @@ describe('v1157-dialog F：返回门闸桥（PB_STATE 上报 + PB_TRIGGER_BACK/P
     expect(DLG_SRC).toContain("if (d.type === 'PB_TRIGGER_BACK') { if (!popBack()) forwardToNav(); return; }");
     expect(DLG_SRC).toContain("if (d.type === 'PB_GESTURE' && d.phase === 'end' && d.commit) { if (!popBack()) forwardToNav(); }");
     expect(DLG_SRC).toContain('function forwardToNav()');
-    // Escape 分支收敛到 popBack 单一真源（v11.60 起与返回键/手势同动作）
-    expect(DLG_SRC).toContain('popBack(); // v11.60：与返回键/手势同动作（出栈+焦点还原+onClose），单一真源');
+    // Escape 分支收敛到 popBack 单一真源（v11.61 起与返回键/手势同动作）
+    expect(DLG_SRC).toContain('popBack(); // v11.61：与返回键/手势同动作（出栈+焦点还原+onClose），单一真源');
   });
 
   it('F4 接线应用零改动即得返回先关弹层：簿记 open/close 双端上报锚', () => {
-    expect(DLG_SRC).toContain('reportPBState(); // v11.60 返回门闸桥：簿记变化即同步宿主 canBack');
-    expect(DLG_SRC).toMatch(/function close\(layer\) \{[\s\S]{0,300}reportPBState\(\); \/\/ v11\.60 返回门闸桥/);
+    expect(DLG_SRC).toContain('reportPBState(); // v11.61 返回门闸桥：簿记变化即同步宿主 canBack');
+    expect(DLG_SRC).toMatch(/function close\(layer\) \{[\s\S]{0,300}reportPBState\(\); \/\/ v11\.61 返回门闸桥/);
   });
 });

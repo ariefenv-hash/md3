@@ -166,11 +166,11 @@ describe('v8.3 #83 · B 接线锚（同面展开相位机）', () => {
     expect(css).toMatch(/\.pull-panels-track\.scene-morphing \.qs-tile-pill \{[^}]*animation: none !important;/s);
     expect(css).toMatch(/\.pull-panels-canvas\.enter-stagger \.qqs-grid \.qs-tile-pill \{/);
     expect(css).not.toMatch(/\.pull-panels-canvas\.enter-stagger \.qs-tile-pill \{/); // 旧全城作用域退役
-    // v11.50 反锚：分家文档流还原块不得回流（v11.60 收紧为块内有界负向：无边界版会
-    // 误吸后续任意 position: relative —— v11.60 平板收敛块新增 .qs-column bottom:auto
+    // v11.50 反锚：分家文档流还原块不得回流（v11.61 收紧为块内有界负向：无边界版会
+    // 误吸后续任意 position: relative —— v11.61 平板收敛块新增 .qs-column bottom:auto
     // 定位微调，不改变 absolute 叠加层语义，正向锚上方仍锁死）
     expect(css).not.toMatch(/@media \(min-width: 600px\) \{[^@]*?\.pull-panels-track > \.qs-column \{[^}]*?position: relative/);
-    // v11.60 平板收敛正向锚：classic 统一 Shade ≥600px 顶中浮动卡（用户指令车道）
+    // v11.61 平板收敛正向锚：classic 统一 Shade ≥600px 顶中浮动卡（用户指令车道）
     expect(css).toMatch(/@media \(min-width: 600px\) \{[\s\S]*?\.pull-panels-track \{[\s\S]*?width: min\(600px, calc\(100vw - 32px\)\)/);
     expect(css).toMatch(/\.shade-column,\n  \.pull-panels-track > \.qs-column \{[\s\S]*?border-radius: 36px/);
     expect(css).toMatch(/\.shade-column \.panel-scroll \{ flex: 0 1 auto; \}/);

@@ -123,7 +123,7 @@ describe('v7.74 · D M3E LoadingIndicator 对齐官方常数', () => {
   });
 
   it('iframe 内嵌引擎与宿主保持几何管线同构（v7.75 忠实源文件版：常数/顶点表/看门狗同步演进）', () => {
-    const mini = read('aosp-desktop/apps/translate/m3e-mini.js');
+    const mini = read('aosp-desktop/apps/_shared/m3e-mini.js'); // #268 组件统一化：副本退役单源 _shared
     // 官方常数（源文件逐字命名）
     expect(mini).toContain('var MorphIntervalMillis = 650;');
     expect(mini).toContain('var GlobalRotationDurationMillis = 4666;');
@@ -184,10 +184,10 @@ describe('v7.74 · F 信息应用 MQTT 联机房间', () => {
   it('vendor 库本地化（零 CDN）+ m3e-mini 加载组件就位（v11.50 #184：mqtt 同步标签退役改懒加载接线）', () => {
     expect(appHtml).not.toContain('<script src="mqtt.min.js"></script>');
     expect(appHtml).toContain("s.src = 'mqtt.min.js';"); // 懒加载动态注入（js/lazy-script-gate.js 状态机）
-    expect(appHtml).toContain('<script src="m3e-mini.js"></script>');
+    expect(appHtml).toContain('<script src="../_shared/m3e-mini.js"></script>'); // #268 副本退役改 _shared 单源
     const mqtt = read('aosp-desktop/apps/messages/mqtt.min.js');
     expect(mqtt.length).toBeGreaterThan(200000); // mqtt 5.x 完整浏览器包
-    expect(read('aosp-desktop/apps/messages/m3e-mini.js')).toContain('__m3eMini');
+    expect(read('aosp-desktop/apps/_shared/m3e-mini.js')).toContain('__m3eMini');
   });
 
   it('房间码 = SHA-256 派生 12 位十六进制（口令不落盘）', () => {

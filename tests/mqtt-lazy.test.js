@@ -200,7 +200,7 @@ describe('v11.50 #184 · D 回归锚（v7.74 #9 房间语义零触碰）', () =>
   });
 
   it('m3e-mini 与 chatbot-core 引入不受本次改造影响', () => {
-    expect(appHtml).toContain('<script src="m3e-mini.js"></script>');
+    expect(appHtml).toContain('<script src="../_shared/m3e-mini.js"></script>'); // #268 副本退役改 _shared 单源
     expect(appHtml).toContain('<script src="../../js/chatbot-core.js"></script>');
   });
 });

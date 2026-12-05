@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head><script src="../freeze-shim.js"></script>
+<script src="../_shared/md3-toast.js"></script> <!-- #268 组件统一化：Toast/Snackbar 单源（M3 inverse-surface 语义） -->
 <script src="../_shared/a11y.js"></script>
 <script src="../_shared/dialog-a11y.js"></script> <!-- #241 建议2：弹层三件套（Esc 可关 + 焦点陷阱 + 焦点恢复） --> <!-- #241：键盘可达性自动增强（div onclick → tabindex/role/Enter/Space 三层收敛） -->
 <script src="./core.js"></script> <!-- v11.50 #286 续：safariCore 纯函数核（经典 IIFE 自注册 window.__safariCore；PBK 常量组/进度钳制/手势步进/卡片滑出三样式串真身，测试侧沙箱提取） -->
@@ -297,47 +298,8 @@ html, body {
 @keyframes spin { to { transform: rotate(360deg); } }
 .spin { animation: spin 1s linear infinite; }
 
-/* ===== Snackbar ===== */
-.snackbar {
-  position: fixed;
-  bottom: 36px;
-  left: 50%;
-  transform: translateX(-50%) translateY(80px);
-  background: var(--md-surface-container-highest);
-  color: var(--md-on-surface);
-  padding: 14px 16px;
-  border-radius: 6px;
-  box-shadow: 0 4px 16px rgba(0,0,0,0.3);
-  font-size: 14px;
-  z-index: 200;
-  opacity: 0;
-  transition: all 0.3s var(--md-easing-emphasized, cubic-bezier(0.2, 0, 0, 1));
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  max-width: 480px;
-  pointer-events: none;
-}
-.snackbar.show {
-  transform: translateX(-50%) translateY(0);
-  opacity: 1;
-  pointer-events: auto;
-}
-.snackbar-action {
-  color: var(--md-primary);
-  background: transparent;
-  border: none;
-  font-weight: 600;
-  cursor: pointer;
-  font-size: 13px;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  font-family: inherit;
-  padding: 4px 8px;
-  border-radius: 4px;
-}
-.snackbar-action:hover { background: rgba(255,255,255,0.08); }
-.dark .snackbar-action { color: var(--md-primary); }
+/* ===== Snackbar ===== */ /* #268 组件统一化：样式单源迁移 _shared/md3-toast.js（M3 inverse-surface
+   语义 + mtrl_snackbar 几何），本地 CSS 退役。 */
 
 /* ===== Scrollbar ===== */
 ::-webkit-scrollbar { width: 8px; height: 8px; }
@@ -651,11 +613,7 @@ html, body {
   </div>
 </div>
 
-<!-- Snackbar -->
-<div class="snackbar" id="snackbar">
-  <span id="snackbarText">提示</span>
-  <button class="snackbar-action" id="snackbarActionBtn" onclick="hideSnackbar()">知道了</button>
-</div>
+<!-- Snackbar --><!-- #268 snackbar 本地 DOM 退役：容器由 _shared/md3-toast.js 惰建（含 action 钮） -->
 
 <script>
 // ============= 数据 =============
@@ -1167,17 +1125,13 @@ function toggleReaderMode() { showSnackbar('阅读模式已切换'); }
 function voiceSearch() { showSnackbar('请允许使用麦克风以启用语音搜索'); }
 function showAccountInfo() { showSnackbar('已登录 · user@mirror.dev (Pro)'); }
 
-// ============= Snackbar =============
-let snackbarTimer;
+// ============= Snackbar ============= #268 组件统一化：薄适配委托 __mdToast 单源
+// （全局函数签名保留，onclick 内联调用点零改动；「知道了」关闭钮由共享 action 钮承接）
 function showSnackbar(text) {
-  const snackbar = document.getElementById('snackbar');
-  document.getElementById('snackbarText').textContent = text;
-  snackbar.classList.add('show');
-  clearTimeout(snackbarTimer);
-  snackbarTimer = setTimeout(() => snackbar.classList.remove('show'), 3000);
+  if (window.__mdToast) window.__mdToast.show(text);
 }
 function hideSnackbar() {
-  document.getElementById('snackbar').classList.remove('show');
+  if (window.__mdToast) window.__mdToast.hide(true);
 }
 
 // 全局点击关闭菜单

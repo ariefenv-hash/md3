@@ -110,7 +110,9 @@ describe('#105 二期 · 批3 纯图形钮批', () => {
       '扫描文档——使用相机扫描文件'].forEach((n) => {
       expect(h).toContain(`role="button" tabindex="0" aria-label="快捷指令：${n}"`);
     });
-    expect(h).toContain('id="toast" aria-live="polite"');
+    // #268 组件统一化：toast 本地 DOM 退役——aria-live=polite 可达性由 _shared/md3-toast.js
+    // 共享容器承接（role=status + aria-live=polite 惰建），静态锚翻面为共享模块引入锚
+    expect(h).toContain('<script src="../_shared/md3-toast.js"></script>');
   });
 
   it('threes：五 icon 钮具名 + 棋盘 role=application（裁决注）+ 四输入具名', () => {

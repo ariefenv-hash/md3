@@ -64,7 +64,7 @@
     });
     var f = focusables(layer);
     if (f.length) focusEl(f[0]);
-    reportPBState(); // v11.60 返回门闸桥：簿记变化即同步宿主 canBack
+    reportPBState(); // v11.61 返回门闸桥：簿记变化即同步宿主 canBack
     return true;
   }
 
@@ -75,14 +75,14 @@
     if (!found) return false;
     stack.splice(found.index, 1);
     focusEl(found.entry.opener && found.entry.opener.isConnected ? found.entry.opener : null);
-    reportPBState(); // v11.60 返回门闸桥
+    reportPBState(); // v11.61 返回门闸桥
     return true;
   }
 
   function topmost() { return stack.length ? stack[stack.length - 1] : null; }
   function size() { return stack.length; }
 
-  /* v11.60 返回门闸桥：iframe 应用侧 PB 协议（与 apps/_shared/pb-nav.js 同一通道）——
+  /* v11.61 返回门闸桥：iframe 应用侧 PB 协议（与 apps/_shared/pb-nav.js 同一通道）——
      簿记 open/close 变化即上报 {type:'PB_STATE', canBack}（宿主 iframe-pb.js handlePBMessage
      记账）；宿主返回键（PB_TRIGGER_BACK，nav-bar sysBack）与边缘返回手势（PB_GESTURE
      end+commit，gestures.js 转发）消费顶层簿记层，与 Escape 链同一动作（后开先关）。
@@ -91,7 +91,7 @@
      srcdoc 模块应用（无 iframe 边界，window.parent === window）上报/监听自然静默跳过，
      其返回语义由宿主 module-back.js 注册表车道承接（既有）。 */
   function reportPBState() {
-    // v11.60 OR 组合：同页若共存 PBNav（视图栈车道，photos/calendar），二者任一可返回即
+    // v11.61 OR 组合：同页若共存 PBNav（视图栈车道，photos/calendar），二者任一可返回即
     // canBack=true —— 避免双报告源互覆（dialog 关但视图栈仍在 → 不误报 false）
     var nav = false;
     try { nav = !!(window.PBNav && typeof window.PBNav.canBack === 'function' && window.PBNav.canBack()); } catch (e) { /* PBNav 缺席/异常静默 */ }
@@ -103,7 +103,7 @@
   }
 
   /* 弹出顶层簿记层：出栈 + 焦点还原 + 应用自身关闭函数（与 Escape 分支同一动作，
-     v11.60 起两路收敛到本函数单一真源）。栈空幂等返回 false */
+     v11.61 起两路收敛到本函数单一真源）。栈空幂等返回 false */
   function popBack() {
     var top = topmost();
     if (!top) return false;
@@ -136,7 +136,7 @@
     if (e.key === 'Escape' || e.key === 'Esc') {
       e.preventDefault();
       e.stopPropagation(); // 捕获阶段消费：防「Esc 关弹层」与壳层/应用其他 Esc 链路双路径同帧
-      popBack(); // v11.60：与返回键/手势同动作（出栈+焦点还原+onClose），单一真源
+      popBack(); // v11.61：与返回键/手势同动作（出栈+焦点还原+onClose），单一真源
       return;
     }
     if (e.key === 'Tab') {

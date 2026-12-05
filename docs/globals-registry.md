@@ -11,7 +11,7 @@
 - **test-hook**：测试钩子（*Test 命名或人工确认），仅供自动化锚定；
 - **implicit-coupling**：模块间隐式耦合——classic script 暴露、他处消费（#226 型加载顺序脆弱点所在），**整改方向 = 惰性访问器**（alarm instCore / v10.36 ensureSw 范式已在库，推广即可不新造轮子）。
 
-## 清单（共 252 个全局）
+## 清单（共 253 个全局）
 
 | 名字 | 类别 | 定义文件（window.__X =） | 消费文件数 | 消费文件 |
 |---|---|---|---|---|
@@ -129,7 +129,7 @@
 | __lyricMakerUI | implicit-coupling | `aosp-desktop/apps/music/lyric-views.js` | 1 | `aosp-desktop/apps/music/lyric-views.js` |
 | __lyricViews | implicit-coupling | `aosp-desktop/apps/music/index.html` | 2 | `aosp-desktop/apps/music/index.html`<br>`aosp-desktop/apps/music/lyric-views.js` |
 | __m3eLoader | implicit-coupling | `aosp-desktop/js/m3e.js` | 5 | `aosp-desktop/js/apps/files.js` …等 5 处 |
-| __m3eMini | sdk-facade | `aosp-desktop/apps/_shared/m3e-mini.js`<br>`aosp-desktop/apps/messages/m3e-mini.js`<br>`aosp-desktop/apps/translate/m3e-mini.js` | 7 | `aosp-desktop/apps/_shared/m3e-mini.js` …等 7 处 |
+| __m3eMini | sdk-facade | `aosp-desktop/apps/_shared/m3e-mini.js` | 5 | `aosp-desktop/apps/_shared/m3e-mini.js` …等 5 处 |
 | __m3ePull | sdk-facade | `aosp-desktop/apps/_shared/m3e-pull.js` | 8 | `aosp-desktop/apps/_shared/m3e-pull.js` …等 8 处 |
 | __m3eStretch | implicit-coupling | `aosp-desktop/apps/_shared/stretch.js` | 1 | `aosp-desktop/apps/_shared/stretch.js` |
 | __mailFabAct | implicit-coupling | `aosp-desktop/js/apps/mail.js` | 1 | `aosp-desktop/js/apps/mail.js` |
@@ -142,9 +142,10 @@
 | __md3SliderSet | implicit-coupling | `aosp-desktop/js/apps/settings.js` | 3 | `aosp-desktop/js/apps/settings-pages/display.js`<br>`aosp-desktop/js/apps/settings-pages/sound.js`<br>`aosp-desktop/js/apps/settings.js` |
 | __md3SliderWatch | implicit-coupling | `aosp-desktop/js/apps/settings.js` | 3 | `aosp-desktop/js/apps/settings-pages/display.js`<br>`aosp-desktop/js/apps/settings-pages/sound.js`<br>`aosp-desktop/js/apps/settings.js` |
 | __mdA11y | implicit-coupling | `aosp-desktop/apps/_shared/a11y.js` | 1 | `aosp-desktop/apps/_shared/a11y.js` |
-| __mdDialogA11y | implicit-coupling | `aosp-desktop/apps/_shared/dialog-a11y.js` | 17 | `aosp-desktop/apps/_shared/dialog-a11y.js` …等 17 处 |
+| __mdDialogA11y | implicit-coupling | `aosp-desktop/apps/_shared/dialog-a11y.js` | 21 | `aosp-desktop/apps/_shared/dialog-a11y.js` …等 21 处 |
 | __mdEscape | implicit-coupling | `aosp-desktop/apps/_shared/sanitize.js` | 37 | `aosp-desktop/apps/_shared/sanitize.js` …等 37 处 |
 | __mdSanitize | implicit-coupling | `aosp-desktop/apps/_shared/sanitize.js` | 3 | `aosp-desktop/apps/_shared/sanitize.js`<br>`aosp-desktop/apps/calendar/index.html`<br>`aosp-desktop/apps/markdown/index.html` |
+| __mdToast | sdk-facade | `aosp-desktop/apps/_shared/md3-toast.js` | 13 | `aosp-desktop/apps/_shared/md3-toast.js` …等 13 处 |
 | __mediaGain | implicit-coupling | `aosp-desktop/js/media-service.js` | 1 | `aosp-desktop/js/media-service.js` |
 | __mediaKeys | implicit-coupling | `aosp-desktop/js/media-service.js` | 1 | `aosp-desktop/js/media-service.js` |
 | __mediaMeta | implicit-coupling | `aosp-desktop/apps/music/index.html` | 1 | `aosp-desktop/apps/music/index.html` |

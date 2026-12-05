@@ -1135,7 +1135,7 @@ var s={home:'<path d="M4 11l8-7 8 7"/><path d="M6 9.5V20h12V9.5"/>',sparkle:'<pa
                       if (!blob) { snack('\u8BFB\u53D6\u5931\u8D25'); return; }
                       var fr = new FileReader();
                       fr.onload = function() {
-                        // v11.60 \u5047\u8F6C\u53D1\u6458\u9664\uFF1Anoti \u5B57\u6BB5\u968F deliveryNotification \u9000\u5F79
+                        // v11.61 \u5047\u8F6C\u53D1\u6458\u9664\uFF1Anoti \u5B57\u6BB5\u968F deliveryNotification \u9000\u5F79
                         emit('photo/captured', { id: 'fs' + Date.now(), type: 'image', src: String(fr.result), name: baseName(path) });
                         snack('\u5DF2\u53D1\u9001\u5230\u76F8\u518C');
                       };

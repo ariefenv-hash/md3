@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head><script src="../freeze-shim.js"></script>
+<script src="../_shared/md3-toast.js"></script> <!-- #268 组件统一化：Toast/Snackbar 单源（M3 inverse-surface 语义） -->
 <script src="../_shared/a11y.js"></script>
 <script src="../_shared/dialog-a11y.js"></script> <!-- #241 建议2：弹层三件套（Esc 可关 + 焦点陷阱 + 焦点恢复） --> <!-- #241：键盘可达性自动增强（div onclick → tabindex/role/Enter/Space 三层收敛） -->
   <meta charset="UTF-8">
@@ -48,8 +49,7 @@
     .stat-card { background:var(--md-surface-container-low); border-radius: var(--md-r-md, 16px); padding:12px 16px; box-shadow:var(--md-shadow-1); }
     /* issue#7：备忘录卡片之间此前完全贴死（main 无纵向间隙）→ 弹性纵列 + 12px 间距 */
     #memoList { display:flex; flex-direction:column; gap:12px; }
-    .toast { position:fixed; top:20px; right:20px; background:var(--md-surface-container-highest); color:var(--md-on-surface); padding:8px 18px; border-radius:40px; font-size:14px; opacity:0; transform:translateY(-12px); transition:0.25s; pointer-events:none; z-index:200; }
-    .toast.show { opacity:1; transform:translateY(0); }
+    /* #268 组件统一化：toast 样式单源迁移 _shared/md3-toast.js（M3 inverse-surface 语义），本地 CSS/DOM 退役 */
     @media (max-width:640px) { .fab { bottom:80px; right:16px; } }
     /* #245 批 3 进阶档：空状态入场（容器 empty-fade + 子项 empty-rise stagger，令牌 emphasized-decelerate；hidden→显示 display 切换即重放） */
     .empty-state { animation: empty-fade .4s var(--md-easing-emphasized-decelerate, cubic-bezier(.05,.7,.1,1)) both; }
@@ -68,8 +68,7 @@
 </head>
 <body>
 
-<!-- toast -->
-<div class="toast" id="toast"></div>
+<!-- toast --><!-- #268 toast 本地 DOM 退役：容器由 _shared/md3-toast.js 惰建（含 action 钮） -->
 
 <!-- 头部 -->
 <header class="sticky top-0 z-30 backdrop-blur-md bg-[color:color-mix(in_srgb,var(--md-surface)_82%,transparent)] px-4 py-3 flex items-center justify-between max-w-4xl mx-auto">
@@ -150,7 +149,7 @@
   let currentFilter = 'all', searchQuery = '', editingId = null;
   const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s);
   const memoList = $('#memoList'), emptyState = $('#emptyState'), modal = $('#modal');
-  const toast = $('#toast');
+  const toast = null; // #268 toast 本地 DOM 退役：展示层委托 _shared/md3-toast.js（此名退休防误用）
 
   // ---------- 辅助 ----------
   // v11.50 #286 续：TAG_MAP / formatTime 上移 notesCore（真身单源），内联定义退役；escape 依赖 DOM 宿主保留内联
@@ -158,7 +157,7 @@
   const formatTime = window.__notesCore.formatTime;
   const escape = t => { const d=document.createElement('div'); d.textContent=t; return d.innerHTML; };
   const save = () => { localStorage.setItem(MEMOS_KEY, JSON.stringify(memos)); };
-  const toastMsg = msg => { toast.textContent=msg; toast.classList.add('show'); setTimeout(()=>toast.classList.remove('show'),1800); };
+  const toastMsg = msg => { if (window.__mdToast) window.__mdToast.show(msg); };
 
   // v10.42 #238：破坏性操作软删除窗口（审计实证：原实现单击即永久删 localStorage，toast 只报不撤）——
   // 5s 撤销期内 storage 保持原状（延迟 save），撤销恢复条目；窗口期满或被新删除顶替时落盘
@@ -171,14 +170,13 @@
   };
   const toastUndo = (msg, onUndo) => {
     cancelUndo(true);
-    toast.innerHTML = '';
-    const s = document.createElement('span'); s.textContent = msg;
-    const btn = document.createElement('button'); btn.type = 'button'; btn.textContent = '撤销';
-    btn.className = 'toast-undo';
-    btn.style.cssText = 'margin-left:10px;background:none;border:1px solid currentColor;border-radius:6px;color:inherit;padding:2px 10px;cursor:pointer;font-size:12px';
-    btn.onclick = () => { cancelUndo(false); toast.classList.remove('show'); onUndo(); };
-    toast.appendChild(s); toast.appendChild(btn); toast.classList.add('show');
-    pendingUndo = { timer: setTimeout(() => { cancelUndo(true); toast.classList.remove('show'); }, 5000), flush: () => save() };
+    // #268 组件统一化：展示层（撤销钮）委托 __mdToast action；pendingUndo 落盘状态机零改动
+    if (!window.__mdToast) return;
+    window.__mdToast.show(msg, {
+      duration: 5000,
+      action: { label: '撤销', handler: () => { cancelUndo(false); onUndo(); } }
+    });
+    pendingUndo = { timer: setTimeout(() => { cancelUndo(true); }, 5000), flush: () => save() };
   };
 
   // 数字动画
@@ -275,7 +273,7 @@
       window.__system.share({ title: m.title || '便签分享', text, name: (m.title || '便签') + '.txt' });
       return;
     }
-    // v11.60 假转发摘除：payload 不再携带 noti（后台送达代发横幅车道全量退役，
+    // v11.61 假转发摘除：payload 不再携带 noti（后台送达代发横幅车道全量退役，
     // app-bus deliveryNotification 已删）；本应用内 toast 保留为即时直接反馈
     const payload = { title: m.title, text: m.content };
     if (window.__system) window.__system.emit('share/memo', payload, 'msg');

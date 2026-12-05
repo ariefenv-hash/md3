@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>MD3 全屏拨号器</title>
     <meta name="description" content="全屏Material Design 3拨号器，精简边框，性能优化">
+    <script src="../_shared/md3-toast.js"></script> <!-- #268 组件统一化：Toast/Snackbar 单源（M3 inverse-surface 语义） -->
     <link rel="stylesheet" href="../_shared/md3-tokens.css">
 <style>
         /* ===== CSS 变量 (MD3 Token) ===== */
@@ -221,7 +222,7 @@
             align-items: center;
             justify-content: center;
             cursor: pointer;
-            box-shadow: 0 4px 10px rgba(0, 106, 106, 0.25);
+            box-shadow: var(--md-shadow-2); /* #268 阴影令牌化：原 rgba(0,106,106,·) 旧色相残留退役 */
             position: relative;
             overflow: hidden;
             transition: background-color 0.2s, transform 0.1s, box-shadow 0.2s;
@@ -231,7 +232,7 @@
 
         .call-btn:active {
             transform: scale(0.94);
-            box-shadow: 0 2px 6px rgba(0, 106, 106, 0.3);
+            box-shadow: var(--md-shadow-1); /* #268 阴影令牌化：按压降档阴影 */
         }
         .call-btn svg {
             width: 36px;
@@ -291,38 +292,8 @@
             }
         }
 
-        /* ===== Toast ===== */
-        .toast-container {
-            position: absolute;
-            bottom: 24px;
-            left: 50%;
-            transform: translateX(-50%);
-            z-index: 100;
-            pointer-events: none;
-            width: 100%;
-            display: flex;
-            justify-content: center;
-            padding: 0 16px;
-        }
-
-        .toast {
-            background-color: var(--md-surface-container-highest);
-            color: var(--md-on-surface);
-            padding: 10px 24px;
-            border-radius: var(--md-sys-shape-corner-full);
-            font-size: 14px;
-            opacity: 0;
-            transform: translateY(16px) scale(0.96);
-            transition: opacity 0.25s ease, transform 0.25s ease;
-            box-shadow: 0 3px 8px rgba(0,0,0,0.15);
-            font-weight: 450;
-            white-space: nowrap;
-        }
-
-        .toast.show {
-            opacity: 1;
-            transform: translateY(0) scale(1);
-        }
+        /* ===== Toast ===== #268 组件统一化：样式单源迁移 _shared/md3-toast.js（M3
+           inverse-surface 语义 + mtrl_snackbar 4dp/8dp/14dp 几何），本地 CSS 退役。 */
 
         #hidden-trigger {
             display: none;
@@ -438,9 +409,6 @@
         </div>
     </div>
 
-    <div class="toast-container">
-        <div id="toast" class="toast">正在呼叫...</div>
-    </div>
     <a id="hidden-trigger" href=""></a>
 </div>
 
@@ -453,7 +421,6 @@
         const contactEl = document.getElementById('contact-info');
         const callBtn = document.getElementById('btn-call');
         const backspaceBtn = document.getElementById('btn-backspace');
-        const toastEl = document.getElementById('toast');
         const hiddenTrigger = document.getElementById('hidden-trigger');
 
         let currentNumber = "";
@@ -536,15 +503,9 @@
             hiddenTrigger.click();
         };
 
-        // --- Toast ---
-        let toastTimeout = null;
+        // --- Toast --- #268 组件统一化：薄适配委托 __mdToast 单源（局部函数签名保留）
         const showToast = (msg) => {
-            toastEl.textContent = msg;
-            toastEl.classList.add('show');
-            if (toastTimeout) clearTimeout(toastTimeout);
-            toastTimeout = setTimeout(() => {
-                toastEl.classList.remove('show');
-            }, 2200);
+            if (window.__mdToast) window.__mdToast.show(msg);
         };
 
         // --- Ripple (性能优化: 复用，移除旧涟漪) ---

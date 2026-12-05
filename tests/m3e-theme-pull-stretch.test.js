@@ -45,12 +45,13 @@ describe('v7.77 · A M3E 指示器颜色主题动态（参考件 readColors 语�
     expect(css).toContain('background: var(--md-primary-container,');
   });
 
-  it('三份 m3e-mini.js 副本完全一致（_shared / messages / translate）', () => {
+  it('m3e-mini 单源（#268 组件统一化：messages/translate 本地副本退役不复活）', () => {
     const a = read('aosp-desktop/apps/_shared/m3e-mini.js');
-    const b = read('aosp-desktop/apps/messages/m3e-mini.js');
-    const c = read('aosp-desktop/apps/translate/m3e-mini.js');
-    expect(b).toBe(a);
-    expect(c).toBe(a);
+    expect(a).toContain('__m3eMini');
+    // 负向锚：同内容副本不复活（双写不复活先例 chess-a11y-core 同律）
+    for (const p of ['aosp-desktop/apps/messages/m3e-mini.js', 'aosp-desktop/apps/translate/m3e-mini.js']) {
+      expect(() => read(p), `${p} 副本不复活`).toThrow();
+    }
   });
 });
 

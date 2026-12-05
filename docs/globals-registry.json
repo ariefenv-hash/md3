@@ -1105,18 +1105,14 @@
     "__m3eMini": {
       "kind": "sdk-facade",
       "definers": [
-        "aosp-desktop/apps/_shared/m3e-mini.js",
-        "aosp-desktop/apps/messages/m3e-mini.js",
-        "aosp-desktop/apps/translate/m3e-mini.js"
+        "aosp-desktop/apps/_shared/m3e-mini.js"
       ],
       "consumers": [
         "aosp-desktop/apps/_shared/m3e-mini.js",
         "aosp-desktop/apps/_shared/m3e-pull.js",
         "aosp-desktop/apps/calendar/index.html",
         "aosp-desktop/apps/messages/index.html",
-        "aosp-desktop/apps/messages/m3e-mini.js",
-        "aosp-desktop/apps/translate/index.html",
-        "aosp-desktop/apps/translate/m3e-mini.js"
+        "aosp-desktop/apps/translate/index.html"
       ]
     },
     "__m3ePull": {
@@ -1250,17 +1246,21 @@
         "aosp-desktop/apps/calculator/index.html",
         "aosp-desktop/apps/calendar/index.html",
         "aosp-desktop/apps/camera/index.html",
+        "aosp-desktop/apps/chess/index.html",
         "aosp-desktop/apps/code-editor/app.mjs",
         "aosp-desktop/apps/contacts/index.html",
         "aosp-desktop/apps/dice/index.html",
         "aosp-desktop/apps/game2048/index.html",
         "aosp-desktop/apps/messages/index.html",
+        "aosp-desktop/apps/midi-player/app.mjs",
         "aosp-desktop/apps/notes/index.html",
+        "aosp-desktop/apps/ocr/app.mjs",
         "aosp-desktop/apps/reminders/index.html",
         "aosp-desktop/apps/safari/index.html",
         "aosp-desktop/apps/stocks/index.html",
         "aosp-desktop/apps/threes/index.html",
         "aosp-desktop/apps/translate/index.html",
+        "aosp-desktop/apps/typing/index.html",
         "aosp-desktop/js/apps/settings-pages/apps.js"
       ]
     },
@@ -1273,6 +1273,7 @@
         "aosp-desktop/apps/_shared/sanitize.js",
         "aosp-desktop/apps/archive/index.html",
         "aosp-desktop/apps/calendar/index.html",
+        "aosp-desktop/apps/clock-app/app.mjs",
         "aosp-desktop/apps/contacts/index.html",
         "aosp-desktop/apps/messages/index.html",
         "aosp-desktop/apps/music/index.html",
@@ -1282,7 +1283,6 @@
         "aosp-desktop/apps/typing/index.html",
         "aosp-desktop/apps/weather/index.html",
         "aosp-desktop/index.html",
-        "aosp-desktop/js/app-bus.js",
         "aosp-desktop/js/apps/files.js",
         "aosp-desktop/js/apps/recorder.js",
         "aosp-desktop/js/apps/settings-appnotif.js",
@@ -1318,6 +1318,27 @@
         "aosp-desktop/apps/_shared/sanitize.js",
         "aosp-desktop/apps/calendar/index.html",
         "aosp-desktop/apps/markdown/index.html"
+      ]
+    },
+    "__mdToast": {
+      "kind": "sdk-facade",
+      "definers": [
+        "aosp-desktop/apps/_shared/md3-toast.js"
+      ],
+      "consumers": [
+        "aosp-desktop/apps/_shared/md3-toast.js",
+        "aosp-desktop/apps/bytebeat/index.html",
+        "aosp-desktop/apps/calculator/index.html",
+        "aosp-desktop/apps/contacts/index.html",
+        "aosp-desktop/apps/driving/index.html",
+        "aosp-desktop/apps/markdown/index.html",
+        "aosp-desktop/apps/messages/index.html",
+        "aosp-desktop/apps/notes/index.html",
+        "aosp-desktop/apps/phone/index.html",
+        "aosp-desktop/apps/ping/index.html",
+        "aosp-desktop/apps/radio/index.html",
+        "aosp-desktop/apps/safari/index.html",
+        "aosp-desktop/apps/shortcuts/index.html"
       ]
     },
     "__mediaGain": {

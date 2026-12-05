@@ -8,15 +8,15 @@
     "retirable-candidate": "退役候选：仅由 review 复核产生（人工确认），机器永不全自动判退役"
   },
   "counts": {
-    "total": 340,
-    "evergreen": 312,
+    "total": 341,
+    "evergreen": 313,
     "snapshot": 28,
     "review": 0,
     "retirable-candidate": 0,
-    "unversioned": 306
+    "unversioned": 307
   },
   "version_prefix_distribution": {
-    "(none)": 306,
+    "(none)": 307,
     "v1": 1,
     "v1037": 1,
     "v1153": 1,
@@ -1421,7 +1421,7 @@
       "evidence": {
         "living_assets": [
           "aosp-desktop/js/m3e.js",
-          "aosp-desktop/apps/translate/m3e-mini.js"
+          "aosp-desktop/apps/_shared/m3e-mini.js"
         ],
         "cores": [],
         "missing": []
@@ -1475,9 +1475,9 @@
           "aosp-desktop/apps/_shared/dialog-a11y.js",
           "aosp-desktop/apps/_shared/a11y.js",
           "aosp-desktop/apps/game2048/index.html",
-          "aosp-desktop/apps/dice/index.html",
-          "aosp-desktop/apps/threes/index.html",
-          "aosp-desktop/apps/stocks/index.html"
+          "aosp-desktop/apps/chess/index.html",
+          "aosp-desktop/apps/typing/index.html",
+          "aosp-desktop/apps/dice/index.html"
         ],
         "cores": [],
         "missing": []
@@ -1706,11 +1706,14 @@
           "docs/worklog.md",
           "docs/audits/duplicate-inventory.json",
           "aosp-desktop/apps/_shared/m3e-mini.js",
-          "aosp-desktop/apps/messages/m3e-mini.js",
-          "aosp-desktop/apps/translate/m3e-mini.js"
+          "aosp-desktop/apps/messages/index.html",
+          "aosp-desktop/apps/translate/index.html"
         ],
         "cores": [],
-        "missing": []
+        "missing": [
+          "aosp-desktop/apps/messages/m3e-mini.js",
+          "aosp-desktop/apps/translate/m3e-mini.js"
+        ]
       },
       "note": "非版本前缀，已合常青命名范式"
     },
@@ -1903,7 +1906,7 @@
       "evidence": {
         "living_assets": [
           "aosp-desktop/apps/translate/index.html",
-          "aosp-desktop/apps/translate/m3e-mini.js",
+          "aosp-desktop/apps/_shared/m3e-mini.js",
           "aosp-desktop/js/app-window.js",
           "aosp-desktop/js/app-window-physics.js",
           "aosp-desktop/js/apps/recorder.js",
@@ -2469,7 +2472,7 @@
           "aosp-desktop/css/pull-panels.css",
           "aosp-desktop/apps/weather/index.html",
           "aosp-desktop/js/m3e.js",
-          "aosp-desktop/apps/translate/m3e-mini.js"
+          "aosp-desktop/apps/_shared/m3e-mini.js"
         ],
         "cores": [],
         "missing": []
@@ -2716,12 +2719,15 @@
           "aosp-desktop/apps/_shared/m3e-mini.js",
           "aosp-desktop/js/m3e.js",
           "aosp-desktop/css/m3e.css",
-          "aosp-desktop/apps/messages/m3e-mini.js",
-          "aosp-desktop/apps/translate/m3e-mini.js",
-          "aosp-desktop/apps/_shared/m3e-pull.js"
+          "aosp-desktop/apps/_shared/m3e-pull.js",
+          "aosp-desktop/js/scroll-fx.js",
+          "aosp-desktop/apps/_shared/stretch.js"
         ],
         "cores": [],
-        "missing": []
+        "missing": [
+          "aosp-desktop/apps/messages/m3e-mini.js",
+          "aosp-desktop/apps/translate/m3e-mini.js"
+        ]
       },
       "note": "非版本前缀，已合常青命名范式"
     },
@@ -2759,6 +2765,26 @@
       "evidence": {
         "living_assets": [
           "aosp-desktop/js/aosp/markup-editor.js"
+        ],
+        "cores": [],
+        "missing": []
+      },
+      "note": "非版本前缀，已合常青命名范式"
+    },
+    {
+      "file": "md3-toast.test.js",
+      "version": null,
+      "stem": "md3-toast",
+      "tier": "evergreen",
+      "confidence": "high",
+      "evidence": {
+        "living_assets": [
+          "aosp-desktop/apps/_shared/md3-toast.js",
+          "aosp-desktop/js/theme-engine.js",
+          "aosp-desktop/apps/_shared/md3-tokens.css",
+          "aosp-desktop/css/theme-mode.css",
+          "aosp-desktop/apps/ping/index.html",
+          "aosp-desktop/apps/contacts/index.html"
         ],
         "cores": [],
         "missing": []

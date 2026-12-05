@@ -47,8 +47,8 @@
 | js/sidebubble.js:571 | document | true | （无键面比较——行为性监听） |  |
 | js/sound-haptics.js:415 | document | false | （无键面比较——行为性监听） |  |
 | js/taskbar.js:394 | document | false | Escape |  |
-| js/theme-engine.js:1320 | element | false | （无键面比较——行为性监听） |  |
-| js/theme-engine.js:1461 | element | false | Space | Enter |  |
+| js/theme-engine.js:1332 | element | false | （无键面比较——行为性监听） |  |
+| js/theme-engine.js:1473 | element | false | Space | Enter |  |
 | js/volume-dialog.js:576 | document | false | Escape |  |
 | js/volume-dialog.js:810 | window | false | AudioVolumeDown | AudioVolumeMute | AudioVolumeUp | Escape | VolumeDown | VolumeMute | VolumeUp | 音量键（浏览器媒体键：Chrome key = AudioVolumeUp/Down/Mute，Windows 旧版 = VolumeUp/Down） |
 | js/widget-board.js:1174 | element | false | Space | Enter |  |
@@ -74,8 +74,8 @@
 | Space | === | js/folder.js:156 | js/folder.js:155 | element | bubble |
 | Space | === | js/folder.js:384 | js/folder.js:383 | element | bubble |
 | Space | === | js/quick-settings.js:755 | （移位/具名处理器） |  |  |
-| Space | === | js/theme-engine.js:1320 | js/theme-engine.js:1320 | element | bubble |
-| Space | === | js/theme-engine.js:1462 | js/theme-engine.js:1461 | element | bubble |
+| Space | === | js/theme-engine.js:1332 | js/theme-engine.js:1332 | element | bubble |
+| Space | === | js/theme-engine.js:1474 | js/theme-engine.js:1473 | element | bubble |
 | Space | === | js/widget-board.js:1175 | js/widget-board.js:1174 | element | bubble |
 | / | === | js/performance.js:66 | （移位/具名处理器） |  |  |
 | ArrowDown | === | js/search-service.js:367 | js/search-service.js:366 | element | bubble |
@@ -107,8 +107,8 @@
 | Enter | === | js/folder.js:384 | js/folder.js:383 | element | bubble |
 | Enter | === | js/quick-settings.js:755 | （移位/具名处理器） |  |  |
 | Enter | === | js/search-service.js:379 | js/search-service.js:366 | element | bubble |
-| Enter | === | js/theme-engine.js:1320 | js/theme-engine.js:1320 | element | bubble |
-| Enter | === | js/theme-engine.js:1462 | js/theme-engine.js:1461 | element | bubble |
+| Enter | === | js/theme-engine.js:1332 | js/theme-engine.js:1332 | element | bubble |
+| Enter | === | js/theme-engine.js:1474 | js/theme-engine.js:1473 | element | bubble |
 | Enter | === | js/widget-board.js:1175 | js/widget-board.js:1174 | element | bubble |
 | Escape | !== | js/apps/music.js:29 | js/apps/music.js:28 | document | bubble |
 | Escape | !== | js/sidebubble.js:504 | （移位/具名处理器） |  |  |

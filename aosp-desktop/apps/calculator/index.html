@@ -2,6 +2,7 @@
 <html lang="zh-CN">
 <head><script src="../freeze-shim.js"></script>
 <script src="../_shared/a11y.js"></script>
+<script src="../_shared/md3-toast.js"></script> <!-- #268 组件统一化：Toast/Snackbar 单源（M3 inverse-surface 语义） -->
 <script src="../_shared/dialog-a11y.js"></script> <!-- #241 建议2：弹层三件套（Esc 可关 + 焦点陷阱 + 焦点恢复） --> <!-- #241：键盘可达性自动增强（div onclick → tabindex/role/Enter/Space 三层收敛） -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -151,8 +152,7 @@
     .modal-overlay { position: fixed; inset: 0; background: var(--md-scrim, rgba(0,0,0,0.4)); backdrop-filter: blur(6px);-webkit-backdrop-filter: blur(6px); z-index: 200; display: none; align-items: center; justify-content: center; padding: 16px; }
     .modal-overlay.open { display: flex; }
     .modal-content { background: var(--calc-glass); backdrop-filter: blur(24px);-webkit-backdrop-filter: blur(24px); border-radius: var(--radius-xl); padding: 24px; width: 100%; max-width: 420px; display: flex; flex-direction: column; gap: 14px; border: 1px solid var(--calc-glass-outline); }
-    .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(100px); background: var(--md-on-surface); color: var(--md-background); padding: 8px 20px; border-radius: var(--radius-l); font-size: 0.85rem; font-weight: 600; z-index: 300; transition: transform 0.25s ease; opacity: 0; pointer-events: none; }
-    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+    /* #268 组件统一化：toast 样式单源迁移 _shared/md3-toast.js（M3 inverse-surface 语义），本地 CSS 退役。 */
     @keyframes pulse { 0% { transform: scale(1); } 100% { transform: scale(1.06); } }
 
     /* ==================== #181 ⑤ 带手柄滑条（v11.22 #227 单源化：视觉规范在 _shared/idle-slider.css） ==================== */
@@ -211,7 +211,6 @@
 <body>
 
   <div id="bg-layer"></div>
-  <div id="toast" class="toast">已复制到剪贴板</div>
 
   <div class="app-viewport" id="app-viewport">
     <header class="top-bar">
@@ -544,9 +543,9 @@
     })();
 
     const triggerHaptic = () => { if (state.vibrate && navigator.vibrate) navigator.vibrate(8); };
+    /* #268 组件统一化：薄适配委托 __mdToast 单源（局部函数签名保留，调用点零改动） */
     const showToast = msg => {
-      const t = $('toast'); t.textContent = msg; t.classList.add('show');
-      setTimeout(() => t.classList.remove('show'), 1800);
+      if (window.__mdToast) window.__mdToast.show(msg);
     };
 
     /* 全屏切换逻辑 */

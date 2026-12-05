@@ -2,6 +2,7 @@
 <html lang="zh-CN">
 <head><script src="./core.js"></script> <!-- #286 续 ref-only 第十批：DENSITY_RANGE/densitySliderPct/AVATAR_FG/hueOf/filterContacts/RIPPLE_CARD_R/cardRipple/SEED_CONTACT 八出口单源 core，真身先于主脚本同步加载 -->
 <script src="../freeze-shim.js"></script>
+<script src="../_shared/md3-toast.js"></script> <!-- #268 组件统一化：Toast/Snackbar 单源（M3 inverse-surface 语义） -->
 <script src="../_shared/sanitize.js"></script>
 <script src="../_shared/dialog-a11y.js"></script> <!-- #241 建议2：弹层三件套（Esc 可关 + 焦点陷阱 + 焦点恢复） --> <!-- #240：__mdEscape 单一转义真源 -->
 <!-- v7.77 M3E 扩场景：AOSP 边缘拉伸（main 内滚容器；FAB 在 main 外不受形变影响） -->
@@ -258,24 +259,8 @@
     .btn-filled { background: var(--md-primary); color: var(--md-on-primary); }
     .btn-filled:hover { opacity: .9; }
 
-    /* ===== Snackbar ===== */
-    .snack {
-      position: fixed;
-      bottom: 80px;
-      left: 50%;
-      transform: translateX(-50%) translateY(80px);
-      background: var(--md-surface-container-highest);
-      color: var(--md-on-surface);
-      padding: 10px 20px;
-      border-radius: 4px;
-      font: 400 14px/20px var(--font);
-      box-shadow: 0 2px 6px rgba(0,0,0,.3);
-      opacity: 0;
-      transition: all .3s cubic-bezier(.4,0,.2,1);
-      z-index: 300;
-      white-space: nowrap;
-    }
-    .snack.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    /* ===== Snackbar ===== */ /* #268 组件统一化：样式单源迁移 _shared/md3-toast.js
+       （M3 inverse-surface 语义 + mtrl_snackbar 几何），本地 CSS 退役。 */
 
     /* ==================== #181 第三批整改 v9.48（#179 六条准入） ====================
        ①令牌：短名令牌全量规范角色既有达标（14 处 var(--md-）+ --md-surface-container-highest 语义补齐；
@@ -387,8 +372,7 @@
   </div>
 </div>
 
-<!-- Snackbar -->
-<div id="snack" class="snack">操作成功</div>
+<!-- Snackbar --><!-- #268 snack 本地 DOM 退役：容器由 _shared/md3-toast.js 惰建 -->
 
 <script>
   (() => {
@@ -412,11 +396,11 @@
     const $searchToggle = document.getElementById('searchToggle');
     const $searchWrap = document.getElementById('searchWrap');
     const $searchInput = document.getElementById('searchInput');
-    const $snack = document.getElementById('snack');
 
     // ===== 工具 =====
     const esc = s => window.__mdEscape(s); // #240：本地 charmap 退役，单一转义真源在 _shared/sanitize.js
-    const toast = msg => { $snack.textContent=msg; $snack.classList.add('show'); clearTimeout(toast._t); toast._t=setTimeout(()=>$snack.classList.remove('show'),2600); };
+    // #268 组件统一化：薄适配委托 __mdToast 单源（局部函数签名保留，batch3 锚点 toast(…) 调用面零改动）
+    const toast = msg => { if (window.__mdToast) window.__mdToast.show(msg); };
     const save = () => {
       localStorage.setItem(KEY, JSON.stringify(contacts));
       // #181 ④SDK：通讯录备份镜像 VFS（fsAvailable 守卫，直开降级静默）

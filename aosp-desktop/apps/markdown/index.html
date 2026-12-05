@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head><script src="../freeze-shim.js"></script>
+  <script src="../_shared/md3-toast.js"></script> <!-- #268 组件统一化：Toast/Snackbar 单源（M3 inverse-surface 语义） -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>Markdown · 编辑与预览</title>
@@ -209,14 +210,8 @@
   #docList .doc .sz { margin-left: auto; color: var(--text-sub); font-size: 11.5px; flex: 0 0 auto; }
   #docList .empty { color: var(--text-sub); font-size: 12.5px; text-align: center; padding: 22px 0; animation: md-empty-in var(--md-duration-slow-effects, 300ms) var(--md-easing-emphasized-decelerate, cubic-bezier(0.05,0.7,0.1,1)) both; }
 
-  /* toast */
-  #toast {
-    position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%) translateY(8px);
-    background: var(--panel-highest); color: var(--text); border: 1px solid var(--outline);
-    border-radius: var(--md-r-full, 999px); padding: 9px 18px; font-size: 12.5px; opacity: 0; pointer-events: none;
-    transition: opacity var(--md-duration-short, 180ms) var(--md-easing-emphasized-accelerate, cubic-bezier(0.3,0,0.8,0.15)), transform var(--md-duration-short, 180ms) var(--md-easing-emphasized-decelerate, cubic-bezier(0.05,0.7,0.1,1)); z-index: 60; max-width: 86vw;
-  }
-  #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  /* toast */ /* #268 组件统一化：样式单源迁移 _shared/md3-toast.js（M3 inverse-surface 语义
+     + mtrl_snackbar 几何），本地 CSS 退役；错误态经共享容器 el.style 语义色覆盖保留。 */
 </style>
 </head>
 <body data-tab="edit">
@@ -288,7 +283,7 @@
     </div>
   </div>
 
-  <div id="toast"></div>
+  <!-- #268 toast 本地 DOM 退役：容器由 _shared/md3-toast.js 惰建 -->
 
 <script>
 (function () {
@@ -360,14 +355,12 @@
     return window.__markdownCore.safeNameOf(fileName.value);
   }
 
-  // ==================== 保存 / 打开 / 导出 ====================
+  // ==================== 保存 / 打开 / 导出 ==================== #268 组件统一化：薄适配委托
+  // __mdToast 单源（局部函数签名保留，调用点零改动）；bad 错误态经共享容器语义色覆盖
   function toast(msg, bad) {
-    var el = $('toast');
-    el.textContent = msg;
-    el.style.color = bad ? 'var(--bad)' : 'var(--text)';
-    el.classList.add('show');
-    clearTimeout(toast._t);
-    toast._t = setTimeout(function () { el.classList.remove('show'); }, 2200);
+    if (!window.__mdToast) return;
+    var el = window.__mdToast.show(msg);
+    el.style.color = bad ? 'var(--md-error)' : '';
   }
   function notifyHost(msg) {
     try { if (window.__system && window.__system.notify) window.__system.notify({ title: 'Markdown', body: msg }); } catch (e) {}

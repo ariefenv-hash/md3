@@ -43,7 +43,9 @@ describe('v10.42 #238 · B. notes（可恢复类 → 5s 软删除窗口 + 撤销
   it('B1 toastUndo 撤销窗在册：5000ms 窗口 + 撤销按钮', () => {
     expect(notes).toContain('const toastUndo = (msg, onUndo) =>');
     expect(notes).toContain('}, 5000), flush: () => save() }');
-    expect(notes).toContain("btn.textContent = '撤销'");
+    // #268 组件统一化：撤销按钮展示层委托 _shared/md3-toast.js action（label=撤销），本地按钮节点退役
+    expect(notes).toContain("label: '撤销'");
+    expect(notes).toContain('duration: 5000');
   });
 
   it('B2 软删除窗口期内不落盘（延迟 save 契约）', () => {

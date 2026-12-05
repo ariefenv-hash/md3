@@ -434,9 +434,12 @@ describe('v8.55 #62 页面接线（源码锚）', () => {
      'dv-clock', 'dv-eprog', 'dv-submit', 'dv-start', 'dv-cat', 'dv-type', 'dv-sign',
      'dv-stem', 'dv-opts', 'dv-confirm', 'dv-exp', 'dv-prev', 'dv-next', 'dv-progress',
      'dv-score', 'dv-verdict', 'dv-summary', 'dv-again', 'dv-back', 'dv-empty',
-     'dv-toast', 'dv-opt', 'dv-wrongchip'].forEach((t) => {
+     'dv-opt', 'dv-wrongchip'].forEach((t) => {
       expect(PAGE_SRC.includes(`data-test="${t}"`), t).toBe(true);
     });
+    // #268 组件统一化：dv-toast 本地 DOM 退役（共享 md3-toast 容器运行时挂 data-test）——
+    // e2e 钩子仍在，静态锚翻面为适配层 testId 透传字面
+    expect(PAGE_SRC).toContain("{ testId: 'dv-toast' }");
   });
 });
 

@@ -1,13 +1,13 @@
 {
   "schema": 1,
-  "generated": "2026-12-05T08:34:44.171Z",
+  "generated": "2026-12-05T15:00:28.157Z",
   "method": "三态分诊（#316·#291 余量批）：抽取逻辑镜像 gen-test-prefix-inventory.mjs v2 三族正则；五态=断言位/守卫位/评论位（主轴）+输入位/伪影位（如实登记扩展）；跨候选优先级 artifact>guard>assertion>input>comment；处置全量 keep（守锚/守卫/数据面/伪影/历史实证）——评论位规范化仅限文档卫生头注不改账面。",
   "stats": {
-    "files": 28,
-    "refs": 38,
+    "files": 30,
+    "refs": 42,
     "assertion": 23,
     "guard": 7,
-    "input": 5,
+    "input": 9,
     "comment": 1,
     "artifact": 2
   },
@@ -61,6 +61,10 @@
       "refs": 1
     },
     {
+      "file": "duplicate-inventory.test.js",
+      "refs": 2
+    },
+    {
       "file": "error-hub.test.js",
       "refs": 2
     },
@@ -78,6 +82,10 @@
     },
     {
       "file": "lyric-merge.test.js",
+      "refs": 2
+    },
+    {
+      "file": "m3e-theme-pull-stretch.test.js",
       "refs": 2
     },
     {
@@ -348,7 +356,7 @@
       "evidence": [
         {
           "lineNo": 302,
-          "line": "    expect(app).toContain(\"initM3Switch, createM3Slider } from '../../js/m3-controls.js'\"); // v11.60 同源引擎 + 竖柄滑杆",
+          "line": "    expect(app).toContain(\"initM3Switch, createM3Slider } from '../../js/m3-controls.js'\"); // v11.61 同源引擎 + 竖柄滑杆",
           "state": "assertion"
         }
       ]
@@ -368,6 +376,32 @@
           "lineNo": 227,
           "line": "    expect(APP_MJS_SRC).toContain(\"from '../_shared/vendor/codemirror-bundle.mjs'\");",
           "state": "assertion"
+        }
+      ]
+    },
+    {
+      "file": "duplicate-inventory.test.js",
+      "ref": "aosp-desktop/apps/messages/m3e-mini.js",
+      "state": "input",
+      "disposition": "keep（字符串字面量锚/VFS fixture/图遍历入参·数据面非路径面）",
+      "evidence": [
+        {
+          "lineNo": 28,
+          "line": "  'aosp-desktop/apps/messages/m3e-mini.js',",
+          "state": "input"
+        }
+      ]
+    },
+    {
+      "file": "duplicate-inventory.test.js",
+      "ref": "aosp-desktop/apps/translate/m3e-mini.js",
+      "state": "input",
+      "disposition": "keep（字符串字面量锚/VFS fixture/图遍历入参·数据面非路径面）",
+      "evidence": [
+        {
+          "lineNo": 29,
+          "line": "  'aosp-desktop/apps/translate/m3e-mini.js',",
+          "state": "input"
         }
       ]
     },
@@ -514,6 +548,32 @@
         }
       ],
       "note": "负向守卫（toBe(false) 实证）"
+    },
+    {
+      "file": "m3e-theme-pull-stretch.test.js",
+      "ref": "aosp-desktop/apps/messages/m3e-mini.js",
+      "state": "input",
+      "disposition": "keep（字符串字面量锚/VFS fixture/图遍历入参·数据面非路径面）",
+      "evidence": [
+        {
+          "lineNo": 52,
+          "line": "    for (const p of ['aosp-desktop/apps/messages/m3e-mini.js', 'aosp-desktop/apps/translate/m3e-mini.js']) {",
+          "state": "input"
+        }
+      ]
+    },
+    {
+      "file": "m3e-theme-pull-stretch.test.js",
+      "ref": "aosp-desktop/apps/translate/m3e-mini.js",
+      "state": "input",
+      "disposition": "keep（字符串字面量锚/VFS fixture/图遍历入参·数据面非路径面）",
+      "evidence": [
+        {
+          "lineNo": 52,
+          "line": "    for (const p of ['aosp-desktop/apps/messages/m3e-mini.js', 'aosp-desktop/apps/translate/m3e-mini.js']) {",
+          "state": "input"
+        }
+      ]
     },
     {
       "file": "markdown.test.js",

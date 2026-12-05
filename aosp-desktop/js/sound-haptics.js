@@ -92,7 +92,7 @@ const AUDIO_ASSETS = {
 // 避免 offline/慢网下每次触发都吃一次失败开销）。
 const bufferCache = new Map();
 
-/* v11.60 首击补播（用户反馈「点击音效的 Ogg 没有生效」根因之一）：
+/* v11.61 首击补播（用户反馈「点击音效的 Ogg 没有生效」根因之一）：
  * AudioContext 在 boot 期由 initSoundHaptics 预创建 → 自动播放策略置 suspended；
  * 原实现 `ctx.state !== 'running'` 直接 return，而 resume() 是异步的——首次点击
  * （以及 resume 尚未完成期间的连点）全部静默跳过。现改为挂起态先 resume，恢复后
@@ -284,7 +284,7 @@ export function playSfx(name) {
   const ctx = getCtx();
   if (!ctx) return;
   if (ctx.state !== 'running') {
-    // v11.60：挂起态先 resume，恢复后补播最新一次请求（见 pendingSfx 注记；audit-C #10
+    // v11.61：挂起态先 resume，恢复后补播最新一次请求（见 pendingSfx 注记；audit-C #10
     // 的「跳过本次」改为「延后补播最新一次」——既不空窗首击，也不积压齐爆）
     const gen = ++sfxGen;
     pendingSfx = { name, gen };
@@ -472,7 +472,7 @@ function installGlobalTapSound() {
   }, { capture: true, passive: true });
 }
 
-/* v11.60 iframe 子应用点按音桥（用户反馈「点击音效的 Ogg 没有生效，内联时钟的 Ogg 却生效」
+/* v11.61 iframe 子应用点按音桥（用户反馈「点击音效的 Ogg 没有生效，内联时钟的 Ogg 却生效」
  * 根因之二）：宿主 document 级 pointerdown 委托收不到 iframe 内部事件（事件不冒泡跨文档），
  * 43 个 iframe 应用内的按钮点击因此完全没有系统点按音——AOSP 触屏提示音语义是全局的
  * （AudioService.playSoundEffect 对任意窗口的 touch 均生效），内联时钟的闹钟 OGG 走
@@ -511,7 +511,7 @@ export function initSoundHaptics() {
   try { keypressEnabled = localStorage.getItem(KEYPRESS_ENABLED_KEY) === '1'; } catch (e) {}
   installHapticsGate();
   installGlobalTapSound();
-  installIframeTapSounds(); // v11.60：iframe 应用点按音桥（内联时钟等 43 应用）
+  installIframeTapSounds(); // v11.61：iframe 应用点按音桥（内联时钟等 43 应用）
   installKeypressSound();
   installSfxMessageChannel();
   installBatteryEventSounds();

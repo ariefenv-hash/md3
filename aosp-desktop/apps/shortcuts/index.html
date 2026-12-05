@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head><script src="../freeze-shim.js"></script>
+<script src="../_shared/md3-toast.js"></script> <!-- #268 组件统一化：Toast/Snackbar 单源（M3 inverse-surface 语义） -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>快捷指令</title>
@@ -30,8 +31,7 @@ html,body{width:100%;height:100%;overflow:hidden;font-family:var(--md-font);back
 .shortcut-desc{font-size:12px;color:var(--sub)}
 .run-btn{margin-left:auto;background:var(--acc);color:var(--md-on-primary);border:none;padding:8px 20px;border-radius:var(--rp);font-size:13px;font-weight:600;cursor:pointer;font-family:var(--md-font);transition:transform var(--md-duration-fast-effects,150ms) var(--md-easing-spring-fast-effects, cubic-bezier(0.31,0.94,0.34,1))}
 .run-btn:active{transform:scale(.95)}
-.toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%) translateY(8px);background:var(--sv);color:var(--m);padding:12px 24px;border-radius:var(--rp);font-size:14px;z-index:100;opacity:0;transition:opacity var(--md-duration-short,200ms) var(--md-easing-emphasized-accelerate, cubic-bezier(0.3,0,0.8,0.15)),transform var(--md-duration-short,200ms) var(--md-easing-emphasized-decelerate, cubic-bezier(0.05,0.7,0.1,1));box-shadow:var(--md-shadow-2)}
-.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+/* #268 组件统一化：toast 样式单源迁移 _shared/md3-toast.js（M3 inverse-surface 语义），本地 CSS 退役 */
 @media(min-width:600px){.app{max-width:500px;margin:0 auto}}
 /* v11.50 #313 V8 批：窄屏真适配（≤360px）——卡片内距收窄 + 图标降档 + 头部字号降档（布局实质差异，非空查询） */
 @media(max-width:360px){
@@ -104,7 +104,7 @@ html,body{width:100%;height:100%;overflow:hidden;font-family:var(--md-font);back
     <button class="run-btn">运行</button>
   </div>
 </div>
-<div class="toast" id="toast" aria-live="polite"></div>
+<!-- #268 toast 本地 DOM 退役：容器由 _shared/md3-toast.js 惰建（role=status + aria-live=polite 可达性由共享模块承接） -->
 <script src="./core.js"></script> <!-- #286 续 ref-only 第九批：SHORTCUT_LINKS 深链真源表 + USAGE_KEY + fmtLastRun 单源 core，真身先于主脚本同步加载 -->
 <script>
 // v7.26：主题（色相+明暗）由宿主三通道直写（注入样式/html inline/postMessage），
@@ -114,10 +114,10 @@ html,body{width:100%;height:100%;overflow:hidden;font-family:var(--md-font);back
 // 旧版 8 卡片仅弹 toast 假动作 —— 现全部经 __system SDK（桌面注入，见 main.js）
 // 调用 openApp（打开即动作，事件先入总线队列、挂载后补投）与 clipboard（真数据流）。
 // 无桌面环境（独立打开本页）时优雅降级为提示，不再假装成功。
-var toastEl = document.getElementById('toast');
+// #268 组件统一化：薄适配委托 __mdToast 单源（局部函数签名保留，调用点零改动；
+// 旧版本地 DOM/计时器退役，aria-live 可达性由共享容器承接）
 function toast(msg){
-  toastEl.textContent=msg;toastEl.classList.add('show');
-  clearTimeout(toast._t);toast._t=setTimeout(function(){toastEl.classList.remove('show')},2000);
+  if(window.__mdToast) window.__mdToast.show(msg);
 }
 function sysOpen(name, appId, event, payload, okMsg){
   var S=window.__system;

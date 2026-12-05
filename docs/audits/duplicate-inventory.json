@@ -23,17 +23,6 @@
       ]
     }
   },
-  "totalFiles": 399,
-  "groups": [
-    {
-      "hash": "367aac9d1f2f2caf54e8f35e6c37f205a2d956ae525d4ca9f7a817c0cbb656b8",
-      "bytes": 21411,
-      "count": 3,
-      "files": [
-        "aosp-desktop/apps/_shared/m3e-mini.js",
-        "aosp-desktop/apps/messages/m3e-mini.js",
-        "aosp-desktop/apps/translate/m3e-mini.js"
-      ]
-    }
-  ]
+  "totalFiles": 398,
+  "groups": []
 }

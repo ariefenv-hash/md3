@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN" data-theme-mode="dark">
 <head><script src="../freeze-shim.js"></script>
+    <script src="../_shared/md3-toast.js"></script> <!-- #268 组件统一化：Toast/Snackbar 单源（M3 inverse-surface 语义） -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
     <title>PING · 网络诊断</title>
@@ -94,12 +95,8 @@
         .pg-hist:active { transform: scale(.9); background: var(--md-state-pressed, transparent); }
         .pg-note { flex: 0 0 auto; font-size: 9.5px; color: var(--pg-dim); line-height: 1.5; padding: 0 2px;
                    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        /* ---------- toast ---------- */
-        .pg-toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(8px);
-                    background: var(--pg-chip); color: var(--pg-chip-text); font-size: 12px; padding: 8px 16px;
-                    border-radius: var(--md-r-full, 999px); opacity: 0; pointer-events: none; transition: opacity 180ms, transform 180ms;
-                    max-width: 82vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-        .pg-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+        /* ---------- toast ---------- #268 组件统一化：样式单源迁移 _shared/md3-toast.js
+           （M3 inverse-surface 语义 + mtrl_snackbar 几何），本地 CSS 退役。 */
 
         /* ==================== v9.56 #181 第八批准入②③：响应式两断点 ====================
            ② 手机 ≤400px 紧凑（内边距/字号/图表高度收缩，机制与交互零变化）
@@ -174,8 +171,7 @@
     <div class="pg-histrow" id="pgHist"></div>
     <div class="pg-note">no-cors 口径：可达目标为 opaque 响应（状态码不可读）；失败分超时 / 不可达两态，均为 HTTP 层口径非真 ICMP RTT。</div>
 </div>
-<div class="pg-toast" id="pgToast"></div>
-
+<script src="../_shared/md3-toast.js"></script> <!-- #268 组件统一化：Toast/Snackbar 单源 -->
 <script>
 (function () {
     'use strict';
@@ -200,7 +196,7 @@
     var outEl = document.getElementById('pgOut');
     var logMetaEl = document.getElementById('pgLogMeta');
     var histEl = document.getElementById('pgHist');
-    var toastEl = document.getElementById('pgToast');
+    // #268 toast 本地 DOM 退役：容器由 _shared/md3-toast.js 惰建（textContent 安全纪律由共享模块同款保证）
 
     // ---------- 状态（#60 验收锚：进行中禁用重复启动 / 计时器全回收 / 停止立即生效） ----------
     var running = false;          // 状态机唯一真源
@@ -226,13 +222,10 @@
         try { localStorage.setItem(key, JSON.stringify(val)); } catch (err) { /* 配额满静默 */ }
     }
 
-    // ---------- toast ----------
-    var toastTimer = 0;
+    // ---------- toast ---------- #268 组件统一化：薄适配委托 __mdToast 单源（局部函数
+    //    签名保留，调用点零改动；textContent 安全纪律由共享模块同款 textContent 继续保证）
     function toast(msg) {
-        toastEl.textContent = msg;
-        toastEl.classList.add('show');
-        if (toastTimer) clearTimeout(toastTimer);
-        toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 1800);
+        if (window.__mdToast) window.__mdToast.show(msg);
     }
 
     // ---------- 状态徽标 ----------

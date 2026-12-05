@@ -68,6 +68,12 @@
   /* #325 开关未选中球组件级 AOSP 基线（暗）：与 generateMD3CssTokens 暗集同键同值（令牌层一致性守卫） */
   --md-switch-unselected-handle: #938f99;
   --md-outline-variant: hsl(var(--md-h) 12% 24%);
+  /* 反色组（M3 反转面角色，Snackbar/Toast 语义）：暗色 IS=N90 / IOS=N20（m3.material.io
+   * styles/color/roles 基准谱 #E6E1E5/#313033 的中性 tone 映射，与 generateMD3CssTokens
+   * 暗集同键同值，令牌层一致性守卫）。 */
+  --md-inverse-surface: hsl(var(--md-h) 10% 90%);
+  --md-inverse-on-surface: hsl(var(--md-h) 10% 20%);
+  --md-inverse-primary: hsl(var(--md-h) 78% 38%);
   --md-scrim: rgba(0, 0, 0, 0.6);
 
   /* ---- 强调与状态 ---- */
@@ -208,6 +214,11 @@
   /* #325 开关未选中球组件级 AOSP 基线（浅）：与 theme-mode.css body.light-theme 同键同值 */
   --md-switch-unselected-handle: #74777f;
   --md-outline-variant: hsl(var(--md-h) 18% 82%);
+  /* 反色组（M3 反转面角色）：浅色 IS=N20 / IOS=N95（基准谱 #313033/#F4EFF4 tone 映射），
+   * 与 theme-mode.css body.light-theme 同键同值。 */
+  --md-inverse-surface: hsl(var(--md-h) 22% 20%);
+  --md-inverse-on-surface: hsl(var(--md-h) 22% 95%);
+  --md-inverse-primary: hsl(var(--md-h) 82% 36%);
   --md-accent: hsl(var(--md-h) 85% 40%);
   --md-accent-container: hsl(var(--md-h) 88% 90%);
 
@@ -251,6 +262,10 @@
     /* #325 组件级基线（浅）与上一块逐字一致（prefers-scheme 跟随块同键） */
     --md-switch-unselected-handle: #74777f;
     --md-outline-variant: hsl(var(--md-h) 18% 82%);
+    /* 反色组（M3 反转面角色）：浅色 IS=N20 / IOS=N95，与上一块逐字一致（prefers-scheme 跟随块同键）。 */
+    --md-inverse-surface: hsl(var(--md-h) 22% 20%);
+    --md-inverse-on-surface: hsl(var(--md-h) 22% 95%);
+    --md-inverse-primary: hsl(var(--md-h) 82% 36%);
     --md-accent: hsl(var(--md-h) 85% 40%);
     --md-accent-container: hsl(var(--md-h) 88% 90%);
 

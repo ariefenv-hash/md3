@@ -22,6 +22,7 @@ export const CURATED_KINDS = {
   __pkgInstallerAPI: 'sdk-facade',
   __m3eMini: 'sdk-facade',
   __m3ePull: 'sdk-facade',
+  __mdToast: 'sdk-facade', // #268 组件统一化 Toast/Snackbar 单源（apps/_shared/md3-toast.js）
   __chatbotCore: 'sdk-facade',
   __messagesRichCore: 'sdk-facade',
   // #281 错误捕获层：刻意契约的只读消费 API 门面（本地错误面板/驾驶舱/简报消费方

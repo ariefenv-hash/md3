@@ -1,5 +1,5 @@
 // ==================== lock-screen.js — A17 Keyguard 锁屏（Blueprint 区段模型） ====================
-// v11.60 重构：DOM 按 DefaultKeyguardBlueprint.kt 区段模型分区（时钟左上锚/日期带/指示带/
+// v11.61 重构：DOM 按 DefaultKeyguardBlueprint.kt 区段模型分区（时钟左上锚/日期带/指示带/
 // 快捷件/设备入口；区段注册序与几何常量逐字见 js/aosp/keyguard-blueprint.js）。
 // 既有能力链保留：上滑解锁拖拽跟手 + RK4 弹簧（提交/回弹共用同一弹簧，中途反转无缝）、
 // 锁屏通知（复用通知中心数据）、PIN bouncer、一言、壁纸层复用桌面壁纸。
@@ -24,7 +24,7 @@ import { mountLockQuote, refreshLockQuoteDay } from './lock-quotes.js'; // v8.37
 import { FontVariationUtils } from './aosp/font-variation-utils.js'; // v9.26 #186：可变字体四轴管线（FontVariationUtils.kt 逐字移植）
 import { ClockSize, ClockSizeSetting, resolveDisplayedClockSize, applyDoubleLineGate, switchToClock } from './aosp/clock-size.js'; // v9.27 #186 二期：ClockSize 双档 + DYNAMIC 策略（ClockSize.kt/KeyguardClockSwitch.java 逐字同构）
 import { FontInterpolator, makeFontRecord, axesToCssString } from './aosp/font-interpolator.js'; // v9.36 #145：可变字体轴插值引擎（FontInterpolator.kt 230 行逐字移植）
-import { loadClockAxes, CLOCK_AXES_CHANGED_EVENT, axesFromStorageEvent, axesToCssString as axesStoreToCssString } from './aosp/clock-axes.js'; // v11.60 #330：五轴自由调节 store（ROND/opsz/slnt/wdth/wght；与 clock-font-v1 分键三域分离）
+import { loadClockAxes, CLOCK_AXES_CHANGED_EVENT, axesFromStorageEvent, axesToCssString as axesStoreToCssString } from './aosp/clock-axes.js'; // v11.61 #330：五轴自由调节 store（ROND/opsz/slnt/wdth/wght；与 clock-font-v1 分键三域分离）
 import { MAX_NOTIF_ICONS_ON_LOCKSCREEN } from './aosp/heads-up-timing.js'; // v9.94 #197：max_notif_icons_on_lockscreen=3
 import { lockscreenGate, needsRedaction, redactedView, readLockMode, REDACTED_CARD_CLASS } from './aosp/notification-redaction.js'; // v11.50 #206：锁屏脱敏判定链（3×3 矩阵 + publicVersion 回退 + 设置三态同源直读）
 import { playSfx } from './sound-haptics.js'; // v9.94 #36：解锁/上锁音（AOSP Unlock/Lock.ogg 原厂采样）
@@ -37,7 +37,7 @@ import { watchfaceGenStore } from './aosp/watchface-generator.js';
 // v11.50 #210：PIN bouncer（#185 消费面——aosp 纯叶子零环静态导入，app-usage 同款）；
 // verifyPassword 复用 #185 核加盐哈希校验（PBKDF2-SHA256，禁裸 MD5 纪律承袭）
 import { lockPinStore, installLockPinBridge, PIN_MIN_LENGTH, FAILED_ATTEMPTS_BEFORE_TIMEOUT } from './aosp/lock-pin.js';
-// v11.60：A17 Keyguard blueprint（DefaultKeyguardBlueprint.kt 区段序 + dimens 几何逐值；
+// v11.61：A17 Keyguard blueprint（DefaultKeyguardBlueprint.kt 区段序 + dimens 几何逐值；
 // KeyguardSection 契约同构，applyConstraints → CSS 变量）
 import { applyDefaultBlueprintConstraints } from './aosp/keyguard-blueprint.js';
 import { applyClickableSemantics, bindKeyboardClick } from './keyboard-activate.js'; // v10.50 #241 键盘可达接线
@@ -123,12 +123,12 @@ function ensureRobotoFlexFont() {
 // 同构正解：isUpdated 状态属视图，单实例消费双容器会因「同值重入零变化」令第二容器
 // 永远拿不到注入（R50 实测复现：小钟拿到 wght 300，大钟空串跳过）。实例级行为不变：
 // 首调注入、重入零变化返回空串不重写 style（防抖语义保留）。
-let clockVariationInstances = new WeakMap(); // let（v11.60：轴变更时整体换新实例族——WeakMap 无 clear，替换引用等效清空防抖态）
-// v11.60 #330：LOCK_CLOCK_VARIATION 从硬编码降级为「store 缺载回退基线」——
+let clockVariationInstances = new WeakMap(); // let（v11.61：轴变更时整体换新实例族——WeakMap 无 clear，替换引用等效清空防抖态）
+// v11.61 #330：LOCK_CLOCK_VARIATION 从硬编码降级为「store 缺载回退基线」——
 // 五轴真源迁移 clock-axes.js（CLOCK_AXES_KEY 单一真源，设置页可调、跨页同步）；
 // 原常量值（weight300/width100/opsz96）保留为 CLOCK_AXES_DEFAULT 缺省语义。
 const LOCK_CLOCK_VARIATION = { weight: 300, width: 100, opticalSize: 96 };
-/** v11.60：store 五轴 → FontVariationUtils 管线入参 + slnt 消费端直写。
+/** v11.61：store 五轴 → FontVariationUtils 管线入参 + slnt 消费端直写。
  *  slnt 不在 FontVariationUtils.kt 原版四轴（kt L5-8 只有 wght/wdth/opsz/ROND）——
  *  逐字移植域不扩轴，slnt 由本消费层拼串（md3 映射裁决，诚实标注非源码口径） */
 function lockClockAxesParams() {
@@ -142,7 +142,7 @@ function applyClockVariation() {
   if (!lockEl) return;
   // v9.27 #186 二期：四轴管线同值双容器消费（小/大钟同链路；AOSP 按钟面配置各带
   // variation，md3 单管线同值映射，逐钟面差异化轴值属 ClockController 配置域）
-  // v11.60 #330：轴值改读五轴 store（设置页实时同步；WeakMap 防抖语义保留）
+  // v11.61 #330：轴值改读五轴 store（设置页实时同步；WeakMap 防抖语义保留）
   const { params, slnt } = lockClockAxesParams();
   const timeEls = lockEl.querySelectorAll('.lock-clock, .lock-clock-large');
   timeEls.forEach((timeEl) => {
@@ -174,7 +174,7 @@ function applyClockVariation() {
 //     裁决——同 v8.96 三阈值「工程调优自定值」口径
 //   - wdth/opsz 两轴全程恒定（100/96）：fold 语义只动 wght（#145 正文可见效果
 //     「字重连续变细/变粗」），且两轴基线值有 v9.26 锚（LOCK_CLOCK_VARIATION）
-// v11.60 #330：fold 基线从模块级常量改为「按五轴 store 动态构造」——用户调轴后
+// v11.61 #330：fold 基线从模块级常量改为「按五轴 store 动态构造」——用户调轴后
 // fold 起点/终点跟随（终点 wght 100 下界裁决保留，其余四轴起点=终点随 store 恒定插值）。
 // 事件时 refreshFoldAxes() 重建（热路径零每次构造开销，60fps lerp 读缓存记录）。
 function buildFoldAxesRecords() {
@@ -188,7 +188,7 @@ function buildFoldAxesRecords() {
   const end = start.map((a) => (a.tag === 'wght' ? { tag: 'wght', styleValue: 100 } : { ...a }));
   return { start: makeFontRecord(start), end: makeFontRecord(end) };
 }
-let FOLD_AXES = buildFoldAxesRecords(); // { start, end }（v11.60 替代原 FOLD_START_AXES/FOLD_END_AXES 硬编码）
+let FOLD_AXES = buildFoldAxesRecords(); // { start, end }（v11.61 替代原 FOLD_START_AXES/FOLD_END_AXES 硬编码）
 function refreshFoldAxes() { FOLD_AXES = buildFoldAxesRecords(); }
 const clockFontInterpolator = new FontInterpolator(); // FontInterpolator.kt L90（默认 FontCacheImpl 两级 LRU：interp 10 条 + varFont 10 条）
 let foldApplied = false; // fold 运行时覆盖态标志：p→0 时恢复注入基线（显式写回非清空——大钟 CSS 无静态 font-variation-settings，清空会回落 Roboto Flex 默认 wght 400 变粗 bug）
@@ -201,7 +201,7 @@ function applyClockFold(foldFraction) {
   if (p <= 0) {
     if (foldApplied) {
       foldApplied = false;
-      const base = axesToCssString(FOLD_AXES.start.axes); // 恢复注入基线（五轴 store 当前值，v11.60 动态）
+      const base = axesToCssString(FOLD_AXES.start.axes); // 恢复注入基线（五轴 store 当前值，v11.61 动态）
       lockEl.querySelectorAll('.lock-clock, .lock-clock-large').forEach((el) => {
         el.style.fontVariationSettings = base;
       });
@@ -209,7 +209,7 @@ function applyClockFold(foldFraction) {
     return;
   }
   foldApplied = true;
-  const rec = clockFontInterpolator.lerp(FOLD_AXES.start, FOLD_AXES.end, p); // FontInterpolator.kt L92 逐字：帧量化缓存 + wght 连续插值（基线随 store，v11.60）
+  const rec = clockFontInterpolator.lerp(FOLD_AXES.start, FOLD_AXES.end, p); // FontInterpolator.kt L92 逐字：帧量化缓存 + wght 连续插值（基线随 store，v11.61）
   const css = axesToCssString(rec.axes);
   // 两钟都 fold（animateFoldToAod L477-478 两钟都调；隐藏容器写入无害）
   lockEl.querySelectorAll('.lock-clock, .lock-clock-large').forEach((el) => {
@@ -358,7 +358,7 @@ document.addEventListener(FACE_CHANGED_EVENT, (e) => {
 document.addEventListener(CLOCK_FONT_CHANGED_EVENT, () => {
   if (lockEl && isLocked) applyLockClockFont();
 });
-// v11.60 #330：五轴变更跟随——WeakMap 实例清空（isUpdated 同值防抖会吞掉事件后的
+// v11.61 #330：五轴变更跟随——WeakMap 实例清空（isUpdated 同值防抖会吞掉事件后的
 // 重注入，必须重建实例强制全量重写）+ fold 基线重建 + 锁屏可见时立即重渲基线
 document.addEventListener(CLOCK_AXES_CHANGED_EVENT, () => {
   clockVariationInstances = new WeakMap(); // 替换实例族 = 防抖态清空（WeakMap 无 clear API）
@@ -502,7 +502,7 @@ function ensureLockDOM() {
   lockEl.innerHTML = `
     <div class="lock-wallpaper"></div>
     <div class="lock-dim"></div>
-    <!-- v11.60 A17 Keyguard 重构（全局基准铁律 android-17.0.0_r1）：DOM 按
+    <!-- v11.61 A17 Keyguard 重构（全局基准铁律 android-17.0.0_r1）：DOM 按
          DefaultKeyguardBlueprint.kt L80-98 区段模型分区（注册序 = aosp/keyguard-blueprint.js
          KEYGUARD_SECTIONS；Optional/AOD/读屏专责区段 web 车道不适用如实不建）。
          结构对照：ClockSection 左上锚（keyguard_clock_top_margin 18dp）+ SmartspaceSection
@@ -574,7 +574,7 @@ function ensureLockDOM() {
 
   document.body.appendChild(lockEl);
 
-  // v11.60：Blueprint 约束落位（ConstraintSet.apply → CSS 变量；区段占位缺位如实记账）
+  // v11.61：Blueprint 约束落位（ConstraintSet.apply → CSS 变量；区段占位缺位如实记账）
   applyDefaultBlueprintConstraints(lockEl.querySelector('.kg-root'));
 
   ensureRobotoFlexFont(); // v9.26 #190：Roboto Flex 注入+预热（锁屏唯一消费者）
@@ -848,7 +848,7 @@ function beginUnlockRippleSequence(fromDy) {
   const h = window.innerHeight || 820;
   teardownUnlockRipple(); // v11.50 #19：先清旧场再起波（防前次残留层/退场态混入本次时序）
   const origin = resolveRippleOrigin(gestureDownPt.x != null ? gestureDownPt : null, w, h);
-  // v11.60：A17 区段化后内容块 = 时钟/日期带/通知栈（旧悬空包装层退役，
+  // v11.61：A17 区段化后内容块 = 时钟/日期带/通知栈（旧悬空包装层退役，
   // retire 波面 = surface-behind 编排的内容退场目标）
   const blocks = [
     lockEl && lockEl.querySelector('.kg-clock'),

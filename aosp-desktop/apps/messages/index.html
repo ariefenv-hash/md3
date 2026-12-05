@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head><script src="../freeze-shim.js"></script>
+<script src="../_shared/md3-toast.js"></script> <!-- #268 组件统一化：Toast/Snackbar 单源（M3 inverse-surface 语义；修复原 copy-toast 白底硬编码深浅色翻车） -->
 <script src="../_shared/a11y.js"></script> <!-- #241：键盘可达性自动增强（div onclick → tabindex/role/Enter/Space 三层收敛） -->
 <script src="../_shared/dialog-a11y.js"></script> <!-- #241 建议2：弹层三件套（Esc 可关+焦点陷阱+焦点恢复，长尾余量1批次接线） -->
 <script src="../_shared/sanitize.js"></script> <!-- #240：__mdEscape 单一转义真源 -->
@@ -15,7 +16,7 @@
        时才注入（js/lazy-script-gate.js 状态机接线）；并已移出 SW 预缓存清单（vite.config.js PRECACHE_EXCLUDE），
        SW 安装期不再全量预下载；运行时由 fetch handler cacheFirst 回源回填，二次进入命中缓存 -->
   <script src="../../js/lazy-script-gate.js"></script>
-  <script src="m3e-mini.js"></script>
+  <script src="../_shared/m3e-mini.js"></script> <!-- #268 组件统一化：本地副本退役，单源 _shared（同内容副本组收敛路线 a，#269 处置②落定） -->
   <!-- v8.56（issue #63）：本地 bot 联系人拟人对话 —— 纯函数核（规则引擎/单槽调度/回执/分组），页面只接线 -->
   <script src="../../js/chatbot-core.js"></script>
   <!-- v11.50（issue #214）：联机房间富媒体 A 层纯函数核 —— 正在输入/已读回执/引用回复/入站规范化，页面只接线 -->
@@ -160,11 +161,8 @@
                            padding:10px 0 12px; user-select:all; cursor:pointer; }
     .room-hash-copy { cursor:pointer; border-bottom:1px dotted transparent; transition: color .15s, border-color .15s; }
     .room-hash-copy:hover { color: var(--md-primary); border-bottom-color: var(--md-primary); }
-    .copy-toast { position:fixed; left:50%; bottom:86px; transform:translateX(-50%) translateY(14px);
-                  background: var(--md-on-surface, #1c1b1f); color: var(--md-surface, #fff);
-                  padding:9px 18px; border-radius:999px; font-size:12.5px; z-index:1300;
-                  opacity:0; transition:opacity .22s, transform .22s; pointer-events:none; max-width:82%; }
-    .copy-toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
+    /* #268 组件统一化：copy-toast 样式单源迁移 _shared/md3-toast.js —— 原实现
+       background 硬编码白底（深色主题下不可读），现 M3 inverse-surface 语义双态自适应。 */
     
     /* ==================== v8.56 本地联系人（issue #63：bot 拟人对话） ==================== */
     /* 打字指示器：M3 三点弹跳 + 对方正在输入… */
@@ -946,17 +944,10 @@
         resolve(fallbackCopy(text));
       });
     }
-    let toastEl = null, toastTimer = 0;
+    /* #268 组件统一化：薄适配委托 __mdToast 单源（局部函数签名保留，调用点零改动；
+       单实例不积压语义由共享模块承接） */
     function toastMsg(text) {
-      if (!toastEl) {
-        toastEl = document.createElement('div');
-        toastEl.className = 'copy-toast';
-        document.body.appendChild(toastEl);
-      }
-      toastEl.textContent = text;
-      toastEl.classList.add('show');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toastEl && toastEl.classList.remove('show'), 2000);
+      if (window.__mdToast) window.__mdToast.show(text);
     }
     async function copyRoomCode(hash) {
       if (!hash) return;

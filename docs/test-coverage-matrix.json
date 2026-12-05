@@ -34,7 +34,7 @@
       ],
       "coreRefFileCount": 3,
       "dirRefFiles": 12,
-      "idRefFiles": 31,
+      "idRefFiles": 32,
       "tier": "core-full"
     },
     {
@@ -163,7 +163,7 @@
       ],
       "coreRefFileCount": 2,
       "dirRefFiles": 5,
-      "idRefFiles": 18,
+      "idRefFiles": 19,
       "tier": "core-full"
     },
     {
@@ -181,8 +181,8 @@
         "cameraCore"
       ],
       "coreRefFileCount": 3,
-      "dirRefFiles": 8,
-      "idRefFiles": 34,
+      "dirRefFiles": 9,
+      "idRefFiles": 35,
       "tier": "core-full"
     },
     {
@@ -215,8 +215,8 @@
         "notesCore"
       ],
       "coreRefFileCount": 1,
-      "dirRefFiles": 7,
-      "idRefFiles": 32,
+      "dirRefFiles": 8,
+      "idRefFiles": 33,
       "tier": "core-full"
     },
     {
@@ -318,7 +318,7 @@
       ],
       "coreRefFileCount": 1,
       "dirRefFiles": 2,
-      "idRefFiles": 15,
+      "idRefFiles": 16,
       "tier": "core-full"
     },
     {
@@ -394,7 +394,7 @@
       ],
       "coreRefFileCount": 1,
       "dirRefFiles": 4,
-      "idRefFiles": 21,
+      "idRefFiles": 22,
       "tier": "core-full"
     },
     {
@@ -413,7 +413,7 @@
       ],
       "coreRefFileCount": 1,
       "dirRefFiles": 4,
-      "idRefFiles": 31,
+      "idRefFiles": 32,
       "tier": "core-full"
     },
     {
@@ -446,8 +446,8 @@
         "contactsCore"
       ],
       "coreRefFileCount": 1,
-      "dirRefFiles": 5,
-      "idRefFiles": 16,
+      "dirRefFiles": 6,
+      "idRefFiles": 17,
       "tier": "core-full"
     },
     {
@@ -480,8 +480,8 @@
         "translateCore"
       ],
       "coreRefFileCount": 2,
-      "dirRefFiles": 12,
-      "idRefFiles": 67,
+      "dirRefFiles": 11,
+      "idRefFiles": 66,
       "tier": "core-full"
     },
     {
@@ -534,7 +534,7 @@
       ],
       "coreRefFileCount": 2,
       "dirRefFiles": 0,
-      "idRefFiles": 51,
+      "idRefFiles": 50,
       "tier": "core-full"
     },
     {
@@ -667,7 +667,7 @@
       ],
       "coreRefFileCount": 1,
       "dirRefFiles": 4,
-      "idRefFiles": 17,
+      "idRefFiles": 18,
       "tier": "core-full"
     },
     {
@@ -704,8 +704,8 @@
         "pingCore"
       ],
       "coreRefFileCount": 2,
-      "dirRefFiles": 3,
-      "idRefFiles": 46,
+      "dirRefFiles": 4,
+      "idRefFiles": 48,
       "tier": "core-full"
     },
     {
@@ -799,8 +799,8 @@
         "radioCore"
       ],
       "coreRefFileCount": 1,
-      "dirRefFiles": 3,
-      "idRefFiles": 27,
+      "dirRefFiles": 4,
+      "idRefFiles": 28,
       "tier": "core-full"
     },
     {
@@ -818,8 +818,8 @@
         "drivingCore"
       ],
       "coreRefFileCount": 1,
-      "dirRefFiles": 3,
-      "idRefFiles": 23,
+      "dirRefFiles": 4,
+      "idRefFiles": 24,
       "tier": "core-full"
     },
     {
@@ -838,7 +838,7 @@
       ],
       "coreRefFileCount": 1,
       "dirRefFiles": 3,
-      "idRefFiles": 23,
+      "idRefFiles": 24,
       "tier": "core-full"
     },
     {
@@ -879,8 +879,8 @@
         "wordCore"
       ],
       "coreRefFileCount": 4,
-      "dirRefFiles": 5,
-      "idRefFiles": 30,
+      "dirRefFiles": 6,
+      "idRefFiles": 31,
       "tier": "core-full"
     },
     {
@@ -899,7 +899,7 @@
       ],
       "coreRefFileCount": 3,
       "dirRefFiles": 4,
-      "idRefFiles": 23,
+      "idRefFiles": 24,
       "tier": "core-full"
     },
     {
@@ -955,8 +955,8 @@
         "chessCore"
       ],
       "coreRefFileCount": 3,
-      "dirRefFiles": 6,
-      "idRefFiles": 32,
+      "dirRefFiles": 7,
+      "idRefFiles": 35,
       "tier": "core-full"
     },
     {

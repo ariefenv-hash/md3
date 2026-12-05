@@ -91,7 +91,7 @@ describe('#283 批次5 D 档 5 键收编（直读形态常数化）', () => {
     expect(tb).toContain("toContain('localStorage.setItem(HISTORY_KEY'");
   });
 
-  it('生成器分档：139 = aosp-desktop 94 / settings 6 / android17 1 / bare 38（v11.60 #330 clock-axes-v1 收编后快照演进；史：bare 不降系设计使然：五旧键字面仅存回落引用）', () => {
+  it('生成器分档：139 = aosp-desktop 94 / settings 6 / android17 1 / bare 38（v11.61 #330 clock-axes-v1 收编后快照演进；史：bare 不降系设计使然：五旧键字面仅存回落引用）', () => {
     const j = JSON.parse(read('docs/audits/storage-keys-registry.json'));
     expect(j.totals).toMatchObject({ all: 139, 'aosp-desktop': 94, settings: 6, android17: 1, bare: 38 });
     const names = j.groups['aosp-desktop'].map((x) => x.name);

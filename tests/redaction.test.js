@@ -247,7 +247,7 @@ describe('v11.50 #206 回归锚（既有通路零触碰）', () => {
 });
 
 describe('v11.50 #206 版本锚', () => {
-  it('pkg 11.60.0', () => {
-    expect(PKG.version).toBe('11.60.0');
+  it('pkg 11.61.0', () => {
+    expect(PKG.version).toBe('11.61.0');
   });
 });

@@ -26,7 +26,7 @@ const src = (p) => readFileSync(join(ROOT, p), 'utf-8');
  */
 describe('v8.18 · #44 cookie4 镜像参数修正（四芒星尖角过重）', () => {
   const m3eJs = src('aosp-desktop/js/m3e.js');
-  const miniJs = src('aosp-desktop/apps/translate/m3e-mini.js');
+  const miniJs = src('aosp-desktop/apps/_shared/m3e-mini.js');
 
   const valleyMaxR = (shape) => {
     let m = 0;
@@ -47,15 +47,13 @@ describe('v8.18 · #44 cookie4 镜像参数修正（四芒星尖角过重）', (
     return m;
   };
 
-  test('源码锚定：cookie4 doRepeat 第 5 参 false（宿主 + 三份 mini 副本），官方原值不动', () => {
+  test('源码锚定：cookie4 doRepeat 第 5 参 false（宿主 + mini 单源），官方原值不动', () => {
     expect(m3eJs).toContain('[pt(1.237, 1.236, 0.258), pt(0.500, 0.918, 0.233)], 4, 0.5, 0.5, false)));');
     // 防过修：官方明确 mirroring=true 的两形（pentagon/pill）保留
     expect(m3eJs).toContain('[pt(0.500, -0.009, 0.172), pt(1.030, 0.365, 0.164), pt(0.828, 0.970, 0.169)], 1, 0.5, 0.5, true)));');
     expect(m3eJs).toContain('[pt(0.961, 0.039, 0.426), pt(1.001, 0.428), pt(1.000, 0.609, 1.0)], 2, 0.5, 0.5, true)));');
-    // 三份 mini 副本同修（v777 字节一致约束）
-    for (const p of ['apps/_shared/m3e-mini.js', 'apps/messages/m3e-mini.js', 'apps/translate/m3e-mini.js']) {
-      expect(src(`aosp-desktop/${p}`)).toContain('4, 0.5, 0.5, false)));');
-    }
+    // #268 组件统一化：副本退役改 _shared 单源（原「三份同修」字节一致约束随单源化自然满足）
+    expect(src('aosp-desktop/apps/_shared/m3e-mini.js')).toContain('4, 0.5, 0.5, false)));');
   });
 
   test('行为级·谷部圆角恢复：谷向（±3°）轮廓最大半径 ≈ 0.440（reflex 凸起），阈值 > 0.38', async () => {

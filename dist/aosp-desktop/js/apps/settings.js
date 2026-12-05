@@ -1417,7 +1417,7 @@ import{ICONS as i}from"../icons.js";import{getAppIconSVG as k}from"../app-icons.
         <div class="md3-card md3-card-elevated" style="margin:4px 0 16px;padding:16px;">
           <div style="font-size:15px;font-weight:600;color:var(--md-on-surface);margin-bottom:6px;">\u5E94\u7528\u5F00 / \u5173\u52A8\u753B\u66F2\u7EBF</div>
           <div style="font-size:13px;color:var(--md-on-surface-variant);line-height:1.6;">
-            \u9009\u62E9\u5E94\u7528\u4ECE\u56FE\u6807\u5C55\u5F00 / \u6536\u56DE\u65F6\u7684\u5F39\u7C27\u624B\u611F\uFF08旧版拟物 \u6DB2\u6001\u73BB\u7483 \xB7 macOS \u5438\u5165\u878D\u5408\u98CE\u683C\uFF09\u3002
+            \u9009\u62E9\u5E94\u7528\u4ECE\u56FE\u6807\u5C55\u5F00 / \u6536\u56DE\u65F6\u7684\u5F39\u7C27\u624B\u611F\uFF08\u65E7\u7248\u62DF\u7269 \u6DB2\u6001\u73BB\u7483 \xB7 macOS \u5438\u5165\u878D\u5408\u98CE\u683C\uFF09\u3002
             \u5207\u6362\u5373\u65F6\u751F\u6548\uFF1A\u6B63\u5728\u64AD\u653E\u7684\u52A8\u753B\u4F1A\u65E0\u7F1D\u6362\u66F2\u7EBF\uFF0C\u4E0D\u4F1A\u8DF3\u53D8\uFF1B\u9009\u62E9\u4F1A\u88AB\u8BB0\u4F4F\u3002
           </div>
         </div>
@@ -1458,7 +1458,7 @@ import{ICONS as i}from"../icons.js";import{getAppIconSVG as k}from"../app-icons.
             var UNLOCK_STYLES = [
               {
                 id: 'rows',
-                name: 'AOSP \u6574\u6392\u98DE\u5165',
+                name: '\u6574\u6392\u98DE\u5165',
                 desc: '\u590D\u523B SpringBoard IconFlyIn\uFF1A\u56FE\u6807\u81EA\u5C4F\u5E55\u5E95\u7F18\u8D77\u98DE\uFF0C\u5E95\u6392\u5148\u884C\u3001\u9010\u6392\u5411\u4E0A\u7EED\u63A5\uFF0C\u53D7\u63A7\u8FC7\u51B2\u540E\u81EA\u7136\u843D\u4F4D'
               },
               {
@@ -1540,7 +1540,7 @@ import{ICONS as i}from"../icons.js";import{getAppIconSVG as k}from"../app-icons.
               } else {
                 try { localStorage.setItem('aosp-desktop:unlock-anim-style', styleId); } catch (e) {}
               }
-              var styleName = styleId === 'android' ? 'Android \u6D9F\u6F2A\u6269\u6563' : 'AOSP \u6574\u6392\u98DE\u5165';
+              var styleName = styleId === 'android' ? 'Android \u6D9F\u6F2A\u6269\u6563' : '\u6574\u6392\u98DE\u5165';
               if (window.showSystemToast) window.showSystemToast('\u89E3\u9501\u52A8\u6548\u5DF2\u5207\u6362\uFF1A' + styleName);
               render(); // render \u5185\u4F1A\u91CD\u64AD\u65B0\u9009\u4E2D\u5361\u7684\u5FAE\u7F29\u9884\u6F14
             }

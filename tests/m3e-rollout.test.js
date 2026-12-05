@@ -26,7 +26,7 @@ const installerCss = src('aosp-desktop/css/installer-app.css');
 const recorderJs = src('aosp-desktop/js/apps/recorder.js');
 const mailJs = src('aosp-desktop/js/apps/mail.js');
 const m3eJs = src('aosp-desktop/js/m3e.js');
-const miniJs = src('aosp-desktop/apps/translate/m3e-mini.js');
+const miniJs = src('aosp-desktop/apps/_shared/m3e-mini.js');
 const translateHtml = src('aosp-desktop/apps/translate/index.html');
 const swJs = src('sw.js');
 
@@ -85,8 +85,8 @@ describe('v7.73 · A LoadingIndicator 铺进 4 个等待场景', () => {
   });
 
   test('A3b translate index.html：SVG spinner 退役，mini 引擎接线（挂/卸）', () => {
-    // 头部引入
-    expect(translateHtml).toContain('<script src="m3e-mini.js"></script>');
+    // 头部引入（#268 组件统一化：本地副本退役改 _shared 单源）
+    expect(translateHtml).toContain('<script src="../_shared/m3e-mini.js"></script>');
     // 旧 SVG spinner 结构退役
     expect(translateHtml).not.toContain('<svg class="status-spinner"');
     expect(translateHtml).not.toContain('tr-spin');

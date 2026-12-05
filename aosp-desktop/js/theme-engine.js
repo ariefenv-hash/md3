@@ -18,7 +18,7 @@ import { pushSubPage } from './page-stack.js';
 // 写路径走 window.__lockClockFaces 钩子零 import 解耦——theme-engine↔lock-screen
 // 已有 video-wallpaper 运行时环，新增静态边有环化风险，事件总线同 v9.77 惯例）
 import { CLOCK_FACES, CLOCK_FONT_SOURCES, LOCK_CLOCK_FACE_KEY, CLOCK_FONT_KEY, buildFaceHTML } from './aosp/clock-faces.js';
-import { CLOCK_AXIS_RANGES, CLOCK_AXIS_ORDER, CLOCK_AXES_DEFAULT, CLOCK_AXES_PRESETS, loadClockAxes, saveClockAxes, axesToCssString, CLOCK_AXES_CHANGED_EVENT, axesFromStorageEvent } from './aosp/clock-axes.js'; // v11.60 #330：五轴自由调节面板（deskclock 9.3 真值预设档）
+import { CLOCK_AXIS_RANGES, CLOCK_AXIS_ORDER, CLOCK_AXES_DEFAULT, CLOCK_AXES_PRESETS, loadClockAxes, saveClockAxes, axesToCssString, CLOCK_AXES_CHANGED_EVENT, axesFromStorageEvent } from './aosp/clock-axes.js'; // v11.61 #330：五轴自由调节面板（deskclock 9.3 真值预设档）
 // v11.50 #101：AI 生成表盘面板（参数化生成核 + 逐维度锁定/重掷——纯叶子零环）
 import { watchfaceGenStore, GEN_DIMENSIONS, dimensionValueLabel } from './aosp/watchface-generator.js';
 import { ensureClockFontLoaded } from './clock-font-loader.js';
@@ -112,6 +112,12 @@ export function generateMD3CssTokens(hue, mode = 'dark') {
      * 注入 iframe 链与壳层 css（md3-theme.css/theme-mode.css）同键同值，四源单令牌。 */
     --md-switch-unselected-handle: #74777f;
     --md-outline-variant: hsl(${hue}, 18%, 82%);
+    /* 反色组（M3 反转面角色，Snackbar/Toast 语义）：浅色 IS=N20 / IOS=N95（m3.material.io
+     * styles/color/roles 基准谱 #313033/#F4EFF4 的中性 tone 映射，饱和度随浅色 on-surface 族）；
+     * IP = 主色 80（反转主色 = 暗色主色公式）。 */
+    --md-inverse-surface: hsl(${hue}, 22%, 20%);
+    --md-inverse-on-surface: hsl(${hue}, 22%, 95%);
+    --md-inverse-primary: hsl(${hue}, 82%, 36%);
     --md-accent: hsl(${hue}, 85%, 40%);
     --md-accent-container: hsl(${hue}, 88%, 90%);
   `;
@@ -144,6 +150,12 @@ export function generateMD3CssTokens(hue, mode = 'dark') {
     /* #325 开关未选中球组件级 AOSP 基线（暗）：SwitchTokens.UnselectedHandleColor 字面 #938F99。 */
     --md-switch-unselected-handle: #938f99;
     --md-outline-variant: hsl(${hue}, 12%, 24%);
+    /* 反色组（M3 反转面角色，Snackbar/Toast 语义）：暗色 IS=N90 / IOS=N20（m3.material.io
+     * styles/color/roles 基准谱 #E6E1E5/#313033 的中性 tone 映射，饱和度随暗色 on-surface 族）；
+     * IP = 主色 40（反转主色 = 浅色主色公式）。 */
+    --md-inverse-surface: hsl(${hue}, 10%, 90%);
+    --md-inverse-on-surface: hsl(${hue}, 10%, 20%);
+    --md-inverse-primary: hsl(${hue}, 78%, 38%);
     --md-accent: hsl(${hue}, 92%, 68%);
     --md-accent-container: hsl(${hue}, 85%, 20%);
   `;
@@ -1725,7 +1737,7 @@ export function initWallpaperPage(container) {
   }
 
 
-  // ==================== v11.60 #330：五轴自由调节面板（超越源码交付） ====================
+  // ==================== v11.61 #330：五轴自由调节面板（超越源码交付） ====================
   // deskclock 9.3 只对每级 typescale 预设一版轴参数（style-bag 72 条全录
   // docs/reference/deskclock-9.3/）——md3 超越点：五轴（ROND/opsz/slnt/wdth/wght）
   // 用户自由调节，锁屏大时钟 + 时钟应用主钟全局同步（clock-axes.js 单一真源）。

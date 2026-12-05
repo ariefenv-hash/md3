@@ -37,10 +37,10 @@ describe('v7.50 → ① 翻译应用加载态（v7.73 已演进为 M3E 七形指
     // 旧 SVG 动画载体退役（v7.50 的 tr-spin/tr-dash @keyframes 不再存在）
     expect(src).not.toContain('@keyframes tr-spin');
     expect(src).not.toContain('@keyframes tr-dash');
-    // 新引擎接线：经典脚本引入 + setStatus 挂/卸 + reduced-motion 降级在 m3e-mini.js 内实现
-    expect(src).toContain('<script src="m3e-mini.js"></script>');
+    // 新引擎接线：经典脚本引入（#268 副本退役改 _shared 单源） + setStatus 挂/卸 + reduced-motion 降级在 m3e-mini.js 内实现
+    expect(src).toContain('<script src="../_shared/m3e-mini.js"></script>');
     expect(src).toContain('window.__m3eMini.mount(slot, { size: 14 })');
-    expect(read('aosp-desktop/apps/translate/m3e-mini.js')).toContain('prefers-reduced-motion: reduce');
+    expect(read('aosp-desktop/apps/_shared/m3e-mini.js')).toContain('prefers-reduced-motion: reduce');
   });
 });
 

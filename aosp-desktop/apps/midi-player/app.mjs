@@ -223,10 +223,12 @@ import '../_shared/vendor/midi-player-bundle.mjs';
     // ---------- 导入 sheet（#55 取消路径纪律） ----------
     function openSheet() {
         mask.classList.add('show');
+        if (window.__mdDialogA11y) window.__mdDialogA11y.open(mask, { onClose: closeSheet }); // #268 弹层三件套补线
         refreshVfsList();
     }
     function closeSheet() {
         mask.classList.remove('show');
+        if (window.__mdDialogA11y) window.__mdDialogA11y.close(mask); // #268 幂等出栈（未簿记零副作用）
         fileInput.value = '';       // 复位：同文件二次选择仍触发 change
     }
     importBtn.addEventListener('click', openSheet);

@@ -2,6 +2,7 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
+  <script src="../_shared/dialog-a11y.js"></script> <!-- #268 组件统一化·弹层三件套补线：升变 sheet Esc 可关+焦点陷阱+焦点恢复+PB 返回门闸 -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>国际象棋 Chess - 完整规则 · AI 对手 · 棋谱</title>
   <link rel="stylesheet" href="../_shared/md3-tokens.css">
@@ -363,12 +364,15 @@
           row.appendChild(b);
         });
         mask.hidden = false;
+        // #268 弹层三件套补线：簿记 open（Esc/PB 返回消费顶层时回呼 closePromoSheet）
+        if (window.__mdDialogA11y) window.__mdDialogA11y.open(mask, { onClose: closePromoSheet });
         var first = row.querySelector('button');
         if (first) first.focus();
       }
       function closePromoSheet() {
         var mask = document.getElementById('chPromo');
         if (mask) mask.hidden = true;
+        if (window.__mdDialogA11y) window.__mdDialogA11y.close(mask); // 幂等出栈（未簿记零副作用）
         pendingPromo = null;
       }
 

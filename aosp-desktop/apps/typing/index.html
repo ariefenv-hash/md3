@@ -2,6 +2,7 @@
 <html lang="zh-CN">
 <head><script src="../freeze-shim.js"></script>
 <script src="../_shared/sanitize.js"></script> <!-- #240：__mdEscape 单一转义真源 -->
+<script src="../_shared/dialog-a11y.js"></script> <!-- #268 组件统一化·弹层三件套补线：成绩 sheet Esc 可关+焦点陷阱+焦点恢复+PB 返回门闸 -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>打字练习 · 键指如飞</title>
@@ -329,7 +330,11 @@
     $('chipBest').textContent = '最佳 ' + (b ? b.wpm + ' wpm' : '--');
   }
 
-  // ---------- 会话控制 ----------
+  // ---------- 会话控制 ---------- #268 弹层三件套补线：面板开合簿记（Esc/PB 返回消费顶层时回呼 hidePanel）
+  function hidePanel() {
+    $('panel').classList.remove('show');
+    if (window.__mdDialogA11y) window.__mdDialogA11y.close($('panel')); // 幂等出栈（未簿记零副作用）
+  }
   function startSession(keepTyped) {
     target = buildTarget();
     if (!target) { target = core.SENTENCES[0]; }
@@ -337,7 +342,7 @@
     startedAt = 0;
     last = null;
     if (timer) { clearInterval(timer); timer = null; }
-    $('panel').classList.remove('show');
+    hidePanel();
     render();
   }
   function finish() {
@@ -356,6 +361,7 @@
     $('grade').textContent = g;
     $('newBest').style.display = isRec ? 'block' : 'none';
     $('panel').classList.add('show');
+    if (window.__mdDialogA11y) window.__mdDialogA11y.open($('panel'), { onClose: hidePanel }); // #268 弹层三件套补线
     render();
   }
 
@@ -413,7 +419,7 @@
     startSession();
     inp.focus();
   });
-  $('closeBtn').addEventListener('click', function () { $('panel').classList.remove('show'); });
+  $('closeBtn').addEventListener('click', hidePanel);
   $('chipReset').addEventListener('click', function () {
     try { localStorage.removeItem(BEST_KEY); } catch (e) {}
     renderBest();

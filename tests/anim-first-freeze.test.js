@@ -1,4 +1,4 @@
-// ==================== anim-first-freeze.test.js — v11.60 P1 动画先行 + P2 动画期浮层降级 ====================
+// ==================== anim-first-freeze.test.js — v11.61 P1 动画先行 + P2 动画期浮层降级 ====================
 // P1（设置首开「先卡一下」根治）：openApp 首开 native 巨石的实例构建延后两跳 rAF，
 //   巨石模板 innerHTML 解析 + 内联脚本激活移出动画首帧关键路径；延迟期 cold 曲线
 //   启动屏掩护、构建完成后 render() 逐帧探针自动翻 warm；快速切换/秒关路径
@@ -13,7 +13,7 @@ import { join } from 'node:path';
 const ROOT = process.cwd();
 const read = (p) => readFileSync(join(ROOT, p), 'utf-8');
 
-describe('v11.60 P1 动画先行：首开构建延后（app-window × page-stack）', () => {
+describe('v11.61 P1 动画先行：首开构建延后（app-window × page-stack）', () => {
   const PAGE_STACK = () => read('aosp-desktop/js/page-stack.js');
   const WINDOW = () => read('aosp-desktop/js/app-window.js');
 
@@ -66,7 +66,7 @@ describe('v11.60 P1 动画先行：首开构建延后（app-window × page-stack
   });
 });
 
-describe('v11.60 P2 动画期浮层降级：挂类与 CSS 规则', () => {
+describe('v11.61 P2 动画期浮层降级：挂类与 CSS 规则', () => {
   const BG = () => read('aosp-desktop/js/bg-freeze.js');
   const CSS = () => read('aosp-desktop/css/app-window.css');
 

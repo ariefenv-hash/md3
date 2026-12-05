@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN" data-theme-mode="dark">
 <head><script src="../freeze-shim.js"></script>
+    <script src="../_shared/md3-toast.js"></script> <!-- #268 组件统一化：Toast/Snackbar 单源（M3 inverse-surface 语义） -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
     <title>ByteBeat · 公式即音乐</title>
@@ -88,12 +89,8 @@
         .bb-foot { display: flex; justify-content: space-between; gap: 8px; font-family: var(--bb-mono);
                    font-size: 10px; color: var(--bb-dim); }
         .bb-share { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--bb-accent); }
-        /* ---------- toast ---------- */
-        .bb-toast { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%) translateY(8px);
-                    background: var(--md-inverse-surface, #e6e1e5); color: var(--md-inverse-on-surface, #313033);
-                    font-size: 12px; border-radius: var(--md-r-full, 999px); padding: 8px 16px; opacity: 0; pointer-events: none;
-                    transition: opacity 160ms var(--md-easing-emphasized-accelerate, cubic-bezier(0.3,0,0.8,0.15)), transform 160ms var(--md-easing-spring-legacy, cubic-bezier(.34,1.56,.64,1)); }
-        .bb-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+        /* ---------- toast ---------- #268 组件统一化：样式单源迁移 _shared/md3-toast.js
+           （M3 inverse-surface 语义 + mtrl_snackbar 几何），本地 CSS 退役。 */
 
         /* ==================== v9.52 #181 五批：响应式与平板分栏 ====================
            手机态（默认 + ≤400px 紧凑）布局零变化；平板 ≥760px 双栏：
@@ -169,7 +166,6 @@
         <span id="bbShare" class="bb-share">分享码待生成</span>
         <span id="bbStatus" class="bb-status">就绪</span>
     </footer>
-    <div id="bbToast" class="bb-toast"></div>
 </div>
 <script>
 (function () {
@@ -199,7 +195,6 @@
     var countEl = document.getElementById('bbCount');
     var shareEl = document.getElementById('bbShare');
     var statusEl = document.getElementById('bbStatus');
-    var toastEl = document.getElementById('bbToast');
 
     // ---------- 状态与存储（损坏 JSON 静默降级） ----------
     var LS_STATE = 'bytebeat_state_v1';
@@ -363,14 +358,10 @@
         specCtx.globalAlpha = 1;
     }
 
-    // ---------- 状态栏 / toast ----------
+    // ---------- 状态栏 / toast ---------- #268 组件统一化：薄适配委托 __mdToast 单源（局部函数签名保留）
     function status(msg) { statusEl.textContent = msg; }
-    var toastTimer = null;
     function toast(msg) {
-        toastEl.textContent = msg;
-        toastEl.classList.add('show');
-        if (toastTimer) clearTimeout(toastTimer);
-        toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 1600);
+        if (window.__mdToast) window.__mdToast.show(msg);
     }
 
     // ---------- v9.52 #181 五批：SDK 通知与剪贴板（__system 优先，独立运行降级零炸） ----------

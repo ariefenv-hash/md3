@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN" data-theme-mode="dark">
 <head><script src="../freeze-shim.js"></script>
+    <script src="../_shared/md3-toast.js"></script> <!-- #268 组件统一化：Toast/Snackbar 单源（M3 inverse-surface 语义） -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
     <title>驾考题库</title>
@@ -169,12 +170,9 @@
                     background: color-mix(in srgb, var(--md-scrim) 23%, transparent); color: var(--dv-dim); font-size: 12px; text-align: center;
                     padding: 16px; line-height: 1.8; }
         .dv-empty.show { display: flex; }
-        .dv-toast { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%) translateY(8px);
-                    background: var(--dv-chip); color: var(--dv-chip-text); font-size: 12px; border-radius: var(--md-r-full);
-                    padding: 8px 16px; opacity: 0; pointer-events: none;
-                    transition: opacity var(--md-duration-short), transform var(--md-duration-short);
-                    max-width: 82%; text-align: center; }
-        .dv-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+        /* ---------- Toast ---------- #268 组件统一化：样式单源迁移 _shared/md3-toast.js
+           （M3 inverse-surface 语义 + mtrl_snackbar 几何），本地 CSS 退役；data-test 锚
+           由适配层经 opts.testId 运行时透传共享容器。 */
 
         /* ---------- ≥760px 平板真分栏（v11.50 #246）：grid-template-areas 零 HTML 改动 ——
            左栏导航/状态面（科目/模式/统计/模拟考栏/开考），右栏作答面（题卡/成绩/空态）。
@@ -273,8 +271,7 @@
     </div>
 
     <div class="dv-empty empty-state" id="dvEmpty" data-test="dv-empty"></div>
-
-    <div class="dv-toast" id="dvToast" data-test="dv-toast"></div>
+    <!-- #268 组件统一化：dv-toast 本地 DOM 退役——共享容器运行时挂 data-test（适配层 testId 透传） -->
 </div>
 <script>
 (function () {
@@ -290,7 +287,7 @@
 
     // ---------- DOM ----------
     var $ = function (id) { return document.getElementById(id); };
-    var badgeEl = $('dvBadge'), toastEl = $('dvToast');
+    var badgeEl = $('dvBadge');
     var subj1El = $('dvSubj1'), subj4El = $('dvSubj4');
     var modeEls = { seq: $('dvModeSeq'), random: $('dvModeRandom'), exam: $('dvModeExam'), wrong: $('dvModeWrong') };
     var wrongCountEl = $('dvWrongCount');
@@ -342,12 +339,10 @@
             localStorage.removeItem(core.EXAM_KEY);
         }
     }
-    var toastTimer = 0;
+    // ---------- toast ---------- #268 组件统一化：薄适配委托 __mdToast 单源（局部函数
+    //    签名保留，调用点零改动；data-test 锚经 opts.testId 运行时透传共享容器）
     function toast(text) {
-        toastEl.textContent = text;
-        toastEl.classList.add('show');
-        if (toastTimer) clearTimeout(toastTimer);
-        toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2200);
+        if (window.__mdToast) window.__mdToast.show(text, { testId: 'dv-toast' });
     }
 
     // ---------- 程序化交通标志（createElementNS——零 innerHTML） ----------

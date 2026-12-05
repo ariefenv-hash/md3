@@ -9,63 +9,63 @@
 - 应用定义：**52**（iframe 41 / native 11）
 - core 出口（`window.__*Core` 范式）：**45** 个，被 vitest 消费 **45** 个（覆盖率 100%）
 - 应用档位：core-full **43** / core-gap **0** / ref-only **9** / zero-touch **0**（其中高频 P0 **0**）
-- 测试文件：341 个（tests/*.test.js）
+- 测试文件：342 个（tests/*.test.js）
 
 ## 应用 × core × 测试触达矩阵
 
 | 应用 | name | 形态 | iframe 目录 | core 出口 | 被消费 | tests 目录引用 | tests id 引用 | 档位 |
 |---|---|---|---|---|---|---|---|---|
-| messages | 信息 | iframe | messages | `chatbotCore`、`messagesRichCore` | 2/2 | 12 | 31 | core-full |
+| messages | 信息 | iframe | messages | `chatbotCore`、`messagesRichCore` | 2/2 | 12 | 32 | core-full |
 | mail | 邮件 | native | — | — | — | 0 | 4 | ref-only |
 | photos | 相册 | iframe | photos | `photoCore` | 1/1 | 5 | 27 | core-full |
 | settings | 设置 | native | — | `settingsCore` | 1/1 | 0 | 128 | core-full |
 | calendar | 日历 | iframe | calendar | `calendarCore` | 1/1 | 7 | 4 | core-full |
 | weather | 天气 | iframe | weather | `weatherCore` | 1/1 | 8 | 25 | core-full |
 | music | 音乐 | iframe | music | `lyricCore` | 1/1 | 10 | 40 | core-full |
-| calculator | 计算器 | iframe | calculator | `fxCore` | 1/1 | 5 | 18 | core-full |
-| camera | 相机 | iframe | camera | `cameraCore` | 1/1 | 8 | 34 | core-full |
+| calculator | 计算器 | iframe | calculator | `fxCore` | 1/1 | 5 | 19 | core-full |
+| camera | 相机 | iframe | camera | `cameraCore` | 1/1 | 9 | 35 | core-full |
 | map | 地图 | native | — | — | — | 0 | 132 | ref-only |
-| notes | 备忘录 | iframe | notes | `notesCore` | 1/1 | 7 | 32 | core-full |
+| notes | 备忘录 | iframe | notes | `notesCore` | 1/1 | 8 | 33 | core-full |
 | reminders | 提醒 | iframe | reminders | — | — | 6 | 16 | ref-only |
 | health | Fit | native | — | — | — | 0 | 7 | ref-only |
 | wallet | Google 钱包 | native | — | — | — | 0 | 2 | ref-only |
 | appstore | 应用商店 | native | — | `asCatalogCore` | 1/1 | 0 | 5 | core-full |
 | stocks | 股票 | iframe | stocks | `stocksCore` | 1/1 | 4 | 11 | core-full |
-| shortcuts | 快捷指令 | iframe | shortcuts | `shortcutsCore` | 1/1 | 2 | 15 | core-full |
+| shortcuts | 快捷指令 | iframe | shortcuts | `shortcutsCore` | 1/1 | 2 | 16 | core-full |
 | threes | 小三传奇 | iframe | threes | `threesCore` | 1/1 | 5 | 15 | core-full |
 | dice | 掷骰子 | iframe | dice | `diceCore` | 1/1 | 7 | 18 | core-full |
 | flow11 | Flow 11 | iframe | flow11 | `flow11Core` | 1/1 | 4 | 15 | core-full |
-| safari | 浏览器 | iframe | safari | `safariCore` | 1/1 | 4 | 21 | core-full |
-| phone | 电话 | iframe | phone | `phoneCore` | 1/1 | 4 | 31 | core-full |
+| safari | 浏览器 | iframe | safari | `safariCore` | 1/1 | 4 | 22 | core-full |
+| phone | 电话 | iframe | phone | `phoneCore` | 1/1 | 4 | 32 | core-full |
 | facetime | Meet | native | — | — | — | 0 | 2 | ref-only |
-| contacts | 通讯录 | iframe | contacts | `contactsCore` | 1/1 | 5 | 16 | core-full |
+| contacts | 通讯录 | iframe | contacts | `contactsCore` | 1/1 | 6 | 17 | core-full |
 | findmy | 查找我的设备 | native | — | — | — | 0 | 2 | ref-only |
-| translate | 翻译 | iframe | translate | `translateCore` | 1/1 | 12 | 67 | core-full |
+| translate | 翻译 | iframe | translate | `translateCore` | 1/1 | 11 | 66 | core-full |
 | game2048 | 2048 接龙 | iframe | game2048 | `game2048Core` | 1/1 | 4 | 17 | core-full |
 | books | 图书 | iframe | books | — | — | 2 | 14 | ref-only |
-| files | 文件 | native | — | `filesCore` | 1/1 | 0 | 51 | core-full |
+| files | 文件 | native | — | `filesCore` | 1/1 | 0 | 50 | core-full |
 | recorder | 录音机 | native | — | `recorderCore` | 1/1 | 0 | 5 | core-full |
 | installer | 安装包 | native | — | `installerCore` | 1/1 | 0 | 11 | core-full |
 | reaction | 反应力测试 | iframe | reaction | `rxCore` | 1/1 | 2 | 18 | core-full |
 | word | 每日单词 | iframe | word | `wordCore` | 1/1 | 3 | 27 | core-full |
 | terminal | 终端 | iframe | terminal | `terminalCore` | 1/1 | 9 | 36 | core-full |
 | piano | 电子琴 | iframe | piano | `pianoCore` | 1/1 | 3 | 20 | core-full |
-| bytebeat | ByteBeat | iframe | bytebeat | `bytebeatCore` | 1/1 | 4 | 17 | core-full |
+| bytebeat | ByteBeat | iframe | bytebeat | `bytebeatCore` | 1/1 | 4 | 18 | core-full |
 | python | Python | iframe | python | `pythonCore` | 1/1 | 2 | 14 | core-full |
-| ping | PING | iframe | ping | `pingCore` | 1/1 | 3 | 46 | core-full |
+| ping | PING | iframe | ping | `pingCore` | 1/1 | 4 | 48 | core-full |
 | codeEditor | 代码编辑器 | iframe | code-editor | `codeEditorCore` | 1/1 | 4 | 11 | core-full |
 | midiPlayer | MIDI 播放器 | iframe | midi-player | `midiPlayerCore` | 1/1 | 6 | 13 | core-full |
 | ocr | OCR 文字识别 | iframe | ocr | `ocrCore` | 1/1 | 5 | 24 | core-full |
 | stt | 语音转文字 | iframe | stt | `sttCore` | 1/1 | 3 | 23 | core-full |
-| radio | 收音机 | iframe | radio | `radioCore` | 1/1 | 3 | 27 | core-full |
-| driving | 驾考题库 | iframe | driving | `drivingCore` | 1/1 | 3 | 23 | core-full |
-| gravity | 重力沙盒 | iframe | gravity | `gravityCore` | 1/1 | 3 | 23 | core-full |
+| radio | 收音机 | iframe | radio | `radioCore` | 1/1 | 4 | 28 | core-full |
+| driving | 驾考题库 | iframe | driving | `drivingCore` | 1/1 | 4 | 24 | core-full |
+| gravity | 重力沙盒 | iframe | gravity | `gravityCore` | 1/1 | 3 | 24 | core-full |
 | drawcircle | 画圆挑战 | iframe | drawcircle | `drawCircleCore` | 1/1 | 2 | 15 | core-full |
-| typing | 打字练习 | iframe | typing | `pingCore`、`typingCore`、`wordCore` | 3/3 | 5 | 30 | core-full |
-| markdown | Markdown | iframe | markdown | `markdownCore` | 1/1 | 4 | 23 | core-full |
+| typing | 打字练习 | iframe | typing | `pingCore`、`typingCore`、`wordCore` | 3/3 | 6 | 31 | core-full |
+| markdown | Markdown | iframe | markdown | `markdownCore` | 1/1 | 4 | 24 | core-full |
 | archive | 压缩解压 | iframe | archive | `archiveCore` | 1/1 | 2 | 21 | core-full |
 | pdf | PDF 阅读 | iframe | pdf | `pdfCore` | 1/1 | 2 | 18 | core-full |
-| chess | Chess | iframe | chess | `chessCore` | 1/1 | 6 | 32 | core-full |
+| chess | Chess | iframe | chess | `chessCore` | 1/1 | 7 | 35 | core-full |
 | clock93 | 时钟 9.3 | iframe | clock-app | — | — | 8 | 7 | ref-only |
 
 ## 共享层 core（零单应用归属，如实登记）

@@ -473,10 +473,12 @@ import { createWorker, OEM } from '../_shared/vendor/ocr/tesseract-bundle.mjs';
     function openSheet() {
         if (busy) { toast('识别中，请先取消'); return; }
         mask.classList.add('show');
+        if (window.__mdDialogA11y) window.__mdDialogA11y.open(mask, { onClose: closeSheet }); // #268 弹层三件套补线
         refreshVfsList();
     }
     function closeSheet() {
         mask.classList.remove('show');
+        if (window.__mdDialogA11y) window.__mdDialogA11y.close(mask); // #268 幂等出栈（未簿记零副作用）
         fileInput.value = '';       // 复位：同文件二次选择仍触发 change
     }
     importBtn.addEventListener('click', openSheet);

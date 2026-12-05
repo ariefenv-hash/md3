@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN" data-theme-mode="dark">
 <head><script src="../freeze-shim.js"></script>
+    <script src="../_shared/md3-toast.js"></script> <!-- #268 组件统一化：Toast/Snackbar 单源（M3 inverse-surface 语义） -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
     <title>收音机</title>
@@ -125,12 +126,9 @@
         /* ---------- 底部来源 ---------- */
         .rd-foot { display: flex; justify-content: space-between; align-items: center; flex: 0 0 auto;
                    font-size: 10px; color: var(--rd-dim); font-family: var(--md-font-num, ui-monospace, 'DejaVu Sans Mono', monospace); }
-        /* ---------- Toast ---------- */
-        .rd-toast { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%) translateY(8px);
-                    background: var(--rd-chip); color: var(--rd-chip-text); font-size: 12px; border-radius: 999px;
-                    padding: 8px 16px; opacity: 0; pointer-events: none; transition: opacity 200ms, transform 200ms;
-                    max-width: 82%; text-align: center; }
-        .rd-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+        /* ---------- Toast ---------- #268 组件统一化：样式单源迁移 _shared/md3-toast.js
+           （M3 inverse-surface 语义 + mtrl_snackbar 几何），本地 CSS 退役；data-test 锚
+           由适配层经 opts.testId 运行时透传共享容器。 */
         /* R125 #229 P1 首批：平板态（≥760px）真分栏 —— 左列控制面（播放卡/自定义流输入），右列台库列表，头尾横跨，手机态纵向流零变化（grid areas，HTML 零改动） */
         @media (min-width: 760px) {
             .rd-app {
@@ -219,7 +217,7 @@
         <span>radio-browser.info</span>
     </div>
 </div>
-<div class="rd-toast" id="rdToast" data-test="rd-toast"></div>
+<!-- #268 组件统一化：rd-toast 本地 DOM 退役——共享容器运行时挂 data-test（适配层 testId 透传） -->
 <audio id="rdAudio" preload="none"></audio>
 <script>
 // 深链缓冲（HTML 解析期注册 —— app-bus 补投锚定 loaded=1+60ms；inline 先暂存，
@@ -238,7 +236,7 @@ window.addEventListener('message', function (e) {
     'use strict';
     var core = window.__radioCore;
     var $ = function (id) { return document.getElementById(id); };
-    var badgeEl = $('rdBadge'), bannerEl = $('rdBanner'), toastEl = $('rdToast');
+    var badgeEl = $('rdBadge'), bannerEl = $('rdBanner');
     var dialEl = $('rdDial'), nameEl = $('rdName'), metaEl = $('rdMeta');
     var playEl = $('rdPlay'), icoPlayEl = $('rdIcoPlay'), icoPauseEl = $('rdIcoPause');
     var volEl = $('rdVol'), autoEl = $('rdAuto');
@@ -257,17 +255,13 @@ window.addEventListener('message', function (e) {
     var reconnectAttempts = 0;         // 已自动重连次数（nextReconnect 依据）
     var reconnectTimer = 0;            // 退避定时器
     var wantPlay = false;              // 用户意图在播（error→retry 闸）
-    var toastTimer = 0;
     var loading = false;               // 台库拉取去重闸
-
     if (!core) { banner('收音机核心未加载（radio-core.js 缺失）——请刷新重试'); return; }
 
-    // ---------- 基础 UI ----------
+    // ---------- 基础 UI ---------- #268 组件统一化：薄适配委托 __mdToast 单源（局部函数
+    //    签名保留，调用点零改动；data-test 锚经 opts.testId 运行时透传共享容器）
     function toast(msg) {
-        toastEl.textContent = msg;
-        toastEl.classList.add('show');
-        if (toastTimer) clearTimeout(toastTimer);
-        toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2200);
+        if (window.__mdToast) window.__mdToast.show(msg, { testId: 'rd-toast' });
     }
     function banner(msg, info) {
         bannerEl.textContent = msg;

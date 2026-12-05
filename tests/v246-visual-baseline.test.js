@@ -160,7 +160,8 @@ describe('v246 F · 加深面 scrim color-mix 派生（原 rgba 黑层清零 + �
     expect(DRIVING).toMatch(/var\(--md-scrim\) 23%/);
     expect(DRIVING).toMatch(/var\(--md-scrim\) 40%/);
     expect(count(DRIVING, /rgba\(0,\s*0,\s*0/g)).toBe(0); // 黑层裸值清零
-    expect(count(DRIVING, /var\(--md-r-full/g)).toBeGreaterThanOrEqual(7);
+    // #268 组件统一化：.dv-toast 本地容器退役（r-full 计数 7→6，由 _shared/md3-toast.js 4dp 基线承接）
+    expect(count(DRIVING, /var\(--md-r-full/g)).toBeGreaterThanOrEqual(6);
   });
   it('driving 交通标志白底保留（AOSP 功能语义豁免，注释在位）', () => {
     expect(DRIVING).toMatch(/rgba\(255,\s*255,\s*255,\s*\.92\)/);

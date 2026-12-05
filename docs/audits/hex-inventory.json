@@ -9,7 +9,7 @@
     "baselineTree": "v10.72 时点（信息位，不作断言）"
   },
   "privateFieldSuspects": 0,
-  "total": 1102,
+  "total": 1106,
   "fileCount": 61,
   "canvasHintFiles": 8,
   "top20": [
@@ -35,7 +35,7 @@
     },
     {
       "file": "aosp-desktop/js/theme-engine.js",
-      "count": 45,
+      "count": 49,
       "canvasHint": false
     },
     {
@@ -137,7 +137,7 @@
     },
     {
       "file": "aosp-desktop/js/theme-engine.js",
-      "count": 45,
+      "count": 49,
       "canvasHint": false
     },
     {
