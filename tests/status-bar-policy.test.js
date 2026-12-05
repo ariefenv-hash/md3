@@ -18,9 +18,9 @@ import {
   resolveVisibleSlots,
   applyBlocklist,
   resolveMobileIconGroup,
-} from '../ios-desktop/js/aosp/status-bar-policy.js';
+} from '../aosp-desktop/js/aosp/status-bar-policy.js';
 
-const R = (p) => join(dirname(fileURLToPath(import.meta.url)), '..', 'ios-desktop', p);
+const R = (p) => join(dirname(fileURLToPath(import.meta.url)), '..', 'aosp-desktop', p);
 const STATUS_BAR = readFileSync(R('js/status-bar.js'), 'utf8');
 const QS = readFileSync(R('js/quick-settings.js'), 'utf8');
 const QSS = readFileSync(R('js/qs-sheets.js'), 'utf8');
@@ -152,7 +152,7 @@ describe('v89-D · MobileIconGroup 分级（ic_5g_mobiledata 族语义）', () =
 describe('v89-E · status-bar.js 接线锚（策略容器 / 徽章 / 事件出口）', () => {
   it('E1 策略模块导入 + blocklist 键 + 治理出口', () => {
     expect(STATUS_BAR).toContain("from './aosp/status-bar-policy.js'");
-    expect(STATUS_BAR).toContain("ios-desktop:statusbar-icon-blocklist");
+    expect(STATUS_BAR).toContain("aosp-desktop:statusbar-icon-blocklist");
     expect(STATUS_BAR).toContain('export function setStatusbarBlocklist');
     expect(STATUS_BAR).toContain('import { getRingerMode }');
   });
@@ -234,7 +234,7 @@ describe('v89-H · settings.js 状态栏页锚（blocklist 治理出口）', () 
   });
 
   it('H3 blocklist 键与事件一致（store 键单一真源）——抽取源随 #284 批 3 迁至 settings-pages/statusbar.js（G3 同名测试随迁）', () => {
-    expect(SBPAGE).toContain("ios-desktop:statusbar-icon-blocklist");
+    expect(SBPAGE).toContain("aosp-desktop:statusbar-icon-blocklist");
     expect(SBPAGE).toContain("CustomEvent('statusbar-icon-blocklist-changed'");
   });
 

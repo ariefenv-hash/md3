@@ -17,7 +17,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const R = (p) => readFileSync(resolve(__dirname, '..', p), 'utf-8');
 
 describe('v8.02 #10 五期 — 一级菜单 accessibility 行直通', () => {
-  const tp = R('ios-desktop/js/apps/settings-two-pane.js');
+  const tp = R('aosp-desktop/js/apps/settings-two-pane.js');
 
   it('accessibility 行 idx 直通页 20（脱离 STUB_IDX 占位）', () => {
     expect(tp).toContain("key: 'accessibility', icon: 'topAccessibility', plate: 'purple', label: '无障碍功能', sub: '显示、互动、音频', idx: 20");
@@ -29,7 +29,7 @@ describe('v8.02 #10 五期 — 一级菜单 accessibility 行直通', () => {
 });
 
 describe('v8.02 #10 五期 — 无障碍子页（页 20）权威条目链', () => {
-  const s = R('ios-desktop/js/apps/settings.js');
+  const s = R('aosp-desktop/js/apps/settings.js');
 
   it('PreferenceScreen 标题 = accessibility_settings「无障碍功能」+ 副题 accessibility_settings_summary「显示、互动、音频」', () => {
     expect(s).toContain("title: '无障碍功能',");
@@ -133,7 +133,7 @@ describe('v8.02 #10 五期 — 无障碍子页（页 20）权威条目链', () =
 });
 
 describe('v8.02 #10 五期 — controller 门控语义注记（实证裁决链）', () => {
-  const s = R('ios-desktop/js/apps/settings.js');
+  const s = R('aosp-desktop/js/apps/settings.js');
 
   it('门控裁决权威注记：BasePreferenceController.isAvailable 白名单', () => {
     expect(s).toContain('BasePreferenceController.isAvailable');
@@ -184,8 +184,8 @@ describe('v8.02 #10 五期 — controller 门控语义注记（实证裁决链�
 });
 
 describe('v8.02 #10 五期 — 单一真源与交互接线（v11.50 #284 批 10：簇体断言切读 a11y.js 真身，宿主面断言留 settings.js）', () => {
-  const s = R('ios-desktop/js/apps/settings.js');
-  const ay = R('ios-desktop/js/apps/settings-pages/a11y.js');
+  const s = R('aosp-desktop/js/apps/settings.js');
+  const ay = R('aosp-desktop/js/apps/settings-pages/a11y.js');
 
   it('单源 store：window.__settingsA11yStore + localStorage settings:accessibility-v1（簇体随迁 a11y.js）', () => {
     expect(ay).toContain('window.__settingsA11yStore');
@@ -224,8 +224,8 @@ describe('v8.02 #10 五期 — 单一真源与交互接线（v11.50 #284 批 10�
 });
 
 describe('v8.02 #10 五期 — 13 枚 layer-list 徽章图标实证', () => {
-  const ic = R('ios-desktop/js/icons-aosp.js');
-  const s = R('ios-desktop/js/apps/settings.js');
+  const ic = R('aosp-desktop/js/icons-aosp.js');
+  const s = R('aosp-desktop/js/apps/settings.js');
 
   it('icons-aosp 增量 13 个 a11y* 键（前景白色 glyph）', () => {
     const keys = ['a11yTextReading', 'a11yColorMotion', 'a11yDim', 'a11yMagnify', 'a11yTap',
@@ -264,8 +264,8 @@ describe('v8.02 #10 五期 — 13 枚 layer-list 徽章图标实证', () => {
 
 // #284 批 10（v11.50）G2 单源桥接：settings.js import 消费零双轨（批 6/7/8/9 同款四锚）
 describe('#284 批 10（v11.50）G2 单源桥接：settings.js import 消费零双轨', () => {
-  const host = R('ios-desktop/js/apps/settings.js');
-  const single = R('ios-desktop/js/apps/settings-pages/a11y.js');
+  const host = R('aosp-desktop/js/apps/settings.js');
+  const single = R('aosp-desktop/js/apps/settings-pages/a11y.js');
 
   it('import 面正锚：settings.js 单一 import 消费声明（settings-pages/a11y.js）', () => {
     expect(host).toContain("import { A11Y_PAGE_SCRIPT } from './settings-pages/a11y.js';");

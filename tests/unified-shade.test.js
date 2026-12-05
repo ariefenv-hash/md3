@@ -25,12 +25,12 @@ import { dirname, join } from 'node:path';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const src = (p) => readFileSync(join(ROOT, p), 'utf-8');
 
-const indexHtml = src('ios-desktop/index.html');
-const panelsCss = src('ios-desktop/css/pull-panels.css');
-const gestureJs = src('ios-desktop/js/pull-down-gesture.js');
-const quickSettingsJs = src('ios-desktop/js/quick-settings.js');
-const qsTilesJs = src('ios-desktop/js/qs-tiles.js');
-const domJs = src('ios-desktop/js/dom.js');
+const indexHtml = src('aosp-desktop/index.html');
+const panelsCss = src('aosp-desktop/css/pull-panels.css');
+const gestureJs = src('aosp-desktop/js/pull-down-gesture.js');
+const quickSettingsJs = src('aosp-desktop/js/quick-settings.js');
+const qsTilesJs = src('aosp-desktop/js/qs-tiles.js');
+const domJs = src('aosp-desktop/js/dom.js');
 const swJs = src('sw.js');
 
 // ==================== A. 版本锚点 ====================

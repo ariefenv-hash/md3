@@ -2,9 +2,9 @@
   "schema": 1,
   "scan": {
     "roots": [
-      "ios-desktop/apps",
-      "ios-desktop/js",
-      "ios-desktop/css"
+      "aosp-desktop/apps",
+      "aosp-desktop/js",
+      "aosp-desktop/css"
     ],
     "ext": [
       ".js",
@@ -30,9 +30,9 @@
       "bytes": 21411,
       "count": 3,
       "files": [
-        "ios-desktop/apps/_shared/m3e-mini.js",
-        "ios-desktop/apps/messages/m3e-mini.js",
-        "ios-desktop/apps/translate/m3e-mini.js"
+        "aosp-desktop/apps/_shared/m3e-mini.js",
+        "aosp-desktop/apps/messages/m3e-mini.js",
+        "aosp-desktop/apps/translate/m3e-mini.js"
       ]
     }
   ]

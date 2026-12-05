@@ -46,7 +46,7 @@ const page = await ctx.newPage();
 const errors = [];
 page.on('pageerror', (e) => errors.push(String(e)));
 await page.route(/^https?:\/\/(?!127\.0\.0\.1)/, (r) => r.abort()); // 外域断网纪律
-await page.goto(`http://127.0.0.1:${PORT}/ios-desktop/index.html?nolock=1&shadeMode=dual`, { waitUntil: 'load', timeout: 30000 });
+await page.goto(`http://127.0.0.1:${PORT}/aosp-desktop/index.html?nolock=1&shadeMode=dual`, { waitUntil: 'load', timeout: 30000 });
 await sleep(2600);
 
 // ---------- P 前置 ----------
@@ -70,7 +70,7 @@ t('P-4 面板几何可读（offsetHeight>200 且命中区在顶部）', geo.h > 
 
 // 页内同源期望函数（evaluate 显式传参，v856 教训）
 await page.evaluate(async () => {
-  const m = await import('/ios-desktop/js/aosp/shade-interpolation.js');
+  const m = await import('/aosp-desktop/js/aosp/shade-interpolation.js');
   window.__scrimAlpha = m.getNotificationScrimAlpha;
 });
 

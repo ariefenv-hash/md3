@@ -27,8 +27,8 @@ import {
   STREAM_MUSIC, STREAM_SYSTEM, STREAM_RING, STREAM_NOTIFICATION, STREAM_VOICE_CALL, STREAM_ACCESSIBILITY,
   DYNAMIC_STREAM_BROADCAST, DYNAMIC_STREAM_REMOTE_START_INDEX,
   StreamsSorter, toSliderType, shouldShowSliders, buildSlidersModel, makeStreamModel,
-} from '../ios-desktop/js/aosp/volume-sliders.js';
-import { mediaService } from '../ios-desktop/js/media-service.js';
+} from '../aosp-desktop/js/aosp/volume-sliders.js';
+import { mediaService } from '../aosp-desktop/js/media-service.js';
 
 describe('v9.26 · A. AOSP 快照在册（sliders 两件 + 常量真值）', () => {
   test('SlidersInteractor 快照关键锚（八级谓词/判据/模型拆分）', () => {
@@ -178,9 +178,9 @@ describe('v9.26 · E. media-service 流注册表真跑（happy-dom）', () => {
 });
 
 describe('v9.26 · F. volume-dialog.js 浮动滑条接线（静态断言）', () => {
-  const vd = src('ios-desktop/js/volume-dialog.js');
-  const html = src('ios-desktop/index.html');
-  const css = src('ios-desktop/css/pull-panels.css');
+  const vd = src('aosp-desktop/js/volume-dialog.js');
+  const html = src('aosp-desktop/index.html');
+  const css = src('aosp-desktop/css/pull-panels.css');
 
   test('buildSlidersModel 消费 + 主滑条 Stream:3 排除 + runningReduce 累积项', () => {
     expect(vd).toContain("from './aosp/volume-sliders.js'");

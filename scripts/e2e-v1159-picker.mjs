@@ -20,7 +20,7 @@ const server = http.createServer((req, res) => {
   res.end(readFileSync(fp));
 });
 await new Promise((r) => server.listen(PORT, r));
-const BASE = `http://localhost:${PORT}/ios-desktop/index.html?nolock=1`;
+const BASE = `http://localhost:${PORT}/aosp-desktop/index.html?nolock=1`;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let failures = 0;
 const check = (name, cond, detail = '') => {

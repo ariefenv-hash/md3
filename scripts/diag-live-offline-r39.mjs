@@ -29,7 +29,7 @@ for (let i = 0; i < 40; i++) {
 }
 
 // iframe 内桌面就绪检查
-const frame = page.frames().find(f => f.url().includes('ios-desktop'));
+const frame = page.frames().find(f => f.url().includes('aosp-desktop'));
 console.log('iframe found:', !!frame, frame?.url().slice(0, 80));
 if (frame) {
   await frame.waitForFunction(() => document.querySelectorAll('.qs-tile-pill').length > 0, null, { timeout: 30000 }).catch(() => {});
@@ -52,7 +52,7 @@ const st2 = await page.evaluate(async () => {
   return { hasReg: !!reg, active: !!reg?.active, entries, iframeSrc: f?.getAttribute('src')?.slice(0, 60) };
 }).catch(e => ({ err: String(e).slice(0, 140) }));
 console.log(`offline reload ${reloadOk ? 'OK' : 'FAIL'} in ${((Date.now()-t1)/1000).toFixed(1)}s:`, JSON.stringify(st2));
-const frame2 = page.frames().find(f => f.url().includes('ios-desktop'));
+const frame2 = page.frames().find(f => f.url().includes('aosp-desktop'));
 let offlineBoot = false;
 if (frame2) {
   offlineBoot = await frame2.waitForFunction(() => document.querySelectorAll('.qs-tile-pill').length > 0, null, { timeout: 25000 }).then(() => true).catch(() => false);

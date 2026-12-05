@@ -15,10 +15,10 @@ import { describe, it, expect, vi, afterEach } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { parseAudioMeta, artworkFromTrack } from '../ios-desktop/js/media-meta.js';
-import { mediaService } from '../ios-desktop/js/media-service.js';
+import { parseAudioMeta, artworkFromTrack } from '../aosp-desktop/js/media-meta.js';
+import { mediaService } from '../aosp-desktop/js/media-service.js';
 
-const R = (p) => join(dirname(fileURLToPath(import.meta.url)), '..', 'ios-desktop', p);
+const R = (p) => join(dirname(fileURLToPath(import.meta.url)), '..', 'aosp-desktop', p);
 const MS = readFileSync(R('js/media-service.js'), 'utf8');
 const MM = readFileSync(R('js/media-meta.js'), 'utf8');
 const NT = readFileSync(R('js/notifications.js'), 'utf8');

@@ -22,7 +22,7 @@ import { fileURLToPath } from 'node:url';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(root, 'docs/v850');
 mkdirSync(OUT, { recursive: true });
-const BASE = 'http://127.0.0.1:8085/ios-desktop/index.html?nolock=1';
+const BASE = 'http://127.0.0.1:8085/aosp-desktop/index.html?nolock=1';
 const EXE = '/home/z/.cache/ms-playwright/chromium-1200/chrome-linux64/chrome';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 

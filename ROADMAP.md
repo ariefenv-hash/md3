@@ -17,9 +17,9 @@
 
 | # | 能力 | 实装文件 | 状态 |
 |---|------|----------|------|
-| 1 | **应用间通信总线** | 新增 `ios-desktop/js/app-bus.js`：定向投递/广播、目标未启动时排队、实例挂载后补投递、后台代发通知；`main.js` 注入子应用 SDK `window.__system` | ✅ |
+| 1 | **应用间通信总线** | 新增 `aosp-desktop/js/app-bus.js`：定向投递/广播、目标未启动时排队、实例挂载后补投递、后台代发通知；`main.js` 注入子应用 SDK `window.__system` | ✅ |
 | 2 | **统一通知 API** | `notifications.js` 新增 `NOTIFY` 消息分支：任意子应用经 `__system.notify()` 发 Heads-up 横幅 + 进通知中心 + 锁屏可见，尊重勿扰模式 | ✅ |
-| 3 | **统一权限系统** | 新增 `ios-desktop/js/permissions.js`：MD3 权限对话框（拒绝/仅本次/允许）、五类权限（相机/麦克风/位置/通知/剪贴板）、localStorage 持久化（`ios-desktop:permissions`） | ✅ |
+| 3 | **统一权限系统** | 新增 `aosp-desktop/js/permissions.js`：MD3 权限对话框（拒绝/仅本次/允许）、五类权限（相机/麦克风/位置/通知/剪贴板）、localStorage 持久化（`aosp-desktop:permissions`） | ✅ |
 | 4 | **设置 › 应用权限管理** | `apps/settings.js` 新增第 5 页：已授权应用列表 + 逐项开关改判 + 重置全部权限 | ✅ |
 | 5 | **联动① 便签→信息** | notes 卡片新增分享按钮 → `share/memo` → 信息"自我对话与备忘"自动生成消息；目标后台时桌面代发通知横幅 | ✅ |
 | 6 | **联动② 相机→相册** | 拍照保存后 `photo/captured` → 相册自动出现新照片（含排队补投） | ✅ |
@@ -38,7 +38,7 @@
 
 ## 批次三：数据层（✅ 本轮已交付）
 
-- [x] `js/vfs.js` 虚拟文件系统：复用既有 `ios-desktop-files/kv` 存储库（IndexedDB），双键设计
+- [x] `js/vfs.js` 虚拟文件系统：复用既有 `aosp-desktop-files/kv` 存储库（IndexedDB），双键设计
       （`vfs:<path>` 存 Blob 主体 / `vfs-meta:<path>` 存 JSON 元数据，保证备份链路零改动兼容）；
       API：write / read / readText / readBlob / readURL / list / mkdir / move / copy / del /
       exists / stat / subscribe（前缀订阅）/ usage（用量统计），路径规范化（`.`/`..` 消解）、
@@ -103,7 +103,7 @@
 
 ## 场景测试深化轮：无头端到端场景网（✅ 本轮已交付）
 
-- [x] **场景基座（tests/scenario-helpers.js）**：把真实 `ios-desktop/index.html` 的 body 骨架
+- [x] **场景基座（tests/scenario-helpers.js）**：把真实 `aosp-desktop/index.html` 的 body 骨架
       装入 happy-dom，动态 `import main.js` 触发与真机一致的模块级启动链
       （initDOM → 20+ init* → renderDesktopPages → initLockScreen）——不再是"纯函数 +
       手搓 DOM mock"，而是**全应用真引导**。测试层补桩只做三件事：canvas 2D 上下文
@@ -221,13 +221,13 @@
 | 相机快门 | `camera_click.ogg` 真实机械快门采样 | 否 —— 现在是 800→120Hz 三角波模拟 |
 | 键盘按键音 | Keypress 五件套真实采样 | 否 —— 现在根本没有按键音 |
 
-叠加 #116 已实证的 iOS 音频语义差异（音量只读恒为 1），纯合成路线在移动端更难站住。
+叠加 #116 已实证的 AOSP 音频语义差异（音量只读恒为 1），纯合成路线在移动端更难站住。
 
 **判断**：`零资源文件` 是**手段**，`1:1 移植真机体验` 是**目标**。手段与目标冲突时，改手段。
 
 ### 新约束（三条款）
 
-1. **资源必须本地 vendor** —— 落 `ios-desktop/assets/audio/`，
+1. **资源必须本地 vendor** —— 落 `aosp-desktop/assets/audio/`，
    经构建期复制进 dist 并纳入 SW 预缓存。
 2. **零运行时网络请求 / 零 CDN** —— 这条**收紧保留**。
    音频与已 vendor 的 `assets/fonts/`、`_shared/vendor/` 同机制，
@@ -240,7 +240,7 @@
 
 - **#161** 系统音效（Effect_Tick / 按键五件套 / Lock / Unlock / 快门 / 充电，首批 ≈135KB）
 - **#158** 闹钟铃声（真实 AOSP 铃声，首批 6 个 ≈509KB）
-- 前置阻塞：Ogg Vorbis 在 iOS Safari 的解码兼容性（#158 与 #161 共用一次验证结论）
+- 前置阻塞：Ogg Vorbis 在 移动 Safari 的解码兼容性（#158 与 #161 共用一次验证结论）
 
 ---
 
@@ -248,7 +248,7 @@
 
 ```
 ┌─ 根壳 index.html ──────────────────────────────┐
-│  ┌─ 桌面 iframe (ios-desktop) ───────────────┐  │
+│  ┌─ 桌面 iframe (aosp-desktop) ───────────────┐  │
 │  │  main.js: initAppBus() / initPermissions()│  │
 │  │  ┌─ app-bus.js ─────────────────────────┐ │  │
 │  │  │ BUS_EMIT 路由 → BUS_DELIVER 投递      │ │  │
@@ -342,8 +342,8 @@
 - [x] **录音机话筒图标过小修复**：录音按钮图标 SVG 走全局 `svg.ic { width:1em }` 随字号渲染
       （~14px）缩在 34px 容器里；补 `font-size:30px` 使图标按 30×30 渲染，与 76px 主按钮比例协调
 - [x] **动画曲线预设系统（新模块 `js/animation-presets.js`）**：5 套开/关弹簧手感
-      （标准=原 iOS 26 参数 / 利落 ζ0.95 / 果冻 ζ0.52 大过冲 / 柔和长缓冲 / 戏剧重弹簧+大惯量），
-      localStorage 持久化（`ios-desktop:anim-preset`）；app-window / split-screen / state 三处
+      （标准=原 旧版拟物 参数 / 利落 ζ0.95 / 果冻 ζ0.52 大过冲 / 柔和长缓冲 / 戏剧重弹簧+大惯量），
+      localStorage 持久化（`aosp-desktop:anim-preset`）；app-window / split-screen / state 三处
       弹簧创建与 reconfigure 全部改读预设真源；`window.__animPresets.apply(id)` 热更新运行中弹簧
       （reconfigure 保留位置速度，切换零跳变）；主窗口 render 进度钳制设计保持
       （scale 过冲不畸变画面，位置路径与时机差异承担手感区分）

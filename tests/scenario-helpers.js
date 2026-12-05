@@ -19,7 +19,7 @@ import path from 'node:path';
 
 const TESTS_DIR = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(TESTS_DIR, '..');
-const INDEX_PATH = path.join(ROOT, 'ios-desktop', 'index.html');
+const INDEX_PATH = path.join(ROOT, 'aosp-desktop', 'index.html');
 
 /** 场景测试统一屏幕尺寸（与真机竖屏一致的 412×915 逻辑分辨率） */
 export const SCREEN_W = 412;
@@ -104,7 +104,7 @@ export async function bootDesktop() {
   installCanvasStub();
   installFetchStub();
   setScreenSize();
-  await import('../ios-desktop/js/main.js');
+  await import('../aosp-desktop/js/main.js');
   return window;
 }
 

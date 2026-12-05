@@ -20,8 +20,8 @@
 import re
 import sys
 
-SRC = 'ios-desktop/js/quick-settings.js'
-DST = 'ios-desktop/js/qs-edit.js'
+SRC = 'aosp-desktop/js/quick-settings.js'
+DST = 'aosp-desktop/js/qs-edit.js'
 
 with open(SRC, 'r', encoding='utf-8') as f:
     lines = f.read().split('\n')

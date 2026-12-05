@@ -18,7 +18,7 @@ import {
   lstarFromArgb, cam16FromArgb, hctFromArgb, hctToInt,
   TonalPalette, createColorScheme, schemeToCssVars,
   quantizeColors, seedFromQuantized, monetFromRgbaData, argbToHex,
-} from '../ios-desktop/js/aosp/monet.js';
+} from '../aosp-desktop/js/aosp/monet.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const repo = join(__dirname, '..');
@@ -230,9 +230,9 @@ describe('F. quantizeColors — 确定性（#33「同图同色板」验收）', 
 // ---------- G. 接线锚 ----------
 
 describe('G. 接线锚 — theme-engine / wallpaper / 设置页 / 回归', () => {
-  const te = read('ios-desktop/js/theme-engine.js');
-  const wp = read('ios-desktop/js/wallpaper.js');
-  const tm = read('ios-desktop/js/theme-mode.js');
+  const te = read('aosp-desktop/js/theme-engine.js');
+  const wp = read('aosp-desktop/js/wallpaper.js');
+  const tm = read('aosp-desktop/js/theme-mode.js');
 
   it('theme-engine：monet.js 消费 + 函数面 + 存储键 + 默认开出厂语义（#168 收口）', () => {
     expect(te).toContain("from './aosp/monet.js'");
@@ -240,8 +240,8 @@ describe('G. 接线锚 — theme-engine / wallpaper / 设置页 / 回归', () =>
     expect(te).toContain('export function getMonetSeed()');
     expect(te).toContain('export function applyMonetSeed(seed, showToast = false)');
     expect(te).toContain('export function setMonetEnabled(on, showToast = true)');
-    expect(te).toContain("const MONET_SEED_KEY = 'ios-desktop:monet-seed'");
-    expect(te).toContain("const MONET_ON_KEY = 'ios-desktop:monet-enabled'");
+    expect(te).toContain("const MONET_SEED_KEY = 'aosp-desktop:monet-seed'");
+    expect(te).toContain("const MONET_ON_KEY = 'aosp-desktop:monet-enabled'");
     // #168 收口：键不存在默认开（AOSP Material You 出厂语义）；显式 '0' 尊重用户关闭；
     // catch 分支同步默认开（隐私模式 localStorage 拒绝时不丢 Material You）
     expect(te).toContain('return v === null ? true : v === \'1\';');
@@ -280,7 +280,7 @@ describe('G. 接线锚 — theme-engine / wallpaper / 设置页 / 回归', () =>
   });
 
   it('monet.js 纯逻辑纪律：零 DOM / 零 window / 零 Math.random（剥注释后判定）', () => {
-    const src = read('ios-desktop/js/aosp/monet.js')
+    const src = read('aosp-desktop/js/aosp/monet.js')
       .replace(/\/\*[\s\S]*?\*\//g, '')
       .replace(/^\s*\/\/.*$/gm, '');
     expect(src).not.toMatch(/\bdocument\./);

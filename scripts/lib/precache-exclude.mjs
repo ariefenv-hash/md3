@@ -16,19 +16,19 @@
 
 export const PRECACHE_EXCLUDE_ENTRIES = [
   // #184 v9.69：mqtt.min.js（329KB，仅 messages 联机房间使用）
-  'ios-desktop/apps/messages/mqtt.min.js',
+  'aosp-desktop/apps/messages/mqtt.min.js',
   // #280 建议③（v11.14）：dice 家族五件（dice/index.html importmap + 首交互懒装载 #280 ②）
-  'ios-desktop/apps/_shared/vendor/three.module.js',
-  'ios-desktop/apps/_shared/vendor/cannon-es.js',
-  'ios-desktop/apps/_shared/vendor/geometries/RoundedBoxGeometry.js',
-  'ios-desktop/apps/_shared/vendor/phosphor/style.css',
-  'ios-desktop/apps/_shared/vendor/phosphor/Phosphor.woff2',
+  'aosp-desktop/apps/_shared/vendor/three.module.js',
+  'aosp-desktop/apps/_shared/vendor/cannon-es.js',
+  'aosp-desktop/apps/_shared/vendor/geometries/RoundedBoxGeometry.js',
+  'aosp-desktop/apps/_shared/vendor/phosphor/style.css',
+  'aosp-desktop/apps/_shared/vendor/phosphor/Phosphor.woff2',
   // #280 建议③（v11.14）：ocr/tesseract 家族七件（消费方仅 ocr 应用，dist 口径 13.68 MiB 按需化最大收益位）
-  'ios-desktop/apps/_shared/vendor/ocr/tesseract-bundle.mjs',
-  'ios-desktop/apps/_shared/vendor/ocr/worker.min.js',
-  'ios-desktop/apps/_shared/vendor/ocr/tesseract-core-simd-lstm.wasm.js',
-  'ios-desktop/apps/_shared/vendor/ocr/tesseract-core-lstm.wasm.js',
-  'ios-desktop/apps/_shared/vendor/ocr/langs/eng.traineddata.gz',
-  'ios-desktop/apps/_shared/vendor/ocr/langs/chi_sim.traineddata.gz',
-  'ios-desktop/apps/_shared/vendor/ocr/langs/chi_tra.traineddata.gz',
+  'aosp-desktop/apps/_shared/vendor/ocr/tesseract-bundle.mjs',
+  'aosp-desktop/apps/_shared/vendor/ocr/worker.min.js',
+  'aosp-desktop/apps/_shared/vendor/ocr/tesseract-core-simd-lstm.wasm.js',
+  'aosp-desktop/apps/_shared/vendor/ocr/tesseract-core-lstm.wasm.js',
+  'aosp-desktop/apps/_shared/vendor/ocr/langs/eng.traineddata.gz',
+  'aosp-desktop/apps/_shared/vendor/ocr/langs/chi_sim.traineddata.gz',
+  'aosp-desktop/apps/_shared/vendor/ocr/langs/chi_tra.traineddata.gz',
 ];

@@ -20,9 +20,9 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const settings = readFileSync(join(root, 'ios-desktop/js/apps/settings.js'), 'utf8');
-const icons = readFileSync(join(root, 'ios-desktop/js/icons-aosp.js'), 'utf8');
-const vfs = readFileSync(join(root, 'ios-desktop/js/vfs.js'), 'utf8');
+const settings = readFileSync(join(root, 'aosp-desktop/js/apps/settings.js'), 'utf8');
+const icons = readFileSync(join(root, 'aosp-desktop/js/icons-aosp.js'), 'utf8');
+const vfs = readFileSync(join(root, 'aosp-desktop/js/vfs.js'), 'utf8');
 
 describe('v8.09 #23 矩阵⑤ 存储子页 1:1 转正（17 keys）', () => {
   it('AOSP 结构八锚（aosp/summary/spinner/asm/free-up/categories/system/other-users）', () => {

@@ -15,7 +15,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => readFileSync(join(ROOT, p), 'utf8');
 
 // ---------- 沙箱提取（经典脚本 IIFE → window.LazyScriptGate） ----------
-const GATE_SRC = read('ios-desktop/js/lazy-script-gate.js');
+const GATE_SRC = read('aosp-desktop/js/lazy-script-gate.js');
 const ctx = { window: {} };
 new Function('window', GATE_SRC)(ctx.window);
 const { createLazyScriptGate } = ctx.window.LazyScriptGate;
@@ -125,7 +125,7 @@ describe('v11.50 #184 · A lazy-script-gate 纯逻辑状态机', () => {
 
 // ==================== B. messages/index.html 懒加载接线锚 ====================
 describe('v11.50 #184 · B index.html 懒加载接线', () => {
-  const appHtml = read('ios-desktop/apps/messages/index.html');
+  const appHtml = read('aosp-desktop/apps/messages/index.html');
 
   it('同步 <script src="mqtt.min.js"> 标签已移除；gate 脚本就位', () => {
     expect(appHtml).not.toContain('<script src="mqtt.min.js"></script>');
@@ -170,7 +170,7 @@ describe('v11.50 #184 · C SW 预缓存排除', () => {
   const exclSrc = read('scripts/lib/precache-exclude.mjs'); // #280 ③：清单单一真源（双拷贝陷阱根治）
 
   it('单一真源模块含 mqtt.min.js（相对 dist 根的站点 URL 形态）+ vite.config 同源导入', () => {
-    expect(exclSrc).toContain("'ios-desktop/apps/messages/mqtt.min.js',");
+    expect(exclSrc).toContain("'aosp-desktop/apps/messages/mqtt.min.js',");
     expect(viteCfg).toContain("from './scripts/lib/precache-exclude.mjs'");
   });
 
@@ -179,14 +179,14 @@ describe('v11.50 #184 · C SW 预缓存排除', () => {
   });
 
   it('vendor 文件实体仍在（运行时缓存可达：cacheFirst 未命中回源回填，二次命中）', () => {
-    const mqtt = read('ios-desktop/apps/messages/mqtt.min.js');
+    const mqtt = read('aosp-desktop/apps/messages/mqtt.min.js');
     expect(mqtt.length).toBeGreaterThan(200000); // mqtt 5.x 完整浏览器包（懒加载不等于删除）
   });
 });
 
 // ==================== D. v774 回归锚演进 ====================
 describe('v11.50 #184 · D 回归锚（v7.74 #9 房间语义零触碰）', () => {
-  const appHtml = read('ios-desktop/apps/messages/index.html');
+  const appHtml = read('aosp-desktop/apps/messages/index.html');
 
   it('房间码 SHA-256 派生 12 位十六进制（口令不落盘）不变', () => {
     expect(appHtml).toContain("crypto.subtle.digest('SHA-256'");

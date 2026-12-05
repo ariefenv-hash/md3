@@ -21,8 +21,8 @@ import { dirname, join } from 'node:path';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const src = (p) => readFileSync(join(ROOT, p), 'utf8');
 
-const dualJs = src('ios-desktop/js/dual-shade.js');
-const settingsJs = src('ios-desktop/js/apps/settings.js');
+const dualJs = src('aosp-desktop/js/dual-shade.js');
+const settingsJs = src('aosp-desktop/js/apps/settings.js');
 
 describe('v220 A 组：面板模式设置项源码静态锚', () => {
   it('dual-shade.js 暴露 window.__dualShade 桥（getShadeMode + setShadeMode 双入口）', () => {
@@ -84,7 +84,7 @@ describe('v220 B 组：dual-shade.js 真模块行为（happy-dom 实导入）', 
       document.body.appendChild(root);
     }
     if (!dualShade) {
-      dualShade = await import('../ios-desktop/js/dual-shade.js');
+      dualShade = await import('../aosp-desktop/js/dual-shade.js');
     }
   });
 
@@ -172,7 +172,7 @@ describe('v220 C 组：单一真源不另起炉灶（#178 数据孤岛总纲）'
   it('C3 双入口文案一致（设置项说明与 Panels 弹层 pp-note 同义，分家/合一语义对齐）', () => {
     expect(settingsJs).toContain('Separate（分家双栏）');
     expect(settingsJs).toContain('Combined (classic)（单栏合一）');
-    const html = src('ios-desktop/index.html');
+    const html = src('aosp-desktop/index.html');
     expect(html).toContain('ppModeSeparate');
     expect(html).toContain('ppModeCombined');
   });

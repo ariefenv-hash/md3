@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const PORT = 8997;
-const BASE = `http://127.0.0.1:${PORT}/ios-desktop/index.html`;
+const BASE = `http://127.0.0.1:${PORT}/aosp-desktop/index.html`;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const EXE = process.env.CHROME_EXE || '/home/z/.cache/ms-playwright/chromium-1200/chrome-linux64/chrome';
 
@@ -34,7 +34,7 @@ try {
   await page.evaluate(() => { if (window.__lockTest) window.__lockTest.instantUnlock(); });
   await sleep(300);
 
-  const CM = '/ios-desktop/js/context-menu.js';
+  const CM = '/aosp-desktop/js/context-menu.js';
   const menuState = () => page.evaluate(() => {
     const el = document.getElementById('appContextMenu');
     return {

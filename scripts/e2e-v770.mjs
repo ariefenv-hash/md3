@@ -8,7 +8,7 @@ import { chromium } from 'playwright';
 import { mkdirSync } from 'node:fs';
 
 const PORT = process.env.PORT || 8097;
-const BASE = `http://localhost:${PORT}/ios-desktop/index.html?nolock=1`;
+const BASE = `http://localhost:${PORT}/aosp-desktop/index.html?nolock=1`;
 const OUT = '/home/z/my-project/e2e-v770';
 mkdirSync(OUT, { recursive: true });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -30,9 +30,9 @@ let errors = 0;
 page.on('pageerror', (e) => { errors++; log('[pageerror]', e.message.slice(0, 200)); });
 await page.addInitScript(() => {
   try {
-    const store = JSON.parse(localStorage.getItem('ios-desktop:permissions') || '{}');
+    const store = JSON.parse(localStorage.getItem('aosp-desktop:permissions') || '{}');
     store.weather = Object.assign({ __name: '天气' }, store.weather, { location: false });
-    localStorage.setItem('ios-desktop:permissions', JSON.stringify(store));
+    localStorage.setItem('aosp-desktop:permissions', JSON.stringify(store));
   } catch (e) {}
 });
 await page.goto(BASE, { waitUntil: 'networkidle' }).catch(() => {});

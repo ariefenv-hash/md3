@@ -22,7 +22,7 @@ import {
   buildPromptBullets,
   createScreenPinningNotify,
   createScreenPinningState,
-} from '../ios-desktop/js/aosp/screen-pinning.js';
+} from '../aosp-desktop/js/aosp/screen-pinning.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => readFileSync(join(root, p), 'utf8');
@@ -162,11 +162,11 @@ describe('D. 状态机真跑（ScreenPinningRequest/showPrompt→startSystemLock
 });
 
 describe('E. 接线锚（源码文本）', () => {
-  const ra = read('ios-desktop/js/recent-apps.js');
-  const nb = read('ios-desktop/js/nav-bar.js');
-  const ge = read('ios-desktop/js/gestures.js');
-  const aw = read('ios-desktop/js/app-window.js');
-  const bridge = read('ios-desktop/js/screen-pinning.js');
+  const ra = read('aosp-desktop/js/recent-apps.js');
+  const nb = read('aosp-desktop/js/nav-bar.js');
+  const ge = read('aosp-desktop/js/gestures.js');
+  const aw = read('aosp-desktop/js/app-window.js');
+  const bridge = read('aosp-desktop/js/screen-pinning.js');
 
   it('E1 recent-apps：固定入口 + 确认面板 + 退出导出 + recents 守卫', () => {
     expect(ra).toContain("id=\"recentPinBtn\"");
@@ -232,7 +232,7 @@ describe('F. 快照锚（docs/reference 权威链）', () => {
 });
 
 describe('G. CSS 锚（#179 准入 + AOSP 动画参数）', () => {
-  const css = read('ios-desktop/css/pixel-features.css');
+  const css = read('aosp-desktop/css/pixel-features.css');
   it('G1 面板 z 域 8000（recents 750 之上）+ 背景渐入 1s + 面板 300ms', () => {
     expect(css).toMatch(/\.sp-prompt-overlay\s*\{[^}]*z-index:\s*8000/);
     expect(css).toMatch(/spOverlayIn 1s ease/);

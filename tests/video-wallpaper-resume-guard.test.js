@@ -24,7 +24,7 @@ const ROOT = resolve(__dirname, '..');
 const src = (p) => readFileSync(resolve(ROOT, p), 'utf8');
 
 describe('v8.23 #69 视频壁纸恢复位置连续性守卫（video-wallpaper.js）', () => {
-  const vw = src('ios-desktop/js/video-wallpaper.js');
+  const vw = src('aosp-desktop/js/video-wallpaper.js');
 
   // —— 看门狗切片（定义形态锚点） ——
   const iWatch = vw.indexOf('function startWatch() {');
@@ -103,7 +103,7 @@ describe('v8.23 #69 视频壁纸恢复位置连续性守卫（video-wallpaper.js
 });
 
 describe('v8.23 #69 防回潮与兼容（video-wallpaper.js / desktop-blur.js）', () => {
-  const vw = src('ios-desktop/js/video-wallpaper.js');
+  const vw = src('aosp-desktop/js/video-wallpaper.js');
 
   it('旧无守卫看门狗形态退役（裸 resume 双分支 if/else 不再存在）', () => {
     // 旧实现：`if (shouldPause && !videoEl.paused) videoEl.pause(); else if (...) play()`
@@ -123,7 +123,7 @@ describe('v8.23 #69 防回潮与兼容（video-wallpaper.js / desktop-blur.js）
   });
 
   it('blur 引擎零回归：快照路径仍只读帧（不触碰视频时间轴）', () => {
-    const blur = src('ios-desktop/js/desktop-blur.js');
+    const blur = src('aosp-desktop/js/desktop-blur.js');
     const iRefresh = blur.indexOf('export function refreshBlurSnapshot(force = false) {');
     const seg = blur.slice(iRefresh, iRefresh + 2600);
     expect(seg).toContain('drawImage(source, dx, dy, dw, dh)');

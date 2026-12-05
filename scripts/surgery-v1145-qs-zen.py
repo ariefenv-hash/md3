@@ -16,8 +16,8 @@
 import re
 import sys
 
-SRC = 'ios-desktop/js/quick-settings.js'
-DST = 'ios-desktop/js/qs-zen.js'
+SRC = 'aosp-desktop/js/quick-settings.js'
+DST = 'aosp-desktop/js/qs-zen.js'
 
 with open(SRC, 'r', encoding='utf-8') as f:
     lines = f.read().split('\n')
@@ -37,7 +37,7 @@ at(893, 'zen-device-effects')
 at(913, 'function zenEvalRulesTick() {')
 at(927, "window.__zenDebug = {")
 at(948, "d.type === 'DND_SET'")
-at(968, "const BATTERY_SAVER_KEY = 'ios-desktop:battery-saver';")
+at(968, "const BATTERY_SAVER_KEY = 'aosp-desktop:battery-saver';")
 at(975, 'export function setBatterySaverActive(')
 at(1002, 'export function restoreBatterySaverState() {')
 at(1008, '}')

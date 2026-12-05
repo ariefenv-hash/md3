@@ -14,8 +14,8 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const HTML = readFileSync(join(ROOT, 'ios-desktop/apps/ocr/index.html'), 'utf-8');
-const APP = readFileSync(join(ROOT, 'ios-desktop/apps/ocr/app.mjs'), 'utf-8');
+const HTML = readFileSync(join(ROOT, 'aosp-desktop/apps/ocr/index.html'), 'utf-8');
+const APP = readFileSync(join(ROOT, 'aosp-desktop/apps/ocr/app.mjs'), 'utf-8');
 const VITE = readFileSync(join(ROOT, 'vite.config.js'), 'utf-8');
 
 describe('v11.22 #181 第四批 ocr：令牌化收尾（裸白黑清零）', () => {
@@ -82,10 +82,10 @@ describe('v11.22 #181 第四批 ocr：SDK 接入（历史镜像 / notify / clipb
 });
 
 describe('v11.22 #181 第四批 ocr：形态语言（带手柄 + 整排联动）', () => {
-  it('结果字号带手柄：.mdslider 0.85–1.3× → --res-font-scale 乘算 .oc-res-area + --p 同步 + localStorage ocr-res-font-v1（v11.50 #283 批3 收编 ios-desktop:ocr-res-font-v1）', () => {
+  it('结果字号带手柄：.mdslider 0.85–1.3× → --res-font-scale 乘算 .oc-res-area + --p 同步 + localStorage ocr-res-font-v1（v11.50 #283 批3 收编 aosp-desktop:ocr-res-font-v1）', () => {
     expect(HTML).toMatch(/id="ocFontSlider" data-test="oc-font-slider" min="0\.85" max="1\.3" step="0\.05" value="1"/);
     expect(HTML).toMatch(/font-size: calc\(13px \* var\(--res-font-scale, 1\)\);/);
-    expect(APP).toMatch(/var KEY = 'ios-desktop:ocr-res-font-v1';/); // v11.50 #283 批3：收编重锚
+    expect(APP).toMatch(/var KEY = 'aosp-desktop:ocr-res-font-v1';/); // v11.50 #283 批3：收编重锚
     expect(APP).toMatch(/fontSlider\.style\.setProperty\('--p', Math\.round\(\(\(f - min\) \/ \(max - min\)\) \* 100\) \+ '%'\);/);
     expect(APP).toMatch(/document\.documentElement\.style\.setProperty\('--res-font-scale', String\(f\)\);/);
   });

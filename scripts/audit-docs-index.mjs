@@ -157,7 +157,7 @@ const TOP_FILE_NOTES = [
   [/^HANDOFF\.md$/, '交接快照入口（#234②，新实例先读本件）'],
   [/^ROADMAP\.md$/, '路线图'],
   [/^worklog\.md$/, '轮次真源（#18 SOP 第 2 步）'],
-  [/^ios-quirks\.md$/, '浏览器 quirk 台账（#287）'],
+  [/^aosp-quirks\.md$/, '浏览器 quirk 台账（#287）'],
   [/^globals-registry\.json$/, '全局注册表（机读）'],
   [/^globals-registry\.md$/, '全局注册表（人读）'],
   [/^visual-admission-baseline\.json$/, '视觉准入基线（#243，机读）'],

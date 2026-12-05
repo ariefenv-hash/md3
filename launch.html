@@ -4,7 +4,7 @@
     <!-- #293 定位：MD3 启动分享落地页（launch.html）—— 与 index.html 职责互补的第二 HTML 入口：
          面向聊天软件/社交媒体分享场景（og:/twitter: 卡片 + 免安装一键「进入桌面」跳转主壳），
          单文件零构建（vite.config.js 拷贝+压缩落 dist，e2e:dist 关键资源清单 #299 首锚回归）。
-         维护纪律：本文件在仓库根、不在 roll-version.py 扫描集（tests+ios-desktop/**）→
+         维护纪律：本文件在仓库根、不在 roll-version.py 扫描集（tests+aosp-desktop/**）→
          版本字样禁止硬编码（badge 经下方 fetch('sw.js') 动态填充，settings.js fillSysVer 提取链同律）；
          应用数对齐 #267 README 真源口径（41 个 iframe 子应用）；本文件代码层面零引用方（纯 URL 直达入口）。 -->
     <meta charset="UTF-8" />
@@ -679,8 +679,8 @@
       (function () {
         /* ==================== 种子色切换：改一个变量，整页 MD3 动态换装 ==================== */
         var seeds = document.querySelectorAll('.seed');
-        // #283 处置②批次2：裸键收编 ios-desktop:launch-seed-hue（新键缺失时回落旧键并一次性搬移；读写点全走常量零改动）
-        var SEED_HUE_KEY = 'ios-desktop:launch-seed-hue';
+        // #283 处置②批次2：裸键收编 aosp-desktop:launch-seed-hue（新键缺失时回落旧键并一次性搬移；读写点全走常量零改动）
+        var SEED_HUE_KEY = 'aosp-desktop:launch-seed-hue';
         (function () { try { if (localStorage.getItem(SEED_HUE_KEY) === null) { var o = localStorage.getItem('launch-seed-hue'); if (o !== null) { localStorage.setItem(SEED_HUE_KEY, o); localStorage.removeItem('launch-seed-hue'); } } } catch (e) {} })();
         var saved = null;
         try { saved = localStorage.getItem(SEED_HUE_KEY); } catch (e) {}
@@ -729,7 +729,7 @@
         });
 
         /* ==================== #293 版本字样动态填充（反漂移治本） ====================
-           本文件不在 roll-version.py 扫描集（tests+ios-desktop/**）→ 硬编码版本号
+           本文件不在 roll-version.py 扫描集（tests+aosp-desktop/**）→ 硬编码版本号
            必然漂移（实证：陈旧版本字样落后 41 版无人发现，本卡起 badge 动态填充）。与 settings.js fillSysVer
            同律 fetch('sw.js') 锚定 VERSION 常量赋值行提取（本文件在仓库根，
            源码态 serve 根/dist 态 dist 根双态命中；占位符→'最新' 映射，fetch 失败

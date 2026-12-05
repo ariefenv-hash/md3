@@ -29,8 +29,8 @@ import {
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const VITE_CFG = readFileSync(join(ROOT, 'vite.config.js'), 'utf-8');
-const COMPONENT_CSS = readFileSync(join(ROOT, 'ios-desktop/apps/_shared/idle-slider.css'), 'utf-8');
-const COMPONENT_JS = readFileSync(join(ROOT, 'ios-desktop/apps/_shared/idle-slider.js'), 'utf-8');
+const COMPONENT_CSS = readFileSync(join(ROOT, 'aosp-desktop/apps/_shared/idle-slider.css'), 'utf-8');
+const COMPONENT_JS = readFileSync(join(ROOT, 'aosp-desktop/apps/_shared/idle-slider.js'), 'utf-8');
 const AUDIT_SRC = readFileSync(join(ROOT, 'scripts/audit-app-quality.mjs'), 'utf-8');
 
 // ---------- 临时夹具工厂（#230 验收用例的可穷举最小应用） ----------
@@ -177,14 +177,14 @@ describe('#227 滑块单源化 · 组件真源与全库接入', () => {
     const APPS = ['bytebeat', 'calculator', 'contacts', 'dice', 'flow11', 'gravity', 'markdown',
       'music', 'ocr', 'pdf', 'photos', 'radio', 'threes', 'typing', 'weather'];
     for (const app of APPS) {
-      const src = readFileSync(join(ROOT, `ios-desktop/apps/${app}/index.html`), 'utf-8');
+      const src = readFileSync(join(ROOT, `aosp-desktop/apps/${app}/index.html`), 'utf-8');
       expect(src, app).toContain('../_shared/idle-slider.css');
       // v11.22 #286 续五批：markdown 导出页模板真身上移 apps/markdown/core.js（buildExportPage），
       // idle-slider.js 引用随真身走 core.js 单一真源；index.html 经 window.__markdownCore.buildExportPage
       // 消费同一份（R142 v175/v181 内联实现锚上移先例同律）。演进前内联锚存档：
       // markdown/index.html contains '<scr' + 'ipt src="../_shared/idle-slider.js">'
       if (app === 'markdown') {
-        const coreSrc = readFileSync(join(ROOT, `ios-desktop/apps/${app}/core.js`), 'utf-8');
+        const coreSrc = readFileSync(join(ROOT, `aosp-desktop/apps/${app}/core.js`), 'utf-8');
         expect(coreSrc, app).toContain('../_shared/idle-slider.js');
         expect(src, app).toContain('window.__markdownCore.buildExportPage');
       } else {

@@ -72,7 +72,7 @@
 
 | core | 宿主文件 | 被 vitest 消费 |
 |---|---|---|
-| `clockCore` | `ios-desktop/js/clock-core.js`、`ios-desktop/js/clock-core.mjs` | ✓ |
+| `clockCore` | `aosp-desktop/js/clock-core.js`、`aosp-desktop/js/clock-core.mjs` | ✓ |
 
 ## 零触达应用风险序（zero-touch · 补 core 提取候补）
 
@@ -82,51 +82,51 @@
 
 | core | 宿主 | vitest 消费 |
 |---|---|---|
-| `archiveCore` | `ios-desktop/apps/archive/core.js`、`ios-desktop/apps/archive/index.html` | ✓（tests 提及） |
-| `asCatalogCore` | `ios-desktop/js/apps/appstore.js` | ✓（tests 提及） |
-| `bytebeatCore` | `ios-desktop/apps/bytebeat/index.html`、`ios-desktop/js/bytebeat-core.js` | ✓（tests 提及） |
-| `calendarCore` | `ios-desktop/apps/calendar/core.js`、`ios-desktop/apps/calendar/index.html` | ✓（tests 提及） |
-| `cameraCore` | `ios-desktop/apps/camera/core.js`、`ios-desktop/apps/camera/index.html` | ✓（tests 提及） |
-| `chatbotCore` | `ios-desktop/apps/messages/index.html`、`ios-desktop/js/chatbot-core.js` | ✓（tests 提及） |
-| `chessCore` | `ios-desktop/apps/chess/index.html`、`ios-desktop/js/chess-core.js` | ✓（tests 提及） |
-| `clockCore` | `ios-desktop/js/clock-core.js`、`ios-desktop/js/clock-core.mjs` | ✓（tests 提及） |
-| `codeEditorCore` | `ios-desktop/apps/code-editor/app.mjs`、`ios-desktop/js/code-editor-core.js` | ✓（tests 提及） |
-| `contactsCore` | `ios-desktop/apps/contacts/core.js`、`ios-desktop/apps/contacts/index.html` | ✓（tests 提及） |
-| `diceCore` | `ios-desktop/apps/dice/core.js`、`ios-desktop/apps/dice/index.html` | ✓（tests 提及） |
-| `drawCircleCore` | `ios-desktop/apps/drawcircle/core.js`、`ios-desktop/apps/drawcircle/index.html` | ✓（tests 提及） |
-| `drivingCore` | `ios-desktop/apps/driving/index.html`、`ios-desktop/js/driving-core.js` | ✓（tests 提及） |
-| `filesCore` | `ios-desktop/js/apps/files.js`、`ios-desktop/js/files-core.js`、`ios-desktop/js/installer-core.js`、`ios-desktop/js/recorder-core.js` | ✓（tests 提及） |
-| `flow11Core` | `ios-desktop/apps/flow11/core.js`、`ios-desktop/apps/flow11/index.html` | ✓（tests 提及） |
-| `fxCore` | `ios-desktop/apps/calculator/index.html`、`ios-desktop/js/fx-core.js` | ✓（tests 提及） |
-| `game2048Core` | `ios-desktop/apps/game2048/core.js`、`ios-desktop/apps/game2048/index.html` | ✓（tests 提及） |
-| `gravityCore` | `ios-desktop/apps/gravity/core.js`、`ios-desktop/apps/gravity/index.html` | ✓（tests 提及） |
-| `installerCore` | `ios-desktop/js/apps/installer.js`、`ios-desktop/js/installer-core.js` | ✓（tests 提及） |
-| `lyricCore` | `ios-desktop/apps/music/index.html`、`ios-desktop/apps/music/lyric-core.js`、`ios-desktop/apps/music/lyric-views.js` | ✓（tests 提及） |
-| `markdownCore` | `ios-desktop/apps/markdown/core.js`、`ios-desktop/apps/markdown/index.html` | ✓（tests 提及） |
-| `messagesRichCore` | `ios-desktop/apps/messages/index.html`、`ios-desktop/js/messages-rich-core.js` | ✓（tests 提及） |
-| `midiPlayerCore` | `ios-desktop/apps/midi-player/app.mjs`、`ios-desktop/js/midi-player-core.js` | ✓（tests 提及） |
-| `notesCore` | `ios-desktop/apps/notes/core.js`、`ios-desktop/apps/notes/index.html` | ✓（tests 提及） |
-| `ocrCore` | `ios-desktop/apps/ocr/app.mjs`、`ios-desktop/js/ocr-core.js` | ✓（tests 提及） |
-| `pdfCore` | `ios-desktop/apps/pdf/core.js`、`ios-desktop/apps/pdf/index.html` | ✓（tests 提及） |
-| `phoneCore` | `ios-desktop/apps/phone/core.js`、`ios-desktop/apps/phone/index.html` | ✓（tests 提及） |
-| `photoCore` | `ios-desktop/apps/photos/core.js`、`ios-desktop/apps/photos/index.html` | ✓（tests 提及） |
-| `pianoCore` | `ios-desktop/apps/piano/index.html`、`ios-desktop/js/piano-core.js` | ✓（tests 提及） |
-| `pingCore` | `ios-desktop/apps/ping/index.html`、`ios-desktop/js/ping-core.js` | ✓（tests 提及） |
-| `pythonCore` | `ios-desktop/apps/python/index.html`、`ios-desktop/js/python-core.js` | ✓（tests 提及） |
-| `radioCore` | `ios-desktop/apps/radio/index.html`、`ios-desktop/js/radio-core.js` | ✓（tests 提及） |
-| `recorderCore` | `ios-desktop/js/apps/recorder.js`、`ios-desktop/js/installer-core.js`、`ios-desktop/js/recorder-core.js` | ✓（tests 提及） |
-| `rxCore` | `ios-desktop/apps/reaction/index.html` | ✓（tests 提及） |
-| `safariCore` | `ios-desktop/apps/safari/core.js`、`ios-desktop/apps/safari/index.html` | ✓（tests 提及） |
-| `settingsCore` | `ios-desktop/js/apps/settings-pages/a11y.js`、`ios-desktop/js/apps/settings-pages/about.js`、`ios-desktop/js/apps/settings-pages/color-motion.js`、`ios-desktop/js/apps/settings-pages/daltonizer.js`、`ios-desktop/js/apps/settings-pages/display.js`、`ios-desktop/js/apps/settings-pages/location.js`、`ios-desktop/js/apps/settings-pages/notif.js`、`ios-desktop/js/apps/settings-pages/sound.js`、`ios-desktop/js/apps/settings-pages/text-reading.js`、`ios-desktop/js/apps/settings.js`、`ios-desktop/js/settings-core.js` | ✓（tests 提及） |
-| `shortcutsCore` | `ios-desktop/apps/shortcuts/core.js`、`ios-desktop/apps/shortcuts/index.html` | ✓（tests 提及） |
-| `stocksCore` | `ios-desktop/apps/stocks/core.js`、`ios-desktop/apps/stocks/index.html` | ✓（tests 提及） |
-| `sttCore` | `ios-desktop/apps/stt/index.html`、`ios-desktop/js/stt-core.js` | ✓（tests 提及） |
-| `terminalCore` | `ios-desktop/apps/terminal/index.html`、`ios-desktop/js/terminal-core.js` | ✓（tests 提及） |
-| `threesCore` | `ios-desktop/apps/threes/core.js`、`ios-desktop/apps/threes/index.html` | ✓（tests 提及） |
-| `translateCore` | `ios-desktop/apps/translate/core.js`、`ios-desktop/apps/translate/index.html` | ✓（tests 提及） |
-| `typingCore` | `ios-desktop/apps/typing/core.js`、`ios-desktop/apps/typing/index.html` | ✓（tests 提及） |
-| `weatherCore` | `ios-desktop/apps/weather/core.js`、`ios-desktop/apps/weather/index.html` | ✓（tests 提及） |
-| `wordCore` | `ios-desktop/apps/typing/index.html`、`ios-desktop/apps/word/index.html`、`ios-desktop/js/word-core.js` | ✓（tests 提及） |
+| `archiveCore` | `aosp-desktop/apps/archive/core.js`、`aosp-desktop/apps/archive/index.html` | ✓（tests 提及） |
+| `asCatalogCore` | `aosp-desktop/js/apps/appstore.js` | ✓（tests 提及） |
+| `bytebeatCore` | `aosp-desktop/apps/bytebeat/index.html`、`aosp-desktop/js/bytebeat-core.js` | ✓（tests 提及） |
+| `calendarCore` | `aosp-desktop/apps/calendar/core.js`、`aosp-desktop/apps/calendar/index.html` | ✓（tests 提及） |
+| `cameraCore` | `aosp-desktop/apps/camera/core.js`、`aosp-desktop/apps/camera/index.html` | ✓（tests 提及） |
+| `chatbotCore` | `aosp-desktop/apps/messages/index.html`、`aosp-desktop/js/chatbot-core.js` | ✓（tests 提及） |
+| `chessCore` | `aosp-desktop/apps/chess/index.html`、`aosp-desktop/js/chess-core.js` | ✓（tests 提及） |
+| `clockCore` | `aosp-desktop/js/clock-core.js`、`aosp-desktop/js/clock-core.mjs` | ✓（tests 提及） |
+| `codeEditorCore` | `aosp-desktop/apps/code-editor/app.mjs`、`aosp-desktop/js/code-editor-core.js` | ✓（tests 提及） |
+| `contactsCore` | `aosp-desktop/apps/contacts/core.js`、`aosp-desktop/apps/contacts/index.html` | ✓（tests 提及） |
+| `diceCore` | `aosp-desktop/apps/dice/core.js`、`aosp-desktop/apps/dice/index.html` | ✓（tests 提及） |
+| `drawCircleCore` | `aosp-desktop/apps/drawcircle/core.js`、`aosp-desktop/apps/drawcircle/index.html` | ✓（tests 提及） |
+| `drivingCore` | `aosp-desktop/apps/driving/index.html`、`aosp-desktop/js/driving-core.js` | ✓（tests 提及） |
+| `filesCore` | `aosp-desktop/js/apps/files.js`、`aosp-desktop/js/files-core.js`、`aosp-desktop/js/installer-core.js`、`aosp-desktop/js/recorder-core.js` | ✓（tests 提及） |
+| `flow11Core` | `aosp-desktop/apps/flow11/core.js`、`aosp-desktop/apps/flow11/index.html` | ✓（tests 提及） |
+| `fxCore` | `aosp-desktop/apps/calculator/index.html`、`aosp-desktop/js/fx-core.js` | ✓（tests 提及） |
+| `game2048Core` | `aosp-desktop/apps/game2048/core.js`、`aosp-desktop/apps/game2048/index.html` | ✓（tests 提及） |
+| `gravityCore` | `aosp-desktop/apps/gravity/core.js`、`aosp-desktop/apps/gravity/index.html` | ✓（tests 提及） |
+| `installerCore` | `aosp-desktop/js/apps/installer.js`、`aosp-desktop/js/installer-core.js` | ✓（tests 提及） |
+| `lyricCore` | `aosp-desktop/apps/music/index.html`、`aosp-desktop/apps/music/lyric-core.js`、`aosp-desktop/apps/music/lyric-views.js` | ✓（tests 提及） |
+| `markdownCore` | `aosp-desktop/apps/markdown/core.js`、`aosp-desktop/apps/markdown/index.html` | ✓（tests 提及） |
+| `messagesRichCore` | `aosp-desktop/apps/messages/index.html`、`aosp-desktop/js/messages-rich-core.js` | ✓（tests 提及） |
+| `midiPlayerCore` | `aosp-desktop/apps/midi-player/app.mjs`、`aosp-desktop/js/midi-player-core.js` | ✓（tests 提及） |
+| `notesCore` | `aosp-desktop/apps/notes/core.js`、`aosp-desktop/apps/notes/index.html` | ✓（tests 提及） |
+| `ocrCore` | `aosp-desktop/apps/ocr/app.mjs`、`aosp-desktop/js/ocr-core.js` | ✓（tests 提及） |
+| `pdfCore` | `aosp-desktop/apps/pdf/core.js`、`aosp-desktop/apps/pdf/index.html` | ✓（tests 提及） |
+| `phoneCore` | `aosp-desktop/apps/phone/core.js`、`aosp-desktop/apps/phone/index.html` | ✓（tests 提及） |
+| `photoCore` | `aosp-desktop/apps/photos/core.js`、`aosp-desktop/apps/photos/index.html` | ✓（tests 提及） |
+| `pianoCore` | `aosp-desktop/apps/piano/index.html`、`aosp-desktop/js/piano-core.js` | ✓（tests 提及） |
+| `pingCore` | `aosp-desktop/apps/ping/index.html`、`aosp-desktop/js/ping-core.js` | ✓（tests 提及） |
+| `pythonCore` | `aosp-desktop/apps/python/index.html`、`aosp-desktop/js/python-core.js` | ✓（tests 提及） |
+| `radioCore` | `aosp-desktop/apps/radio/index.html`、`aosp-desktop/js/radio-core.js` | ✓（tests 提及） |
+| `recorderCore` | `aosp-desktop/js/apps/recorder.js`、`aosp-desktop/js/installer-core.js`、`aosp-desktop/js/recorder-core.js` | ✓（tests 提及） |
+| `rxCore` | `aosp-desktop/apps/reaction/index.html` | ✓（tests 提及） |
+| `safariCore` | `aosp-desktop/apps/safari/core.js`、`aosp-desktop/apps/safari/index.html` | ✓（tests 提及） |
+| `settingsCore` | `aosp-desktop/js/apps/settings-pages/a11y.js`、`aosp-desktop/js/apps/settings-pages/about.js`、`aosp-desktop/js/apps/settings-pages/color-motion.js`、`aosp-desktop/js/apps/settings-pages/daltonizer.js`、`aosp-desktop/js/apps/settings-pages/display.js`、`aosp-desktop/js/apps/settings-pages/location.js`、`aosp-desktop/js/apps/settings-pages/notif.js`、`aosp-desktop/js/apps/settings-pages/sound.js`、`aosp-desktop/js/apps/settings-pages/text-reading.js`、`aosp-desktop/js/apps/settings.js`、`aosp-desktop/js/settings-core.js` | ✓（tests 提及） |
+| `shortcutsCore` | `aosp-desktop/apps/shortcuts/core.js`、`aosp-desktop/apps/shortcuts/index.html` | ✓（tests 提及） |
+| `stocksCore` | `aosp-desktop/apps/stocks/core.js`、`aosp-desktop/apps/stocks/index.html` | ✓（tests 提及） |
+| `sttCore` | `aosp-desktop/apps/stt/index.html`、`aosp-desktop/js/stt-core.js` | ✓（tests 提及） |
+| `terminalCore` | `aosp-desktop/apps/terminal/index.html`、`aosp-desktop/js/terminal-core.js` | ✓（tests 提及） |
+| `threesCore` | `aosp-desktop/apps/threes/core.js`、`aosp-desktop/apps/threes/index.html` | ✓（tests 提及） |
+| `translateCore` | `aosp-desktop/apps/translate/core.js`、`aosp-desktop/apps/translate/index.html` | ✓（tests 提及） |
+| `typingCore` | `aosp-desktop/apps/typing/core.js`、`aosp-desktop/apps/typing/index.html` | ✓（tests 提及） |
+| `weatherCore` | `aosp-desktop/apps/weather/core.js`、`aosp-desktop/apps/weather/index.html` | ✓（tests 提及） |
+| `wordCore` | `aosp-desktop/apps/typing/index.html`、`aosp-desktop/apps/word/index.html`、`aosp-desktop/js/word-core.js` | ✓（tests 提及） |
 
 ## 档位口径
 

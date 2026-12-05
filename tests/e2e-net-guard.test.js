@@ -71,13 +71,13 @@ describe('v11.50 #299 dist 关键资源存在性清单（双保险）', () => {
   it('KEY_RESOURCES 八项在册，#298/#297 两事故文件为永久回归锚', () => {
     const s = runner();
     expect(s).toContain("'index.html',");
-    expect(s).toContain("'ios-desktop/index.html',");
+    expect(s).toContain("'aosp-desktop/index.html',");
     expect(s).toContain("'launch.html',");
     expect(s).toContain("'manifest.webmanifest',");
     expect(s).toContain("'precache-manifest.json',");
     expect(s).toContain("'sw.js',");
-    expect(s).toContain("'ios-desktop/catalog.json',"); // #298 实证缺件
-    expect(s).toContain("'ios-desktop/js/aosp/alarm-ringtone.js',"); // #297 实证缺件
+    expect(s).toContain("'aosp-desktop/catalog.json',"); // #298 实证缺件
+    expect(s).toContain("'aosp-desktop/js/aosp/alarm-ringtone.js',"); // #297 实证缺件
   });
 
   it('关键资源断言在册：逐项 HTTP 200 非空 + dist 无实物先行判定', () => {

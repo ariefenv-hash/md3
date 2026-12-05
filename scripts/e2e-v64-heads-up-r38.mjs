@@ -4,7 +4,7 @@
 // ⑥touch acceptance 700ms 内触摸被拒 ⑦K 零 pageerror 全程
 import { chromium } from 'playwright';
 const CHROME = '/home/z/.cache/ms-playwright/chromium-1200/chrome-linux64/chrome';
-const BASE = process.env.E2E_BASE || 'http://127.0.0.1:8080/ios-desktop/index.html?nolock=1';
+const BASE = process.env.E2E_BASE || 'http://127.0.0.1:8080/aosp-desktop/index.html?nolock=1';
 let pass = 0, fail = 0;
 const t = (name, cond, detail = '') => {
   if (cond) { pass++; console.log(`  ok  ${name}${detail ? ' | ' + detail : ''}`); }
@@ -27,7 +27,7 @@ const send = (id, appId = '') => page.evaluate(([nid, aid]) => {
 }, [id, appId]);
 // notifications.js 无 window 全局导出 → 动态 import 缓存
 await page.evaluate(async () => {
-  window.__notiMod = await import('/ios-desktop/js/notifications.js');
+  window.__notiMod = await import('/aosp-desktop/js/notifications.js');
 });
 const dbg = () => page.evaluate(() => {
   const d = window.__headsUpDebug;
@@ -113,7 +113,7 @@ t('E1 点击横幅 → calculator 应用开启', await page.evaluate(() => {
   return !!win && /计算器|calculator/i.test(win.textContent || '');
 }));
 await page.evaluate(async () => {
-  const { closeApp } = await import('/ios-desktop/js/app-window.js');
+  const { closeApp } = await import('/aosp-desktop/js/app-window.js');
   closeApp();
 });
 await sleep(800);
@@ -142,7 +142,7 @@ t('F2 下滑 → 横幅即时清栈（数据仍在 Feed）', await page.evaluate
   kept: window.__notiMod.getNotifications().some(n => n.id === 'v64-shade-a'),
 })).then(r => r.dead && r.kept));
 await page.evaluate(async () => {
-  const { closePullPanels } = await import('/ios-desktop/js/pull-down-gesture.js');
+  const { closePullPanels } = await import('/aosp-desktop/js/pull-down-gesture.js');
   closePullPanels();
 });
 await sleep(800);

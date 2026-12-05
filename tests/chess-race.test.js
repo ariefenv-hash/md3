@@ -15,11 +15,11 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => readFileSync(join(ROOT, p), 'utf8');
 
 // ---------- 沙箱提取（IIFE → window.__chessCore，与 v132 同款） ----------
-const CORE_SRC = read('ios-desktop/js/chess-core.js');
+const CORE_SRC = read('aosp-desktop/js/chess-core.js');
 const ctx = { window: {} };
 new Function('window', CORE_SRC)(ctx.window);
 const C = ctx.window.__chessCore;
-const HTML = read('ios-desktop/apps/chess/index.html');
+const HTML = read('aosp-desktop/apps/chess/index.html');
 
 function fromFen(fen) {
   const b = new Array(64).fill(null);

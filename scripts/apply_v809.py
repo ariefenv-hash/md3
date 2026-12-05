@@ -4,7 +4,7 @@
 # 新块 = AOSP storage_dashboard_fragment.xml 权威结构（17 keys）+ 既有 Web 扩展卡保留
 import io, sys
 
-PATH = 'ios-desktop/js/apps/settings.js'
+PATH = 'aosp-desktop/js/apps/settings.js'
 src = io.open(PATH, encoding='utf-8').read()
 
 START = "      // 页 7：存储空间占用"

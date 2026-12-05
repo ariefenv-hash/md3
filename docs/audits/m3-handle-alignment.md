@@ -5,7 +5,7 @@
 
 ## 一、结论
 
-`ios-desktop/apps/_shared/idle-slider.css` 已按 `SliderTokens.kt` 原值落地，**无头 Chromium 像素级实证通过**：4×44 竖条真实绘制 44px、交互态缩到 2px、17 个接入应用布局零改动。
+`aosp-desktop/apps/_shared/idle-slider.css` 已按 `SliderTokens.kt` 原值落地，**无头 Chromium 像素级实证通过**：4×44 竖条真实绘制 44px、交互态缩到 2px、17 个接入应用布局零改动。
 
 | 项 | AOSP M3 | 对齐前 | 对齐后 | 判定 |
 | --- | --- | --- | --- | --- |
@@ -60,7 +60,7 @@
 import { chromium } from 'file:///opt/md3-src/node_modules/playwright/index.mjs';
 import sharp from '/usr/local/lib/node_modules/sharp/dist/index.cjs';
 import { readFileSync } from 'node:fs';
-const CSS = readFileSync('/opt/md3-src/ios-desktop/apps/_shared/idle-slider.css', 'utf8');
+const CSS = readFileSync('/opt/md3-src/aosp-desktop/apps/_shared/idle-slider.css', 'utf8');
 const browser = await chromium.launch({ headless: true, executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] });
 const page = await browser.newPage({ viewport: { width: 420, height: 200 }, deviceScaleFactor: 1 });
 await page.setContent(`<style>body{margin:0;background:#fff;padding:40px 30px}
@@ -90,7 +90,7 @@ await browser.close();
 | `tests/v1037-app-quality-audit.test.js` | 标题 + 常态/交互正则 + 新增 `margin-top: -14px` / track 16px 断言 |
 | `tests/batch2.test.js` / `tests/batch5.test.js` | 活跃描述注释同步（不再写「hover 胶囊」） |
 | `scripts/e2e-v1037-slider-unify.mjs` | S1d 样式表直探的 `thumbRule` / `activeRule` |
-| `ios-desktop/apps/pdf/index.html` | 页码滑条头注（描述当前组件行为，非史实） |
+| `aosp-desktop/apps/pdf/index.html` | 页码滑条头注（描述当前组件行为，非史实） |
 
 `docs/worklog.md`、`reflection-259-breakdown-r160.md`、`dist/`、已关闭议题按史实契约保留。
 

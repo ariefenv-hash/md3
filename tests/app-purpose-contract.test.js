@@ -20,7 +20,7 @@ import { tmpdir } from 'node:os';
 
 const ROOT = resolve(__dirname, '..');
 const src = (p) => readFileSync(resolve(ROOT, p), 'utf8');
-const APPS_DATA = 'ios-desktop/js/apps-data.js';
+const APPS_DATA = 'aosp-desktop/js/apps-data.js';
 const MARKER = '用途：';
 const IMPORT_RE = /^import\s+(\w+)\s+from\s+'(\.\/apps\/[^']+\.js)';\s*(\/\/.*)?$/;
 
@@ -107,7 +107,7 @@ describe('v11.50 #296 apps-data.js 清单级契约（独立解析 + 功能实跑
 
   it('⑨ 定义文件逐条在位（import 指向的 js/apps/*.js 真实存在）', () => {
     for (const p of purposes) {
-      const defPath = resolve(ROOT, 'ios-desktop/js', p.relPath.replace(/^\.\//, ''));
+      const defPath = resolve(ROOT, 'aosp-desktop/js', p.relPath.replace(/^\.\//, ''));
       expect(existsSync(defPath), `${p.varName} → ${p.relPath}`).toBe(true);
     }
   });

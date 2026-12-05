@@ -17,7 +17,7 @@ import { fileURLToPath } from 'node:url';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(root, 'docs/v818');
 mkdirSync(OUT, { recursive: true });
-const BASE = 'http://127.0.0.1:8081/ios-desktop/index.html';
+const BASE = 'http://127.0.0.1:8081/aosp-desktop/index.html';
 const EXE = '/home/z/.cache/ms-playwright/chromium-1200/chrome-linux64/chrome';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -36,7 +36,7 @@ await page.waitForTimeout(1200);
 
 // ---------- A. Path2D 判别点（真引擎轮廓） ----------
 const chk = await page.evaluate(async () => {
-  const m = await import('/ios-desktop/js/m3e.js');
+  const m = await import('/aosp-desktop/js/m3e.js');
   const c = m.M3E_LOADER_SHAPES[5];
   const S = 480;
   const p = new Path2D();
@@ -61,7 +61,7 @@ A('A3 基准：中心/谷深在内、形状外在外', chk.center === true && ch
 
 // ---------- C1. 静态填充大图（修复版 cookie4 + 判别点标记） ----------
 const shotStatic = await page.evaluate(async () => {
-  const m = await import('/ios-desktop/js/m3e.js');
+  const m = await import('/aosp-desktop/js/m3e.js');
   const c = m.M3E_LOADER_SHAPES[5];
   const S = 480;
   const cv = document.createElement('canvas');
@@ -87,7 +87,7 @@ A('C1 静态大图渲染', shotStatic === true);
 
 // ---------- B. 真 loader 运行 800ms ----------
 const loaderOk = await page.evaluate(async () => {
-  const m = await import('/ios-desktop/js/m3e.js');
+  const m = await import('/aosp-desktop/js/m3e.js');
   const box = document.createElement('div');
   box.id = 'v818Loader';
   box.style.cssText = 'position:fixed;right:24px;top:24px;';

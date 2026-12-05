@@ -20,7 +20,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const JS = join(ROOT, 'ios-desktop', 'js');
+const JS = join(ROOT, 'aosp-desktop', 'js');
 const AOSP = join(JS, 'aosp');
 const JSON_PATH = join(ROOT, 'docs', 'audits', 'dual-name-adjudication.json');
 
@@ -77,7 +77,7 @@ describe('v271 · B 组：生成件单真源与守恒', () => {
 
 describe('v271 · C 组：运行时加载裁决锚', () => {
   it('C1 两入口 html 零 <script src> 加载同名对两侧（纯 ESM import 图）', () => {
-    for (const html of [join(ROOT, 'index.html'), join(ROOT, 'ios-desktop', 'index.html')]) {
+    for (const html of [join(ROOT, 'index.html'), join(ROOT, 'aosp-desktop', 'index.html')]) {
       const txt = read(html);
       for (const stem of KNOWN_PAIRS) {
         expect(txt).not.toMatch(new RegExp(`<script[^>]*src=[^>]*${stem}\\.js`));

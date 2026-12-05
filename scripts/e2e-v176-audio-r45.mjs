@@ -9,7 +9,7 @@
 import { chromium } from 'playwright';
 
 const CHROME = '/home/z/.cache/ms-playwright/chromium-1200/chrome-linux64/chrome';
-const BASE = process.env.E2E_BASE || 'http://127.0.0.1:8080/ios-desktop/index.html?nolock=1';
+const BASE = process.env.E2E_BASE || 'http://127.0.0.1:8080/aosp-desktop/index.html?nolock=1';
 let pass = 0, fail = 0;
 const t = (name, cond, detail = '') => {
   if (cond) { pass++; console.log(`  ok  ${name}${detail ? ' | ' + detail : ''}`); }
@@ -29,8 +29,8 @@ await page.goto(BASE, { waitUntil: 'load', timeout: 30000 });
 await sleep(2500);
 
 const openById = (id) => page.evaluate(async (appId) => {
-  const { initialApps } = await import('/ios-desktop/js/apps-data.js');
-  const { openApp } = await import('/ios-desktop/js/app-window.js');
+  const { initialApps } = await import('/aosp-desktop/js/apps-data.js');
+  const { openApp } = await import('/aosp-desktop/js/app-window.js');
   openApp(initialApps.findIndex(a => a.id === appId));
 }, id);
 const frameOf = (frag) => page.frames().find(f => f.url().includes(frag));
@@ -40,7 +40,7 @@ const waitFrame = async (frag) => {
 };
 
 t('P0 51 应用在册（无注册链变更）', await page.evaluate(async () => {
-  const { initialApps } = await import('/ios-desktop/js/apps-data.js');
+  const { initialApps } = await import('/aosp-desktop/js/apps-data.js');
   return initialApps.length === 51;
 }));
 

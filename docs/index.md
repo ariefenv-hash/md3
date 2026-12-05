@@ -149,7 +149,7 @@
 | globals-registry.json | 全局注册表（机读） |
 | globals-registry.md | 全局注册表（人读） |
 | innerhtml-inventory.md | — |
-| ios-quirks.md | 浏览器 quirk 台账（#287） |
+| aosp-quirks.md | 浏览器 quirk 台账（#287） |
 | issue-259-breakdown.md | — |
 | keymap-inventory.json | — |
 | keymap.md | — |

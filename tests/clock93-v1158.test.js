@@ -6,11 +6,11 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import * as C from '../ios-desktop/apps/clock-app/clock93-core.mjs';
+import * as C from '../aosp-desktop/apps/clock-app/clock93-core.mjs';
 
 const ROOT = process.cwd();
-const APP = () => readFileSync(join(ROOT, 'ios-desktop/apps/clock-app/app.mjs'), 'utf8');
-const HTML = () => readFileSync(join(ROOT, 'ios-desktop/apps/clock-app/index.html'), 'utf8');
+const APP = () => readFileSync(join(ROOT, 'aosp-desktop/apps/clock-app/app.mjs'), 'utf8');
+const HTML = () => readFileSync(join(ROOT, 'aosp-desktop/apps/clock-app/index.html'), 'utf8');
 const TSV = () => readFileSync(join(ROOT, 'docs/reference/deskclock/gastown93/zh-strings.tsv'), 'utf8');
 
 // ================================================================ ① core：per-alarm 模型扩展

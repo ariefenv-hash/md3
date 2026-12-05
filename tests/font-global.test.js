@@ -5,7 +5,7 @@
 //
 // 锚定层：
 //   ① md3-tokens.css 全局字体契约（@import 位置合法性 + 变量 + 基线规则）
-//   ② 与宿主 base.css / ios-desktop/index.html 的字体栈逐字一致（两端同源锁定）
+//   ② 与宿主 base.css / aosp-desktop/index.html 的字体栈逐字一致（两端同源锁定）
 //   ③ 15 处子应用 body/root 级硬编码栈归一（旧串清零 + 新串落位）
 //   ④ 图标/等宽/品牌展示字体保护位原样（Material Icons/Symbols、--mono、
 //     Playfair/Cinzel/Nunito/Google Sans 展示作用域、clock-app --f 契约）
@@ -19,12 +19,12 @@ import { resolve, dirname } from 'node:path';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const R = (p) => readFileSync(resolve(__dirname, '..', p), 'utf-8');
-const APP = (id) => `ios-desktop/apps/${id}/index.html`;
+const APP = (id) => `aosp-desktop/apps/${id}/index.html`;
 
 // ==================== ① md3-tokens.css 全局字体契约 ====================
 
 describe('v7.58 — md3-tokens.css 全局字体契约', () => {
-  const css = R('ios-desktop/apps/_shared/md3-tokens.css');
+  const css = R('aosp-desktop/apps/_shared/md3-tokens.css');
 
   it('@import Noto Serif SC 存在且位于全部规则之前（CSS 规范：先于任何规则）', () => {
     expect(css).toContain(
@@ -38,7 +38,7 @@ describe('v7.58 — md3-tokens.css 全局字体契约', () => {
   it('--md-text-font 全局正文唯一真源：与宿主 base.css html,body 栈逐字一致', () => {
     const m = /--md-text-font:\s*([^;]+);/.exec(css);
     expect(m).toBeTruthy();
-    const base = R('ios-desktop/css/base.css');
+    const base = R('aosp-desktop/css/base.css');
     const bm = /html,\s*body\s*\{[^}]*font-family:\s*([^;]+);/.exec(base);
     expect(bm).toBeTruthy();
     // 语义一致：压平空白 + 统一引号（base.css 双引号 / tokens 单引号，CSS 等价）
@@ -62,9 +62,9 @@ describe('v7.58 — md3-tokens.css 全局字体契约', () => {
 // ==================== ② 字体加载两端同源 ====================
 
 describe('v7.58 — 字体加载与宿主同 URL 同权重', () => {
-  it('tokens @import 与 ios-desktop/index.html 的 Noto Serif SC 链接同参数', () => {
-    const css = R('ios-desktop/apps/_shared/md3-tokens.css');
-    const shell = R('ios-desktop/index.html');
+  it('tokens @import 与 aosp-desktop/index.html 的 Noto Serif SC 链接同参数', () => {
+    const css = R('aosp-desktop/apps/_shared/md3-tokens.css');
+    const shell = R('aosp-desktop/index.html');
     const family = 'Noto+Serif+SC:wght@300;400;600;700';
     expect(css).toContain(family);
     expect(shell).toContain(family);

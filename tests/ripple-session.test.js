@@ -15,8 +15,8 @@ import {
   computeTurbulenceUniforms,
   ExpressiveRippleSurface,
   FAST_OUT_SLOW_IN,
-} from '../ios-desktop/js/aosp/expressive-ripple.js';
-import { parseColorToVec4 } from '../ios-desktop/js/ripple-fx.js';
+} from '../aosp-desktop/js/aosp/expressive-ripple.js';
+import { parseColorToVec4 } from '../aosp-desktop/js/ripple-fx.js';
 
 let nowMs = 1_000_000;
 let spy;

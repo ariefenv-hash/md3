@@ -14,7 +14,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const PORT = 8996;
-const BASE = `http://127.0.0.1:${PORT}/ios-desktop/index.html`;
+const BASE = `http://127.0.0.1:${PORT}/aosp-desktop/index.html`;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const EXE = process.env.CHROME_EXE || '/home/z/.cache/ms-playwright/chromium-1200/chrome-linux64/chrome';
 
@@ -93,7 +93,7 @@ try {
   await sleep(400);
   const s4 = await page.evaluate((wid) => {
     const inList = window.__widgetBoard.list().find((w) => w.id === wid);
-    const saved = JSON.parse(localStorage.getItem('ios-desktop:widget-board')).widgets.find((w) => w.id === wid);
+    const saved = JSON.parse(localStorage.getItem('aosp-desktop:widget-board')).widgets.find((w) => w.id === wid);
     return {
       domGone: !document.querySelector(`.widget-card[data-widget-id="${wid}"]`),
       kept: !!inList,
@@ -161,7 +161,7 @@ try {
   const s7 = await page.evaluate((wid) => ({
     domGone: !document.querySelector(`.widget-card[data-widget-id="${wid}"]`),
     listGone: !window.__widgetBoard.list().some((w) => w.id === wid),
-    saved: JSON.parse(localStorage.getItem('ios-desktop:widget-board')).widgets.some((w) => w.id === wid),
+    saved: JSON.parse(localStorage.getItem('aosp-desktop:widget-board')).widgets.some((w) => w.id === wid),
   }), WID);
   A('S7 移除 → 配置销毁（DOM/list/storage 三清）', s7.domGone && s7.listGone && !s7.saved, JSON.stringify(s7));
 

@@ -35,7 +35,7 @@ import {
   safetyWarningVisible,
   isShowingSafetyWarning,
   SafeVolumeState,
-} from '../ios-desktop/js/aosp/volume-safety-warning.js';
+} from '../aosp-desktop/js/aosp/volume-safety-warning.js';
 
 describe('v9.26 · A. AOSP 快照在册（volume-dialog 五件）', () => {
   test('SoundDoseHelper.java 1378 行全量快照 + 状态机关键行在文', () => {
@@ -150,8 +150,8 @@ describe('v9.26 · D. SafeVolumeState 状态机真跑（SoundDoseHelper 同构�
 });
 
 describe('v9.26 · E. volume-dialog.js 接线（静态断言）', () => {
-  const vd = src('ios-desktop/js/volume-dialog.js');
-  const asm = src('ios-desktop/js/aosp/volume-safety-warning.js');
+  const vd = src('aosp-desktop/js/volume-dialog.js');
+  const asm = src('aosp-desktop/js/aosp/volume-safety-warning.js');
 
   test('三落值入口全部经 requestVolume 守门（音量键/拖拽/静音直通标注；#109 起 music 目标流守门，非媒体流独立通道）', () => {
     // v11.50 #109：stepVolume 路由分道——music 目标流仍走 requestVolume 守门（原语义保持），
@@ -199,7 +199,7 @@ describe('v9.26 · E. volume-dialog.js 接线（静态断言）', () => {
 describe('v9.26 · F. happy-dom 行为真跑（守门→拦截→确认/取消全链）', () => {
   let hooks;
   beforeAll(async () => {
-    const m = await import('../ios-desktop/js/volume-dialog.js');
+    const m = await import('../aosp-desktop/js/volume-dialog.js');
     hooks = m.__testHooks();
   });
   beforeEach(() => {
@@ -259,8 +259,8 @@ describe('v9.26 · F. happy-dom 行为真跑（守门→拦截→确认/取消�
 });
 
 describe('v9.26 · G. DOM + CSS（警告层映射）', () => {
-  const html = src('ios-desktop/index.html');
-  const css = src('ios-desktop/css/pull-panels.css');
+  const html = src('aosp-desktop/index.html');
+  const css = src('aosp-desktop/css/pull-panels.css');
 
   test('index.html：vdSafety alertdialog（标题/文案/取消/确认 data-safety 双钮）', () => {
     expect(html).toContain('class="vd-safety" id="vdSafety" role="alertdialog"');

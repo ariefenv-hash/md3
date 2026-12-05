@@ -22,7 +22,7 @@ const browser = await chromium.launch({ executablePath: CHROME, headless: true, 
   const page = await ctx.newPage();
   const errors = [];
   page.on('pageerror', e => errors.push(String(e)));
-  await page.goto('http://127.0.0.1:8080/ios-desktop/index.html?nolock=1', { waitUntil: 'load', timeout: 30000 });
+  await page.goto('http://127.0.0.1:8080/aosp-desktop/index.html?nolock=1', { waitUntil: 'load', timeout: 30000 });
   await sleep(2500);
   await page.evaluate(() => window.__allApps.open());
   await sleep(900);
@@ -55,7 +55,7 @@ const browser = await chromium.launch({ executablePath: CHROME, headless: true, 
   const page = await ctx.newPage();
   const errors = [];
   page.on('pageerror', e => errors.push(String(e)));
-  await page.goto('http://127.0.0.1:8080/ios-desktop/index.html?nolock=1', { waitUntil: 'load', timeout: 30000 });
+  await page.goto('http://127.0.0.1:8080/aosp-desktop/index.html?nolock=1', { waitUntil: 'load', timeout: 30000 });
   await sleep(2500);
   await page.evaluate(() => window.__allApps.open());
   await sleep(900);

@@ -21,7 +21,7 @@ import { fileURLToPath } from 'node:url';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(root, 'docs/v844');
 mkdirSync(OUT, { recursive: true });
-const BASE = 'http://127.0.0.1:8085/ios-desktop/index.html?nolock=1'; // v843 同款：跳锁屏（否则物理点击全被 #lock-content 拦截）
+const BASE = 'http://127.0.0.1:8085/aosp-desktop/index.html?nolock=1'; // v843 同款：跳锁屏（否则物理点击全被 #lock-content 拦截）
 const EXE = '/home/z/.cache/ms-playwright/chromium-1200/chrome-linux64/chrome';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 

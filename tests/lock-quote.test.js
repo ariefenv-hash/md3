@@ -21,15 +21,15 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { ALL_QUOTES, dayKeyOf, pickByDate, pickIndex, parseCache, mountLockQuote }
-  from '../ios-desktop/js/lock-quotes.js';
+  from '../aosp-desktop/js/lock-quotes.js';
 import { bootDesktop, sleep } from './scenario-helpers.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const settingsSrc = readFileSync(join(root, 'ios-desktop/js/apps/settings.js'), 'utf8');
-const lockScreenSrc = readFileSync(join(root, 'ios-desktop/js/lock-screen.js'), 'utf8');
-const cssSrc = readFileSync(join(root, 'ios-desktop/css/lock-screen.css'), 'utf8');
-const CACHE_KEY = 'ios-desktop:lock-quote-cache';
-const ONLINE_KEY = 'ios-desktop:lock-quote-online';
+const settingsSrc = readFileSync(join(root, 'aosp-desktop/js/apps/settings.js'), 'utf8');
+const lockScreenSrc = readFileSync(join(root, 'aosp-desktop/js/lock-screen.js'), 'utf8');
+const cssSrc = readFileSync(join(root, 'aosp-desktop/css/lock-screen.css'), 'utf8');
+const CACHE_KEY = 'aosp-desktop:lock-quote-cache';
+const ONLINE_KEY = 'aosp-desktop:lock-quote-online';
 
 // ==================== ① 纯函数沙箱 ====================
 
@@ -255,7 +255,7 @@ describe('#26 注册链与接线锚定', () => {
   });
 
   it('lock-quotes.js：在线开关默认关（store 缺省非 \'1\'）+ hitokoto 类型过滤锚', () => {
-    const src = readFileSync(join(root, 'ios-desktop/js/lock-quotes.js'), 'utf8');
+    const src = readFileSync(join(root, 'aosp-desktop/js/lock-quotes.js'), 'utf8');
     expect(src).toContain("readStore(ONLINE_KEY) === '1'"); // 仅显式 '1' 才开——默认关
     expect(src).toContain('v1.hitokoto.cn');               // 议题指定官方 API
     expect(src).toContain('c=d&c=e');                      // 句子类型过滤：诗词+文学
@@ -265,8 +265,8 @@ describe('#26 注册链与接线锚定', () => {
   it('settings.js：显示页「锁定显示屏」区开关行（宿主面 HTML）+ store 真源 + 事件广播 + #70 重同步（v11.50 #284 批 9 接线簇体随迁 settings-pages/display.js）', () => {
     expect(settingsSrc).toContain('data-test="dsp-quote-online"');
     expect(settingsSrc).toContain('id="dspQuoteOnlineToggle"');
-    const dsp = readFileSync(join(root, 'ios-desktop/js/apps/settings-pages/display.js'), 'utf8');
-    expect(dsp).toContain("ios-desktop:lock-quote-online");
+    const dsp = readFileSync(join(root, 'aosp-desktop/js/apps/settings-pages/display.js'), 'utf8');
+    expect(dsp).toContain("aosp-desktop:lock-quote-online");
     expect(dsp).toContain("new CustomEvent('lock-quote-online-changed'");
     // #70 纪律：app-page-active 重同步（syncQuote 在绑定外先行执行）
     expect(dsp).toMatch(/var syncQuote = function\(\) \{[\s\S]{0,300}?\};\s*syncQuote\(\);/);

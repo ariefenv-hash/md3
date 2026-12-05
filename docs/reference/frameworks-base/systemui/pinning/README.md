@@ -9,7 +9,7 @@ AOSP main `packages/SystemUI/`（aosp-mirror/platform_frameworks_base，blob/con
 
 ## 文案真源（packages/SystemUI/res/values/strings.xml @ main，screen_pinning_* 15 条）
 
-英文原文逐字（md3 中文映射见 `ios-desktop/js/aosp/screen-pinning.js` `PINNING_STRINGS`，键名同名）：
+英文原文逐字（md3 中文映射见 `aosp-desktop/js/aosp/screen-pinning.js` `PINNING_STRINGS`，键名同名）：
 
 - `screen_pinning_title` = App is pinned
 - `screen_pinning_description` = This keeps it in view until you unpin. Touch & hold Back and Overview to unpin.
@@ -23,7 +23,7 @@ AOSP main `packages/SystemUI/`（aosp-mirror/platform_frameworks_base，blob/con
 - `screen_pinning_positive` = Got it / `screen_pinning_negative` = No thanks
 - `screen_pinning_start` = App pinned / `screen_pinning_exit` = App unpinned
 
-## md3 落地裁决（详见 ios-desktop/js/aosp/screen-pinning.js 头注）
+## md3 落地裁决（详见 aosp-desktop/js/aosp/screen-pinning.js 头注）
 
 1. md3 融合导航（三键浮条 + 全局手势共存）pinned 态手势引擎整体冻结，退出收敛为长按返回键单通道（400ms = `ViewConfiguration.getLongPressTimeout()` 框架默认值映射）；escape toast 恒用 `screen_pinning_toast` 变体。
 2. 凭据门控（AOSP `LOCK_TO_APP_EXIT_LOCKED` + 锁屏凭据）：`verifyCredential` 通道在状态机全量实现，md3 锁屏无凭据实体故设置面不建（不空转）。

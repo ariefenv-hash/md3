@@ -3,7 +3,7 @@
 // 复跑 + R17 SP 组 phone 档旋转的 UI 细节面——SP-U 组·视觉属性快照跨旋转恒定）
 // K 组·全程零 pageerror
 // 纪律：外域 route.abort；armed 重试 ≤3×1.5s（R13 事实③）；evaluate 内一律 new Promise(setTimeout)
-//       （R13 事实①）；live 样式表读后立即物化（R12 事实①）；服务根=ios-desktop/（R9 教训④）
+//       （R13 事实①）；live 样式表读后立即物化（R12 事实①）；服务根=aosp-desktop/（R9 教训④）
 import { chromium } from 'playwright';
 
 const CHROME = '/home/z/.cache/ms-playwright/chromium-1200/chrome-linux64/chrome';

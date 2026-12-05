@@ -12,7 +12,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const sharedDir = path.join(root, 'ios-desktop', 'apps', '_shared');
+const sharedDir = path.join(root, 'aosp-desktop', 'apps', '_shared');
 const tokens = readFileSync(path.join(sharedDir, 'md3-tokens.css'), 'utf-8');
 const slider = readFileSync(path.join(sharedDir, 'idle-slider.css'), 'utf-8');
 

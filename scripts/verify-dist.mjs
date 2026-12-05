@@ -7,7 +7,7 @@
 // 本脚本是【构建完成后对最终产物的独立复核】——最小权限原则：不信任构建过程，
 // 只信任产物，且补齐三块构建期断言管不到的面：
 //
-//   ① 应用目录平行：源码 ios-desktop/apps/<dir>/index.html 与 dist 一一对应
+//   ① 应用目录平行：源码 aosp-desktop/apps/<dir>/index.html 与 dist 一一对应
 //      （防子应用 HTML 漏复制——构建期白名单只管 js，不管 HTML 目录清单漂移）
 //   ② 引用闭合（最终产物档）：扫描 dist 内全部应用 HTML 的相对引用
 //      （src/href/import from），逐个解析到 dist 内文件必须存在——这是对
@@ -66,14 +66,14 @@ const distSet = new Set(distFiles);
 note(`dist 文件总数：${distFiles.length}`);
 
 // ---------- ① 应用目录平行 ----------
-const srcAppsDir = path.join(rootDir, 'ios-desktop', 'apps');
+const srcAppsDir = path.join(rootDir, 'aosp-desktop', 'apps');
 const srcAppDirs = readdirSync(srcAppsDir).filter(
   (d) => d !== '_shared' && statSync(path.join(srcAppsDir, d)).isDirectory()
     && existsSync(path.join(srcAppsDir, d, 'index.html'))
 );
 let appHtmlCount = 0;
 for (const dir of srcAppDirs) {
-  const rel = `ios-desktop/apps/${dir}/index.html`;
+  const rel = `aosp-desktop/apps/${dir}/index.html`;
   if (!distSet.has(rel)) {
     err(`① 应用目录漏复制：源码 ${rel} 在 dist 中缺失`);
   } else {
@@ -90,9 +90,9 @@ note(`① 应用目录平行：源码 ${srcAppDirs.length} 个应用，dist 命�
 const REF_RE = /(?:src|href)\s*=\s*["'](\.{1,2}\/[^"'#?]+)["']|\b(?:from|import)\s*["'](\.{1,2}\/[^"'#?]+)["']/g;
 let refTotal = 0;
 for (const rel of distFiles) {
-  if (!rel.startsWith('ios-desktop/apps/') || !rel.endsWith('.html')) continue;
+  if (!rel.startsWith('aosp-desktop/apps/') || !rel.endsWith('.html')) continue;
   const html = readFileSync(path.join(distDir, rel), 'utf-8');
-  const baseDir = path.posix.dirname(rel); // ios-desktop/apps/<dir>
+  const baseDir = path.posix.dirname(rel); // aosp-desktop/apps/<dir>
   for (const m of html.matchAll(REF_RE)) {
     const ref = m[1] || m[2];
     if (!ref) continue;
@@ -118,7 +118,7 @@ note(`② 引用闭合：扫描应用 HTML 相对引用 ${refTotal} 个，全部
 //    同源（构建期已应补齐；此处独立复核产物，缺即红，双闸对账）。
 {
   const { extractRelImports, resolveImportCandidates } = await import('./lib/module-import-graph.js');
-  const jsRels = distFiles.filter((f) => f.startsWith('ios-desktop/') && /\.(js|mjs)$/i.test(f));
+  const jsRels = distFiles.filter((f) => f.startsWith('aosp-desktop/') && /\.(js|mjs)$/i.test(f));
   let graphTotal = 0, graphTargets = 0;
   for (const rel of jsRels) {
     const code = readFileSync(path.join(distDir, rel), 'utf-8');

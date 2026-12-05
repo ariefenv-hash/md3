@@ -6,7 +6,7 @@
 import { chromium } from 'playwright';
 import { mkdirSync, writeFileSync } from 'node:fs';
 
-const LIVE = process.env.MD3_BASE || 'http://127.0.0.1:8081/ios-desktop/index.html?nolock=1';
+const LIVE = process.env.MD3_BASE || 'http://127.0.0.1:8081/aosp-desktop/index.html?nolock=1';
 const OUT = '/home/z/my-project/md3-repo/docs/v812';
 mkdirSync(OUT, { recursive: true });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));

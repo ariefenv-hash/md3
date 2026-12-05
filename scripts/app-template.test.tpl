@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const appDir = join(here, '..', 'ios-desktop', 'apps', '{{APP_ID}}');
+const appDir = join(here, '..', 'aosp-desktop', 'apps', '{{APP_ID}}');
 const html = existsSync(join(appDir, 'index.html')) ? readFileSync(join(appDir, 'index.html'), 'utf8') : '';
 
 describe('{{APP_TITLE}} 脚手架契约', () => {

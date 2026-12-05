@@ -7,8 +7,8 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 const ROOT = resolve(__dirname, '..');
-const filesJs = readFileSync(resolve(ROOT, 'ios-desktop/js/apps/files.js'), 'utf8');
-const filesCss = readFileSync(resolve(ROOT, 'ios-desktop/css/files-app.css'), 'utf8');
+const filesJs = readFileSync(resolve(ROOT, 'aosp-desktop/js/apps/files.js'), 'utf8');
+const filesCss = readFileSync(resolve(ROOT, 'aosp-desktop/css/files-app.css'), 'utf8');
 
 describe('v215 #215 文件应用 DocumentsUI 二级菜单重构', () => {
   // ============ A. 目录操作菜单可达（主诉「二级菜单问题大」根治） ============
@@ -150,8 +150,8 @@ describe('v215 #215 文件应用 DocumentsUI 二级菜单重构', () => {
     expect(filesJs).toMatch(/var ic = function\(n, st\) \{ return window\.__fjIc\(n, st\); \}/);
   });
 
-  it('G2 #178 孤岛判据延续：主键收编为 ios-desktop:files-clean-freed-total（v11.17 #283），旧键字面仅存迁移回落', () => {
-    const hits = filesJs.match(/localStorage\.(get|set|remove)Item\('ios-desktop:files-clean-freed-total'/g) || [];
+  it('G2 #178 孤岛判据延续：主键收编为 aosp-desktop:files-clean-freed-total（v11.17 #283），旧键字面仅存迁移回落', () => {
+    const hits = filesJs.match(/localStorage\.(get|set|remove)Item\('aosp-desktop:files-clean-freed-total'/g) || [];
     expect(hits.length).toBeGreaterThanOrEqual(2); // 收编主键：迁移读 + bumpFreed 写
     const legacy = filesJs.match(/localStorage\.(get|set|remove)Item\('files_clean_freed_total'/g) || [];
     expect(legacy.length).toBeGreaterThanOrEqual(2); // 迁移回落：回落读 + 搬移写/清除

@@ -16,7 +16,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const PORT = 8992;
-const BASE = `http://127.0.0.1:${PORT}/ios-desktop/index.html?nolock=1`;
+const BASE = `http://127.0.0.1:${PORT}/aosp-desktop/index.html?nolock=1`;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const results = [];
@@ -110,7 +110,7 @@ try {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.evaluate(() => {
     document.getElementById('volumeDialog').classList.remove('visible');
-    try { localStorage.setItem('ios-desktop:volume-side', 'left'); } catch (e) {}
+    try { localStorage.setItem('aosp-desktop:volume-side', 'left'); } catch (e) {}
   });
   await sleep(200);
   await openPanel(page);
@@ -122,7 +122,7 @@ try {
 
   // Q7 volume-side-changed 运行时切换（可见期即时重判）
   await page.evaluate(() => {
-    try { localStorage.setItem('ios-desktop:volume-side', 'right'); } catch (e) {}
+    try { localStorage.setItem('aosp-desktop:volume-side', 'right'); } catch (e) {}
     window.dispatchEvent(new CustomEvent('volume-side-changed', { detail: { side: 'right' } }));
   });
   await sleep(250);

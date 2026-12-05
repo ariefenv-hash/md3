@@ -8,19 +8,19 @@ import { join } from 'node:path';
 
 const ROOT = process.cwd();
 const read = (p) => readFileSync(join(ROOT, p), 'utf-8');
-const ENGINE = () => read('ios-desktop/js/aosp/ripple-engine.js');
-const CONTROLS = () => read('ios-desktop/js/m3-controls.js');
-const THEME = () => read('ios-desktop/css/md3-theme.css');
-const CLOCK_HTML = () => read('ios-desktop/apps/clock-app/index.html');
-const CLOCK_APP = () => read('ios-desktop/apps/clock-app/app.mjs');
-const ICONS_CSS = () => read('ios-desktop/css/dynamic-icons.css');
-const INDEX = () => read('ios-desktop/index.html');
-const AW_CSS = () => read('ios-desktop/css/app-window.css');
-const AW_JS = () => read('ios-desktop/js/app-window.js');
-const AW_PAR = () => read('ios-desktop/js/app-window-parallel.js');
-const DOCK = () => read('ios-desktop/css/dock.css');
-const DESKTOP = () => read('ios-desktop/css/desktop.css');
-const APPICONS = () => read('ios-desktop/js/app-icons.js');
+const ENGINE = () => read('aosp-desktop/js/aosp/ripple-engine.js');
+const CONTROLS = () => read('aosp-desktop/js/m3-controls.js');
+const THEME = () => read('aosp-desktop/css/md3-theme.css');
+const CLOCK_HTML = () => read('aosp-desktop/apps/clock-app/index.html');
+const CLOCK_APP = () => read('aosp-desktop/apps/clock-app/app.mjs');
+const ICONS_CSS = () => read('aosp-desktop/css/dynamic-icons.css');
+const INDEX = () => read('aosp-desktop/index.html');
+const AW_CSS = () => read('aosp-desktop/css/app-window.css');
+const AW_JS = () => read('aosp-desktop/js/app-window.js');
+const AW_PAR = () => read('aosp-desktop/js/app-window-parallel.js');
+const DOCK = () => read('aosp-desktop/css/dock.css');
+const DESKTOP = () => read('aosp-desktop/css/desktop.css');
+const APPICONS = () => read('aosp-desktop/js/app-icons.js');
 
 // ================================================================ ① 涟漪引擎（asset-drop 第 24 轮入库）
 describe('v11.60 涟漪引擎入库（asset-drop aosp-ripple-port → aosp/ripple-engine.js）', () => {
@@ -62,7 +62,7 @@ describe('v11.60 涟漪引擎入库（asset-drop aosp-ripple-port → aosp/rippl
   });
 
   it('cssColorToRipple：hex/#rrggbbaa/rgba() 三态解析（状态层主题取色）', async () => {
-    const { cssColorToRipple } = await import('../ios-desktop/js/aosp/ripple-engine.js');
+    const { cssColorToRipple } = await import('../aosp-desktop/js/aosp/ripple-engine.js');
     const hex = cssColorToRipple('#6750A4');
     expect(hex.r).toBeCloseTo(0x67 / 255, 5);
     expect(hex.g).toBeCloseTo(0x50 / 255, 5);
@@ -76,7 +76,7 @@ describe('v11.60 涟漪引擎入库（asset-drop aosp-ripple-port → aosp/rippl
   });
 
   it('RippleSession framework 状态机：HOLD→release→EXIT→finished（AOSP 时序）', async () => {
-    const { RippleSession } = await import('../ios-desktop/js/aosp/ripple-engine.js');
+    const { RippleSession } = await import('../aosp-desktop/js/aosp/ripple-engine.js');
     const cfg = {
       mode: 'framework', touchX: 20, touchY: 20, originX: 20, originY: 20,
       width: 40, height: 40, dpr: 1, color: { r: 0.4, g: 0.31, b: 0.64, a: 0.2 },
@@ -184,7 +184,7 @@ describe('v11.60 动态时钟图标 launcher mask 对齐（小一圈修复）', 
     expect(C).not.toMatch(/\.dynamic-clock-icon img \{[\s\S]*?inset: 0;/);
   });
   it('桌面/全部应用/文件夹等消费面 innerHTML 结构不动（资产仍是 APK 位图原片）', async () => {
-    const { createDynamicIconHTML } = await import('../ios-desktop/js/dynamic-icons.js');
+    const { createDynamicIconHTML } = await import('../aosp-desktop/js/dynamic-icons.js');
     const html = createDynamicIconHTML('clock', false);
     expect(html).toContain('lc-face');
     expect(html).toContain('face.webp');

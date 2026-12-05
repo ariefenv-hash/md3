@@ -28,15 +28,15 @@ import {
   DESKTOP_FADE_OUT_DURATION, SPLIT_LAUNCH_DURATION, SPLIT_DIVIDER_ANIM_DURATION,
   TABLET_BREAKPOINT, isTabletWidth, splitTimingsFor,
   APP_PAIR_STAGES, stageProgress, appPairStageProgress,
-} from '../ios-desktop/js/aosp/split-timings.js';
+} from '../aosp-desktop/js/aosp/split-timings.js';
 import {
   CLASSIC_TIMINGS, U_TIMINGS, SHORTCUT_COLLAPSE_THRESHOLD,
   popupTimings, foldShortcuts, openSchedule, closeSchedule,
-} from '../ios-desktop/js/aosp/popup-timings.js';
-import { CLOSING_TRANSITION_DURATION_MS } from '../ios-desktop/js/animation-presets.js';
+} from '../aosp-desktop/js/aosp/popup-timings.js';
+import { CLOSING_TRANSITION_DURATION_MS } from '../aosp-desktop/js/animation-presets.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const R = (p) => readFileSync(join(__dirname, '../ios-desktop', p), 'utf8');
+const R = (p) => readFileSync(join(__dirname, '../aosp-desktop', p), 'utf8');
 const SPLIT_SRC = () => R('js/split-screen.js');
 const MENU_SRC = () => R('js/context-menu.js');
 const MENU_CSS = () => R('css/pixel-features.css');
@@ -133,7 +133,7 @@ describe('#75 二期 · AppPairLaunchTimings 分段窗口', () => {
     expect(f.cellSplit).toBe(1);
   });
   test('窗格错峰参数在册：A 窗口 0.55 / B 装载 0.25、窗口 0.3', async () => {
-    const src = await import('../ios-desktop/js/aosp/split-timings.js');
+    const src = await import('../aosp-desktop/js/aosp/split-timings.js');
     expect(src.PANE_A_SLIDE_SPAN).toBe(0.55);
     expect(src.PANE_B_ARM_AT).toBe(0.25);
     expect(src.PANE_B_SLIDE_SPAN).toBe(0.3);
@@ -241,7 +241,7 @@ describe('#75 二期 · 场景：>6 折叠 + U+ 开合 + 打断连续性', () =>
   beforeAll(async () => {
     // bootDesktop 完整启动链已含 initContextMenu（main.js）——勿重复挂载第二个菜单
     await bootDesktop();
-    cm = await import('../ios-desktop/js/context-menu.js');
+    cm = await import('../aosp-desktop/js/context-menu.js');
     window.__APP_SHORTCUTS_EXTRA = {
       calculator: [
         { title: '单位换算', icon: '<i></i>', action: () => {} },

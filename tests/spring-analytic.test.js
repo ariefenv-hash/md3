@@ -16,13 +16,13 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
-import { Spring, makeSpringParams } from '../ios-desktop/js/spring.js';
+import { Spring, makeSpringParams } from '../aosp-desktop/js/spring.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => readFileSync(join(root, p), 'utf-8');
 
-const springSrc = read('ios-desktop/js/spring.js');
-const css = read('ios-desktop/css/md3-theme.css');
+const springSrc = read('aosp-desktop/js/spring.js');
+const css = read('aosp-desktop/css/md3-theme.css');
 
 describe('v7.92 → ① 弹簧解析闭式解（RK4 退役）', () => {
   it('RK4 四阶求值退场；exp/cos/sin 闭式解在场', () => {

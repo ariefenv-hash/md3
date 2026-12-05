@@ -6,11 +6,11 @@
 // ⑤ 关闭态下拉开面板画布不亮；重开后恢复
 // ⑥ 全程零 pageerror
 //
-// 用法：MD3_BASE=http://127.0.0.1:8791/md3/ios-desktop/index.html?nolock=1 node scripts/e2e-v781-blur.mjs
+// 用法：MD3_BASE=http://127.0.0.1:8791/md3/aosp-desktop/index.html?nolock=1 node scripts/e2e-v781-blur.mjs
 import { chromium } from 'playwright';
 import { mkdirSync } from 'node:fs';
 
-const LIVE = process.env.MD3_BASE || 'https://ariefenv-hash.github.io/md3/ios-desktop/index.html?nolock=1';
+const LIVE = process.env.MD3_BASE || 'https://ariefenv-hash.github.io/md3/aosp-desktop/index.html?nolock=1';
 const OUT = process.env.E2E_OUT || '/home/z/my-project/e2e-v781';
 mkdirSync(OUT, { recursive: true });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -104,7 +104,7 @@ if (swEl) {
   await page.click('.md3-switch:has(#setWallpaperBlurSwitch)');
   await sleep(300);
   const offState = await page.evaluate(() => ({
-    stored: localStorage.getItem('ios-desktop:wallpaper-blur'),
+    stored: localStorage.getItem('aosp-desktop:wallpaper-blur'),
     enabled: window.__blurBakeTest.isEnabled(),
   }));
   check('⑥ 关闭即时生效 + 持久化 0', offState.stored === '0' && offState.enabled === false, JSON.stringify(offState));
@@ -113,7 +113,7 @@ if (swEl) {
   await page.click('.md3-switch:has(#setWallpaperBlurSwitch)');
   await sleep(300);
   const onState = await page.evaluate(() => ({
-    stored: localStorage.getItem('ios-desktop:wallpaper-blur'),
+    stored: localStorage.getItem('aosp-desktop:wallpaper-blur'),
     enabled: window.__blurBakeTest.isEnabled(),
   }));
   check('⑦ 重开恢复 + 持久化 1', onState.stored === '1' && onState.enabled === true, JSON.stringify(onState));

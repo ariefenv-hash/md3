@@ -15,10 +15,10 @@
 //   ① 桌面在锁屏下启动时需先上滑手势解锁（D 键不解锁）——本脚本默认走
 //      ?nolock=1 直达桌面档（与全库 e2e 惯例一致，CI 稳定）；--lock 档保留
 //      真锁屏路径并自动上滑解锁，两条路径均可复跑实录。
-//   ② 图标选择器 .app-icon[data-id="<id>"]（真源 ios-desktop/js/desktop.js:42）；
+//   ② 图标选择器 .app-icon[data-id="<id>"]（真源 aosp-desktop/js/desktop.js:42）；
 //      跨页图标用 JS el.click() 绕过横滑分页的可见性限制（DOM click 无可见性要求）。
 //   ③ 关窗 = 窗口内 BUTTON.back-btn（#appWindow .back-btn，无 close 类名；
-//      click → popSubPage，真源 ios-desktop/js/main.js:805）。勿用 Esc——
+//      click → popSubPage，真源 aosp-desktop/js/main.js:805）。勿用 Esc——
 //      Esc 会唤出电源对话框且遮罩驻留，污染下一轮 sweep。
 //   ④ 每应用断言：console error=0（同源资源加载失败）/ pageerror=0 /
 //      netfail（同源 4xx+requestfailed）=0，豁免口径与 e2e-dist-smoke（#260/#299）同律；
@@ -67,9 +67,9 @@ if (SHOT) mkdirSync(OUT, { recursive: true });
 
 // ---------- 注册表解析（js/apps/*.js 单一真源，判定 iframe 应用面） ----------
 const APPS = [];
-for (const f of readdirSync(path.join(root, 'ios-desktop/js/apps'))) {
+for (const f of readdirSync(path.join(root, 'aosp-desktop/js/apps'))) {
   if (!f.endsWith('.js')) continue;
-  const txt = readFileSync(path.join(root, 'ios-desktop/js/apps', f), 'utf-8');
+  const txt = readFileSync(path.join(root, 'aosp-desktop/js/apps', f), 'utf-8');
   const idM = txt.match(/id:\s*['"]([a-z0-9-]+)['"]/);
   const dirM = txt.match(/iframeAppContent\(\s*['"]apps\/([a-z0-9-]+)\/index\.html['"]/);
   if (idM && dirM) APPS.push({ id: idM[1], dir: dirM[1], reg: f });
@@ -164,8 +164,8 @@ await page.route(/^https?:\/\/(?!127\.0\.0\.1)[^/]+/, (route) => route.abort());
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const SHELL = LOCK_MODE
-  ? `http://127.0.0.1:${PORT}/ios-desktop/index.html`
-  : `http://127.0.0.1:${PORT}/ios-desktop/index.html?nolock=1`;
+  ? `http://127.0.0.1:${PORT}/aosp-desktop/index.html`
+  : `http://127.0.0.1:${PORT}/aosp-desktop/index.html?nolock=1`;
 const ERROR_TEXT_RE = /(不可用|加载失败|无法加载|请重开应用|重新加载该应用)/;
 
 async function gotoShellWithHeal() {

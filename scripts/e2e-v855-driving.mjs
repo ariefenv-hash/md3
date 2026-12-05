@@ -26,7 +26,7 @@ import { fileURLToPath } from 'node:url';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(root, 'docs/v855');
 mkdirSync(OUT, { recursive: true });
-const BASE = 'http://127.0.0.1:8085/ios-desktop/index.html?nolock=1';
+const BASE = 'http://127.0.0.1:8085/aosp-desktop/index.html?nolock=1';
 const EXE = '/home/z/.cache/ms-playwright/chromium-1200/chrome-linux64/chrome';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -250,7 +250,7 @@ const doneG = await frame.evaluate(() => ({
   summary: document.getElementById('dvSummary').textContent,
   badge: document.getElementById('dvBadge').textContent,
   best: document.getElementById('dvStatBest').textContent,
-  examKey: localStorage.getItem('ios-desktop:driving-exam-v1'),
+  examKey: localStorage.getItem('aosp-desktop:driving-exam-v1'),
 }));
 A('成绩卡（1 分 · 不合格 90 及格 · 历史最佳 1）+ EXAM_KEY 清除', doneG.shown &&
   doneG.score === '1' && doneG.verdict.includes('不合格') && doneG.verdict.includes('90') &&
@@ -264,24 +264,24 @@ console.log('H. 缺席到点自动交卷（EXAM_KEY 注入过期 startTs → rel
 // 故用 addInitScript 在新文档创建时（应用脚本运行前）一次性写入
 await page.addInitScript(() => {
   try {
-    if (localStorage.getItem('ios-desktop:driving-e2e-inject') === '1') {
-      localStorage.setItem('ios-desktop:driving-exam-v1', JSON.stringify({
+    if (localStorage.getItem('aosp-desktop:driving-e2e-inject') === '1') {
+      localStorage.setItem('aosp-desktop:driving-exam-v1', JSON.stringify({
         subject: 1, startTs: Date.now() - 46 * 60 * 1000, idx: 0,
         answers: [0, null, null], picked: [],
         qids: ['D001', 'D002', 'D003'],
       }));
-      localStorage.removeItem('ios-desktop:driving-e2e-inject');
+      localStorage.removeItem('aosp-desktop:driving-e2e-inject');
     }
   } catch (e) { /* 无害 */ }
 });
-await frame.evaluate(() => { localStorage.setItem('ios-desktop:driving-e2e-inject', '1'); });
+await frame.evaluate(() => { localStorage.setItem('aosp-desktop:driving-e2e-inject', '1'); });
 await page.reload({ waitUntil: 'domcontentloaded' });
 await sleep(2500);
 await reopen();
 const afterH = await frame.evaluate(() => ({
   badge: document.getElementById('dvBadge').textContent,
   toast: document.getElementById('dvToast').textContent,
-  examKey: localStorage.getItem('ios-desktop:driving-exam-v1'),
+  examKey: localStorage.getItem('aosp-desktop:driving-exam-v1'),
   best: document.getElementById('dvStatBest').textContent,
 }));
 A('自动交卷入档（toast + EXAM_KEY 清除 + badge 回落顺序练习）', afterH.examKey === null &&
@@ -306,7 +306,7 @@ await sleep(400);
 await optAt(1);   // 作答第 1 题（任意选项）
 await sleep(150);
 const beforeFreeze = await frame.evaluate(() => ({
-  key: JSON.parse(localStorage.getItem('ios-desktop:driving-exam-v1') || 'null'),
+  key: JSON.parse(localStorage.getItem('aosp-desktop:driving-exam-v1') || 'null'),
   clock: document.getElementById('dvClock').textContent,
 }));
 A('作答后 EXAM_KEY 落盘（answers[0] 非空 · 倒计时运行）', beforeFreeze.key &&
@@ -320,7 +320,7 @@ await reopen();
 const resumedI = await frame.evaluate(() => ({
   badge: document.getElementById('dvBadge').textContent,
   toast: document.getElementById('dvToast').textContent,
-  examKey: JSON.parse(localStorage.getItem('ios-desktop:driving-exam-v1') || 'null'),
+  examKey: JSON.parse(localStorage.getItem('aosp-desktop:driving-exam-v1') || 'null'),
 }));
 A('重载回落顺序练习 + 续考 toast + 考试状态保留', resumedI.badge.includes('顺序练习') &&
   resumedI.toast.includes('模拟考进行中') && resumedI.examKey && resumedI.examKey.answers[0] !== null,
@@ -336,7 +336,7 @@ A('续考现场（倒计时延续 + 已答 1 保留）', resumedView.examBar &&
   resumedView.eprog.includes('已答 1') &&
   /^\d{2}:\d{2}$/.test(resumedView.clock) && resumedView.clock <= '45:00', JSON.stringify(resumedView));
 // 清理在途考（不污染 K 段）
-await frame.evaluate(() => localStorage.removeItem('ios-desktop:driving-exam-v1'));
+await frame.evaluate(() => localStorage.removeItem('aosp-desktop:driving-exam-v1'));
 await click('dvModeSeq');
 await sleep(200);
 

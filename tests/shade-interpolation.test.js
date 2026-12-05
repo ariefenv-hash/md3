@@ -20,12 +20,12 @@ import {
   interpolateEaseInOut,
   getNotificationScrimAlpha,
   getContentAlpha,
-} from '../ios-desktop/js/aosp/shade-interpolation.js';
+} from '../aosp-desktop/js/aosp/shade-interpolation.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const dualSrc = readFileSync(path.join(here, '../ios-desktop/js/dual-shade.js'), 'utf8');
-const cssSrc = readFileSync(path.join(here, '../ios-desktop/css/pull-panels.css'), 'utf8');
-const pdSrc = readFileSync(path.join(here, '../ios-desktop/js/pull-down-gesture.js'), 'utf8');
+const dualSrc = readFileSync(path.join(here, '../aosp-desktop/js/dual-shade.js'), 'utf8');
+const cssSrc = readFileSync(path.join(here, '../aosp-desktop/css/pull-panels.css'), 'utf8');
+const pdSrc = readFileSync(path.join(here, '../aosp-desktop/js/pull-down-gesture.js'), 'utf8');
 
 const closeTo = (actual, expected, eps = 1e-3) =>
   Math.abs(actual - expected) <= eps;

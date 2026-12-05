@@ -14,8 +14,8 @@
 import re
 import sys
 
-SRC = 'ios-desktop/apps/music/index.html'
-DST = 'ios-desktop/apps/music/lyric-views.js'
+SRC = 'aosp-desktop/apps/music/index.html'
+DST = 'aosp-desktop/apps/music/lyric-views.js'
 
 with open(SRC, 'r', encoding='utf-8') as f:
     lines = f.read().split('\n')  # 0-based; 文档行号 = idx+1

@@ -7,7 +7,7 @@
 # md3-theme.css 5 处不在本补丁范围：已有设计内 @supports not(color-mix) 整体灰化降级。
 import io, sys
 
-ROOT = '/home/z/my-project/md3-repo/ios-desktop/css/'
+ROOT = '/home/z/my-project/md3-repo/aosp-desktop/css/'
 COMMENT = '/* 旧内核兜底（不支持 color-mix 整条声明被丢弃；下行覆盖本行） */'
 
 # (file, unique-anchor-line, fallback-line-content)

@@ -13,7 +13,7 @@
 //     求值与渲染路径在 happy-dom 内零缺省依赖本预载。
 
 import { afterAll } from 'vitest';
-import '../ios-desktop/apps/_shared/sanitize.js';
+import '../aosp-desktop/apps/_shared/sanitize.js';
 
 afterAll(() => {
   try {

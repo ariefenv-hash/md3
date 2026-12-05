@@ -22,7 +22,7 @@ import { join } from 'node:path';
 const ROOT = join(__dirname, '..');
 const read = (p) => readFileSync(join(ROOT, p), 'utf-8');
 
-const CORE = read('ios-desktop/js/gesture-bubble-core.js');
+const CORE = read('aosp-desktop/js/gesture-bubble-core.js');
 const {
   BUBBLE_STATE,
   BUBBLE_EVENT,
@@ -36,7 +36,7 @@ const {
   bubbleIconState,
   dropletGeometry,
   createBubbleMachine,
-} = await import('../ios-desktop/js/gesture-bubble-core.js');
+} = await import('../aosp-desktop/js/gesture-bubble-core.js');
 
 /** 标准剧本：从 IDLE 一路推进到 SEPARATED（跟手过阈值） */
 function toSeparated(m) {

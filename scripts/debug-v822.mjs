@@ -4,7 +4,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const BASE = 'http://127.0.0.1:8081/ios-desktop/index.html';
+const BASE = 'http://127.0.0.1:8081/aosp-desktop/index.html';
 const EXE = '/home/z/.cache/ms-playwright/chromium-1200/chrome-linux64/chrome';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 

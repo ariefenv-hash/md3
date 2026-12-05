@@ -12,7 +12,7 @@
 //   T6 平板 768 失联占位：abort 全外域 → 直连探活拒 → 占位即现（准入② @media 档视觉留档）
 //   K1 全程零 pageerror
 // 纪律：外域默认 route.abort；后注册路由覆盖先注册（fulfill 注入位）；截图入库 docs/v1032/；
-// BASE 直连 /ios-desktop/index.html（serve.mjs 根=仓库根 —— R111 勘误同律）。
+// BASE 直连 /aosp-desktop/index.html（serve.mjs 根=仓库根 —— R111 勘误同律）。
 
 import { chromium } from 'playwright';
 import fs from 'node:fs';
@@ -21,7 +21,7 @@ import { resolve } from 'node:path';
 fs.mkdirSync('docs/v1032', { recursive: true });
 
 const CHROME = '/home/z/.cache/ms-playwright/chromium-1200/chrome-linux64/chrome';
-const BASE = 'http://127.0.0.1:8100/ios-desktop/index.html?nolock=1';
+const BASE = 'http://127.0.0.1:8100/aosp-desktop/index.html?nolock=1';
 let pass = 0, fail = 0;
 const t = (name, cond, detail = '') => {
   if (cond) { pass++; console.log(`  ok  ${name}${detail ? ' | ' + detail : ''}`); }

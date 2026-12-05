@@ -25,7 +25,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(root, 'docs/v864');
 mkdirSync(OUT, { recursive: true });
 const PORT = 8087;
-const BASE = `http://127.0.0.1:${PORT}/ios-desktop/index.html?nolock=1`;
+const BASE = `http://127.0.0.1:${PORT}/aosp-desktop/index.html?nolock=1`;
 const EXE = '/home/z/.cache/ms-playwright/chromium-1200/chrome-linux64/chrome';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const poll = async (pg, fn, ms = 7000, step = 100) => {
@@ -69,7 +69,7 @@ await sleep(1800);
       })),
     };
   });
-  const m1 = await page.evaluate(() => import('/ios-desktop/js/context-menu.js').then((m) => {
+  const m1 = await page.evaluate(() => import('/aosp-desktop/js/context-menu.js').then((m) => {
     const app = { id: 'calculator', name: '计算器' };
     m.showContextMenu(app, document.createElement('div'), 640, 500);
     const el = document.getElementById('appContextMenu');
@@ -88,14 +88,14 @@ await sleep(1800);
   const m2 = await page.evaluate(() => parseFloat(document.getElementById('appContextMenu').style.opacity));
   A('M1b 开场中段推进中（0.05<op<0.95）', m2 > 0.05 && m2 < 0.95, `op=${m2.toFixed(3)}`);
   // 打断：开到中段立即反向
-  await page.evaluate(() => import('/ios-desktop/js/context-menu.js').then((m) => m.closeContextMenu()));
+  await page.evaluate(() => import('/aosp-desktop/js/context-menu.js').then((m) => m.closeContextMenu()));
   const o1 = await page.evaluate(() => parseFloat(document.getElementById('appContextMenu').style.opacity));
   const pe = await page.evaluate(() => document.getElementById('appContextMenu').style.pointerEvents);
   A('M3a 打断接管非重置（|Δ|<0.25）+ 不可交互', Math.abs(o1 - m2) < 0.25 && pe === 'none', `o1=${o1.toFixed(3)} pe=${pe}`);
   // 关场中途重开（#39 场景）：首帧 tick 后 opacity 从引擎当前值继续，不重置不归零
   await sleep(50);
   const oMid = await page.evaluate(() => parseFloat(document.getElementById('appContextMenu').style.opacity));
-  await page.evaluate(() => import('/ios-desktop/js/context-menu.js').then((m) => {
+  await page.evaluate(() => import('/aosp-desktop/js/context-menu.js').then((m) => {
     m.showContextMenu({ id: 'calculator', name: '计算器' }, document.createElement('div'), 640, 500);
   }));
   await sleep(30); // 首帧 tick 已接管（同步置 '0' 仅防首帧闪现）
@@ -111,7 +111,7 @@ await sleep(1800);
   });
   const mExp = await page.evaluate(() => document.querySelectorAll('#appContextMenu .shortcut-item').length);
   A('M2c 展开后 9 条全显', mExp === 9, `items=${mExp}`);
-  await page.evaluate(() => import('/ios-desktop/js/context-menu.js').then((m) => m.closeContextMenu()));
+  await page.evaluate(() => import('/aosp-desktop/js/context-menu.js').then((m) => m.closeContextMenu()));
   await sleep(650);
   const mClosed = await page.evaluate(() => {
     const el = document.getElementById('appContextMenu');
@@ -122,7 +122,7 @@ await sleep(1800);
 
 // ---------- T. 分屏分档（平板 998 档 · staged 错峰） ----------
 {
-  await page.evaluate(() => import('/ios-desktop/js/split-screen.js').then((m) => {
+  await page.evaluate(() => import('/aosp-desktop/js/split-screen.js').then((m) => {
     m.enterSplit({
       appAId: 'calculator', appBId: 'notes',
       rectA: { left: 300, top: 200, width: 220, height: 160 },
@@ -169,7 +169,7 @@ await sleep(1800);
   A('T3 平板落位 phase-open（998 档窗口内）', settledT === true);
 
   // 收场：exitSplit → overlay 摘除
-  await page.evaluate(() => import('/ios-desktop/js/split-screen.js').then((m) => m.exitSplit()));
+  await page.evaluate(() => import('/aosp-desktop/js/split-screen.js').then((m) => m.exitSplit()));
   const goneT = await poll(page, () => page.evaluate(() =>
     !document.getElementById('splitScreenOverlay')), 2000, 80);
   A('T4 收场摘除（250ms closeRunner + grace）', goneT === true);
@@ -178,7 +178,7 @@ await sleep(1800);
 
 // ---------- T5. 中止档（opening 期退出 → ABORT 500ms 收拢） ----------
 {
-  await page.evaluate(() => import('/ios-desktop/js/split-screen.js').then((m) => {
+  await page.evaluate(() => import('/aosp-desktop/js/split-screen.js').then((m) => {
     m.enterSplit({
       appAId: 'calculator', appBId: 'notes',
       rectA: { left: 300, top: 200, width: 220, height: 160 },
@@ -187,7 +187,7 @@ await sleep(1800);
     });
   }));
   await sleep(80); // opening 中段
-  await page.evaluate(() => import('/ios-desktop/js/split-screen.js').then((m) => m.exitSplit()));
+  await page.evaluate(() => import('/aosp-desktop/js/split-screen.js').then((m) => m.exitSplit()));
   const t = Date.now();
   const gone = await poll(page, () => page.evaluate(() =>
     !document.getElementById('splitScreenOverlay')), 2500, 80);
@@ -205,7 +205,7 @@ await ppage.goto(BASE, { waitUntil: 'load', timeout: 30000 });
 await sleep(1800);
 
 {
-  await ppage.evaluate(() => import('/ios-desktop/js/split-screen.js').then((m) => {
+  await ppage.evaluate(() => import('/aosp-desktop/js/split-screen.js').then((m) => {
     m.enterSplit({
       appAId: 'calculator', appBId: 'notes',
       rectA: { left: 60, top: 300, width: 140, height: 110 },
@@ -223,7 +223,7 @@ await sleep(1800);
   const settledP = await poll(ppage, () => ppage.evaluate(() =>
     document.getElementById('splitScreenOverlay')?.classList.contains('phase-open')), 2500, 100);
   A('P1b 手机落位 phase-open（915 档窗口内）', settledP === true);
-  await ppage.evaluate(() => import('/ios-desktop/js/split-screen.js').then((m) => m.exitSplit()));
+  await ppage.evaluate(() => import('/aosp-desktop/js/split-screen.js').then((m) => m.exitSplit()));
   await sleep(900);
 }
 

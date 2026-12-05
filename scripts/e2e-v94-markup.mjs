@@ -17,7 +17,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const PORT = 8997;
-const BASE = `http://127.0.0.1:${PORT}/ios-desktop/index.html`;
+const BASE = `http://127.0.0.1:${PORT}/aosp-desktop/index.html`;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const EXE = process.env.CHROME_EXE || '/home/z/.cache/ms-playwright/chromium-1200/chrome-linux64/chrome';
 
@@ -145,7 +145,7 @@ try {
     let roundtrip = null;
     if (sc) {
       const raw = await window.__vfs.readText(sidecar);
-      const mod = await import('/ios-desktop/js/aosp/markup-editor.js');
+      const mod = await import('/aosp-desktop/js/aosp/markup-editor.js');
       const d = mod.deserializeMarkup(raw);
       roundtrip = d ? d.session.__debug().strokes.length : null;
     }

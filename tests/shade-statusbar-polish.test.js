@@ -15,10 +15,10 @@ import { dirname, join } from 'node:path';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const src = (p) => readFileSync(join(ROOT, p), 'utf8');
 
-const gestureJs = src('ios-desktop/js/pull-down-gesture.js');
-const html = src('ios-desktop/index.html');
+const gestureJs = src('aosp-desktop/js/pull-down-gesture.js');
+const html = src('aosp-desktop/index.html');
 const swJs = src('sw.js');
-const fontCss = src('ios-desktop/assets/fonts/material-symbols.css');
+const fontCss = src('aosp-desktop/assets/fonts/material-symbols.css');
 
 describe('v7.86 sw.js 版本推进', () => {
   it('sw.js VERSION 为 __SW_VERSION__ 占位', () => {
@@ -28,7 +28,7 @@ describe('v7.86 sw.js 版本推进', () => {
 
 describe('v7.86 状态栏随 Shade expansion 渐隐（AOSP PhoneStatusBarViewController 同构）', () => {
   it('纯函数 statusBarAlphaFromExpansion 导出且边界正确', async () => {
-    const mod = await import('../ios-desktop/js/pull-down-gesture.js');
+    const mod = await import('../aosp-desktop/js/pull-down-gesture.js');
     const fn = mod.statusBarAlphaFromExpansion;
     expect(typeof fn).toBe('function');
     expect(fn(0)).toBe(1);                          // 面板全关 → 状态栏全显
@@ -82,7 +82,7 @@ describe('v7.86 面板手势提交后吞尾随 click（AOSP onInterceptTouchEven
 });
 
 describe('v7.86 通知卡垂直意图交还面板（AOSP NotificationSwipeHelper 同构）', () => {
-  const notiJs = src('ios-desktop/js/notifications.js');
+  const notiJs = src('aosp-desktop/js/notifications.js');
 
   it('垂直意图判定（|dy| > 8 且 |dy| > 1.2|dx|）在位且横滑期间不触发', () => {
     expect(notiJs).toContain('!card._isSwiping && Math.abs(dragDy) > 8 && Math.abs(dragDy) > Math.abs(raw) * 1.2');

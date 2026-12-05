@@ -77,7 +77,7 @@ Box(
 
 ## 三、md3 现实现 vs 权威
 
-`ios-desktop/apps/_shared/idle-slider.css`（#227 单源化后的唯一组件源）：
+`aosp-desktop/apps/_shared/idle-slider.css`（#227 单源化后的唯一组件源）：
 
 | 项 | AOSP M3 (`SliderTokens`) | md3 现实现 | 判定 |
 | --- | --- | --- | --- |

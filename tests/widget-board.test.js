@@ -30,7 +30,7 @@ beforeAll(async () => {
   // boot 先于模块 import（state.js←main.js 启动链依赖完整引导序，v858 同纪律）
   W = await bootDesktop();
   W.__lockTest.instantUnlock();
-  core = await import('../ios-desktop/js/widget-core.js');
+  core = await import('../aosp-desktop/js/widget-core.js');
 });
 
 // ==================== A. 纯函数核 ====================
@@ -142,8 +142,8 @@ describe('C. 持久化层（loadPagesApps 同款防御纪律）', () => {
     const fake = { getItem: () => '{broken', setItem: () => {}, removeItem: () => {} };
     expect(core.loadBoard(fake).widgets).toEqual([]);
   });
-  test('存储键为 ios-desktop:widget-board', () => {
-    expect(core.STORAGE_KEY).toBe('ios-desktop:widget-board');
+  test('存储键为 aosp-desktop:widget-board', () => {
+    expect(core.STORAGE_KEY).toBe('aosp-desktop:widget-board');
   });
 });
 
@@ -160,7 +160,7 @@ describe('D. 场景：API 与落位持久化（#67 验收·添加/重排/删除/
     expect(typeof api.remove).toBe('function');
     expect(typeof api.move).toBe('function');
     expect(typeof api.resize).toBe('function');
-    expect(api.storageKey).toBe('ios-desktop:widget-board');
+    expect(api.storageKey).toBe('aosp-desktop:widget-board');
   });
 
   test('place：小规格自动落位（末页尾部空隙）+ DOM 卡片入 grid 坐标系', async () => {
@@ -213,7 +213,7 @@ describe('D. 场景：API 与落位持久化（#67 验收·添加/重排/删除/
     expect(placed.slot).toBe(8);
     await tick();
     expect(W.document.querySelector(`.widget-card[data-widget-id="${placed.id}"]`)).toBeTruthy();
-    const saved = JSON.parse(W.localStorage.getItem('ios-desktop:widget-board'));
+    const saved = JSON.parse(W.localStorage.getItem('aosp-desktop:widget-board'));
     expect(saved.widgets.some((w) => w.id === placed.id)).toBe(true);
     W.__lastPlacedClock = placed.id;
   });
@@ -241,14 +241,14 @@ describe('D. 场景：API 与落位持久化（#67 验收·添加/重排/删除/
     // 移除 + 持久化同步
     expect(api.remove(clock.id)).toBe(true);
     expect(api.list().some((w) => w.id === clock.id)).toBe(false);
-    const saved = JSON.parse(W.localStorage.getItem('ios-desktop:widget-board'));
+    const saved = JSON.parse(W.localStorage.getItem('aosp-desktop:widget-board'));
     expect(saved.widgets.some((w) => w.id === clock.id)).toBe(false);
   });
 
   test('刷新还原：localStorage → loadBoard 一致（布局持久化验收）', async () => {
     const placed = api.place('battery', 2, 1);
     expect(placed).toBeTruthy();
-    const coreReload = await import('../ios-desktop/js/widget-core.js');
+    const coreReload = await import('../aosp-desktop/js/widget-core.js');
     const restored = coreReload.loadBoard(W.localStorage);
     expect(restored.widgets.some((w) => w.id === placed.id && w.kind === 'battery')).toBe(true);
     api.remove(placed.id);
@@ -345,26 +345,26 @@ describe('F. 场景：数据源单源绑定（实时性验收）', () => {
 
 describe('G. 接线锚点', () => {
   test('main.js：import + initWidgetBoard 于首渲染后挂载', () => {
-    const main = src('ios-desktop/js/main.js');
+    const main = src('aosp-desktop/js/main.js');
     expect(main).toContain("import { initWidgetBoard } from './widget-board.js'");
     expect(main).toContain('initWidgetBoard();');
     expect(main.indexOf('renderDesktopPages();')).toBeLessThan(main.indexOf('initWidgetBoard();'));
   });
 
   test('index.html：widget-board.css 样式链接在册', () => {
-    const html = src('ios-desktop/index.html');
+    const html = src('aosp-desktop/index.html');
     expect(html).toContain('css/widget-board.css');
   });
 
   test('#41 拖拽基建复用：enterEditMode + iconDragState 生命周期让位', () => {
-    const wb = src('ios-desktop/js/widget-board.js');
+    const wb = src('aosp-desktop/js/widget-board.js');
     expect(wb).toContain("import { enterEditMode } from './drag-reorder.js'");
     expect(wb).toContain('state.iconDragState = { mode: \'widget\', dragCtx }');
     expect(wb).toContain('state.iconDragState = null');
   });
 
   test('数据源单源：mediaService / getGlanceWeather / subscribeBattery', () => {
-    const wb = src('ios-desktop/js/widget-board.js');
+    const wb = src('aosp-desktop/js/widget-board.js');
     expect(wb).toContain("import { mediaService } from './media-service.js'");
     expect(wb).toContain("import { getGlanceWeather } from './at-a-glance.js'");
     expect(wb).toContain("import { getBatteryState, subscribeBattery } from './battery-service.js'");
@@ -372,18 +372,18 @@ describe('G. 接线锚点', () => {
   });
 
   test('at-a-glance.js：单源投影导出 + 拉取成功广播', () => {
-    const glance = src('ios-desktop/js/at-a-glance.js');
+    const glance = src('aosp-desktop/js/at-a-glance.js');
     expect(glance).toContain('export function getGlanceWeather()');
     expect(glance).toContain('broadcastGlanceWeather();');
   });
 
   test('XSS 纪律：动态文本走 textContent（fill 家族）', () => {
-    const wb = src('ios-desktop/js/widget-board.js');
+    const wb = src('aosp-desktop/js/widget-board.js');
     expect(wb.match(/textContent =/g).length).toBeGreaterThanOrEqual(6);
   });
 
   test('CSS：编辑态抖动复用 + reduced-motion 降级在册', () => {
-    const css = src('ios-desktop/css/widget-board.css');
+    const css = src('aosp-desktop/css/widget-board.css');
     expect(css).toContain('prefers-reduced-motion');
     expect(css).toContain('.widget-card.jiggling');
     expect(css).toContain('#widgetTrashZone');

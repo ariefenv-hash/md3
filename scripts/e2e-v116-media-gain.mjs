@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const PORT = 8991;
-const BASE = `http://127.0.0.1:${PORT}/ios-desktop/index.html`;
+const BASE = `http://127.0.0.1:${PORT}/aosp-desktop/index.html`;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const EXE = process.env.CHROME_EXE || '/home/z/.cache/ms-playwright/chromium-1200/chrome-linux64/chrome';
 
@@ -55,7 +55,7 @@ try {
   const q1 = await page.evaluate(async (wavB64) => {
     const bytes = Uint8Array.from(atob(wavB64), (c) => c.charCodeAt(0));
     const file = new File([bytes], 'e2e-local.wav', { type: 'audio/wav' });
-    const { mediaService } = await import('/ios-desktop/js/media-service.js'); // 同 URL → 同单例
+    const { mediaService } = await import('/aosp-desktop/js/media-service.js'); // 同 URL → 同单例
     mediaService.importLocalAudio(file);
     await new Promise((r) => setTimeout(r, 800));
     const st = window.__mediaGain ? window.__mediaGain.state() : null;
@@ -92,7 +92,7 @@ try {
   await page2.evaluate(() => { if (window.__lockTest) window.__lockTest.instantUnlock(); });
   await sleep(300);
   const q3 = await page2.evaluate(async () => {
-    const { mediaService } = await import('/ios-desktop/js/media-service.js');
+    const { mediaService } = await import('/aosp-desktop/js/media-service.js');
     mediaService.play();                       // 默认池 = pixabay 外链（路由拦截 → 播放失败但链路真跑）
     await new Promise((r) => setTimeout(r, 500));
     const st = window.__mediaGain.state();

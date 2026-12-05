@@ -1,7 +1,7 @@
 // e2e-probe2.mjs — 深度插桩：transform 时间线 + getAnimations + SW 屏蔽对照
 import { chromium } from 'playwright';
 
-const BASE = process.env.MD3_BASE || 'http://localhost:8123/md3/ios-desktop/index.html?nolock=1';
+const BASE = process.env.MD3_BASE || 'http://localhost:8123/md3/aosp-desktop/index.html?nolock=1';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const browser = await chromium.launch({

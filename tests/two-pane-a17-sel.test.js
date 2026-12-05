@@ -18,7 +18,7 @@ import { join } from 'node:path';
 const ROOT = join(__dirname, '..');
 const read = (p) => readFileSync(join(ROOT, p), 'utf-8');
 
-const CSS = read('ios-desktop/css/settings-two-pane.css');
+const CSS = read('aosp-desktop/css/settings-two-pane.css');
 const PKG = JSON.parse(read('package.json'));
 const README = read('README.md');
 

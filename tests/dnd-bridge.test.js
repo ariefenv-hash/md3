@@ -18,15 +18,15 @@ import {
   ZEN_DEVICE_EFFECT, ZEN_STORAGE_KEY,
   deviceEffectsOverlayStyle, defaultZenState, normalizeZenState, createZenStore,
   zenStore, isZenActive,
-} from '../ios-desktop/js/aosp/zen-mode.js';
+} from '../aosp-desktop/js/aosp/zen-mode.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const ZEN = readFileSync(join(ROOT, 'ios-desktop/js/aosp/zen-mode.js'), 'utf-8');
-const QS = readFileSync(join(ROOT, 'ios-desktop/js/quick-settings.js'), 'utf-8');
+const ZEN = readFileSync(join(ROOT, 'aosp-desktop/js/aosp/zen-mode.js'), 'utf-8');
+const QS = readFileSync(join(ROOT, 'aosp-desktop/js/quick-settings.js'), 'utf-8');
 // #284 批21（v11.50）：DND_SET/DND_GET 宿主消息面 + __zenDebug 观测面随簇归源 js/qs-zen.js（§3.5 表第五行）
-const QSZEN = readFileSync(join(ROOT, 'ios-desktop/js/qs-zen.js'), 'utf-8');
-const MAIN = readFileSync(join(ROOT, 'ios-desktop/js/main.js'), 'utf-8');
-const PKG = readFileSync(join(ROOT, 'ios-desktop/js/pkg-sdk.js'), 'utf-8');
+const QSZEN = readFileSync(join(ROOT, 'aosp-desktop/js/qs-zen.js'), 'utf-8');
+const MAIN = readFileSync(join(ROOT, 'aosp-desktop/js/main.js'), 'utf-8');
+const PKG = readFileSync(join(ROOT, 'aosp-desktop/js/pkg-sdk.js'), 'utf-8');
 
 // —— 内存 storage 桩（v198 同款，工厂隔离测试用） ——
 function memStorage() {

@@ -7,7 +7,7 @@
 //   验收：断网可用（快照+日期水印）；vitest 锚：换算精度（小数位规则）、快照回退分支
 //
 // 测试口径：
-//   ① 纯函数直驱——import ios-desktop/js/fx-core.js（顶层零副作用 node 安全）：
+//   ① 纯函数直驱——import aosp-desktop/js/fx-core.js（顶层零副作用 node 安全）：
 //      快照纪律 / perCNYtoPerForeign 倒数归一 / fxDecimals 小数位规则 / fxConvert 精度 /
 //      fxFilter 搜索 / groupCurrencies 置顶分组
 //   ② 源码锚定——页面 script 引入 + unitsData.currency 接线 + optgroup 渲染 + 搜索绑定 +
@@ -19,8 +19,8 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const page = readFileSync(join(root, 'ios-desktop/apps/calculator/index.html'), 'utf8');
-const fxCoreSrc = readFileSync(join(root, 'ios-desktop/js/fx-core.js'), 'utf8');
+const page = readFileSync(join(root, 'aosp-desktop/apps/calculator/index.html'), 'utf8');
+const fxCoreSrc = readFileSync(join(root, 'aosp-desktop/js/fx-core.js'), 'utf8');
 
 // ---------- 沙箱：经典脚本 IIFE 无 export——new Function 注入 stub window 提取 api ----------
 // （v836 内联脚本求值同款模式；页面 <script src> 经典同步加载挂 window.__fxCore）

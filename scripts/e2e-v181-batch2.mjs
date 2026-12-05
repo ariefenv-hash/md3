@@ -14,7 +14,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const PORT = 8943;
-const BASE = `http://127.0.0.1:${PORT}/ios-desktop/apps`;
+const BASE = `http://127.0.0.1:${PORT}/aosp-desktop/apps`;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const EXE = process.env.CHROME_EXE || '/home/z/.cache/ms-playwright/chromium-1200/chrome-linux64/chrome';
 
@@ -45,7 +45,7 @@ try {
   await page.click('[data-action="calculate"]');
   await sleep(300);
   const q1 = await page.evaluate(() => {
-    const st = JSON.parse(localStorage.getItem('ios-desktop:calc-state-v1') || '{}');
+    const st = JSON.parse(localStorage.getItem('aosp-desktop:calc-state-v1') || '{}');
     return {
       main: document.getElementById('display-main').textContent,
       drawer: document.getElementById('history-list').children.length,
@@ -65,7 +65,7 @@ try {
     return {
       scale: document.documentElement.style.getPropertyValue('--btn-font-scale'),
       p: s.style.getPropertyValue('--p'),
-      saved: localStorage.getItem('ios-desktop:calc-btn-font-v1'),
+      saved: localStorage.getItem('aosp-desktop:calc-btn-font-v1'),
       txt: document.getElementById('btnfont-val-text').textContent,
     };
   });
@@ -107,7 +107,7 @@ try {
     return {
       chips: document.querySelectorAll('.city-chip').length,
       val: document.getElementById('refreshVal').textContent,
-      saved: localStorage.getItem('ios-desktop:weather-relocate-min-v1'), // v11.33 #283 批3
+      saved: localStorage.getItem('aosp-desktop:weather-relocate-min-v1'), // v11.33 #283 批3
       p: s.style.getPropertyValue('--p'),
     };
   });
@@ -119,7 +119,7 @@ try {
   await sleep(900);
   const q5 = await page.evaluate(() => ({
     city: document.getElementById('currentCityName').textContent,
-    saved: JSON.parse(localStorage.getItem('ios-desktop:weather-loc-v1') || '{}').src, // v11.33 #283 批3
+    saved: JSON.parse(localStorage.getItem('aosp-desktop:weather-loc-v1') || '{}').src, // v11.33 #283 批3
     noSDK: !(window.__system && window.__system.notify),
   }));
   A('Q5 手动选城切换 + 降级不炸', q5.city && q5.city !== '北京市' && q5.saved === 'manual' && q5.noSDK,

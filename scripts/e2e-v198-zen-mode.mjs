@@ -1,7 +1,7 @@
 // ==================== e2e-v198-zen-mode.mjs — #198 ZenMode/ZenPolicy 全规格 e2e ====================
 //
 // Q1 QS modes 磁贴 toggle → 勿扰开启：body.dnd-mode-active + zenStore.manualActive
-//    + localStorage ios-desktop:zen-mode 落盘（version 1，schema 版本化）
+//    + localStorage aosp-desktop:zen-mode 落盘（version 1，schema 版本化）
 // Q2 ZenDeviceEffects overlay：灰度+夜间模式 → #zen-device-effects 在场（backdrop-filter
 //    grayscale(1) + 暗罩背景）；效果清零 → overlay 移除（退出即复原）
 // Q3 zen 通知裁决：勿扰开 → UNSET 类不弹横幅（既有语义）/ ALLOW 类（zenCategory ALARMS）穿透
@@ -14,7 +14,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const PORT = 8972;
-const BASE = `http://127.0.0.1:${PORT}/ios-desktop/index.html?nolock=1`;
+const BASE = `http://127.0.0.1:${PORT}/aosp-desktop/index.html?nolock=1`;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const results = [];
@@ -55,7 +55,7 @@ try {
   });
   await sleep(800);
   const q1 = await page.evaluate(() => {
-    const raw = localStorage.getItem('ios-desktop:zen-mode');
+    const raw = localStorage.getItem('aosp-desktop:zen-mode');
     let saved = null;
     try { saved = JSON.parse(raw); } catch (e) {}
     return {
@@ -120,7 +120,7 @@ try {
     feedHas: (() => {
       const list = window.__headsUpDebug ? null : null;
       // 数据层：经 localStorage 持久化键直查（addSystemNotification persistNotifications）
-      try { return (JSON.parse(localStorage.getItem('ios-desktop:notifications') || '[]')).some((n) => n.id === 'zen-unset-1'); } catch (e) { return false; }
+      try { return (JSON.parse(localStorage.getItem('aosp-desktop:notifications') || '[]')).some((n) => n.id === 'zen-unset-1'); } catch (e) { return false; }
     })(),
   }));
   A('Q3a 勿扰开 → UNSET 类横幅禁（数据照常进面板，既有语义保持）',
@@ -135,14 +135,14 @@ try {
     items: window.__headsUpDebug ? window.__headsUpDebug.items() : [],
     panelActive: !!(document.getElementById('pullPanelsOverlay') && document.getElementById('pullPanelsOverlay').classList.contains('active')),
     alarms: window.__zenDebug.state().priorityStates.ALARMS,
-    feedHas: (() => { try { return (JSON.parse(localStorage.getItem('ios-desktop:notifications') || '[]')).some((n) => n.id === 'zen-allow-1'); } catch (e) { return false; } })(),
+    feedHas: (() => { try { return (JSON.parse(localStorage.getItem('aosp-desktop:notifications') || '[]')).some((n) => n.id === 'zen-allow-1'); } catch (e) { return false; } })(),
   }));
   A('Q3b ALLOW 类（ALARMS）横幅穿透（ZenPolicy 细粒度放行）',
     q3b.hun >= 1 && q3b.items.includes('zen-allow-1'), JSON.stringify(q3b));
   // 清场：关掉横幅避免干扰 Q4
   await page.evaluate(() => {
-    const n = JSON.parse(localStorage.getItem('ios-desktop:notifications') || '[]').filter((n) => n.id !== 'zen-unset-1' && n.id !== 'zen-allow-1');
-    localStorage.setItem('ios-desktop:notifications', JSON.stringify(n));
+    const n = JSON.parse(localStorage.getItem('aosp-desktop:notifications') || '[]').filter((n) => n.id !== 'zen-unset-1' && n.id !== 'zen-allow-1');
+    localStorage.setItem('aosp-desktop:notifications', JSON.stringify(n));
   });
 
   // Q4 ScheduleCalendar：到点自动接管 + 过期自动关断（Q1 后 manualActive=true，规则接管 → ruleDriven）

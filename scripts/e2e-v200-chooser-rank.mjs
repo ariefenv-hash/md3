@@ -13,7 +13,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const PORT = 8977;
-const BASE = `http://127.0.0.1:${PORT}/ios-desktop/index.html?nolock=1`;
+const BASE = `http://127.0.0.1:${PORT}/aosp-desktop/index.html?nolock=1`;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const results = [];
@@ -53,7 +53,7 @@ try {
     if (btn) btn.click();
   });
   await sleep(700);
-  const q1b = await page.evaluate(() => JSON.parse(localStorage.getItem('ios-desktop:chooser-direct-share-history') || '[]'));
+  const q1b = await page.evaluate(() => JSON.parse(localStorage.getItem('aosp-desktop:chooser-direct-share-history') || '[]'));
   A('Q1 分享完成落档：面板开（无直享区，历史为空）→ 点击 msg → 历史落档 [{msg}]',
     // 纯文本 8 目标 - photo（image 专用类型不符）- notes（发起方剔除）= 6
     q1a.open && q1a.targetCount === 6 && q1a.directRow === false && q1b.length === 1 && q1b[0].id === 'msg',
@@ -84,7 +84,7 @@ try {
   });
   await sleep(700);
   const q3 = await page.evaluate(() => {
-    const raw = JSON.parse(localStorage.getItem('ios-desktop:chooser-direct-share-history') || '[]');
+    const raw = JSON.parse(localStorage.getItem('aosp-desktop:chooser-direct-share-history') || '[]');
     const root = document.querySelector('.share-sheet-root');
     return { histLen: raw.length, histFirst: raw[0] && raw[0].id, closed: !root.classList.contains('open') };
   });
@@ -115,7 +115,7 @@ try {
   await page.setViewportSize({ width: 400, height: 360 }); // 78vh≈281px < 内容 330px → 真实可滚动
   await sleep(300);
   await page.evaluate(() => {
-    localStorage.setItem('ios-desktop:chooser-direct-share-history', JSON.stringify([
+    localStorage.setItem('aosp-desktop:chooser-direct-share-history', JSON.stringify([
       { id: 'msg', at: Date.now() }, { id: 'notes', at: Date.now() - 1000 },
       { id: 'cal', at: Date.now() - 2000 }, { id: 'reminders', at: Date.now() - 3000 },
       { id: 'translate', at: Date.now() - 4000 },

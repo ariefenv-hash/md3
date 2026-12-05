@@ -21,17 +21,17 @@ import { join } from 'node:path';
 const ROOT = join(__dirname, '..');
 const read = (p) => readFileSync(join(ROOT, p), 'utf-8');
 
-const APP_SRC = read('ios-desktop/apps/archive/index.html');
-const CORE_SRC = read('ios-desktop/apps/archive/core.js'); // v11.22 #286 续：archiveCore 真身源（演进重锚对账面）
-const WRAP_SRC = read('ios-desktop/js/apps/archive.js');
-const APPS_DATA = read('ios-desktop/js/apps-data.js');
-const TERMINAL = read('ios-desktop/js/terminal-core.js');
-const ICONS = read('ios-desktop/js/app-icons.js');
+const APP_SRC = read('aosp-desktop/apps/archive/index.html');
+const CORE_SRC = read('aosp-desktop/apps/archive/core.js'); // v11.22 #286 续：archiveCore 真身源（演进重锚对账面）
+const WRAP_SRC = read('aosp-desktop/js/apps/archive.js');
+const APPS_DATA = read('aosp-desktop/js/apps-data.js');
+const TERMINAL = read('aosp-desktop/js/terminal-core.js');
+const ICONS = read('aosp-desktop/js/app-icons.js');
 const README = read('README.md');
 const PKG = JSON.parse(read('package.json'));
 
 // jszip 无 npm 依赖（vendor UMD 直用，同应用运行时形态）
-const VENDOR_SRC = read('ios-desktop/apps/_shared/vendor/jszip.min.js');
+const VENDOR_SRC = read('aosp-desktop/apps/_shared/vendor/jszip.min.js');
 const _mod = { exports: {} };
 new Function('module', 'exports', VENDOR_SRC)(_mod, _mod.exports);
 const JSZip = _mod.exports;
@@ -88,8 +88,8 @@ describe('v9.17 #166：archive 注册链与准入六条', () => {
 
   it('B1 vendor 复用：引用 _shared/vendor/jszip.min.js，未重复 vendor', () => {
     expect(APP_SRC).toContain('src="../_shared/vendor/jszip.min.js"');
-    expect(existsSync(join(ROOT, 'ios-desktop/apps/archive/jszip.min.js'))).toBe(false);
-    expect(existsSync(join(ROOT, 'ios-desktop/apps/_shared/vendor/jszip.min.js'))).toBe(true);
+    expect(existsSync(join(ROOT, 'aosp-desktop/apps/archive/jszip.min.js'))).toBe(false);
+    expect(existsSync(join(ROOT, 'aosp-desktop/apps/_shared/vendor/jszip.min.js'))).toBe(true);
   });
 
   it('D1 准入① MD3 色彩：UI 区 hex 全部为 var(--md-*, fallback) 形态', () => {

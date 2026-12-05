@@ -58,7 +58,7 @@ try {
   ok(distReady, 'E0 dist 构建产物（index.html + sw.js）就绪');
 } catch (e) { ok(false, 'E0 dist 构建', String(e).slice(0, 120)); }
 
-const srv = spawn('python3', ['-m', 'http.server', String(PORT), '--directory', `${ROOT}/ios-desktop`, '--bind', '127.0.0.1'], { stdio: 'ignore' });
+const srv = spawn('python3', ['-m', 'http.server', String(PORT), '--directory', `${ROOT}/aosp-desktop`, '--bind', '127.0.0.1'], { stdio: 'ignore' });
 const srvDist = distReady ? spawn('python3', ['-m', 'http.server', String(PORT_DIST), '--directory', `${ROOT}/dist`, '--bind', '127.0.0.1'], { stdio: 'ignore' }) : null;
 await new Promise(r => setTimeout(r, 900));
 

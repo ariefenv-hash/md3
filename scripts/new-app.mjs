@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 // ==================== new-app.mjs — 子应用脚手架 CLI（批次五） ====================
 //
-// ⚠ 开发前必读：docs/ios-quirks.md（浏览器 quirk 台账，#287）——
-//   新应用音量控制禁止直写 audio.volume（iOS 只读恒 1，走 media-service GainNode 链）；
-//   数据禁止以 Cache API 为唯一副本（iOS 清 Cache API/微信禁 SW，#189）；
+// ⚠ 开发前必读：docs/aosp-quirks.md（浏览器 quirk 台账，#287）——
+//   新应用音量控制禁止直写 audio.volume（AOSP 只读恒 1，走 media-service GainNode 链）；
+//   数据禁止以 Cache API 为唯一副本（AOSP 清 Cache API/微信禁 SW，#189）；
 //   图标双轨：apple-touch-icon 180×180 + manifest maskable（check:manifest 门禁）。
 //
 // 用法：npm run new-app <name> [中文标题] [--multi]
@@ -12,7 +12,7 @@
 //
 // 行为：
 //   1. 校验名称（kebab-case：小写字母/数字/连字符）
-//   2. 单文件模式：以 scripts/app-template.html 生成 ios-desktop/apps/<name>/index.html
+//   2. 单文件模式：以 scripts/app-template.html 生成 aosp-desktop/apps/<name>/index.html
 //      多文件模式（--multi）：以 scripts/app-template-multi/ 生成
 //      index.html + style.css + app.mjs 三件套
 //      （占位符 {{APP_ID}} / {{APP_TITLE}} 替换）
@@ -34,7 +34,7 @@ const TEMPLATE = join(__dirname, 'app-template.html');
 const TEMPLATE_MULTI_DIR = join(__dirname, 'app-template-multi');
 const TEMPLATE_TEST = join(__dirname, 'app-template.test.tpl');
 const TESTS_DIR = join(ROOT, 'tests');
-const APPS_DIR = join(ROOT, 'ios-desktop', 'apps');
+const APPS_DIR = join(ROOT, 'aosp-desktop', 'apps');
 
 const argv = process.argv.slice(2);
 const multi = argv.includes('--multi');
@@ -63,7 +63,7 @@ if (existsSync(outFile)) {
 }
 
 // 与模块型桌面应用（js/apps/<id>.js）撞名会造成概念混淆，直接拒绝
-const moduleAppFile = join(ROOT, 'ios-desktop', 'js', 'apps', `${appId}.js`);
+const moduleAppFile = join(ROOT, 'aosp-desktop', 'js', 'apps', `${appId}.js`);
 if (existsSync(moduleAppFile)) {
   console.error(`✗ "${appId}" 已是模块型桌面应用（js/apps/${appId}.js），请换一个名称`);
   process.exit(1);
@@ -109,7 +109,7 @@ const testJs = readFileSync(TEMPLATE_TEST, 'utf8')
 writeFileSync(testOut, testJs, 'utf8');
 
 const shape = multi ? '多文件' : '单文件';
-console.log(`✓ 子应用已生成（${shape}）: ios-desktop/apps/${appId}/（标题「${appTitle}」）`);
+console.log(`✓ 子应用已生成（${shape}）: aosp-desktop/apps/${appId}/（标题「${appTitle}」）`);
 console.log(`  · tests/${appId}-scaffold.test.js 脚手架契约锚（常青命名 #291 §6：新测试默认不带版本号，v 前缀仅限快照+@snapshot 头）`);
 if (multi) {
   console.log('  · index.html   视图骨架（外链 ./style.css 与 ./app.mjs）');
@@ -119,10 +119,10 @@ if (multi) {
 }
 console.log('');
 console.log('下一步（按需选用）:');
-console.log(`  · 本地预览: npx vite dev 后访问 /ios-desktop/apps/${appId}/index.html`);
+console.log(`  · 本地预览: npx vite dev 后访问 /aosp-desktop/apps/${appId}/index.html`);
 console.log('  · 从桌面打开: page-stack 打开 iframe 应用 url = `apps/' + appId + '/index.html`');
 console.log(`  · 总线事件: 页面内 window.__system.emit('${appId}/xxx', payload)`);
-console.log('  · 参与打包: vite 构建时 ios-desktop/apps/ 整目录自动复制进 dist，无需登记');
+console.log('  · 参与打包: vite 构建时 aosp-desktop/apps/ 整目录自动复制进 dist，无需登记');
 console.log('  · 兄弟引用: 相对路径引用的 ./xxx 会被构建期断言，缺失直接 fail 构建');
 console.log('  · 视觉基线: 模板已内建 #243 V 清单 8 项（动态取色/字体/圆角/状态层/按压/开屏/空态/深窄屏），口径见 docs/visual-baseline.md');
 console.log('');

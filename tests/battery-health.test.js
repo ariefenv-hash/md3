@@ -1,7 +1,7 @@
 // ==================== battery-health.test.js — #100 电池健康模拟模型 + 充电上限闸（v11.50 · R108） ====================
 //
 // 覆盖：
-//   · ios-desktop/js/aosp/battery-health.js 纯逻辑真跑：常量（CHARGE_LIMIT_PCT=80 A14+ BatteryChargeLimit
+//   · aosp-desktop/js/aosp/battery-health.js 纯逻辑真跑：常量（CHARGE_LIMIT_PCT=80 A14+ BatteryChargeLimit
 //     出厂档 / 0.025%·循环缓降 / 容量下限钳制）/ clampCycles·clampThroughput 归一 /
 //     capacityAfterCycles（800 循环→恰好 80：整数运算防浮点）/ healthStatus 两档阈值 /
 //     cyclesFromThroughput 等效满充派生 / recordChargeDelta（仅充电正增量累计）/ 
@@ -22,13 +22,13 @@ import {
   clampCycles, clampThroughput, capacityAfterCycles, healthStatus, cyclesFromThroughput,
   recordChargeDelta, chargeHoldReached, chargingSuggestion,
   parseHealthState, serializeHealthState,
-} from '../ios-desktop/js/aosp/battery-health.js';
+} from '../aosp-desktop/js/aosp/battery-health.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const SVC = readFileSync(join(ROOT, 'ios-desktop/js/battery-service.js'), 'utf-8');
-const SBAT = readFileSync(join(ROOT, 'ios-desktop/js/apps/settings-battery.js'), 'utf-8');
-const SET = readFileSync(join(ROOT, 'ios-desktop/js/apps/settings.js'), 'utf-8');
-const RIPPLE = readFileSync(join(ROOT, 'ios-desktop/js/charging-ripple.js'), 'utf-8');
+const SVC = readFileSync(join(ROOT, 'aosp-desktop/js/battery-service.js'), 'utf-8');
+const SBAT = readFileSync(join(ROOT, 'aosp-desktop/js/apps/settings-battery.js'), 'utf-8');
+const SET = readFileSync(join(ROOT, 'aosp-desktop/js/apps/settings.js'), 'utf-8');
+const RIPPLE = readFileSync(join(ROOT, 'aosp-desktop/js/charging-ripple.js'), 'utf-8');
 const PKG = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf-8'));
 
 describe('v11.50 #100 常量（A14+ BatteryChargeLimit + 模拟模型口径）', () => {
@@ -40,7 +40,7 @@ describe('v11.50 #100 常量（A14+ BatteryChargeLimit + 模拟模型口径）',
   });
   it('吞吐上限 / 持久化键 / 默认值（limitOn 严格 false 兜底）', () => {
     expect(THROUGHPUT_CAP).toBe(9_999_900);
-    expect(BATTERY_HEALTH_KEY).toBe('ios-desktop:battery-health-v1');
+    expect(BATTERY_HEALTH_KEY).toBe('aosp-desktop:battery-health-v1');
     expect(HEALTH_DEFAULTS).toEqual({ totalChargePct: 0, limitOn: false, ts: 0 });
   });
   it('HEALTH_STATUS / SUGGESTION 两档冻结形态', () => {

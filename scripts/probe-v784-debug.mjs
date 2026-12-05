@@ -1,6 +1,6 @@
 // probe-v784-debug.mjs — 诊断场景轨 tween 与 squish 停滞
 import { chromium } from 'playwright';
-const LIVE = process.env.MD3_BASE || 'http://127.0.0.1:8791/md3/ios-desktop/index.html?nolock=1';
+const LIVE = process.env.MD3_BASE || 'http://127.0.0.1:8791/md3/aosp-desktop/index.html?nolock=1';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const browser = await chromium.launch({

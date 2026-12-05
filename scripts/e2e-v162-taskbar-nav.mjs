@@ -13,7 +13,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const PORT = 8971;
-const BASE = `http://127.0.0.1:${PORT}/ios-desktop/index.html?nolock=1`;
+const BASE = `http://127.0.0.1:${PORT}/aosp-desktop/index.html?nolock=1`;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const results = [];
@@ -32,7 +32,7 @@ await page.route(/^https?:\/\/(?!127\.0\.0\.1)/, (r) => r.abort());   // 外域�
 
 // 预置：三键导航开启（独立浮条 would-be 在场）——loadPrefs 读 localStorage
 await page.addInitScript(() => {
-  try { localStorage.setItem('ios-desktop:navbar-enabled', '1'); } catch (e) {}
+  try { localStorage.setItem('aosp-desktop:navbar-enabled', '1'); } catch (e) {}
 });
 
 try {
@@ -93,10 +93,10 @@ try {
     // 改键后必须 __desktopPrefsInternal.reload() 回灌 + 派发 desktop-prefs-changed
     // （taskbar.js syncPresence 监听同链路，设置 › 桌面与 Dock 开关同语义）
     try {
-      const raw = localStorage.getItem('ios-desktop:desktop-prefs');
+      const raw = localStorage.getItem('aosp-desktop:desktop-prefs');
       const p = raw ? JSON.parse(raw) : {};
       p.taskbarEnabled = false;
-      localStorage.setItem('ios-desktop:desktop-prefs', JSON.stringify(p));
+      localStorage.setItem('aosp-desktop:desktop-prefs', JSON.stringify(p));
     } catch (e) {}
     if (window.__desktopPrefsInternal && window.__desktopPrefsInternal.reload) window.__desktopPrefsInternal.reload();
     window.dispatchEvent(new Event('desktop-prefs-changed'));

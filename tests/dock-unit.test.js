@@ -17,9 +17,9 @@ const R = (p) => readFileSync(resolve(__dirname, '..', p), 'utf-8');
 describe('v7.55 单元：dock.js renderDock 来源图标接力', () => {
   test('重建后 currentIconEl 指向同 id 活按钮；桌面来源不受影响；离场来源不误接力', async () => {
     localStorage.clear();
-    localStorage.setItem('ios-desktop:dock-items', JSON.stringify(['camera', 'safari']));
-    const { initDock, renderDock } = await import('../ios-desktop/js/dock.js');
-    const { state } = await import('../ios-desktop/js/state.js');
+    localStorage.setItem('aosp-desktop:dock-items', JSON.stringify(['camera', 'safari']));
+    const { initDock, renderDock } = await import('../aosp-desktop/js/dock.js');
+    const { state } = await import('../aosp-desktop/js/state.js');
     initDock();
 
     const bar = document.querySelector('.dock-bar');
@@ -58,6 +58,6 @@ describe('v7.55 单元：dock.js renderDock 来源图标接力', () => {
   });
 
   test('源码锚定：getIconRect 识别 .dock-icon-box（Dock 字形精确测量）', () => {
-    expect(R('ios-desktop/js/utils.js')).toContain("el.querySelector('.dock-icon-box')");
+    expect(R('aosp-desktop/js/utils.js')).toContain("el.querySelector('.dock-icon-box')");
   });
 });

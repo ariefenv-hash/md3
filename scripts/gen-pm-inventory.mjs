@@ -3,7 +3,7 @@
 import { readFileSync, writeFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 
-const ROOTS = ['ios-desktop', 'index.html', 'sw.js', 'launch.html'];
+const ROOTS = ['aosp-desktop', 'index.html', 'sw.js', 'launch.html'];
 const LISTEN_RE = /addEventListener\(\s*['"]message['"]|\.onmessage\s*=/;
 
 function* walkFiles(p) {

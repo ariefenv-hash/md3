@@ -18,14 +18,14 @@ describe('v267-A 真源计数', () => {
   it('A1 应用定义真源 = apps-data.js import 行数 = 51（chess 第 51 号注释锚）', () => {
     const n = countAppDefinitions(ROOT);
     expect(n).toBe(52);
-    const src = fs.readFileSync(path.join(ROOT, 'ios-desktop', 'js', 'apps-data.js'), 'utf-8');
+    const src = fs.readFileSync(path.join(ROOT, 'aosp-desktop', 'js', 'apps-data.js'), 'utf-8');
     expect(src).toMatch(/chess 第 52 号/);
   });
   it('A2 iframe 应用真源 = apps/ 含 index.html 目录数 = 40（_shared 不计）', () => {
     expect(countIframeApps(ROOT)).toBe(41);
   });
   it('A3 js/apps/*.js 文件数 57 含非注册辅助文件（不采文件数口径的实证锚）', () => {
-    const dir = path.join(ROOT, 'ios-desktop', 'js', 'apps');
+    const dir = path.join(ROOT, 'aosp-desktop', 'js', 'apps');
     const files = fs.readdirSync(dir).filter((f) => f.endsWith('.js')).length;
     expect(files).toBeGreaterThan(51); // 文件数 > 注册数，证 57 口径不可采
   });

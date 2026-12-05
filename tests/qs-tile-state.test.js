@@ -27,19 +27,19 @@ import {
   TILE_STATE, DEFAULT_STALE_TIMEOUT_MS, FALSE_TAP_MAX_DX, FALSE_TAP_MAX_MS, FALSE_LONG_TAP_MIN_MS,
   TILE_LONG_CLICK_INTENTS, deriveTileState, tileConstraintReason,
   refreshStateCoalesce, refreshStateBatch, isStale, isFalseTap, isFalseLongTap,
-} from '../ios-desktop/js/aosp/qs-tile-state.js';
+} from '../aosp-desktop/js/aosp/qs-tile-state.js';
 import {
   QS_ANIM_LENGTH_MS, UNAVAILABLE_ALPHA, OVERLAY_ALPHA_ACTIVE, OVERLAY_ALPHA_INACTIVE,
   argb, applyAlpha, argbEvaluate, colorIntToCss, getTileViewColors, getTileViewInteractivity,
-} from '../ios-desktop/js/aosp/qs-tile-view.js';
+} from '../aosp-desktop/js/aosp/qs-tile-view.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const STATE_JS = readFileSync(join(ROOT, 'ios-desktop/js/aosp/qs-tile-state.js'), 'utf-8');
-const VIEW_JS = readFileSync(join(ROOT, 'ios-desktop/js/aosp/qs-tile-view.js'), 'utf-8');
-const QS = readFileSync(join(ROOT, 'ios-desktop/js/quick-settings.js'), 'utf-8');
+const STATE_JS = readFileSync(join(ROOT, 'aosp-desktop/js/aosp/qs-tile-state.js'), 'utf-8');
+const VIEW_JS = readFileSync(join(ROOT, 'aosp-desktop/js/aosp/qs-tile-view.js'), 'utf-8');
+const QS = readFileSync(join(ROOT, 'aosp-desktop/js/quick-settings.js'), 'utf-8');
 // #284 批17（v11.50）：磁贴注册表常量簇单源入列 qs-tiles.js —— ENV_DEPENDENT_TILES 锚随簇切源（G1 表先行样例）
-const QST = readFileSync(join(ROOT, 'ios-desktop/js/qs-tiles.js'), 'utf-8');
-const CSS = readFileSync(join(ROOT, 'ios-desktop/css/pull-panels.css'), 'utf-8');
+const QST = readFileSync(join(ROOT, 'aosp-desktop/js/qs-tiles.js'), 'utf-8');
+const CSS = readFileSync(join(ROOT, 'aosp-desktop/css/pull-panels.css'), 'utf-8');
 
 // 测试色板（ARGB int；与 md token 解耦的固定输入，断言混算/合流正确性）
 const PALETTE = {
@@ -298,7 +298,7 @@ describe('v11.50 #201/#202 quick-settings.js 接线锚', () => {
     expect(QS).toContain('let activeTiles = [...DEFAULT_ACTIVE_TILES];');  // init 浅拷贝语义零变化
     // 批22：编辑器 Reset 深拷贝链随簇归源 qs-edit.js（重赋值经宿主 setQsActiveTiles 访问器委托）
     expect(QS).toContain('function setQsActiveTiles(next) { activeTiles = next; }'); // 批22 桥接面
-    const QSE = readFileSync(join(ROOT, 'ios-desktop/js/qs-edit.js'), 'utf-8');
+    const QSE = readFileSync(join(ROOT, 'aosp-desktop/js/qs-edit.js'), 'utf-8');
     expect(QSE).toContain('setQsActiveTiles(JSON.parse(JSON.stringify(DEFAULT_ACTIVE_TILES)));'); // reset 深拷贝零变化（委托形态）
   });
 

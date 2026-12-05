@@ -18,7 +18,7 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.join(here, '..');
 const pkg = JSON.parse(readFileSync(path.join(root, 'package.json'), 'utf8'));
 const readme = readFileSync(path.join(root, 'README.md'), 'utf8');
-const appsDataSrc = readFileSync(path.join(root, 'ios-desktop/js/apps-data.js'), 'utf8');
+const appsDataSrc = readFileSync(path.join(root, 'aosp-desktop/js/apps-data.js'), 'utf8');
 
 const displayVer =
   'v' + pkg.version.split('.').slice(0, 2).map((n, i) => (i === 1 ? String(n).padStart(2, '0') : n)).join('.');
@@ -54,8 +54,8 @@ describe('v150 README 版本单一真源（#150 门禁）', () => {
     expect(importCount).toBe(52); // 现状锚：v11.50 #132 chess 上户 52 项（apps/*.js 单一真源）
     expect(readme).toContain(`${importCount} 个内置应用`);
     expect(readme).not.toMatch(/32 个应用/); // 旧失血值不得回流
-    const appDirs = readdirSync(path.join(root, 'ios-desktop/apps'), { withFileTypes: true })
-      .filter((d) => d.isDirectory() && existsSync(path.join(root, 'ios-desktop/apps', d.name, 'index.html')))
+    const appDirs = readdirSync(path.join(root, 'aosp-desktop/apps'), { withFileTypes: true })
+      .filter((d) => d.isDirectory() && existsSync(path.join(root, 'aosp-desktop/apps', d.name, 'index.html')))
       .length;
     const m = readme.match(/(\d+) 个 iframe 子应用/);
     expect(m).not.toBeNull();

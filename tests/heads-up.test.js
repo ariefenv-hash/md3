@@ -22,14 +22,14 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const src = (p) => readFileSync(join(ROOT, p), 'utf8');
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-const notisSrc = () => src('ios-desktop/js/notifications.js');
+const notisSrc = () => src('aosp-desktop/js/notifications.js');
 
 let noti;
 
 beforeAll(async () => {
   const W = await bootDesktop();
   W.__lockTest.instantUnlock();
-  noti = await import('../ios-desktop/js/notifications.js');
+  noti = await import('../aosp-desktop/js/notifications.js');
 });
 
 // ==================== A. AOSP 常量锚（实拉源码实证） ====================

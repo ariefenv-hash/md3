@@ -14,7 +14,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const PORT = 8991;
-const BASE = `http://127.0.0.1:${PORT}/ios-desktop/index.html`;
+const BASE = `http://127.0.0.1:${PORT}/aosp-desktop/index.html`;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const EXE = process.env.CHROME_EXE || '/home/z/.cache/ms-playwright/chromium-1200/chrome-linux64/chrome';
 
@@ -34,7 +34,7 @@ try {
   // 附加键随栏隐藏——e2e 须在浮条宿主面验证）
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
   page.on('pageerror', (e) => errors.push(String(e)));
-  await page.addInitScript(() => { try { localStorage.setItem('ios-desktop:navbar-enabled', '1'); } catch (e) {} });
+  await page.addInitScript(() => { try { localStorage.setItem('aosp-desktop:navbar-enabled', '1'); } catch (e) {} });
   await page.route(/^https?:\/\/(?!127\.0\.0\.1)[^/]+/, (route) => route.abort());
   await page.goto(`${BASE}?nolock=1`, { waitUntil: 'load', timeout: 30000 });
   await sleep(2500);

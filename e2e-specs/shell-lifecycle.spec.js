@@ -68,7 +68,7 @@ test.beforeAll(async () => {
     }
   });
   await new Promise((r) => server.listen(0, '127.0.0.1', r));
-  base = `http://127.0.0.1:${server.address().port}/ios-desktop/index.html?nolock=1`;
+  base = `http://127.0.0.1:${server.address().port}/aosp-desktop/index.html?nolock=1`;
 });
 
 test.afterAll(async () => {
@@ -77,9 +77,9 @@ test.afterAll(async () => {
 
 // ---------- 注册表解析（js/apps/*.js 单一真源，e2e-app-sweep 同款双正则） ----------
 const APPS = [];
-for (const f of readdirSync(path.join(root, 'ios-desktop/js/apps'))) {
+for (const f of readdirSync(path.join(root, 'aosp-desktop/js/apps'))) {
   if (!f.endsWith('.js')) continue;
-  const txt = readFileSync(path.join(root, 'ios-desktop/js/apps', f), 'utf-8');
+  const txt = readFileSync(path.join(root, 'aosp-desktop/js/apps', f), 'utf-8');
   const idM = txt.match(/id:\s*['"]([a-z0-9-]+)['"]/);
   const dirM = txt.match(/iframeAppContent\(\s*['"]apps\/([a-z0-9-]+)\/index\.html['"]/);
   if (idM && dirM) APPS.push({ id: idM[1], dir: dirM[1], reg: f });
@@ -115,7 +115,7 @@ test.setTimeout(120_000);
 
 test('壳层 boot：桌面在场 + 三防线全零（#260/#299/pageerror）', async ({ page }) => {
   const bag = { pageerror: [], consoleRes: [], netfail: [] };
-  await attachDefenses(page, base.replace('/ios-desktop/index.html?nolock=1', ''), bag);
+  await attachDefenses(page, base.replace('/aosp-desktop/index.html?nolock=1', ''), bag);
   await page.goto(base, { waitUntil: 'load', timeout: 30000 });
   await page.waitForTimeout(1500);
   const icons = await page.evaluate(() =>
@@ -130,7 +130,7 @@ test('壳层 boot：桌面在场 + 三防线全零（#260/#299/pageerror）', as
 test('iframe 应用全链路：图标点击 → 开窗 → 挂载非空 → back-btn 关窗', async ({ page }) => {
   test.skip(APPS.length === 0, '注册表解析为零（js/apps/*.js 面缺失）——环境异常不静默假绿');
   const bag = { pageerror: [], consoleRes: [], netfail: [] };
-  const origin = base.replace('/ios-desktop/index.html?nolock=1', '');
+  const origin = base.replace('/aosp-desktop/index.html?nolock=1', '');
   await attachDefenses(page, origin, bag);
   await page.goto(base, { waitUntil: 'load', timeout: 30000 });
   await page.waitForTimeout(1500);

@@ -11,9 +11,9 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { PAGED_VIEW, SNAP, resolveSnapTarget, resolveSnapFromDisplacement } from '../ios-desktop/js/aosp/paged-view.js';
+import { PAGED_VIEW, SNAP, resolveSnapTarget, resolveSnapFromDisplacement } from '../aosp-desktop/js/aosp/paged-view.js';
 
-const R = (p) => join(dirname(fileURLToPath(import.meta.url)), '..', 'ios-desktop', p);
+const R = (p) => join(dirname(fileURLToPath(import.meta.url)), '..', 'aosp-desktop', p);
 const MAIN = readFileSync(R('js/main.js'), 'utf8');
 const DESKTOP = readFileSync(R('js/desktop.js'), 'utf8');
 const TP = readFileSync(R('js/apps/settings-two-pane.js'), 'utf8');

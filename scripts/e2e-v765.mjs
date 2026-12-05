@@ -5,7 +5,7 @@
 // ④ 包应用通知图标（动态注册 → 状态栏/通知中心）
 import { chromium } from 'playwright';
 
-const BASE = 'http://localhost:8095/ios-desktop/index.html?nolock=1';
+const BASE = 'http://localhost:8095/aosp-desktop/index.html?nolock=1';
 const OUT = '/home/z/my-project/e2e-v765';
 import { mkdirSync } from 'node:fs';
 mkdirSync(OUT, { recursive: true });
@@ -101,7 +101,7 @@ await page.waitForTimeout(400);
 // ---------- ③ QS 开关挤压态 + 圆角 ----------
 console.log('--- ③ QS grow/squeeze + radius');
 await page.evaluate(async () => {
-  const pd = await import('/ios-desktop/js/pull-down-gesture.js');
+  const pd = await import('/aosp-desktop/js/pull-down-gesture.js');
   pd.openPullPanel(1); // 面板 1 = 快速设置
 });
 await page.waitForTimeout(700);
@@ -161,10 +161,10 @@ await page.waitForTimeout(400);
 console.log('--- ④ pkg app notification icon');
 const pkgResult = await page.evaluate(async () => {
   // 注册一个模拟包应用动态图标 → 发通知 → 读状态栏/通知中心渲染
-  const m = await import('/ios-desktop/js/app-icons.js');
+  const m = await import('/aosp-desktop/js/app-icons.js');
   const imgHtml = '<svg viewBox="0 0 100 100" width="100%" height="100%"><rect width="100" height="100" rx="24" fill="#7c4dff"/><circle cx="50" cy="50" r="22" fill="#fff"/></svg>';
   m.registerAppIcon('pkg-e2e-demo', imgHtml);
-  const n = await import('/ios-desktop/js/notifications.js');
+  const n = await import('/aosp-desktop/js/notifications.js');
   n.addSystemNotification({ id: 'pkg-e2e-n1', app: 'E2E 包应用', appId: 'pkg-e2e-demo', iconSvg: '', title: '包应用通知', desc: '应显示包应用本体图标', time: '刚刚', category: '应用通知 / App Notifications' });
   await new Promise((r) => setTimeout(r, 120));
   const barIcon = document.querySelector('.status-noti-icons .noti-st-icon[data-noti-id="pkg-e2e-n1"]');
@@ -178,7 +178,7 @@ console.log('pkg noti icon:', JSON.stringify(pkgResult));
 await page.screenshot({ path: `${OUT}/4-statusbar-pkg-icon.png` });
 // 通知中心面板
 await page.evaluate(async () => {
-  const n = await import('/ios-desktop/js/notifications.js');
+  const n = await import('/aosp-desktop/js/notifications.js');
   void n;
   const panel = document.querySelector('.pull-panels-overlay');
   if (panel && !panel.classList.contains('active')) {

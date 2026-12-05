@@ -8,11 +8,11 @@
 // ⑥ Web 扩展卡保留（铁律#2）：卸载/恢复卡 + 合法超越徽标
 // ⑦ 零 pageerror + 截图三张落盘 docs/v805/
 //
-// 用法：MD3_BASE=http://127.0.0.1:8081/ios-desktop/index.html?nolock=1 node scripts/e2e-v805-apps-subpage.mjs
+// 用法：MD3_BASE=http://127.0.0.1:8081/aosp-desktop/index.html?nolock=1 node scripts/e2e-v805-apps-subpage.mjs
 import { chromium } from 'playwright';
 import { mkdirSync } from 'node:fs';
 
-const LIVE = process.env.MD3_BASE || 'http://127.0.0.1:8081/ios-desktop/index.html?nolock=1';
+const LIVE = process.env.MD3_BASE || 'http://127.0.0.1:8081/aosp-desktop/index.html?nolock=1';
 const OUT = process.env.E2E_OUT || '/home/z/my-project/md3-repo/docs/v805';
 mkdirSync(OUT, { recursive: true });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));

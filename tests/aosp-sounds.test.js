@@ -19,7 +19,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(__dirname, '..');
 const R = (p) => readFileSync(resolve(ROOT, p), 'utf-8');
 
-const ASSET_DIR = resolve(ROOT, 'ios-desktop/assets/audio/aosp');
+const ASSET_DIR = resolve(ROOT, 'aosp-desktop/assets/audio/aosp');
 const EXPECT_FILES = [
   'Unlock.ogg', 'Lock.ogg', 'Effect_Tick.ogg',
   'KeypressStandard.ogg', 'KeypressSpacebar.ogg', 'KeypressDelete.ogg',
@@ -66,7 +66,7 @@ vi.stubGlobal('fetch', async (url) => {
 // ---------- 被测模块（单例状态，beforeEach 归位） ----------
 let sfx;
 beforeAll(async () => {
-  sfx = await import('../ios-desktop/js/sound-haptics.js');
+  sfx = await import('../aosp-desktop/js/sound-haptics.js');
   sfx.initSoundHaptics();
   await new Promise((r) => setTimeout(r, 30)); // preload fetch+decode 微任务链落地
 });
@@ -101,7 +101,7 @@ describe('v11.50 #36 A — 素材在库（15 枚 ogg · OggS 魔数 · 体量）
 
 describe('v11.50 #36 B — 播放双轨：采样优先 / 失败回落合成', () => {
   it('AUDIO_ASSETS 表 16 键 15 文件（tap/tick 共享 Effect_Tick）+ URL 相对 assets 派生', () => {
-    const s = R('ios-desktop/js/sound-haptics.js');
+    const s = R('aosp-desktop/js/sound-haptics.js');
     expect(s).toContain("unlock:           { file: 'Unlock.ogg'");
     expect(s).toContain("tick:             { file: 'Effect_Tick.ogg'");
     expect(s).toContain("keypress_invalid: { file: 'KeypressInvalid.ogg'");
@@ -161,7 +161,7 @@ describe('v11.50 #36 C — RingerMode（AudioService.playSoundEffect 语义）',
     expect(sfx.getRingerMode()).not.toBe('dnd');
     sfx.setRingerMode('silent');
     expect(sfx.getRingerMode()).toBe('silent');
-    expect(localStorage.getItem('ios-desktop:ringer-mode')).toBe('silent');
+    expect(localStorage.getItem('aosp-desktop:ringer-mode')).toBe('silent');
   });
 });
 
@@ -209,18 +209,18 @@ describe('v11.50 #36 E — 系统事件音（充电沿 / 低电沿）', () => {
 
 describe('v11.50 #36 F — 接线源码锚（六面）', () => {
   it('lock-screen：import + commit 帧播 unlock（波纹起点同步）+ lockNow 播 lock', () => {
-    const s = R('ios-desktop/js/lock-screen.js');
+    const s = R('aosp-desktop/js/lock-screen.js');
     expect(s).toContain("import { playSfx } from './sound-haptics.js';");
     expect(s).toMatch(/if \(commit\) \{\s*\n\s*playSfx\('unlock'\);/);
     expect(s).toMatch(/isLocked = true;[\s\S]{0,600}?teardownUnlockRipple\(\);[\s\S]{0,200}?playSfx\('lock'\);/); // v11.50 #19 重锚：lockNow 插入弹簧复位与波纹兜底清波两行（音效语义不变）
   });
   it('volume-dialog：setRingerMode 单一真源同步（三态切换处）', () => {
-    const s = R('ios-desktop/js/volume-dialog.js');
+    const s = R('aosp-desktop/js/volume-dialog.js');
     expect(s).toContain("import { setRingerMode } from './sound-haptics.js';");
     expect(s).toMatch(/ringerMode = mode;.*\n\s*setRingerMode\(mode\);/);
   });
   it('battery-service：低电沿 15% 进入 / 迟滞 16% 解除 / 充电不触发进入 / battery-low-warning 派发', () => {
-    const s = R('ios-desktop/js/battery-service.js');
+    const s = R('aosp-desktop/js/battery-service.js');
     expect(s).toContain('const LOW_BATTERY_WARNING_LEVEL = 15;');
     expect(s).toContain('let lowWarningActive = false;');
     expect(s).toMatch(/const lowJustEntered = !lowWarningActive && !nextCharging &&/);
@@ -228,7 +228,7 @@ describe('v11.50 #36 F — 接线源码锚（六面）', () => {
     expect(s).toContain("new CustomEvent('battery-low-warning'");
   });
   it('camera：快门/录像起止三音升级 system-sfx 通道（快门合成退役）', () => {
-    const s = R('ios-desktop/apps/camera/index.html');
+    const s = R('aosp-desktop/apps/camera/index.html');
     expect(s).toContain("postMessage({ type: 'system-sfx', name: 'camera_click' }");
     expect(s).toContain("postMessage({ type: 'system-sfx', name: 'video_record' }");
     expect(s).toContain("postMessage({ type: 'system-sfx', name: 'video_stop' }");
@@ -239,16 +239,16 @@ describe('v11.50 #36 F — 接线源码锚（六面）', () => {
     expect(s).toContain('function playBeep(freq = 600, dur = 0.08)');
   });
   it('settings：按键音开关行（宿主面 HTML）+ setKeypressEnabled 接线（v11.50 #284 批 8 簇体随迁 settings-pages/sound.js）', () => {
-    const s = R('ios-desktop/js/apps/settings.js');
+    const s = R('aosp-desktop/js/apps/settings.js');
     expect(s).toContain('id="sndKeypressToggle"');
-    const sd = R('ios-desktop/js/apps/settings-pages/sound.js');
+    const sd = R('aosp-desktop/js/apps/settings-pages/sound.js');
     expect(sd).toContain('sfx.setKeypressEnabled(kpToggle.checked)');
     expect(sd).toContain("sfx.play('keypress_return')");
   });
   it('quick-settings 既有 tick 消费自动升级采样（v9.08 锚保持）+ sound-haptics system-sfx 消息通道', () => {
-    const qs = R('ios-desktop/js/quick-settings.js');
+    const qs = R('aosp-desktop/js/quick-settings.js');
     expect(qs).toContain("playSfx('tick')");
-    const sfxSrc = R('ios-desktop/js/sound-haptics.js');
+    const sfxSrc = R('aosp-desktop/js/sound-haptics.js');
     expect(sfxSrc).toContain("e.data.type !== 'system-sfx'");
     expect(sfxSrc).toContain('isTrustedSfxSource(e.source)');
     expect(sfxSrc).toContain('MAX_ACTIVE_SOURCES = 8');
@@ -259,20 +259,20 @@ describe('v11.50 #36 F — 接线源码锚（六面）', () => {
 
 describe('v11.50 #36 G — 回归锚（v196 / v803 / vite assets 链路）', () => {
   it('v196 引擎锚保持：screenshot 预设未动 + if (!preset) return 合成分支在', () => {
-    const s = R('ios-desktop/js/sound-haptics.js');
+    const s = R('aosp-desktop/js/sound-haptics.js');
     expect(s).toMatch(/screenshot: \[\s*\{ freq: 2400/);
     expect(s).toContain('if (!preset) return;');
   });
   it('v803 声音页锚保持：touch_sounds 融合（v11.50 #284 批 8 接线簇体随迁 settings-pages/sound.js）+ 触感振动开关行（宿主面 HTML）未被破坏', () => {
-    const sd = R('ios-desktop/js/apps/settings-pages/sound.js');
+    const sd = R('aosp-desktop/js/apps/settings-pages/sound.js');
     expect(sd).toContain('sfx.setSfxEnabled(tsToggle.checked)');
-    const s = R('ios-desktop/js/apps/settings.js');
+    const s = R('aosp-desktop/js/apps/settings.js');
     expect(s).toContain('id="sndHapticToggle"');
   });
   it('vite assets 整目录复制链路：assets/audio/aosp 经 copyDir 进 dist（零构建改动）', () => {
     const v = R('vite.config.js');
-    expect(v).toContain("'ios-desktop', 'assets'");
-    expect(v).toContain("path.join(distDir, 'ios-desktop', 'assets')");
+    expect(v).toContain("'aosp-desktop', 'assets'");
+    expect(v).toContain("path.join(distDir, 'aosp-desktop', 'assets')");
   });
   it('vendor 素材体量合计 ≤ 200KB（PWA 离线预算内）', () => {
     const total = EXPECT_FILES.reduce((a, f) => a + statSync(join(ASSET_DIR, f)).size, 0);

@@ -4,11 +4,11 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { transitionBlurStrength } from '../ios-desktop/js/app-window-parallel.js';
+import { transitionBlurStrength } from '../aosp-desktop/js/app-window-parallel.js';
 
 const ROOT = join(process.cwd());
-const PARALLEL = () => readFileSync(join(ROOT, 'ios-desktop/js/app-window-parallel.js'), 'utf-8');
-const WINDOW = () => readFileSync(join(ROOT, 'ios-desktop/js/app-window.js'), 'utf-8');
+const PARALLEL = () => readFileSync(join(ROOT, 'aosp-desktop/js/app-window-parallel.js'), 'utf-8');
+const WINDOW = () => readFileSync(join(ROOT, 'aosp-desktop/js/app-window.js'), 'utf-8');
 
 describe('v11.60 分层高斯模糊时序（纯函数）', () => {
   it('端点保真：两相位 0→0 / 1→1', () => {

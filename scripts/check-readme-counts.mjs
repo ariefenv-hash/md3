@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 // #267 README 应用数字真源对账 —— README 中「N 个应用定义 / N 个 iframe 应用」与目录实数对账，漂移即红。
 // 真源口径（#267 实证）：
-//   应用定义数 = ios-desktop/js/apps-data.js 中 `from './apps/'` import 行数（注册表语义，52）
+//   应用定义数 = aosp-desktop/js/apps-data.js 中 `from './apps/'` import 行数（注册表语义，52）
 //               ——不采 js/apps/*.js 文件数（57 含 5 个非注册辅助文件）
-//   iframe 应用数 = ios-desktop/apps/ 下含 index.html 的目录数（41，_shared 共享库不计）
+//   iframe 应用数 = aosp-desktop/apps/ 下含 index.html 的目录数（41，_shared 共享库不计）
 // 纯核导出供 vitest 穷举；CLI 任一对账失败 exit 1。
 import fs from 'node:fs';
 import path from 'node:path';
@@ -13,14 +13,14 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 /** 应用定义真源计数（apps-data.js import 行数） */
 export function countAppDefinitions(repoRoot = ROOT) {
-  const src = fs.readFileSync(path.join(repoRoot, 'ios-desktop', 'js', 'apps-data.js'), 'utf-8');
+  const src = fs.readFileSync(path.join(repoRoot, 'aosp-desktop', 'js', 'apps-data.js'), 'utf-8');
   const matches = src.match(/from\s+['"]\.\/apps\//g) || [];
   return matches.length;
 }
 
-/** iframe 应用真源计数（ios-desktop/apps/ 含 index.html 的目录数） */
+/** iframe 应用真源计数（aosp-desktop/apps/ 含 index.html 的目录数） */
 export function countIframeApps(repoRoot = ROOT) {
-  const dir = path.join(repoRoot, 'ios-desktop', 'apps');
+  const dir = path.join(repoRoot, 'aosp-desktop', 'apps');
   return fs.readdirSync(dir).filter((d) => {
     const full = path.join(dir, d);
     return fs.statSync(full).isDirectory() && fs.existsSync(path.join(full, 'index.html'));

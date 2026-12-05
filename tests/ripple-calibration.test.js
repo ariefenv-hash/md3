@@ -18,8 +18,8 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const engine = readFileSync(join(root, 'ios-desktop/js/aosp/expressive-ripple.js'), 'utf8');
-const fx = readFileSync(join(root, 'ios-desktop/js/ripple-fx.js'), 'utf8');
+const engine = readFileSync(join(root, 'aosp-desktop/js/aosp/expressive-ripple.js'), 'utf8');
+const fx = readFileSync(join(root, 'aosp-desktop/js/ripple-fx.js'), 'utf8');
 
 describe('v8.07 涟漪坐标域校准（Chrome ≤127 偏上修复）', () => {
   it('fragment 不再用 gl_FragCoord 计算涟漪坐标域（main 内零出现）', () => {
@@ -81,11 +81,11 @@ describe('v8.07 涟漪坐标域校准（Chrome ≤127 偏上修复）', () => {
   });
 
   it('会话时序与配色解析不受影响（既有导入面零破坏）', async () => {
-    const mod = await import('../ios-desktop/js/aosp/expressive-ripple.js');
+    const mod = await import('../aosp-desktop/js/aosp/expressive-ripple.js');
     expect(mod.RippleAnimationSession).toBeTypeOf('function');
     expect(mod.ExpressiveRippleSurface).toBeTypeOf('function');
     expect(mod.computeTurbulenceUniforms).toBeTypeOf('function');
-    const fxMod = await import('../ios-desktop/js/ripple-fx.js');
+    const fxMod = await import('../aosp-desktop/js/ripple-fx.js');
     expect(fxMod.parseColorToVec4('rgba(255,0,0,1)')).toEqual([1, 0, 0, 1]);
   });
 });

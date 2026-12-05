@@ -4,7 +4,7 @@
 import { readFileSync, writeFileSync } from 'fs';
 
 const PKG = '/home/z/my-project/md3-repo/node_modules/@material-symbols/svg-400/rounded';
-const ICONS_PATH = '/home/z/my-project/md3-repo/ios-desktop/js/icons.js';
+const ICONS_PATH = '/home/z/my-project/md3-repo/aosp-desktop/js/icons.js';
 
 const WANTED = [
   ['bluetooth_connected', 'bluetooth_connected-fill.svg', 'bluetooth_connected.svg'],

@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const PORT = 8951;
-const BASE = `http://127.0.0.1:${PORT}/ios-desktop/index.html`;
+const BASE = `http://127.0.0.1:${PORT}/aosp-desktop/index.html`;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const EXE = process.env.CHROME_EXE || '/home/z/.cache/ms-playwright/chromium-1200/chrome-linux64/chrome';
 
@@ -22,7 +22,7 @@ const A = (name, cond, extra = '') => {
 };
 
 const server = spawn('node', [join(root, 'scripts/serve.mjs'), '--no-open', '--port', String(PORT)], { cwd: root, stdio: 'ignore' });
-for (let i = 0; i < 30; i++) { try { const r = await fetch(`http://127.0.0.1:${PORT}/ios-desktop/index.html`); if (r.ok) break; } catch (e) {} await sleep(500); }
+for (let i = 0; i < 30; i++) { try { const r = await fetch(`http://127.0.0.1:${PORT}/aosp-desktop/index.html`); if (r.ok) break; } catch (e) {} await sleep(500); }
 await sleep(800);
 const browser = await chromium.launch({ headless: true, executablePath: EXE });
 const errors = [];

@@ -26,10 +26,10 @@ import {
   classifyExternalHealth,
   EXTERNAL_PROBE_TIMEOUT_MS,
   EXTERNAL_RETRY_PARAM,
-} from '../ios-desktop/js/pkg/pkg-catalog.js';
+} from '../aosp-desktop/js/pkg/pkg-catalog.js';
 
-import { iframeAppContent } from '../ios-desktop/js/iframe-app.js';
-import { initExternalShellGuards } from '../ios-desktop/js/external-shell.js';
+import { iframeAppContent } from '../aosp-desktop/js/iframe-app.js';
+import { initExternalShellGuards } from '../aosp-desktop/js/external-shell.js';
 
 const ROOT = resolve(__dirname, '..');
 const src = (p) => readFileSync(resolve(ROOT, p), 'utf8');
@@ -201,22 +201,22 @@ describe('v11.50 #172 external-shell.js 接线层（null 安全与守卫幂等�
 
 describe('v11.50 #172 挂载点接线锚（源码形态）', () => {
   it('pkg-registry buildExternalAppDef 传 externalShell（name 透传）', () => {
-    const s = src('ios-desktop/js/pkg/pkg-registry.js');
+    const s = src('aosp-desktop/js/pkg/pkg-registry.js');
     expect(s.indexOf("iframeAppContent(rec.url, { externalShell: { name: rec.name } })")).toBeGreaterThan(-1);
   });
 
   it('page-stack 两注入点 + split-screen 分屏注入点均挂 initExternalShellGuards', () => {
-    const ps = src('ios-desktop/js/page-stack.js');
+    const ps = src('aosp-desktop/js/page-stack.js');
     expect(ps.indexOf("import { initExternalShellGuards } from './external-shell.js';")).toBeGreaterThan(-1);
     expect(ps.indexOf('initExternalShellGuards(wrapper);')).toBeGreaterThan(-1);
     expect(ps.indexOf('initExternalShellGuards(appWrapper);')).toBeGreaterThan(-1);
-    const ss = src('ios-desktop/js/split-screen.js');
+    const ss = src('aosp-desktop/js/split-screen.js');
     expect(ss.indexOf("import { initExternalShellGuards } from './external-shell.js';")).toBeGreaterThan(-1);
     expect(ss.indexOf('initExternalShellGuards(paneEl);')).toBeGreaterThan(-1);
   });
 
   it('external-shell 判定消费全走纯核（不重复实现判定逻辑）', () => {
-    const s = src('ios-desktop/js/external-shell.js');
+    const s = src('aosp-desktop/js/external-shell.js');
     expect(s.indexOf("from './pkg/pkg-catalog.js'")).toBeGreaterThan(-1);
     expect(s.indexOf('classifyExternalHealth')).toBeGreaterThan(-1);
     expect(s.indexOf('externalHealthEndpoint')).toBeGreaterThan(-1);
@@ -230,7 +230,7 @@ describe('v11.50 #172 挂载点接线锚（源码形态）', () => {
 });
 
 describe('v11.50 #172 catalog.json externals 账（R115 巡查扩至 11 站点）', () => {
-  const raw = JSON.parse(readFileSync(resolve(ROOT, 'ios-desktop/catalog.json'), 'utf8'));
+  const raw = JSON.parse(readFileSync(resolve(ROOT, 'aosp-desktop/catalog.json'), 'utf8'));
   const res = normalizeCatalog(raw);
   const EXPECTED_IDS = [
     'retro-player', 'prism-tower', 'geometric-traverse', 'moyugang',

@@ -46,7 +46,7 @@ if (!existsSync(path.join(distDir, 'index.html'))) {
 mkdirSync(OUT_DIR, { recursive: true });
 
 // ---------- 应用注册表解析（id ↔ iframe 目录，单一真源 = js/apps/*.js，e2e-dist-smoke 同款） ----------
-const appsJsDir = path.join(root, 'ios-desktop', 'js', 'apps');
+const appsJsDir = path.join(root, 'aosp-desktop', 'js', 'apps');
 const REG = new Map();
 for (const f of readdirSync(appsJsDir).filter((n) => n.endsWith('.js'))) {
   const txt = readFileSync(path.join(appsJsDir, f), 'utf-8');
@@ -98,7 +98,7 @@ const launchOpts = { headless: true };
 for (const c of EXE_CANDIDATES) if (exeExists(c)) { launchOpts.executablePath = c; break; }
 const browser = await chromium.launch(launchOpts);
 
-const SHELL = `http://127.0.0.1:${PORT}/ios-desktop/index.html?nolock=1`;
+const SHELL = `http://127.0.0.1:${PORT}/aosp-desktop/index.html?nolock=1`;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 // CSS 动画冻结（确定性策略①）：animation/transition 归零回到静态声明值 + caret 透明
 const FREEZE_CSS = '*, *::before, *::after { animation: none !important; transition: none !important; caret-color: transparent !important; }';

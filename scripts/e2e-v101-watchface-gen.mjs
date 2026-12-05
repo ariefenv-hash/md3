@@ -6,11 +6,11 @@
 // ⑤ 持久化：reload 后 seed / 锁定态 / 表盘选择三域存活
 // ⑥ 零 pageerror + 截图落盘 docs/v101/
 //
-// 用法：MD3_BASE=http://127.0.0.1:8080/ios-desktop/index.html?nolock=1 node scripts/e2e-v101-watchface-gen.mjs
+// 用法：MD3_BASE=http://127.0.0.1:8080/aosp-desktop/index.html?nolock=1 node scripts/e2e-v101-watchface-gen.mjs
 import { chromium } from 'playwright';
 import { mkdirSync } from 'node:fs';
 
-const LIVE = process.env.MD3_BASE || 'http://127.0.0.1:8080/ios-desktop/index.html?nolock=1';
+const LIVE = process.env.MD3_BASE || 'http://127.0.0.1:8080/aosp-desktop/index.html?nolock=1';
 const OUT = process.env.E2E_OUT || '/home/z/my-project/md3-repo/docs/v101';
 mkdirSync(OUT, { recursive: true });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -61,7 +61,7 @@ await page.evaluate(() => document.querySelector('[data-test="watchface-gen-btn"
 await sleep(400);
 const gen1 = await page.evaluate(() => ({
   seedText: (document.querySelector('#watchfaceGenPanel') || {}).textContent || '',
-  faceKey: localStorage.getItem('ios-desktop:lock-clock-face-v1'),
+  faceKey: localStorage.getItem('aosp-desktop:lock-clock-face-v1'),
   toast: (document.getElementById('systemGlobalToast') || {}).textContent || '',
   cfgStyle: (document.querySelector('[data-test="lockface-custom"] [data-test="watchface-custom"] span') || {}).getAttribute
     ? (document.querySelector('[data-test="lockface-custom"] [data-test="watchface-custom"] span') || {}).getAttribute('style') : '',

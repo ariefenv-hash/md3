@@ -13,10 +13,10 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const g2048 = readFileSync(join(root, 'ios-desktop/apps/game2048/index.html'), 'utf8');
-const rippleFx = readFileSync(join(root, 'ios-desktop/js/ripple-fx.js'), 'utf8');
-const filesJs = readFileSync(join(root, 'ios-desktop/js/apps/files.js'), 'utf8');
-const filesCss = readFileSync(join(root, 'ios-desktop/css/files-app.css'), 'utf8');
+const g2048 = readFileSync(join(root, 'aosp-desktop/apps/game2048/index.html'), 'utf8');
+const rippleFx = readFileSync(join(root, 'aosp-desktop/js/ripple-fx.js'), 'utf8');
+const filesJs = readFileSync(join(root, 'aosp-desktop/js/apps/files.js'), 'utf8');
+const filesCss = readFileSync(join(root, 'aosp-desktop/css/files-app.css'), 'utf8');
 const swJs = readFileSync(join(root, 'sw.js'), 'utf8');
 
 describe('v7.66 ① game2048 主题色自动穿透', () => {
@@ -98,7 +98,7 @@ describe('v7.66 ③ 清理页丰富（真实扫描，无演示数据）', () => 
   });
 
   it('累计释放统计持久化 + 清理删除按实际字节累计', () => {
-    expect(filesJs).toMatch(/ios-desktop:files-clean-freed-total/); // v11.17 #283：收编键重锚（旧键字面仅存于迁移回落）
+    expect(filesJs).toMatch(/aosp-desktop:files-clean-freed-total/); // v11.17 #283：收编键重锚（旧键字面仅存于迁移回落）
     expect(filesJs).toMatch(/function freedTotal\(\)/);
     expect(filesJs).toMatch(/function bumpFreed\(n\)/);
     expect(filesJs).toMatch(/freed \+= sizeMap\[p\] \|\| 0/);

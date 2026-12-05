@@ -32,7 +32,7 @@
 //        「曾经达标」的项掉线即 fail —— 保护既有 17 应用准入 lint 的门禁强度不因本次
 //        全量化而变弱；新应用不在基线内，由分期管）
 //
-// 全量扫描（#228 要求①）：fs.readdir 遍历 ios-desktop/apps/ 全部目录（排除 _shared 与
+// 全量扫描（#228 要求①）：fs.readdir 遍历 aosp-desktop/apps/ 全部目录（排除 _shared 与
 // 文件项如 freeze-shim.js），零硬编码清单 —— 新应用落盘自动纳入，「已检查 N」的 N 恒等于
 // 实际目录数（#228 要求⑤、#230 验收用例 2）。
 //
@@ -186,7 +186,7 @@ export function auditVisual(appId, text) {
 // ==================== 触控目标 J 段（#294） ====================
 export const TOUCH_MIN_PX = 44;
 
-/** 系统组件命中区证据表（中心样式实证，真源 ios-desktop/css/md3-theme.css）。
+/** 系统组件命中区证据表（中心样式实证，真源 aosp-desktop/css/md3-theme.css）。
  *  .md3-btn 计算高 ≈40px（视觉 M3 40dp 达标、命中区 <44）→ 不入证据表，随处置 3 后续卷收口。
  *  判据（#294 裁决）：pass = 零「声明 <44px」可证违规；无法静态证得者（未声明尺寸）为 N/A 曝光
  *  不入判（真适配不硬造）——N/A 计数随 detail/na 字段曝光供渐进闭合路线图消费。 */
@@ -596,7 +596,7 @@ export async function collectFiles(appDir) {
 
 /** 全量扫描入口（#228 要求①：零硬编码清单） */
 export async function scanApps(rootDir) {
-  const appsRoot = path.join(rootDir, 'ios-desktop', 'apps');
+  const appsRoot = path.join(rootDir, 'aosp-desktop', 'apps');
   const testsRoot = path.join(rootDir, 'tests');
   const testFiles = existsSync(testsRoot)
     ? (await readdir(testsRoot)).filter((f) => f.endsWith('.test.js'))

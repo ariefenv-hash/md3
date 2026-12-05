@@ -5,7 +5,7 @@
 //   demote/closeApp 入口同步抢建兜底（幂等 ensureAppInstance）。
 // P2（开合动画掉帧减负）：动画期 dock/widget 卡/文件夹浮层等毛玻璃逐帧重采样
 //   背后内容（Chromium backdrop 链随每次合成重跑）——setAnimFreezeLock 挂
-//   html.ios-anim-freeze，CSS 统一摘 backdrop-filter 并以加深底色补偿层离感。
+//   html.aosp-anim-freeze，CSS 统一摘 backdrop-filter 并以加深底色补偿层离感。
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -14,8 +14,8 @@ const ROOT = process.cwd();
 const read = (p) => readFileSync(join(ROOT, p), 'utf-8');
 
 describe('v11.60 P1 动画先行：首开构建延后（app-window × page-stack）', () => {
-  const PAGE_STACK = () => read('ios-desktop/js/page-stack.js');
-  const WINDOW = () => read('ios-desktop/js/app-window.js');
+  const PAGE_STACK = () => read('aosp-desktop/js/page-stack.js');
+  const WINDOW = () => read('aosp-desktop/js/app-window.js');
 
   it('page-stack 导出面：hasAppInstance + deferAppInstanceBuild 双导出在位', () => {
     const src = PAGE_STACK();
@@ -67,29 +67,29 @@ describe('v11.60 P1 动画先行：首开构建延后（app-window × page-stack
 });
 
 describe('v11.60 P2 动画期浮层降级：挂类与 CSS 规则', () => {
-  const BG = () => read('ios-desktop/js/bg-freeze.js');
-  const CSS = () => read('ios-desktop/css/app-window.css');
+  const BG = () => read('aosp-desktop/js/bg-freeze.js');
+  const CSS = () => read('aosp-desktop/css/app-window.css');
 
-  it('setAnimFreezeLock 挂 root 类：ios-anim-freeze 随锁同生共死', () => {
+  it('setAnimFreezeLock 挂 root 类：aosp-anim-freeze 随锁同生共死', () => {
     const src = BG();
     const idx = src.indexOf('export function setAnimFreezeLock');
-    expect(src.slice(idx, idx + 700)).toMatch(/document\.documentElement\.classList\.toggle\('ios-anim-freeze', animFreezeLock\)/);
+    expect(src.slice(idx, idx + 700)).toMatch(/document\.documentElement\.classList\.toggle\('aosp-anim-freeze', animFreezeLock\)/);
     // 幂等早退仍在挂类之前（状态不变零副作用）
     expect(src.slice(idx, idx + 300)).toMatch(/if \(animFreezeLock === !!on\) return;/);
   });
 
   it('CSS 降级段覆盖动画期在场浮层七面（dock/widget 卡/长按菜单/文件夹两层/夹图标/all-apps scrim/快切卡）', () => {
     const css = CSS();
-    const seg = css.slice(css.indexOf('v11.60 P2 开合动画期 backdrop 浮层合成器降级'));
+    const seg = css.slice(css.indexOf('html.aosp-anim-freeze .dock'));
     for (const sel of [
-      'html.ios-anim-freeze .dock',
-      'html.ios-anim-freeze .widget-card',
-      'html.ios-anim-freeze .widget-source-menu',
-      'html.ios-anim-freeze .folder-overlay',
-      'html.ios-anim-freeze .folder-panel',
-      'html.ios-anim-freeze .folder-icon',
-      'html.ios-anim-freeze .all-apps-overlay .aa-scrim',
-      'html.ios-anim-freeze .quick-switch-hint .qsh-card',
+      'html.aosp-anim-freeze .dock',
+      'html.aosp-anim-freeze .widget-card',
+      'html.aosp-anim-freeze .widget-source-menu',
+      'html.aosp-anim-freeze .folder-overlay',
+      'html.aosp-anim-freeze .folder-panel',
+      'html.aosp-anim-freeze .folder-icon',
+      'html.aosp-anim-freeze .all-apps-overlay .aa-scrim',
+      'html.aosp-anim-freeze .quick-switch-hint .qsh-card',
     ]) {
       expect(seg).toContain(sel + ' {');
     }
@@ -97,9 +97,9 @@ describe('v11.60 P2 动画期浮层降级：挂类与 CSS 规则', () => {
 
   it('降级规则形态：backdrop-filter 双前缀置 none（每面）+ 底色补偿同步加深', () => {
     const css = CSS();
-    const seg = css.slice(css.indexOf('v11.60 P2 开合动画期 backdrop 浮层合成器降级'));
+    const seg = css.slice(css.indexOf('html.aosp-anim-freeze .dock'));
     // 每个规则块都含 backdrop-filter: none（含 -webkit 前缀）
-    const blocks = seg.split('}').filter((b) => b.includes('html.ios-anim-freeze'));
+    const blocks = seg.split('}').filter((b) => b.includes('html.aosp-anim-freeze'));
     expect(blocks.length).toBe(8);
     for (const b of blocks) {
       expect(b).toContain('backdrop-filter: none');
@@ -110,9 +110,9 @@ describe('v11.60 P2 动画期浮层降级：挂类与 CSS 规则', () => {
 
   it('底色补偿值锚：dock 0.42→0.82、widget 卡 0.62→0.88（毛玻璃摘除后层离感保持）', () => {
     const css = CSS();
-    const seg = css.slice(css.indexOf('html.ios-anim-freeze .dock'));
+    const seg = css.slice(css.indexOf('html.aosp-anim-freeze .dock'));
     expect(seg.slice(0, 160)).toContain('rgba(30, 32, 38, 0.82)');
-    const widget = seg.slice(seg.indexOf('html.ios-anim-freeze .widget-card'));
+    const widget = seg.slice(seg.indexOf('html.aosp-anim-freeze .widget-card'));
     expect(widget.slice(0, 160)).toContain('rgba(28, 30, 34, 0.88)');
   });
 });

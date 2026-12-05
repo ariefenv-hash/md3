@@ -21,7 +21,7 @@ const src = (p) => readFileSync(join(ROOT, p), 'utf-8');
 // ---------- A. 容器变换面板（CSS） ----------
 
 describe('v7.78 · QS 面板容器变换（pull-panels.css）', () => {
-  const css = src('ios-desktop/css/pull-panels.css');
+  const css = src('aosp-desktop/css/pull-panels.css');
 
   test('底部上升形态全部移除：flex-end / translateY(60%) / 底部单侧圆角', () => {
     const overlayBlock = css.slice(css.indexOf('.qs-sheet-overlay {'), css.indexOf('.qs-sheet-overlay.open'));
@@ -70,8 +70,8 @@ describe('v7.78 · QS 面板容器变换（pull-panels.css）', () => {
 // ---------- B. 容器变换面板（JS） ----------
 
 describe('v7.78 · QS 面板容器变换（quick-settings.js）', () => {
-  const js = src('ios-desktop/js/quick-settings.js');
-  const qss = src('ios-desktop/js/qs-sheets.js'); // #284 批20 面板体单源
+  const js = src('aosp-desktop/js/quick-settings.js');
+  const qss = src('aosp-desktop/js/qs-sheets.js'); // #284 批20 面板体单源
 
   test('openQsSheet 三参签名 + FLIP 反解 + 零矩形退化路径', () => {
     expect(qss).toContain('export function openQsSheet(title, rows, sourceEl) {');
@@ -104,7 +104,7 @@ describe('v7.78 · QS 面板容器变换（quick-settings.js）', () => {
 // ---------- C. 矢量图官方化 ----------
 
 describe('v7.78 · 矢量图官方化（icons.js ← @material-symbols/svg-400）', () => {
-  const icons = src('ios-desktop/js/icons.js');
+  const icons = src('aosp-desktop/js/icons.js');
 
   test('官方 Material Symbols 路径规模：viewBox 0 -960 960 960 ≥ 38 键（37 新换 + wifi 既有）', () => {
     const count = (icons.match(/viewBox="0 -960 960 960"/g) || []).length;
@@ -145,9 +145,9 @@ describe('v7.78 · 容器变换面板运行时', () => {
       helpers.installCanvasStub();
       helpers.installFetchStub();
       document.body.dataset.__v778Booted = '1';
-      await import('../ios-desktop/js/main.js');
+      await import('../aosp-desktop/js/main.js');
     }
-    const qs = await import('../ios-desktop/js/quick-settings.js');
+    const qs = await import('../aosp-desktop/js/quick-settings.js');
     const container = document.getElementById('qsTilesContainer');
     expect(container).toBeTruthy();
     const internet = container.querySelector('.qs-tile-pill[data-tile-id="internet"]');
@@ -172,7 +172,7 @@ describe('v7.78 · 容器变换面板运行时', () => {
   test('直接调 openQsSheet 传带矩形 sourceEl → 写入 --qs-tf-src 与反向对冲变量', async () => {
     const helpers = await import('./scenario-helpers.js');
     sleep = helpers.sleep;
-    const qs = await import('../ios-desktop/js/quick-settings.js');
+    const qs = await import('../aosp-desktop/js/quick-settings.js');
     // happy-dom 零矩形下手工桩一个非零源（验证 FLIP 反解分支）
     const fakeSource = {
       getBoundingClientRect: () => ({ left: 40, top: 300, width: 180, height: 64, right: 220, bottom: 364 }),

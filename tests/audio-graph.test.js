@@ -35,10 +35,10 @@ import {
   SFX_VOLUME_KEY,
   createSoundStoreAdapter,
   createAudioGraph,
-} from '../ios-desktop/js/aosp/audio-graph.js';
-import { STREAM_MUSIC, STREAM_VOICE_CALL, STREAM_RING, STREAM_NOTIFICATION, STREAM_SYSTEM } from '../ios-desktop/js/aosp/volume-sliders.js';
+} from '../aosp-desktop/js/aosp/audio-graph.js';
+import { STREAM_MUSIC, STREAM_VOICE_CALL, STREAM_RING, STREAM_NOTIFICATION, STREAM_SYSTEM } from '../aosp-desktop/js/aosp/volume-sliders.js';
 
-const R = (p) => join(dirname(fileURLToPath(import.meta.url)), '..', 'ios-desktop', p);
+const R = (p) => join(dirname(fileURLToPath(import.meta.url)), '..', 'aosp-desktop', p);
 const AG = readFileSync(R('js/aosp/audio-graph.js'), 'utf8');
 const AGI = readFileSync(R('js/audio-graph-instance.js'), 'utf8');
 const MS = readFileSync(R('js/media-service.js'), 'utf8');
@@ -416,12 +416,12 @@ describe('v117-F · 首启引导存取 + 接线锚（源码指纹）', () => {
 
 describe('v117-G · happy-dom 真跑（生产适配器 + 单例语义）', () => {
   it('G1 生产 storage 真跑：settings:sound-v1 往返 + onboarding 键', async () => {
-    const { createSoundStoreAdapter: adapter } = await import('../ios-desktop/js/aosp/audio-graph.js');
+    const { createSoundStoreAdapter: adapter } = await import('../aosp-desktop/js/aosp/audio-graph.js');
     const ad = adapter(localStorage);
     ad.save('notification', 33);
     expect(ad.load('notification')).toBe(33);
     localStorage.setItem('audio-graph:onboarding-dismissed', '1');
-    const { resolveOnboardingDismissed: dismissed } = await import('../ios-desktop/js/aosp/audio-graph.js');
+    const { resolveOnboardingDismissed: dismissed } = await import('../aosp-desktop/js/aosp/audio-graph.js');
     expect(dismissed(localStorage)).toBe(true);
   });
 });

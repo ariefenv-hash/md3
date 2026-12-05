@@ -17,9 +17,9 @@ import { fileURLToPath } from 'node:url';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const R = (p) => readFileSync(join(ROOT, p), 'utf-8');
 
-const NB = R('ios-desktop/js/nav-bar.js');
-const CSS = R('ios-desktop/css/nav-bar.css');
-const ST = R('ios-desktop/js/apps/settings.js');
+const NB = R('aosp-desktop/js/nav-bar.js');
+const CSS = R('aosp-desktop/css/nav-bar.css');
+const ST = R('aosp-desktop/js/apps/settings.js');
 
 // ---------- AOSP 权威真源：从入库 XML 逐字提取（非手抄） ----------
 const REF = 'docs/reference/frameworks-base/systemui/navbar-icons';

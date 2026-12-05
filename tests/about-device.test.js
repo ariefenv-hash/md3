@@ -19,10 +19,10 @@ const ROOT = resolve(__dirname, '..');
 const src = (p) => readFileSync(resolve(ROOT, p), 'utf8');
 
 describe('v8.26 #48① ABOUT_PAGE_SCRIPT：采集与降级基建（v11.50 #284 批 14 簇迁出后 seg 切源=settings-pages/about.js 单源真身全文件；宿主 pages 注册表面断言留 s=settings.js）', () => {
-  const s = src('ios-desktop/js/apps/settings.js');
+  const s = src('aosp-desktop/js/apps/settings.js');
   // v11.50 #284 批 14：ABOUT 簇单源真身——seg 由「ST indexOf 切片」改读新文件全文件
   // （含文件 banner + 考证链 47 行逐字 + export const + 簇体 257 行，断言面全覆盖）
-  const seg = src('ios-desktop/js/apps/settings-pages/about.js');
+  const seg = src('aosp-desktop/js/apps/settings-pages/about.js');
   expect(seg).toContain('export const ABOUT_PAGE_SCRIPT = `');
 
   it('UA-CH 采集：userAgentData.getHighEntropyValues(platformVersion/model/fullVersionList)', () => {
@@ -77,7 +77,7 @@ describe('v8.26 #48① ABOUT_PAGE_SCRIPT：采集与降级基建（v11.50 #284 �
 });
 
 describe('v8.26 #48② 页 21 关于手机（my_device_info.xml 1:1）', () => {
-  const s = src('ios-desktop/js/apps/settings.js');
+  const s = src('aosp-desktop/js/apps/settings.js');
   const i = s.indexOf('v8.26 #48：关于手机三页');
   const j = s.indexOf('v8.26 #48：页 22 型号', i);
   const seg = s.slice(i, j);
@@ -123,20 +123,20 @@ describe('v8.26 #48② 页 21 关于手机（my_device_info.xml 1:1）', () => {
     expect(seg).toContain('window.pushSubPage && window.pushSubPage(2)');
   });
 
-  it('device_name 编辑：prompt 等价 + localStorage ios-desktop:device-name + 空名不保存', () => {
+  it('device_name 编辑：prompt 等价 + localStorage aosp-desktop:device-name + 空名不保存', () => {
     expect(seg).toContain('window.__aboutV826.renameDevice()');
-    expect(seg).toContain('ios-desktop:device-name');
+    expect(seg).toContain('aosp-desktop:device-name');
   });
 
   it('build_number 连点链：行 onclick 引 onBuildTap（content）+ TAPS=7/show_dev 三文案/持久化键（ABOUT_PAGE_SCRIPT）', () => {
     expect(seg).toContain('window.__aboutV826.onBuildTap()');
     // v11.50 #284 批 14：簇迁出后切源=settings-pages/about.js 单源真身（批 8 E6 归源分流同律）
-    const script = src('ios-desktop/js/apps/settings-pages/about.js');
+    const script = src('aosp-desktop/js/apps/settings-pages/about.js');
     expect(script).toContain('TAPS_TO_BECOME_DEVELOPER = 7');
     expect(script).toContain('您现在处于开发者模式！');
     expect(script).toContain('您已处于开发者模式，无需进行此操作。');
     expect(script).toContain('步操作，即可进入开发者模式。');
-    expect(script).toContain('ios-desktop:development-settings-enabled');
+    expect(script).toContain('aosp-desktop:development-settings-enabled');
   });
 
   it('行均无图标（XML 全行无 android:icon 忠实）：页 21 不引用 AOSP_ICONS/tp-home-icon', () => {
@@ -146,7 +146,7 @@ describe('v8.26 #48② 页 21 关于手机（my_device_info.xml 1:1）', () => {
 });
 
 describe('v8.26 #48③ 页 22 型号（hardware_info.xml 1:1 + #48 扩展分区）', () => {
-  const s = src('ios-desktop/js/apps/settings.js');
+  const s = src('aosp-desktop/js/apps/settings.js');
   const i = s.indexOf('v8.26 #48：页 22 型号');
   const j = s.indexOf('v8.26 #48：页 23 Android 版本', i);
   const seg = s.slice(i, j);
@@ -176,7 +176,7 @@ describe('v8.26 #48③ 页 22 型号（hardware_info.xml 1:1 + #48 扩展分区�
 
   it('fillPage22 API 映射（ABOUT_PAGE_SCRIPT）：screen/dpr/colorDepth/hardwareConcurrency/deviceMemory/brands/Intl/storage.estimate', () => {
     // v11.50 #284 批 14：簇迁出后切源=settings-pages/about.js 单源真身（批 8 E6 归源分流同律）
-    const script = src('ios-desktop/js/apps/settings-pages/about.js');
+    const script = src('aosp-desktop/js/apps/settings-pages/about.js');
     expect(script).toContain("screen.width + ' × ' + screen.height");
     expect(script).toContain('navigator.hardwareConcurrency');
     expect(script).toContain('navigator.deviceMemory');
@@ -186,7 +186,7 @@ describe('v8.26 #48③ 页 22 型号（hardware_info.xml 1:1 + #48 扩展分区�
 });
 
 describe('v8.26 #48④ 页 23 Android 版本（firmware_version.xml 1:1 六键）', () => {
-  const s = src('ios-desktop/js/apps/settings.js');
+  const s = src('aosp-desktop/js/apps/settings.js');
   const i = s.indexOf('v8.26 #48：页 23 Android 版本');
   const seg = s.slice(i, i + 6000);
 
@@ -208,22 +208,22 @@ describe('v8.26 #48④ 页 23 Android 版本（firmware_version.xml 1:1 六键�
 
 describe('v8.26 #48⑤ two-pane 转正与共享桥', () => {
   it('about 一级入口转正：idx STUB→21（label/plate/kw 不变）', () => {
-    const tp = src('ios-desktop/js/apps/settings-two-pane.js');
+    const tp = src('aosp-desktop/js/apps/settings-two-pane.js');
     expect(tp).toMatch(/key: 'about', icon: 'topAbout', plate: 'grey', label: '关于手机', sub: '', idx: 21,/);
   });
 
   it('STUB 注记更新：关于手机转正页 21，剩余 6 项', () => {
-    const tp = src('ios-desktop/js/apps/settings-two-pane.js');
+    const tp = src('aosp-desktop/js/apps/settings-two-pane.js');
     expect(tp).toContain('v8.29 位置信息转正页 24、v8.30 模式转正页 27、v8.31 安全和隐私转正页 28、v8.32 安全和紧急情况转正页 29、v8.33 密码通行密钥和账号转正页 30，剩余 0 项——v8.34 #22⑪ support 实证 UNSUPPORTED_ON_DEVICE 门控隐藏，#22 十一项全处置完毕');
   });
 
   it('battery-service window 桥：window.__batteryGetState = getBatteryState（单一真源）', () => {
-    const bs = src('ios-desktop/js/battery-service.js');
+    const bs = src('aosp-desktop/js/battery-service.js');
     expect(bs).toContain('window.__batteryGetState = getBatteryState');
   });
 
   it('三页 title 契约：关于手机/型号/Android 版本（pushSubPage 栈顶标题）', () => {
-    const s = src('ios-desktop/js/apps/settings.js');
+    const s = src('aosp-desktop/js/apps/settings.js');
     expect(s).toContain("title: '关于手机',");
     expect(s).toContain("title: '型号',");
     expect(s).toContain("title: 'Android 版本',");
@@ -234,8 +234,8 @@ describe('v8.26 #48⑤ two-pane 转正与共享桥', () => {
 // #284 批 14（v11.50）G2 单源桥接：settings.js import 消费零双轨（批 6/7/8/9/10/11/12/13 同款四锚）
 describe('#284 批 14（v11.50）G2 单源桥接：settings.js import 消费零双轨', () => {
   const R = (p) => readFileSync(resolve(ROOT, p), 'utf8');
-  const host = R('ios-desktop/js/apps/settings.js');
-  const single = R('ios-desktop/js/apps/settings-pages/about.js');
+  const host = R('aosp-desktop/js/apps/settings.js');
+  const single = R('aosp-desktop/js/apps/settings-pages/about.js');
 
   it('import 面正锚：settings.js 单一 import 消费声明（settings-pages/about.js）', () => {
     expect(host).toContain("import { ABOUT_PAGE_SCRIPT } from './settings-pages/about.js';");

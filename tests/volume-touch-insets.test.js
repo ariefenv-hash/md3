@@ -19,10 +19,10 @@ import {
   PointerRole,
   resolvePointerRole,
   DISMISS_REASON_TOUCH_OUTSIDE,
-} from '../ios-desktop/js/aosp/volume-touch-insets.js';
-import { mediaService } from '../ios-desktop/js/media-service.js';
+} from '../aosp-desktop/js/aosp/volume-touch-insets.js';
+import { mediaService } from '../aosp-desktop/js/media-service.js';
 
-const R = (p) => join(dirname(fileURLToPath(import.meta.url)), '..', 'ios-desktop', p);
+const R = (p) => join(dirname(fileURLToPath(import.meta.url)), '..', 'aosp-desktop', p);
 const VT = readFileSync(R('js/aosp/volume-touch-insets.js'), 'utf8');
 const VD = readFileSync(R('js/volume-dialog.js'), 'utf8');
 const CSS = readFileSync(R('css/pull-panels.css'), 'utf8');
@@ -86,7 +86,7 @@ describe('v108-C · volume-dialog 接线（happy-dom 真跑）', () => {
         <div class="vd-ringer-drawer" id="vdRingerDrawer"></div><button class="vd-settings" id="vdSettingsBtn"></button>
         <div class="vd-safety" id="vdSafety"></div><div class="vd-float-col" id="vdFloatSliders"></div></div>
       <div id="desktopArea"></div>`;
-    const mod = await import('../ios-desktop/js/volume-dialog.js');
+    const mod = await import('../aosp-desktop/js/volume-dialog.js');
     mod.initVolumeDialog();
     hooks = mod.__testHooks();
   });

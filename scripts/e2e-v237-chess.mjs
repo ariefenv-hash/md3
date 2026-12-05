@@ -14,7 +14,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const PORT = 8993;
-const BASE = `http://127.0.0.1:${PORT}/ios-desktop/index.html?nolock=1`;
+const BASE = `http://127.0.0.1:${PORT}/aosp-desktop/index.html?nolock=1`;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const results = [];
@@ -33,8 +33,8 @@ page.on('pageerror', (e) => errors.push(String(e)));
 await page.route(/^(?!http:\/\/127\.0\.0\.1)/, (r) => r.abort());
 
 const openById = (id) => page.evaluate(async (appId) => {
-  const { initialApps } = await import('/ios-desktop/js/apps-data.js');
-  const { openApp } = await import('/ios-desktop/js/app-window.js');
+  const { initialApps } = await import('/aosp-desktop/js/apps-data.js');
+  const { openApp } = await import('/aosp-desktop/js/app-window.js');
   openApp(initialApps.findIndex((a) => a.id === appId));
 }, id);
 const frameOf = (frag) => page.frames().find((f) => f.url().includes(frag));

@@ -8,11 +8,11 @@
 // ⑦ 开关 AOSP 默认值（badging=开 / snooze=关 / assistant=开）+ 单源持久化 settings:notifications-v1
 // ⑧ 零 pageerror + 截图三张落盘 docs/v801/
 //
-// 用法：MD3_BASE=http://127.0.0.1:8081/ios-desktop/index.html?nolock=1 node scripts/e2e-v801-notifications-subpage.mjs
+// 用法：MD3_BASE=http://127.0.0.1:8081/aosp-desktop/index.html?nolock=1 node scripts/e2e-v801-notifications-subpage.mjs
 import { chromium } from 'playwright';
 import { mkdirSync } from 'node:fs';
 
-const LIVE = process.env.MD3_BASE || 'http://127.0.0.1:8081/ios-desktop/index.html?nolock=1';
+const LIVE = process.env.MD3_BASE || 'http://127.0.0.1:8081/aosp-desktop/index.html?nolock=1';
 const OUT = process.env.E2E_OUT || '/home/z/my-project/md3-repo/docs/v801';
 mkdirSync(OUT, { recursive: true });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));

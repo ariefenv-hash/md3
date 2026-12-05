@@ -979,8 +979,8 @@
     {
       "core": "clockCore",
       "hosts": [
-        "ios-desktop/js/clock-core.js",
-        "ios-desktop/js/clock-core.mjs"
+        "aosp-desktop/js/clock-core.js",
+        "aosp-desktop/js/clock-core.mjs"
       ],
       "consumed": true
     }

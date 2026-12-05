@@ -17,13 +17,13 @@ import {
   constrainedMap, interpolateEaseInOut,
   getNotificationScrimAlpha, getContentAlpha,
   SHADE_BLUR_MAX_PX, getShadeBlurRadius, getShadeBlurStrength,
-} from '../ios-desktop/js/aosp/shade-interpolation.js';
+} from '../aosp-desktop/js/aosp/shade-interpolation.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const src = (p) => readFileSync(join(ROOT, p), 'utf-8');
-const INTERP = src('ios-desktop/js/aosp/shade-interpolation.js');
-const BLUR = src('ios-desktop/js/desktop-blur.js');
-const GESTURE = src('ios-desktop/js/pull-down-gesture.js');
+const INTERP = src('aosp-desktop/js/aosp/shade-interpolation.js');
+const BLUR = src('aosp-desktop/js/desktop-blur.js');
+const GESTURE = src('aosp-desktop/js/pull-down-gesture.js');
 
 describe('v11.50 #155 getShadeBlurRadius：线性 0→20px（BlurUtils.setBlurRadius 同构）', () => {
   test('验收一「拖拽至 50% 时已呈现约一半模糊强度」：0.5 → 10px', () => {
@@ -58,7 +58,7 @@ describe('v11.50 #155 desktop-blur panel 通道：√ 预畸 + 合成 p² → �
       host.id = 'desktop';
       document.body.appendChild(host);
     }
-    engine = await import(join(ROOT, 'ios-desktop/js/desktop-blur.js'));
+    engine = await import(join(ROOT, 'aosp-desktop/js/desktop-blur.js'));
     engine.hideDesktopBlur();
     engine.setWallpaperBlurEnabled(true);
     engine.setPanelBlurProgress(0);
@@ -111,6 +111,6 @@ describe('v11.50 #155 性能裁决与回归锚', () => {
     expect(BLUR).toContain('function combinedProgress() { return Math.max(lastProgress, panelProgress); }');
     expect(BLUR).toContain('blurCanvas.style.opacity = (p * p).toFixed(4);'); // 合成层平方公式在位
     expect(BLUR).toContain('export function tweenPanelBlurProgress(target, durMs = 260)');
-    expect(BLUR).toContain("WALLPAPER_BLUR_STORAGE_KEY = 'ios-desktop:wallpaper-blur'");
+    expect(BLUR).toContain("WALLPAPER_BLUR_STORAGE_KEY = 'aosp-desktop:wallpaper-blur'");
   });
 });

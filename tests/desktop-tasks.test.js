@@ -17,9 +17,9 @@ import { fileURLToPath } from 'node:url';
 const read = (p) => readFileSync(join(dirname(fileURLToPath(import.meta.url)), '..', p), 'utf8');
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 
-import { createDesktopTasksLimiter, DEFAULT_MAX_TASKS_LIMIT } from '../ios-desktop/js/aosp/desktop-tasks-limiter.js';
-import { DROP_ZONE, resolveDropZone, getDropTargetBounds, shouldShowIndicator, EDGE_TRIGGER_PX } from '../ios-desktop/js/aosp/desktop-visual-indicator.js';
-import { createCaptionHandle, captionVisibility, CAPTION_DOUBLE_TAP_MS, CAPTION_DOUBLE_TAP_SLOP_PX, CAPTION_DRAG_SLOP_PX } from '../ios-desktop/js/aosp/window-caption.js';
+import { createDesktopTasksLimiter, DEFAULT_MAX_TASKS_LIMIT } from '../aosp-desktop/js/aosp/desktop-tasks-limiter.js';
+import { DROP_ZONE, resolveDropZone, getDropTargetBounds, shouldShowIndicator, EDGE_TRIGGER_PX } from '../aosp-desktop/js/aosp/desktop-visual-indicator.js';
+import { createCaptionHandle, captionVisibility, CAPTION_DOUBLE_TAP_MS, CAPTION_DOUBLE_TAP_SLOP_PX, CAPTION_DRAG_SLOP_PX } from '../aosp-desktop/js/aosp/window-caption.js';
 
 describe('A — DesktopTasksLimiter 构造（AOSP require(maxTasksLimit > 0) 同构）', () => {
   it('合法构造：默认上限 = 6（#199 落点建议值）', () => {
@@ -255,14 +255,14 @@ describe('F — WindowDecorCaptionHandle：双击判定与沉浸可见性', () =
 
 describe('G — mini-window 接线锚（v11.50 #199 真实消费，#149 注释=代码纪律）', () => {
   it('三模块 import 在场（limiter / indicator / caption）', () => {
-    const src = read('ios-desktop/js/mini-window.js');
+    const src = read('aosp-desktop/js/mini-window.js');
     expect(src).toContain("from './aosp/desktop-tasks-limiter.js'");
     expect(src).toContain("from './aosp/desktop-visual-indicator.js'");
     expect(src).toContain("from './aosp/window-caption.js'");
   });
 
   it('limiter 实例与五面接线：admitTask / touchTask / setVisible / unregisterTask / setDesktopTasksLimit', () => {
-    const src = read('ios-desktop/js/mini-window.js');
+    const src = read('aosp-desktop/js/mini-window.js');
     expect(src).toMatch(/const tasksLimiter = createDesktopTasksLimiter\(\{ maxTasksLimit: DESKTOP_TASKS_LIMIT \}\)/);
     expect(src).toMatch(/const admitVerdict = tasksLimiter\.admitTask\(appId\);/);
     expect(src).toMatch(/if \(admitVerdict\.minimizeTaskId\) minimizeMiniWindow\(admitVerdict\.minimizeTaskId\);/);
@@ -276,13 +276,13 @@ describe('G — mini-window 接线锚（v11.50 #199 真实消费，#149 注释=�
   });
 
   it('入场失败回滚：app 查找失败 / ensureMiniState 失败双路径 unregisterTask', () => {
-    const src = read('ios-desktop/js/mini-window.js');
+    const src = read('aosp-desktop/js/mini-window.js');
     expect(src).toMatch(/if \(!app\) \{ tasksLimiter\.unregisterTask\(appId\); return false; \}/);
     expect(src).toMatch(/const admitted = !!ensureMiniState\(appId, fromRect\);\s*\n\s*if \(!admitted\) tasksLimiter\.unregisterTask\(appId\);/);
   });
 
   it('题签双击接线：caption handle 绑 header + toggleMiniMaximize 消费 getDropTargetBounds(FULLSCREEN)', () => {
-    const src = read('ios-desktop/js/mini-window.js');
+    const src = read('aosp-desktop/js/mini-window.js');
     expect(src).toMatch(/createCaptionHandle\(\{ onToggleMaximize: \(\) => toggleMiniMaximize\(m\) \}\)/);
     expect(src).toContain('caption.down(e.clientX, e.clientY)');
     expect(src).toContain('caption.move(e.clientX, e.clientY)');
@@ -294,7 +294,7 @@ describe('G — mini-window 接线锚（v11.50 #199 真实消费，#149 注释=�
   });
 
   it('三落点接线：move 判定预示 + endDrag 消费（半屏 startDropSettle / 全屏 takeover）', () => {
-    const src = read('ios-desktop/js/mini-window.js');
+    const src = read('aosp-desktop/js/mini-window.js');
     expect(src).toMatch(/resolveDropZone\(\{ x: e\.clientX, y: e\.clientY, vw: window\.innerWidth, vh: window\.innerHeight \}\)/);
     expect(src).toContain('drag.zone = zone');
     expect(src).toContain('updateVisualIndicator(zone)');
@@ -305,7 +305,7 @@ describe('G — mini-window 接线锚（v11.50 #199 真实消费，#149 注释=�
   });
 
   it('指示器 DOM：#desktopVisualIndicator 动建 + 三态类 + aria-hidden', () => {
-    const src = read('ios-desktop/js/mini-window.js');
+    const src = read('aosp-desktop/js/mini-window.js');
     expect(src).toContain("indicatorEl.id = 'desktopVisualIndicator'");
     expect(src).toContain("indicatorEl.setAttribute('aria-hidden', 'true')");
     expect(src).toContain("el.classList.toggle('zone-left', zone === DROP_ZONE.LEFT_HALF)");
@@ -314,14 +314,14 @@ describe('G — mini-window 接线锚（v11.50 #199 真实消费，#149 注释=�
   });
 
   it('startDropSettle 四通道单循环：位置+尺寸同 rAF（互不抢柄）+ 实例离场终止', () => {
-    const src = read('ios-desktop/js/mini-window.js');
+    const src = read('aosp-desktop/js/mini-window.js');
     expect(src).toMatch(/function startDropSettle\(m, tx, ty, tw, th, vx, vy\)/);
     expect(src).toMatch(/m\.posSpring\.update\(dt\);\s*\n\s*m\.wSpring\.update\(dt\);\s*\n\s*m\.hSpring\.update\(dt\);/);
     expect(src).toMatch(/minis\.get\(m\.appId\) !== m\) return;\s*\/\/ 已关闭\/被替换/);
   });
 
   it('CSS 消费：三落点预示层三态类 + 沉浸题签 hover 唤出', () => {
-    const css = read('ios-desktop/css/mini-window.css');
+    const css = read('aosp-desktop/css/mini-window.css');
     expect(css).toMatch(/\.desktop-visual-indicator \{/);
     expect(css).toMatch(/\.desktop-visual-indicator\.zone-left::before/);
     expect(css).toMatch(/\.desktop-visual-indicator\.zone-right::before/);
@@ -332,14 +332,14 @@ describe('G — mini-window 接线锚（v11.50 #199 真实消费，#149 注释=�
   });
 
   it('v9.08 #153 回归锚：visibleCount 函数体与 chipOldest 实体保持（v757 在册），MINI_WINDOW_MAX 兼容导出', () => {
-    const src = read('ios-desktop/js/mini-window.js');
+    const src = read('aosp-desktop/js/mini-window.js');
     expect(src).toMatch(/function visibleCount\(\) \{[\s\S]*?if \(!m\.minimized\) n\+\+;/);
     expect(src).toContain('export const MINI_WINDOW_MAX = 4');
     expect(src).toMatch(/function chipOldest\(\) \{[\s\S]*?minimizeMiniWindow\(m\.appId\)/);
   });
 
   it('模块导入冒烟：mini-window 可在 happy-dom 下加载且新导出在场', async () => {
-    const m = await import('../ios-desktop/js/mini-window.js');
+    const m = await import('../aosp-desktop/js/mini-window.js');
     expect(m.MINI_WINDOW_MAX).toBe(4);
     expect(m.DESKTOP_TASKS_LIMIT).toBe(6);
     expect(typeof m.setDesktopTasksLimit).toBe('function');

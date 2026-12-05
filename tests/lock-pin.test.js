@@ -29,17 +29,17 @@ import {
   PIN_MIN_LENGTH, PIN_MAX_LENGTH, FAILED_ATTEMPTS_BEFORE_TIMEOUT, FAILED_ATTEMPT_TIMEOUT_MS,
   PIN_STATE_FIELDS, validatePinCandidate, shouldThrottle,
   normalizePinState, parsePinState, serializePinState, createLockPinStore,
-} from '../ios-desktop/js/aosp/lock-pin.js';
+} from '../aosp-desktop/js/aosp/lock-pin.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const SRC = readFileSync(join(ROOT, 'ios-desktop/js/aosp/lock-pin.js'), 'utf-8');
-const LOCK_SRC = readFileSync(join(ROOT, 'ios-desktop/js/lock-screen.js'), 'utf-8');
-const SETTINGS_SRC = readFileSync(join(ROOT, 'ios-desktop/js/apps/settings.js'), 'utf-8');
+const SRC = readFileSync(join(ROOT, 'aosp-desktop/js/aosp/lock-pin.js'), 'utf-8');
+const LOCK_SRC = readFileSync(join(ROOT, 'aosp-desktop/js/lock-screen.js'), 'utf-8');
+const SETTINGS_SRC = readFileSync(join(ROOT, 'aosp-desktop/js/apps/settings.js'), 'utf-8');
 // #284 批 5（R154 窗 · v11.13）：SAFETY_PAGE_SCRIPT 簇单源搬迁 settings.js → settings-pages/safety.js，
 // 簇体锚抽取源随迁新文件（G3 同款，批 4 accounts-settings 先例）；页 content 锚留宿主 SETTINGS_SRC。
-const SAFETY_SRC = readFileSync(join(ROOT, 'ios-desktop/js/apps/settings-pages/safety.js'), 'utf-8');
-const CSS_SRC = readFileSync(join(ROOT, 'ios-desktop/css/lock-screen.css'), 'utf-8');
-const HEURISTIC_SRC = readFileSync(join(ROOT, 'ios-desktop/js/aosp/weak-password-heuristics.js'), 'utf-8');
+const SAFETY_SRC = readFileSync(join(ROOT, 'aosp-desktop/js/apps/settings-pages/safety.js'), 'utf-8');
+const CSS_SRC = readFileSync(join(ROOT, 'aosp-desktop/css/lock-screen.css'), 'utf-8');
+const HEURISTIC_SRC = readFileSync(join(ROOT, 'aosp-desktop/js/aosp/weak-password-heuristics.js'), 'utf-8');
 const PKG = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf-8'));
 
 const memStore = () => {
@@ -181,8 +181,8 @@ describe('v11.50 #210 createLockPinStore 注入工厂', () => {
     expect(s3.has()).toBe(false);
     expect(s3.snapshot().failedAttempts).toBe(0);
   });
-  it('真源键冻结：ios-desktop:lock-pin-v1', () => {
-    expect(SRC).toContain("KEY = 'ios-desktop:lock-pin-v1'");
+  it('真源键冻结：aosp-desktop:lock-pin-v1', () => {
+    expect(SRC).toContain("KEY = 'aosp-desktop:lock-pin-v1'");
   });
 });
 

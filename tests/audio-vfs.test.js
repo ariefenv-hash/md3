@@ -13,9 +13,9 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const BB = readFileSync(join(ROOT, 'ios-desktop/apps/bytebeat/index.html'), 'utf-8');
-const RD = readFileSync(join(ROOT, 'ios-desktop/apps/radio/index.html'), 'utf-8');
-const MP = readFileSync(join(ROOT, 'ios-desktop/apps/midi-player/app.mjs'), 'utf-8');
+const BB = readFileSync(join(ROOT, 'aosp-desktop/apps/bytebeat/index.html'), 'utf-8');
+const RD = readFileSync(join(ROOT, 'aosp-desktop/apps/radio/index.html'), 'utf-8');
+const MP = readFileSync(join(ROOT, 'aosp-desktop/apps/midi-player/app.mjs'), 'utf-8');
 
 describe('v9.15 #176 一期：音频创作产物沉淀 VFS', () => {
   it('bytebeat：存曲库按钮 + formula_<ts>.txt + 收藏镜像 favorites.json 在册', () => {

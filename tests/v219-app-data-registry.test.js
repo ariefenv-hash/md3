@@ -24,14 +24,14 @@ import {
   VFS_OWNER_RULES, PROTECTED_OWNERS,
   ownerOfLs, ownerOfIdb,
   listAppData, snapshotAppData, clearAppData, clearAppCache, restoreAppData,
-} from '../ios-desktop/js/app-data-registry.js';
+} from '../aosp-desktop/js/app-data-registry.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const src = (p) => readFileSync(join(ROOT, p), 'utf-8');
 
-const registryJs = src('ios-desktop/js/app-data-registry.js');
-const statsJs = src('ios-desktop/js/storage-stats.js');
-const settingsJs = src('ios-desktop/js/apps/settings.js');
+const registryJs = src('aosp-desktop/js/app-data-registry.js');
+const statsJs = src('aosp-desktop/js/storage-stats.js');
+const settingsJs = src('aosp-desktop/js/apps/settings.js');
 
 // ---------- 注入式 fake（happy-dom localStorage 隔离，不污染真实键面） ----------
 function makeLs(seed) {
@@ -62,23 +62,23 @@ describe('v11.50 #219 A · 登记表单一真源锚', () => {
   test('A1 app-data-registry 导入 storage-stats 规则（不重复登记）', () => {
     expect(registryJs).toContain("import { LS_OWNER_RULES, IDB_OWNER_RULES, ownerOf } from './storage-stats.js'");
     // 规则本体不迁移：registry 文件内不得出现重复的规则数组字面量
-    expect(registryJs).not.toContain("['ios-desktop:', '__system']");
-    expect(registryJs).not.toContain("['ios-desktop:notes-memos', 'notes']"); // v11.50 #283 批5：负向锚随规则新名
+    expect(registryJs).not.toContain("['aosp-desktop:', '__system']");
+    expect(registryJs).not.toContain("['aosp-desktop:notes-memos', 'notes']"); // v11.50 #283 批5：负向锚随规则新名
   });
 
   test('A2 storage-stats 源码锚不回归（v840 terminal-history 在录）', () => {
-    expect(statsJs).toContain("['ios-desktop:terminal-history', 'terminal']");
+    expect(statsJs).toContain("['aosp-desktop:terminal-history', 'terminal']");
     expect(statsJs).toContain('export const LS_OWNER_RULES');
     expect(statsJs).toContain('export const IDB_OWNER_RULES');
     expect(statsJs).toContain('export function ownerOf');
   });
 
   test('A3 R120 窗盘点勘误六键全部入登记（实测落点注释在录）', () => {
-    expect(statsJs).toMatch(/\['ios-desktop:contacts-v1', 'phone'\]/); // v11.50 #283 批4b：收编旧裸键重锚
-    expect(statsJs).toMatch(/\['ios-desktop:calevents-v1', 'calendar'\]/); // v11.50 #283 批4a：收编旧裸键重锚
-    expect(statsJs).toMatch(/\['ios-desktop:flow11-vol-v1', 'flow11'\]/); // v11.50 #283 批2：收编旧裸键重锚（批 1 files 规则同款）
-    expect(statsJs).toMatch(/\['ios-desktop:flow11-powerups', 'flow11'\]/);
-    expect(statsJs).toMatch(/\['ios-desktop:files-clean-freed-total', 'files'\]/); // v11.17 #283：收编旧裸键重锚
+    expect(statsJs).toMatch(/\['aosp-desktop:contacts-v1', 'phone'\]/); // v11.50 #283 批4b：收编旧裸键重锚
+    expect(statsJs).toMatch(/\['aosp-desktop:calevents-v1', 'calendar'\]/); // v11.50 #283 批4a：收编旧裸键重锚
+    expect(statsJs).toMatch(/\['aosp-desktop:flow11-vol-v1', 'flow11'\]/); // v11.50 #283 批2：收编旧裸键重锚（批 1 files 规则同款）
+    expect(statsJs).toMatch(/\['aosp-desktop:flow11-powerups', 'flow11'\]/);
+    expect(statsJs).toMatch(/\['aosp-desktop:files-clean-freed-total', 'files'\]/); // v11.17 #283：收编旧裸键重锚
     expect(statsJs).toMatch(/\['settings:display-v1', 'settings'\]/);
     // 勘误溯源注记（#219 纪律：注释 = 代码）
     expect(statsJs).toContain('apps/phone/index.html 实测');
@@ -94,16 +94,16 @@ describe('v11.50 #219 A · 登记表单一真源锚', () => {
 // ==================== B · 归属语义 ====================
 describe('v11.50 #219 B · 归属判定语义', () => {
   test('B1 LS 精确命中与系统前缀', () => {
-    expect(ownerOfLs('ios-desktop:notes-memos')).toBe('notes'); // v11.50 #283 批5：新键归属断言
-    expect(ownerOfLs('ios-desktop:reminders-groups')).toBe('reminders'); // v11.50 #283 批5
-    expect(ownerOfLs('ios-desktop:reminders-tasks')).toBe('reminders'); // v11.50 #283 批5
-    expect(ownerOfLs('ios-desktop:translate-history')).toBe('translate'); // v11.50 #283 批5
-    expect(ownerOfLs('ios-desktop:translate-visited')).toBe('translate'); // v11.50 #283 批5
-    expect(ownerOfLs('ios-desktop:camera-gallery')).toBe('camera'); // v11.50 #283 批5：死规则复活断言
-    expect(ownerOfLs('ios-desktop:terminal-history')).toBe('terminal'); // v11.50 #283 批5：死规则复活断言
-    expect(ownerOfLs('ios-desktop:contacts-v1')).toBe('phone'); // v11.50 #283 批4b：新键归属断言
-    expect(ownerOfLs('ios-desktop:calevents-v1')).toBe('calendar'); // v11.50 #283 批4a：新键归属断言（ownerOf 前缀匹配）
-    expect(ownerOfLs('ios-desktop:theme-hue')).toBe('__system');
+    expect(ownerOfLs('aosp-desktop:notes-memos')).toBe('notes'); // v11.50 #283 批5：新键归属断言
+    expect(ownerOfLs('aosp-desktop:reminders-groups')).toBe('reminders'); // v11.50 #283 批5
+    expect(ownerOfLs('aosp-desktop:reminders-tasks')).toBe('reminders'); // v11.50 #283 批5
+    expect(ownerOfLs('aosp-desktop:translate-history')).toBe('translate'); // v11.50 #283 批5
+    expect(ownerOfLs('aosp-desktop:translate-visited')).toBe('translate'); // v11.50 #283 批5
+    expect(ownerOfLs('aosp-desktop:camera-gallery')).toBe('camera'); // v11.50 #283 批5：死规则复活断言
+    expect(ownerOfLs('aosp-desktop:terminal-history')).toBe('terminal'); // v11.50 #283 批5：死规则复活断言
+    expect(ownerOfLs('aosp-desktop:contacts-v1')).toBe('phone'); // v11.50 #283 批4b：新键归属断言
+    expect(ownerOfLs('aosp-desktop:calevents-v1')).toBe('calendar'); // v11.50 #283 批4a：新键归属断言（ownerOf 前缀匹配）
+    expect(ownerOfLs('aosp-desktop:theme-hue')).toBe('__system');
     expect(ownerOfLs('android17:shadeMode')).toBe('__system');
     expect(ownerOfLs('totally_unknown_key')).toBe('__other');
   });
@@ -117,7 +117,7 @@ describe('v11.50 #219 B · 归属判定语义', () => {
   });
 
   test('B3 清除缓存语义：登记表缓存面如实为空（不造数）', async () => {
-    const ls = makeLs({ 'ios-desktop:notes-memos': 'a' });
+    const ls = makeLs({ 'aosp-desktop:notes-memos': 'a' });
     const idb = makeIdb([]);
     const res = await clearAppCache('notes', depsWith(ls, idb));
     expect(res.cacheRemoved).toBe(0);
@@ -129,19 +129,19 @@ describe('v11.50 #219 B · 归属判定语义', () => {
 describe('v11.50 #219 C · 清除数据三段行为', () => {
   test('C1 listAppData：登记键逐键命中、保护面零误伤', () => {
     const ls = makeLs({
-      'ios-desktop:notes-memos': 'note1', 'ios-desktop:reminders-groups': 'g1', 'ios-desktop:reminders-tasks': 't1',
-      'ios-desktop:theme-hue': '200', 'ios-desktop:folders': '[]', 'wallpaper_junk': 'x',
+      'aosp-desktop:notes-memos': 'note1', 'aosp-desktop:reminders-groups': 'g1', 'aosp-desktop:reminders-tasks': 't1',
+      'aosp-desktop:theme-hue': '200', 'aosp-desktop:folders': '[]', 'wallpaper_junk': 'x',
     });
     const idb = makeIdb([['vfs:photos/a.png', 'blob'], ['wallpaper-blob', 'blob']]);
     const d = depsWith(ls, idb);
     const notes = listAppData('notes', d);
-    expect(notes.ls).toEqual(['ios-desktop:notes-memos']);
-    expect(notes.ls).not.toContain('ios-desktop:theme-hue');
+    expect(notes.ls).toEqual(['aosp-desktop:notes-memos']);
+    expect(notes.ls).not.toContain('aosp-desktop:theme-hue');
     const reminders = listAppData('reminders', d);
-    expect(reminders.ls).toEqual(['ios-desktop:reminders-groups', 'ios-desktop:reminders-tasks']);
+    expect(reminders.ls).toEqual(['aosp-desktop:reminders-groups', 'aosp-desktop:reminders-tasks']);
     const system = listAppData('__system', d);
-    expect(system.ls).toContain('ios-desktop:theme-hue');
-    expect(system.ls).toContain('ios-desktop:folders');
+    expect(system.ls).toContain('aosp-desktop:theme-hue');
+    expect(system.ls).toContain('aosp-desktop:folders');
     // VFS 键属 files 域（共享内容段管理），壁纸 blob 属系统域
     const files = listAppData('files', d);
     expect(files.ls).toEqual([]);
@@ -149,33 +149,33 @@ describe('v11.50 #219 C · 清除数据三段行为', () => {
 
   test('C2 快照→清除→数据消失；保护面与未知键零触碰', async () => {
     const ls = makeLs({
-      'ios-desktop:notes-memos': 'my-note', 'ios-desktop:theme-hue': '200', 'unknown_key': 'keep-me',
+      'aosp-desktop:notes-memos': 'my-note', 'aosp-desktop:theme-hue': '200', 'unknown_key': 'keep-me',
     });
     const idb = makeIdb([['font-blob', new Uint8Array([1])], ['font-name', 'Custom']]);
     const d = depsWith(ls, idb);
     const snap = await snapshotAppData('notes', d);
     expect(snap.appId).toBe('notes');
-    expect(snap.ls).toEqual({ 'ios-desktop:notes-memos': 'my-note' });
+    expect(snap.ls).toEqual({ 'aosp-desktop:notes-memos': 'my-note' });
     const res = await clearAppData('notes', d);
     expect(res.lsRemoved).toBe(1);
-    expect(ls.getItem('ios-desktop:notes-memos')).toBeNull();
+    expect(ls.getItem('aosp-desktop:notes-memos')).toBeNull();
     // 铁律⑤：系统域 / 未登记键永不清除
-    expect(ls.getItem('ios-desktop:theme-hue')).toBe('200');
+    expect(ls.getItem('aosp-desktop:theme-hue')).toBe('200');
     expect(ls.getItem('unknown_key')).toBe('keep-me');
     // IDB 壁纸/字体属 __system → 不在清除面
     expect(idb.idbAll === undefined).toBe(false);
   });
 
   test('C3 回滚：撤销窗内快照写回原值（只写回快照内键）', async () => {
-    const ls = makeLs({ 'ios-desktop:notes-memos': 'my-note' });
+    const ls = makeLs({ 'aosp-desktop:notes-memos': 'my-note' });
     const idb = makeIdb([]);
     const d = depsWith(ls, idb);
     const snap = await snapshotAppData('notes', d);
     await clearAppData('notes', d);
-    expect(ls.getItem('ios-desktop:notes-memos')).toBeNull();
+    expect(ls.getItem('aosp-desktop:notes-memos')).toBeNull();
     const res = await restoreAppData(snap, d);
     expect(res.lsRestored).toBe(1);
-    expect(ls.getItem('ios-desktop:notes-memos')).toBe('my-note');
+    expect(ls.getItem('aosp-desktop:notes-memos')).toBe('my-note');
     // 回滚不放大：非快照键不触碰
     ls.setItem('post_clear_new_key', 'v');
     await restoreAppData(snap, d);
@@ -183,14 +183,14 @@ describe('v11.50 #219 C · 清除数据三段行为', () => {
   });
 
   test('C4 系统域拒绝执行（__system 无 AppInfo 清除语义）', async () => {
-    const ls = makeLs({ 'ios-desktop:theme-hue': '200' });
+    const ls = makeLs({ 'aosp-desktop:theme-hue': '200' });
     const d = depsWith(ls, makeIdb([]));
     await expect(clearAppData('__system', d)).rejects.toThrow(/系统\/共享域/);
     await expect(clearAppData('__shared', d)).rejects.toThrow(/系统\/共享域/);
     await expect(snapshotAppData('__system', d)).rejects.toThrow(/系统\/共享域/);
     await expect(restoreAppData({ appId: '__system', ls: {} }, d)).rejects.toThrow(/非法或受保护/);
     // 快照里系统数据原封不动
-    expect(ls.getItem('ios-desktop:theme-hue')).toBe('200');
+    expect(ls.getItem('aosp-desktop:theme-hue')).toBe('200');
   });
 
   test('C5 IDB 应用域清除与回滚（vault 类自登记键形态）', async () => {
@@ -216,7 +216,7 @@ describe('v11.50 #219 C · 清除数据三段行为', () => {
 // ==================== E · settings 接线锚 ====================
 describe('v11.50 #219 E · 设置应用信息弹层接线锚', () => {
   // #284 批 6：AppInfo 弹层（adrSheet）随 APPS 簇迁 settings-pages/apps.js，E2/E3/E4 抽取源改读单源真身
-  const appsJs = src('ios-desktop/js/apps/settings-pages/apps.js');
+  const appsJs = src('aosp-desktop/js/apps/settings-pages/apps.js');
   test('E1 import 登记表 + window 桥消费', () => {
     expect(settingsJs).toContain("import '../app-data-registry.js'");
     expect(settingsJs).toContain('window.__appDataRegistry');

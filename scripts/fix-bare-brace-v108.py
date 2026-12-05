@@ -12,12 +12,12 @@
 import re, sys
 
 FILES = [
-    'ios-desktop/css/all-apps.css', 'ios-desktop/css/aod.css', 'ios-desktop/css/base.css',
-    'ios-desktop/css/desktop.css', 'ios-desktop/css/dock.css', 'ios-desktop/css/files-app.css',
-    'ios-desktop/css/lock-screen.css', 'ios-desktop/css/m3e.css', 'ios-desktop/css/mini-window.css',
-    'ios-desktop/css/nav-bar.css', 'ios-desktop/css/pixel-features.css', 'ios-desktop/css/pull-panels.css',
-    'ios-desktop/css/split-screen.css', 'ios-desktop/css/taskbar-transient.css', 'ios-desktop/css/taskbar.css',
-    'ios-desktop/css/theme-mode.css', 'ios-desktop/css/widget-board.css',
+    'aosp-desktop/css/all-apps.css', 'aosp-desktop/css/aod.css', 'aosp-desktop/css/base.css',
+    'aosp-desktop/css/desktop.css', 'aosp-desktop/css/dock.css', 'aosp-desktop/css/files-app.css',
+    'aosp-desktop/css/lock-screen.css', 'aosp-desktop/css/m3e.css', 'aosp-desktop/css/mini-window.css',
+    'aosp-desktop/css/nav-bar.css', 'aosp-desktop/css/pixel-features.css', 'aosp-desktop/css/pull-panels.css',
+    'aosp-desktop/css/split-screen.css', 'aosp-desktop/css/taskbar-transient.css', 'aosp-desktop/css/taskbar.css',
+    'aosp-desktop/css/theme-mode.css', 'aosp-desktop/css/widget-board.css',
 ]
 
 total_unwrapped = 0

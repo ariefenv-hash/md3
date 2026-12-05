@@ -31,8 +31,8 @@ let hooks;
 beforeAll(async () => {
   W = await bootDesktop(); // 手机断点 412×915 引导（锁屏由 nolock 等价跳过：boot 后即解锁态）
   W.__lockTest.instantUnlock();
-  core = await import('../ios-desktop/js/taskbar-core.js');
-  tb = await import('../ios-desktop/js/taskbar.js');
+  core = await import('../aosp-desktop/js/taskbar-core.js');
+  tb = await import('../aosp-desktop/js/taskbar.js');
   hooks = tb.__taskbarTestHooks();
 });
 
@@ -194,7 +194,7 @@ describe('B2. 任务栏三段内容（taskbar.xml 结构对齐）', () => {
     expect(hooks.el.querySelectorAll('.taskbar-running .taskbar-icon').length).toBe(0);
   });
   test('运行应用实时增（recordAppOpened 广播 → 指示条在场）；固定项不重复出现在运行区', async () => {
-    const { recordAppOpened } = await import('../ios-desktop/js/recent-apps.js');
+    const { recordAppOpened } = await import('../aosp-desktop/js/recent-apps.js');
     recordAppOpened('phone'); // 已固定 → 只进 recent 不进运行区
     recordAppOpened('calc');  // 未固定 → 运行区 + 指示条
     await tick();
@@ -214,7 +214,7 @@ describe('B2. 任务栏三段内容（taskbar.xml 结构对齐）', () => {
     expect(runIds).not.toContain('calc');
   });
   test('容量治理：窄容器（768px）+ 多运行项 → 溢出把手在场且面板不丢项', async () => {
-    const { recordAppOpened } = await import('../ios-desktop/js/recent-apps.js');
+    const { recordAppOpened } = await import('../aosp-desktop/js/recent-apps.js');
     for (const id of ['calc', 'notes', 'weather', 'clock', 'files']) recordAppOpened(id); // 4 固定 + 5 运行
     setScreenSize(768, 700);
     W.dispatchEvent(new W.Event('resize'));
@@ -286,7 +286,7 @@ describe('B4. 设置开关持久化（桌面与 Dock 单源）', () => {
     await tick();
     expect(W.document.body.classList.contains('taskbar-on')).toBe(false);
     expect(W.document.body.classList.contains('dock-on')).toBe(true);
-    const saved = JSON.parse(W.localStorage.getItem('ios-desktop:desktop-prefs') || '{}');
+    const saved = JSON.parse(W.localStorage.getItem('aosp-desktop:desktop-prefs') || '{}');
     expect(saved.taskbarEnabled).toBe(false);
 
     W.__desktopPrefs.set('taskbarEnabled', true);
@@ -299,38 +299,38 @@ describe('B4. 设置开关持久化（桌面与 Dock 单源）', () => {
 
 describe('C. 接线锚与原值锚', () => {
   test('main.js：initTaskbar 引入 + 初始化（initDock 之后）', () => {
-    const m = src('ios-desktop/js/main.js');
+    const m = src('aosp-desktop/js/main.js');
     expect(m).toContain("import { initTaskbar } from './taskbar.js'");
     expect(m.indexOf('initDock();')).toBeGreaterThan(-1);
     expect(m.indexOf('initTaskbar();')).toBeGreaterThan(m.indexOf('initDock();'));
   });
   test('index.html：taskbar.css 样式链接在册', () => {
-    expect(src('ios-desktop/index.html')).toContain('css/taskbar.css');
+    expect(src('aosp-desktop/index.html')).toContain('css/taskbar.css');
   });
   test('desktop-prefs.js：taskbarEnabled 默认 true（单源持久化）', () => {
-    const p = src('ios-desktop/js/desktop-prefs.js');
+    const p = src('aosp-desktop/js/desktop-prefs.js');
     expect(p).toContain('taskbarEnabled: true');
   });
   test('settings.js：dpTaskbarEnabled 开关 + 渲染同步 + change 绑定', () => {
-    const s = src('ios-desktop/js/apps/settings.js');
+    const s = src('aosp-desktop/js/apps/settings.js');
     expect(s).toContain('id="dpTaskbarEnabled"');
     expect(s).toContain("if (swT)");
     expect(s).toContain("P.set('taskbarEnabled', !!t.checked)");
   });
   test('dock.js：taskbar-changed 监听 + dock-on 互斥判定', () => {
-    const d = src('ios-desktop/js/dock.js');
+    const d = src('aosp-desktop/js/dock.js');
     expect(d).toContain("addEventListener('taskbar-changed'");
     expect(d).toContain("classList.contains('taskbar-on')");
   });
   test('taskbar.js：core 单源引用（computeStash/calculateMaxNumIcons/partitionApps/runningProjection）', () => {
-    const t = src('ios-desktop/js/taskbar.js');
+    const t = src('aosp-desktop/js/taskbar.js');
     expect(t).toContain("from './taskbar-core.js'");
     for (const fn of ['computeStash', 'calculateMaxNumIcons', 'partitionApps', 'runningProjection']) {
       expect(t).toContain(fn);
     }
   });
   test('弹簧纪律：收纳动效不经 CSS transition（html.no-anim 不杀动效）', () => {
-    const t = src('ios-desktop/js/taskbar.js');
+    const t = src('aosp-desktop/js/taskbar.js');
     expect(t).not.toContain('style.transition');
     expect(t).toContain('STASH_SPRING_STIFFNESS');
   });

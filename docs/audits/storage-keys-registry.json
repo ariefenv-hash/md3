@@ -2,7 +2,7 @@
   "schema": 1,
   "generator": "scripts/gen-storage-keys-registry.mjs（#283 · 零依赖无时间戳逐字节可重现）",
   "scanRoots": [
-    "ios-desktop",
+    "aosp-desktop",
     "index.html",
     "launch.html",
     "sw.js"
@@ -10,353 +10,353 @@
   "exclusion": "apps/_shared/vendor（第三方库内部键）/ dist / *.test.*",
   "totals": {
     "all": 139,
-    "ios-desktop": 94,
+    "aosp-desktop": 94,
     "settings": 6,
     "android17": 1,
     "bare": 38
   },
   "groups": {
-    "ios-desktop": [
+    "aosp-desktop": [
       {
-        "name": "ios-desktop:active-profile",
+        "name": "aosp-desktop:active-profile",
         "forms": [
           "constant"
         ],
         "files": [
-          "ios-desktop/js/profiles.js"
+          "aosp-desktop/js/profiles.js"
         ]
       },
       {
-        "name": "ios-desktop:anim-preset",
+        "name": "aosp-desktop:anim-preset",
         "forms": [
           "constant"
         ],
         "files": [
-          "ios-desktop/js/animation-presets.js"
+          "aosp-desktop/js/animation-presets.js"
         ]
       },
       {
-        "name": "ios-desktop:anim-speed",
+        "name": "aosp-desktop:anim-speed",
         "forms": [
           "constant"
         ],
         "files": [
-          "ios-desktop/js/animation-presets.js"
+          "aosp-desktop/js/animation-presets.js"
         ]
       },
       {
-        "name": "ios-desktop:audio-resource-mode",
+        "name": "aosp-desktop:audio-resource-mode",
         "forms": [
           "constant"
         ],
         "files": [
-          "ios-desktop/js/apps/settings-pages/sound.js"
+          "aosp-desktop/js/apps/settings-pages/sound.js"
         ]
       },
       {
-        "name": "ios-desktop:backup-rollback",
+        "name": "aosp-desktop:backup-rollback",
         "forms": [
           "constant"
         ],
         "files": [
-          "ios-desktop/js/data-backup.js"
+          "aosp-desktop/js/data-backup.js"
         ]
       },
       {
-        "name": "ios-desktop:battery-rates",
+        "name": "aosp-desktop:battery-rates",
         "forms": [
           "constant"
         ],
         "files": [
-          "ios-desktop/js/battery-service.js"
+          "aosp-desktop/js/battery-service.js"
         ]
       },
       {
-        "name": "ios-desktop:battery-saver",
+        "name": "aosp-desktop:battery-saver",
         "forms": [
           "constant"
         ],
         "files": [
-          "ios-desktop/js/apps/settings-battery.js",
-          "ios-desktop/js/qs-zen.js"
+          "aosp-desktop/js/apps/settings-battery.js",
+          "aosp-desktop/js/qs-zen.js"
         ]
       },
       {
-        "name": "ios-desktop:battery-sim-level",
+        "name": "aosp-desktop:battery-sim-level",
         "forms": [
           "constant"
         ],
         "files": [
-          "ios-desktop/js/battery-service.js"
+          "aosp-desktop/js/battery-service.js"
         ]
       },
       {
-        "name": "ios-desktop:bg-mode",
+        "name": "aosp-desktop:bg-mode",
         "forms": [
           "constant"
         ],
         "files": [
-          "ios-desktop/js/bg-freeze.js"
+          "aosp-desktop/js/bg-freeze.js"
         ]
       },
       {
-        "name": "ios-desktop:books-progress-v1",
+        "name": "aosp-desktop:books-progress-v1",
         "forms": [
           "constant"
         ],
         "files": [
-          "ios-desktop/apps/books/index.html"
+          "aosp-desktop/apps/books/index.html"
         ]
       },
       {
-        "name": "ios-desktop:books-settings-v1",
+        "name": "aosp-desktop:books-settings-v1",
         "forms": [
           "constant"
         ],
         "files": [
-          "ios-desktop/apps/books/index.html"
+          "aosp-desktop/apps/books/index.html"
         ]
       },
       {
-        "name": "ios-desktop:calc-btn-font-v1",
+        "name": "aosp-desktop:calc-btn-font-v1",
         "forms": [
           "constant"
         ],
         "files": [
-          "ios-desktop/apps/calculator/index.html"
+          "aosp-desktop/apps/calculator/index.html"
         ]
       },
       {
-        "name": "ios-desktop:calc-state-v1",
+        "name": "aosp-desktop:calc-state-v1",
         "forms": [
           "constant"
         ],
         "files": [
-          "ios-desktop/apps/calculator/index.html"
+          "aosp-desktop/apps/calculator/index.html"
         ]
       },
       {
-        "name": "ios-desktop:calevents-v1",
+        "name": "aosp-desktop:calevents-v1",
         "forms": [
           "constant"
         ],
         "files": [
-          "ios-desktop/apps/calendar/index.html"
+          "aosp-desktop/apps/calendar/index.html"
         ]
       },
       {
-        "name": "ios-desktop:calnotes-v2",
+        "name": "aosp-desktop:calnotes-v2",
         "forms": [
           "constant"
         ],
         "files": [
-          "ios-desktop/apps/calendar/index.html"
+          "aosp-desktop/apps/calendar/index.html"
         ]
       },
       {
-        "name": "ios-desktop:camera-gallery",
+        "name": "aosp-desktop:camera-gallery",
         "forms": [
           "direct"
         ],
         "files": [
-          "ios-desktop/apps/camera/index.html",
-          "ios-desktop/js/vfs.js"
+          "aosp-desktop/apps/camera/index.html",
+          "aosp-desktop/js/vfs.js"
         ]
       },
       {
-        "name": "ios-desktop:clock-axes-v1",
+        "name": "aosp-desktop:clock-axes-v1",
         "forms": [
           "constant"
         ],
         "files": [
-          "ios-desktop/js/aosp/clock-axes.js"
+          "aosp-desktop/js/aosp/clock-axes.js"
         ]
       },
       {
-        "name": "ios-desktop:clock93-v1",
+        "name": "aosp-desktop:clock93-v1",
         "forms": [
           "constant"
         ],
         "files": [
-          "ios-desktop/apps/clock-app/app.mjs"
+          "aosp-desktop/apps/clock-app/app.mjs"
         ]
       },
       {
-        "name": "ios-desktop:contacts-density-v1",
+        "name": "aosp-desktop:contacts-density-v1",
         "forms": [
           "constant"
         ],
         "files": [
-          "ios-desktop/apps/contacts/index.html"
+          "aosp-desktop/apps/contacts/index.html"
         ]
       },
       {
-        "name": "ios-desktop:contacts-v1",
+        "name": "aosp-desktop:contacts-v1",
         "forms": [
           "constant",
           "direct"
         ],
         "files": [
-          "ios-desktop/apps/contacts/index.html",
-          "ios-desktop/apps/phone/index.html"
+          "aosp-desktop/apps/contacts/index.html",
+          "aosp-desktop/apps/phone/index.html"
         ]
       },
       {
-        "name": "ios-desktop:data-version",
+        "name": "aosp-desktop:data-version",
         "forms": [
           "direct"
         ],
         "files": [
-          "ios-desktop/js/data-backup.js",
-          "ios-desktop/js/state.js"
+          "aosp-desktop/js/data-backup.js",
+          "aosp-desktop/js/state.js"
         ]
       },
       {
-        "name": "ios-desktop:desktop-prefs",
+        "name": "aosp-desktop:desktop-prefs",
         "forms": [
           "constant"
         ],
         "files": [
-          "ios-desktop/js/desktop-prefs.js"
+          "aosp-desktop/js/desktop-prefs.js"
         ]
       },
       {
-        "name": "ios-desktop:dev-fps",
+        "name": "aosp-desktop:dev-fps",
         "forms": [
           "constant"
         ],
         "files": [
-          "ios-desktop/js/dev-options.js"
+          "aosp-desktop/js/dev-options.js"
         ]
       },
       {
-        "name": "ios-desktop:dev-no-anim",
+        "name": "aosp-desktop:dev-no-anim",
         "forms": [
           "constant"
         ],
         "files": [
-          "ios-desktop/js/dev-options.js"
+          "aosp-desktop/js/dev-options.js"
         ]
       },
       {
-        "name": "ios-desktop:development-settings-enabled",
+        "name": "aosp-desktop:development-settings-enabled",
         "forms": [
           "constant"
         ],
         "files": [
-          "ios-desktop/js/apps/settings-pages/about.js"
+          "aosp-desktop/js/apps/settings-pages/about.js"
         ]
       },
       {
-        "name": "ios-desktop:device-name",
+        "name": "aosp-desktop:device-name",
         "forms": [
           "constant"
         ],
         "files": [
-          "ios-desktop/js/apps/settings-pages/about.js"
+          "aosp-desktop/js/apps/settings-pages/about.js"
         ]
       },
       {
-        "name": "ios-desktop:dice-lab-stats",
+        "name": "aosp-desktop:dice-lab-stats",
         "forms": [
           "constant"
         ],
         "files": [
-          "ios-desktop/apps/dice/index.html"
+          "aosp-desktop/apps/dice/index.html"
         ]
       },
       {
-        "name": "ios-desktop:dock-items",
+        "name": "aosp-desktop:dock-items",
         "forms": [
           "constant"
         ],
         "files": [
-          "ios-desktop/js/dock.js"
+          "aosp-desktop/js/dock.js"
         ]
       },
       {
-        "name": "ios-desktop:files-clean-freed-total",
+        "name": "aosp-desktop:files-clean-freed-total",
         "forms": [
           "direct"
         ],
         "files": [
-          "ios-desktop/js/apps/files.js"
+          "aosp-desktop/js/apps/files.js"
         ]
       },
       {
-        "name": "ios-desktop:flow11-best",
+        "name": "aosp-desktop:flow11-best",
         "forms": [
           "constant"
         ],
         "files": [
-          "ios-desktop/apps/flow11/index.html"
+          "aosp-desktop/apps/flow11/index.html"
         ]
       },
       {
-        "name": "ios-desktop:flow11-powerups",
+        "name": "aosp-desktop:flow11-powerups",
         "forms": [
           "constant"
         ],
         "files": [
-          "ios-desktop/apps/flow11/index.html"
+          "aosp-desktop/apps/flow11/index.html"
         ]
       },
       {
-        "name": "ios-desktop:flow11-vol-v1",
+        "name": "aosp-desktop:flow11-vol-v1",
         "forms": [
           "constant"
         ],
         "files": [
-          "ios-desktop/apps/flow11/index.html"
+          "aosp-desktop/apps/flow11/index.html"
         ]
       },
       {
-        "name": "ios-desktop:folders",
+        "name": "aosp-desktop:folders",
         "forms": [
           "direct"
         ],
         "files": [
-          "ios-desktop/js/dev-options.js"
+          "aosp-desktop/js/dev-options.js"
         ]
       },
       {
-        "name": "ios-desktop:fx-rates",
+        "name": "aosp-desktop:fx-rates",
         "forms": [
           "constant"
         ],
         "files": [
-          "ios-desktop/apps/calculator/index.html"
+          "aosp-desktop/apps/calculator/index.html"
         ]
       },
       {
-        "name": "ios-desktop:haptics-enabled",
+        "name": "aosp-desktop:haptics-enabled",
         "forms": [
           "constant"
         ],
         "files": [
-          "ios-desktop/js/sound-haptics.js"
+          "aosp-desktop/js/sound-haptics.js"
         ]
       },
       {
-        "name": "ios-desktop:icon-wave",
+        "name": "aosp-desktop:icon-wave",
         "forms": [
           "constant"
         ],
         "files": [
-          "ios-desktop/js/dev-options.js"
+          "aosp-desktop/js/dev-options.js"
         ]
       },
       {
-        "name": "ios-desktop:keypress-enabled",
+        "name": "aosp-desktop:keypress-enabled",
         "forms": [
           "constant"
         ],
         "files": [
-          "ios-desktop/js/sound-haptics.js"
+          "aosp-desktop/js/sound-haptics.js"
         ]
       },
       {
-        "name": "ios-desktop:launch-seed-hue",
+        "name": "aosp-desktop:launch-seed-hue",
         "forms": [
           "constant"
         ],
@@ -365,532 +365,532 @@
         ]
       },
       {
-        "name": "ios-desktop:lock-quote-cache",
+        "name": "aosp-desktop:lock-quote-cache",
         "forms": [
           "constant"
         ],
         "files": [
-          "ios-desktop/js/lock-quotes.js"
+          "aosp-desktop/js/lock-quotes.js"
         ]
       },
       {
-        "name": "ios-desktop:lock-quote-online",
+        "name": "aosp-desktop:lock-quote-online",
         "forms": [
           "constant",
           "direct"
         ],
         "files": [
-          "ios-desktop/js/apps/settings-pages/display.js",
-          "ios-desktop/js/lock-quotes.js"
+          "aosp-desktop/js/apps/settings-pages/display.js",
+          "aosp-desktop/js/lock-quotes.js"
         ]
       },
       {
-        "name": "ios-desktop:media-output:active",
+        "name": "aosp-desktop:media-output:active",
         "forms": [
           "constant"
         ],
         "files": [
-          "ios-desktop/js/volume-dialog.js"
+          "aosp-desktop/js/volume-dialog.js"
         ]
       },
       {
-        "name": "ios-desktop:media-output:spatial",
+        "name": "aosp-desktop:media-output:spatial",
         "forms": [
           "constant"
         ],
         "files": [
-          "ios-desktop/js/volume-dialog.js"
+          "aosp-desktop/js/volume-dialog.js"
         ]
       },
       {
-        "name": "ios-desktop:messages-bots-v1",
+        "name": "aosp-desktop:messages-bots-v1",
         "forms": [
           "constant"
         ],
         "files": [
-          "ios-desktop/apps/messages/index.html"
+          "aosp-desktop/apps/messages/index.html"
         ]
       },
       {
-        "name": "ios-desktop:messages-rooms-v1",
+        "name": "aosp-desktop:messages-rooms-v1",
         "forms": [
           "constant"
         ],
         "files": [
-          "ios-desktop/apps/messages/index.html"
+          "aosp-desktop/apps/messages/index.html"
         ]
       },
       {
-        "name": "ios-desktop:messages-state-v1",
+        "name": "aosp-desktop:messages-state-v1",
         "forms": [
           "constant"
         ],
         "files": [
-          "ios-desktop/apps/messages/index.html"
+          "aosp-desktop/apps/messages/index.html"
         ]
       },
       {
-        "name": "ios-desktop:midi-history-v1",
+        "name": "aosp-desktop:midi-history-v1",
         "forms": [
           "constant"
         ],
         "files": [
-          "ios-desktop/apps/midi-player/app.mjs"
+          "aosp-desktop/apps/midi-player/app.mjs"
         ]
       },
       {
-        "name": "ios-desktop:midi-last-v1",
+        "name": "aosp-desktop:midi-last-v1",
         "forms": [
           "constant"
         ],
         "files": [
-          "ios-desktop/js/midi-player-core.js"
+          "aosp-desktop/js/midi-player-core.js"
         ]
       },
       {
-        "name": "ios-desktop:monet-enabled",
+        "name": "aosp-desktop:monet-enabled",
         "forms": [
           "constant"
         ],
         "files": [
-          "ios-desktop/js/theme-engine.js"
+          "aosp-desktop/js/theme-engine.js"
         ]
       },
       {
-        "name": "ios-desktop:monet-seed",
+        "name": "aosp-desktop:monet-seed",
         "forms": [
           "constant"
         ],
         "files": [
-          "ios-desktop/js/theme-engine.js"
+          "aosp-desktop/js/theme-engine.js"
         ]
       },
       {
-        "name": "ios-desktop:music-prefs-v1",
+        "name": "aosp-desktop:music-prefs-v1",
         "forms": [
           "constant"
         ],
         "files": [
-          "ios-desktop/apps/music/index.html"
+          "aosp-desktop/apps/music/index.html"
         ]
       },
       {
-        "name": "ios-desktop:navbar-enabled",
+        "name": "aosp-desktop:navbar-enabled",
         "forms": [
           "constant"
         ],
         "files": [
-          "ios-desktop/js/nav-bar.js"
+          "aosp-desktop/js/nav-bar.js"
         ]
       },
       {
-        "name": "ios-desktop:navbar-pos",
+        "name": "aosp-desktop:navbar-pos",
         "forms": [
           "constant"
         ],
         "files": [
-          "ios-desktop/js/nav-bar.js"
+          "aosp-desktop/js/nav-bar.js"
         ]
       },
       {
-        "name": "ios-desktop:notes-memos",
+        "name": "aosp-desktop:notes-memos",
         "forms": [
           "constant"
         ],
         "files": [
-          "ios-desktop/apps/notes/index.html"
+          "aosp-desktop/apps/notes/index.html"
         ]
       },
       {
-        "name": "ios-desktop:notifications",
+        "name": "aosp-desktop:notifications",
         "forms": [
           "constant",
           "direct"
         ],
         "files": [
-          "ios-desktop/js/apps/settings-pages/notif.js",
-          "ios-desktop/js/notifications.js"
+          "aosp-desktop/js/apps/settings-pages/notif.js",
+          "aosp-desktop/js/notifications.js"
         ]
       },
       {
-        "name": "ios-desktop:ocr-res-font-v1",
+        "name": "aosp-desktop:ocr-res-font-v1",
         "forms": [
           "constant"
         ],
         "files": [
-          "ios-desktop/apps/ocr/app.mjs"
+          "aosp-desktop/apps/ocr/app.mjs"
         ]
       },
       {
-        "name": "ios-desktop:ocr-state-v1",
+        "name": "aosp-desktop:ocr-state-v1",
         "forms": [
           "constant"
         ],
         "files": [
-          "ios-desktop/js/ocr-core.js"
+          "aosp-desktop/js/ocr-core.js"
         ]
       },
       {
-        "name": "ios-desktop:one-handed-timeout-v1",
+        "name": "aosp-desktop:one-handed-timeout-v1",
         "forms": [
           "constant"
         ],
         "files": [
-          "ios-desktop/js/one-handed.js"
+          "aosp-desktop/js/one-handed.js"
         ]
       },
       {
-        "name": "ios-desktop:pages-apps",
+        "name": "aosp-desktop:pages-apps",
         "forms": [
           "direct"
         ],
         "files": [
-          "ios-desktop/js/dev-options.js",
-          "ios-desktop/js/state.js"
+          "aosp-desktop/js/dev-options.js",
+          "aosp-desktop/js/state.js"
         ]
       },
       {
-        "name": "ios-desktop:palette",
+        "name": "aosp-desktop:palette",
         "forms": [
           "direct"
         ],
         "files": [
-          "ios-desktop/js/video-wallpaper.js"
+          "aosp-desktop/js/video-wallpaper.js"
         ]
       },
       {
-        "name": "ios-desktop:permissions",
+        "name": "aosp-desktop:permissions",
         "forms": [
           "constant"
         ],
         "files": [
-          "ios-desktop/js/permissions.js"
+          "aosp-desktop/js/permissions.js"
         ]
       },
       {
-        "name": "ios-desktop:pinned-cities",
+        "name": "aosp-desktop:pinned-cities",
         "forms": [
           "constant"
         ],
         "files": [
-          "ios-desktop/js/at-a-glance.js"
+          "aosp-desktop/js/at-a-glance.js"
         ]
       },
       {
-        "name": "ios-desktop:procedural-wallpaper",
+        "name": "aosp-desktop:procedural-wallpaper",
         "forms": [
           "constant",
           "direct"
         ],
         "files": [
-          "ios-desktop/js/procedural-wallpaper.js",
-          "ios-desktop/js/video-wallpaper.js"
+          "aosp-desktop/js/procedural-wallpaper.js",
+          "aosp-desktop/js/video-wallpaper.js"
         ]
       },
       {
-        "name": "ios-desktop:profiles",
+        "name": "aosp-desktop:profiles",
         "forms": [
           "constant"
         ],
         "files": [
-          "ios-desktop/js/profiles.js"
+          "aosp-desktop/js/profiles.js"
         ]
       },
       {
-        "name": "ios-desktop:reminders-groups",
+        "name": "aosp-desktop:reminders-groups",
         "forms": [
           "constant"
         ],
         "files": [
-          "ios-desktop/apps/reminders/index.html"
+          "aosp-desktop/apps/reminders/index.html"
         ]
       },
       {
-        "name": "ios-desktop:reminders-tasks",
+        "name": "aosp-desktop:reminders-tasks",
         "forms": [
           "constant"
         ],
         "files": [
-          "ios-desktop/apps/reminders/index.html"
+          "aosp-desktop/apps/reminders/index.html"
         ]
       },
       {
-        "name": "ios-desktop:removed-apps",
+        "name": "aosp-desktop:removed-apps",
         "forms": [
           "constant",
           "direct"
         ],
         "files": [
-          "ios-desktop/js/apps/settings.js",
-          "ios-desktop/js/dev-options.js",
-          "ios-desktop/js/drag-reorder.js",
-          "ios-desktop/js/pkg/pkg-registry.js",
-          "ios-desktop/js/profiles.js",
-          "ios-desktop/js/state.js"
+          "aosp-desktop/js/apps/settings.js",
+          "aosp-desktop/js/dev-options.js",
+          "aosp-desktop/js/drag-reorder.js",
+          "aosp-desktop/js/pkg/pkg-registry.js",
+          "aosp-desktop/js/profiles.js",
+          "aosp-desktop/js/state.js"
         ]
       },
       {
-        "name": "ios-desktop:ringer-mode",
+        "name": "aosp-desktop:ringer-mode",
         "forms": [
           "constant"
         ],
         "files": [
-          "ios-desktop/js/sound-haptics.js"
+          "aosp-desktop/js/sound-haptics.js"
         ]
       },
       {
-        "name": "ios-desktop:ripple-config-v1",
+        "name": "aosp-desktop:ripple-config-v1",
         "forms": [
           "constant"
         ],
         "files": [
-          "ios-desktop/js/apps/settings-ripple.js",
-          "ios-desktop/js/charging-ripple.js"
+          "aosp-desktop/js/apps/settings-ripple.js",
+          "aosp-desktop/js/charging-ripple.js"
         ]
       },
       {
-        "name": "ios-desktop:safari-session-v1",
+        "name": "aosp-desktop:safari-session-v1",
         "forms": [
           "constant"
         ],
         "files": [
-          "ios-desktop/apps/safari/index.html"
+          "aosp-desktop/apps/safari/index.html"
         ]
       },
       {
-        "name": "ios-desktop:sfx-volume",
+        "name": "aosp-desktop:sfx-volume",
         "forms": [
           "constant"
         ],
         "files": [
-          "ios-desktop/js/sound-haptics.js"
+          "aosp-desktop/js/sound-haptics.js"
         ]
       },
       {
-        "name": "ios-desktop:sound-enabled",
+        "name": "aosp-desktop:sound-enabled",
         "forms": [
           "constant"
         ],
         "files": [
-          "ios-desktop/js/sound-haptics.js"
+          "aosp-desktop/js/sound-haptics.js"
         ]
       },
       {
-        "name": "ios-desktop:split-groups",
+        "name": "aosp-desktop:split-groups",
         "forms": [
           "constant",
           "direct"
         ],
         "files": [
-          "ios-desktop/js/recent-apps.js",
-          "ios-desktop/js/split-groups.js",
-          "ios-desktop/js/split-screen.js"
+          "aosp-desktop/js/recent-apps.js",
+          "aosp-desktop/js/split-groups.js",
+          "aosp-desktop/js/split-screen.js"
         ]
       },
       {
-        "name": "ios-desktop:statusbar-battery-percent",
+        "name": "aosp-desktop:statusbar-battery-percent",
         "forms": [
           "constant",
           "direct"
         ],
         "files": [
-          "ios-desktop/js/apps/settings-battery.js",
-          "ios-desktop/js/status-bar.js"
+          "aosp-desktop/js/apps/settings-battery.js",
+          "aosp-desktop/js/status-bar.js"
         ]
       },
       {
-        "name": "ios-desktop:statusbar-icon-blocklist",
+        "name": "aosp-desktop:statusbar-icon-blocklist",
         "forms": [
           "constant"
         ],
         "files": [
-          "ios-desktop/js/apps/settings-pages/statusbar.js",
-          "ios-desktop/js/status-bar.js"
+          "aosp-desktop/js/apps/settings-pages/statusbar.js",
+          "aosp-desktop/js/status-bar.js"
         ]
       },
       {
-        "name": "ios-desktop:stocks-prefs-v1",
+        "name": "aosp-desktop:stocks-prefs-v1",
         "forms": [
           "constant"
         ],
         "files": [
-          "ios-desktop/apps/stocks/index.html"
+          "aosp-desktop/apps/stocks/index.html"
         ]
       },
       {
-        "name": "ios-desktop:stt-history",
+        "name": "aosp-desktop:stt-history",
         "forms": [
           "constant"
         ],
         "files": [
-          "ios-desktop/apps/stt/index.html"
+          "aosp-desktop/apps/stt/index.html"
         ]
       },
       {
-        "name": "ios-desktop:tb-transient-edu",
+        "name": "aosp-desktop:tb-transient-edu",
         "forms": [
           "constant"
         ],
         "files": [
-          "ios-desktop/js/taskbar-transient.js"
+          "aosp-desktop/js/taskbar-transient.js"
         ]
       },
       {
-        "name": "ios-desktop:terminal-history",
+        "name": "aosp-desktop:terminal-history",
         "forms": [
           "constant"
         ],
         "files": [
-          "ios-desktop/apps/terminal/index.html"
+          "aosp-desktop/apps/terminal/index.html"
         ]
       },
       {
-        "name": "ios-desktop:theme-color-custom",
+        "name": "aosp-desktop:theme-color-custom",
         "forms": [
           "constant"
         ],
         "files": [
-          "ios-desktop/js/theme-engine.js"
+          "aosp-desktop/js/theme-engine.js"
         ]
       },
       {
-        "name": "ios-desktop:theme-hue",
+        "name": "aosp-desktop:theme-hue",
         "forms": [
           "direct"
         ],
         "files": [
-          "ios-desktop/js/theme-engine.js",
-          "ios-desktop/js/video-wallpaper.js"
+          "aosp-desktop/js/theme-engine.js",
+          "aosp-desktop/js/video-wallpaper.js"
         ]
       },
       {
-        "name": "ios-desktop:theme-mode",
+        "name": "aosp-desktop:theme-mode",
         "forms": [
           "constant"
         ],
         "files": [
-          "ios-desktop/js/theme-mode.js"
+          "aosp-desktop/js/theme-mode.js"
         ]
       },
       {
-        "name": "ios-desktop:threes-hi",
+        "name": "aosp-desktop:threes-hi",
         "forms": [
           "constant"
         ],
         "files": [
-          "ios-desktop/apps/threes/index.html"
+          "aosp-desktop/apps/threes/index.html"
         ]
       },
       {
-        "name": "ios-desktop:threes-records",
+        "name": "aosp-desktop:threes-records",
         "forms": [
           "constant"
         ],
         "files": [
-          "ios-desktop/apps/threes/index.html"
+          "aosp-desktop/apps/threes/index.html"
         ]
       },
       {
-        "name": "ios-desktop:translate-history",
+        "name": "aosp-desktop:translate-history",
         "forms": [
           "constant"
         ],
         "files": [
-          "ios-desktop/apps/translate/index.html"
+          "aosp-desktop/apps/translate/index.html"
         ]
       },
       {
-        "name": "ios-desktop:translate-visited",
+        "name": "aosp-desktop:translate-visited",
         "forms": [
           "constant"
         ],
         "files": [
-          "ios-desktop/apps/translate/index.html"
+          "aosp-desktop/apps/translate/index.html"
         ]
       },
       {
-        "name": "ios-desktop:typing-best-v1",
+        "name": "aosp-desktop:typing-best-v1",
         "forms": [
           "constant"
         ],
         "files": [
-          "ios-desktop/apps/typing/index.html"
+          "aosp-desktop/apps/typing/index.html"
         ]
       },
       {
-        "name": "ios-desktop:typing-fontsize-v1",
+        "name": "aosp-desktop:typing-fontsize-v1",
         "forms": [
           "constant"
         ],
         "files": [
-          "ios-desktop/apps/typing/index.html"
+          "aosp-desktop/apps/typing/index.html"
         ]
       },
       {
-        "name": "ios-desktop:unlock-anim-style",
+        "name": "aosp-desktop:unlock-anim-style",
         "forms": [
           "constant",
           "direct"
         ],
         "files": [
-          "ios-desktop/js/apps/settings.js",
-          "ios-desktop/js/lock-screen.js"
+          "aosp-desktop/js/apps/settings.js",
+          "aosp-desktop/js/lock-screen.js"
         ]
       },
       {
-        "name": "ios-desktop:video-wallpaper",
+        "name": "aosp-desktop:video-wallpaper",
         "forms": [
           "direct"
         ],
         "files": [
-          "ios-desktop/js/procedural-wallpaper.js"
+          "aosp-desktop/js/procedural-wallpaper.js"
         ]
       },
       {
-        "name": "ios-desktop:volume-side",
+        "name": "aosp-desktop:volume-side",
         "forms": [
           "direct"
         ],
         "files": [
-          "ios-desktop/js/apps/settings.js"
+          "aosp-desktop/js/apps/settings.js"
         ]
       },
       {
-        "name": "ios-desktop:wallpaper",
+        "name": "aosp-desktop:wallpaper",
         "forms": [
           "direct"
         ],
         "files": [
-          "ios-desktop/js/profiles.js",
-          "ios-desktop/js/theme-engine.js",
-          "ios-desktop/js/video-wallpaper.js"
+          "aosp-desktop/js/profiles.js",
+          "aosp-desktop/js/theme-engine.js",
+          "aosp-desktop/js/video-wallpaper.js"
         ]
       },
       {
-        "name": "ios-desktop:wallpaper-blur",
+        "name": "aosp-desktop:wallpaper-blur",
         "forms": [
           "constant"
         ],
         "files": [
-          "ios-desktop/js/desktop-blur.js"
+          "aosp-desktop/js/desktop-blur.js"
         ]
       },
       {
-        "name": "ios-desktop:weather-loc-v1",
+        "name": "aosp-desktop:weather-loc-v1",
         "forms": [
           "constant"
         ],
         "files": [
-          "ios-desktop/apps/weather/index.html"
+          "aosp-desktop/apps/weather/index.html"
         ]
       },
       {
-        "name": "ios-desktop:weather-relocate-min-v1",
+        "name": "aosp-desktop:weather-relocate-min-v1",
         "forms": [
           "constant"
         ],
         "files": [
-          "ios-desktop/apps/weather/index.html"
+          "aosp-desktop/apps/weather/index.html"
         ]
       }
     ],
@@ -901,10 +901,10 @@
           "constant"
         ],
         "files": [
-          "ios-desktop/js/apps/settings-pages/a11y.js",
-          "ios-desktop/js/apps/settings-pages/color-motion.js",
-          "ios-desktop/js/apps/settings-pages/daltonizer.js",
-          "ios-desktop/js/apps/settings-pages/text-reading.js"
+          "aosp-desktop/js/apps/settings-pages/a11y.js",
+          "aosp-desktop/js/apps/settings-pages/color-motion.js",
+          "aosp-desktop/js/apps/settings-pages/daltonizer.js",
+          "aosp-desktop/js/apps/settings-pages/text-reading.js"
         ]
       },
       {
@@ -913,7 +913,7 @@
           "constant"
         ],
         "files": [
-          "ios-desktop/js/apps/settings-pages/accounts.js"
+          "aosp-desktop/js/apps/settings-pages/accounts.js"
         ]
       },
       {
@@ -923,8 +923,8 @@
           "direct"
         ],
         "files": [
-          "ios-desktop/js/aod-ui.js",
-          "ios-desktop/js/apps/settings-pages/display.js"
+          "aosp-desktop/js/aod-ui.js",
+          "aosp-desktop/js/apps/settings-pages/display.js"
         ]
       },
       {
@@ -933,7 +933,7 @@
           "constant"
         ],
         "files": [
-          "ios-desktop/js/apps/settings-pages/location.js"
+          "aosp-desktop/js/apps/settings-pages/location.js"
         ]
       },
       {
@@ -942,7 +942,7 @@
           "constant"
         ],
         "files": [
-          "ios-desktop/js/apps/settings-pages/notif.js"
+          "aosp-desktop/js/apps/settings-pages/notif.js"
         ]
       },
       {
@@ -951,8 +951,8 @@
           "constant"
         ],
         "files": [
-          "ios-desktop/js/apps/settings-pages/sound.js",
-          "ios-desktop/js/volume-dialog.js"
+          "aosp-desktop/js/apps/settings-pages/sound.js",
+          "aosp-desktop/js/volume-dialog.js"
         ]
       }
     ],
@@ -964,8 +964,8 @@
           "direct"
         ],
         "files": [
-          "ios-desktop/js/apps/settings.js",
-          "ios-desktop/js/dual-shade.js"
+          "aosp-desktop/js/apps/settings.js",
+          "aosp-desktop/js/dual-shade.js"
         ]
       }
     ],
@@ -976,7 +976,7 @@
           "direct"
         ],
         "files": [
-          "ios-desktop/apps/calendar/index.html"
+          "aosp-desktop/apps/calendar/index.html"
         ]
       },
       {
@@ -985,7 +985,7 @@
           "direct"
         ],
         "files": [
-          "ios-desktop/apps/calendar/index.html"
+          "aosp-desktop/apps/calendar/index.html"
         ]
       },
       {
@@ -994,7 +994,7 @@
           "direct"
         ],
         "files": [
-          "ios-desktop/apps/dice/index.html"
+          "aosp-desktop/apps/dice/index.html"
         ]
       },
       {
@@ -1003,7 +1003,7 @@
           "direct"
         ],
         "files": [
-          "ios-desktop/js/apps/files.js"
+          "aosp-desktop/js/apps/files.js"
         ]
       },
       {
@@ -1012,7 +1012,7 @@
           "direct"
         ],
         "files": [
-          "ios-desktop/apps/flow11/index.html"
+          "aosp-desktop/apps/flow11/index.html"
         ]
       },
       {
@@ -1021,7 +1021,7 @@
           "direct"
         ],
         "files": [
-          "ios-desktop/apps/flow11/index.html"
+          "aosp-desktop/apps/flow11/index.html"
         ]
       },
       {
@@ -1030,7 +1030,7 @@
           "direct"
         ],
         "files": [
-          "ios-desktop/apps/flow11/index.html"
+          "aosp-desktop/apps/flow11/index.html"
         ]
       },
       {
@@ -1048,7 +1048,7 @@
           "direct"
         ],
         "files": [
-          "ios-desktop/apps/books/index.html"
+          "aosp-desktop/apps/books/index.html"
         ]
       },
       {
@@ -1057,7 +1057,7 @@
           "direct"
         ],
         "files": [
-          "ios-desktop/apps/books/index.html"
+          "aosp-desktop/apps/books/index.html"
         ]
       },
       {
@@ -1066,8 +1066,8 @@
           "direct"
         ],
         "files": [
-          "ios-desktop/apps/contacts/index.html",
-          "ios-desktop/apps/phone/index.html"
+          "aosp-desktop/apps/contacts/index.html",
+          "aosp-desktop/apps/phone/index.html"
         ]
       },
       {
@@ -1076,7 +1076,7 @@
           "direct"
         ],
         "files": [
-          "ios-desktop/apps/reminders/index.html"
+          "aosp-desktop/apps/reminders/index.html"
         ]
       },
       {
@@ -1085,7 +1085,7 @@
           "direct"
         ],
         "files": [
-          "ios-desktop/apps/messages/index.html"
+          "aosp-desktop/apps/messages/index.html"
         ]
       },
       {
@@ -1094,7 +1094,7 @@
           "direct"
         ],
         "files": [
-          "ios-desktop/apps/messages/index.html"
+          "aosp-desktop/apps/messages/index.html"
         ]
       },
       {
@@ -1103,7 +1103,7 @@
           "direct"
         ],
         "files": [
-          "ios-desktop/apps/messages/index.html"
+          "aosp-desktop/apps/messages/index.html"
         ]
       },
       {
@@ -1112,7 +1112,7 @@
           "direct"
         ],
         "files": [
-          "ios-desktop/apps/music/index.html"
+          "aosp-desktop/apps/music/index.html"
         ]
       },
       {
@@ -1121,7 +1121,7 @@
           "direct"
         ],
         "files": [
-          "ios-desktop/apps/safari/index.html"
+          "aosp-desktop/apps/safari/index.html"
         ]
       },
       {
@@ -1130,7 +1130,7 @@
           "direct"
         ],
         "files": [
-          "ios-desktop/apps/stocks/index.html"
+          "aosp-desktop/apps/stocks/index.html"
         ]
       },
       {
@@ -1139,7 +1139,7 @@
           "direct"
         ],
         "files": [
-          "ios-desktop/apps/reminders/index.html"
+          "aosp-desktop/apps/reminders/index.html"
         ]
       },
       {
@@ -1148,7 +1148,7 @@
           "direct"
         ],
         "files": [
-          "ios-desktop/apps/weather/index.html"
+          "aosp-desktop/apps/weather/index.html"
         ]
       },
       {
@@ -1157,7 +1157,7 @@
           "direct"
         ],
         "files": [
-          "ios-desktop/apps/weather/index.html"
+          "aosp-desktop/apps/weather/index.html"
         ]
       },
       {
@@ -1166,7 +1166,7 @@
           "direct"
         ],
         "files": [
-          "ios-desktop/js/taskbar-transient.js"
+          "aosp-desktop/js/taskbar-transient.js"
         ]
       },
       {
@@ -1175,7 +1175,7 @@
           "direct"
         ],
         "files": [
-          "ios-desktop/js/volume-dialog.js"
+          "aosp-desktop/js/volume-dialog.js"
         ]
       },
       {
@@ -1184,7 +1184,7 @@
           "direct"
         ],
         "files": [
-          "ios-desktop/js/volume-dialog.js"
+          "aosp-desktop/js/volume-dialog.js"
         ]
       },
       {
@@ -1193,7 +1193,7 @@
           "direct"
         ],
         "files": [
-          "ios-desktop/apps/notes/index.html"
+          "aosp-desktop/apps/notes/index.html"
         ]
       },
       {
@@ -1202,7 +1202,7 @@
           "direct"
         ],
         "files": [
-          "ios-desktop/apps/ocr/app.mjs"
+          "aosp-desktop/apps/ocr/app.mjs"
         ]
       },
       {
@@ -1211,7 +1211,7 @@
           "direct"
         ],
         "files": [
-          "ios-desktop/js/one-handed.js"
+          "aosp-desktop/js/one-handed.js"
         ]
       },
       {
@@ -1220,8 +1220,8 @@
           "direct"
         ],
         "files": [
-          "ios-desktop/apps/camera/index.html",
-          "ios-desktop/js/vfs.js"
+          "aosp-desktop/apps/camera/index.html",
+          "aosp-desktop/js/vfs.js"
         ]
       },
       {
@@ -1230,8 +1230,8 @@
           "direct"
         ],
         "files": [
-          "ios-desktop/js/apps/settings-ripple.js",
-          "ios-desktop/js/charging-ripple.js"
+          "aosp-desktop/js/apps/settings-ripple.js",
+          "aosp-desktop/js/charging-ripple.js"
         ]
       },
       {
@@ -1240,7 +1240,7 @@
           "direct"
         ],
         "files": [
-          "ios-desktop/apps/stt/index.html"
+          "aosp-desktop/apps/stt/index.html"
         ]
       },
       {
@@ -1249,7 +1249,7 @@
           "direct"
         ],
         "files": [
-          "ios-desktop/apps/threes/index.html"
+          "aosp-desktop/apps/threes/index.html"
         ]
       },
       {
@@ -1258,7 +1258,7 @@
           "direct"
         ],
         "files": [
-          "ios-desktop/apps/threes/index.html"
+          "aosp-desktop/apps/threes/index.html"
         ]
       },
       {
@@ -1267,7 +1267,7 @@
           "direct"
         ],
         "files": [
-          "ios-desktop/apps/translate/index.html"
+          "aosp-desktop/apps/translate/index.html"
         ]
       },
       {
@@ -1276,7 +1276,7 @@
           "direct"
         ],
         "files": [
-          "ios-desktop/apps/typing/index.html"
+          "aosp-desktop/apps/typing/index.html"
         ]
       },
       {
@@ -1285,7 +1285,7 @@
           "direct"
         ],
         "files": [
-          "ios-desktop/apps/typing/index.html"
+          "aosp-desktop/apps/typing/index.html"
         ]
       },
       {
@@ -1294,7 +1294,7 @@
           "constant"
         ],
         "files": [
-          "ios-desktop/js/volume-dialog.js"
+          "aosp-desktop/js/volume-dialog.js"
         ]
       },
       {
@@ -1303,7 +1303,7 @@
           "direct"
         ],
         "files": [
-          "ios-desktop/apps/translate/index.html"
+          "aosp-desktop/apps/translate/index.html"
         ]
       },
       {
@@ -1312,7 +1312,7 @@
           "constant"
         ],
         "files": [
-          "ios-desktop/js/video-wallpaper.js"
+          "aosp-desktop/js/video-wallpaper.js"
         ]
       }
     ]

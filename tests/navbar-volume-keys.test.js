@@ -20,9 +20,9 @@ import {
   VOLUME_KEYS_MODES,
   normalizeVolumeKeysMode,
   resolveVolumeKeysVisible,
-} from '../ios-desktop/js/aosp/navbar-volume-keys.js';
+} from '../aosp-desktop/js/aosp/navbar-volume-keys.js';
 
-const R = (p) => join(dirname(fileURLToPath(import.meta.url)), '..', 'ios-desktop', p);
+const R = (p) => join(dirname(fileURLToPath(import.meta.url)), '..', 'aosp-desktop', p);
 const NV = readFileSync(R('js/aosp/navbar-volume-keys.js'), 'utf8');
 const NB = readFileSync(R('js/nav-bar.js'), 'utf8');
 const VD = readFileSync(R('js/volume-dialog.js'), 'utf8');
@@ -46,7 +46,7 @@ describe('v107-A · normalizeVolumeKeysMode 三态归一', () => {
 
   it('A2 三态合法值集合稳定 + 持久化键命名（nav-bar ENABLE/POS 同族）', () => {
     expect(VOLUME_KEYS_MODES).toEqual(['default', 'on', 'off']);
-    expect(VOLUME_KEYS_STORE_KEY).toBe('ios-desktop:navbar-volume-keys');
+    expect(VOLUME_KEYS_STORE_KEY).toBe('aosp-desktop:navbar-volume-keys');
   });
 });
 

@@ -13,18 +13,18 @@ import { seedLocalStorage } from './scenario-helpers.js';
 // 求值顺序守卫：apps-data ← apps/* → quick-settings → lock-screen → procedural-wallpaper → state
 // 构成依赖环，state.js 必须先于 apps-data 完成求值（与 main.js 的导入顺序同策略），
 // 否则 state.js 模块体内 initialApps 尚为 undefined。
-import '../ios-desktop/js/state.js';
-import { initialApps } from '../ios-desktop/js/apps-data.js';
+import '../aosp-desktop/js/state.js';
+import { initialApps } from '../aosp-desktop/js/apps-data.js';
 
 const DATA_VERSION = 'v7_2026_08_16_threes_dice_flow11_parallel';
-const K_PAGES = 'ios-desktop:pages-apps';
-const K_VERSION = 'ios-desktop:data-version';
-const K_REMOVED = 'ios-desktop:removed-apps';
+const K_PAGES = 'aosp-desktop:pages-apps';
+const K_VERSION = 'aosp-desktop:data-version';
+const K_REMOVED = 'aosp-desktop:removed-apps';
 
 /** 重置模块图后重导入 state.js，返回新 state */
 async function freshState() {
   vi.resetModules();
-  const mod = await import('../ios-desktop/js/state.js');
+  const mod = await import('../aosp-desktop/js/state.js');
   return mod.state;
 }
 
@@ -157,7 +157,7 @@ describe('场景：桌面数据持久化', () => {
     moved.slot = state.pagesApps[1].length;
     state.pagesApps[1].push(moved);
     state.pagesApps[0].forEach((a, i) => { a.slot = i; });
-    const mod = await import('../ios-desktop/js/state.js');
+    const mod = await import('../aosp-desktop/js/state.js');
     mod.savePagesApps();
 
     const state2 = await freshState();

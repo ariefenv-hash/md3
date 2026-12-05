@@ -11,7 +11,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const R = (p) => readFileSync(resolve(__dirname, '..', p), 'utf-8');
 
 describe('v7.99 #10 二期 — 一级菜单动态摘要纠偏', () => {
-  const tp = R('ios-desktop/js/apps/settings-two-pane.js');
+  const tp = R('aosp-desktop/js/apps/settings-two-pane.js');
 
   it('网络行摘要 = network_dashboard_summary_mobile 权威串「移动网络、WLAN、热点」（非 Wi-Fi 状态）', () => {
     expect(tp).toContain("label: '网络和互联网', sub: '移动网络、WLAN、热点', idx: 17");
@@ -29,19 +29,19 @@ describe('v7.99 #10 二期 — 一级菜单动态摘要纠偏', () => {
   });
 
   it('页 0 内联脚本按 storage_summary 格式刷新存储摘要（已使用 X% - 还剩 Y）', () => {
-    const s = R('ios-desktop/js/apps/settings.js');
+    const s = R('aosp-desktop/js/apps/settings.js');
     expect(s).toContain("settingsStorageSub");
     expect(s).toMatch(/'已使用 ' \+ Math\.round\(Math\.min\(100, pct\)\) \+ '% - 还剩 '/);
   });
 
   it('settings-battery.js 电池摘要升级为 getDashboardLabel 语义（67% - 正在充电）', () => {
-    const b = R('ios-desktop/js/apps/settings-battery.js');
+    const b = R('aosp-desktop/js/apps/settings-battery.js');
     expect(b).toContain("s.charging ? `${s.level}% - 正在充电` : `${s.level}%`");
   });
 });
 
 describe('v7.99 #10 二期 — 网络和互联网子页（页 17）', () => {
-  const s = R('ios-desktop/js/apps/settings.js');
+  const s = R('aosp-desktop/js/apps/settings.js');
 
   it('清单 = network_provider_internet.xml 权威 10 项按 order 排序', () => {
     const titles = ['互联网', '通话和短信', 'SIM 卡', '飞行模式', '热点和网络共享', '省流模式', 'VPN', '私人 DNS', '自适应连接', '移动网络安全'];
@@ -77,7 +77,7 @@ describe('v7.99 #10 二期 — 网络和互联网子页（页 17）', () => {
 });
 
 describe('v7.99 #10 二期 — quick-settings 单一真源 window 桥', () => {
-  const qs = R('ios-desktop/js/quick-settings.js');
+  const qs = R('aosp-desktop/js/quick-settings.js');
 
   it('桥暴露磁贴 get/sync/tile + 网络面板 + 系统 Toast（设置子页内联脚本专用）', () => {
     expect(qs).toContain('window.__qsTileState = {');
@@ -88,12 +88,12 @@ describe('v7.99 #10 二期 — quick-settings 单一真源 window 桥', () => {
   });
 
   it('aeroplane 磁贴在出厂磁贴清单中真实存在（接线目标非虚构；v11.50 #284 批17 归源 qs-tiles.js）', () => {
-    expect(R('ios-desktop/js/qs-tiles.js')).toMatch(/id:\s*'aeroplane'/);
+    expect(R('aosp-desktop/js/qs-tiles.js')).toMatch(/id:\s*'aeroplane'/);
   });
 });
 
 describe('v7.99 #10 二期 — icons-aosp 增量（network_provider_internet 图标）', () => {
-  const ic = R('ios-desktop/js/icons-aosp.js');
+  const ic = R('aosp-desktop/js/icons-aosp.js');
 
   it('6 枚新键齐备（calls_sms/sim/airplanemode/tether/data_usage/vpn_key）', () => {
     for (const k of ['netCallsSms', 'netSim', 'netAirplane', 'netTether', 'netDataSaver', 'netVpn']) {

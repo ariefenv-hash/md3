@@ -64,8 +64,8 @@ npm start        # 零依赖静态服务器：自动选端口 + 自动开浏览�
 
 1. **必须用 `http://` 访问，不能双击 `index.html`。** 本项目使用原生 ES Module，
    `file://` 协议会被浏览器 CORS 策略直接拦截 → 白屏。见 [FAQ-1](#faq-1双击-indexhtml-打不开--一片白)。
-2. **服务器必须以「仓库根目录」为站点根**（即 `md3/` 这一层，含 `index.html`、`ios-desktop/`）。
-   把 `ios-desktop/` 或它的子目录当根 → 桌面能出来、但点开应用是白板。见 [FAQ-2](#faq-2桌面正常但点开应用全是白底板).
+2. **服务器必须以「仓库根目录」为站点根**（即 `md3/` 这一层，含 `index.html`、`aosp-desktop/`）。
+   把 `aosp-desktop/` 或它的子目录当根 → 桌面能出来、但点开应用是白板。见 [FAQ-2](#faq-2桌面正常但点开应用全是白底板).
 3. **地址栏用 `localhost` 或 `127.0.0.1`。** 用局域网 IP 访问时 PWA / 离线缓存功能受限（浏览器安全策略），桌面本身不受影响。见 [FAQ-7](#faq-7想用手机真机体验).
 
 ---
@@ -93,14 +93,14 @@ npm install
 
 | 想改什么 | 去哪 |
 |---|---|
-| 桌面布局 / 图标 / 页面 | `ios-desktop/js/desktop.js` + `ios-desktop/js/apps/*.js`（52 个应用定义） |
-| 应用窗口 / 弹簧动画 | `ios-desktop/js/app-window.js` + `js/spring.js` + `js/config.js` |
-| 主题色 / 取色引擎 | `ios-desktop/js/theme-engine.js`（MD3 令牌生成） |
-| 多任务（最近任务卡片） | `ios-desktop/js/recent-apps.js` |
-| 手势（上滑 / 横滑切换 / 拖拽） | `ios-desktop/js/gestures.js` + `js/nav-bar.js` |
+| 桌面布局 / 图标 / 页面 | `aosp-desktop/js/desktop.js` + `aosp-desktop/js/apps/*.js`（52 个应用定义） |
+| 应用窗口 / 弹簧动画 | `aosp-desktop/js/app-window.js` + `js/spring.js` + `js/config.js` |
+| 主题色 / 取色引擎 | `aosp-desktop/js/theme-engine.js`（MD3 令牌生成） |
+| 多任务（最近任务卡片） | `aosp-desktop/js/recent-apps.js` |
+| 手势（上滑 / 横滑切换 / 拖拽） | `aosp-desktop/js/gestures.js` + `js/nav-bar.js` |
 | 状态栏 / 锁屏 / 控制中心 | `js/status-bar.js` / `js/lock-screen.js` / `js/quick-settings.js` |
-| 某个 iframe 应用本体 | `ios-desktop/apps/<应用名>/index.html`（41 个，单文件自包含） |
-| 样式令牌 / 主题 CSS | `ios-desktop/css/md3-theme.css`（12 个 CSS 模块） |
+| 某个 iframe 应用本体 | `aosp-desktop/apps/<应用名>/index.html`（41 个，单文件自包含） |
+| 样式令牌 / 主题 CSS | `aosp-desktop/css/md3-theme.css`（12 个 CSS 模块） |
 | 安装包系统（v7.52） | `js/pkg/`（解析/存储/注册） + `js/apps/installer.js` + `js/pkg-sdk.js` + `sw.js` 托管路由 |
 
 ### URL 参数速查
@@ -125,7 +125,7 @@ npm install
 npm run build
 ```
 
-- 产物在 `dist/`：根壳 + `ios-desktop/` 全量拷贝（HTML 压缩）+ 带构建 ID 的 `sw.js` + 预缓存清单；
+- 产物在 `dist/`：根壳 + `aosp-desktop/` 全量拷贝（HTML 压缩）+ 带构建 ID 的 `sw.js` + 预缓存清单；
 - `vite.config.js` 中 `base: './'`（**相对路径**）→ dist 可部署到任意子路径的静态托管（GitHub Pages 项目页、Netlify、Vercel、Nginx 子目录均可），无需改配置。
 
 ### 部署到线上（GitHub Pages）
@@ -194,12 +194,12 @@ push 到 main 分支
 
 - **症状**：桌面、图标、状态栏都正常；一点应用，窗口里是一块白/空的圆角板子（DevTools Network 里 `apps/<应用名>/index.html` 返回 404）。
 - **根因**：**站点根目录不对**。应用是以 iframe 相对路径 `apps/.../index.html` 嵌入的，
-  如果服务器把 `ios-desktop/`（或更深层的目录）当成了站点根，相对路径就会整体漂移到不存在的位置。
-  典型触发方式：VSCode Live Server 时打开的是子文件夹、手动 `cd ios-desktop && python3 -m http.server`。
+  如果服务器把 `aosp-desktop/`（或更深层的目录）当成了站点根，相对路径就会整体漂移到不存在的位置。
+  典型触发方式：VSCode Live Server 时打开的是子文件夹、手动 `cd aosp-desktop && python3 -m http.server`。
 - **解法**：
   1. 停掉当前服务，回到**仓库根目录**（`md3/`，和 `package.json` 同层）重新起服务；
   2. 用仓库自带 `start.sh` / `start.bat` / `npm start` 起服，它们自动锚定正确根目录；
-  3. 验证：浏览器开 `http://localhost:8080/ios-desktop/apps/weather/index.html`，能直接打开天气应用页即根目录正确。
+  3. 验证：浏览器开 `http://localhost:8080/aosp-desktop/apps/weather/index.html`，能直接打开天气应用页即根目录正确。
 
 ### FAQ-3：改了代码，浏览器里还是旧版本
 
@@ -268,7 +268,7 @@ push 到 main 分支
 ## 五、仓库结构
 
 ```
-第1层  index.html              根壳：Splash 启动画面 + iframe 加载 /ios-desktop/index.html
+第1层  index.html              根壳：Splash 启动画面 + iframe 加载 /aosp-desktop/index.html
                                + Service Worker 注册（?swtest=1 强制；自动化环境跳过）
        manifest.webmanifest    PWA 清单（可安装到手机桌面）
        sw.js                   Service Worker（版本构建注入 vX.YZ · cacheFirst · activate 清历史缓存）
@@ -276,9 +276,9 @@ push 到 main 分支
        scripts/serve.mjs       npm start 背后的零依赖静态服务器
        scripts/new-app.mjs     新应用脚手架 CLI
 
-第2层  ios-desktop/index.html  桌面主文档（静态骨架 + 12 个 CSS + ES 入口 js/main.js）
+第2层  aosp-desktop/index.html  桌面主文档（静态骨架 + 12 个 CSS + ES 入口 js/main.js）
 
-第3层  ios-desktop/js/         65 个原生 ES Module（无框架、无打包器；含 pkg/ 安装包子系统）
+第3层  aosp-desktop/js/         65 个原生 ES Module（无框架、无打包器；含 pkg/ 安装包子系统）
        ├── main.js             初始化编排
        ├── app-window.js       应用窗口弹簧物理引擎
        ├── spring.js / config.js  弹簧参数与手势阈值
@@ -288,7 +288,7 @@ push 到 main 分支
        ├── battery-service.js  电量单一真源（实测速率估算剩余/充满时长）
        └── apps/*.js           52 个应用定义（图标 / 名称 / 页面）
 
-第4层  ios-desktop/apps/*/     41 个 iframe 子应用（单文件自包含 HTML+CSS+JS）
+第4层  aosp-desktop/apps/*/     41 个 iframe 子应用（单文件自包含 HTML+CSS+JS）
                                books camera messages music phone photos
                                safari shortcuts translate weather ...
 

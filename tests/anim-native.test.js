@@ -33,24 +33,24 @@ import {
   curOpenParams, curCloseParams,
   createTransitionRunner, getTransitionRunner, isTimedEngineActive,
   TimedValue, Timed2D,
-} from '../ios-desktop/js/animation-presets.js';
+} from '../aosp-desktop/js/animation-presets.js';
 import {
   EMPHASIZED, APP_OPEN_X, EMPHASIZED_PATH, APP_OPEN_X_PATH,
   STANDARD, EMPHASIZED_DECELERATE, EMPHASIZED_ACCELERATE, FAST_OUT_SLOW_IN,
   DECELERATE_1_5, cubicBezier, pathInterpolator,
-} from '../ios-desktop/js/aosp/interpolators.js';
-import { makeSpringParams } from '../ios-desktop/js/spring.js';
+} from '../aosp-desktop/js/aosp/interpolators.js';
+import { makeSpringParams } from '../aosp-desktop/js/spring.js';
 import { bootDesktop, sleep } from './scenario-helpers.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const APP_WINDOW_SRC = readFileSync(join(__dirname, '../ios-desktop/js/app-window.js'), 'utf8');
-const PHYSICS_SRC = readFileSync(join(__dirname, '../ios-desktop/js/app-window-physics.js'), 'utf8'); // #284 批24：startLoop 引擎分派簇迁 physics
-const PARALLEL_SRC = readFileSync(join(__dirname, '../ios-desktop/js/app-window-parallel.js'), 'utf8');
-const SPLIT_SRC = readFileSync(join(__dirname, '../ios-desktop/js/split-screen.js'), 'utf8');
-const INDEX_SRC = readFileSync(join(__dirname, '../ios-desktop/index.html'), 'utf8');
+const APP_WINDOW_SRC = readFileSync(join(__dirname, '../aosp-desktop/js/app-window.js'), 'utf8');
+const PHYSICS_SRC = readFileSync(join(__dirname, '../aosp-desktop/js/app-window-physics.js'), 'utf8'); // #284 批24：startLoop 引擎分派簇迁 physics
+const PARALLEL_SRC = readFileSync(join(__dirname, '../aosp-desktop/js/app-window-parallel.js'), 'utf8');
+const SPLIT_SRC = readFileSync(join(__dirname, '../aosp-desktop/js/split-screen.js'), 'utf8');
+const INDEX_SRC = readFileSync(join(__dirname, '../aosp-desktop/index.html'), 'utf8');
 
-const PRESET_KEY = 'ios-desktop:anim-preset';
-const SPEED_KEY = 'ios-desktop:anim-speed';
+const PRESET_KEY = 'aosp-desktop:anim-preset';
+const SPEED_KEY = 'aosp-desktop:anim-speed';
 
 /** 参考实现：纯二分法解 x(t)=x（与被测 Newton 求解器完全独立） */
 function refSolve(segments, x) {
@@ -465,7 +465,7 @@ describe('v8.63 #75 · 场景：引擎随预设切换 + 倾斜归零/恢复（�
 
   test('native 关闭：250ms 确定性收拢 + 零残留', async () => {
     expect(W.__state.isOpen).toBe(true);
-    const { closeApp } = await import('../ios-desktop/js/app-window.js');
+    const { closeApp } = await import('../aosp-desktop/js/app-window.js');
     closeApp(0, 0, 0);
     await sleep(140); // 250ms 中段采样
     const tf = document.getElementById('appWindow').style.transform || '';

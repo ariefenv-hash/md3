@@ -18,12 +18,12 @@ import { fileURLToPath } from 'node:url';
 import {
   prepareLyricsUI, toggleLyricsPanel, renderLyrics, updateLyricsHighlight,
   initLyricMaker, openLyricMaker, closeLyricMaker,
-} from '../ios-desktop/apps/music/lyric-views.js';
+} from '../aosp-desktop/apps/music/lyric-views.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const MUSIC_SRC = readFileSync(join(ROOT, 'ios-desktop/apps/music/index.html'), 'utf-8');
-const VIEWS_SRC = readFileSync(join(ROOT, 'ios-desktop/apps/music/lyric-views.js'), 'utf-8');
-const CORE_SRC = readFileSync(join(ROOT, 'ios-desktop/apps/music/lyric-core.js'), 'utf-8');
+const MUSIC_SRC = readFileSync(join(ROOT, 'aosp-desktop/apps/music/index.html'), 'utf-8');
+const VIEWS_SRC = readFileSync(join(ROOT, 'aosp-desktop/apps/music/lyric-views.js'), 'utf-8');
+const CORE_SRC = readFileSync(join(ROOT, 'aosp-desktop/apps/music/lyric-core.js'), 'utf-8');
 
 // ---------- 打轴核沙箱挂载（v122-v124 沙箱直驱范式；window.__lyricCore → happy-dom 全局） ----------
 new Function('window', CORE_SRC)(globalThis.window);

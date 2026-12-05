@@ -18,7 +18,7 @@ const ROOT = resolve(__dirname, '..');
 const src = (p) => readFileSync(resolve(ROOT, p), 'utf8');
 
 describe('v8.22 #55① 音乐导入浮层取消路径（music.js）', () => {
-  const music = src('ios-desktop/js/apps/music.js');
+  const music = src('aosp-desktop/js/apps/music.js');
 
   // —— oncancel 内联（文件选择器「取消」不派发 change，旧实现永久滞留） ——
   it('file input 增补 oncancel 内联取消路径', () => {
@@ -75,8 +75,8 @@ describe('v8.22 #55① 音乐导入浮层取消路径（music.js）', () => {
 });
 
 describe('v8.22 #55② musicFileInput2 死按钮（audit-E 移除留痕）', () => {
-  const music = src('ios-desktop/js/apps/music.js');
-  const dir = src('ios-desktop/js/apps-data.js');
+  const music = src('aosp-desktop/js/apps/music.js');
+  const dir = src('aosp-desktop/js/apps-data.js');
 
   it('全工程无 musicFileInput2 元素残留，audit-E 注释留痕在位', () => {
     // 负断言限定元素标记形态（头注释讲史提及 musicFileInput2 不算残留）
@@ -92,7 +92,7 @@ describe('v8.22 #55② musicFileInput2 死按钮（audit-E 移除留痕）', () 
 });
 
 describe('v8.22 #55③ brand-logo 角标溢出（apps/music/index.html）', () => {
-  const html = src('ios-desktop/apps/music/index.html');
+  const html = src('aosp-desktop/apps/music/index.html');
 
   it('::after 角标收进容器内（2px 内缩 + 6px 尺寸）', () => {
     const iAfter = html.indexOf('.brand-logo::after {');
@@ -119,8 +119,8 @@ describe('v8.22 #55③ brand-logo 角标溢出（apps/music/index.html）', () =
 });
 
 describe('v8.22 #55④ 版本文案升 A17', () => {
-  const indexHtml = src('ios-desktop/index.html');
-  const noti = src('ios-desktop/js/notifications.js');
+  const indexHtml = src('aosp-desktop/index.html');
+  const noti = src('aosp-desktop/js/notifications.js');
 
   it('页面 title 改 md3/A17 口径，旧「安卓16极客」退役', () => {
     expect(indexHtml).toMatch(/<title>md3 — Android 17 \/ Pixel 10 物理体验<\/title>/);
@@ -144,7 +144,7 @@ describe('v8.22 #55④ 版本文案升 A17', () => {
 
 describe('v8.22 回归兼容（未动区域守护）', () => {
   it('iframe 内置导入链未受影响（audioFileInput + 立即挑选文件 + addExternalTrack）', () => {
-    const html = src('ios-desktop/apps/music/index.html');
+    const html = src('aosp-desktop/apps/music/index.html');
     expect(html).toContain("id=\"audioFileInput\"");
     expect(html).toContain("document.getElementById('audioFileInput').click()");
     expect(html).toMatch(/addExternalTrack\(url, name\)/);
@@ -152,7 +152,7 @@ describe('v8.22 回归兼容（未动区域守护）', () => {
   });
 
   it('music.js 导入投递链保持 postMessage import-music 协议', () => {
-    const music = src('ios-desktop/js/apps/music.js');
+    const music = src('aosp-desktop/js/apps/music.js');
     expect(music).toMatch(/type:\s*'import-music'/);
     expect(music).toMatch(/URL\.createObjectURL\(files\[i\]\)/);
     expect(music).toMatch(/iframe\.contentWindow\.postMessage/);

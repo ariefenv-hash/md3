@@ -5,7 +5,7 @@
   "exemptRule": "存量豁免只出不进（缩行不退出，防乒乓）；非豁免超阈 = K-违规（audit hardFailures 增量拦截已接线——#284 批 1 v11.05，不入 ITEM_KEYS 九项制、不动 A–I 锚与 v294 J6 负向锚；三字段 exceeds3000/exempt/status 唯一判据输入）",
   "files": [
     {
-      "path": "ios-desktop/js/apps/settings.js",
+      "path": "aosp-desktop/js/apps/settings.js",
       "kind": "js",
       "lines": 4137,
       "threshold": 3000,
@@ -34,7 +34,7 @@
       }
     },
     {
-      "path": "ios-desktop/apps/music/index.html",
+      "path": "aosp-desktop/apps/music/index.html",
       "kind": "html",
       "lines": 2414,
       "threshold": 3000,
@@ -187,7 +187,7 @@
       }
     },
     {
-      "path": "ios-desktop/css/pull-panels.css",
+      "path": "aosp-desktop/css/pull-panels.css",
       "kind": "css",
       "lines": 2629,
       "threshold": 3000,
@@ -282,7 +282,7 @@
       }
     },
     {
-      "path": "ios-desktop/js/app-window.js",
+      "path": "aosp-desktop/js/app-window.js",
       "kind": "js",
       "lines": 2265,
       "threshold": 3000,
@@ -461,7 +461,7 @@
       }
     },
     {
-      "path": "ios-desktop/js/quick-settings.js",
+      "path": "aosp-desktop/js/quick-settings.js",
       "kind": "js",
       "lines": 1466,
       "threshold": 3000,
@@ -597,7 +597,7 @@
       }
     },
     {
-      "path": "ios-desktop/js/recent-apps.js",
+      "path": "aosp-desktop/js/recent-apps.js",
       "kind": "js",
       "lines": 2062,
       "threshold": 3000,

@@ -17,7 +17,7 @@ import {
   BURN_IN_PREVENTION_OFFSET_Y_CLOCK_DP, DEFAULT_BURN_IN_PREVENTION_OFFSET_DP,
   KeyguardSection, KEYGUARD_SECTIONS, defaultWebSections,
   applyDefaultBlueprintConstraints,
-} from '../ios-desktop/js/aosp/keyguard-blueprint.js';
+} from '../aosp-desktop/js/aosp/keyguard-blueprint.js';
 
 const ROOT = process.cwd();
 const read = (p) => readFileSync(join(ROOT, p), 'utf-8');
@@ -143,8 +143,8 @@ describe('v11.60 · D 约束落位（ConstraintSet.apply → CSS 变量）', () 
 });
 
 describe('v11.60 · E lock-screen 接线锚（区段化 DOM + 蓝图消费）', () => {
-  const JS = () => read('ios-desktop/js/lock-screen.js');
-  const CSS = () => read('ios-desktop/css/lock-screen.css');
+  const JS = () => read('aosp-desktop/js/lock-screen.js');
+  const CSS = () => read('aosp-desktop/css/lock-screen.css');
 
   it('蓝图模块 import 在场 + ensureLockDOM 调用 applyDefaultBlueprintConstraints', () => {
     expect(JS()).toContain("from './aosp/keyguard-blueprint.js'");
@@ -181,7 +181,7 @@ describe('v11.60 · E lock-screen 接线锚（区段化 DOM + 蓝图消费）', 
     expect(css).toContain('margin-top: var(--kg-clock-top-margin)');
     expect(css).toContain('bottom: var(--kg-affordance-vertical-offset)');
   });
-  it('iOS 时代悬空结构退役（lock-top-area/lock-badge/lock-bottom-area 零残留）', () => {
+  it('AOSP 时代悬空结构退役（lock-top-area/lock-badge/lock-bottom-area 零残留）', () => {
     const js = JS();
     expect(js).not.toContain('lock-top-area');
     expect(js).not.toContain('lock-badge');

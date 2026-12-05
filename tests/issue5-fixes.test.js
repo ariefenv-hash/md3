@@ -15,7 +15,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => readFileSync(join(root, p), 'utf-8');
 
 describe('issue #5 → ① dice 骰面墨色与底部让位', () => {
-  const src = read('ios-desktop/apps/dice/index.html');
+  const src = read('aosp-desktop/apps/dice/index.html');
 
   it('--die-ink 不再引用恒为 #ffffff 的 --md-on-primary', () => {
     expect(src).toContain('--die-ink: hsl(var(--md-h) 60% 16%)');
@@ -33,7 +33,7 @@ describe('issue #5 → ① dice 骰面墨色与底部让位', () => {
 });
 
 describe('issue #5 → ② flow11 视口自适应（道具栏不再被截断）', () => {
-  const src = read('ios-desktop/apps/flow11/index.html');
+  const src = read('aosp-desktop/apps/flow11/index.html');
 
   it('body 定高 100dvh 且底部预留 66px 导航胶囊让位', () => {
     expect(src).toMatch(/height: 100dvh;/);
@@ -60,7 +60,7 @@ describe('issue #5 → ③ sw.js 版本常量语义化 + 设置页锚定提取',
   });
 
   it('设置页版本行锚定 const VERSION 常量提取，不再取全文首个 geek-v 字样', () => {
-    const s = read('ios-desktop/js/apps/settings.js');
+    const s = read('aosp-desktop/js/apps/settings.js');
     expect(s).toContain("t.match(/const VERSION = '([^']+)'/)");
     expect(s).not.toContain("match(/geek-v");
     // 锚定后对注释干扰免疫：模拟 sw.js 首部出现历史字样，提取结果仍为常量值
@@ -70,7 +70,7 @@ describe('issue #5 → ③ sw.js 版本常量语义化 + 设置页锚定提取',
 });
 
 describe('issue #5 → ④ quick-settings 图标官方化', () => {
-  const src = read('ios-desktop/js/icons.js');
+  const src = read('aosp-desktop/js/icons.js');
   const wifi = src.match(/wifi: `(.*?)`/)[1];
   const rotate = src.match(/autorotate: `(.*?)`/)[1];
 
@@ -95,7 +95,7 @@ describe('issue #5 → ④ quick-settings 图标官方化', () => {
 });
 
 describe('issue #5 → ⑤ translate 备用源超时兜底', () => {
-  const src = read('ios-desktop/apps/translate/index.html');
+  const src = read('aosp-desktop/apps/translate/index.html');
 
   it('MyMemory 备用 fetch 挂 8s AbortController，超时必进失败分支', () => {
     expect(src).toContain('fallbackController.abort()');
@@ -105,7 +105,7 @@ describe('issue #5 → ⑤ translate 备用源超时兜底', () => {
 });
 
 describe('issue #5 → ⑥ files 幽灵快照自愈（v7.51 重制后结构性消除）', () => {
-  const src = read('ios-desktop/js/apps/files.js');
+  const src = read('aosp-desktop/js/apps/files.js');
 
   // v7.51 issue#7 重制：目录下钻从「ghost 快照覆盖」改为 fj-sub 子页滑入/滑出
   // （单一活动层，无克隆快照）—— 幽灵快照滞留问题的成因整体不复存在

@@ -20,7 +20,7 @@
 
 机器扫描（`docs/audits/test-prefix-inventory.json` 内置生成逻辑）证据源四类，逐文件留证：
 
-1. **内容实引**——`import … from '../ios-desktop/…'` / `readFileSync(join(here, '…'))` / 根相对路径字符串，经扩展名（.js→.mjs/.json）与 `ios-desktop/` 前缀变体回退后命中现存资产 → evergreen(high)；
+1. **内容实引**——`import … from '../aosp-desktop/…'` / `readFileSync(join(here, '…'))` / 根相对路径字符串，经扩展名（.js→.mjs/.json）与 `aosp-desktop/` 前缀变体回退后命中现存资产 → evergreen(high)；
 2. **`window.__*Core` 全局核名引用**——核在即行为锚 → evergreen(high)；
 3. **名称快照信号 token**（词边界精确匹配，非子串——v833 `accounts` 误命中 `counts` 教训在案）：version/readme/counts/matrix/baseline/precache/manifest/globals/keymap/registry/zero-touch/refonly/dist-parity 等 → snapshot(medium)，**一律列人工复核位**；
 4. **零实引 DOM fixture/注入式测试** → review(low) 人工复核位，机器不判快照不判退役。
@@ -68,7 +68,7 @@
 ## §7 诚实边界
 
 - 机器推定 ≠ 终审：301 家 evergreen 中证据强度为「内容实引现存资产」，个别文件可能兼有快照断言（如对计数基线的附带断言），改名批动工前须逐文件终审并按 §4 登记；
-- 26 个文件存在**部分失效路径引用**（`missing` 字段留证：如 `aosp/battery-health.js` 裸路径未带 `ios-desktop/` 前缀的旧式拼接），不影响档位判定（同文件另有实引命中），但改名批动工时应顺手修正这些旧式引用；
+- 26 个文件存在**部分失效路径引用**（`missing` 字段留证：如 `aosp/battery-health.js` 裸路径未带 `aosp-desktop/` 前缀的旧式拼接），不影响档位判定（同文件另有实引命中），但改名批动工时应顺手修正这些旧式引用；
 - 本清单为 b9aec4b 树时点快照，后续批次落库后随树再生，不作为跨版本长期有效账。
 
 关联：#291（主卡）· #149（注释纪律方法论同源）· #223（目录名 vNNN 语义歧义联动，本文不裁决目录重编号）· #18 §5/§9
@@ -98,18 +98,18 @@
 
 | 测试文件 | missing 实引 | 分诊 | 语义判定（真身/落点） |
 |---|---|---|---|
-| appnotif | aosp/notification-channel.js | 断言位 | L18 import 实引+L68 源码锚；真身 `ios-desktop/js/aosp/…` 存活（前缀误差） |
+| appnotif | aosp/notification-channel.js | 断言位 | L18 import 实引+L68 源码锚；真身 `aosp-desktop/js/aosp/…` 存活（前缀误差） |
 | appnotif | apps-data | 守卫位 | L79 `not.toContain` 防循环负向锚（L77 it 标题伴生）——设计资产 |
-| apps-subpage | recent-apps.js | 断言位 | L165 源码锚（L9 评论伴生）；真身 `ios-desktop/js/…` 存活 |
+| apps-subpage | recent-apps.js | 断言位 | L165 源码锚（L9 评论伴生）；真身 `aosp-desktop/js/…` 存活 |
 | appstore-market | demo/hello-world.md | 断言位 | L138 existsSync 正向守卫+L151 断言；真身 `hello-world.**mdapp**`（token 截断 .mdapp→.md） |
 | archive | apps/archive/jszip.min.js | 守卫位 | L91 existsSync **false**——vendor 复用防重复锚；真身 `_shared/vendor/…` 存活 |
 | battery-health | aosp/battery-health.js | 断言位 | L25 import+L189/L200 源码锚；真身存活 |
 | catalog-dist | pkg/pkg-catalog.js | 断言位 | L23 import+L37 真身读取+L69 锚；真身存活 |
 | cdn-health | pkg/cdn-health.js | 断言位 | L32 import+L173 锚（L217 标题伴生）；真身存活 |
 | chess-grid-a11y | _shared/chess-a11y-core.js | 守卫位 | L55 existsSync **false**——M6 退役不复活锚；真退役事实钉扎 |
-| code-editor | _shared/vendor/codemirror-bundle.mjs | 断言位 | L219 真身读取+L227 锚；真身 `ios-desktop/apps/_shared/…`（探针缺 apps 前缀） |
+| code-editor | _shared/vendor/codemirror-bundle.mjs | 断言位 | L219 真身读取+L227 锚；真身 `aosp-desktop/apps/_shared/…`（探针缺 apps 前缀） |
 | error-hub | apps/music-player/index.html | 断言位 | L47 `appFromSrc` 纯函数字符串输入——单测字面量，非文件存在性断言 |
-| error-hub | ios-desktop/sw.js | 断言位 | L270 `fetch('../sw.js')` 路径锚；真身 sw.js 在仓库根（#260 双态解析实证） |
+| error-hub | aosp-desktop/sw.js | 断言位 | L270 `fetch('../sw.js')` 路径锚；真身 sw.js 在仓库根（#260 双态解析实证） |
 | fixes-batch-750 | battery-service.js | 断言位 | L242 源码锚；真身存活 |
 | fixes-batch-751 | icons-aosp.js | 断言位 | L69 源码锚；真身存活 |
 | import-graph | clock-app/alarm/index.js/.mjs | 断言位 | L98-99 `resolveImportCandidates` 期望数组——解析器单测字面量 |
@@ -126,7 +126,7 @@
 | settings-expressive-plates | icons-aosp.js | 断言位 | L120 源码锚；真身存活 |
 | two-pane-back-stack | paged-view/page-stack/app-window | 断言位 | L156/237/238 锚+L106/136/269 真身读取；三真身全存活 |
 | v286-matrix | docs/test-coverage-matrix.md/.js | 评论位 | L6/L40 标题文字 token（.md/.json 截断为 md/.js）；真身 .md/.json 双存活+L25-26 真身读取 |
-| v316-zerotouch | icons.js | 断言位 | L36 源码锚；真身 `ios-desktop/js/icons.js` 存活 |
+| v316-zerotouch | icons.js | 断言位 | L36 源码锚；真身 `aosp-desktop/js/icons.js` 存活 |
 | wellbeing-focus | aosp/wellbeing-focus.js | 断言位 | L31 import+L207 锚（L1/4 评论伴生）；真身存活 |
 
 - **裁决（§7 第二条改判）**：§7 原记「26 家部分失效路径引用，改名批应顺手修正旧式引用」——本批逐笔实证**改判为不修正**：所谓 missing 引用全部是①活断言源码锚字符串（修正=破坏断言，违反 §1 底线）②负向守卫（断言「不存在」正是测试目标，修正=拆除守卫）③单测字面量/VFS 虚拟路径（非文件存在性语义）。清单 `missing` 字段语义升格为「探针未解析 token 留证」，非缺陷指标，后续批不再据此施工。

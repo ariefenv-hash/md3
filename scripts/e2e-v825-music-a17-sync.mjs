@@ -21,7 +21,7 @@ import { fileURLToPath } from 'node:url';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(root, 'docs/v825');
 mkdirSync(OUT, { recursive: true });
-const BASE = 'http://127.0.0.1:8081/ios-desktop/index.html';
+const BASE = 'http://127.0.0.1:8081/aosp-desktop/index.html';
 const EXE = '/home/z/.cache/ms-playwright/chromium-1200/chrome-linux64/chrome';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -36,7 +36,7 @@ const wavB64 = readFileSync(WAV).toString('base64');
 let serverProc = null;
 async function ensureServer() {
   try {
-    const r = await fetch('http://127.0.0.1:8081/ios-desktop/index.html', { method: 'HEAD' });
+    const r = await fetch('http://127.0.0.1:8081/aosp-desktop/index.html', { method: 'HEAD' });
     if (r.ok) return;
   } catch (e) { /* 未起 */ }
   serverProc = spawn('python3', ['-m', 'http.server', '8081',
@@ -44,7 +44,7 @@ async function ensureServer() {
   for (let i = 0; i < 40; i++) {
     await sleep(250);
     try {
-      const r = await fetch('http://127.0.0.1:8081/ios-desktop/index.html', { method: 'HEAD' });
+      const r = await fetch('http://127.0.0.1:8081/aosp-desktop/index.html', { method: 'HEAD' });
       if (r.ok) return;
     } catch (e) {}
   }

@@ -60,7 +60,7 @@ const gesture = (type, x, y, extra) => W.__handleIframeGesture(type, x, y, extra
 
 beforeAll(async () => {
   // Dock 播种：camera 固定在 Dock（模块级 loadDockItems 在 import 时读取）
-  localStorage.setItem('ios-desktop:dock-items', JSON.stringify(['camera', 'safari']));
+  localStorage.setItem('aosp-desktop:dock-items', JSON.stringify(['camera', 'safari']));
   W = await bootDesktop();
   W.__lockTest.instantUnlock();
 });
@@ -179,21 +179,21 @@ describe('v7.55 场景：同名图标重合（Dock × 桌面）的打开/关闭�
 
 describe('v7.55 源码锚定', () => {
   test('dock.js：renderDock 重建接力块在场', () => {
-    const src = R('ios-desktop/js/dock.js');
+    const src = R('aosp-desktop/js/dock.js');
     expect(src).toContain('v7.55：重建前接力「开窗来源图标」引用');
     expect(src).toContain('itemsEl.contains(state.currentIconEl)');
     expect(src).toContain('state.currentIconEl = freshBtn;');
   });
 
   test('app-window.js：归巢 2.5 步 Dock 重解析 + 开窗原位回退在场', () => {
-    const src = R('ios-desktop/js/app-window.js');
+    const src = R('aosp-desktop/js/app-window.js');
     expect(src).toContain("classList.contains('dock-app-icon')");
     expect(src).toContain('.dock-bar .dock-app-icon[data-id');
     expect(src).toContain('return { cx: state.iconCX, cy: state.iconCY, w: state.iconW, h: state.iconH, el: null };');
   });
 
   test('utils.js：getIconRect 识别 .dock-icon-box', () => {
-    expect(R('ios-desktop/js/utils.js')).toContain("el.querySelector('.dock-icon-box')");
+    expect(R('aosp-desktop/js/utils.js')).toContain("el.querySelector('.dock-icon-box')");
   });
 
   test('sw.js VERSION 为 __SW_VERSION__ 占位', () => {

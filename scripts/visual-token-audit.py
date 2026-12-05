@@ -9,7 +9,7 @@
 import os, re, json, subprocess, sys
 
 REPO = '/home/z/my-project/md3-repo'
-APPS = os.path.join(REPO, 'ios-desktop', 'apps')
+APPS = os.path.join(REPO, 'aosp-desktop', 'apps')
 
 SKIP_DIRS = {'vendor'}
 SKIP_FILE = re.compile(r'\.min\.')
@@ -56,7 +56,7 @@ FORM_RE = re.compile(r'mdslider|pressRipple|squeeze-row|idle-slider|wave', re.I)
 def first_commit_date(app):
     try:
         r = subprocess.run(
-            ['git', 'log', '--reverse', '--format=%as', '-1', '--', f'ios-desktop/apps/{app}'],
+            ['git', 'log', '--reverse', '--format=%as', '-1', '--', f'aosp-desktop/apps/{app}'],
             cwd=REPO, capture_output=True, text=True, timeout=20)
         return r.stdout.strip().split('\n')[0] if r.stdout.strip() else '?'
     except Exception:

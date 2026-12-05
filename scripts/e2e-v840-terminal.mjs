@@ -9,7 +9,7 @@
 //
 // 驱动：真实导航（nolock → terminal 图标，第 2 页直击同 v836/v839 先例）；
 //       命令注入 = iframe input 赋值 + 合成 Enter keydown（中文参数免 IME 依赖）；
-//       ⚠ e2e 首跑教训沿袭：http.server 必须从仓库根起（BASE 含 /ios-desktop/ 前缀）。
+//       ⚠ e2e 首跑教训沿袭：http.server 必须从仓库根起（BASE 含 /aosp-desktop/ 前缀）。
 
 import { chromium } from 'playwright';
 import { mkdirSync } from 'node:fs';
@@ -19,7 +19,7 @@ import { fileURLToPath } from 'node:url';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(root, 'docs/v840');
 mkdirSync(OUT, { recursive: true });
-const BASE = 'http://127.0.0.1:8081/ios-desktop/index.html';
+const BASE = 'http://127.0.0.1:8081/aosp-desktop/index.html';
 const EXE = '/home/z/.cache/ms-playwright/chromium-1200/chrome-linux64/chrome';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 

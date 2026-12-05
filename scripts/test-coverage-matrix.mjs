@@ -2,13 +2,13 @@
 // test-coverage-matrix.mjs — #286 core 提取范式覆盖矩阵生成器
 //
 // 职责（#286 处置建议 ①②③ 的量化基座）：
-//   ① 解析 ios-desktop/js/apps-data.js import 行 → 应用清单（定义数 / 用途尾注随行）；
+//   ① 解析 aosp-desktop/js/apps-data.js import 行 → 应用清单（定义数 / 用途尾注随行）；
 //   ② 逐定义文件提取 id / name / iframe 目录（iframeAppContent('apps/<dir>/index.html')），
 //      无 iframe 目录的应用如实标 native（不硬归 41 家）；
-//   ③ core 出口全集：ios-desktop/js/** 与 ios-desktop/apps/**（js+html 内联）中
+//   ③ core 出口全集：aosp-desktop/js/** 与 aosp-desktop/apps/**（js+html 内联）中
 //      window.__xxxCore 范式出口（#278 全量出口注册表为另一车道，本工具只取 *Core 范式）；
 //   ④ 应用域归属（数据驱动，零硬编码变体表）：core 宿主文件 ∈ 应用域文件集
-//      （js/apps/<file>.js + ios-desktop/apps/<dir>/**）或 core 名在该域文件中被引用 → 归属；
+//      （js/apps/<file>.js + aosp-desktop/apps/<dir>/**）或 core 名在该域文件中被引用 → 归属；
 //      多应用引用如实多列；零应用引用归「共享层」——绝不硬造归属；
 //   ⑤ tests 消费三层映射：core 名被 tests/*.test.js 提及（vitest 沙箱提取范式）/
 //      apps/<dir>/ 路径引用（audit H 项同口径）/ app id 引用；
@@ -30,7 +30,7 @@ import { readFileSync, writeFileSync, readdirSync, statSync, existsSync } from '
 import { join, relative, extname } from 'node:path';
 
 const ROOT = join(new URL('..', import.meta.url).pathname);
-const SRC = join(ROOT, 'ios-desktop');
+const SRC = join(ROOT, 'aosp-desktop');
 const DOCS = join(ROOT, 'docs');
 
 // ---------- ① 应用清单（apps-data.js import 行） ----------

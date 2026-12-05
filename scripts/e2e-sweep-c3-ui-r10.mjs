@@ -4,7 +4,7 @@
 // W 组·widget 卡多规格排版一致性 + 多页切页一致性（R9 归档入口③：390 档按页重建 vs 600+ 恒可见）
 // K 组·全程零 pageerror
 // 纪律：外域 route.abort；可控超时；hooks.armed/__state.isOpen 前置防空壳假阳性；
-//       服务根=ios-desktop/（import('/js/...') 与页面 URL 两层路径一致——R9 教训④）
+//       服务根=aosp-desktop/（import('/js/...') 与页面 URL 两层路径一致——R9 教训④）
 import { chromium } from 'playwright';
 
 const CHROME = '/home/z/.cache/ms-playwright/chromium-1200/chrome-linux64/chrome';

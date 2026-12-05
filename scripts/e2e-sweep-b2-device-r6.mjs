@@ -34,7 +34,7 @@ const ok = (cond, name, extra = '') => {
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 const browser = await chromium.launch({ headless: true, executablePath: CHROME, args: ['--no-sandbox'] });
-const URL = `http://127.0.0.1:${PORT}/ios-desktop/index.html?nolock=1`;
+const URL = `http://127.0.0.1:${PORT}/aosp-desktop/index.html?nolock=1`;
 
 // 采集器：桌面结构 + 互斥态 + 任务栏几何 + 溢出 + 窗口几何
 const COLLECT = () => {

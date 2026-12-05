@@ -20,7 +20,7 @@
 //   H docs-index 联动：docs/index.md 已收录 keymap.md 与 keymap-inventory.json（check:docs-index 生成面）。
 //
 // 车道边界：本文件只锚 #305 交付面（生成器 + 两生成件 + package.json check:keymap 闸 +
-// README 挂链）；不改 ios-desktop/js 产品源码（零产品变更车道声明，认领帖 6730618946 在案）。
+// README 挂链）；不改 aosp-desktop/js 产品源码（零产品变更车道声明，认领帖 6730618946 在案）。
 
 import { describe, it, expect } from 'vitest';
 import { readFileSync, writeFileSync, existsSync, copyFileSync, unlinkSync } from 'node:fs';
@@ -84,9 +84,9 @@ describe('v305 · C 组合键契约（与源码交叉核对）', () => {
     expect(w.holdMsSrc).toBe('POWER_LONG_PRESS_MS');
     expect(w.keys).toEqual(['power']);
     // 源码字面交叉：接线行真在 quick-settings.js，常量真值 500 在 key-dispatcher.js 导出
-    const qs = readFileSync(join(ROOT, 'ios-desktop', w.wiring.split(':')[0].replace(/^js\//, 'js/')), 'utf8');
+    const qs = readFileSync(join(ROOT, 'aosp-desktop', w.wiring.split(':')[0].replace(/^js\//, 'js/')), 'utf8');
     expect(qs).toContain("chords: [{ id: 'power_long_press', keys: ['power'], holdMs: POWER_LONG_PRESS_MS }]");
-    const kd = readFileSync(join(ROOT, 'ios-desktop/js/aosp/key-dispatcher.js'), 'utf8');
+    const kd = readFileSync(join(ROOT, 'aosp-desktop/js/aosp/key-dispatcher.js'), 'utf8');
     expect(kd).toContain('export const POWER_LONG_PRESS_MS = 500');
     expect(w.sinks.join()).toContain('openPowerDialog');
   });
@@ -97,7 +97,7 @@ describe('v305 · C 组合键契约（与源码交叉核对）', () => {
     expect(w.holdMs).toBe(3000);
     expect(w.holdMsSrc).toBe('ACCESSIBILITY_CHORD_HOLD_MS');
     expect(w.keys).toEqual(['volume-up', 'volume-down']);
-    const kd = readFileSync(join(ROOT, 'ios-desktop/js/aosp/key-dispatcher.js'), 'utf8');
+    const kd = readFileSync(join(ROOT, 'aosp-desktop/js/aosp/key-dispatcher.js'), 'utf8');
     expect(kd).toContain('export const ACCESSIBILITY_CHORD_HOLD_MS = 3000');
   });
 
@@ -116,7 +116,7 @@ describe('v305 · D 注册表与比较点实存', () => {
     expect(rows.length).toBeGreaterThanOrEqual(30);
     for (const b of rows) {
       const [rel, ln] = [b.site.split(':')[0], Number(b.site.split(':')[1])];
-      const line = readFileSync(join(ROOT, 'ios-desktop', rel), 'utf8').split('\n')[ln - 1];
+      const line = readFileSync(join(ROOT, 'aosp-desktop', rel), 'utf8').split('\n')[ln - 1];
       expect(line, b.site).toContain("addEventListener('keydown'");
       expect(['document', 'window', 'element']).toContain(b.target);
       expect(typeof b.capture).toBe('boolean');
@@ -128,7 +128,7 @@ describe('v305 · D 注册表与比较点实存', () => {
     expect(rows.length).toBeGreaterThanOrEqual(55);
     for (const c of rows) {
       const [rel, ln] = [c.site.split(':')[0], Number(c.site.split(':')[1])];
-      const line = readFileSync(join(ROOT, 'ios-desktop', rel), 'utf8').split('\n')[ln - 1];
+      const line = readFileSync(join(ROOT, 'aosp-desktop', rel), 'utf8').split('\n')[ln - 1];
       expect(line, c.site).toMatch(/\.key\s*(===|!==)\s*['"]/);
       expect(['===', '!==']).toContain(c.op);
       expect(typeof c.key).toBe('string');
@@ -168,7 +168,7 @@ describe('v305 · E 裁决面（源码实证复核）', () => {
     expect(v.lockScreenKeydownSites).toBe(0);
     expect(v.unlockGestureAnchor).toMatch(/^js\/lock-screen\.js:\d+$/);
     // fs 复核：lock-screen.js 无 keydown 注册 + === 消费面零 d/D
-    const ls = readFileSync(join(ROOT, 'ios-desktop/js/lock-screen.js'), 'utf8');
+    const ls = readFileSync(join(ROOT, 'aosp-desktop/js/lock-screen.js'), 'utf8');
     expect(ls).not.toContain("addEventListener('keydown'");
     const consume = inv().comparisons.filter((r) => r.op === '===').map((r) => r.key);
     expect(consume).not.toContain('d');
@@ -180,7 +180,7 @@ describe('v305 · E 裁决面（源码实证复核）', () => {
     expect(v.verdict).toContain('成立');
     expect(v.bound).toBe(false);
     expect(v.aodAnyKeyActivityAnchor).toBe('js/aod-ui.js:132');
-    const aod = readFileSync(join(ROOT, 'ios-desktop/js/aod-ui.js'), 'utf8').split('\n');
+    const aod = readFileSync(join(ROOT, 'aosp-desktop/js/aod-ui.js'), 'utf8').split('\n');
     expect(aod[131]).toContain("addEventListener('keydown'");
     const consume = inv().comparisons.filter((r) => r.op === '===').map((r) => r.key);
     expect(consume).not.toContain('a');
@@ -203,7 +203,7 @@ describe('v305 · G 阴性钩子（MD3_KEYMAP_PATH，仅测试用）', () => {
   const jsonBefore = readFileSync(JSON_PATH, 'utf8');
 
   it('G1 注册行删除 → --check 红（exit≠0）且盘上生成件零污染', () => {
-    const src = readFileSync(join(ROOT, 'ios-desktop/js/taskbar.js'), 'utf8');
+    const src = readFileSync(join(ROOT, 'aosp-desktop/js/taskbar.js'), 'utf8');
     const mutated = src.replace("if (e.key === 'Escape') closeOverflowPanel();", '// v305 阴性钩子：Escape 注册行删除');
     expect(mutated).not.toBe(src);
     writeFileSync(TMP, mutated);
@@ -224,7 +224,7 @@ describe('v305 · G 阴性钩子（MD3_KEYMAP_PATH，仅测试用）', () => {
   });
 
   it('G2 外来键面（q）注入 → --check 红（exit≠0）且盘上生成件零污染', () => {
-    const src = readFileSync(join(ROOT, 'ios-desktop/js/taskbar.js'), 'utf8');
+    const src = readFileSync(join(ROOT, 'aosp-desktop/js/taskbar.js'), 'utf8');
     const mutated = src.replace(
       "if (e.key === 'Escape') closeOverflowPanel();",
       "if (e.key === 'q') closeOverflowPanel(); // v305 阴性钩子：外来键面",

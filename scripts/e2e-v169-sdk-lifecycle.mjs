@@ -16,7 +16,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const PORT = 8997;
-const BASE = `http://127.0.0.1:${PORT}/ios-desktop/index.html?nolock=1`;
+const BASE = `http://127.0.0.1:${PORT}/aosp-desktop/index.html?nolock=1`;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const results = [];
@@ -42,7 +42,7 @@ const openApp = async (id) => {
 /** 销毁应用实例（真链：page-stack.destroyAppInstance，recents 卡片关闭同款） */
 const destroyApp = async (id) => {
   await page.evaluate(async (appId) => {
-    const m = await import('/ios-desktop/js/page-stack.js');
+    const m = await import('/aosp-desktop/js/page-stack.js');
     m.destroyAppInstance(appId);
   }, id);
   await sleep(800); // APP_CLOSE_GRACE_MS 220ms + 摘除 + 动画余量

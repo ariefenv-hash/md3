@@ -17,11 +17,11 @@ import {
   resolveVolumeKeyTargetStream,
   targetStreamIconState,
   clampStreamVolume,
-} from '../ios-desktop/js/aosp/volume-target-stream.js';
-import { mediaService } from '../ios-desktop/js/media-service.js';
-import { ICONS } from '../ios-desktop/js/icons.js';
+} from '../aosp-desktop/js/aosp/volume-target-stream.js';
+import { mediaService } from '../aosp-desktop/js/media-service.js';
+import { ICONS } from '../aosp-desktop/js/icons.js';
 
-const R = (p) => join(dirname(fileURLToPath(import.meta.url)), '..', 'ios-desktop', p);
+const R = (p) => join(dirname(fileURLToPath(import.meta.url)), '..', 'aosp-desktop', p);
 const VT = readFileSync(R('js/aosp/volume-target-stream.js'), 'utf8');
 const VD = readFileSync(R('js/volume-dialog.js'), 'utf8');
 /** 剥注释扫描（R77 同款：防注释字面误伤） */
@@ -97,7 +97,7 @@ describe('v109-D · volume-dialog 接线（happy-dom 真跑）', () => {
     mediaService.external = null;
     mediaService.streams.get('host-radio').lastActiveTs = 0;
     mediaService.streams.get('external-music').lastActiveTs = 0;
-    const mod = await import('../ios-desktop/js/volume-dialog.js');
+    const mod = await import('../aosp-desktop/js/volume-dialog.js');
     mod.initVolumeDialog();
     hooks = mod.__testHooks();
   });

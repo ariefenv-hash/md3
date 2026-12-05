@@ -1,6 +1,6 @@
 # A17 分屏窗格投影权威考证：真源无投影（窗影体系全部属桌面自由窗/PiP）
 
-> **触发**：`ios-desktop/css/split-screen.css` v11.25 #324 收敛注记「超越项待补源锚」——
+> **触发**：`aosp-desktop/css/split-screen.css` v11.25 #324 收敛注记「超越项待补源锚」——
 > 当时 AOSP 分屏窗格投影原值固件站墙内不可实拉（#54 第⑥条口径）。2026-11-21 换
 > **LineageOS 24.0 = Android 17 基线**（用户明示「以安卓17为底的类原生也行」许可）经
 > GitHub contents API 实拉补锚，**源锚已闭合**。

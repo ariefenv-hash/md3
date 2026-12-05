@@ -20,9 +20,9 @@ import {
   resolveSnoozeWakeAt,
   resolveDueSnoozes,
   snoozeOptionsSnapshot,
-} from '../ios-desktop/js/aosp/notification-snooze.js';
+} from '../aosp-desktop/js/aosp/notification-snooze.js';
 
-const R = (p) => join(dirname(fileURLToPath(import.meta.url)), '..', 'ios-desktop', p);
+const R = (p) => join(dirname(fileURLToPath(import.meta.url)), '..', 'aosp-desktop', p);
 const NOTIS = readFileSync(R('js/notifications.js'), 'utf8');
 
 describe('v90-A · 常量真源（SystemUI config.xml 实源同值）', () => {

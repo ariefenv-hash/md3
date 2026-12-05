@@ -10,7 +10,7 @@ import sys
 from fontTools.ttLib import TTFont
 
 REPO = "/home/z/my-project/md3_repo"
-OUT_DIR = os.path.join(REPO, "ios-desktop", "assets", "fonts")
+OUT_DIR = os.path.join(REPO, "aosp-desktop", "assets", "fonts")
 SRC = "/home/z/my-project/scripts/fontsrc"
 
 
@@ -63,12 +63,12 @@ def shape(text, cmap, ligs):
 
 # 静态标记 = 真实图标清单（两字体共享同一套标记）
 scan = []
-for root in (os.path.join(REPO, "ios-desktop", "apps"), os.path.join(REPO, "ios-desktop", "js")):
+for root in (os.path.join(REPO, "aosp-desktop", "apps"), os.path.join(REPO, "aosp-desktop", "js")):
     for dp, _, fns in os.walk(root):
         for fn in fns:
             if fn.endswith((".html", ".js", ".css")):
                 scan.append(os.path.join(dp, fn))
-scan.append(os.path.join(REPO, "ios-desktop", "index.html"))
+scan.append(os.path.join(REPO, "aosp-desktop", "index.html"))
 corpus = "\n".join(open(fp, encoding="utf-8", errors="ignore").read() for fp in scan)
 static = sorted(set(re.findall(r'material-symbols-(?:rounded|outlined)[^>]*>\s*([a-z0-9_]+)\s*<', corpus)))
 print(f"static icon marks to verify: {len(static)}")

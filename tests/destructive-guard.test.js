@@ -14,9 +14,9 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.join(here, '..');
 const read = (p) => readFileSync(path.join(root, p), 'utf8');
 
-const photos = read('ios-desktop/apps/photos/index.html');
-const notes = read('ios-desktop/apps/notes/index.html');
-const reminders = read('ios-desktop/apps/reminders/index.html');
+const photos = read('aosp-desktop/apps/photos/index.html');
+const notes = read('aosp-desktop/apps/notes/index.html');
+const reminders = read('aosp-desktop/apps/reminders/index.html');
 
 describe('v10.42 #238 · A. photos（VFS 不可恢复类 → confirm 前置）', () => {
   it('A1 deleteMedia confirm 前置于 fsDel（顺序锚：确认通过才触达 VFS）', () => {

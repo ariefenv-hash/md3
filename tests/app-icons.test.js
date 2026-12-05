@@ -16,14 +16,14 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { APP_ICONS, getAppIconSVG } from '../ios-desktop/js/app-icons.js';
-import { ICONS } from '../ios-desktop/js/icons.js';
+import { APP_ICONS, getAppIconSVG } from '../aosp-desktop/js/app-icons.js';
+import { ICONS } from '../aosp-desktop/js/icons.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const fixture = JSON.parse(readFileSync(join(root, 'tests/icon-dynamic-colors.generated.json'), 'utf-8'));
-const iconsSrc = readFileSync(join(root, 'ios-desktop/js/app-icons.js'), 'utf-8');
-const dynCssSrc = readFileSync(join(root, 'ios-desktop/css/dynamic-icons.css'), 'utf-8');
-const glyphsSrc = readFileSync(join(root, 'ios-desktop/js/icons.js'), 'utf-8');
+const iconsSrc = readFileSync(join(root, 'aosp-desktop/js/app-icons.js'), 'utf-8');
+const dynCssSrc = readFileSync(join(root, 'aosp-desktop/css/dynamic-icons.css'), 'utf-8');
+const glyphsSrc = readFileSync(join(root, 'aosp-desktop/js/icons.js'), 'utf-8');
 
 const ANCHOR = fixture._meta.anchor; // 215
 const ALL_ICONS = Object.keys(APP_ICONS); // 含 5 别名（与本体同串）

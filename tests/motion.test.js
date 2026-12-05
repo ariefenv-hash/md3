@@ -20,7 +20,7 @@ const read = (p) => readFileSync(join(ROOT, p), "utf8");
 // ==================== A. 字体契约补全 ====================
 
 describe("A1 — 桌面 --md-font 契约补全（477 元素割裂根治）", () => {
-  const theme = read("ios-desktop/css/md3-theme.css");
+  const theme = read("aosp-desktop/css/md3-theme.css");
 
   it("md3-theme.css --md-font 与宿主 base.css 同衬线栈（不再 Roboto）", () => {
     expect(theme).toMatch(/--md-font:\s*'Noto Serif SC',\s*'Songti SC',\s*'SimSun',\s*serif;/);
@@ -33,10 +33,10 @@ describe("A1 — 桌面 --md-font 契约补全（477 元素割裂根治）", () 
 
   it("四个 var(--md-font) 消费方回落栈同步衬线（status-bar/files/installer/pull-panels）", () => {
     for (const f of [
-      "ios-desktop/css/status-bar.css",
-      "ios-desktop/css/files-app.css",
-      "ios-desktop/css/installer-app.css",
-      "ios-desktop/css/pull-panels.css",
+      "aosp-desktop/css/status-bar.css",
+      "aosp-desktop/css/files-app.css",
+      "aosp-desktop/css/installer-app.css",
+      "aosp-desktop/css/pull-panels.css",
     ]) {
       const src = read(f);
       const fallback = src.match(/var\(--md-font,\s*([^)]+)\)/);
@@ -49,7 +49,7 @@ describe("A1 — 桌面 --md-font 契约补全（477 元素割裂根治）", () 
 
 describe("A2 — 子应用硬编码字体残存清零", () => {
   it("calendar：0 处 'Roboto' font 简写，全部 var(--md-text-font)；fonts 链接只留 JetBrains Mono", () => {
-    const src = read("ios-desktop/apps/calendar/index.html");
+    const src = read("aosp-desktop/apps/calendar/index.html");
     expect(src).not.toContain("'Roboto', sans-serif");
     expect(src).not.toContain("family=Roboto");
     expect(src.match(/var\(--md-text-font\)/g).length).toBeGreaterThanOrEqual(7);
@@ -57,7 +57,7 @@ describe("A2 — 子应用硬编码字体残存清零", () => {
   });
 
   it("phone：typescale 四档全部 var(--md-text-font)，0 处 Roboto", () => {
-    const src = read("ios-desktop/apps/phone/index.html");
+    const src = read("aosp-desktop/apps/phone/index.html");
     expect(src).not.toContain("'Roboto', sans-serif");
     const typescales = src.match(/--md-sys-typescale-[a-z-]+:[^;]+;/g) || [];
     const serifed = typescales.filter((t) => t.includes("var(--md-text-font)"));
@@ -65,19 +65,19 @@ describe("A2 — 子应用硬编码字体残存清零", () => {
   });
 
   it("reminders：死链移除（fonts.googleapis 不再加载无人消费的 Roboto）", () => {
-    const src = read("ios-desktop/apps/reminders/index.html");
+    const src = read("aosp-desktop/apps/reminders/index.html");
     expect(src).not.toContain("family=Roboto");
   });
 
   it("camera：Google Sans 死载移除，实际消费的 Roboto Mono 保留", () => {
-    const src = read("ios-desktop/apps/camera/index.html");
+    const src = read("aosp-desktop/apps/camera/index.html");
     expect(src).not.toContain("family=Google+Sans");
     expect(src).toContain("family=Roboto+Mono");
     expect(src.match(/'Roboto Mono'/g).length).toBe(2);
   });
 
   it("md3-tokens.css：--md-font 唯一真源（末尾 v7.58 契约块），文件内恰好定义一次", () => {
-    const src = read("ios-desktop/apps/_shared/md3-tokens.css");
+    const src = read("aosp-desktop/apps/_shared/md3-tokens.css");
     const defs = src.match(/--md-font:/g) || [];
     expect(defs.length).toBe(1);
     expect(src).toMatch(/--md-font:\s*var\(--md-text-font\)/);
@@ -85,9 +85,9 @@ describe("A2 — 子应用硬编码字体残存清零", () => {
   });
 
   it("桌面仍保留的 Roboto 均属豁免作用域（时钟数字/SDK 自定义字体回落/SVG 徽标字形）", () => {
-    expect(read("ios-desktop/css/status-bar.css")).toMatch(/--md-font-num, 'Roboto'/);
-    expect(read("ios-desktop/js/pkg-sdk.js")).toContain("font-family:'\" + d.name + \"'");
-    expect(read("ios-desktop/js/app-icons.js")).toContain("font-family=\"-apple-system, Roboto, sans-serif\"");
+    expect(read("aosp-desktop/css/status-bar.css")).toMatch(/--md-font-num, 'Roboto'/);
+    expect(read("aosp-desktop/js/pkg-sdk.js")).toContain("font-family:'\" + d.name + \"'");
+    expect(read("aosp-desktop/js/app-icons.js")).toContain("font-family=\"-apple-system, Roboto, sans-serif\"");
   });
 });
 
@@ -96,7 +96,7 @@ describe("A2 — 子应用硬编码字体残存清零", () => {
 describe("B1 — overPullOffset 纯函数行为", () => {
   let overPullOffset;
   beforeAll(async () => {
-    ({ overPullOffset } = await import("../ios-desktop/js/pull-down-gesture.js"));
+    ({ overPullOffset } = await import("../aosp-desktop/js/pull-down-gesture.js"));
   });
 
   it("阈值内（含边界）恒为 0 —— 正常跟手相零干预", () => {
@@ -124,7 +124,7 @@ describe("B1 — overPullOffset 纯函数行为", () => {
 });
 
 describe("B2 — 移动路径接线（源锚定）", () => {
-  const src = read("ios-desktop/js/pull-down-gesture.js");
+  const src = read("aosp-desktop/js/pull-down-gesture.js");
 
   it("下拉跟随调用 overPullOffset，满开后切换 px 相位叠加过拉量", () => {
     // v7.84 两段连续手势：段二（满开后）过拉作用于面板层
@@ -147,7 +147,7 @@ describe("B2 — 移动路径接线（源锚定）", () => {
 // ==================== C. 面板内容入场编排 ====================
 
 describe("C1 — 入场编排挂载/摘除生命周期（源锚定）", () => {
-  const src = read("ios-desktop/js/pull-down-gesture.js");
+  const src = read("aosp-desktop/js/pull-down-gesture.js");
 
   it("openPullPanel 挂 enter-stagger；620ms 后摘除（after 令牌时长受全局倍率缩放）", () => {
     expect(src).toMatch(/canvas\.classList\.add\('enter-stagger'\)/);
@@ -163,7 +163,7 @@ describe("C1 — 入场编排挂载/摘除生命周期（源锚定）", () => {
 });
 
 describe("C2 — 编排 CSS（源锚定）", () => {
-  const css = read("ios-desktop/css/pull-panels.css");
+  const css = read("aosp-desktop/css/pull-panels.css");
 
   it("pp-card-in 关键帧：浮升 14px + 淡入，M3 emphasized-decelerate 曲线", () => {
     expect(css).toMatch(/@keyframes pp-card-in \{/);

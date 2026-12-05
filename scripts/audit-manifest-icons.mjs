@@ -13,7 +13,7 @@
 //      --md-primary 回退值（md3-theme.css）——Monet 动态取色是运行时覆盖，manifest 固化
 //      静态默认值，两域语义对齐（#292 对齐说明）
 //   ④ background_color 在册且合法 hex（启动屏底色）
-//   ⑤ apple-touch-icon：index.html link 声明 + 实物在场 + 180×180（iOS 添加到主屏标准）
+//   ⑤ apple-touch-icon：index.html link 声明 + 实物在场 + 180×180（移动端添加到主屏标准）
 //   ⑥ maskable 像素级安全区（一次性设计时属性，PIL 实证 2026-11-08 记录于 worklog R132
 //      加餐段：绿底 #00875A 族全出血四角 + 白字形最大半径 117.5px ≤ 安全区 204.8px；
 //      本脚本不重复像素解码，仅锚定实物在场与尺寸——全出血/字形 containment 变更需重跑
@@ -79,7 +79,7 @@ const tc = manifest.theme_color;
 const indexHtml = readFileSync(path.join(root, 'index.html'), 'utf-8');
 const metaM = indexHtml.match(/<meta\s+name="theme-color"\s+content="([^"]+)"/);
 const meta = metaM ? metaM[1] : null;
-const themeCss = readFileSync(path.join(root, 'ios-desktop/css/md3-theme.css'), 'utf-8');
+const themeCss = readFileSync(path.join(root, 'aosp-desktop/css/md3-theme.css'), 'utf-8');
 const primaryFallbackM = themeCss.match(/--md-primary,\s*(#[0-9a-fA-F]{6})/);
 const primaryFallback = primaryFallbackM ? primaryFallbackM[1] : null;
 A('theme_color 在册且合法 hex', /^#[0-9a-fA-F]{6}$/.test(tc || ''), tc);
@@ -97,7 +97,7 @@ if (atiM) {
   const atiExists = atiPath && existsSync(atiPath);
   A(`apple-touch-icon 实物在场 ${atiM[1]}`, atiExists);
   const atiSz = atiExists ? pngSize(atiPath) : null;
-  A('apple-touch-icon 180×180（iOS 主屏标准）', !!atiSz && atiSz.w === 180 && atiSz.h === 180, atiSz ? `${atiSz.w}x${atiSz.h}` : '不可读');
+  A('apple-touch-icon 180×180（AOSP 主屏标准）', !!atiSz && atiSz.w === 180 && atiSz.h === 180, atiSz ? `${atiSz.w}x${atiSz.h}` : '不可读');
 }
 
 console.log('');

@@ -12,15 +12,15 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const FORM_SRC = readFileSync(join(ROOT, 'ios-desktop/js/allapps-form.js'), 'utf-8');
-const CSS_SRC = readFileSync(join(ROOT, 'ios-desktop/css/all-apps.css'), 'utf-8');
-const AA_SRC = readFileSync(join(ROOT, 'ios-desktop/js/all-apps.js'), 'utf-8');
+const FORM_SRC = readFileSync(join(ROOT, 'aosp-desktop/js/allapps-form.js'), 'utf-8');
+const CSS_SRC = readFileSync(join(ROOT, 'aosp-desktop/css/all-apps.css'), 'utf-8');
+const AA_SRC = readFileSync(join(ROOT, 'aosp-desktop/js/all-apps.js'), 'utf-8');
 
 // ESM 模块直接 import（allapps-form.js 无初始化环，v73 起即为裸 import 纪律）
 import {
   leftRightMarginFor, ALL_APPS_HORIZONTAL_PADDING, AA_CELL_WIDTH_PX,
   AA_TABLET_MIN_WIDTH, TABLET_COLUMNS, WIDE_COLUMNS, DEFAULT_BORDER_SPACE,
-} from '../ios-desktop/js/allapps-form.js';
+} from '../aosp-desktop/js/allapps-form.js';
 
 describe('v9.11 #163 core：calculateallAppsLeftRightMargin 逐字同构', () => {
   it('手机形态返回 0（权威 else 分支：填满无留白）', () => {

@@ -9,18 +9,18 @@ import { readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { applyClickableSemantics, bindKeyboardClick } from '../ios-desktop/js/keyboard-activate.js';
-import { QS_ACTION_TILE_IDS, qsTileA11ySpec } from '../ios-desktop/js/aosp/qs-tile-state.js';
+import { applyClickableSemantics, bindKeyboardClick } from '../aosp-desktop/js/keyboard-activate.js';
+import { QS_ACTION_TILE_IDS, qsTileA11ySpec } from '../aosp-desktop/js/aosp/qs-tile-state.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => readFileSync(join(ROOT, p), 'utf8');
-const QS_SRC = read('ios-desktop/js/quick-settings.js');
-const NOTI_SRC = read('ios-desktop/js/notifications.js');
-const LOCK_SRC = read('ios-desktop/js/lock-screen.js');
-const CHESS_HTML = read('ios-desktop/apps/chess/index.html');
+const QS_SRC = read('aosp-desktop/js/quick-settings.js');
+const NOTI_SRC = read('aosp-desktop/js/notifications.js');
+const LOCK_SRC = read('aosp-desktop/js/lock-screen.js');
+const CHESS_HTML = read('aosp-desktop/apps/chess/index.html');
 
 // ---------- 沙箱提取（IIFE → window.__chessCore，与 v132/v237 同款） ----------
-const CORE_SRC = read('ios-desktop/js/chess-core.js');
+const CORE_SRC = read('aosp-desktop/js/chess-core.js');
 const ctx = { window: {} };
 new Function('window', CORE_SRC)(ctx.window);
 const C = ctx.window.__chessCore;

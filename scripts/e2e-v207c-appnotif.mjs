@@ -4,11 +4,11 @@
 // ③ 渠道开关：关 → importance 标签「无」+ __channelDebug.get importance=0；开 → 恢复原值
 // ④ 摘要行「N 个渠道 · M 个已开启」联动 + 零 pageerror + 截图 docs/v207c/
 //
-// 用法：MD3_BASE=http://127.0.0.1:8081/ios-desktop/index.html?nolock=1 node scripts/e2e-v207c-appnotif.mjs
+// 用法：MD3_BASE=http://127.0.0.1:8081/aosp-desktop/index.html?nolock=1 node scripts/e2e-v207c-appnotif.mjs
 import { chromium } from 'playwright';
 import { mkdirSync } from 'node:fs';
 
-const LIVE = process.env.MD3_BASE || 'http://127.0.0.1:8081/ios-desktop/index.html?nolock=1';
+const LIVE = process.env.MD3_BASE || 'http://127.0.0.1:8081/aosp-desktop/index.html?nolock=1';
 const OUT = process.env.E2E_OUT || '/home/z/my-project/md3-repo/docs/v207c';
 mkdirSync(OUT, { recursive: true });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));

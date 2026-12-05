@@ -65,7 +65,7 @@ const browser = await chromium.launch({ executablePath: resolveChromium(), args:
 const page = await browser.newPage({ viewport: { width: 412, height: 915 }, deviceScaleFactor: 2 });
 page.on('pageerror', (e) => console.log('[pageerror]', String(e).slice(0, 160)));
 
-await page.goto(`http://127.0.0.1:${PORT}/ios-desktop/index.html?nolock=1`, { waitUntil: 'load', timeout: 30000 });
+await page.goto(`http://127.0.0.1:${PORT}/aosp-desktop/index.html?nolock=1`, { waitUntil: 'load', timeout: 30000 });
 await page.waitForTimeout(1200); // 桌面稳定
 
 // 设定与默认色相(215)差距大的主题色 → 任何「默认令牌帧」都会在 --md-primary 上现形

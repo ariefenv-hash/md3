@@ -22,10 +22,10 @@ import { fileURLToPath } from 'node:url';
 import { join, dirname } from 'node:path';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const engine = readFileSync(join(root, 'ios-desktop/js/m3-controls.js'), 'utf8');
+const engine = readFileSync(join(root, 'aosp-desktop/js/m3-controls.js'), 'utf8');
 const R = (p) => readFileSync(join(root, p), 'utf8');
 
-const { initM3Switch, setSwitchChecked } = await import('../ios-desktop/js/m3-controls.js');
+const { initM3Switch, setSwitchChecked } = await import('../aosp-desktop/js/m3-controls.js');
 
 function makeSwitch(checked = false) {
   const label = document.createElement('label');
@@ -191,8 +191,8 @@ describe('v8.11 #70 源码锚定（DoD：grep 无裸赋值 + 双通道在场）'
   });
 
   it('全库裸赋值清零：四文件 23 处调用点全部收敛统一入口（引擎内部合法路径除外）', () => {
-    for (const p of ['ios-desktop/js/apps/settings.js', 'ios-desktop/js/apps/settings-battery.js',
-                     'ios-desktop/js/quick-settings.js', 'ios-desktop/js/theme-engine.js']) {
+    for (const p of ['aosp-desktop/js/apps/settings.js', 'aosp-desktop/js/apps/settings-battery.js',
+                     'aosp-desktop/js/quick-settings.js', 'aosp-desktop/js/theme-engine.js']) {
       const src = R(p);
       const bare = (src.match(/[^.\w]([\w$]+)\.checked\s*=[^=]/g) || [])
         .filter((m) => !m.includes('inputEl.checked = !!on'))
@@ -204,7 +204,7 @@ describe('v8.11 #70 源码锚定（DoD：grep 无裸赋值 + 双通道在场）'
 
   it('子页内联脚本桥接（主文档全局作用域执行非 ESM）：window.__setSwitchChecked 暴露 + 模板内防御式调用', () => {
     // PAGE_SCRIPT 字符串无法访问 ESM 作用域 —— 与 __bindAppDocListener/__md3SliderSet 同款桥惯例
-    const settings = R('ios-desktop/js/apps/settings.js');
+    const settings = R('aosp-desktop/js/apps/settings.js');
     expect(settings).toContain('window.__setSwitchChecked = setSwitchChecked;');
     expect(settings).toContain("(window.__setSwitchChecked||function(a,b){if(a)a.checked=!!b})");
     // 模板内直调已清零（它们在运行时会 ReferenceError）

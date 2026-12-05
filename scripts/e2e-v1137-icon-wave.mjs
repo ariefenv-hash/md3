@@ -13,8 +13,8 @@ import { statSync } from 'node:fs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const PORT = 8941;
-const BASE = `http://127.0.0.1:${PORT}/ios-desktop/index.html?nolock=1`;
-const KEY = 'ios-desktop:icon-wave';
+const BASE = `http://127.0.0.1:${PORT}/aosp-desktop/index.html?nolock=1`;
+const KEY = 'aosp-desktop:icon-wave';
 
 const server = spawn('node', [join(root, 'scripts/serve.mjs'), '--no-open', '--port', String(PORT)], { cwd: root, stdio: 'ignore' });
 await new Promise((r) => setTimeout(r, 1500));

@@ -20,7 +20,7 @@ import { fileURLToPath } from 'node:url';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(root, 'docs/v836');
 mkdirSync(OUT, { recursive: true });
-const BASE = 'http://127.0.0.1:8081/ios-desktop/index.html';
+const BASE = 'http://127.0.0.1:8081/aosp-desktop/index.html';
 const EXE = '/home/z/.cache/ms-playwright/chromium-1200/chrome-linux64/chrome';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -164,7 +164,7 @@ await page.screenshot({ path: join(OUT, 'c-summary.png') });
 console.log('D. 持久化跨重载');
 await page.evaluate(() => {
   const f = document.querySelector('.app-window iframe[src*="reaction"]');
-  f.src = '/ios-desktop/apps/reaction/index.html';
+  f.src = '/aosp-desktop/apps/reaction/index.html';
 });
 await sleep(1500);
 const d = await page.evaluate(() => {
@@ -183,7 +183,7 @@ await sleep(150);
 A('E1 waiting 期直接关窗（重载 iframe）', (await rxState()) === 'waiting');
 await page.evaluate(() => {
   const f = document.querySelector('.app-window iframe[src*="reaction"]');
-  f.src = '/ios-desktop/apps/reaction/index.html?rxdelay=220';
+  f.src = '/aosp-desktop/apps/reaction/index.html?rxdelay=220';
 });
 await sleep(1500);
 const e = await rxState();

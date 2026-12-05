@@ -16,7 +16,7 @@ import { fileURLToPath } from 'node:url';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(root, 'docs/v819');
 mkdirSync(OUT, { recursive: true });
-const BASE = 'http://127.0.0.1:8081/ios-desktop/index.html';
+const BASE = 'http://127.0.0.1:8081/aosp-desktop/index.html';
 const EXE = '/home/z/.cache/ms-playwright/chromium-1200/chrome-linux64/chrome';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -95,7 +95,7 @@ let txPaged = 0;
 // ---------- B. 边缘翻页：驻留 500ms 才翻 / 未满驻留不翻（独立触摸流） ----------
 // A3 落点后退出编辑模式，回到与首轮一致的长按 lift 基线
 await page.evaluate(async () => {
-  const m = await import('/ios-desktop/js/drag-reorder.js');
+  const m = await import('/aosp-desktop/js/drag-reorder.js');
   m.exitEditMode();
 });
 await sleep(300);

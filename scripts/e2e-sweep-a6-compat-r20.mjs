@@ -1,5 +1,5 @@
 // R20 A 类（兼容性）e2e：R12/R16 口径原样复验 + R17/R18/R19 新增面兼容维度交叉抽证（S 组增量）
-// 传承：服务根=ios-desktop/，断网 route.abort，armed 重试兜底，live 样式表读后立即物化（R12 事实①）
+// 传承：服务根=aosp-desktop/，断网 route.abort，armed 重试兜底，live 样式表读后立即物化（R12 事实①）
 // R19 遗留指向 verbatim：R12 A 组 6 处+R16 增量 3 处 computed 抽证原样复跑 + 增量重点 R17/R18/R19
 // 新增面兼容维度交叉抽证（R18 SP-U 视觉快照面 bg=rgb(248, 250, 252)/height=48px/padding=0px 16px
 // 三属性基准 R19 已留档可引用 + split-pane 无圆角（R18 事实③）computed 复证 + R19 SP-F 帧预算

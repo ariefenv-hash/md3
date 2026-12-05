@@ -27,7 +27,7 @@ const APPS = [
   'shortcuts', 'stocks', 'threes', 'translate', 'weather',
 ];
 const readApp = (id) =>
-  readFileSync(join(__dirname, '..', 'ios-desktop', 'apps', id, 'index.html'), 'utf-8');
+  readFileSync(join(__dirname, '..', 'aosp-desktop', 'apps', id, 'index.html'), 'utf-8');
 
 describe('v269 · #307 V3 圆角形状 19 家（批 3）', () => {
   it('A1 · 端到端：19 家逐家 auditVisual V3 pass（形状令牌 ≥2）', () => {

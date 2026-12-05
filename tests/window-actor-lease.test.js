@@ -23,14 +23,14 @@ import {
   leaseExpired,
   collectExpiredActorIndices,
   CLOSING_ACTOR_LEASE_MS_DEFAULT,
-} from '../ios-desktop/js/window-actor-lease-core.js';
+} from '../aosp-desktop/js/window-actor-lease-core.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const src = (p) => readFileSync(join(ROOT, p), 'utf-8');
 
-const coreJs = src('ios-desktop/js/window-actor-lease-core.js');
-const appWindowJs = src('ios-desktop/js/app-window.js');
-const pageStackJs = src('ios-desktop/js/page-stack.js');
+const coreJs = src('aosp-desktop/js/window-actor-lease-core.js');
+const appWindowJs = src('aosp-desktop/js/app-window.js');
+const pageStackJs = src('aosp-desktop/js/page-stack.js');
 
 // ==================== A. 源码锚 ====================
 describe('#247 · A 源码锚', () => {
@@ -51,7 +51,7 @@ describe('#247 · A 源码锚', () => {
   });
 
   test('app-window.js：帧循环 recycle 判定含租约兜底（与看门狗共用阈值·批24随物理循环簇迁 physics）', () => {
-    const physicsJs = src('ios-desktop/js/app-window-physics.js');
+    const physicsJs = src('aosp-desktop/js/app-window-physics.js');
     expect(physicsJs).toContain('const leaseGone = leaseExpired(actor.bornAt, now);');
     expect(physicsJs).toContain('|| leaseGone)');
   });

@@ -21,7 +21,7 @@ const src = (p) => readFileSync(join(ROOT, p), 'utf-8');
 import {
   TILE_SIZE_KEY, QS_TILE_SIZES, normalizeSize, loadTileSizes, saveTileSizes,
   applyTileSizes, sizesFromTiles, setTileSize, resizeFromDrag, clampPreviewDx, FACTORY_TILE_SIZES,
-} from '../ios-desktop/js/qs-tiles.js';
+} from '../aosp-desktop/js/qs-tiles.js';
 
 describe('v7.62 · qs-tiles 纯函数内核（Android 16 QPR1 可调磁贴）', () => {
   beforeEach(() => { localStorage.clear(); });
@@ -91,7 +91,7 @@ describe('v7.62 · qs-tiles 纯函数内核（Android 16 QPR1 可调磁贴）', 
 
 // ---------- A2. quick-settings.js 渲染层接线 ----------
 describe('v7.62 · 快速设置渲染层接线（源码锚定）', () => {
-  const js = src('ios-desktop/js/quick-settings.js');
+  const js = src('aosp-desktop/js/quick-settings.js');
 
   test('磁贴渲染携带尺寸类：size-small / size-wide（v7.80：注释演进为「横卧圆角矩形」）', () => {
     expect(js).toContain("isSmall ? 'size-small' : 'size-wide'");
@@ -112,11 +112,11 @@ describe('v7.62 · 快速设置渲染层接线（源码锚定）', () => {
   test('Internet 磁贴点击弹内联网络面板（无直接开关，对齐真机语义；v7.78 传磁贴为 FLIP 源）', () => {
     expect(js).toContain("if (tile.id === 'internet')");
     expect(js).toContain('openNetworkSheet(pill);');
-    expect(src('ios-desktop/js/qs-sheets.js')).toContain('网络与互联网'); // 面板体随批20迁 QSS
+    expect(src('aosp-desktop/js/qs-sheets.js')).toContain('网络与互联网'); // 面板体随批20迁 QSS
   });
 
   test('编辑视图：尺寸拖拽手柄 + Reset 末端行 + 新增磁贴默认 1×1（v7.63）+ Undo 尺寸同步（批22 随簇归源 qs-edit.js）', () => {
-    const qse = src('ios-desktop/js/qs-edit.js');
+    const qse = src('aosp-desktop/js/qs-edit.js');
     expect(qse).toContain('edit-resize-handle');
     expect(qse).toContain('bindResizeHandle');
     expect(qse).toContain('editTilesResetBtn');
@@ -126,12 +126,12 @@ describe('v7.62 · 快速设置渲染层接线（源码锚定）', () => {
   });
 
   test('网络面板飞行模式联动：移动数据禁用（disabled 开关 → X 标记）', () => {
-    expect(src('ios-desktop/js/qs-sheets.js')).toContain("aeroplaneTile.active) ? '飞行模式已开启，不可用'"); // 面板体随批20迁 QSS
-    expect(src('ios-desktop/js/qs-sheets.js')).toContain('disabled: !!(aeroplaneTile && aeroplaneTile.active)'); // 面板体随批20迁 QSS
+    expect(src('aosp-desktop/js/qs-sheets.js')).toContain("aeroplaneTile.active) ? '飞行模式已开启，不可用'"); // 面板体随批20迁 QSS
+    expect(src('aosp-desktop/js/qs-sheets.js')).toContain('disabled: !!(aeroplaneTile && aeroplaneTile.active)'); // 面板体随批20迁 QSS
   });
 
   test('CSS 兑现：4 列基准（手机） / 平板 4 列近方（v7.80 A17 实测） / span 2 / 圆角两态体系', () => {
-    const css = src('ios-desktop/css/pull-panels.css');
+    const css = src('aosp-desktop/css/pull-panels.css');
     expect(css).toContain('grid-template-columns: repeat(4, minmax(0, 1fr))');
     // v7.80：平板 6 列（A16 官方图胶囊口径）废弃 → 4 列近方磁贴（v4 A17 分家录屏逐帧实测）
     expect(css).not.toContain('repeat(6, minmax(0, 1fr))');
@@ -154,8 +154,8 @@ describe('v7.62 · 快速设置渲染层接线（源码锚定）', () => {
 
 // ---------- B. 分屏 90:10 ----------
 describe('v7.62 · 分屏 90:10 点击互换（QPR1）', () => {
-  const js = src('ios-desktop/js/split-screen.js');
-  const css = src('ios-desktop/css/split-screen.css');
+  const js = src('aosp-desktop/js/split-screen.js');
+  const css = src('aosp-desktop/css/split-screen.css');
 
   test('常量与语义：RATIO_9010=0.90、互换区间 0.72/0.28、长按 480ms', () => {
     expect(js).toContain('const RATIO_9010 = 0.90;');
@@ -201,8 +201,8 @@ describe('v7.62 · 分屏 90:10 点击互换（QPR1）', () => {
 
 // ---------- C. 小窗最小化 ----------
 describe('v7.62 · 小窗最小化（desktop windowing 三件套补全）', () => {
-  const js = src('ios-desktop/js/mini-window.js');
-  const css = src('ios-desktop/css/mini-window.css');
+  const js = src('aosp-desktop/js/mini-window.js');
+  const css = src('aosp-desktop/css/mini-window.css');
 
   test('标题栏三键齐备：minimize / expand / close', () => {
     expect(js).toContain('data-act="minimize"');
@@ -234,7 +234,7 @@ describe('v7.62 · 小窗最小化（desktop windowing 三件套补全）', () =
 // ---------- D. 禁用开关 X 标记（Beta 3） ----------
 describe('v7.62 · 禁用开关 X 标记（Android 16 Beta 3 二级状态确认）', () => {
   test('CSS：disabled 灰化 + 关闭态手柄 X（双 45° 渐变细线）+ 开态灰轨道', () => {
-    const css = src('ios-desktop/css/md3-theme.css');
+    const css = src('aosp-desktop/css/md3-theme.css');
     expect(css).toContain('.md3-switch input:disabled + .slider');
     expect(css).toContain('.md3-switch input:disabled:not(:checked) + .slider .thumb::after');
     expect(css).toContain('linear-gradient(45deg');
@@ -242,12 +242,12 @@ describe('v7.62 · 禁用开关 X 标记（Android 16 Beta 3 二级状态确认�
   });
 
   test('拖拽引擎禁用守卫：disabled 开关不可拖拽（m3-controls）', () => {
-    const js = src('ios-desktop/js/m3-controls.js');
+    const js = src('aosp-desktop/js/m3-controls.js');
     expect(js).toContain('if (input.disabled) return; // v7.62：禁用开关不可拖拽');
   });
 
   test('真实依赖启用点：QS 网络面板「移动数据 × 飞行模式」', () => {
-    const qss = src('ios-desktop/js/qs-sheets.js'); // 批20：面板体单源 qs-sheets.js
+    const qss = src('aosp-desktop/js/qs-sheets.js'); // 批20：面板体单源 qs-sheets.js
     expect(qss).toContain('input.disabled = !!row.disabled; // 禁用态 → CSS 灰化 + 手柄 X 标记（Android 16 Beta 3）');
   });
 });

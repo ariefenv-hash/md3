@@ -30,7 +30,7 @@ const page = await browser.newPage({ viewport: { width: 420, height: 900 } });
 const errors = [];
 page.on('pageerror', e => errors.push(String(e)));
 
-await page.goto(`http://127.0.0.1:${PORT}/ios-desktop/index.html?nolock=1`, { waitUntil: 'load', timeout: 30000 });
+await page.goto(`http://127.0.0.1:${PORT}/aosp-desktop/index.html?nolock=1`, { waitUntil: 'load', timeout: 30000 });
 await sleep(2300);
 
 // ============ 检查项①②：全库几何审计（枚举 + 候选清单 + 截图留证） ============
@@ -95,7 +95,7 @@ ok(true, `①② 枚举完成（候选 ${audit.bordered.length}/${audit.nested.l
 // ============ 检查项③a：context-menu U+ 中间帧 ============
 console.log('== 检查项③a context-menu U+ 中间帧 ==');
 await page.evaluate(async () => {
-  const m = await import('/ios-desktop/js/context-menu.js');
+  const m = await import('/aosp-desktop/js/context-menu.js');
   m.showContextMenu({ id: 'calculator', name: '计算器' }, document.createElement('div'), 210, 420);
 });
 await sleep(30);
@@ -121,9 +121,9 @@ const firstRise = openFrames.find(f => f.i0 > 0.02);
 const contOAtRise = firstRise ? openFrames.find(f => f.t >= firstRise.t - 40)?.o ?? 0 : 0;
 ok(!!firstRise, 'A4 子项阶梯确有延迟启动', `i0 首次>0 于 ${firstRise ? firstRise.t + 'ms' : 'never'}, 当时容器 o=${contOAtRise.toFixed(2)}`);
 // 打断：关场中途重开 → 逐帧差有界
-await page.evaluate(() => import('/ios-desktop/js/context-menu.js').then(m => m.closeContextMenu()));
+await page.evaluate(() => import('/aosp-desktop/js/context-menu.js').then(m => m.closeContextMenu()));
 await sleep(60); // 关场约 1/4 处
-await page.evaluate(() => import('/ios-desktop/js/context-menu.js').then(m => { const a = document.querySelector('.app-icon[data-id="calculator"]'); m.showContextMenu({ id: 'calculator', name: '计算器' }, a || document.createElement('div'), 210, 420); }));
+await page.evaluate(() => import('/aosp-desktop/js/context-menu.js').then(m => { const a = document.querySelector('.app-icon[data-id="calculator"]'); m.showContextMenu({ id: 'calculator', name: '计算器' }, a || document.createElement('div'), 210, 420); }));
 const reopenFrames = await page.evaluate(() => new Promise(res => {
   const menu = document.querySelector('.app-context-menu');
   const out = []; const t0 = performance.now();
@@ -141,7 +141,7 @@ const reEnd = reopenFrames[reopenFrames.length - 1].o;
 ok(reEnd > 0.9, 'A6 重开后收敛回 1', `end=${reEnd}`);
 // 关场采样（干净关闭；display 守卫：基类无 opacity:0，收场后 display:none 态读 opacity 会回落默认值 1 —— 仅在 .active 在场时采样）
 await sleep(520);
-await page.evaluate(() => import('/ios-desktop/js/context-menu.js').then(m => m.closeContextMenu()));
+await page.evaluate(() => import('/aosp-desktop/js/context-menu.js').then(m => m.closeContextMenu()));
 await sleep(20);
 const closeFrames = await page.evaluate(() => new Promise(res => {
   const menu = document.querySelector('.app-context-menu');
@@ -188,10 +188,10 @@ await page.screenshot({ path: `${OUT}/c2-volume-slider-v40.png` });
 // 染到长按菜单项（light 主题 = 白药丸 × 深色玻璃容器，半主题化混搭）。
 // 修复：pixel-features.css 以 .app-context-menu 前缀提高特异性恢复透明项 + 锁定浅色文字。
 console.log('== 检查项⑤ 菜单项级联泄漏修复回归 ==');
-await page.evaluate(() => import('/ios-desktop/js/context-menu.js').then(m => m.closeContextMenu()));
+await page.evaluate(() => import('/aosp-desktop/js/context-menu.js').then(m => m.closeContextMenu()));
 await sleep(450);
 const leak = await page.evaluate(async () => {
-  const m = await import('/ios-desktop/js/context-menu.js');
+  const m = await import('/aosp-desktop/js/context-menu.js');
   m.showContextMenu({ id: 'calculator', name: '计算器' }, document.createElement('div'), 210, 420);
   await new Promise(r => setTimeout(r, 420));
   const item = document.querySelector('#appContextMenu .menu-item');
@@ -204,7 +204,7 @@ const leak = await page.evaluate(async () => {
   return { wasLight, light, dark };
 });
 await page.screenshot({ path: `${OUT}/c2-menu-fixed.png` });
-await page.evaluate(() => import('/ios-desktop/js/context-menu.js').then(m => m.closeContextMenu()));
+await page.evaluate(() => import('/aosp-desktop/js/context-menu.js').then(m => m.closeContextMenu()));
 ok(leak.light.bg === 'rgba(0, 0, 0, 0)', 'D1 light 主题菜单项背景透明（级联泄漏已修）', `bg=${leak.light.bg}`);
 ok(leak.dark.bg === 'rgba(0, 0, 0, 0)', 'D2 dark 主题菜单项背景透明', `bg=${leak.dark.bg}`);
 ok(leak.light.color === 'rgb(226, 232, 240)', 'D3 light 主题文字锁定浅色（theme-mode 深字覆盖被压制）', `color=${leak.light.color}`);

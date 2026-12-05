@@ -9,12 +9,12 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join, dirname } from 'node:path';
-import { createMediaWave } from '../ios-desktop/js/aosp/media-wave.js';
+import { createMediaWave } from '../aosp-desktop/js/aosp/media-wave.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const SRC_WAVE = readFileSync(join(root, 'ios-desktop/js/aosp/media-wave.js'), 'utf8');
-const SRC_NOTIF = readFileSync(join(root, 'ios-desktop/js/notifications.js'), 'utf8');
-const SRC_QS = readFileSync(join(root, 'ios-desktop/js/quick-settings.js'), 'utf8');
+const SRC_WAVE = readFileSync(join(root, 'aosp-desktop/js/aosp/media-wave.js'), 'utf8');
+const SRC_NOTIF = readFileSync(join(root, 'aosp-desktop/js/notifications.js'), 'utf8');
+const SRC_QS = readFileSync(join(root, 'aosp-desktop/js/quick-settings.js'), 'utf8');
 
 /** 挂轨道容器（clientWidth 需 >0）+ stub rAF 手动步进 */
 function mount() {

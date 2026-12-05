@@ -11,7 +11,7 @@
 //                       语义即「不得存在」）→ 不动
 //   input     输入位 —— 引用处于字符串字面量但非断言行（VFS fixture / 图遍历入参 /
 //                       indexOf 切片锚 / 模块 import 行）→ 不动（数据面非路径面）
-//   comment   评论位 —— 唯一候选行为注释（历史实证记录，如 error-hub /ios-desktop/sw.js 404 案）
+//   comment   评论位 —— 唯一候选行为注释（历史实证记录，如 error-hub /aosp-desktop/sw.js 404 案）
 //                       → 保留（规范化仅限文档卫生头注，不改 missing 账面）
 //   artifact  伪影位 —— 全部候选行中引用后紧随文字字符（生成器扩展名交替无词边界：
 //                       `.mdapp` 截成 `.md`、`.md/.json` 截成 `.md/.js`；真实完整路径现存）→ 登记保留
@@ -39,7 +39,7 @@ const DISPOSITION = {
 };
 
 // —— 抽取镜像（逐字对齐 gen-test-prefix-inventory.mjs contentProbe 三族） ——
-const F1 = /(?:ios-desktop|docs|scripts)\/[\w./-]+\.(?:js|mjs|html|css|json|webmanifest|md)/g;
+const F1 = /(?:aosp-desktop|docs|scripts)\/[\w./-]+\.(?:js|mjs|html|css|json|webmanifest|md)/g;
 const F2 = /from\s+['"](\.\.[\w./-]+)['"]/g;
 const F3 = /(?:join|resolve)\(\s*(?:here|ROOT|dirname\([^)]*\)|fileURLToPath\([^)]*\))\s*,\s*['"]([^'"]+)['"]/g;
 
@@ -50,21 +50,21 @@ export function extractMissingRefs(src) {
     if (seen.has(p)) return;
     seen.add(p);
     if (existsSync(join(REPO_ROOT, p))) return;
-    const variants = [p.replace(/\.js$/, '.mjs'), p.replace(/\.js$/, '.json'), 'ios-desktop/' + p, p.replace(/\.js$/, '.mjs').replace(/^/, 'ios-desktop/')];
+    const variants = [p.replace(/\.js$/, '.mjs'), p.replace(/\.js$/, '.json'), 'aosp-desktop/' + p, p.replace(/\.js$/, '.mjs').replace(/^/, 'aosp-desktop/')];
     if (variants.some((v) => existsSync(join(REPO_ROOT, v)))) return;
     missing.push(p);
   };
   for (const m of src.matchAll(F1)) probe(m[0]);
   for (const m of src.matchAll(F2)) {
     let p = m[1].replace(/^\.\.\//, '');
-    if (p.startsWith('js/') || p.startsWith('css/') || p.startsWith('apps/')) p = 'ios-desktop/' + p;
+    if (p.startsWith('js/') || p.startsWith('css/') || p.startsWith('apps/')) p = 'aosp-desktop/' + p;
     probe(p);
   }
   for (const m of src.matchAll(F3)) {
     let p = m[1];
     if (!p.includes('/') || p.startsWith('./')) continue;
     p = p.replace(/^\.\.\//, '');
-    if (p.startsWith('js/') || p.startsWith('css/') || p.startsWith('apps/') || p.startsWith('assets/')) p = 'ios-desktop/' + p;
+    if (p.startsWith('js/') || p.startsWith('css/') || p.startsWith('apps/') || p.startsWith('assets/')) p = 'aosp-desktop/' + p;
     probe(p);
   }
   return missing;

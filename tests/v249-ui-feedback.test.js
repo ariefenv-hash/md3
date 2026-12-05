@@ -20,9 +20,9 @@ import { dirname, join } from 'node:path';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const src = (p) => readFileSync(join(ROOT, p), 'utf-8');
 
-const settingsJs = src('ios-desktop/js/apps/settings.js');
-const pixelCss = src('ios-desktop/css/pixel-features.css');
-const weatherHtml = src('ios-desktop/apps/weather/index.html');
+const settingsJs = src('aosp-desktop/js/apps/settings.js');
+const pixelCss = src('aosp-desktop/css/pixel-features.css');
+const weatherHtml = src('aosp-desktop/apps/weather/index.html');
 
 // ==================== A. 源码锚 ====================
 describe('#248 · 设置系统导航形态治理', () => {

@@ -18,7 +18,7 @@ import { fileURLToPath } from 'node:url';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(root, 'docs/v191');
 mkdirSync(OUT, { recursive: true });
-const BASE = process.env.E2E_BASE || 'http://127.0.0.1:8081/ios-desktop/index.html';
+const BASE = process.env.E2E_BASE || 'http://127.0.0.1:8081/aosp-desktop/index.html';
 const EXE = process.env.CHROME_EXE || '/home/z/.cache/ms-playwright/chromium-1200/chrome-linux64/chrome';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -50,7 +50,7 @@ await page.evaluate(async () => {
   ctx.fillStyle = 'rgb(226, 230, 240)';
   ctx.fillRect(0, 0, 8, 8);
   const blob = await new Promise((r) => c.toBlob(r, 'image/png'));
-  const mod = await import(location.origin + '/ios-desktop/js/wallpaper.js');
+  const mod = await import(location.origin + '/aosp-desktop/js/wallpaper.js');
   await mod.applyCustomWallpaper(blob, false);
 });
 await page.waitForTimeout(900); // 等取色回调（K-means + tonalize → currentPalette）

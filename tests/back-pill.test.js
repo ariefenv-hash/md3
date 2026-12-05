@@ -11,7 +11,7 @@ const repoRoot = join(dirname(fileURLToPath(import.meta.url)), '..');
 const src = (p) => readFileSync(join(repoRoot, p), 'utf8');
 
 describe('v8.21 · #42 A17 pill：六态定量（EdgePanelParams + dimens.xml 权威值；v8.97 重锚对齐 v8.94 #140/#142/#143/#148 源码重写）', () => {
-  const js = src('ios-desktop/js/back-pill.js');
+  const js = src('aosp-desktop/js/back-pill.js');
 
   test('① 六态 dims：entry 0×48 ec6 fc6 m4 / pre 51×46 ec16 fc20 / active 48×48 ec24 fc24 m14 / stretch 60×48 m18（v8.97 补 #142 cancelled/committed 两态）', () => {
     expect(js).toContain("entry: { w: 0, h: 48, ec: 6, fc: 6, m: 4, s: 0.98, al: 8.6, ah: 5, aa: 0, ba: 1 }");
@@ -107,10 +107,10 @@ describe('v8.21 · #42 A17 pill：六态定量（EdgePanelParams + dimens.xml �
 });
 
 describe('v8.21 · #42 pill：视图/挂钩/压制', () => {
-  const html = src('ios-desktop/index.html');
-  const css = src('ios-desktop/css/base.css');
-  const gest = src('ios-desktop/js/gestures.js');
-  const main = src('ios-desktop/js/main.js');
+  const html = src('aosp-desktop/index.html');
+  const css = src('aosp-desktop/css/base.css');
+  const gest = src('aosp-desktop/js/gestures.js');
+  const main = src('aosp-desktop/js/main.js');
 
   test('⑪ DOM：#backPill + 箭头 svg（viewBox 8×6 preserveAspectRatio none / path M7,1 L1,3 L7,5）', () => {
     expect(html).toContain('<div id="backPill" aria-hidden="true">');
@@ -151,6 +151,6 @@ describe('v8.21 · #42 pill：视图/挂钩/压制', () => {
 
   test('⑯ v7.49 自创语言退役防回潮：pill 态机无「边缘条缩放放大」旧式（scale 1.15 仅属旧 CSS）', () => {
     expect(gest).not.toMatch(/backPill[\s\S]{0,40}scale\(1\.15\)/);
-    expect(src('ios-desktop/js/back-pill.js')).not.toContain('backdrop-filter');
+    expect(src('aosp-desktop/js/back-pill.js')).not.toContain('backdrop-filter');
   });
 });

@@ -23,9 +23,9 @@ const src = (p) => readFileSync(join(ROOT, p), 'utf-8');
  *      （ContainerColors.defaultContainerColor，非 surface-container 复用、非半透明黑）
  */
 describe('v8.17 · #78 亮度滑块两层结构 + 圆角单源重合', () => {
-  const html = src('ios-desktop/index.html');
-  const css = src('ios-desktop/css/pull-panels.css');
-  const js = src('ios-desktop/js/quick-settings.js');
+  const html = src('aosp-desktop/index.html');
+  const css = src('aosp-desktop/css/pull-panels.css');
+  const js = src('aosp-desktop/js/quick-settings.js');
 
   test('halo 层整体退役：::before 规则与 scrim 色值全无残留（源码两层）', () => {
     expect(css).not.toMatch(/\.qs-brightness::before/);
@@ -40,8 +40,8 @@ describe('v8.17 · #78 亮度滑块两层结构 + 圆角单源重合', () => {
   });
 
   test('语义 token 双主题落地：--md-shade-panel-fallback = 面板底色（暗 + 亮）', () => {
-    const dark = src('ios-desktop/css/md3-theme.css');
-    const light = src('ios-desktop/css/theme-mode.css');
+    const dark = src('aosp-desktop/css/md3-theme.css');
+    const light = src('aosp-desktop/css/theme-mode.css');
     expect(dark).toContain('--md-shade-panel-fallback: var(--md-surface-container);');
     expect(light).toContain('--md-shade-panel-fallback: var(--md-surface-container);');
   });

@@ -9,7 +9,7 @@
 //   · 倍率不影响 spring.js 导出的 OPEN/CLOSE_PARAMS 兜底常量（对称性测试的断言面）
 
 import { describe, it, expect, beforeEach } from 'vitest';
-import { makeSpringParams, OPEN_PARAMS, CLOSE_PARAMS } from '../ios-desktop/js/spring.js';
+import { makeSpringParams, OPEN_PARAMS, CLOSE_PARAMS } from '../aosp-desktop/js/spring.js';
 import {
   ANIM_SPEED_MIN,
   ANIM_SPEED_MAX,
@@ -18,7 +18,7 @@ import {
   scaleAnimSpeed,
   curOpenParams,
   curCloseParams,
-} from '../ios-desktop/js/animation-presets.js';
+} from '../aosp-desktop/js/animation-presets.js';
 
 /** 阻尼比 ζ = c / (2·√(k·m)) */
 function zeta(p) {
@@ -27,23 +27,23 @@ function zeta(p) {
 
 describe('动画倍率（开发者选项 v7.18）', () => {
   beforeEach(() => {
-    localStorage.removeItem('ios-desktop:anim-speed');
+    localStorage.removeItem('aosp-desktop:anim-speed');
   });
 
   it('默认倍率为 1，脏值/越界存档回落 1', () => {
     expect(getAnimSpeed()).toBe(1);
-    localStorage.setItem('ios-desktop:anim-speed', 'abc');
+    localStorage.setItem('aosp-desktop:anim-speed', 'abc');
     expect(getAnimSpeed()).toBe(1);
-    localStorage.setItem('ios-desktop:anim-speed', '99');
+    localStorage.setItem('aosp-desktop:anim-speed', '99');
     expect(getAnimSpeed()).toBe(1);
-    localStorage.setItem('ios-desktop:anim-speed', '0.01');
+    localStorage.setItem('aosp-desktop:anim-speed', '0.01');
     expect(getAnimSpeed()).toBe(1);
   });
 
   it('setAnimSpeed 钳制在 [0.25, 3] 并持久化', () => {
     expect(setAnimSpeed(0.5)).toBe(0.5);
     expect(getAnimSpeed()).toBe(0.5);
-    expect(localStorage.getItem('ios-desktop:anim-speed')).toBe('0.5');
+    expect(localStorage.getItem('aosp-desktop:anim-speed')).toBe('0.5');
     expect(setAnimSpeed(99)).toBe(ANIM_SPEED_MAX);
     expect(setAnimSpeed(0.01)).toBe(ANIM_SPEED_MIN);
     expect(setAnimSpeed(1)).toBe(1);
@@ -52,7 +52,7 @@ describe('动画倍率（开发者选项 v7.18）', () => {
   it('scaleAnimSpeed：k·m² / c·m 数学等价于 response÷m，ζ 逐点保真', () => {
     const base = makeSpringParams(0.38, 0.79, 1);
     for (const m of [0.25, 0.5, 1, 1.5, 2, 3]) {
-      localStorage.setItem('ios-desktop:anim-speed', String(m));
+      localStorage.setItem('aosp-desktop:anim-speed', String(m));
       const scaled = scaleAnimSpeed(base);
       if (m === 1) {
         expect(scaled.stiffness).toBe(base.stiffness);
@@ -72,23 +72,23 @@ describe('动画倍率（开发者选项 v7.18）', () => {
   });
 
   it('curOpenParams / curCloseParams 随倍率联动且可复原', () => {
-    localStorage.setItem('ios-desktop:anim-speed', '1');
+    localStorage.setItem('aosp-desktop:anim-speed', '1');
     const p1 = curOpenParams();
     const c1 = curCloseParams();
-    localStorage.setItem('ios-desktop:anim-speed', '2');
+    localStorage.setItem('aosp-desktop:anim-speed', '2');
     const p2 = curOpenParams();
     expect(p2.stiffness).toBeCloseTo(p1.stiffness * 4, 9);
     expect(p2.damping).toBeCloseTo(p1.damping * 2, 9);
     expect(curCloseParams().stiffness).toBeCloseTo(c1.stiffness * 4, 9);
     // 复原
-    localStorage.setItem('ios-desktop:anim-speed', '1');
+    localStorage.setItem('aosp-desktop:anim-speed', '1');
     const p3 = curOpenParams();
     expect(p3.stiffness).toBe(p1.stiffness);
     expect(p3.damping).toBe(p1.damping);
   });
 
   it('倍率缩放后的弹簧仍收敛（RK4 数值稳定性）', () => {
-    localStorage.setItem('ios-desktop:anim-speed', '3');
+    localStorage.setItem('aosp-desktop:anim-speed', '3');
     const p = curOpenParams();
     const spring = { ...p, x: 0, v: 0, target: 1 };
     // 手写 RK4 单步循环（与 Spring.update 同式）验证收敛
@@ -111,7 +111,7 @@ describe('动画倍率（开发者选项 v7.18）', () => {
   });
 
   it('倍率不触碰 spring.js 兜底常量（对称性测试断言面隔离）', () => {
-    localStorage.setItem('ios-desktop:anim-speed', '2');
+    localStorage.setItem('aosp-desktop:anim-speed', '2');
     expect(OPEN_PARAMS.stiffness).toBeCloseTo(makeSpringParams(0.38, 0.80, 1).stiffness, 12);
     expect(CLOSE_PARAMS.stiffness).toBeCloseTo(makeSpringParams(0.35, 0.85, 1).stiffness, 12);
   });

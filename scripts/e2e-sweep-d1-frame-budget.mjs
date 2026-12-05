@@ -67,7 +67,7 @@ await page.addInitScript(() => {
   } catch (e) { /* 引擎不支持则空表 */ }
 });
 
-await page.goto(`http://127.0.0.1:${PORT}/ios-desktop/index.html?nolock=1`, { waitUntil: 'networkidle', timeout: 30000 });
+await page.goto(`http://127.0.0.1:${PORT}/aosp-desktop/index.html?nolock=1`, { waitUntil: 'networkidle', timeout: 30000 });
 await page.waitForTimeout(1500);
 
 // ---------- 帧间隔采样器 ----------

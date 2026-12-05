@@ -1,5 +1,5 @@
 // R24=A 类（兼容性）e2e：R12/R16/R20 口径原样复验 + R21/R22/R23 新增面兼容维度交叉抽证（U 组增量）
-// 传承：服务根=ios-desktop/，断网 route.abort，armed 重试兜底，live 样式表读后立即物化（R12 事实①）
+// 传承：服务根=aosp-desktop/，断网 route.abort，armed 重试兜底，live 样式表读后立即物化（R12 事实①）
 // R23 遗留指向 verbatim：R20 后隔 4 轮回归窗口（v8.80-83 连续零产品变更，兼容面预期稳定），可查面：
 // scan-compat-r12.py 全库前缀配对复扫（R12/R16/R20 三轮口径逐字一致基线直接 diff：22 文件/6465 声明/
 // 五族配对）+ 观察项维持确认 + R12 A 组 6 处+R16 增量 3 处 computed 抽证原样复跑 + C 组 scrim/tbt-bar

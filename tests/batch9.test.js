@@ -22,8 +22,8 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const HTML = readFileSync(join(ROOT, 'ios-desktop/apps/midi-player/index.html'), 'utf-8');
-const MJS = readFileSync(join(ROOT, 'ios-desktop/apps/midi-player/app.mjs'), 'utf-8');
+const HTML = readFileSync(join(ROOT, 'aosp-desktop/apps/midi-player/index.html'), 'utf-8');
+const MJS = readFileSync(join(ROOT, 'aosp-desktop/apps/midi-player/app.mjs'), 'utf-8');
 const VITE = readFileSync(join(ROOT, 'vite.config.js'), 'utf-8');
 
 describe('#181 第九批 midi-player：令牌化收尾', () => {
@@ -71,7 +71,7 @@ describe('#181 第九批 midi-player：SDK 双通道（notify + VFS 历史镜像
     expect(MJS).toContain('!!(window.__system && window.__system.fs && typeof window.__system.fs.write === \'function\')');
     expect(MJS).toContain("try { window.__system.notify({ title: title, body: body }); } catch (err) { /* 静默降级 */ }");
     expect(MJS).toContain("if (key === lastNotifyKey) return;      // 同曲重复装载不重发（低频门）");
-    expect(MJS).toContain("var MP_HISTORY_KEY = 'ios-desktop:midi-history-v1';");
+    expect(MJS).toContain("var MP_HISTORY_KEY = 'aosp-desktop:midi-history-v1';");
     expect(MJS).toContain("'/documents/midi-player-history.json'");
     expect(MJS).toContain('MP_HISTORY_CAP = 20');
     expect(MJS).toContain("window.__system.fs.write(MP_HISTORY_PATH, JSON.stringify({ app: 'midi-player', records: readHistory().slice(-MP_HISTORY_CAP) })).catch(function () {})");

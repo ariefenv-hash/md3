@@ -3,7 +3,7 @@ const browser = await chromium.launch({ executablePath: '/home/z/.cache/ms-playw
 const page = await (await browser.newContext({ viewport: { width: 412, height: 915 } })).newPage();
 page.on('console', m => { if (m.text().includes('[pp]')) console.log(m.text()); });
 page.on('pageerror', e => console.log('[pageerror]', e.message.slice(0,140)));
-await page.goto('http://127.0.0.1:8791/md3/ios-desktop/index.html?nolock=1', { waitUntil: 'domcontentloaded' });
+await page.goto('http://127.0.0.1:8791/md3/aosp-desktop/index.html?nolock=1', { waitUntil: 'domcontentloaded' });
 await page.waitForTimeout(2500);
 await page.evaluate(() => { const b = document.querySelector('.power-dialog-card button[data-act="once"]'); if (b) b.click(); });
 await page.waitForTimeout(500);

@@ -15,8 +15,8 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const CORE_SRC = readFileSync(join(ROOT, 'ios-desktop/js/python-core.js'), 'utf8');
-const PAGE_SRC = readFileSync(join(ROOT, 'ios-desktop/apps/python/index.html'), 'utf8');
+const CORE_SRC = readFileSync(join(ROOT, 'aosp-desktop/js/python-core.js'), 'utf8');
+const PAGE_SRC = readFileSync(join(ROOT, 'aosp-desktop/apps/python/index.html'), 'utf8');
 
 // ---------- 沙箱提取（经典脚本 IIFE → window.__pythonCore） ----------
 const ctx = { window: {} };
@@ -309,34 +309,34 @@ describe('v8.43 #31 页面：懒加载 + 三链路接线锚', () => {
 // ---------- 注册链四件套 + 联动锚 ----------
 describe('v8.43 #31 注册链四件套 + 联动锚', () => {
   it('apps-data.js：import python + initialApps 末位（40 应用）', () => {
-    const src = readFileSync(join(ROOT, 'ios-desktop/js/apps-data.js'), 'utf8');
+    const src = readFileSync(join(ROOT, 'aosp-desktop/js/apps-data.js'), 'utf8');
     expect(src).toContain("import python     from './apps/python.js'; // v8.43 #31");
     expect(src).toMatch(/reaction, word, terminal, piano, bytebeat, python, ping, codeEditor, midiPlayer, ocr, stt, radio, driving, gravity, drawcircle, typing, markdown, archive, pdf, chess, \/\/ v9\.13 #180[^\n]*\n\];/);
   });
 
   it('apps/python.js wrapper：id=python · name=Python · iframeAppContent', () => {
-    const src = readFileSync(join(ROOT, 'ios-desktop/js/apps/python.js'), 'utf8');
+    const src = readFileSync(join(ROOT, 'aosp-desktop/js/apps/python.js'), 'utf8');
     expect(src).toContain("id: 'python'");
     expect(src).toContain("name: 'Python'");
     expect(src).toContain("iframeAppContent('apps/python/index.html')");
   });
 
   it('app-icons.js 100×100 python 图标 + icons.js 24px glyph（outline+filled 双映射）', () => {
-    const big = readFileSync(join(ROOT, 'ios-desktop/js/app-icons.js'), 'utf8');
+    const big = readFileSync(join(ROOT, 'aosp-desktop/js/app-icons.js'), 'utf8');
     expect(big).toMatch(/python: `<svg viewBox="0 0 100 100"/);
     expect(big).toContain('双蛇互扣');
-    const glyph = readFileSync(join(ROOT, 'ios-desktop/js/icons.js'), 'utf8');
+    const glyph = readFileSync(join(ROOT, 'aosp-desktop/js/icons.js'), 'utf8');
     expect(glyph).toMatch(/python: `<svg viewBox="0 0 24 24"/);
   });
 
   it('storage-stats.js：python_history_v1 + python_draft_v1 归属登记', () => {
-    const src = readFileSync(join(ROOT, 'ios-desktop/js/storage-stats.js'), 'utf8');
+    const src = readFileSync(join(ROOT, 'aosp-desktop/js/storage-stats.js'), 'utf8');
     expect(src).toContain("['python_history_v1', 'python']");
     expect(src).toContain("['python_draft_v1', 'python']");
   });
 
   it('terminal-core.js：APPS 表入列 python（41 应用）+ resolveTarget 别名（py/repl/蛇）', () => {
-    const src = readFileSync(join(ROOT, 'ios-desktop/js/terminal-core.js'), 'utf8');
+    const src = readFileSync(join(ROOT, 'aosp-desktop/js/terminal-core.js'), 'utf8');
     expect(src).toContain("['python', 'Python', 'python', 'py', 'repl', '蛇']");
     const c2 = { window: {} };
     new Function('window', src)(c2.window);

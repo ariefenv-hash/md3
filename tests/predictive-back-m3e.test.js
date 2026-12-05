@@ -24,24 +24,24 @@ import { dirname, join } from 'node:path';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const src = (p) => readFileSync(join(ROOT, p), 'utf-8');
 
-const utilsJs = src('ios-desktop/js/utils.js');
-const stateJs = src('ios-desktop/js/state.js');
-const appWindowJs = src('ios-desktop/js/app-window.js');
-const pageStackJs = src('ios-desktop/js/page-stack.js');
-const gesturesJs = src('ios-desktop/js/gestures.js');
-const filesJs = src('ios-desktop/js/apps/files.js');
-const filesCss = src('ios-desktop/css/files-app.css');
-const m3eJs = src('ios-desktop/js/m3e.js');
-const m3eCss = src('ios-desktop/css/m3e.css');
-const pullPanelsCss = src('ios-desktop/css/pull-panels.css');
-const mainJs = src('ios-desktop/js/main.js');
-const indexHtml = src('ios-desktop/index.html');
+const utilsJs = src('aosp-desktop/js/utils.js');
+const stateJs = src('aosp-desktop/js/state.js');
+const appWindowJs = src('aosp-desktop/js/app-window.js');
+const pageStackJs = src('aosp-desktop/js/page-stack.js');
+const gesturesJs = src('aosp-desktop/js/gestures.js');
+const filesJs = src('aosp-desktop/js/apps/files.js');
+const filesCss = src('aosp-desktop/css/files-app.css');
+const m3eJs = src('aosp-desktop/js/m3e.js');
+const m3eCss = src('aosp-desktop/css/m3e.css');
+const pullPanelsCss = src('aosp-desktop/css/pull-panels.css');
+const mainJs = src('aosp-desktop/js/main.js');
+const indexHtml = src('aosp-desktop/index.html');
 const swJs = src('sw.js');
 
 // ==================== A. 官方预测性返回 ====================
 describe('v7.72 · A 官方预测性返回（全系统统一）', () => {
   test('pbDecelerate：官方 STANDARD_DECELERATE 同构（三次 ease-out，端点保真）', async () => {
-    const { pbDecelerate } = await import(join(ROOT, 'ios-desktop/js/utils.js'));
+    const { pbDecelerate } = await import(join(ROOT, 'aosp-desktop/js/utils.js'));
     expect(pbDecelerate(0)).toBe(0);
     expect(pbDecelerate(1)).toBe(1);
     expect(pbDecelerate(0.5)).toBeCloseTo(0.875, 5); // 前段反馈放大（斜率 3 → 1）
@@ -96,7 +96,7 @@ describe('v7.72 · A 官方预测性返回（全系统统一）', () => {
 // ==================== B. M3E 组件全家桶 ====================
 describe('v7.72 · B M3E 组件（LoadingIndicator / SplitButton / ButtonGroup）', () => {
   test('m3e.js 纯函数内核（v7.75 忠实源文件重写）：七形顶点表 + 形变对 + 官方常数 + spring', async () => {
-    const m3e = await import(join(ROOT, 'ios-desktop/js/m3e.js'));
+    const m3e = await import(join(ROOT, 'aosp-desktop/js/m3e.js'));
     // 官方七形环形序列：SoftBurst→Cookie9→Pentagon→Pill→Sunny→Cookie4→Oval
     // 每形为单位化顶点多边形（M×2 数值数组，buildOutline+normalizeUnit 产物）
     expect(m3e.M3E_LOADER_SHAPES).toHaveLength(7);
@@ -162,7 +162,7 @@ describe('v7.72 · B M3E 组件（LoadingIndicator / SplitButton / ButtonGroup�
   });
 
   test('沙箱桥运行时（happy-dom）：create/mount/stop 生命周期 + 脱文档自回收', async () => {
-    const m3e = await import(join(ROOT, 'ios-desktop/js/m3e.js'));
+    const m3e = await import(join(ROOT, 'aosp-desktop/js/m3e.js'));
     const el = document.createElement('div');
     document.body.appendChild(el);
     const inst = m3e.createM3eLoadingIndicator({ size: 24, contained: true });

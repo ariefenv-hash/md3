@@ -18,7 +18,7 @@ import {
   SWAP_ON, SWAP_OFF, REVEAL_START, REVEAL_END, NOTI_FADE_END, NOTI_SHIFT_PX,
   clamp01, computePose, isMorphable, poseCssAt,
   shouldSwapOn, shouldSwapOff, foldedRevealAlpha, notiAlpha, notiShiftPx,
-} from '../ios-desktop/js/scene-morph.js';
+} from '../aosp-desktop/js/scene-morph.js';
 
 // ==================== A. 纯逻辑 ====================
 describe('v8.3 #83 · A scene-morph 纯逻辑：位姿差分与插值', () => {
@@ -118,11 +118,11 @@ describe('v8.3 #83 · A2 交接滞回阈与渐现曲线', () => {
 
 // ==================== B. 接线锚 ====================
 describe('v8.3 #83 · B 接线锚（同面展开相位机）', () => {
-  const gestureJs = read('ios-desktop/js/pull-down-gesture.js');
-  const morphJs = read('ios-desktop/js/scene-morph.js');
-  const qsJs = read('ios-desktop/js/quick-settings.js');
-  const css = read('ios-desktop/css/pull-panels.css');
-  const indexHtml = read('ios-desktop/index.html');
+  const gestureJs = read('aosp-desktop/js/pull-down-gesture.js');
+  const morphJs = read('aosp-desktop/js/scene-morph.js');
+  const qsJs = read('aosp-desktop/js/quick-settings.js');
+  const css = read('aosp-desktop/css/pull-panels.css');
+  const indexHtml = read('aosp-desktop/index.html');
 
   it('scene-morph.js 纯逻辑纪律：零 DOM 访问（纯函数层，与 aosp-* 模块同律）', () => {
     expect(morphJs).not.toContain('document.');

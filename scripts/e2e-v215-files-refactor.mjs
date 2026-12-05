@@ -4,7 +4,7 @@
 import { chromium } from 'playwright';
 import { existsSync } from 'node:fs';
 
-const BASE = process.env.MD3_BASE || 'http://127.0.0.1:8080/ios-desktop/index.html?nolock=1';
+const BASE = process.env.MD3_BASE || 'http://127.0.0.1:8080/aosp-desktop/index.html?nolock=1';
 let pass = 0, fail = 0; const fails = [];
 function check(name, cond, extra) {
   if (cond) { pass++; console.log('  PASS ' + name); }

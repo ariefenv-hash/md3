@@ -15,7 +15,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const URL = 'http://127.0.0.1:8081/ios-desktop/index.html?nolock=1';
+const URL = 'http://127.0.0.1:8081/aosp-desktop/index.html?nolock=1';
 const OUT = join(root, 'docs/v813');
 mkdirSync(OUT, { recursive: true });
 

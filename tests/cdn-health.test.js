@@ -7,7 +7,7 @@
 //   ② 决定性复测（2026-11-09 00:15Z）：gh 通道 403(#298, 11-08) ↔ 200×3（11-09）交替，
 //     「通道可用性会变」(#18 §7.1②) 成立 → 交付从「换通道」修正为「健康检查先行」
 //     （换通道不可依赖波动窗口；raw.githubusercontent 本沙箱实测 000 不可达不作为方向）。
-//   ③ 落地面：ios-desktop/js/pkg/cdn-health.js 纯逻辑核（零依赖零 DOM，注入式存储）+
+//   ③ 落地面：aosp-desktop/js/pkg/cdn-health.js 纯逻辑核（零依赖零 DOM，注入式存储）+
 //     appstore.fetchChainJson 接线（失败源拉黑 sessionStorage / 成功复活 / 链过滤 /
 //     全滤空破黑保「重试」逃生门）。
 //   ④ 边界：同源相对地址永不拉黑（SW cacheFirst 管辖口径）；仅跨域 CDN 源参与黑名单。
@@ -29,14 +29,14 @@ import {
   blockSource,
   reviveSource,
   filterChainByHealth,
-} from '../ios-desktop/js/pkg/cdn-health.js';
+} from '../aosp-desktop/js/pkg/cdn-health.js';
 
-import { CATALOG_URL, CDN_CATALOG_URL, catalogFetchChain } from '../ios-desktop/js/pkg/pkg-catalog.js';
+import { CATALOG_URL, CDN_CATALOG_URL, catalogFetchChain } from '../aosp-desktop/js/pkg/pkg-catalog.js';
 
 const ROOT = resolve(__dirname, '..');
 const src = (p) => readFileSync(resolve(ROOT, p), 'utf8');
 
-const CDN = 'https://cdn.jsdelivr.net/gh/ariefenv-hash/md3@main/ios-desktop/catalog.json';
+const CDN = 'https://cdn.jsdelivr.net/gh/ariefenv-hash/md3@main/aosp-desktop/catalog.json';
 const T0 = 1762900000000; // 固定时间基（2026-11-12 前后量级，测试不受真实时钟影响）
 
 /** 极简 Map 存储（Storage 语义子集：getItem/setItem/removeItem） */
@@ -111,7 +111,7 @@ describe('v11.50 #302 cdn-health 纯逻辑核：拉黑 / 复活 / TTL', () => {
     expect(isRemoteSource('http://example.com/y')).toBe(true);
     expect(isRemoteSource('catalog.json')).toBe(false);
     expect(isRemoteSource('data:image/png;base64,x')).toBe(false);
-    expect(CDN_HEALTH_KEY_PREFIX).toBe('ios-desktop:cdn-health:');
+    expect(CDN_HEALTH_KEY_PREFIX).toBe('aosp-desktop:cdn-health:');
     expect(CDN_HEALTH_TTL_MS).toBe(24 * 60 * 60 * 1000);
     expect(CDN_HEALTH_REASON_MAX).toBe(120);
   });
@@ -167,7 +167,7 @@ describe('v11.50 #302 filterChainByHealth 链过滤与破黑逃生门', () => {
 });
 
 describe('v11.50 #302 appstore.fetchChainJson 接线锚（源码串锚）', () => {
-  const appstore = src('ios-desktop/js/apps/appstore.js');
+  const appstore = src('aosp-desktop/js/apps/appstore.js');
 
   it('B5 import 与 window 桥九件套在册', () => {
     expect(appstore).toContain("import { filterChainByHealth, blockSource, reviveSource } from '../pkg/cdn-health.js';");
@@ -201,28 +201,28 @@ describe('v11.50 #302 appstore.fetchChainJson 接线锚（源码串锚）', () =
 
 describe('v11.50 #302 通道清点锚（33 处清点结论固化）', () => {
   it('C1 CDN 兜底位保留（通道波动实证：403↔200 交替，不依赖波动窗口换通道）', () => {
-    expect(CDN_CATALOG_URL).toBe('https://cdn.jsdelivr.net/gh/ariefenv-hash/md3@main/ios-desktop/catalog.json');
+    expect(CDN_CATALOG_URL).toBe('https://cdn.jsdelivr.net/gh/ariefenv-hash/md3@main/aosp-desktop/catalog.json');
     const chain = catalogFetchChain();
     expect(chain[0]).toBe(CATALOG_URL);
     expect(chain[1]).toBe(CDN_CATALOG_URL);
   });
 
   it('C2 pyodide / OCR 通道零触碰（复测 200 健康车道边界锚）', () => {
-    const py = src('ios-desktop/js/python-core.js');
+    const py = src('aosp-desktop/js/python-core.js');
     expect(py).toContain("var PYODIDE_URL = 'https://cdn.jsdelivr.net/pyodide/' + PYODIDE_VERSION + '/full/pyodide.js';");
     // OCR vendor 两处兜底归 v852 锚管，此处仅锚文件未被本轮改动形态（jsdelivr 兜底仍恰两处的载体存在）
-    expect(src('ios-desktop/apps/_shared/vendor/ocr/worker.min.js')).toContain('cdn.jsdelivr.net');
+    expect(src('aosp-desktop/apps/_shared/vendor/ocr/worker.min.js')).toContain('cdn.jsdelivr.net');
   });
 
   it('C3 cdn-health.js 纯逻辑核零环判据（#147 同款）：零 import 零 require 零 DOM', () => {
-    const s = src('ios-desktop/js/pkg/cdn-health.js');
+    const s = src('aosp-desktop/js/pkg/cdn-health.js');
     expect(s).not.toMatch(/(^|[^.\w])import\s/);
     expect(s).not.toMatch(/require\(/);
     expect(s).not.toMatch(/document\.|window\./);
   });
 
   it('C4 pkg-catalog ⑤ 通道波动实录注释在册（清点结论文档化锚）', () => {
-    const s = src('ios-desktop/js/pkg/pkg-catalog.js');
+    const s = src('aosp-desktop/js/pkg/pkg-catalog.js');
     expect(s).toContain('#302 复测 2026-11-09');
     expect(s).toContain('cdn-health.js 源健康检查兜底');
   });

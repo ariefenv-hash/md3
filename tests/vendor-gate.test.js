@@ -104,7 +104,7 @@ describe('vendor-gate · B runQualityAudit 接线（报告 + 拦截，K 段同�
 
 describe('vendor-gate · C 建议②③施工面锚（dice 懒装载 + PRECACHE_EXCLUDE 按需缓存）', () => {
   it('C1 dice 静态 import 退役 + 首交互懒装载器在位（importmap 原样保留）', () => {
-    const dice = readFileSync(join(ROOT, 'ios-desktop/apps/dice/index.html'), 'utf8');
+    const dice = readFileSync(join(ROOT, 'aosp-desktop/apps/dice/index.html'), 'utf8');
     expect(dice).not.toMatch(/^import \* as THREE from 'three';$/m); // 静态 import 退役
     expect(dice).toContain('function loadLibs()');
     expect(dice).toContain("import('three')");
@@ -116,7 +116,7 @@ describe('vendor-gate · C 建议②③施工面锚（dice 懒装载 + PRECACHE_
   });
 
   it('C2 预装载可达路径守卫六条：spawnDice/throwDice/updateSettings/handleWallpaperUpload + state 字面量后移', () => {
-    const dice = readFileSync(join(ROOT, 'ios-desktop/apps/dice/index.html'), 'utf8');
+    const dice = readFileSync(join(ROOT, 'aosp-desktop/apps/dice/index.html'), 'utf8');
     expect(dice).toContain("if (!THREE) { bootWhenNeeded(); return; } // #280 ②：预装载可达路径守卫（selectType/setD6Style/adjustCount/resetToDefault 共用）");
     expect(dice).toContain("if (!state.world) { bootWhenNeeded(); return; } // #280 ②：预装载可达路径守卫（roll 按钮+摇晃 handleMotion）");
     expect(dice).toMatch(/if \(state\.world\) \{ state\.world\.gravity\.set/);
@@ -128,22 +128,22 @@ describe('vendor-gate · C 建议②③施工面锚（dice 懒装载 + PRECACHE_
   it('C3 PRECACHE_EXCLUDE 十二件 vendor 按需缓存（单一真源模块，双消费方同源导入）+ 既有 cacheFirst 回填语义注记', () => {
     const exclSrc = readFileSync(join(ROOT, 'scripts/lib/precache-exclude.mjs'), 'utf8');
     for (const u of [
-      'ios-desktop/apps/_shared/vendor/three.module.js',
-      'ios-desktop/apps/_shared/vendor/cannon-es.js',
-      'ios-desktop/apps/_shared/vendor/geometries/RoundedBoxGeometry.js',
-      'ios-desktop/apps/_shared/vendor/phosphor/style.css',
-      'ios-desktop/apps/_shared/vendor/phosphor/Phosphor.woff2',
-      'ios-desktop/apps/_shared/vendor/ocr/tesseract-bundle.mjs',
-      'ios-desktop/apps/_shared/vendor/ocr/worker.min.js',
-      'ios-desktop/apps/_shared/vendor/ocr/tesseract-core-simd-lstm.wasm.js',
-      'ios-desktop/apps/_shared/vendor/ocr/tesseract-core-lstm.wasm.js',
-      'ios-desktop/apps/_shared/vendor/ocr/langs/eng.traineddata.gz',
-      'ios-desktop/apps/_shared/vendor/ocr/langs/chi_sim.traineddata.gz',
-      'ios-desktop/apps/_shared/vendor/ocr/langs/chi_tra.traineddata.gz',
+      'aosp-desktop/apps/_shared/vendor/three.module.js',
+      'aosp-desktop/apps/_shared/vendor/cannon-es.js',
+      'aosp-desktop/apps/_shared/vendor/geometries/RoundedBoxGeometry.js',
+      'aosp-desktop/apps/_shared/vendor/phosphor/style.css',
+      'aosp-desktop/apps/_shared/vendor/phosphor/Phosphor.woff2',
+      'aosp-desktop/apps/_shared/vendor/ocr/tesseract-bundle.mjs',
+      'aosp-desktop/apps/_shared/vendor/ocr/worker.min.js',
+      'aosp-desktop/apps/_shared/vendor/ocr/tesseract-core-simd-lstm.wasm.js',
+      'aosp-desktop/apps/_shared/vendor/ocr/tesseract-core-lstm.wasm.js',
+      'aosp-desktop/apps/_shared/vendor/ocr/langs/eng.traineddata.gz',
+      'aosp-desktop/apps/_shared/vendor/ocr/langs/chi_sim.traineddata.gz',
+      'aosp-desktop/apps/_shared/vendor/ocr/langs/chi_tra.traineddata.gz',
     ]) expect(exclSrc).toContain(`'${u}'`);
     // 单一真源收敛：vite.config.js 与 verify-dist 双消费方均 import 共享模块（双拷贝陷阱根治）
     expect(VITE_CFG).toContain("from './scripts/lib/precache-exclude.mjs'");
-    expect(VITE_CFG).not.toContain("'ios-desktop/apps/_shared/vendor/three.module.js'"); // vite.config 不再内联清单
+    expect(VITE_CFG).not.toContain("'aosp-desktop/apps/_shared/vendor/three.module.js'"); // vite.config 不再内联清单
     const verifySrc = readFileSync(join(ROOT, 'scripts/verify-dist.mjs'), 'utf8');
     expect(verifySrc).toContain("from './lib/precache-exclude.mjs'");
     expect(VITE_CFG).toContain('scripts/lib/precache-exclude.mjs');
@@ -155,12 +155,12 @@ describe('vendor-gate · C 建议②③施工面锚（dice 懒装载 + PRECACHE_
 
   it('C4 生成件单源自洽：vendor-consumers.json 与 PRECACHE_EXCLUDE 交集 = 排除清单 12 件（防双轨漂移）', () => {
     const inv = JSON.parse(readFileSync(INVENTORY_PATH, 'utf8'));
-    const precached = inv.files.filter((f) => !f.precache).map((f) => 'ios-desktop/apps/_shared/' + f.path);
+    const precached = inv.files.filter((f) => !f.precache).map((f) => 'aosp-desktop/apps/_shared/' + f.path);
     // 生成件 precache 标志以盘上 dist 清单为真源——重构建后 12 件应翻 false；当前 dist 尚未
     // 重构建（precache 面更新随本卷 build 再生），此处锚「排除清单与生成件 vendor 路径同构」：
-    const vendorPaths = inv.files.map((f) => 'ios-desktop/apps/_shared/' + f.path);
+    const vendorPaths = inv.files.map((f) => 'aosp-desktop/apps/_shared/' + f.path);
     for (const u of vendorPaths) {
-      if (VITE_CFG.includes(`'${u}'`)) expect(u).toMatch(/^ios-desktop\/apps\/_shared\/vendor\//);
+      if (VITE_CFG.includes(`'${u}'`)) expect(u).toMatch(/^aosp-desktop\/apps\/_shared\/vendor\//);
     }
     expect(precached.length + inv.files.filter((f) => f.precache).length).toBe(inv.files.length); // 零遗漏
   });

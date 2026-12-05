@@ -8,7 +8,7 @@
 //   验收：断网全功能（词库+发音）；进度持久化；复习调度纯函数化可单测
 //
 // 测试口径：
-//   ① 纯函数直驱——import ios-desktop/js/word-core.js（顶层零副作用 node 安全，
+//   ① 纯函数直驱——import aosp-desktop/js/word-core.js（顶层零副作用 node 安全，
 //      v8.38 fx-core 同款 new Function 沙箱提取 __wordCore）：词库纪律 / 日键 /
 //      normalizeProgress 降级 / buildQueue 确定性 / applyGrade 阶梯 / statsOf
 //   ② 源码锚定——IIFE 零 export / 两级上行 / freeze-shim / Web Speech 双声 /
@@ -20,13 +20,13 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const coreSrc = readFileSync(join(root, 'ios-desktop/js/word-core.js'), 'utf8');
-const page = readFileSync(join(root, 'ios-desktop/apps/word/index.html'), 'utf8');
-const wrapper = readFileSync(join(root, 'ios-desktop/js/apps/word.js'), 'utf8');
-const appsData = readFileSync(join(root, 'ios-desktop/js/apps-data.js'), 'utf8');
-const appIcons = readFileSync(join(root, 'ios-desktop/js/app-icons.js'), 'utf8');
-const icons = readFileSync(join(root, 'ios-desktop/js/icons.js'), 'utf8');
-const storageStats = readFileSync(join(root, 'ios-desktop/js/storage-stats.js'), 'utf8');
+const coreSrc = readFileSync(join(root, 'aosp-desktop/js/word-core.js'), 'utf8');
+const page = readFileSync(join(root, 'aosp-desktop/apps/word/index.html'), 'utf8');
+const wrapper = readFileSync(join(root, 'aosp-desktop/js/apps/word.js'), 'utf8');
+const appsData = readFileSync(join(root, 'aosp-desktop/js/apps-data.js'), 'utf8');
+const appIcons = readFileSync(join(root, 'aosp-desktop/js/app-icons.js'), 'utf8');
+const icons = readFileSync(join(root, 'aosp-desktop/js/icons.js'), 'utf8');
+const storageStats = readFileSync(join(root, 'aosp-desktop/js/storage-stats.js'), 'utf8');
 
 // ---------- 沙箱：经典脚本 IIFE 无 export——new Function 注入 stub window 提取 ----------
 function loadWordCore() {

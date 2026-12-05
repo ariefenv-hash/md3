@@ -25,7 +25,7 @@ const ROOT = resolve(__dirname, '..');
 const src = (p) => readFileSync(resolve(ROOT, p), 'utf8');
 
 describe('v8.34 #22⑪ two-pane support 收官裁决', () => {
-  const tp = src('ios-desktop/js/apps/settings-two-pane.js');
+  const tp = src('aosp-desktop/js/apps/settings-two-pane.js');
 
   it('support 行 hidden:true（UNSUPPorted_ON_DEVICE 门控隐藏，v8.31 security 同律）', () => {
     expect(tp).toContain("key: 'support', icon: 'topSupport', plate: 'purple', label: '提示和支持', sub: '', hidden: true");
@@ -57,7 +57,7 @@ describe('v8.34 #22⑪ two-pane support 收官裁决', () => {
 
 describe('v8.34 #22⑪ 字符纪律', () => {
   it('新增注记段零 emoji（切片范围仅本轮新增，全文负断言防历史字符误报）', () => {
-    const tp = src('ios-desktop/js/apps/settings-two-pane.js');
+    const tp = src('aosp-desktop/js/apps/settings-two-pane.js');
     const i = tp.indexOf('v8.34 #22⑪ 收官裁决');
     const seg = tp.slice(i, tp.indexOf("{ key: 'support'", i));
     const emojiRe = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u;

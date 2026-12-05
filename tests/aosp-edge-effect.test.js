@@ -9,8 +9,8 @@
 //   · EdgeGlow.draw(ctx) 用最小 Canvas2D 替身完成绘制推进并返回活跃标记
 
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { EdgeEffect, EDGE_TYPE_STRETCH, EDGE_TYPE_GLOW, EDGE_TYPE_NONE } from '../ios-desktop/js/aosp/edge-effect.js';
-import { EdgeGlow } from '../ios-desktop/js/aosp/edge-glow.js';
+import { EdgeEffect, EDGE_TYPE_STRETCH, EDGE_TYPE_GLOW, EDGE_TYPE_NONE } from '../aosp-desktop/js/aosp/edge-effect.js';
+import { EdgeGlow } from '../aosp-desktop/js/aosp/edge-glow.js';
 
 let nowMs = 1_000_000;
 let spy;

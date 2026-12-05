@@ -1,6 +1,6 @@
 // probe-v83-reverse.mjs — 回程拖拽状态探针（定位 S10 反向交接失败根因后即删）
 import { chromium } from 'playwright';
-const LIVE = process.env.MD3_BASE || 'http://127.0.0.1:8080/ios-desktop/index.html?nolock=1';
+const LIVE = process.env.MD3_BASE || 'http://127.0.0.1:8080/aosp-desktop/index.html?nolock=1';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const log = (...a) => console.log(...a);
 

@@ -11,9 +11,9 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const CAM = readFileSync(join(ROOT, 'ios-desktop/apps/camera/index.html'), 'utf-8');
-const CAM_CORE = readFileSync(join(ROOT, 'ios-desktop/apps/camera/core.js'), 'utf-8'); // v11.50 #286 续：cameraCore 真身单源（内联实现上移后锚随实现走）
-const PHOTOS = readFileSync(join(ROOT, 'ios-desktop/apps/photos/index.html'), 'utf-8');
+const CAM = readFileSync(join(ROOT, 'aosp-desktop/apps/camera/index.html'), 'utf-8');
+const CAM_CORE = readFileSync(join(ROOT, 'aosp-desktop/apps/camera/core.js'), 'utf-8'); // v11.50 #286 续：cameraCore 真身单源（内联实现上移后锚随实现走）
+const PHOTOS = readFileSync(join(ROOT, 'aosp-desktop/apps/photos/index.html'), 'utf-8');
 
 describe('v9.14 #175 camera → VFS /photos 数据闭环', () => {
   it('拍照直写 VFS：saveToGallery 内 fs.write("/photos/"+name) 在册且失败静默', () => {

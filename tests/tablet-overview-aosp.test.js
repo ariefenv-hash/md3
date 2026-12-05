@@ -33,8 +33,8 @@ let actionsRow;
 
 beforeAll(async () => {
   W = await bootDesktop();
-  recent = await import('../ios-desktop/js/recent-apps.js');
-  prefs = await import('../ios-desktop/js/desktop-prefs.js');
+  recent = await import('../aosp-desktop/js/recent-apps.js');
+  prefs = await import('../aosp-desktop/js/desktop-prefs.js');
   deck = document.getElementById('recentCardsDeck');
   actionsRow = document.getElementById('recentActionsRow');
   W.__lockTest.instantUnlock();
@@ -50,7 +50,7 @@ const parseScale = (transform) => {
 };
 
 describe('v7.68 · 源码锚定（AOSP 同构五件套）', () => {
-  const js = src('ios-desktop/js/recent-apps.js');
+  const js = src('aosp-desktop/js/recent-apps.js');
 
   test('① 带垂直居中：焦点卡 ty = bandCenter - (10 + focusH/2)', () => {
     expect(js).toContain('const bandCenter = deckH / 2;');

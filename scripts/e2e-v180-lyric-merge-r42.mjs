@@ -8,7 +8,7 @@ import { mkdirSync } from 'node:fs';
 
 const SHOT = new URL('../docs/v913/lyric-merge-music.png', import.meta.url).pathname;
 const CHROME = '/home/z/.cache/ms-playwright/chromium-1200/chrome-linux64/chrome';
-const BASE = process.env.E2E_BASE || 'http://127.0.0.1:8080/ios-desktop/index.html?nolock=1';
+const BASE = process.env.E2E_BASE || 'http://127.0.0.1:8080/aosp-desktop/index.html?nolock=1';
 let pass = 0, fail = 0;
 const t = (name, cond, detail = '') => {
   if (cond) { pass++; console.log(`  ok  ${name}${detail ? ' | ' + detail : ''}`); }
@@ -26,8 +26,8 @@ await sleep(2500);
 
 // 打开音乐应用（歌词制作已并入，无独立 lyricmaker 应用）
 const openMusic = () => page.evaluate(async () => {
-  const { initialApps } = await import('/ios-desktop/js/apps-data.js');
-  const { openApp } = await import('/ios-desktop/js/app-window.js');
+  const { initialApps } = await import('/aosp-desktop/js/apps-data.js');
+  const { openApp } = await import('/aosp-desktop/js/app-window.js');
   openApp(initialApps.findIndex(a => a.id === 'music'));
 });
 await openMusic();
@@ -37,7 +37,7 @@ const mframe = () => page.frames().find(f => f.url().includes('apps/music/index.
 t('P1 music iframe 挂载（lyric-core/桥 载入，独立 lyricmaker 应用已不在册）', !!mframe() && await mframe().evaluate(() =>
   !!window.__lyricCore && !!window.__lyricMakerUI));
 t('P2 独立应用撤号：apps-data 无 lyricmaker 条目', await page.evaluate(async () => {
-  const { initialApps } = await import('/ios-desktop/js/apps-data.js');
+  const { initialApps } = await import('/aosp-desktop/js/apps-data.js');
   // v11.38 #284 批16 重锚：聚合数 48 → 52（v11.37 #132 chess 上户后口径，lyric-merge.test.js 撤号锚同源；非本卡回归）
   return initialApps.every(a => a.id !== 'lyricmaker') && initialApps.length === 52;
 }));

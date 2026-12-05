@@ -5,10 +5,10 @@
 
 ## 一、信任模型一条线
 
-**内置子应用 = 可信同源全权。** `ios-desktop/index.html` 内 41 个 iframe 子应用全部**无 sandbox 属性**且与宿主同源——这不是疏漏，是当前架构的**显式依赖**：子应用经 `window.__vfs` / `window.__clipboard` 等宿主桥工作（#286 范式：`window.__<app>Core` 出口注册面 + 内联委托等值换算），加 sandbox 会全断。同源意味着子应用可达面包括：
+**内置子应用 = 可信同源全权。** `aosp-desktop/index.html` 内 41 个 iframe 子应用全部**无 sandbox 属性**且与宿主同源——这不是疏漏，是当前架构的**显式依赖**：子应用经 `window.__vfs` / `window.__clipboard` 等宿主桥工作（#286 范式：`window.__<app>Core` 出口注册面 + 内联委托等值换算），加 sandbox 会全断。同源意味着子应用可达面包括：
 
 - **宿主 DOM 全权**：读写父文档任意节点、注入样式、拦截事件；
-- **localStorage 全权**：跨应用读写全部键（含宿主设置面 `ios-desktop:*` 与其他应用私有键，#283 四套并存现状）；
+- **localStorage 全权**：跨应用读写全部键（含宿主设置面 `aosp-desktop:*` 与其他应用私有键，#283 四套并存现状）；
 - **window.__\* 桥全权**：调用全部已注册出口（globals 生成件 264 键水位，v316-E 台账）；
 - **同源 fetch/XHR**：以宿主 origin 访问任意同源资源（含 VFS 数据面）。
 
@@ -16,7 +16,7 @@
 
 ## 二、postMessage 监听点盘点（87 点 · 三态）
 
-全仓运行时面（`ios-desktop/` + 根三件，排除 `js/aosp/` vendor 参考目录）`addEventListener('message')` / `.onmessage =` 共 **87 处**，逐 handler 静态窗（30 行注释跳过）三态：
+全仓运行时面（`aosp-desktop/` + 根三件，排除 `js/aosp/` vendor 参考目录）`addEventListener('message')` / `.onmessage =` 共 **87 处**，逐 handler 静态窗（30 行注释跳过）三态：
 
 | 态 | 处数 | 判据 |
 |---|---|---|

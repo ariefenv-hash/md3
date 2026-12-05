@@ -25,7 +25,7 @@ await new Promise((r) => server.listen(PORT, r));
 const exe = process.env.MD3_CHROME || '/home/z/.cache/ms-playwright/chromium-1200/chrome-linux64/chrome';
 const browser = await chromium.launch({ executablePath: exe, args: ['--no-sandbox'] });
 const page = await browser.newPage({ viewport: { width: 420, height: 900 } });
-await page.goto(`http://127.0.0.1:${PORT}/ios-desktop/index.html`, { waitUntil: 'load' });
+await page.goto(`http://127.0.0.1:${PORT}/aosp-desktop/index.html`, { waitUntil: 'load' });
 await page.waitForTimeout(2000);
 // 解锁：官方回归钩子 instantUnlock（lock-screen.js __lockTest）
 await page.evaluate(() => { window.__lockTest && window.__lockTest.instantUnlock && window.__lockTest.instantUnlock(); });

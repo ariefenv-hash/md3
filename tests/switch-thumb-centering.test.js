@@ -44,7 +44,7 @@ function ruleBody(css, selector) {
 }
 
 describe('v7.91 · 开关小球：无向下投影（AOSP thumb 无阴影）', () => {
-  const css = src('ios-desktop/css/md3-theme.css');
+  const css = src('aosp-desktop/css/md3-theme.css');
 
   test('.md3-switch .thumb 规则体内不含 box-shadow 声明', () => {
     const body = ruleBody(css, '.md3-switch .thumb {');
@@ -70,7 +70,7 @@ describe('v7.91 · 开关小球：无向下投影（AOSP thumb 无阴影）', ()
 });
 
 describe('v7.91 · 几何锚定（ThumbNode 逐值，禁止回退到 16dp 旧几何）', () => {
-  const js = src('ios-desktop/js/m3-controls.js');
+  const js = src('aosp-desktop/js/m3-controls.js');
 
   test('尺寸令牌：两态恒 24 / 按压 28', () => {
     expect(js).toContain('const THUMB_REST = 24;');
@@ -96,7 +96,7 @@ describe('v7.91 · 几何锚定（ThumbNode 逐值，禁止回退到 16dp 旧几
 });
 
 describe('v7.91 · AOSP 令牌回抄（禁用态 / 48dp 触控目标 / 焦点环）', () => {
-  const css = src('ios-desktop/css/md3-theme.css');
+  const css = src('aosp-desktop/css/md3-theme.css');
 
   test('禁用态按 SwitchTokens 三档令牌（12% / 38% / surface），不再是整块 opacity', () => {
     expect(css).toContain('.md3-switch input:disabled:not(:checked) + .slider');

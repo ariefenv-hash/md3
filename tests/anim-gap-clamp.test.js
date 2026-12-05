@@ -22,13 +22,13 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { EMPHASIZED } from '../ios-desktop/js/aosp/interpolators.js';
+import { EMPHASIZED } from '../aosp-desktop/js/aosp/interpolators.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const awSrc = readFileSync(join(root, 'ios-desktop/js/app-window.js'), 'utf8');
+const awSrc = readFileSync(join(root, 'aosp-desktop/js/app-window.js'), 'utf8');
 // #284 批24（v11.50）：物理循环簇（dtClamp/gapBuf/STEP/MAX_SUBSTEPS/arm/settle/radialField 口径）单源迁
 // app-window-physics.js——簇体断言抽取源改读新文件；宿主面（观测桥/三跳变源）留读 app-window.js
-const phSrc = readFileSync(join(root, 'ios-desktop/js/app-window-physics.js'), 'utf8');
+const phSrc = readFileSync(join(root, 'aosp-desktop/js/app-window-physics.js'), 'utf8');
 
 describe('v11.50 · A. 双层钳制公式与常数（app-window-physics.js frame()·批24随簇迁源）', () => {
   it('dtClamp = min(gapMed × 1.5, 0.017) 在册（陡段封顶 1/60s + 环境自适应双层）', () => {

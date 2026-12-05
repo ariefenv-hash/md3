@@ -16,9 +16,9 @@ import { fileURLToPath } from 'node:url';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => readFileSync(join(ROOT, p), 'utf-8');
 
-const TYPING = read('ios-desktop/apps/typing/index.html');
-const CIRCLE = read('ios-desktop/apps/drawcircle/index.html');
-const GRAVITY = read('ios-desktop/apps/gravity/index.html');
+const TYPING = read('aosp-desktop/apps/typing/index.html');
+const CIRCLE = read('aosp-desktop/apps/drawcircle/index.html');
+const GRAVITY = read('aosp-desktop/apps/gravity/index.html');
 const TPL_HTML = read('scripts/app-template-multi/index.html');
 const TPL_CSS = read('scripts/app-template-multi/style.css');
 const TPL_MJS = read('scripts/app-template-multi/app.mjs');
@@ -48,7 +48,7 @@ describe('v11.22 #181 typing：#179 六条准入整改', () => {
     // v11.22 #227 单源化：thumb 几何规范在 _shared/idle-slider.css，本地零伪元素
     expect(TYPING).toContain('../_shared/idle-slider.css');
     expect(TYPING).not.toMatch(/::-webkit-slider-thumb/);
-    const gsf = readFileSync(join(ROOT, 'ios-desktop/apps/_shared/idle-slider.css'), 'utf-8'); // 组件单一真源（命名沿用本窗史实变量）
+    const gsf = readFileSync(join(ROOT, 'aosp-desktop/apps/_shared/idle-slider.css'), 'utf-8'); // 组件单一真源（命名沿用本窗史实变量）
     expect(gsf).toMatch(/width: 4px;\s*\n\s*height: 44px/);          // Handle 4×44
     expect(gsf).toMatch(/width: 2px;\s*\n\s*border-radius: 1px/);  // Focus/Pressed 减半
     expect(TYPING).toMatch(/setProperty\('--p'/);
@@ -169,7 +169,7 @@ describe('v11.22 #228/#230 构建期应用质量门禁（vite.config.js 全量�
 
 describe('v11.22 #181 回归：注册链零变化（存量整改零新增应用）', () => {
   it('apps-data 聚合不变：三应用 import/聚合原位（本批为存量整改零新增应用）', () => {
-    const appsData = read('ios-desktop/js/apps-data.js');
+    const appsData = read('aosp-desktop/js/apps-data.js');
     expect(appsData).toMatch(/import typing from '\.\/apps\/typing\.js'/);
     expect(appsData).toMatch(/import drawcircle from '\.\/apps\/drawcircle\.js'/);
     expect(appsData).toMatch(/import gravity from '\.\/apps\/gravity\.js'/);

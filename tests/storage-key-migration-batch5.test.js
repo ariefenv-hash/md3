@@ -11,11 +11,11 @@ const read = (f) => readFileSync(join(ROOT, f), 'utf8');
 
 const CASES = [
   // [文件, 常量, 旧键, 新键, 落点数描述]
-  ['ios-desktop/apps/notes/index.html', 'MEMOS_KEY', 'memos', 'ios-desktop:notes-memos', '装载读/save 写/onRefresh 重读三落点'],
-  ['ios-desktop/apps/reminders/index.html', 'GROUPS_KEY', 'md3_groups', 'ios-desktop:reminders-groups', '装载读/save 写/onRefresh 重读三落点'],
-  ['ios-desktop/apps/reminders/index.html', 'TASKS_KEY', 'md3_tasks', 'ios-desktop:reminders-tasks', '装载读/save 写/onRefresh 重读三落点'],
-  ['ios-desktop/apps/translate/index.html', 'HISTORY_KEY', 'translationHistory', 'ios-desktop:translate-history', '装载读/save/清空/onRefresh/VFS 回写五落点'],
-  ['ios-desktop/apps/translate/index.html', 'VISITED_KEY', 'visited', 'ios-desktop:translate-visited', '首访判定+双写三落点'],
+  ['aosp-desktop/apps/notes/index.html', 'MEMOS_KEY', 'memos', 'aosp-desktop:notes-memos', '装载读/save 写/onRefresh 重读三落点'],
+  ['aosp-desktop/apps/reminders/index.html', 'GROUPS_KEY', 'md3_groups', 'aosp-desktop:reminders-groups', '装载读/save 写/onRefresh 重读三落点'],
+  ['aosp-desktop/apps/reminders/index.html', 'TASKS_KEY', 'md3_tasks', 'aosp-desktop:reminders-tasks', '装载读/save 写/onRefresh 重读三落点'],
+  ['aosp-desktop/apps/translate/index.html', 'HISTORY_KEY', 'translationHistory', 'aosp-desktop:translate-history', '装载读/save/清空/onRefresh/VFS 回写五落点'],
+  ['aosp-desktop/apps/translate/index.html', 'VISITED_KEY', 'visited', 'aosp-desktop:translate-visited', '首访判定+双写三落点'],
 ];
 
 describe('#283 批次5 D 档 5 键收编（直读形态常数化）', () => {
@@ -43,12 +43,12 @@ describe('#283 批次5 D 档 5 键收编（直读形态常数化）', () => {
   }
 
   it('LS 七条规则全部前移通用规则前（5 新名 + camera/terminal 历史死规则复活）', () => {
-    const s = read('ios-desktop/js/storage-stats.js');
-    const iGen = s.indexOf("['ios-desktop:', '__system']");
-    for (const rule of ["['ios-desktop:notes-memos', 'notes']", "['ios-desktop:reminders-groups', 'reminders']",
-      "['ios-desktop:reminders-tasks', 'reminders']", "['ios-desktop:translate-history', 'translate']",
-      "['ios-desktop:translate-visited', 'translate']", "['ios-desktop:camera-gallery', 'camera']",
-      "['ios-desktop:terminal-history', 'terminal']"]) {
+    const s = read('aosp-desktop/js/storage-stats.js');
+    const iGen = s.indexOf("['aosp-desktop:', '__system']");
+    for (const rule of ["['aosp-desktop:notes-memos', 'notes']", "['aosp-desktop:reminders-groups', 'reminders']",
+      "['aosp-desktop:reminders-tasks', 'reminders']", "['aosp-desktop:translate-history', 'translate']",
+      "['aosp-desktop:translate-visited', 'translate']", "['aosp-desktop:camera-gallery', 'camera']",
+      "['aosp-desktop:terminal-history', 'terminal']"]) {
       const i = s.indexOf(rule);
       expect(i).toBeGreaterThan(-1);
       expect(i, rule).toBeLessThan(iGen);
@@ -64,7 +64,7 @@ describe('#283 批次5 D 档 5 键收编（直读形态常数化）', () => {
   it('vd.safety.confirmed 豁免在案：registry.md 注记语义裁决（sessionStorage），代码零改动', () => {
     const md = read('docs/storage-keys-registry.md');
     expect(md).toContain('sessionStorage');
-    const s = read('ios-desktop/js/volume-dialog.js');
+    const s = read('aosp-desktop/js/volume-dialog.js');
     expect(s).toContain("const SAFETY_CONFIRMED_KEY = 'vd.safety.confirmed'");
     expect(s).toContain('sessionStorage.setItem(SAFETY_CONFIRMED_KEY');
     expect(s).toContain('sessionStorage.getItem(SAFETY_CONFIRMED_KEY');
@@ -72,29 +72,29 @@ describe('#283 批次5 D 档 5 键收编（直读形态常数化）', () => {
 
   it('e2e-v177-text-bridge 字面直灌新键零残留', () => {
     const s = read('scripts/e2e-v177-text-bridge.mjs');
-    expect(s).toContain("'ios-desktop:translate-history'");
+    expect(s).toContain("'aosp-desktop:translate-history'");
     expect(s).not.toContain("'translationHistory'");
   });
 
   it('测试锚同步在录（v219 归属语义全量换新键 + camera/terminal 复活断言 + m3e 三 needle + text-bridge 常数形态）', () => {
     const v219 = read('tests/v219-app-data-registry.test.js');
-    expect(v219).toContain("ownerOfLs('ios-desktop:notes-memos')");
-    expect(v219).toContain("ownerOfLs('ios-desktop:camera-gallery')");
-    expect(v219).toContain("ownerOfLs('ios-desktop:terminal-history')");
-    expect(v219).toContain("'ios-desktop:reminders-tasks': 't1'");
+    expect(v219).toContain("ownerOfLs('aosp-desktop:notes-memos')");
+    expect(v219).toContain("ownerOfLs('aosp-desktop:camera-gallery')");
+    expect(v219).toContain("ownerOfLs('aosp-desktop:terminal-history')");
+    expect(v219).toContain("'aosp-desktop:reminders-tasks': 't1'");
     expect(v219).not.toContain("makeLs({ memos:");
     const m3e = read('tests/m3e-theme-pull-stretch.test.js');
     expect(m3e).toContain('localStorage.getItem(MEMOS_KEY)');
-    expect(m3e).toContain("'ios-desktop:reminders-groups'");
-    expect(m3e).toContain("'ios-desktop:translate-history'");
+    expect(m3e).toContain("'aosp-desktop:reminders-groups'");
+    expect(m3e).toContain("'aosp-desktop:translate-history'");
     const tb = read('tests/text-bridge.test.js');
     expect(tb).toContain("toContain('localStorage.setItem(HISTORY_KEY'");
   });
 
-  it('生成器分档：139 = ios-desktop 94 / settings 6 / android17 1 / bare 38（v11.60 #330 clock-axes-v1 收编后快照演进；史：bare 不降系设计使然：五旧键字面仅存回落引用）', () => {
+  it('生成器分档：139 = aosp-desktop 94 / settings 6 / android17 1 / bare 38（v11.60 #330 clock-axes-v1 收编后快照演进；史：bare 不降系设计使然：五旧键字面仅存回落引用）', () => {
     const j = JSON.parse(read('docs/audits/storage-keys-registry.json'));
-    expect(j.totals).toMatchObject({ all: 139, 'ios-desktop': 94, settings: 6, android17: 1, bare: 38 });
-    const names = j.groups['ios-desktop'].map((x) => x.name);
+    expect(j.totals).toMatchObject({ all: 139, 'aosp-desktop': 94, settings: 6, android17: 1, bare: 38 });
+    const names = j.groups['aosp-desktop'].map((x) => x.name);
     for (const [, , , NEW] of CASES) expect(names).toContain(NEW);
   });
 
@@ -138,8 +138,8 @@ describe('#283 批次5 迁移语义（写端搬移）', () => {
 
   it('新键缺失且旧键缺失：静默无写入', () => {
     const ls = makeLs({});
-    migrateWrite(ls, 'ios-desktop:notes-memos', 'memos');
-    expect(ls.getItem('ios-desktop:notes-memos')).toBeNull();
+    migrateWrite(ls, 'aosp-desktop:notes-memos', 'memos');
+    expect(ls.getItem('aosp-desktop:notes-memos')).toBeNull();
   });
 
   it('异常静默：Storage 抛错不炸（五键同律）', () => {

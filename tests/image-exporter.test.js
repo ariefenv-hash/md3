@@ -16,11 +16,11 @@ import {
   validateExport,
   canRasterizeLocation,
   shouldAutoSave,
-} from '../ios-desktop/js/aosp/image-exporter.js';
+} from '../aosp-desktop/js/aosp/image-exporter.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const repo = join(__dirname, '..');
-const IE = readFileSync(join(repo, 'ios-desktop/js/aosp/image-exporter.js'), 'utf8');
+const IE = readFileSync(join(repo, 'aosp-desktop/js/aosp/image-exporter.js'), 'utf8');
 
 describe('v94-IE-A · 常量锚（#94 议题原文 + 自研门标注）', () => {
   it('A1 落盘目录 = VFS /Pictures/Screenshots（#94 议题原文路径）', () => {

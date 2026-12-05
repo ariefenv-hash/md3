@@ -9,7 +9,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const src = readFileSync(path.join(root, 'ios-desktop', 'apps', 'chess', 'index.html'), 'utf-8');
+const src = readFileSync(path.join(root, 'aosp-desktop', 'apps', 'chess', 'index.html'), 'utf-8');
 const boardBlock = (src.match(/\.ch-board\s*\{[\s\S]*?\n    \}/) || [null])[0];
 
 describe('v216 · chess 棋盘显式行轨（#216 Edge 空行偏窄）', () => {

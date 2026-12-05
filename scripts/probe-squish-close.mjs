@@ -1,7 +1,7 @@
 // probe-squish-close.mjs — 诊断：关闭面板后 --qs-squish 为何停留 1
 import { chromium } from 'playwright';
 
-const LIVE = process.env.MD3_BASE || 'http://127.0.0.1:8793/md3/ios-desktop/index.html?nolock=1';
+const LIVE = process.env.MD3_BASE || 'http://127.0.0.1:8793/md3/aosp-desktop/index.html?nolock=1';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const browser = await chromium.launch({ executablePath: '/home/z/.cache/ms-playwright/chromium-1200/chrome-linux64/chrome', args: ['--no-sandbox'] });
 const ctx = await browser.newContext({ viewport: { width: 412, height: 915 } });

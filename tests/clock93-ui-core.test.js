@@ -7,14 +7,14 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import * as C from '../ios-desktop/apps/clock-app/clock93-core.mjs';
+import * as C from '../aosp-desktop/apps/clock-app/clock93-core.mjs';
 
 const ROOT = process.cwd();
 const read = (p) => readFileSync(join(ROOT, p), 'utf8');
-const HTML = () => read('ios-desktop/apps/clock-app/index.html');
-const APP = () => read('ios-desktop/apps/clock-app/app.mjs');
-const CORE = () => read('ios-desktop/apps/clock-app/clock93-core.mjs');
-const ASSETS = () => read('ios-desktop/apps/clock-app/avd/gastown93-assets.mjs');
+const HTML = () => read('aosp-desktop/apps/clock-app/index.html');
+const APP = () => read('aosp-desktop/apps/clock-app/app.mjs');
+const CORE = () => read('aosp-desktop/apps/clock-app/clock93-core.mjs');
+const ASSETS = () => read('aosp-desktop/apps/clock-app/avd/gastown93-assets.mjs');
 
 // ================================================================ ① 纯函数逻辑核
 describe('9.3 逻辑核 · 纯函数（AOSP 模型逐字）', () => {
@@ -259,7 +259,7 @@ describe('9.3 主壳 · 规格逐字锚', () => {
     expect(h).toContain("'wght' 500, 'ROND' 100, 'wdth' 70, 'opsz' 144");
     expect(h).toContain("font-feature-settings: 'tnum' 1");
     expect(h).toContain('letter-spacing: -0.04em'); // TimeBaseLarge
-    const css = read('ios-desktop/assets/fonts/google-sans-flex.css');
+    const css = read('aosp-desktop/assets/fonts/google-sans-flex.css');
     expect(css).toContain("font-family: 'GoogleSansFlex'");
     expect(css).toContain('font-weight: 100 1000');
     expect(css).toContain('font-stretch: 25% 151%');
@@ -303,8 +303,8 @@ describe('9.3 主壳 · 规格逐字锚', () => {
     expect(app).toContain("querySelectorAll('.md3-switch').forEach(initM3Switch)");
     expect(app).toContain('data-toggle=');
     // A17 组件本体的逐值锚
-    const ctrl = read('ios-desktop/js/m3-controls.js');
-    const css = read('ios-desktop/css/md3-theme.css');
+    const ctrl = read('aosp-desktop/js/m3-controls.js');
+    const css = read('aosp-desktop/css/md3-theme.css');
     expect(ctrl).toContain('const THUMB_REST = 24');
     expect(ctrl).toContain('const THUMB_PRESSED = 28');
     expect(ctrl).toContain('M382,720L154,492L211,435L382,606L749,239L806,296L382,720Z');
@@ -321,23 +321,23 @@ describe('9.3 主壳 · 规格逐字锚', () => {
 // ================================================================ ③ 桌面注册
 describe('9.3 时钟 · 桌面注册', () => {
   it('独立应用身份 clock93（不复用已退役的旧实现）', () => {
-    const d = read('ios-desktop/js/apps/clock93.js');
+    const d = read('aosp-desktop/js/apps/clock93.js');
     expect(d).toContain("id: 'clock93'");
     expect(d).toContain("iframeAppContent('apps/clock-app/index.html')");
-    expect(read('ios-desktop/js/apps-data.js')).toContain("import clock93 from './apps/clock93.js'");
-    expect(read('ios-desktop/js/apps-data.js')).toContain('clock93, // v11.60 #330');
-    expect(read('ios-desktop/js/app-icons.js')).toContain("APP_ICONS['clock93']");
+    expect(read('aosp-desktop/js/apps-data.js')).toContain("import clock93 from './apps/clock93.js'");
+    expect(read('aosp-desktop/js/apps-data.js')).toContain('clock93, // v11.60 #330');
+    expect(read('aosp-desktop/js/app-icons.js')).toContain("APP_ICONS['clock93']");
     expect(d).not.toContain('clock_app');
   });
 
   it('9.3 原始 AVD 三模块原地保留（旧测试锚零改动）', () => {
-    expect(read('ios-desktop/apps/clock-app/avd/avd-runtime.mjs')).toContain('export function playAVD');
-    expect(read('ios-desktop/apps/clock-app/avd/gastown-nav.mjs')).toContain('MutationObserver');
+    expect(read('aosp-desktop/apps/clock-app/avd/avd-runtime.mjs')).toContain('export function playAVD');
+    expect(read('aosp-desktop/apps/clock-app/avd/gastown-nav.mjs')).toContain('MutationObserver');
     expect(ASSETS()).toContain('"objectAnimators": 53');
   });
 
   it('AXML→Web SVG 兼容层：孤立无参命令字母运行时剥离，原始资产数值零改写', () => {
-    const r = read('ios-desktop/apps/clock-app/avd/avd-runtime.mjs');
+    const r = read('aosp-desktop/apps/clock-app/avd/avd-runtime.mjs');
     expect(r).toContain('function safePathData(d)');
     expect(r).toContain('.replace(/([a-yA-Y])\\s*(?=[a-zA-Z]|$)/g');
     expect(r.match(/safePathData\(/g).length).toBeGreaterThanOrEqual(4); // 定义 + 3 写入点

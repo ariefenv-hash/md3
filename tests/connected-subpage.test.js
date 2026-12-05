@@ -11,7 +11,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const R = (p) => readFileSync(resolve(__dirname, '..', p), 'utf-8');
 
 describe('v8.00 #10 三期 — 一级菜单 connected 行直通', () => {
-  const tp = R('ios-desktop/js/apps/settings-two-pane.js');
+  const tp = R('aosp-desktop/js/apps/settings-two-pane.js');
 
   it('connected 行 idx 直通页 18（脱离 STUB_IDX 占位）', () => {
     expect(tp).toContain("key: 'connected', icon: 'topDevices', plate: 'blueVariant', label: '已连接的设备', sub: '蓝牙、配对', idx: 18");
@@ -30,7 +30,7 @@ describe('v8.00 #10 三期 — 一级菜单 connected 行直通', () => {
 });
 
 describe('v8.00 #10 三期 — 已连接的设备子页（页 18）', () => {
-  const s = R('ios-desktop/js/apps/settings.js');
+  const s = R('aosp-desktop/js/apps/settings.js');
 
   it('页 18 存在且标题 = connected_devices_dashboard_title 权威串', () => {
     expect(s).toContain("title: '已连接的设备'");
@@ -86,7 +86,7 @@ describe('v8.00 #10 三期 — 已连接的设备子页（页 18）', () => {
 });
 
 describe('v8.00 #10 三期 — icons-aosp 增量（drawable 逐 path 实证）', () => {
-  const ic = R('ios-desktop/js/icons-aosp.js');
+  const ic = R('aosp-desktop/js/icons-aosp.js');
 
   it('devAdd = ic_add_24dp pathData 实证（M20,13h-7v7...）', () => {
     expect(ic).toContain('devAdd:');
@@ -99,7 +99,7 @@ describe('v8.00 #10 三期 — icons-aosp 增量（drawable 逐 path 实证）',
   });
 
   it('页 18 引用 devBt/devAdd 图标（media 行用项目 cast 资产）', () => {
-    const s = R('ios-desktop/js/apps/settings.js');
+    const s = R('aosp-desktop/js/apps/settings.js');
     expect(s).toContain('AOSP_ICONS.devBt');
     expect(s).toContain('AOSP_ICONS.devAdd');
     expect(s).toContain('viewBox="0 -960 960 960"'); // cast 960 网格同源资产

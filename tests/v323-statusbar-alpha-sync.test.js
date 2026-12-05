@@ -22,7 +22,7 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { dragVisualAt } from '../ios-desktop/js/pull-down-gesture.js';
+import { dragVisualAt } from '../aosp-desktop/js/pull-down-gesture.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const src = (p) => readFileSync(join(ROOT, p), 'utf-8');
@@ -62,7 +62,7 @@ describe('v323 · A 组：dragVisualAt 段映射纯函数', () => {
 });
 
 describe('v323 · B/C 组：pull-down-gesture.js 接线锚', () => {
-  const g = src('ios-desktop/js/pull-down-gesture.js');
+  const g = src('aosp-desktop/js/pull-down-gesture.js');
 
   it('B commit 权威终态：pointerup 以 currentY 重算段映射并覆写 pending（序：commit→flush）', () => {
     expect(g).toContain('const commit = dragVisualAt(dyCommit, window.innerHeight);');
@@ -84,7 +84,7 @@ describe('v323 · B/C 组：pull-down-gesture.js 接线锚', () => {
 });
 
 describe('v323 · D 组：滑道与 α 通道锚', () => {
-  const css = src('ios-desktop/css/pull-panels.css');
+  const css = src('aosp-desktop/css/pull-panels.css');
 
   it('.active 滑道规则本体原样（openPullPanel 补间路径不受影响）', () => {
     expect(css).toContain('.pull-panels-overlay.active .pull-panels-canvas {\n  transform: translate3d(0, 0, 0);\n}');
@@ -97,7 +97,7 @@ describe('v323 · D 组：滑道与 α 通道锚', () => {
   });
 
   it('状态栏 α 通道语义原样（AOSP expansion → alpha 反向映射）', () => {
-    const g2 = src('ios-desktop/js/pull-down-gesture.js');
+    const g2 = src('aosp-desktop/js/pull-down-gesture.js');
     expect(g2).toContain('return 1 - p;');
     expect(g2).toContain('applyStatusBarShadeFade(v.overlayOpacity);');
   });

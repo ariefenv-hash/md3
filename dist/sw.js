@@ -11,7 +11,7 @@
  *    单个失败不阻断安装（Promise.allSettled）。v9.04(#151) 激活门：仅预缓存零失败
  *    才 skipWaiting 接管；部分失败保持 waiting（旧完整版本继续服务，广播
  *    SW_PRECACHE_PARTIAL 供页面抑制更新胶囊），仅首次安装（无旧版可保）照常放行
- *  - activate：删除所有历史旧缓存（ios-sim-cache- 初代 / zeekr-cache- 误植代 / geek-cache- 旧版本，排除当前），clients.claim() 立即接管
+ *  - activate：删除所有历史旧缓存（aosp-sim-cache- 初代 / zeekr-cache- 误植代 / geek-cache- 旧版本，排除当前），clients.claim() 立即接管
  *  - fetch：仅拦截同源 GET；cacheFirst —— 命中缓存直接响应；未命中回源并回填缓存；
  *    回源失败时导航请求回退应用外壳（离线可打开页面），其余返回 503
  *  - 非 200 响应与 chrome-extension 等特殊协议一律不处理
@@ -84,9 +84,9 @@ self.addEventListener('activate', (event) => {
   event.waitUntil(
     (async () => {
       const keys = await caches.keys();
-      // 清理历史版本缓存（ios-sim-cache- 初代 / zeekr-cache- 误植代 / geek-cache- 旧版本），只保留当前 CACHE_NAME
+      // 清理历史版本缓存（aosp-sim-cache- 初代 / zeekr-cache- 误植代 / geek-cache- 旧版本），只保留当前 CACHE_NAME
       await Promise.all(
-        keys.filter((k) => (k.startsWith('geek-cache-') || k.startsWith('zeekr-cache-') || k.startsWith('ios-sim-cache-')) && k !== CACHE_NAME).map((k) => caches.delete(k))
+        keys.filter((k) => (k.startsWith('geek-cache-') || k.startsWith('zeekr-cache-') || k.startsWith('aosp-sim-cache-')) && k !== CACHE_NAME).map((k) => caches.delete(k))
       );
       await self.clients.claim();
     })()
@@ -132,7 +132,7 @@ async function cacheFirst(request) {
     //    相对路径以 sw.js 所在目录为基准解析 —— 域名根路径与 GitHub Pages
     //    项目子路径（/<repo>/）部署下均能正确命中
     if (request.mode === 'navigate') {
-      const shell = (await cache.match('index.html')) || (await cache.match('ios-desktop/index.html'));
+      const shell = (await cache.match('index.html')) || (await cache.match('aosp-desktop/index.html'));
       if (shell) return shell;
     }
     return new Response('离线且无缓存', { status: 503, statusText: 'Offline' });
@@ -214,7 +214,7 @@ self.addEventListener('message', (event) => {
 //     无 ACAO 会被 CORS 拦截
 //
 // 路由安全：强制三段式 /pkg/<appId>/<rest>（rest 非空）—— 源码版模块目录
-// ios-desktop/js/pkg/*.js（无第三段）不会被误拦；appId 字符集在安装期已钳制
+// aosp-desktop/js/pkg/*.js（无第三段）不会被误拦；appId 字符集在安装期已钳制
 //（[a-z0-9][a-z0-9._-]*），无注入面。
 const PKG_ROUTE = /\/pkg\/([a-z0-9][a-z0-9._-]*)\/(.+)$/;
 const PKG_MEM_LIMIT = 12;
@@ -292,8 +292,8 @@ function pkgMime(path) {
 /** 沙箱 iframe 无法被宿主注入 SDK → 在 HTML 文档 <head> 最前注入 pkg-sdk.js */
 function pkgInjectSDK(html) {
   let sdkURL;
-  try { sdkURL = new URL('ios-desktop/js/pkg-sdk.js', self.registration.scope).href; }
-  catch (e) { sdkURL = '/ios-desktop/js/pkg-sdk.js'; }
+  try { sdkURL = new URL('aosp-desktop/js/pkg-sdk.js', self.registration.scope).href; }
+  catch (e) { sdkURL = '/aosp-desktop/js/pkg-sdk.js'; }
   const tag = '<script src="' + sdkURL + '"></script>';
   if (/<head[^>]*>/i.test(html)) return html.replace(/<head[^>]*>/i, (m) => m + tag);
   return tag + html;

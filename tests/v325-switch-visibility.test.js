@@ -111,10 +111,10 @@ describe('v325 · A 组：WCAG 对比度实算（修复后双极性 ≥3:1）', 
 });
 
 describe('v325 · B 组：四源单令牌锚', () => {
-  const themeCss = src('ios-desktop/css/md3-theme.css');
-  const modeCss = src('ios-desktop/css/theme-mode.css');
-  const engine = src('ios-desktop/js/theme-engine.js');
-  const controls = src('ios-desktop/js/m3-controls.js');
+  const themeCss = src('aosp-desktop/css/md3-theme.css');
+  const modeCss = src('aosp-desktop/css/theme-mode.css');
+  const engine = src('aosp-desktop/js/theme-engine.js');
+  const controls = src('aosp-desktop/js/m3-controls.js');
 
   test('md3-theme.css :root（暗极性）定义 #938f99 + 锚注释', () => {
     expect(themeCss).toContain('--md-switch-unselected-handle: #938f99;');
@@ -148,8 +148,8 @@ describe('v325 · B 组：四源单令牌锚', () => {
 });
 
 describe('v325 · C 组：零回归锚（#79 几何 / 抢占防线 / pointercancel 语义）', () => {
-  const themeCss = src('ios-desktop/css/md3-theme.css');
-  const controls = src('ios-desktop/js/m3-controls.js');
+  const themeCss = src('aosp-desktop/css/md3-theme.css');
+  const controls = src('aosp-desktop/js/m3-controls.js');
 
   test('#79：thumb 显式像素回退落位 translate(4px,-12px) 原样（禁 translateY 百分比回归）', () => {
     const body = ruleBody(themeCss, '.md3-switch .thumb {');
@@ -175,7 +175,7 @@ describe('v325 · C 组：零回归锚（#79 几何 / 抢占防线 / pointercanc
 });
 
 describe('v325 · D 组：混合极性收口锚（theme-mode.js 写壳层 data-theme-mode）', () => {
-  const themeMode = src('ios-desktop/js/theme-mode.js');
+  const themeMode = src('aosp-desktop/js/theme-mode.js');
 
   test('apply() 同步写 documentElement.dataset.themeMode（OS=light + 用户选暗时 tokens.css',
     () => {
@@ -183,12 +183,12 @@ describe('v325 · D 组：混合极性收口锚（theme-mode.js 写壳层 data-t
     });
 
   test('tokens.css :root:not([data-theme-mode]) gate 原样（属性就位后排除系统外观倒灌）', () => {
-    const tokens = src('ios-desktop/apps/_shared/md3-tokens.css');
+    const tokens = src('aosp-desktop/apps/_shared/md3-tokens.css');
     expect(tokens).toContain(':root:not([data-theme-mode])');
   });
 
   test('浅色态 body.light-theme 与组件令牌浅值共存（theme-mode.css）', () => {
-    const modeCss = src('ios-desktop/css/theme-mode.css');
+    const modeCss = src('aosp-desktop/css/theme-mode.css');
     expect(modeCss).toMatch(/body\.light-theme \{[\s\S]*?--md-switch-unselected-handle: #74777f;/);
   });
 });

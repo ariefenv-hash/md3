@@ -31,7 +31,7 @@ beforeAll(async () => {
   // boot 先于模块 import（state.js←main.js 启动链依赖完整引导序，v858 同纪律）
   W = await bootDesktop();
   W.__lockTest.instantUnlock();
-  core = await import('../ios-desktop/js/widget-core.js');
+  core = await import('../aosp-desktop/js/widget-core.js');
 });
 
 /** 把全部页的全部空槽（图标 + 可见 widget 之外）用合成图标填满 → 全板确无连续空位 */
@@ -139,7 +139,7 @@ describe('B. 场景：隐藏→配置保留不占格→first-fit 恢复链（R97
     expect(inList).toBeTruthy(); // 配置保留（与 remove 配置销毁分野）
     expect(inList.hidden).toBe(true);
     expect(api.hiddenList().map((w) => w.id)).toEqual([placed.id]);
-    const saved = JSON.parse(W.localStorage.getItem('ios-desktop:widget-board'));
+    const saved = JSON.parse(W.localStorage.getItem('aosp-desktop:widget-board'));
     expect(saved.widgets.find((w) => w.id === placed.id).hidden).toBe(true);
     W.__hideA = placed.id;
   });
@@ -160,7 +160,7 @@ describe('B. 场景：隐藏→配置保留不占格→first-fit 恢复链（R97
     expect(a.page).toBe(1);
     expect(a.slot).toBe(22); // 空闲区 22-23（B 占 20-21）
     expect(W.document.querySelector(`.widget-card[data-widget-id="${W.__hideA}"]`)).toBeTruthy();
-    const saved = JSON.parse(W.localStorage.getItem('ios-desktop:widget-board'));
+    const saved = JSON.parse(W.localStorage.getItem('aosp-desktop:widget-board'));
     expect(saved.widgets.find((w) => w.id === W.__hideA).hidden).toBe(false);
   });
 
@@ -300,7 +300,7 @@ describe('D. 接线锚点与超越项归属', () => {
   });
 
   test('widget-board.js：双通道函数 + 菜单 DOM + 管理区在源', () => {
-    const wb = src('ios-desktop/js/widget-board.js');
+    const wb = src('aosp-desktop/js/widget-board.js');
     expect(wb).toContain('function hideWidgetById');
     expect(wb).toContain('function restoreWidgetById');
     expect(wb).toContain("id = 'widgetCardMenu'");
@@ -314,13 +314,13 @@ describe('D. 接线锚点与超越项归属', () => {
   });
 
   test('widget-core.js：hidden 仅认严格 true + saveBoard 布尔压缩', () => {
-    const wc = src('ios-desktop/js/widget-core.js');
+    const wc = src('aosp-desktop/js/widget-core.js');
     expect(wc).toContain('hidden: wg.hidden === true');
     expect(wc).toContain('hidden: !!wg.hidden');
   });
 
   test('CSS：已隐藏管理区样式在册 + --md-* 令牌优先（#179 准入①）', () => {
-    const css = src('ios-desktop/css/widget-board.css');
+    const css = src('aosp-desktop/css/widget-board.css');
     expect(css).toContain('.wp-hidden-head');
     expect(css).toContain('.wp-hidden-row');
     expect(css).toContain('.wp-restore-btn');
@@ -329,7 +329,7 @@ describe('D. 接线锚点与超越项归属', () => {
   });
 
   test('超越项归属注记在源：AppWidgetHost 跨进程语义放弃维持（#67 自创范式延续）', () => {
-    const wb = src('ios-desktop/js/widget-board.js');
+    const wb = src('aosp-desktop/js/widget-board.js');
     expect(wb).toContain('AppWidgetHost');
     expect(wb).toContain('自创范式');
     expect(wb).toContain('NightSky');

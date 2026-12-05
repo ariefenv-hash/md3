@@ -25,7 +25,7 @@ import { dirname, join } from 'node:path';
 import {
   BUTTONS, RESULTS,
   photoRequestKind, denyButtonFor, grantButtonsFor,
-} from '../ios-desktop/js/aosp/grant-permissions.js';
+} from '../aosp-desktop/js/aosp/grant-permissions.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const repoRoot = join(__dirname, '..');
@@ -117,7 +117,7 @@ describe('v11.50 · B. 纯逻辑层真跑（photoRequestKind / denyButtonFor / g
 });
 
 describe('v11.50 · C. permissions.js 消费端接线静态锚', () => {
-  const src = read('ios-desktop/js/permissions.js');
+  const src = read('aosp-desktop/js/permissions.js');
 
   it('C1 显式再请求入口：签名 upgrade 形参 + granted_selected upgrade 分支 + default 免询问契约保留', () => {
     expect(src).toContain('export async function requestPermissions(permissions, { appId, appName, upgrade } = {})');
@@ -166,7 +166,7 @@ describe('v11.50 · D. 版本真源', () => {
   });
 
   it('D2 纯逻辑层头部版本链锚（v11.50 三期在册）', () => {
-    const gp = read('ios-desktop/js/aosp/grant-permissions.js');
+    const gp = read('aosp-desktop/js/aosp/grant-permissions.js');
     expect(gp).toContain('三期照片升级链 v11.50');
   });
 });

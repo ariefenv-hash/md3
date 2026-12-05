@@ -24,7 +24,7 @@
 
 | 文件 | 字节 | 作用 |
 | --- | --- | --- |
-| `ios-desktop/js/aosp/launch-watchdog.js` | 4327 | 纯逻辑看门狗核，`resolveLaunchAction()` + 释放定时器 |
+| `aosp-desktop/js/aosp/launch-watchdog.js` | 4327 | 纯逻辑看门狗核，`resolveLaunchAction()` + 释放定时器 |
 | `scripts/e2e-v225-launch-watchdog.mjs` | 6992 | 无头复现/回归 |
 | `tests/launch-watchdog.test.js` | 7924 | 看门狗行为断言 |
 | `tests/launch-boot-anim.test.js` | 3234 | 开窗动画契约 |
@@ -40,7 +40,7 @@
 
 > 一处诚实登记：3s 兜底在桌面加载慢于 3s 时会提前撤 splash 露出未完成桌面（0~0.7s 窗口），六组实测均未触发；「绝不卡住」是源码写明的取舍，改动需真机核，留用户裁决。
 
-**剩余**：用户在 iOS / Android / Windows 跨设备真机确认恢复。
+**剩余**：用户在 移动端 / Android / Windows 跨设备真机确认恢复。
 
 ---
 
@@ -67,8 +67,8 @@ const ensureSw=()=>{ if(sw!==null)return sw; const S=swCore()?.Stopwatch;
 
 | 文件 | 字节 |
 | --- | --- |
-| `ios-desktop/js/clock-core.js` | 33964（经典 IIFE，唯一出口 `window.__clockCore`） |
-| `ios-desktop/js/clock-core.mjs` | 1669（ESM 桥） |
+| `aosp-desktop/js/clock-core.js` | 33964（经典 IIFE，唯一出口 `window.__clockCore`） |
+| `aosp-desktop/js/clock-core.mjs` | 1669（ESM 桥） |
 | `tests/clock-resilience.test.js` | 6272 |
 | `scripts/e2e-v1033-clock-resilience.mjs` | 7045 |
 | `tests/clock-core.test.js` / `clock-faces` / `clock-size` / `clock-m3e` 等 | 在库 |
@@ -88,8 +88,8 @@ const ensureSw=()=>{ if(sw!==null)return sw; const S=swCore()?.Stopwatch;
 
 | 文件 | 字节 |
 | --- | --- |
-| `ios-desktop/js/aosp/wallpaper-phase-clock.js` | 纯逻辑相位时钟（头注即 `#231`） |
-| `ios-desktop/js/procedural-wallpaper.js` / `wallpaper.js` / `video-wallpaper.js` | 三通道在库 |
+| `aosp-desktop/js/aosp/wallpaper-phase-clock.js` | 纯逻辑相位时钟（头注即 `#231`） |
+| `aosp-desktop/js/procedural-wallpaper.js` / `wallpaper.js` / `video-wallpaper.js` | 三通道在库 |
 | `scripts/e2e-v231-wallpaper-resume.mjs` | 16307 |
 | `tests/wallpaper-phase-clock.test.js` | 7970 |
 | `tests/video-wallpaper-resume-guard.test.js` | 8015 |

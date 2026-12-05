@@ -15,13 +15,13 @@ import { fileURLToPath } from 'node:url';
 import { join, dirname } from 'node:path';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const src = readFileSync(join(root, 'ios-desktop/js/apps/settings-two-pane.js'), 'utf8');
+const src = readFileSync(join(root, 'aosp-desktop/js/apps/settings-two-pane.js'), 'utf8');
 
 // 循环依赖边界：settings.js ↔ two-pane ↔ state ↔ apps-data 环——必须从 settings.js
 // 入口立环（生产路径同序），直接 import two-pane 会命中 AOSP_TOP_LEVEL TDZ
-await import('../ios-desktop/js/apps/settings.js');
+await import('../aosp-desktop/js/apps/settings.js');
 const { applySearch, renderSettingsListHTML, aospTopLevelList } =
-  await import('../ios-desktop/js/apps/settings-two-pane.js');
+  await import('../aosp-desktop/js/apps/settings-two-pane.js');
 // 行为级夹具：复刻左栏真实结构（.tp-root > .tp-left > .tp-row[data-label][data-keywords]）
 function makeLeft() {
   const root = document.createElement('div');

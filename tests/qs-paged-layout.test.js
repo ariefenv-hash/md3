@@ -30,16 +30,16 @@ import {
   QS_PAGE_COLUMNS, QS_PAGE_ROWS, PAGE_SCROLL_DIRECTION,
   maxTiles, distributeTiles, pageIndicatorState, selectedPageIndex,
   stepPage, resolveRestorePage, resolveGridShape,
-} from '../ios-desktop/js/aosp/qs-paged-layout.js';
+} from '../aosp-desktop/js/aosp/qs-paged-layout.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const LAYOUT_JS = readFileSync(join(ROOT, 'ios-desktop/js/aosp/qs-paged-layout.js'), 'utf-8');
-const QS = readFileSync(join(ROOT, 'ios-desktop/js/quick-settings.js'), 'utf-8');
-const QSP = readFileSync(join(ROOT, 'ios-desktop/js/qs-pages.js'), 'utf-8'); // #284 批19 分页接线簇单源
-const HTML = readFileSync(join(ROOT, 'ios-desktop/index.html'), 'utf-8');
-const CSS = readFileSync(join(ROOT, 'ios-desktop/css/pull-panels.css'), 'utf-8');
-const GESTURE = readFileSync(join(ROOT, 'ios-desktop/js/pull-down-gesture.js'), 'utf-8');
-const BOUNCE = readFileSync(join(ROOT, 'ios-desktop/js/tile-bounce.js'), 'utf-8');
+const LAYOUT_JS = readFileSync(join(ROOT, 'aosp-desktop/js/aosp/qs-paged-layout.js'), 'utf-8');
+const QS = readFileSync(join(ROOT, 'aosp-desktop/js/quick-settings.js'), 'utf-8');
+const QSP = readFileSync(join(ROOT, 'aosp-desktop/js/qs-pages.js'), 'utf-8'); // #284 批19 分页接线簇单源
+const HTML = readFileSync(join(ROOT, 'aosp-desktop/index.html'), 'utf-8');
+const CSS = readFileSync(join(ROOT, 'aosp-desktop/css/pull-panels.css'), 'utf-8');
+const GESTURE = readFileSync(join(ROOT, 'aosp-desktop/js/pull-down-gesture.js'), 'utf-8');
+const BOUNCE = readFileSync(join(ROOT, 'aosp-desktop/js/tile-bounce.js'), 'utf-8');
 
 // 磁贴桩（仅 id 参与，顺序即跨页连续序）
 const T = (id) => ({ id });

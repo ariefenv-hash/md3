@@ -21,7 +21,7 @@ import { fileURLToPath } from 'node:url';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(root, 'docs/v838');
 mkdirSync(OUT, { recursive: true });
-const BASE = 'http://127.0.0.1:8081/ios-desktop/index.html';
+const BASE = 'http://127.0.0.1:8081/aosp-desktop/index.html';
 const EXE = '/home/z/.cache/ms-playwright/chromium-1200/chrome-linux64/chrome';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -156,14 +156,14 @@ await page.route('**open.er-api.com**', (route) => route.fulfill({
   } }),
 }));
 await page.evaluate(`${DOC}
-  localStorage.removeItem('ios-desktop:fx-rates');
+  localStorage.removeItem('aosp-desktop:fx-rates');
   d.getElementById('fx-refresh').click();`);
 await sleep(800);
 const e = await page.evaluate(() => {
   const f = document.querySelector('.app-window iframe[src*="calculator"]');
   const d = f.contentDocument;
   let cache = null;
-  try { cache = JSON.parse(localStorage.getItem('ios-desktop:fx-rates')); } catch (err) {}
+  try { cache = JSON.parse(localStorage.getItem('aosp-desktop:fx-rates')); } catch (err) {}
   return {
     status: d.getElementById('fx-status-text').textContent,
     out: d.getElementById('conv-input-2').value,

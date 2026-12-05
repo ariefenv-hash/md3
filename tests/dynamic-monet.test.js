@@ -12,10 +12,10 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(__dirname, '..');
 const src = (p) => readFileSync(path.join(ROOT, p), 'utf8');
 
-import { monetFromRgbaData } from '../ios-desktop/js/aosp/monet.js';
+import { monetFromRgbaData } from '../aosp-desktop/js/aosp/monet.js';
 
 describe('v20b · A. 接线锚（wallpaper.js 动态壁纸 seed 跟随）', () => {
-  const wp = src('ios-desktop/js/wallpaper.js');
+  const wp = src('aosp-desktop/js/wallpaper.js');
   test('A1 快照通道导入（getProceduralSnapshotURL）+ 视频帧通道', () => {
     expect(wp).toContain('getProceduralSnapshotURL } from \'./procedural-wallpaper.js\'');
     expect(wp).toContain('monetSeedFromImageUrl(getVideoFrameDataURL(), 0)');
@@ -57,11 +57,11 @@ describe('v20b · B. seed 管线确定性（monetFromRgbaData 纯函数真跑）
 
 describe('v20b · C. 开关门（applyMonetSeed 自含判断）', () => {
   test('C1 theme-engine applyMonetSeed → rerollMonetIfEnabled（关时仅落盘）', () => {
-    const te = src('ios-desktop/js/theme-engine.js');
+    const te = src('aosp-desktop/js/theme-engine.js');
     expect(te).toMatch(/export function applyMonetSeed\(seed, showToast = false\) \{[\s\S]*?setMonetSeed\(seed\);[\s\S]*?rerollMonetIfEnabled\(showToast\);/);
   });
   test('C2 wallpaper.js 动态路径调用带 false（不弹 toast，静态路径同参）', () => {
-    const wp = src('ios-desktop/js/wallpaper.js');
+    const wp = src('aosp-desktop/js/wallpaper.js');
     expect(wp.match(/applyMonetSeed\([^)]*, false\)/g).length).toBe(2);
   });
 });

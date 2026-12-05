@@ -10,7 +10,7 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 
 EDITS = [
     # state.js ①默认分页定义
-    ('ios-desktop/js/state.js',
+    ('aosp-desktop/js/state.js',
      "// 初始化分页：第 1 页 24 个应用，第 2 页放新增应用\n"
      "const _initialPage1 = _initialApps.slice(0, 24).map((app, i) => ({ ...app, slot: i }));\n"
      "const _initialPage2 = _initialApps.slice(24).map((app, i) => ({ ...app, slot: i }));",
@@ -20,10 +20,10 @@ EDITS = [
      "const _initialPage2 = _initialApps.slice(24, 48).map((app, i) => ({ ...app, slot: i }));\n"
      "const _initialPage3 = _initialApps.slice(48).map((app, i) => ({ ...app, slot: i }));"),
     # state.js ②两处 return 改三页
-    ('ios-desktop/js/state.js',
+    ('aosp-desktop/js/state.js',
      "      return [_initialPage1, _initialPage2];",
      "      return [_initialPage1, _initialPage2, _initialPage3];"),
-    ('ios-desktop/js/state.js',
+    ('aosp-desktop/js/state.js',
      "  return [_initialPage1, _initialPage2];\n"
      "}\n"
      "\n"
@@ -33,7 +33,7 @@ EDITS = [
      "\n"
      "// 保存图标排列到 localStorage"),
     # state.js ③溢出递归分页
-    ('ios-desktop/js/state.js',
+    ('aosp-desktop/js/state.js',
      "        if (missing.length) {\n"
      "          const lastPage = parsed[parsed.length - 1];\n"
      "          const overflow = missing.filter((a) => {\n"

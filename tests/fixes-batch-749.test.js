@@ -15,7 +15,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => readFileSync(join(root, p), 'utf-8');
 
 describe('v7.49 → ① FastScroller 轨道层不再撑出隐形滚动区', () => {
-  const src = read('ios-desktop/js/scroll-fx.js');
+  const src = read('aosp-desktop/js/scroll-fx.js');
 
   it('overlay 插入为首个子元素（sticky top:0 才能从首帧钉住视口顶）', () => {
     expect(src).toContain('el.insertBefore(overlay, el.firstChild)');
@@ -48,9 +48,9 @@ describe('v7.49 → ① FastScroller 轨道层不再撑出隐形滚动区', () =
 });
 
 describe('v7.49 → ② 边缘手势方向确认门控（预览闪现根治）', () => {
-  const src = read('ios-desktop/js/gestures.js');
-  const cfg = read('ios-desktop/js/config.js');
-  const main = read('ios-desktop/js/main.js');
+  const src = read('aosp-desktop/js/gestures.js');
+  const cfg = read('aosp-desktop/js/config.js');
+  const main = read('aosp-desktop/js/main.js');
 
   it('EDGE_CONFIRM_SLOP 常量存在并接入', () => {
     expect(cfg).toContain('export const EDGE_CONFIRM_SLOP   = 10;');
@@ -85,7 +85,7 @@ describe('v7.49 → ② 边缘手势方向确认门控（预览闪现根治）',
 });
 
 describe('v7.49 → ⑤ 开关 pointercancel 按最后位置提交', () => {
-  const src = read('ios-desktop/js/m3-controls.js');
+  const src = read('aosp-desktop/js/m3-controls.js');
 
   it('cancel 走与 up 同源的完成判定（不再丢弃拖拽）', () => {
     expect(src).toContain("labelEl.addEventListener('pointercancel', (e) => onEnd(e, true))");
@@ -107,7 +107,7 @@ describe('v7.49 → ⑤ 开关 pointercancel 按最后位置提交', () => {
 });
 
 describe('v7.49 → ③ battery_saver 加号与电池本体同轴（v7.85 升级为 AOSP 官方矢量）', () => {
-  const icons = read('ios-desktop/js/icons.js');
+  const icons = read('aosp-desktop/js/icons.js');
 
   it('v7.85 起改用 AOSP vd_battery_saver：加号居中且两侧留隙（evenOdd 镂空）', () => {
     // AOSP res/values/paths.xml path_battery_saver_on：加号 x25.19..35.69 / 电池本体 x17..47

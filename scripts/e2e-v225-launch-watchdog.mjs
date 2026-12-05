@@ -1,7 +1,7 @@
 // ==================== e2e-v225-launch-watchdog.mjs — #225 根壳开窗 P0 真实回归 ====================
 //
 // 复现口径（#225 决定性实测）：必须走**根壳入口** index.html → #sim-iframe → 桌面，
-// 不能只开 ios-desktop/index.html。在桌面文档内把 requestAnimationFrame 替换为
+// 不能只开 aosp-desktop/index.html。在桌面文档内把 requestAnimationFrame 替换为
 // 6s 延迟（嵌套 iframe rAF 节流/低电量/后台标签的等价形态），使弹簧永不收敛，
 // 断言 2s 看门狗强制收敛后：窗口终值全屏（非 44×44）/ 启动画面隐藏 / 冻结锁解锁 /
 // 零 pageerror。另设「不节流」对照组，验证正常路径零回归。
@@ -58,7 +58,7 @@ for (const c of CASES) {
   try {
     await page.goto(BASE, { waitUntil: 'load', timeout: 30000 });
     await sleep(2400); // 根壳 + 桌面启动完成
-    const frame = page.frames().find((f) => f.url().includes('ios-desktop/index.html'));
+    const frame = page.frames().find((f) => f.url().includes('aosp-desktop/index.html'));
     if (!frame) throw new Error('未找到 #sim-iframe 桌面文档');
 
     // 清掉开机权限弹层/横幅（不改动产品逻辑，仅排除遮挡）

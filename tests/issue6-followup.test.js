@@ -17,7 +17,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const read = (p) => readFileSync(join(ROOT, p), "utf8");
 
 describe("① 面板窄栏移除 — 内容随面板铺开", () => {
-  const css = read("ios-desktop/css/pull-panels.css");
+  const css = read("aosp-desktop/css/pull-panels.css");
 
   it("场景列（.shade-column/.qs-column）不再用 (100vw-480px)/2 宽屏窄栏 padding", () => {
     expect(css).not.toContain("calc((100vw - 480px) / 2)");
@@ -40,8 +40,8 @@ describe("① 面板窄栏移除 — 内容随面板铺开", () => {
 });
 
 describe("② 横向滑出钳死 — 纵滚容器 overflow-x 显式 hidden", () => {
-  const panels = read("ios-desktop/css/pull-panels.css");
-  const base = read("ios-desktop/css/base.css");
+  const panels = read("aosp-desktop/css/pull-panels.css");
+  const base = read("aosp-desktop/css/base.css");
 
   it(".panel-scroll overflow-x:hidden + 子项宽度上限", () => {
     expect(panels).toMatch(/\.panel-scroll \{[^}]*overflow-x:\s*hidden/);
@@ -67,8 +67,8 @@ describe("② 横向滑出钳死 — 纵滚容器 overflow-x 显式 hidden", () 
 });
 
 describe("③ 移除电池健康 — 无实际用处的假功能下架", () => {
-  const ctx = read("ios-desktop/js/context-menu.js");
-  const settings = read("ios-desktop/js/apps/settings.js");
+  const ctx = read("aosp-desktop/js/context-menu.js");
+  const settings = read("aosp-desktop/js/apps/settings.js");
 
   it("长按设置图标的快捷菜单不再含「电池健康」项", () => {
     expect(ctx).not.toContain("title: '电池健康'");
@@ -85,7 +85,7 @@ describe("③ 移除电池健康 — 无实际用处的假功能下架", () => {
 });
 
 describe("④ stretch 拉伸保持 — AOSP 1:1 语义（v7.57 反转 v7.48）", () => {
-  const src = read("ios-desktop/js/scroll-fx.js");
+  const src = read("aosp-desktop/js/scroll-fx.js");
 
   it("v7.48 停住回弹计时器已整体移除（_armIdleRelease/_disarmIdleRelease 不复存在）", () => {
     expect(src).not.toContain("_armIdleRelease");
@@ -108,8 +108,8 @@ describe("④ stretch 拉伸保持 — AOSP 1:1 语义（v7.57 反转 v7.48）",
 });
 
 describe("⑤ 清空全部回桌面复位 — 空白壁纸闪现根治", () => {
-  const aw = read("ios-desktop/js/app-window.js");
-  const ra = read("ios-desktop/js/recent-apps.js");
+  const aw = read("aosp-desktop/js/app-window.js");
+  const ra = read("aosp-desktop/js/recent-apps.js");
 
   it("restoreDesktopAfterBatchClear 导出且复位项与 finishAnim 同源", () => {
     expect(aw).toContain("export function restoreDesktopAfterBatchClear()");
@@ -127,7 +127,7 @@ describe("⑤ 清空全部回桌面复位 — 空白壁纸闪现根治", () => {
 });
 
 describe("⑥ 通知卡滑移阻尼 — 不再能拖出屏幕任意远", () => {
-  const src = read("ios-desktop/js/notifications.js");
+  const src = read("aosp-desktop/js/notifications.js");
 
   it("onMove 滑移带外 0.35 阻尼（可视拖距钳 ±220px）", () => {
     expect(src).toMatch(/v7\.48：滑移阻尼上限[\s\S]*?0\.35/);

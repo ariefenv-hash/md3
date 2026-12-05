@@ -16,7 +16,7 @@ const mem = new Map();
 const failSetKeys = new Set();
 const failDelKeys = new Set();
 
-vi.mock('../ios-desktop/js/storage.js', () => ({
+vi.mock('../aosp-desktop/js/storage.js', () => ({
   idbAvailable: () => true,
   idbSet: vi.fn(async (key, value) => {
     if (failSetKeys.has(key)) return false;
@@ -34,7 +34,7 @@ vi.mock('../ios-desktop/js/storage.js', () => ({
   idbClearStore: vi.fn(async () => true),
 }));
 
-import { initVfs } from '../ios-desktop/js/vfs.js';
+import { initVfs } from '../aosp-desktop/js/vfs.js';
 
 const vfs = initVfs();
 

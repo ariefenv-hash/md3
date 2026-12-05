@@ -13,7 +13,7 @@
 import { chromium } from 'playwright';
 
 const CHROME = '/home/z/.cache/ms-playwright/chromium-1200/chrome-linux64/chrome';
-const BASE = process.env.E2E_BASE || 'http://127.0.0.1:8080/ios-desktop/index.html';
+const BASE = process.env.E2E_BASE || 'http://127.0.0.1:8080/aosp-desktop/index.html';
 let pass = 0, fail = 0;
 const t = (name, cond, detail = '') => {
   if (cond) { pass++; console.log(`  ok  ${name}${detail ? ' | ' + detail : ''}`); }

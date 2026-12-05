@@ -23,17 +23,17 @@ import {
   createOutsideDismissMachine,
   declareTouchableRegions,
   isInsideTouchable,
-} from '../ios-desktop/js/aosp/overlay-touch-policy.js';
-import { PointerRole, resolvePointerRole } from '../ios-desktop/js/aosp/volume-touch-insets.js';
+} from '../aosp-desktop/js/aosp/overlay-touch-policy.js';
+import { PointerRole, resolvePointerRole } from '../aosp-desktop/js/aosp/volume-touch-insets.js';
 
 const R = (p) => join(dirname(fileURLToPath(import.meta.url)), '..', p);
 /** 剥注释扫描（防注释字面误伤，v108 同款） */
 const stripComments = (src) => src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
-const QS = stripComments(readFileSync(R('ios-desktop/js/quick-settings.js'), 'utf8'));
-const SS = stripComments(readFileSync(R('ios-desktop/js/share-sheet.js'), 'utf8'));
-const TB = stripComments(readFileSync(R('ios-desktop/js/taskbar.js'), 'utf8'));
-const WB = stripComments(readFileSync(R('ios-desktop/js/widget-board.js'), 'utf8'));
-const POLICY_SRC = readFileSync(R('ios-desktop/js/aosp/overlay-touch-policy.js'), 'utf8');
+const QS = stripComments(readFileSync(R('aosp-desktop/js/quick-settings.js'), 'utf8'));
+const SS = stripComments(readFileSync(R('aosp-desktop/js/share-sheet.js'), 'utf8'));
+const TB = stripComments(readFileSync(R('aosp-desktop/js/taskbar.js'), 'utf8'));
+const WB = stripComments(readFileSync(R('aosp-desktop/js/widget-board.js'), 'utf8'));
+const POLICY_SRC = readFileSync(R('aosp-desktop/js/aosp/overlay-touch-policy.js'), 'utf8');
 
 describe('v114-A · resolveOutsideAction 四态判定表', () => {
   it('A1 浮层未显示 → none（零 overlay 语义，两模式一致）', () => {

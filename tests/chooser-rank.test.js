@@ -21,13 +21,13 @@ import {
   DIRECT_SHARE_HISTORY_KEY, DIRECT_SHARE_HISTORY_MAX, COPY_ALLOWED_ACTIONS,
   byScore, azCompare, shouldExpandDirectShare, directShareVisibleCount, isCopyAllowed,
   rankChooserTargets, createShareHistory,
-} from '../ios-desktop/js/aosp/chooser-rank.js';
-import { buildShareTargetsRanked, SHARE_TARGET_DEFS } from '../ios-desktop/js/share-registry.js';
+} from '../aosp-desktop/js/aosp/chooser-rank.js';
+import { buildShareTargetsRanked, SHARE_TARGET_DEFS } from '../aosp-desktop/js/share-registry.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const RANK_JS = readFileSync(join(ROOT, 'ios-desktop/js/aosp/chooser-rank.js'), 'utf-8');
-const REG = readFileSync(join(ROOT, 'ios-desktop/js/share-registry.js'), 'utf-8');
-const SHEET = readFileSync(join(ROOT, 'ios-desktop/js/share-sheet.js'), 'utf-8');
+const RANK_JS = readFileSync(join(ROOT, 'aosp-desktop/js/aosp/chooser-rank.js'), 'utf-8');
+const REG = readFileSync(join(ROOT, 'aosp-desktop/js/share-registry.js'), 'utf-8');
+const SHEET = readFileSync(join(ROOT, 'aosp-desktop/js/share-sheet.js'), 'utf-8');
 
 // —— 内存 storage 桩 ——
 function memStorage() {
@@ -62,7 +62,7 @@ describe('v11.50 #200 常量区（AOSP 资源同值）', () => {
 
   it('历史封顶 20 + 持久化键在录', () => {
     expect(DIRECT_SHARE_HISTORY_MAX).toBe(20);
-    expect(DIRECT_SHARE_HISTORY_KEY).toBe('ios-desktop:chooser-direct-share-history');
+    expect(DIRECT_SHARE_HISTORY_KEY).toBe('aosp-desktop:chooser-direct-share-history');
   });
 });
 

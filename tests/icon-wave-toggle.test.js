@@ -10,18 +10,18 @@ const ROOT = process.cwd();
 const read = (f) => readFileSync(join(ROOT, f), 'utf8');
 
 describe('#322 图标波浪场设置开关（radialField）', () => {
-  it('dev-options.js：键常数化 ios-desktop:icon-wave（默认开语义在注记）+ setter/getter 导出', () => {
-    const s = read('ios-desktop/js/dev-options.js');
-    expect(s).toContain("const ICON_WAVE_KEY = 'ios-desktop:icon-wave'");
+  it('dev-options.js：键常数化 aosp-desktop:icon-wave（默认开语义在注记）+ setter/getter 导出', () => {
+    const s = read('aosp-desktop/js/dev-options.js');
+    expect(s).toContain("const ICON_WAVE_KEY = 'aosp-desktop:icon-wave'");
     expect(s).toContain('export function setIconWaveEnabled(on) { setFlag(ICON_WAVE_KEY, on); }');
     expect(s).toContain("try { return localStorage.getItem(ICON_WAVE_KEY) !== '0'; } catch (e) { return true; }");
     expect(s).toContain('setIconWaveEnabled, isIconWaveEnabled,');
-    // #283 零裸键：键名带 ios-desktop: 命名空间
-    expect(s).toContain('ios-desktop:icon-wave');
+    // #283 零裸键：键名带 aosp-desktop: 命名空间
+    expect(s).toContain('aosp-desktop:icon-wave');
   });
 
   it('app-window-parallel.js：单一关断点在 prepareRadialField 入口（先于 prevS 采样；不 clear 零新增代码路径；算法零触碰）', () => {
-    const s = read('ios-desktop/js/app-window-parallel.js');
+    const s = read('aosp-desktop/js/app-window-parallel.js');
     expect(s).toContain("import { isIconWaveEnabled } from './dev-options.js';");
     const iFn = s.indexOf('function prepareRadialField');
     const iGate = s.indexOf('if (!isIconWaveEnabled()) return;');
@@ -37,7 +37,7 @@ describe('#322 图标波浪场设置开关（radialField）', () => {
   });
 
   it('settings.js：开发者选项页开关行在位（md3 扩展标注 + #70 接线范式 + toast）', () => {
-    const s = read('ios-desktop/js/apps/settings.js');
+    const s = read('aosp-desktop/js/apps/settings.js');
     expect(s).toContain('id="devIconWaveToggle"');
     expect(s).toContain('图标扩散/收回波浪场');
     expect(s).toContain('md3 扩展效果（无 AOSP 对应实现）');
@@ -47,13 +47,13 @@ describe('#322 图标波浪场设置开关（radialField）', () => {
   });
 
   it('#76 依据零改动（移植边界文档不在本卡车道）+ dev-options 头注键清单随批', () => {
-    const s = read('ios-desktop/js/dev-options.js');
-    expect(s).toContain('ios-desktop:anim-speed / ios-desktop:icon-wave（#322）');
+    const s = read('aosp-desktop/js/dev-options.js');
+    expect(s).toContain('aosp-desktop:anim-speed / aosp-desktop:icon-wave（#322）');
   });
 
   it('开关语义（mock Storage）：默认开 / 0 关 / 1 开 / 异常静默回退开', () => {
     const flagOn = (store) => {
-      try { return store.getItem('ios-desktop:icon-wave') !== '0'; } catch (e) { return true; }
+      try { return store.getItem('aosp-desktop:icon-wave') !== '0'; } catch (e) { return true; }
     };
     expect(flagOn({ getItem: () => null })).toBe(true);          // 键缺失=默认开
     expect(flagOn({ getItem: () => '1' })).toBe(true);           // 显式开

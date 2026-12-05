@@ -2,13 +2,13 @@
 // gen-apps-doc.mjs — #285 应用清单真源生成器（APPS.md 生成 + 对账闸落地）
 //
 // 职责（#285 处置建议 ①② 的生成面；建议③ README 数字对账已由 #267 车道 check-readme-counts.mjs 落地）：
-//   ① 解析 ios-desktop/js/apps-data.js 52 个 import 行——「用途：」尾注为清单级用途契约
+//   ① 解析 aosp-desktop/js/apps-data.js 52 个 import 行——「用途：」尾注为清单级用途契约
 //      （#296 契约、check:comments 强检），本生成器是头注明示的「同源消费切分点」接线（生成车道 #285）；
 //   ② 逐定义文件提取 id / name / iframeAppContent 目录（v286 parseDefFile 同律）；
 //      形态：有 iframe 目录 = iframe（单文件自包含），否则 = native（js/apps/<file>.js 定义）；
 //   ③ 三源对账（#285 主诉「零真源」的核心闸）：
 //      apps-data.js import 行数 == 定义文件解析数 == 表格行数（52）；
-//      iframeAppContent 引用数 == ios-desktop/apps/ 含 index.html 目录数（#267 countIframeApps 口径，41）；
+//      iframeAppContent 引用数 == aosp-desktop/apps/ 含 index.html 目录数（#267 countIframeApps 口径，41）；
 //      任一失配 exit 1；
 //   ④ 生成 docs/APPS.md + docs/apps-inventory.json（生成件单真源禁手改，check:docs-index / check:version 同律；
 //      无时间戳，逐字节可重现，否则 --check 永红）；
@@ -25,7 +25,7 @@ import { readFileSync, writeFileSync, readdirSync, statSync, existsSync } from '
 import { join } from 'node:path';
 
 const ROOT = join(new URL('..', import.meta.url).pathname);
-const SRC = join(ROOT, 'ios-desktop');
+const SRC = join(ROOT, 'aosp-desktop');
 const DOCS = join(ROOT, 'docs');
 const MODE_CHECK = process.argv.includes('--check');
 const APPSDATA = process.env.MD3_APPSDATA_PATH || join(SRC, 'js/apps-data.js');
@@ -57,7 +57,7 @@ function parseDefFile(rel) {
   return { id, name, dir };
 }
 
-// ---------- ③ #267 口径：ios-desktop/apps/ 含 index.html 的目录数 ----------
+// ---------- ③ #267 口径：aosp-desktop/apps/ 含 index.html 的目录数 ----------
 function countIframeDirs() {
   const base = join(SRC, 'apps');
   return readdirSync(base).filter((d) => {
@@ -120,7 +120,7 @@ function build() {
   mdLines.push('');
   mdLines.push('# 应用清单（APPS.md）');
   mdLines.push('');
-  mdLines.push('> 真源：`ios-desktop/js/apps-data.js` 52 个 import 行尾注「用途：」（#296 清单级用途契约，`check:comments` 强检）——');
+  mdLines.push('> 真源：`aosp-desktop/js/apps-data.js` 52 个 import 行尾注「用途：」（#296 清单级用途契约，`check:comments` 强检）——');
   mdLines.push('> 本生成件为 #285「应用清单零真源」处置建议①的落地：应用名/一句话用途/形态/入口路径全量清单化。');
   mdLines.push('> 对账闸：`npm run check:apps-doc`（--check 逐字节，单真源禁手改）；README 数字对账属 #267 车道（`check-readme-counts.mjs`）。');
   mdLines.push('');
@@ -164,7 +164,7 @@ function build() {
   const md = mdLines.join('\n');
   const json = JSON.stringify({
     issue: 285,
-    source: 'ios-desktop/js/apps-data.js',
+    source: 'aosp-desktop/js/apps-data.js',
     stats: {
       appsTotal: rows.length,
       appsIframe: iframeN,

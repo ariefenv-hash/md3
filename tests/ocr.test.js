@@ -9,15 +9,15 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const CORE_SRC = readFileSync(join(ROOT, 'ios-desktop/js/ocr-core.js'), 'utf8');
-const PAGE_SRC = readFileSync(join(ROOT, 'ios-desktop/apps/ocr/index.html'), 'utf8');
-const APP_MJS_SRC = readFileSync(join(ROOT, 'ios-desktop/apps/ocr/app.mjs'), 'utf8');
-const SHELL_SRC = readFileSync(join(ROOT, 'ios-desktop/js/apps/ocr.js'), 'utf8');
-const APPSDATA_SRC = readFileSync(join(ROOT, 'ios-desktop/js/apps-data.js'), 'utf8');
-const ICONS_SRC = readFileSync(join(ROOT, 'ios-desktop/js/app-icons.js'), 'utf8');
-const TCORE_SRC = readFileSync(join(ROOT, 'ios-desktop/js/terminal-core.js'), 'utf8');
-const TPAGE_SRC = readFileSync(join(ROOT, 'ios-desktop/apps/terminal/index.html'), 'utf8');
-const VENDOR_DIR = join(ROOT, 'ios-desktop/apps/_shared/vendor/ocr');
+const CORE_SRC = readFileSync(join(ROOT, 'aosp-desktop/js/ocr-core.js'), 'utf8');
+const PAGE_SRC = readFileSync(join(ROOT, 'aosp-desktop/apps/ocr/index.html'), 'utf8');
+const APP_MJS_SRC = readFileSync(join(ROOT, 'aosp-desktop/apps/ocr/app.mjs'), 'utf8');
+const SHELL_SRC = readFileSync(join(ROOT, 'aosp-desktop/js/apps/ocr.js'), 'utf8');
+const APPSDATA_SRC = readFileSync(join(ROOT, 'aosp-desktop/js/apps-data.js'), 'utf8');
+const ICONS_SRC = readFileSync(join(ROOT, 'aosp-desktop/js/app-icons.js'), 'utf8');
+const TCORE_SRC = readFileSync(join(ROOT, 'aosp-desktop/js/terminal-core.js'), 'utf8');
+const TPAGE_SRC = readFileSync(join(ROOT, 'aosp-desktop/apps/terminal/index.html'), 'utf8');
+const VENDOR_DIR = join(ROOT, 'aosp-desktop/apps/_shared/vendor/ocr');
 const FIXTURE = JSON.parse(readFileSync(join(ROOT, 'tests/icon-dynamic-colors.generated.json'), 'utf-8'));
 
 // ---------- 沙箱提取（经典脚本 IIFE → window.__ocrCore） ----------
@@ -241,7 +241,7 @@ describe('v8.52 #58 core：深链与状态钳制（parseDeepLink/normalizeState�
     expect(core.normalizeState({ last: 'x' }).last).toBeNull();
   });
   it('STATE_KEY 命名空间与 load/save 往返（沙箱 localStorage 桩）', () => {
-    expect(core.STATE_KEY).toBe('ios-desktop:ocr-state-v1');
+    expect(core.STATE_KEY).toBe('aosp-desktop:ocr-state-v1');
     const store = {};
     const ctx2 = { window: {}, localStorage: {
       getItem: (k) => (k in store ? store[k] : null),

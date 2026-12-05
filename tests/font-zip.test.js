@@ -18,11 +18,11 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const WP = readFileSync(join(ROOT, 'ios-desktop/js/wallpaper.js'), 'utf-8');
-const MAIN = readFileSync(join(ROOT, 'ios-desktop/js/main.js'), 'utf-8');
-const SDK = readFileSync(join(ROOT, 'ios-desktop/js/pkg-sdk.js'), 'utf-8');
-const TE = readFileSync(join(ROOT, 'ios-desktop/js/theme-engine.js'), 'utf-8');
-const INDEX = readFileSync(join(ROOT, 'ios-desktop/index.html'), 'utf-8');
+const WP = readFileSync(join(ROOT, 'aosp-desktop/js/wallpaper.js'), 'utf-8');
+const MAIN = readFileSync(join(ROOT, 'aosp-desktop/js/main.js'), 'utf-8');
+const SDK = readFileSync(join(ROOT, 'aosp-desktop/js/pkg-sdk.js'), 'utf-8');
+const TE = readFileSync(join(ROOT, 'aosp-desktop/js/theme-engine.js'), 'utf-8');
+const INDEX = readFileSync(join(ROOT, 'aosp-desktop/index.html'), 'utf-8');
 
 describe('v11.50 #187 字重推断器（表驱动，长词优先）', () => {
   it('九档词缀全覆盖 + italic 标记 + 长词防误命中', () => {
@@ -113,7 +113,7 @@ describe('v11.50 #187 存储纪律：既有字体域升级，不新建域', () =
     expect(WP).toMatch(/idbSet\(IDB_KEYS\.font, \{ __multi: true, files: normalized\.map\(\(f\) => \(\{ weight: f\.weight, style: f\.style, blob: f\.blob \}\)\) \}\)/);
     expect(WP).toMatch(/localStorage\.setItem\(SK\.fontName, name\)/);
     // 不新增 localStorage 数据域：仅 fontName 既有键
-    expect(WP).not.toMatch(/localStorage\.setItem\('ios-desktop:font-multi/);
+    expect(WP).not.toMatch(/localStorage\.setItem\('aosp-desktop:font-multi/);
   });
   it('restoreFont 双形态兼容：Blob（旧）→ 单文件推断；__multi → 逐档重建 + iframe 同步', () => {
     expect(WP).toMatch(/stored instanceof Blob\)/);

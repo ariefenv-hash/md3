@@ -23,9 +23,9 @@ const repoRoot = join(dirname(fileURLToPath(import.meta.url)), '..');
 const src = (p) => readFileSync(join(repoRoot, p), 'utf8');
 
 describe('v8.20 · #45 竖柄滑块第三轮：M3 1.4.0 布局语义（SliderImpl 权威）', () => {
-  const css = src('ios-desktop/css/pull-panels.css');
-  const js = src('ios-desktop/js/quick-settings.js');
-  const html = src('ios-desktop/index.html');
+  const css = src('aosp-desktop/css/pull-panels.css');
+  const js = src('aosp-desktop/js/quick-settings.js');
+  const html = src('aosp-desktop/index.html');
 
   test('① track 布局内缩：margin 0 2px（trackOffsetX = thumbW/2 = SliderImpl L872）+ 本底透明（drawTrack 无全宽 inactive 底）', () => {
     expect(css).toMatch(/\.qs-bs-track \{[^]*?margin: 0 2px;\s*\/\* trackOffsetX/s);

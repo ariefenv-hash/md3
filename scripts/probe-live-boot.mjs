@@ -1,7 +1,7 @@
 // probe-live-boot.mjs — 探测线上冷加载卡点：DOM/脚本/磁贴渲染各阶段状态
 import { chromium } from 'playwright';
 
-const LIVE = process.env.MD3_BASE || 'https://ariefenv-hash.github.io/md3/ios-desktop/index.html?nolock=1';
+const LIVE = process.env.MD3_BASE || 'https://ariefenv-hash.github.io/md3/aosp-desktop/index.html?nolock=1';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const browser = await chromium.launch({ executablePath: '/home/z/.cache/ms-playwright/chromium-1200/chrome-linux64/chrome', args: ['--no-sandbox'] });
 const ctx = await browser.newContext({ viewport: { width: 412, height: 915 } });

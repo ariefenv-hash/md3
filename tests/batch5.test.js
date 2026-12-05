@@ -15,7 +15,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const HTML = readFileSync(join(ROOT, 'ios-desktop/apps/bytebeat/index.html'), 'utf-8');
+const HTML = readFileSync(join(ROOT, 'aosp-desktop/apps/bytebeat/index.html'), 'utf-8');
 const VITE = readFileSync(join(ROOT, 'vite.config.js'), 'utf-8');
 
 describe('v11.22 #181 五批 bytebeat：令牌化收尾', () => {

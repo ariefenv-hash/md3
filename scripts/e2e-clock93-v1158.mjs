@@ -36,7 +36,7 @@ const server = http.createServer((req, res) => {
 });
 await new Promise((r) => server.listen(PORT, r));
 
-const BASE = `http://localhost:${PORT}/ios-desktop/index.html?nolock=1`;
+const BASE = `http://localhost:${PORT}/aosp-desktop/index.html?nolock=1`;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const log = (...a) => console.log(...a);
 let failures = 0;

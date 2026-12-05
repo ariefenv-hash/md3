@@ -6,7 +6,7 @@
 //   config_app_battery_usage_list_enabled=false :737；
 //   config_appCompatUserAppAspectRatioSettingsIsEnabled=false frameworks:6268；
 //   enable_contacts_default_account_in_settings 无 default + 账户栈缺失双证）
-// ④单一真源：window.__settingsAppsBridge.recent() ← ios-desktop/js/recent-apps.js getRecentAppsList
+// ④单一真源：window.__settingsAppsBridge.recent() ← aosp-desktop/js/recent-apps.js getRecentAppsList
 //   （recordAppOpened 全库唯一最近记录链）；AppsPreferenceController SHOW_RECENT_APP_COUNT=4
 // ⑤图标忠实性：XML 唯一静态图标 ic_chevron_right_24dp（appsChevron 键）+ 最近行应用图标；
 //   其余行零图标（v8.04 先例）
@@ -20,7 +20,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const R = (p) => readFileSync(resolve(__dirname, '..', p), 'utf-8');
 
 describe('v8.05 #23③ — 一级菜单 apps 行', () => {
-  const tp = R('ios-desktop/js/apps/settings-two-pane.js');
+  const tp = R('aosp-desktop/js/apps/settings-two-pane.js');
 
   it('apps 行 idx 6 + 权威 label「应用」+ 副题对齐渲染内容', () => {
     expect(tp).toContain("key: 'apps', icon: 'topApps', plate: 'blue', label: '应用', sub: '最近使用的应用、默认应用', idx: 6");
@@ -28,7 +28,7 @@ describe('v8.05 #23③ — 一级菜单 apps 行', () => {
 });
 
 describe('v8.05 #23③ — 页 6 标题与 XML 权威条目链（11 keys/3 分区）', () => {
-  const s = R('ios-desktop/js/apps/settings.js');
+  const s = R('aosp-desktop/js/apps/settings.js');
 
   it('PreferenceScreen 标题 = apps_dashboard_title「应用」（脱离旧「应用管理」历史实现）', () => {
     expect(s).toContain("// 页 6：应用（AppDashboardFragment 1:1 + Web 扩展卡）");
@@ -51,9 +51,9 @@ describe('v8.05 #23③ — 页 6 标题与 XML 权威条目链（11 keys/3 分�
 });
 
 describe('v8.05 #23③ — 运行时互斥区（AppsPreferenceController 语义）', () => {
-  const s = R('ios-desktop/js/apps/settings.js');
+  const s = R('aosp-desktop/js/apps/settings.js');
   // #284 批 6：APPS_PAGE_SCRIPT 单源真身迁 settings-pages/apps.js（G2 单源桥接），簇体断言抽取源改读新文件
-  const ap = R('ios-desktop/js/apps/settings-pages/apps.js');
+  const ap = R('aosp-desktop/js/apps/settings-pages/apps.js');
 
   it('recent_apps_category「最近打开的应用」分区头渲染（唯一可见分区头）', () => {
     expect(s).toContain('data-test="apps-recent-category"');
@@ -88,9 +88,9 @@ describe('v8.05 #23③ — 运行时互斥区（AppsPreferenceController 语义�
 });
 
 describe('v8.05 #23③ — 渲染 3 行（AVAILABLE 实证）', () => {
-  const s = R('ios-desktop/js/apps/settings.js');
+  const s = R('aosp-desktop/js/apps/settings.js');
   // #284 批 6：簇体运行时串（roleIds/zhList/unused 摘要）抽取源改读单源真身 apps.js
-  const ap = R('ios-desktop/js/apps/settings-pages/apps.js');
+  const ap = R('aosp-desktop/js/apps/settings-pages/apps.js');
 
   it('default_apps：DefaultAppsPreferenceController AVAILABLE 恒真 + RoleManager 三角色 ListFormatter', () => {
     expect(s).toContain('DefaultAppsPreferenceController AVAILABLE 恒真');
@@ -118,7 +118,7 @@ describe('v8.05 #23③ — 渲染 3 行（AVAILABLE 实证）', () => {
 });
 
 describe('v8.05 #23③ — 隐藏注记（controller 实证逐条）', () => {
-  const s = R('ios-desktop/js/apps/settings.js');
+  const s = R('aosp-desktop/js/apps/settings.js');
 
   it('cloned_apps：config_cloned_apps_page_enabled=false（Settings config.xml:785）双证隐藏', () => {
     expect(s).toContain('cloned_apps（order -995）「克隆应用」：ClonedAppsPreferenceController');
@@ -158,9 +158,9 @@ describe('v8.05 #23③ — 隐藏注记（controller 实证逐条）', () => {
 });
 
 describe('v8.05 #23③ — 单一真源与接线', () => {
-  const s = R('ios-desktop/js/apps/settings.js');
+  const s = R('aosp-desktop/js/apps/settings.js');
   // #284 批 6：常量真身单源断言读 settings-pages/apps.js（G2 桥接组同款双源）
-  const ap = R('ios-desktop/js/apps/settings-pages/apps.js');
+  const ap = R('aosp-desktop/js/apps/settings-pages/apps.js');
 
   it('APPS_PAGE_SCRIPT 模块级常量 + <script> 挂接（#284 批 6 后常量真身在 settings-pages/apps.js，拼接面留宿主）', () => {
     expect(ap).toContain('export const APPS_PAGE_SCRIPT = `');
@@ -180,8 +180,8 @@ describe('v8.05 #23③ — 单一真源与接线', () => {
 });
 
 describe('v8.05 #23③ — 图标忠实性（XML 唯一静态图标）', () => {
-  const s = R('ios-desktop/js/apps/settings.js');
-  const ic = R('ios-desktop/js/icons-aosp.js');
+  const s = R('aosp-desktop/js/apps/settings.js');
+  const ic = R('aosp-desktop/js/icons-aosp.js');
 
   it('icons-aosp +appsChevron（ic_chevron_right_24dp 逐 path 实证：autoMirrored + tint currentColor）', () => {
     expect(ic).toContain('appsChevron');
@@ -201,7 +201,7 @@ describe('v8.05 #23③ — 图标忠实性（XML 唯一静态图标）', () => {
 });
 
 describe('v8.05 #23③ — Web 扩展卡保留（铁律#2 合法超越）', () => {
-  const s = R('ios-desktop/js/apps/settings.js');
+  const s = R('aosp-desktop/js/apps/settings.js');
 
   it('卸载/恢复真实功能完整保留（postMessage 链 + 文件夹桥 + 恢复区）', () => {
     expect(s).toContain('data-test="apps-mgmt"');
@@ -224,8 +224,8 @@ describe('v8.05 #23③ — Web 扩展卡保留（铁律#2 合法超越）', () =
 });
 
 describe('#284 批 6（R155 窗 · v11.14）G2 单源桥接：settings.js import 消费零双轨', () => {
-  const host = R('ios-desktop/js/apps/settings.js');
-  const single = R('ios-desktop/js/apps/settings-pages/apps.js');
+  const host = R('aosp-desktop/js/apps/settings.js');
+  const single = R('aosp-desktop/js/apps/settings-pages/apps.js');
 
   it('import 面正锚：settings.js 单一 import 消费声明（settings-pages/apps.js）', () => {
     expect(host).toContain("import { APPS_PAGE_SCRIPT } from './settings-pages/apps.js';");

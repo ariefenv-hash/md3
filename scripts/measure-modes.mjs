@@ -1,11 +1,11 @@
 import { chromium } from 'playwright';
 const browser = await chromium.launch({ executablePath: '/home/z/.cache/ms-playwright/chromium-1200/chrome-linux64/chrome', args: ['--no-sandbox'] });
 const page = await (await browser.newContext({ viewport: { width: 1180, height: 820 } })).newPage();
-await page.goto('http://localhost:8099/ios-desktop/index.html?nolock=1', { waitUntil: 'networkidle' }).catch(() => {});
+await page.goto('http://localhost:8099/aosp-desktop/index.html?nolock=1', { waitUntil: 'networkidle' }).catch(() => {});
 await page.waitForTimeout(1800);
 // 打开 QS
 await page.evaluate(() => { const m = document.querySelector('.pull-panels-overlay'); });
-await page.evaluate(() => { import('/ios-desktop/js/pull-down-gesture.js').then((m) => m.openPullPanel(1)).catch(() => {}); });
+await page.evaluate(() => { import('/aosp-desktop/js/pull-down-gesture.js').then((m) => m.openPullPanel(1)).catch(() => {}); });
 await page.waitForTimeout(1200);
 const data = await page.evaluate(() => {
   const out = {};

@@ -8,7 +8,7 @@ const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
 const errors = [];
 page.on('pageerror', (e) => errors.push(String(e)));
 page.on('console', (m) => { if (m.text().startsWith('[v821]')) console.log('  console:', m.text()); });
-await page.goto('http://127.0.0.1:8081/ios-desktop/index.html?nolock=1', { waitUntil: 'load' });
+await page.goto('http://127.0.0.1:8081/aosp-desktop/index.html?nolock=1', { waitUntil: 'load' });
 await sleep(1300);
 await page.evaluate(() => { document.querySelector('.power-dialog-card button[data-act="once"]')?.click(); });
 await sleep(400);

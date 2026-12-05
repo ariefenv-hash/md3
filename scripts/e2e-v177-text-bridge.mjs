@@ -13,7 +13,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const PORT = 8986;
-const BASE = `http://127.0.0.1:${PORT}/ios-desktop/index.html?nolock=1`;
+const BASE = `http://127.0.0.1:${PORT}/aosp-desktop/index.html?nolock=1`;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const results = [];
@@ -32,8 +32,8 @@ await page.route(/^https?:\/\/(?!127\.0\.0\.1)/, (r) => r.abort());
 
 // 应用打开与 frame 辅助（v176-audio 同款先例）
 const openById = (id) => page.evaluate(async (appId) => {
-  const { initialApps } = await import('/ios-desktop/js/apps-data.js');
-  const { openApp } = await import('/ios-desktop/js/app-window.js');
+  const { initialApps } = await import('/aosp-desktop/js/apps-data.js');
+  const { openApp } = await import('/aosp-desktop/js/app-window.js');
   openApp(initialApps.findIndex((a) => a.id === appId));
 }, id);
 const frameOf = (frag) => page.frames().find((f) => f.url().includes(frag));
@@ -87,7 +87,7 @@ try {
     try {
       window.__sttTest.setSegments([{ text: '语音转写的测试内容', punct: '', lang: 'zh-CN', at: Date.now(), conf: null }]);
       window.__sttTest.settleHistory();
-      const raw = JSON.parse(localStorage.getItem('ios-desktop:stt-history') || '[]'); // v11.33 #283 批3
+      const raw = JSON.parse(localStorage.getItem('aosp-desktop:stt-history') || '[]'); // v11.33 #283 批3
       const row = document.getElementById('stHistRow');
       const chips = document.querySelectorAll('.st-hist-chip');
       return { found: true, histLen: raw.length, firstPrev: raw[0] && raw[0].prev, rowHidden: row ? row.hidden : null, chips: chips.length };
@@ -118,7 +118,7 @@ try {
     try {
       const before = (typeof window.mirrorHistoryToVfs === 'function');
       window.addToHistory({ source: 'hello bridge', target: '你好桥接', sourceLang: 'en', targetLang: 'zh-CN', timestamp: Date.now() });
-      const raw = JSON.parse(localStorage.getItem('ios-desktop:translate-history') || '[]');
+      const raw = JSON.parse(localStorage.getItem('aosp-desktop:translate-history') || '[]');
       return { mirrorFn: before, histLen: raw.length, first: raw[0] && raw[0].source };
     } catch (e) { return { err: String(e).slice(0, 120) }; }
   }) : { frame: false };

@@ -24,13 +24,13 @@ import {
   parseHexColor,
   normalizeSeedColor,
   resolveStyle,
-} from '../ios-desktop/js/aosp/theme-color.js';
-import { schemeToCssVars, createColorScheme, hctFromArgb } from '../ios-desktop/js/aosp/monet.js';
+} from '../aosp-desktop/js/aosp/theme-color.js';
+import { schemeToCssVars, createColorScheme, hctFromArgb } from '../aosp-desktop/js/aosp/monet.js';
 
 const R = (p) => join(dirname(fileURLToPath(import.meta.url)), '..', p);
 const stripComments = (src) => src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
-const TE = stripComments(readFileSync(R('ios-desktop/js/theme-engine.js'), 'utf8'));
-const TC = stripComments(readFileSync(R('ios-desktop/js/aosp/theme-color.js'), 'utf8'));
+const TE = stripComments(readFileSync(R('aosp-desktop/js/theme-engine.js'), 'utf8'));
+const TC = stripComments(readFileSync(R('aosp-desktop/js/aosp/theme-color.js'), 'utf8'));
 
 // ---------- A 组：MONET 风格注册表权威锚 ----------
 
@@ -352,8 +352,8 @@ describe('F · theme-engine.js 接线锚（剥注释扫描）', () => {
     }
   });
 
-  it('F2 存储键单一真源：ios-desktop:theme-color-custom', () => {
-    expect(TE).toContain("'ios-desktop:theme-color-custom'");
+  it('F2 存储键单一真源：aosp-desktop:theme-color-custom', () => {
+    expect(TE).toContain("'aosp-desktop:theme-color-custom'");
     expect((TE.match(/theme-color-custom/g) || []).length).toBe(1);
   });
 
@@ -390,7 +390,7 @@ describe('F · theme-engine.js 接线锚（剥注释扫描）', () => {
 
 describe('G · ColorBlendr 源锚（GPL-3.0 master 实拉标注）', () => {
   it('G1 theme-color.js 在库且标注实拉通道（防记忆漂移）', () => {
-    const raw = readFileSync(R('ios-desktop/js/aosp/theme-color.js'), 'utf8');
+    const raw = readFileSync(R('aosp-desktop/js/aosp/theme-color.js'), 'utf8');
     expect(raw).toContain('Mahmud0808/ColorBlendr');
     expect(raw).toContain('MonetStyle.kt');
     expect(raw).toContain('CommunityThemeCodec.kt');

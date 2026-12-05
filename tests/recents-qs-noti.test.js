@@ -24,8 +24,8 @@ const src = (p) => readFileSync(join(ROOT, p), 'utf-8');
 // ---------- A. 源码锚定 ----------
 
 describe('v7.65 · 后台只模糊背景（recent-apps.js / app-window.js）', () => {
-  const js = src('ios-desktop/js/recent-apps.js');
-  const aw = src('ios-desktop/js/app-window.js');
+  const js = src('aosp-desktop/js/recent-apps.js');
+  const aw = src('aosp-desktop/js/app-window.js');
 
   test('卡片零模糊：blur 写入路径移除，历史残留 filter 一次性清空', () => {
     // 旧的量化 blur 桶不再存在
@@ -54,7 +54,7 @@ describe('v7.65 · 后台只模糊背景（recent-apps.js / app-window.js）', (
     // 落地分支回落
     expect(aw).toContain('state.stageRaisedForFlight = false;');
     // startLoop 接管分支回落
-    expect(src('ios-desktop/js/app-window-physics.js')).toContain('// v7.65：飞行被渲染循环接管（开窗承接/关闭归巢）→ 同步回落飞行期抬高的舞台 z'); // #284 批24：接管分支随簇迁 physics
+    expect(src('aosp-desktop/js/app-window-physics.js')).toContain('// v7.65：飞行被渲染循环接管（开窗承接/关闭归巢）→ 同步回落飞行期抬高的舞台 z'); // #284 批24：接管分支随簇迁 physics
   });
 
   test('卡片展开全屏同抬舞台：launchAppDirectFromCard 展开期不被 overlay 淡出模糊采样', () => {
@@ -66,8 +66,8 @@ describe('v7.65 · 后台只模糊背景（recent-apps.js / app-window.js）', (
 });
 
 describe('v7.65 · 后台样式偏好（desktop-prefs.js + settings.js）', () => {
-  const prefs = src('ios-desktop/js/desktop-prefs.js');
-  const settings = src('ios-desktop/js/apps/settings.js');
+  const prefs = src('aosp-desktop/js/desktop-prefs.js');
+  const settings = src('aosp-desktop/js/apps/settings.js');
 
   test('recentsStyle 档位：carousel/classic/tablet 白名单 + 默认 carousel + 持久化校验', () => {
     expect(prefs).toContain("export const RECENTS_STYLE_CHOICES = ['carousel', 'classic', 'tablet'];");
@@ -85,8 +85,8 @@ describe('v7.65 · 后台样式偏好（desktop-prefs.js + settings.js）', () =
 });
 
 describe('v7.65 · QS 圆角修复 + 挤压变形（pull-panels.css / quick-settings.js）', () => {
-  const css = src('ios-desktop/css/pull-panels.css');
-  const qs = src('ios-desktop/js/quick-settings.js');
+  const css = src('aosp-desktop/css/pull-panels.css');
+  const qs = src('aosp-desktop/js/quick-settings.js');
 
   test('v7.82 源码重做：morph/blob 关键帧全退役，圆角/颜色 = 同步 spring（CSS 320ms standard）', () => {
     expect(css).not.toContain('border-radius 0.32s cubic-bezier(0.34, 1.45, 0.64, 1),');
@@ -107,7 +107,7 @@ describe('v7.65 · QS 圆角修复 + 挤压变形（pull-panels.css / quick-sett
     expect(css).not.toContain('.qs-tile-pill.qs-squeeze');
     // v7.93：scale(0.985) 退役 → Bounceable 容器联动（源码按压无 scale）
     expect(css).not.toContain('.qs-tile-pill:active {\n  transform: scale(0.985);\n}');
-    expect(src('ios-desktop/js/tile-bounce.js')).toContain('BOUNCE_SIZE');
+    expect(src('aosp-desktop/js/tile-bounce.js')).toContain('BOUNCE_SIZE');
   });
 
   test('v7.82 morph JS 体系退役：playTileMorph/QS_MORPH_MS 全部移除（动画由 CSS transition 承担）', () => {
@@ -118,9 +118,9 @@ describe('v7.65 · QS 圆角修复 + 挤压变形（pull-panels.css / quick-sett
 });
 
 describe('v7.65 · 包应用通知图标（app-icons.js / notifications.js / pull-panels.css）', () => {
-  const icons = src('ios-desktop/js/app-icons.js');
-  const noti = src('ios-desktop/js/notifications.js');
-  const css = src('ios-desktop/css/pull-panels.css');
+  const icons = src('aosp-desktop/js/app-icons.js');
+  const noti = src('aosp-desktop/js/notifications.js');
+  const css = src('aosp-desktop/css/pull-panels.css');
 
   test('hasAppIcon 检查动态图标注册表（pkg-registry 注册通道）', () => {
     expect(icons).toContain('return !!APP_ICONS[appId] || DYNAMIC_ICONS.has(appId);');
@@ -140,7 +140,7 @@ describe('v7.65 · 包应用通知图标（app-icons.js / notifications.js / pul
 
 // ---------- B. 场景运行时（真实引导） ----------
 // 求值顺序守卫：state.js 必须先于 apps-data/quick-settings 完成求值（依赖环）
-import '../ios-desktop/js/state.js';
+import '../aosp-desktop/js/state.js';
 
 describe('v7.65 · 运行时（bootDesktop）', () => {
   let sleep;
@@ -154,12 +154,12 @@ describe('v7.65 · 运行时（bootDesktop）', () => {
       helpers.installCanvasStub();
       helpers.installFetchStub();
       document.body.dataset.__v765Booted = '1';
-      await import('../ios-desktop/js/main.js');
+      await import('../aosp-desktop/js/main.js');
     }
   });
 
   test('hasAppIcon / getAppIconSVG 覆盖动态注册图标；未注册回退默认', async () => {
-    const m = await import('../ios-desktop/js/app-icons.js');
+    const m = await import('../aosp-desktop/js/app-icons.js');
     expect(m.hasAppIcon('msg')).toBe(true); // 内置静态表
     expect(m.hasAppIcon('pkg-nonexistent')).toBe(false);
     m.registerAppIcon('pkg-test-app', '<svg viewBox="0 0 100 100" width="100%" height="100%"><rect width="100" height="100" rx="24" fill="#123"/></svg>');
@@ -170,8 +170,8 @@ describe('v7.65 · 运行时（bootDesktop）', () => {
   });
 
   test('resolveNotiIcon 优先包应用本体图标（注册后即使 iconSvg 缺失/不安全也取本体）', async () => {
-    const icons = await import('../ios-desktop/js/app-icons.js');
-    const noti = await import('../ios-desktop/js/notifications.js');
+    const icons = await import('../aosp-desktop/js/app-icons.js');
+    const noti = await import('../aosp-desktop/js/notifications.js');
     const html = '<svg viewBox="0 0 100 100" width="100%" height="100%"><circle cx="50" cy="50" r="40" fill="#456"/></svg>';
     icons.registerAppIcon('pkg-noti-app', html);
     const item = { appId: 'pkg-noti-app', iconSvg: '' };
@@ -181,7 +181,7 @@ describe('v7.65 · 运行时（bootDesktop）', () => {
   });
 
   test('图标载荷双保险：isSafeIconSvg 放行 dataURL img / 拒 on* 与外链；渲染时拒收不安全载荷', async () => {
-    const { isSafeIconSvg, addSystemNotification, getNotifications, resolveNotiIcon } = await import('../ios-desktop/js/notifications.js');
+    const { isSafeIconSvg, addSystemNotification, getNotifications, resolveNotiIcon } = await import('../aosp-desktop/js/notifications.js');
     // 安心位图（pkg-icon 位图管线同构）
     const imgPayload = '<img src="data:image/png;base64,iVBORw0KGgo=" alt="" style="width:100%">';
     expect(isSafeIconSvg(imgPayload)).toBe(true);
@@ -219,11 +219,11 @@ describe('v7.65 · 运行时（bootDesktop）', () => {
   });
 
   test('recentsStyle 偏好：非法档位拒绝 / 合法档位持久化 + 广播', async () => {
-    const P = await import('../ios-desktop/js/desktop-prefs.js');
+    const P = await import('../aosp-desktop/js/desktop-prefs.js');
     expect(P.setDesktopPref('recentsStyle', 'garbage')).toBe(false);
     expect(P.setDesktopPref('recentsStyle', 'classic')).toBe(true);
     expect(P.getDesktopPrefs().recentsStyle).toBe('classic');
-    expect(JSON.parse(localStorage.getItem('ios-desktop:desktop-prefs')).recentsStyle).toBe('classic');
+    expect(JSON.parse(localStorage.getItem('aosp-desktop:desktop-prefs')).recentsStyle).toBe('classic');
     P.setDesktopPref('recentsStyle', 'carousel');
     expect(P.getDesktopPrefs().recentsStyle).toBe('carousel');
   });
@@ -231,8 +231,8 @@ describe('v7.65 · 运行时（bootDesktop）', () => {
   test('经典平铺运行时：classic 档位下卡片 transform 无 rotateY / 无 blur / 不透明', async () => {
     const helpers = await import('./scenario-helpers.js');
     void helpers;
-    const P = await import('../ios-desktop/js/desktop-prefs.js');
-    const recent = await import('../ios-desktop/js/recent-apps.js');
+    const P = await import('../aosp-desktop/js/desktop-prefs.js');
+    const recent = await import('../aosp-desktop/js/recent-apps.js');
     P.setDesktopPref('recentsStyle', 'classic', { silent: true });
     window.__openRecentApps();
     await sleep(120);
@@ -252,7 +252,7 @@ describe('v7.65 · 运行时（bootDesktop）', () => {
   });
 
   test('3D 轮播运行时：carousel 档位下焦点卡零 blur、邻卡无 blur 写入（只保留透明度/缩放层级）', async () => {
-    const recent = await import('../ios-desktop/js/recent-apps.js');
+    const recent = await import('../aosp-desktop/js/recent-apps.js');
     window.__openRecentApps();
     await sleep(120);
     const deck = document.getElementById('recentCardsDeck');

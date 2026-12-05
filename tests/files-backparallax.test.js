@@ -19,8 +19,8 @@ import { dirname, join } from 'node:path';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const src = (p) => readFileSync(join(ROOT, p), 'utf-8');
 
-const filesJs = src('ios-desktop/js/apps/files.js');
-const filesCss = src('ios-desktop/css/files-app.css');
+const filesJs = src('aosp-desktop/js/apps/files.js');
+const filesCss = src('aosp-desktop/css/files-app.css');
 const swJs = src('sw.js');
 
 // ==================== A. CSS 源码锚定 ====================
@@ -123,7 +123,7 @@ describe('v7.70 · B JS 接线（源码锚定）', () => {
 
   test('版本锚点：sw.js VERSION 为 __SW_VERSION__ 占位；dynamic-icons 游离定时器守卫（CI teardown 后 ReferenceError 根治）', () => {
     expect(swJs).toContain("const VERSION = '__SW_VERSION__';");
-    const dynJs = src('ios-desktop/js/dynamic-icons.js');
+    const dynJs = src('aosp-desktop/js/dynamic-icons.js');
     expect(dynJs).toContain("if (typeof document === 'undefined') return;");
   });
 });

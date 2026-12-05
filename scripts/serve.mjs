@@ -64,8 +64,8 @@ function notFoundPage(urlPath) {
 <div style="max-width:640px;padding:0 24px">
   <h1 style="font-size:22px">404 · 没找到 ${escapeHtml(urlPath)}</h1>
   <p style="line-height:1.8;color:#9aa4b2">这个地址在仓库里不存在。如果你是在<strong>打开某个应用时</strong>看到本页，
-  几乎可以肯定是<strong>站点根目录不对</strong>：必须以仓库根目录（含 index.html、ios-desktop/、apps 的那一层，
-  即本项目的 md3 目录）作为服务器根目录启动，而不能把 ios-desktop/ 或其子目录当作根。</p>
+  几乎可以肯定是<strong>站点根目录不对</strong>：必须以仓库根目录（含 index.html、aosp-desktop/、apps 的那一层，
+  即本项目的 md3 目录）作为服务器根目录启动，而不能把 aosp-desktop/ 或其子目录当作根。</p>
   <p style="line-height:1.8;color:#9aa4b2">正确做法：回到仓库根目录执行 <code style="background:#161b22;padding:2px 6px;border-radius:4px">npm start</code>，
   然后访问打印出的地址（根路径 <code style="background:#161b22;padding:2px 6px;border-radius:4px">/</code> 即可进入桌面）。</p>
 </div></body>`;
@@ -161,7 +161,7 @@ ${line}\x1b[0m
   ➜  地址        \x1b[1mhttp://localhost:${port}/\x1b[0m
   ➜  跳过锁屏    http://localhost:${port}/?nolock=1
   ➜  站点根      ${ROOT}
-     （必须是仓库根目录，含 ios-desktop/ 的那一层）
+     （必须是仓库根目录，含 aosp-desktop/ 的那一层）
   ➜  手机真机    ${lanIps.length ? `http://${lanIps[0]}:${port}/  （需与电脑同一 Wi-Fi）` : '与电脑同一 Wi-Fi 后用电脑局域网 IP 访问'}
   ➜  停止        Ctrl + C
 

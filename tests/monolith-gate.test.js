@@ -11,7 +11,7 @@
 // 撰写纪律（自指陷阱防雷，R150 实录）：本文件源码文本会被 gen-test-prefix-inventory.mjs
 // 三族正则扫描——①合成 fixture 一律运行时拆串/变量构造；②真实路径字面量仅允许
 // 「完整扩展名且仓库根现存」者（docs/audits/monolith-inventory.json、
-// ios-desktop/js/apps/settings.js 均现存）；③严禁合成 missing 形态（join(ROOT, 不存在路径)）。
+// aosp-desktop/js/apps/settings.js 均现存）；③严禁合成 missing 形态（join(ROOT, 不存在路径)）。
 
 import { describe, it, expect, beforeAll } from 'vitest';
 import { readFileSync, writeFileSync, mkdirSync, rmSync } from 'node:fs';
@@ -32,7 +32,7 @@ const VITE_CFG = readFileSync(join(ROOT, 'vite.config.js'), 'utf-8');
 
 // 豁免名单口径真源（boundary-map §4 设计点 2：MONOLITH_EXEMPT=[settings.js]，
 // 只出不进——新增豁免须议题卷对账，本锚即对账闸）
-const REGISTERED_EXEMPT = ['ios-desktop/js/apps/settings.js'];
+const REGISTERED_EXEMPT = ['aosp-desktop/js/apps/settings.js'];
 
 // ---------- 合成清单构造器（分类器纯逻辑测试用，运行时构造零路径字面量风险） ----------
 function synthInv(files, threshold = 3000) {
@@ -47,7 +47,7 @@ const fExemptShrunk = { path: 'a/big.js', kind: 'js', lines: 2999, exceeds3000: 
 // ---------- 临时夹具（接线行为测试：tmp root + 最小 app + 合成清单） ----------
 function mkTmpRoot(inventoryJson) {
   const dir = join(tmpdir(), `md3-monolith-fx-${process.pid}-${Math.random().toString(36).slice(2, 7)}`);
-  const appDir = join(dir, 'ios-desktop', 'apps', 'fxapp');
+  const appDir = join(dir, 'aosp-desktop', 'apps', 'fxapp');
   mkdirSync(appDir, { recursive: true });
   writeFileSync(join(appDir, 'index.html'), `<!DOCTYPE html><html><head><style>
     .a { color: var(--md-primary, #6750a4); border: 1px solid var(--md-outline-variant, #ccc); background: var(--md-surface, #fff); }

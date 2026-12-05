@@ -28,9 +28,9 @@ import {
   EXTERNALS_MAX,
   EXTERNAL_APP_PREFIX,
   EXTERNAL_URL_MAX,
-} from '../ios-desktop/js/pkg/pkg-catalog.js';
+} from '../aosp-desktop/js/pkg/pkg-catalog.js';
 
-import { pkgStore, __forceMemoryBackendForTests, __resetBackendForTests } from '../ios-desktop/js/pkg/pkg-store.js';
+import { pkgStore, __forceMemoryBackendForTests, __resetBackendForTests } from '../aosp-desktop/js/pkg/pkg-store.js';
 
 const ROOT = resolve(__dirname, '..');
 const src = (p) => readFileSync(resolve(ROOT, p), 'utf8');
@@ -38,14 +38,14 @@ const src = (p) => readFileSync(resolve(ROOT, p), 'utf8');
 describe('v11.50 #183② pkg-catalog 二期常量与零环判据', () => {
   it('CDN 地址 / 外部前缀 / 外部上限常量在册', () => {
     expect(CATALOG_URL).toBe('catalog.json');
-    expect(CDN_CATALOG_URL).toBe('https://cdn.jsdelivr.net/gh/ariefenv-hash/md3@main/ios-desktop/catalog.json');
+    expect(CDN_CATALOG_URL).toBe('https://cdn.jsdelivr.net/gh/ariefenv-hash/md3@main/aosp-desktop/catalog.json');
     expect(EXTERNAL_APP_PREFIX).toBe('ext-');
     expect(EXTERNALS_MAX).toBe(50);
     expect(EXTERNAL_URL_MAX).toBe(512);
   });
 
   it('#147 判据同款零环维持：纯核二期扩展后仍零 import 零 require 零 DOM 触碰', () => {
-    const s = src('ios-desktop/js/pkg/pkg-catalog.js');
+    const s = src('aosp-desktop/js/pkg/pkg-catalog.js');
     expect(s).not.toMatch(/(^|[^.\w])import\s/);
     expect(s).not.toMatch(/require\(/);
     expect(s).not.toMatch(/document\.|window\./);
@@ -220,7 +220,7 @@ describe('v11.50 #183② pkg-store externals 账（内存后端同形）', () =>
 });
 
 describe('v11.50 #183② catalog.json externals 账（#172 R114 四站点 → R115 十一站点）', () => {
-  const raw = JSON.parse(readFileSync(resolve(ROOT, 'ios-desktop/catalog.json'), 'utf8'));
+  const raw = JSON.parse(readFileSync(resolve(ROOT, 'aosp-desktop/catalog.json'), 'utf8'));
   const res = normalizeCatalog(raw);
 
   it('归一通过、零 issue、白名单域对齐（数量锚随 R115 巡查合法增长 4→11，v1032 套件接手全量账序）', () => {
@@ -246,9 +246,9 @@ describe('v11.50 #183② catalog.json externals 账（#172 R114 四站点 → R1
 });
 
 describe('v11.50 #183② 接线锚：appstore fetch 链 / 外部区块 / registry 外部三链', () => {
-  const appstore = src('ios-desktop/js/apps/appstore.js');
-  const registry = src('ios-desktop/js/pkg/pkg-registry.js');
-  const store = src('ios-desktop/js/pkg/pkg-store.js');
+  const appstore = src('aosp-desktop/js/apps/appstore.js');
+  const registry = src('aosp-desktop/js/pkg/pkg-registry.js');
+  const store = src('aosp-desktop/js/pkg/pkg-store.js');
 
   it('appstore 消费 fetch 链与版本比较（桥九件套 · v11.50 #302 重锚升级保义：六件+健康检查三件）', () => {
     expect(appstore).toContain('catalogFetchChain');

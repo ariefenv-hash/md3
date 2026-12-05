@@ -20,7 +20,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const HTML = readFileSync(join(ROOT, 'ios-desktop/apps/python/index.html'), 'utf-8');
+const HTML = readFileSync(join(ROOT, 'aosp-desktop/apps/python/index.html'), 'utf-8');
 const VITE = readFileSync(join(ROOT, 'vite.config.js'), 'utf-8');
 
 describe('#181 第十批 python：令牌化收尾', () => {

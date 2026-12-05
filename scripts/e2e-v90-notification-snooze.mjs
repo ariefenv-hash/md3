@@ -12,7 +12,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const PORT = 8998;
-const BASE = `http://127.0.0.1:${PORT}/ios-desktop/index.html`;
+const BASE = `http://127.0.0.1:${PORT}/aosp-desktop/index.html`;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const EXE = process.env.CHROME_EXE || '/home/z/.cache/ms-playwright/chromium-1200/chrome-linux64/chrome';
 
@@ -37,7 +37,7 @@ try {
 
   // 注入测试通知（不走默认演示数据，独立 id 便于断言）
   await page.evaluate(async () => {
-    const n = await import('/ios-desktop/js/notifications.js');
+    const n = await import('/aosp-desktop/js/notifications.js');
     n.addSystemNotification({ id: 'snooze-e2e-1', app: 'E2E snooze', appId: 'settings', category: '测试', title: '延后真跑', desc: 'e2e-v90 P1-P5' });
   });
   await sleep(500);
@@ -60,13 +60,13 @@ try {
 
   // P3 选档提交（15 分钟）
   const submitted = await page.evaluate(async () => {
-    const n = await import('/ios-desktop/js/notifications.js');
+    const n = await import('/aosp-desktop/js/notifications.js');
     const card = document.querySelector('.noti-card[data-id="snooze-e2e-1"]');
     card.querySelector('.noti-snooze-chip[data-minutes="15"]').click();
     await new Promise((r) => setTimeout(r, 300));
     const inMainList = !!document.querySelector('.noti-card[data-id="snooze-e2e-1"]:not([data-test="noti-snoozed-card"])');
     const filtered = !n.getNotifications().some((x) => x.id === 'snooze-e2e-1');
-    const stored = JSON.parse(localStorage.getItem('ios-desktop:notifications') || '[]');
+    const stored = JSON.parse(localStorage.getItem('aosp-desktop:notifications') || '[]');
     const rec = stored.find((x) => x.id === 'snooze-e2e-1');
     return { inMainList, filtered, persisted: !!(rec && rec.snoozeUntil), until: rec ? rec.snoozeUntil : 0 };
   });
@@ -84,12 +84,12 @@ try {
 
   // P5 撤销恢复
   const revived = await page.evaluate(async () => {
-    const n = await import('/ios-desktop/js/notifications.js');
+    const n = await import('/aosp-desktop/js/notifications.js');
     document.querySelector('[data-test="noti-snoozed-card"][data-id="snooze-e2e-1"] .noti-snooze-undo').click();
     await new Promise((r) => setTimeout(r, 300));
     const back = !!document.querySelector('.noti-card[data-id="snooze-e2e-1"]');
     const visible = n.getNotifications().some((x) => x.id === 'snooze-e2e-1');
-    const stored = JSON.parse(localStorage.getItem('ios-desktop:notifications') || '[]');
+    const stored = JSON.parse(localStorage.getItem('aosp-desktop:notifications') || '[]');
     const rec = stored.find((x) => x.id === 'snooze-e2e-1');
     return { back, visible, cleared: rec && !rec.snoozeUntil };
   });
@@ -97,8 +97,8 @@ try {
 
   // 清理：移除测试通知
   await page.evaluate(async () => {
-    const stored = JSON.parse(localStorage.getItem('ios-desktop:notifications') || '[]').filter((x) => x.id !== 'snooze-e2e-1');
-    localStorage.setItem('ios-desktop:notifications', JSON.stringify(stored));
+    const stored = JSON.parse(localStorage.getItem('aosp-desktop:notifications') || '[]').filter((x) => x.id !== 'snooze-e2e-1');
+    localStorage.setItem('aosp-desktop:notifications', JSON.stringify(stored));
   });
 } catch (e) {
   A('P0 脚本执行异常', false, String(e).slice(0, 200));

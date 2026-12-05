@@ -29,16 +29,16 @@ describe('v11.50 #301 对账脚本四通道结构', () => {
   });
 
   it('通道 B：运行时 fetch 白名单在册，catalog.json 为 #298 实证族首项', () => {
-    expect(s()).toContain("'ios-desktop/catalog.json', // #298：市场目录");
+    expect(s()).toContain("'aosp-desktop/catalog.json', // #298：市场目录");
   });
 
   it('通道 C：入口三件（根 index.html / 壳 / launch.html 第二入口）', () => {
-    expect(s()).toContain("const ENTRIES = ['index.html', 'ios-desktop/index.html', 'launch.html'];");
+    expect(s()).toContain("const ENTRIES = ['index.html', 'aosp-desktop/index.html', 'launch.html'];");
   });
 
   it('通道 D：EXEMPT_INTENT 排除意图表 demo/docs 双登记（#301 建议②文档化）', () => {
-    expect(s()).toContain("prefix: 'ios-desktop/demo/'");
-    expect(s()).toContain("prefix: 'ios-desktop/docs/'");
+    expect(s()).toContain("prefix: 'aosp-desktop/demo/'");
+    expect(s()).toContain("prefix: 'aosp-desktop/docs/'");
     expect(s()).toContain('有意不进 dist');
     // vite.config 延后披露在册（#223 租约车道纪律）
     expect(s()).toContain('#223 活跃租约车道');
@@ -48,14 +48,14 @@ describe('v11.50 #301 对账脚本四通道结构', () => {
 describe('v11.50 #301 源码侧实物对账（真实对账非仅字符串锚）', () => {
   it('入口三件源码在场 + catalog.json 源码在场', () => {
     expect(existsSync(resolve(ROOT, 'index.html'))).toBe(true);
-    expect(existsSync(resolve(ROOT, 'ios-desktop/index.html'))).toBe(true);
+    expect(existsSync(resolve(ROOT, 'aosp-desktop/index.html'))).toBe(true);
     expect(existsSync(resolve(ROOT, 'launch.html'))).toBe(true);
-    expect(existsSync(resolve(ROOT, 'ios-desktop/catalog.json'))).toBe(true);
+    expect(existsSync(resolve(ROOT, 'aosp-desktop/catalog.json'))).toBe(true);
   });
 
   it('排除意图登记项源码实存在场（demo/ 或 docs/ 至少其一，防表腐化）', () => {
-    const demo = existsSync(resolve(ROOT, 'ios-desktop/demo'));
-    const docs = existsSync(resolve(ROOT, 'ios-desktop/docs'));
+    const demo = existsSync(resolve(ROOT, 'aosp-desktop/demo'));
+    const docs = existsSync(resolve(ROOT, 'aosp-desktop/docs'));
     expect(demo || docs).toBe(true);
   });
 });

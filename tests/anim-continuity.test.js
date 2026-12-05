@@ -17,13 +17,13 @@ import { readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, it, expect } from 'vitest';
-import { EMPHASIZED } from '../ios-desktop/js/aosp/interpolators.js';
+import { EMPHASIZED } from '../aosp-desktop/js/aosp/interpolators.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => readFileSync(join(root, p), 'utf8');
-const AW = 'ios-desktop/js/app-window.js';
-const PH = 'ios-desktop/js/app-window-physics.js'; // #284 批24（v11.50）：物理循环簇单源迁出，C 组随簇切源
-const ST = 'ios-desktop/js/state.js';
+const AW = 'aosp-desktop/js/app-window.js';
+const PH = 'aosp-desktop/js/app-window-physics.js'; // #284 批24（v11.50）：物理循环簇单源迁出，C 组随簇切源
+const ST = 'aosp-desktop/js/state.js';
 
 describe('v11.50 · A. 曲线映射根因量化（EMPHASIZED burst 实测）', () => {
   it('cold 淡化带 progress 0.22~0.72 在 500ms 开窗时间轴上墙钟跨度 < 40ms（等价硬切的实证）', () => {

@@ -27,11 +27,11 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const AW = readFileSync(path.join(ROOT, 'ios-desktop/js/app-window.js'), 'utf-8');
-const MAIN = readFileSync(path.join(ROOT, 'ios-desktop/js/main.js'), 'utf-8');
-const PKG_SDK = readFileSync(path.join(ROOT, 'ios-desktop/js/pkg-sdk.js'), 'utf-8');
-const PREVIEW = readFileSync(path.join(ROOT, 'ios-desktop/js/recent-preview.js'), 'utf-8');
-const WATCHDOG = readFileSync(path.join(ROOT, 'ios-desktop/js/aosp/launch-watchdog.js'), 'utf-8');
+const AW = readFileSync(path.join(ROOT, 'aosp-desktop/js/app-window.js'), 'utf-8');
+const MAIN = readFileSync(path.join(ROOT, 'aosp-desktop/js/main.js'), 'utf-8');
+const PKG_SDK = readFileSync(path.join(ROOT, 'aosp-desktop/js/pkg-sdk.js'), 'utf-8');
+const PREVIEW = readFileSync(path.join(ROOT, 'aosp-desktop/js/recent-preview.js'), 'utf-8');
+const WATCHDOG = readFileSync(path.join(ROOT, 'aosp-desktop/js/aosp/launch-watchdog.js'), 'utf-8');
 
 describe('#320 令牌先行门：520ms 独立释放档 iframe 就绪门', () => {
   it('A1 就绪门存在：launch-screen-timeout 档先过 currentAppIframesReady，未就绪转 iframe-load 档', () => {

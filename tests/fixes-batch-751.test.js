@@ -1,6 +1,6 @@
 // ==================== fixes-batch-751.test.js — issue #7「大工程」回归守护 ====================
 // ①设置双栏分屏 ②多彩图标底板 ③主题跟随系统 ④默认动画设置首屏 ⑤右栏空态提示
-// ⑥白噪音图标动画单次化 ⑦备忘录间距 ⑧iOS26 图标微动 ⑨文件管理器重制 ⑩拖拽让位合成
+// ⑥白噪音图标动画单次化 ⑦备忘录间距 ⑧AOSP26 图标微动 ⑨文件管理器重制 ⑩拖拽让位合成
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -11,7 +11,7 @@ const R = (p) => readFileSync(resolve(__dirname, '..', p), 'utf-8');
 
 describe('v7.51 issue#7 — 备忘录间距（⑦）', () => {
   it('notes 容器为弹性纵列 + 12px 间隙', () => {
-    const src = R('ios-desktop/apps/notes/index.html');
+    const src = R('aosp-desktop/apps/notes/index.html');
     expect(src).toContain('#memoList { display:flex; flex-direction:column; gap:12px; }');
   });
 });
@@ -20,22 +20,22 @@ describe('v7.51 issue#7 — 备忘录间距（⑦）', () => {
 
 describe('v7.51 issue#7 — 拖拽让位合成（⑩）', () => {
   it('drag-reorder 让位位移写独立 translate 属性（与 jiggle 动画 transform 合成）', () => {
-    const src = R('ios-desktop/js/drag-reorder.js');
+    const src = R('aosp-desktop/js/drag-reorder.js');
     expect(src).toContain("child.style.translate = `${dx.toFixed(1)}px ${dy.toFixed(1)}px`");
     expect(src).toContain("child.style.translate = ''");
     // 清理路径必须同时清 translate
     expect(src).toMatch(/clearDynamicIconShifts[\s\S]{0,400}style\.translate = ''/);
   });
   it('app-icon/app-folder 挂 translate 过渡（2.html 同款减速曲线）', () => {
-    const css = R('ios-desktop/css/desktop.css');
+    const css = R('aosp-desktop/css/desktop.css');
     const m = css.match(/\.app-icon \{[^}]+\}/);
     expect(m[0]).toContain('translate 0.32s cubic-bezier(0.32, 0.72, 0.35, 1)');
   });
 });
 
-describe('v7.51 issue#7 — iOS 26 图标微动（⑧）', () => {
+describe('v7.51 issue#7 — 旧版拟物 图标微动（⑧）', () => {
   it('jiggle 关键帧升级为闭环线性微动（0%=100% 位姿全等）', () => {
-    const css = R('ios-desktop/css/desktop.css');
+    const css = R('aosp-desktop/css/desktop.css');
     const kf = css.match(/@keyframes jiggle-1 \{[\s\S]*?\n\}/)[0];
     expect(kf).toContain('translate(1.4px, 0.9px) rotate(1.2deg)');
     expect(kf).toContain('translate(0, 0) rotate(0deg)');
@@ -43,15 +43,15 @@ describe('v7.51 issue#7 — iOS 26 图标微动（⑧）', () => {
     expect(css).toMatch(/animation: jiggle-2 0\.44s infinite linear/);
   });
   it('保留 reduced-motion 降级', () => {
-    const css = R('ios-desktop/css/desktop.css');
+    const css = R('aosp-desktop/css/desktop.css');
     expect(css).toMatch(/@media \(prefers-reduced-motion: reduce\) \{[^@]*\.app-icon\.jiggling[\s\S]*?animation: none/);
   });
 });
 
 describe('v7.51 issue#7 — 设置双栏分屏（①②③④⑤）', () => {
-  const tp = R('ios-desktop/js/apps/settings-two-pane.js');
-  const settings = R('ios-desktop/js/apps/settings.js');
-  const css = R('ios-desktop/css/settings-two-pane.css');
+  const tp = R('aosp-desktop/js/apps/settings-two-pane.js');
+  const settings = R('aosp-desktop/js/apps/settings.js');
+  const css = R('aosp-desktop/css/settings-two-pane.css');
 
   it('① 双栏模块存在并挂载到 settings 页面模板', () => {
     expect(settings).toContain("from './settings-two-pane.js'");
@@ -108,13 +108,13 @@ describe('v7.51 issue#7 — 设置双栏分屏（①②③④⑤）', () => {
     expect(tp).toMatch(/tp-host-copy/);
   });
   it('CSS 已注册到桌面文档', () => {
-    expect(R('ios-desktop/index.html')).toContain('css/settings-two-pane.css');
+    expect(R('aosp-desktop/index.html')).toContain('css/settings-two-pane.css');
   });
 });
 
 describe('v7.51 issue#7 — 文件管理器重制（⑨）', () => {
-  const files = R('ios-desktop/js/apps/files.js');
-  const css = R('ios-desktop/css/files-app.css');
+  const files = R('aosp-desktop/js/apps/files.js');
+  const css = R('aosp-desktop/css/files-app.css');
 
   it('① 三标签结构 + 平板侧栏', () => {
     expect(files).toContain('id="fjHome"');
@@ -160,7 +160,7 @@ describe('v7.51 issue#7 — 文件管理器重制（⑨）', () => {
     expect(files).toContain('此操作不可撤销');
   });
   it('CSS 已注册到桌面文档', () => {
-    expect(R('ios-desktop/index.html')).toContain('css/files-app.css');
+    expect(R('aosp-desktop/index.html')).toContain('css/files-app.css');
   });
 });
 

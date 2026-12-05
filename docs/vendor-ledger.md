@@ -4,7 +4,7 @@
 
 # vendored 供应链台账
 
-- **范围**：`ios-desktop/apps/_shared/vendor/` 顶层文件（子目录 geometries/ ocr/ phosphor/ 不在台账与门禁范围）；
+- **范围**：`aosp-desktop/apps/_shared/vendor/` 顶层文件（子目录 geometries/ ocr/ phosphor/ 不在台账与门禁范围）；
 - **升级策略定档（#279 建议③）**：安全修复跟、大版本不主动追——CVE 对号以本表「版本（文件内实证）」列为准；
 - **来源头注释**：每个 vendor 顶层文件头部含 `/* vendor: … */` 单行来源头（version/src/license/ledger 四栏，有据填据、无据填不可考），check:comments 三期强检（缺头/台账未登记即红）；
 - **LICENSE 文本归档**：midi-player-bundle（bundled LICENSE.txt）/ three（SPDX 标识）/ marked / highlight / jszip（banner 双许可）/ pdf 两件（Apache-2.0 banner）在案；cannon-es.js / epub.min.js / codemirror-bundle.mjs / github-dark.min.css 文件内零 license 文本——分发许可文本随库入库缺口如实登记，补归档留后续（不搬运二进制、不改 vendor 字面内容）。

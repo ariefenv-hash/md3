@@ -25,7 +25,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const src = (p) => readFileSync(join(ROOT, p), 'utf-8');
 
 describe('v7.63 · recents 关场一致性结算（recent-apps.js）', () => {
-  const js = src('ios-desktop/js/recent-apps.js');
+  const js = src('aosp-desktop/js/recent-apps.js');
 
   test('挂起来源标记：进后台缩入卡片时记录，模块级持有', () => {
     expect(js).toContain('let recentsSuspendedFromApp = null;');
@@ -58,7 +58,7 @@ describe('v7.63 · recents 关场一致性结算（recent-apps.js）', () => {
 });
 
 describe('v7.63 · 导航栏 Home 语义（nav-bar.js）', () => {
-  const js = src('ios-desktop/js/nav-bar.js');
+  const js = src('aosp-desktop/js/nav-bar.js');
 
   test('sysHome 在后台在场时以 resumeSuspended:false 关场（回桌面，实例留在后台）', () => {
     expect(js).toContain('closeRecentApps({ resumeSuspended: false });');
@@ -66,7 +66,7 @@ describe('v7.63 · 导航栏 Home 语义（nav-bar.js）', () => {
 });
 
 describe('v7.63 · visibility-heal 扩盲（issue #8 复发盲区）', () => {
-  const js = src('ios-desktop/js/visibility-heal.js');
+  const js = src('aosp-desktop/js/visibility-heal.js');
 
   test('挂起窗口态（isOpen 真且 .open 已摘）纳入残留体检；recents 浮层在场时让位关场结算', () => {
     expect(js).toContain('const suspendedStale = !!state.isOpen && !state.isClosing &&');

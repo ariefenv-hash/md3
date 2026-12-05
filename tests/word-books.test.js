@@ -16,10 +16,10 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const coreSrc = readFileSync(join(root, 'ios-desktop/js/word-core.js'), 'utf8');
-const page = readFileSync(join(root, 'ios-desktop/apps/word/index.html'), 'utf8');
+const coreSrc = readFileSync(join(root, 'aosp-desktop/js/word-core.js'), 'utf8');
+const page = readFileSync(join(root, 'aosp-desktop/apps/word/index.html'), 'utf8');
 const viteCfg = readFileSync(join(root, 'vite.config.js'), 'utf8');
-const booksDir = join(root, 'ios-desktop/apps/word/books');
+const booksDir = join(root, 'aosp-desktop/apps/word/books');
 
 function loadWordCore() {
   const sandboxWindow = {};

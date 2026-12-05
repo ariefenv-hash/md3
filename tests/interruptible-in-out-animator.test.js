@@ -12,10 +12,10 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { DIRECTION, MIN_SCALED_MS, InterruptibleInOutAnimator, IIOAnimator } from '../ios-desktop/js/aosp/interruptible-in-out-animator.js';
-import { U_TIMINGS } from '../ios-desktop/js/aosp/popup-timings.js';
+import { DIRECTION, MIN_SCALED_MS, InterruptibleInOutAnimator, IIOAnimator } from '../aosp-desktop/js/aosp/interruptible-in-out-animator.js';
+import { U_TIMINGS } from '../aosp-desktop/js/aosp/popup-timings.js';
 
-const R = (p) => join(dirname(fileURLToPath(import.meta.url)), '..', 'ios-desktop', p);
+const R = (p) => join(dirname(fileURLToPath(import.meta.url)), '..', 'aosp-desktop', p);
 const CM = readFileSync(R('js/context-menu.js'), 'utf8');
 /** 剥注释扫描（R77 同款） */
 const stripComments = (src) => src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');

@@ -22,7 +22,7 @@ import {
   SHELF_SWIPE,
   isScreenshotSoundAt,
   createScreenshotShelf,
-} from '../ios-desktop/js/aosp/screenshot-shelf.js';
+} from '../aosp-desktop/js/aosp/screenshot-shelf.js';
 import {
   AUDIO_SOURCES,
   COUNTDOWN_DELAY_MS,
@@ -33,7 +33,7 @@ import {
   resolveAudioSource,
   resolveRecordMode,
   createRecordingController,
-} from '../ios-desktop/js/aosp/screen-record-dialog.js';
+} from '../aosp-desktop/js/aosp/screen-record-dialog.js';
 
 describe('A — 常量实证（AOSP blob 页实拉同值）', () => {
   it('角标驻留 6000ms（ScreenshotController.kt SCREENSHOT_CORNER_DEFAULT_TIMEOUT_MILLIS）', () => {
@@ -195,7 +195,7 @@ describe('C — 录屏准出状态机（倒计时可取消 / 取消无片段 / �
 });
 
 describe('D — recent-apps 接线锚（v11.50 #196 真实消费，#149 注释=代码纪律）', () => {
-  const src = read('ios-desktop/js/recent-apps.js');
+  const src = read('aosp-desktop/js/recent-apps.js');
 
   it('三模块 import 在场（shelf/record/sound）+ 截屏按钮真链路（toast 占位退役）', () => {
     expect(src).toContain("from './aosp/screenshot-shelf.js'");
@@ -236,14 +236,14 @@ describe('D — recent-apps 接线锚（v11.50 #196 真实消费，#149 注释=�
   });
 
   it('sound-haptics 快门音预设（双「咔哒」对）+ v803 引擎锚保持', () => {
-    const sfx = read('ios-desktop/js/sound-haptics.js');
+    const sfx = read('aosp-desktop/js/sound-haptics.js');
     expect(sfx).toMatch(/screenshot: \[\s*\{ freq: 2400/);
     expect(sfx).toContain('playScreenshotSoundAsync 同语义');
     expect(sfx).toContain("if (!preset) return;"); // 引擎主体未动
   });
 
   it('CSS 消费：白闪层 + 角标三面（thumb/meta/ss-out 退场）+ reduced-motion 兜底', () => {
-    const css = read('ios-desktop/css/pixel-features.css');
+    const css = read('aosp-desktop/css/pixel-features.css');
     expect(css).toMatch(/\.screenshot-flash\.on \{ animation: ssFlash/);
     expect(css).toMatch(/\.screenshot-shelf \{/);
     expect(css).toMatch(/\.screenshot-shelf\.ss-out \{/);
@@ -252,8 +252,8 @@ describe('D — recent-apps 接线锚（v11.50 #196 真实消费，#149 注释=�
   });
 
   it('纯模块导入冒烟：shelf/record 两纯逻辑模块独立加载（recent-apps 全链路由 e2e 浏览器覆盖）', async () => {
-    const shelf = await import('../ios-desktop/js/aosp/screenshot-shelf.js');
-    const rec = await import('../ios-desktop/js/aosp/screen-record-dialog.js');
+    const shelf = await import('../aosp-desktop/js/aosp/screenshot-shelf.js');
+    const rec = await import('../aosp-desktop/js/aosp/screen-record-dialog.js');
     expect(typeof shelf.createScreenshotShelf).toBe('function');
     expect(rec.AUDIO_SOURCES).toEqual(['NONE', 'INTERNAL', 'MIC', 'MIC_AND_INTERNAL']);
   });

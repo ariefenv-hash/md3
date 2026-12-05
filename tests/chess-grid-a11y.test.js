@@ -21,7 +21,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const ROOT = join(__dirname, '..');
-const PAGE = readFileSync(join(ROOT, 'ios-desktop/apps/chess/index.html'), 'utf-8');
+const PAGE = readFileSync(join(ROOT, 'aosp-desktop/apps/chess/index.html'), 'utf-8');
 
 describe('v241-chess-merge：合流增量锚', () => {
   it('M1 局况后缀四件在案（选中/可走/可吃/上一步）', () => {
@@ -52,8 +52,8 @@ describe('v241-chess-merge：合流增量锚', () => {
 
   it('M6 让位核验：chess-a11y-core.js 已退役（双写不复活），v11.50 核扩展在位', () => {
     const fs = require('node:fs');
-    expect(fs.existsSync(join(ROOT, 'ios-desktop/apps/_shared/chess-a11y-core.js'))).toBe(false);
-    const core = readFileSync(join(ROOT, 'ios-desktop/js/chess-core.js'), 'utf-8');
+    expect(fs.existsSync(join(ROOT, 'aosp-desktop/apps/_shared/chess-a11y-core.js'))).toBe(false);
+    const core = readFileSync(join(ROOT, 'aosp-desktop/js/chess-core.js'), 'utf-8');
     expect(core).toContain('cellA11yLabel');
     expect(core).toContain('focusStep');
   });

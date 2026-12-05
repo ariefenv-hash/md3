@@ -4,7 +4,7 @@
 """
 import json, sys
 
-ROOT = '/home/z/my-project/md3-repo/ios-desktop/apps/clock-app'
+ROOT = '/home/z/my-project/md3-repo/aosp-desktop/apps/clock-app'
 PATH = ROOT + '/index.html'
 src = open(PATH, encoding='utf-8').read()
 edits = []

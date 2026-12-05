@@ -23,7 +23,7 @@ import { auditVisual } from '../scripts/audit-app-quality.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const readApp = (id) =>
-  readFileSync(join(__dirname, '..', 'ios-desktop', 'apps', id, 'index.html'), 'utf-8');
+  readFileSync(join(__dirname, '..', 'aosp-desktop', 'apps', id, 'index.html'), 'utf-8');
 
 describe('v271 · #309 V3 圆角 piano/reaction（批 5）+ terminal 登记', () => {
   it('A1 · 端到端：piano/reaction 逐家 auditVisual V3 pass（md-r 引用 ≥2）', () => {

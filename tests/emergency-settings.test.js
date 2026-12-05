@@ -28,7 +28,7 @@ const ROOT = resolve(__dirname, '..');
 const src = (p) => readFileSync(resolve(ROOT, p), 'utf8');
 
 describe('v8.32 #22⑧ 页 29 content：emergency_settings.xml 1:1', () => {
-  const s = src('ios-desktop/js/apps/settings.js');
+  const s = src('aosp-desktop/js/apps/settings.js');
   const i = s.indexOf('v8.32 #22⑧：安全和紧急情况页');
   expect(i).toBeGreaterThan(-1);
   const seg = s.slice(i, s.indexOf('  ],\n};', i));
@@ -70,7 +70,7 @@ describe('v8.32 #22⑧ 页 29 content：emergency_settings.xml 1:1', () => {
 });
 
 describe('v8.32 #22⑧ icons-aosp：emgGesture 逐 path 移植', () => {
-  const ic = src('ios-desktop/js/icons-aosp.js');
+  const ic = src('aosp-desktop/js/icons-aosp.js');
 
   it('emgGesture 键：48 viewport + 3 path（ic_emergency_gesture_24dp 实引）', () => {
     expect(ic).toContain('viewBox="0 0 48 48"');
@@ -81,7 +81,7 @@ describe('v8.32 #22⑧ icons-aosp：emgGesture 逐 path 移植', () => {
 });
 
 describe('v8.32 #22⑧ two-pane 转正与注记', () => {
-  const tp = src('ios-desktop/js/apps/settings-two-pane.js');
+  const tp = src('aosp-desktop/js/apps/settings-two-pane.js');
 
   it('emergency 项 idx STUB→29（页 29 转正）', () => {
     expect(tp).toContain("{ key: 'emergency', icon: 'topEmergency', plate: 'red', label: '安全和紧急情况', sub: '紧急求救、医疗信息、警报', idx: 29, kw: '求救 医疗 警报 地震' }");
@@ -97,7 +97,7 @@ describe('v8.32 #22⑧ two-pane 转正与注记', () => {
 });
 
 describe('v8.32 #22⑧ 字符纪律', () => {
-  const s = src('ios-desktop/js/apps/settings.js');
+  const s = src('aosp-desktop/js/apps/settings.js');
 
   it('零 \\u 转义：emergency 段全部字面 CJK（Character Safety 源文件纪律）', () => {
     const i = s.indexOf('v8.32 #22⑧：安全和紧急情况页');

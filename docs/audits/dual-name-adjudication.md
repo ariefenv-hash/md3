@@ -20,7 +20,7 @@
 
 ## 二、运行时「到底加载谁」的实证答复（卡面诉求①）
 
-- **全仓零 `<script src>` 加载两侧任一文件**（`index.html` / `ios-desktop/index.html` 两入口实查 0 命中，守卫 C1 锚钉扎）→ 纯 ESM import 图，**不存在卡面担心的「script 标签/import 顺序决定生效方」竞态**；
+- **全仓零 `<script src>` 加载两侧任一文件**（`index.html` / `aosp-desktop/index.html` 两入口实查 0 命中，守卫 C1 锚钉扎）→ 纯 ESM import 图，**不存在卡面担心的「script 标签/import 顺序决定生效方」竞态**；
 - 每个消费方的 import 路径**显式写明**取核还是取壳：
 
 | 消费方 | 引用面 | 取的是 |

@@ -50,7 +50,7 @@ export function extractRelImports(code) {
  * 解析相对 import 说明符为规范路径（posix 语义，调用方保证 baseDir/spec 均为
  * posix 风格）。无扩展名说明符按浏览器 ESM 无自动后缀解析的实际项目约定，
  * 依次尝试补 '.js' / '.mjs' / '/index.js' / '/index.mjs'；带扩展名直接归一。
- * @param {string} baseDir 说明符所在文件的目录（posix，如 'ios-desktop/apps/clock-app'）
+ * @param {string} baseDir 说明符所在文件的目录（posix，如 'aosp-desktop/apps/clock-app'）
  * @param {string} spec 相对说明符（'../../js/aosp/alarm-ringtone.js'）
  * @returns {string|null} 规范 posix 路径；越出根（spec 上跳超界）返回 null
  */

@@ -37,7 +37,7 @@
 #   python3 scripts/roll-version.py 10.00 10.01 --keep-history-comments  # 整注释行豁免（R91 机制）
 #   python3 scripts/roll-version.py --selftest
 #
-# 扫描范围：tests/*.js + ios-desktop/js/**/*.js + ios-desktop/apps/**（.html/.js/.mjs）
+# 扫描范围：tests/*.js + aosp-desktop/js/**/*.js + aosp-desktop/apps/**（.html/.js/.mjs）
 # + README.md（块内）+ package.json（version 字段）。
 import sys, pathlib, re, tempfile, shutil
 
@@ -163,8 +163,8 @@ def roll_readme_block(text, pairs):
 
 def collect_targets(root):
     targets = list((root / 'tests').glob('*.js'))
-    targets += list((root / 'ios-desktop' / 'js').rglob('*.js'))
-    targets += [p for p in (root / 'ios-desktop' / 'apps').rglob('*')
+    targets += list((root / 'aosp-desktop' / 'js').rglob('*.js'))
+    targets += [p for p in (root / 'aosp-desktop' / 'apps').rglob('*')
                 if p.suffix in ('.html', '.js', '.mjs')]
     targets.append(root / 'README.md')
     return targets
@@ -234,8 +234,8 @@ def selftest():
     tmp = pathlib.Path(tempfile.mkdtemp(prefix='roll-selftest-'))
     try:
         (tmp / 'tests').mkdir()
-        (tmp / 'ios-desktop' / 'js').mkdir(parents=True)
-        (tmp / 'ios-desktop' / 'apps' / 'a').mkdir(parents=True)
+        (tmp / 'aosp-desktop' / 'js').mkdir(parents=True)
+        (tmp / 'aosp-desktop' / 'apps' / 'a').mkdir(parents=True)
         poison = ("it('img src 放行 data:image/*（base64 图），拒绝其他 data:', () => {});\n"
                   "expect(PKG.version).toBe('10.0.0');\n")
         (tmp / 'tests' / 'a.test.js').write_text(
@@ -246,10 +246,10 @@ def selftest():
             "// v10.00 #19 裁决在录（整注释行，断言即锚——默认模式必须随滚）\n"
             "const anchor = 'x'; // v10.00 #19 接线锚（行尾注随滚）\n"
             + poison, encoding='utf-8')
-        (tmp / 'ios-desktop' / 'js' / 'x.js').write_text(
+        (tmp / 'aosp-desktop' / 'js' / 'x.js').write_text(
             "const V = 'v10.00';\n"
             "// v9.99 #90：延后期史实注记\n", encoding='utf-8')
-        (tmp / 'ios-desktop' / 'apps' / 'a' / 'index.html').write_text(
+        (tmp / 'aosp-desktop' / 'apps' / 'a' / 'index.html').write_text(
             "<!-- v10.00 应用注释锚（html 全滚） -->\n", encoding='utf-8')
         (tmp / 'README.md').write_text(
             f'{VERSION_START}\n> **当前版本 v10.00** · 真源\n{VERSION_END}\n\n'
@@ -268,7 +268,7 @@ def selftest():
         run_in(tmp, False)
         t = (tmp / 'tests' / 'a.test.js').read_text(encoding='utf-8')
         r = (tmp / 'README.md').read_text(encoding='utf-8')
-        x = (tmp / 'ios-desktop' / 'js' / 'x.js').read_text(encoding='utf-8')
+        x = (tmp / 'aosp-desktop' / 'js' / 'x.js').read_text(encoding='utf-8')
         pkgv = (tmp / 'package.json').read_text(encoding='utf-8')
         checks_default = [
             ('describe 展示形滚',            "describe('v10.01 #19'" in t),
@@ -279,7 +279,7 @@ def selftest():
             ('毒化行后照常滚（R92 回归）',   "expect(PKG.version).toBe('10.1.0');" in t),
             ('js 代码行滚',                  "const V = 'v10.01';" in x),
             ('js 注释史实（旧版号≠old 不触碰）', '// v9.99 #90' in x),
-            ('html 全滚',                    'v10.01 应用注释锚' in (tmp / 'ios-desktop' / 'apps' / 'a' / 'index.html').read_text(encoding='utf-8')),
+            ('html 全滚',                    'v10.01 应用注释锚' in (tmp / 'aosp-desktop' / 'apps' / 'a' / 'index.html').read_text(encoding='utf-8')),
             ('README 块内滚',                '> **当前版本 v10.01**' in r),
             ('README 块外史实豁免',          'v7.52 新增。安装包系统（v7.52）' in r and 'v10.01 新增' not in r),
             ('pkg → 10.1.0',                 '"version": "10.1.0"' in pkgv),

@@ -20,7 +20,7 @@ import {
   isShareable,
   buildShareTargets,
   findShareTarget,
-} from '../ios-desktop/js/share-registry.js';
+} from '../aosp-desktop/js/share-registry.js';
 
 const PNG_1PX = 'data:image/png;base64,iVBORw0KGgo=';
 

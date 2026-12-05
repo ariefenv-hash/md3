@@ -1,10 +1,10 @@
-// v9.01 = #120 应用层 iOS 遗产命名审计（R38 轮）无头回归小判据：
-// ①桌面页 1 图标标签五名在场（Meet/查找我的设备/Google 钱包/Fit/邮件）+ 旧 iOS 名零残留
+// v9.01 = #120 应用层 AOSP 遗产命名审计（R38 轮）无头回归小判据：
+// ①桌面页 1 图标标签五名在场（Meet/查找我的设备/Google 钱包/Fit/邮件）+ 旧 AOSP 名零残留
 // ②四应用 openApp 窗口标题对齐新名 ③terminal resolveTarget 新旧双通道 ④应用抽屉分节落位
 // ⑤K 零 pageerror 全程
 import { chromium } from 'playwright';
 const CHROME = '/home/z/.cache/ms-playwright/chromium-1200/chrome-linux64/chrome';
-const BASE = process.env.E2E_BASE || 'http://127.0.0.1:8080/ios-desktop/index.html?nolock=1';
+const BASE = process.env.E2E_BASE || 'http://127.0.0.1:8080/aosp-desktop/index.html?nolock=1';
 let pass = 0, fail = 0;
 const t = (name, cond, detail = '') => {
   if (cond) { pass++; console.log(`  ok  ${name}${detail ? ' | ' + detail : ''}`); }
@@ -32,14 +32,14 @@ t('A2 桌面标签 查找我的设备 在场', has(labels, '查找我的设备')
 t('A3 桌面标签 Google 钱包 在场', has(labels, 'Google 钱包'));
 t('A4 桌面标签 Fit 在场', has(labels, 'Fit'));
 t('A5 桌面标签 邮件 在场（标超越保留）', has(labels, '邮件'));
-t('A6 旧 iOS 名 FaceTime 零残留', !labels.includes('FaceTime'));
-t('A7 旧 iOS 名 健康/钱包/查找（精确名）零残留', !labels.includes('健康') && !labels.includes('钱包') && !labels.includes('查找'));
+t('A6 旧 AOSP 名 FaceTime 零残留', !labels.includes('FaceTime'));
+t('A7 旧 AOSP 名 健康/钱包/查找（精确名）零残留', !labels.includes('健康') && !labels.includes('钱包') && !labels.includes('查找'));
 
 // B. 四应用 openApp 窗口标题（closeApp 正式 API 收场，防窗体残留阻抽屉）
 const openAndGetHeader = async (id) => {
   return page.evaluate(async (appId) => {
-    const { initialApps } = await import('/ios-desktop/js/apps-data.js');
-    const { openApp, closeApp } = await import('/ios-desktop/js/app-window.js');
+    const { initialApps } = await import('/aosp-desktop/js/apps-data.js');
+    const { openApp, closeApp } = await import('/aosp-desktop/js/app-window.js');
     const idx = initialApps.findIndex(a => a.id === appId);
     if (idx === -1) return { idx, header: '' };
     openApp(idx);
@@ -63,7 +63,7 @@ const hl = await openAndGetHeader('health');
 t('B5 health 窗口标题含 Fit', hl.header.includes('Fit'), hl.header);
 
 // C. terminal resolveTarget 新旧双通道（terminal-core 为懒加载经典脚本，注入后挂 __terminalCore）
-await page.addScriptTag({ url: '/ios-desktop/js/terminal-core.js' });
+await page.addScriptTag({ url: '/aosp-desktop/js/terminal-core.js' });
 const term = await page.evaluate(() => {
   const core = window.__terminalCore;
   if (!core) return null;

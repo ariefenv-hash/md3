@@ -43,7 +43,7 @@ md3 `catalog.json` 的 `externals` 11 站点账与本表一一对应（v10.32 �
 ## 三、升级清单（可执行，均不越权跨仓改代码）
 
 1. **形态语言范式下沉（Enjoy-music #1）**：md3 的 `pressRipple` 已在 13 个应用落地
-   （`ios-desktop/js/apps/_shared/` 与 v181 六批准入实证）——建议该仓作者按同一
+   （`aosp-desktop/js/apps/_shared/` 与 v181 六批准入实证）——建议该仓作者按同一
    事件委托 + 欧氏距离衰减 + pointerup/cancel/leave 三释放 + 圆角变换实现；
    md3 侧不代写、不复制 vendor，避免 #178 数据孤岛判据。
 2. **坏链治理**：Aetheria 资产 404 已由 v10.32 `external-shell.js` 双通道探活 +

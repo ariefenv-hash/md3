@@ -28,7 +28,7 @@ const pkg = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf-8'));
 describe('v300 · #300 全应用 sweep 自动化入库', () => {
   it('A1 · 脚本存在且形态完备：注册表单一真源解析 + ≥30 防误报中止', () => {
     expect(existsSync(join(ROOT, 'scripts/e2e-app-sweep.mjs')), 'scripts/e2e-app-sweep.mjs 应存在').toBe(true);
-    expect(sweepSrc).toContain("readdirSync(path.join(root, 'ios-desktop/js/apps')");
+    expect(sweepSrc).toContain("readdirSync(path.join(root, 'aosp-desktop/js/apps')");
     expect(sweepSrc).toContain("iframeAppContent\\(\\s*['\"]apps\\/([a-z0-9-]+)\\/index\\.html['\"]");
     expect(sweepSrc).toContain('预期 ≥30');
     expect(sweepSrc).toContain('中止防误报');
@@ -43,7 +43,7 @@ describe('v300 · #300 全应用 sweep 自动化入库', () => {
     expect(sweepSrc).toContain('el.click()');
     expect(sweepSrc).toMatch(/绕横滑分页|绕过.*可见性/);
     // 真源锚：desktop.js 桌面图标 dataset.id 属性（选择器真源健在，重构漂移即红）
-    const desktopSrc = readFileSync(join(ROOT, 'ios-desktop/js/desktop.js'), 'utf-8');
+    const desktopSrc = readFileSync(join(ROOT, 'aosp-desktop/js/desktop.js'), 'utf-8');
     expect(desktopSrc).toContain("div.className = 'app-icon'");
     expect(desktopSrc).toContain('div.dataset.id = app.id;');
   });
@@ -56,7 +56,7 @@ describe('v300 · #300 全应用 sweep 自动化入库', () => {
     expect(sweepSrc).not.toMatch(/keyboard\.press\(\s*['"]Escape/);
     expect(sweepSrc).toMatch(/电源对话框|Esc 会唤出/);
     // 真源锚：main.js backBtn click → popSubPage（关窗链路健在，重构漂移即红）
-    const mainSrc = readFileSync(join(ROOT, 'ios-desktop/js/main.js'), 'utf-8');
+    const mainSrc = readFileSync(join(ROOT, 'aosp-desktop/js/main.js'), 'utf-8');
     expect(mainSrc).toContain("dom.backBtn.addEventListener('click'");
     expect(mainSrc).toContain('popSubPage()');
   });
@@ -69,7 +69,7 @@ describe('v300 · #300 全应用 sweep 自动化入库', () => {
     expect(sweepSrc).toMatch(/mouse\.up\(\)/);
     expect(sweepSrc).toMatch(/D 键不解锁/);
     // 真源锚：lock-screen 锁屏类（解锁检测目标健在）
-    const indexHtml = readFileSync(join(ROOT, 'ios-desktop/index.html'), 'utf-8');
+    const indexHtml = readFileSync(join(ROOT, 'aosp-desktop/index.html'), 'utf-8');
     expect(indexHtml).toContain("css/lock-screen.css");
   });
 

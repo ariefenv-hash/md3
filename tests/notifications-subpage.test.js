@@ -15,7 +15,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const R = (p) => readFileSync(resolve(__dirname, '..', p), 'utf-8');
 
 describe('v8.01 #10 四期 — 一级菜单 notifications 行直通', () => {
-  const tp = R('ios-desktop/js/apps/settings-two-pane.js');
+  const tp = R('aosp-desktop/js/apps/settings-two-pane.js');
 
   it('notifications 行 idx 直通页 19（脱离 STUB_IDX 占位）', () => {
     expect(tp).toContain("key: 'notifications', icon: 'topNotifications', plate: 'pink', label: '通知', sub: '历史通知、对话', idx: 19");
@@ -28,7 +28,7 @@ describe('v8.01 #10 四期 — 一级菜单 notifications 行直通', () => {
 });
 
 describe('v8.01 #10 四期 — 通知子页（页 19）权威条目链', () => {
-  const s = R('ios-desktop/js/apps/settings.js');
+  const s = R('aosp-desktop/js/apps/settings.js');
 
   it('PreferenceScreen 标题 = configure_notification_settings「通知」', () => {
     expect(s).toContain("title: '通知',");
@@ -113,7 +113,7 @@ describe('v8.01 #10 四期 — 通知子页（页 19）权威条目链', () => {
 });
 
 describe('v8.01 #10 四期 — controller 门控语义注记（实证裁决链）', () => {
-  const s = R('ios-desktop/js/apps/settings.js');
+  const s = R('aosp-desktop/js/apps/settings.js');
 
   it('门控裁决权威注记：BasePreferenceController.isAvailable 白名单（CONDITIONALLY_UNAVAILABLE/UNSUPPORTED 不渲染）', () => {
     expect(s).toContain('BasePreferenceController.isAvailable');
@@ -167,10 +167,10 @@ describe('v8.01 #10 四期 — controller 门控语义注记（实证裁决链�
 });
 
 describe('v8.01 #10 四期 — 单一真源与交互接线', () => {
-  const s = R('ios-desktop/js/apps/settings.js');
+  const s = R('aosp-desktop/js/apps/settings.js');
 
   // #284 批 7：NOTIF_PAGE_SCRIPT 单源真身迁 settings-pages/notif.js（G2 单源桥接），簇体断言切读新文件
-  const np = R('ios-desktop/js/apps/settings-pages/notif.js');
+  const np = R('aosp-desktop/js/apps/settings-pages/notif.js');
 
   it('单源 store：window.__settingsNotifsStore + localStorage settings:notifications-v1', () => {
     expect(s).toContain('window.__settingsNotifsStore');
@@ -183,7 +183,7 @@ describe('v8.01 #10 四期 — 单一真源与交互接线', () => {
 
   it('getSummaryResource 三态语义：显示所有通知内容 / 仅在解锁状态下显示敏感内容 / 完全不显示通知（v11.50 重锚：实现在 settings-core.js，内联真身委托）', () => {
     expect(np).toContain('function lockSummary(s) { return window.__settingsCore.lockSummary(s); }');
-    const core = R('ios-desktop/js/settings-core.js');
+    const core = R('aosp-desktop/js/settings-core.js');
     expect(core).toContain("return !s.lockScreenShow ? '完全不显示通知'");
     expect(core).toContain(": s.allowPrivate ? '显示所有通知内容' : '仅在解锁状态下显示敏感内容'");
   });
@@ -195,8 +195,8 @@ describe('v8.01 #10 四期 — 单一真源与交互接线', () => {
     expect(np).toContain('__notifLockPick');
   });
 
-  it('真实数据同源直读（ios-desktop:notifications）+ notifications-changed 事件订阅', () => {
-    expect(np).toContain("localStorage.getItem('ios-desktop:notifications')");
+  it('真实数据同源直读（aosp-desktop:notifications）+ notifications-changed 事件订阅', () => {
+    expect(np).toContain("localStorage.getItem('aosp-desktop:notifications')");
     expect(np).toContain("addEventListener('notifications-changed'");
   });
 
@@ -230,8 +230,8 @@ describe('v8.01 #10 四期 — 单一真源与交互接线', () => {
 
 // #284 批 7（v11.50）G2 单源桥接：settings.js import 消费零双轨（批 6 apps-subpage 同款四锚）
 describe('#284 批 7（v11.50）G2 单源桥接：settings.js import 消费零双轨', () => {
-  const host = R('ios-desktop/js/apps/settings.js');
-  const single = R('ios-desktop/js/apps/settings-pages/notif.js');
+  const host = R('aosp-desktop/js/apps/settings.js');
+  const single = R('aosp-desktop/js/apps/settings-pages/notif.js');
 
   it('import 面正锚：settings.js 单一 import 消费声明（settings-pages/notif.js）', () => {
     expect(host).toContain("import { NOTIF_PAGE_SCRIPT } from './settings-pages/notif.js';");

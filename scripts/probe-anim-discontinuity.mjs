@@ -116,7 +116,7 @@ function analyze(log, label) {
 
 // ---------- 场景 1：冷启动打开（首次打开 iframe 应用） ----------
 console.log('\n########## 场景1 冷启动打开 ##########');
-await page.goto(`http://127.0.0.1:${PORT}/ios-desktop/index.html?nolock=1`, { waitUntil: 'networkidle' }).catch(() => {});
+await page.goto(`http://127.0.0.1:${PORT}/aosp-desktop/index.html?nolock=1`, { waitUntil: 'networkidle' }).catch(() => {});
 await sleep(1200);
 await armSampler();
 const clickT = await page.evaluate(() => { performance.mark('probe-click'); return Math.round(performance.now()); });
@@ -132,7 +132,7 @@ for (const f of logOpen.slice(0, 26)) console.log(`  t=${f.t} lOp=${f.lOp} hOp=$
 // ---------- 场景 2：关闭 ----------
 console.log('\n########## 场景2 关闭 ##########');
 await armSampler();
-await page.evaluate(() => import('/ios-desktop/js/app-window.js').then((m) => { m.closeApp(0, 0, 0); return true; }));
+await page.evaluate(() => import('/aosp-desktop/js/app-window.js').then((m) => { m.closeApp(0, 0, 0); return true; }));
 await sleep(1000);
 const logClose = await page.evaluate(() => window.__animLog.splice(0, 4000));
 analyze(logClose, '关闭');
@@ -153,7 +153,7 @@ await page.evaluate(() => { window.__animLog = []; });
 await armSampler();
 await page.click('.app-icon[data-id="calculator"]', { force: true });
 await sleep(200);
-await page.evaluate(() => import('/ios-desktop/js/app-window.js').then((m) => { m.closeApp(0, 0, 0); return true; }));
+await page.evaluate(() => import('/aosp-desktop/js/app-window.js').then((m) => { m.closeApp(0, 0, 0); return true; }));
 await sleep(1000);
 const logInt = await page.evaluate(() => window.__animLog.splice(0, 4000));
 analyze(logInt, '中段打断');

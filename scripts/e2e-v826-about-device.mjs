@@ -19,7 +19,7 @@ import { fileURLToPath } from 'node:url';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(root, 'docs/v826');
 mkdirSync(OUT, { recursive: true });
-const BASE = 'http://127.0.0.1:8081/ios-desktop/index.html';
+const BASE = 'http://127.0.0.1:8081/aosp-desktop/index.html';
 const EXE = '/home/z/.cache/ms-playwright/chromium-1200/chrome-linux64/chrome';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -52,7 +52,7 @@ await page.evaluate(() => window.__themeModeTest.set('dark'));
 await sleep(200);
 
 // 连点链前置：清开发者模式持久化态（幂等）
-await page.evaluate(() => { try { localStorage.removeItem('ios-desktop:development-settings-enabled'); } catch (e) {} });
+await page.evaluate(() => { try { localStorage.removeItem('aosp-desktop:development-settings-enabled'); } catch (e) {} });
 
 await page.evaluate(() => document.querySelector('.app-icon[data-id="settings"]').click());
 await sleep(1100);
@@ -159,7 +159,7 @@ A('T20 Build 跨页一致（seedOf 确定性）', build === build2p23, `${build}
 await popBack(page);
 await sleep(600);
 console.log('E. Build 号连点链');
-await page.evaluate(() => { window.__toastLog = []; try { localStorage.removeItem('ios-desktop:development-settings-enabled'); } catch (e) {} });
+await page.evaluate(() => { window.__toastLog = []; try { localStorage.removeItem('aosp-desktop:development-settings-enabled'); } catch (e) {} });
 const buildRow = await page.evaluate(() => {
   const pg = document.getElementById('app-page-settings-21');
   const rows = pg.querySelectorAll('.md3-list-item');
@@ -176,7 +176,7 @@ await sleep(400);
 const toasts = await page.evaluate(() => window.__toastLog);
 A('T21 连点 1 次 toast countdown(6)', toasts[0] === '现在只需再执行 6 步操作，即可进入开发者模式。', JSON.stringify(toasts[0]));
 A('T22 连点 7 次终态 show_dev_on', toasts[6] === '您现在处于开发者模式！', JSON.stringify(toasts[6]));
-const devKey = await page.evaluate(() => localStorage.getItem('ios-desktop:development-settings-enabled'));
+const devKey = await page.evaluate(() => localStorage.getItem('aosp-desktop:development-settings-enabled'));
 A('T23 development_settings_enabled 持久化', devKey === '1');
 await page.evaluate(() => {
   const pg = document.getElementById('app-page-settings-21');
@@ -197,7 +197,7 @@ await page.evaluate(() => {
 });
 await sleep(500);
 const nameAfter = await txt(page, 'aboutDeviceName');
-const nameStored = await page.evaluate(() => localStorage.getItem('ios-desktop:device-name'));
+const nameStored = await page.evaluate(() => localStorage.getItem('aosp-desktop:device-name'));
 A('T25 prompt 重命名生效', nameAfter === '我的测试设备' && nameStored === '我的测试设备', JSON.stringify(nameAfter));
 
 // ---------- 截图（重新推入：pop 回栈根 → about 行重进 21 截 page21 → 23 截 firmware） ----------

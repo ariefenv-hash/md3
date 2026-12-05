@@ -21,7 +21,7 @@ const src = (p) => readFileSync(join(ROOT, p), 'utf-8');
 import {
   CRITICAL_LEVEL, INVERT_FILL_HIGH, INVERT_FILL_LOW, FULL_LEVEL, BOLT_LEVEL_THRESHOLD,
   COLOR_PROFILE, colorProfile, invertFillIcon, fillFraction, boltOpaque,
-} from '../ios-desktop/js/aosp/battery-drawable-state.js';
+} from '../aosp-desktop/js/aosp/battery-drawable-state.js';
 
 describe('v9.26 · A. AOSP 快照在册 + 常量真值', () => {
   test('BatteryDrawableState.kt 四态枚举逐字锚', () => {
@@ -115,7 +115,7 @@ describe('v9.26 · E. fillFraction + boltOpaque（BatteryMeterDrawableBase L66/L
 });
 
 describe('v9.26 · F. status-bar.js 接线（静态断言）', () => {
-  const sb = src('ios-desktop/js/status-bar.js');
+  const sb = src('aosp-desktop/js/status-bar.js');
 
   test('F1 colorProfile 消费 + saver 与 battery-service.simSaverActive 同口径（body class 单一真源）', () => {
     expect(sb).toContain("from './aosp/battery-drawable-state.js'");
@@ -131,7 +131,7 @@ describe('v9.26 · F. status-bar.js 接线（静态断言）', () => {
 });
 
 describe('v9.26 · G. CSS 分态（--md-error / --md-tertiary / colorError 加号伪元素）', () => {
-  const css = src('ios-desktop/css/status-bar.css');
+  const css = src('aosp-desktop/css/status-bar.css');
 
   test('G1 低电红（meter+shape 同染）+ 省电黄近似 + 加号伪元素', () => {
     expect(css).toMatch(/\.battery-pill\.battery-critical \.battery-icon-level \{[^]*?background: var\(--md-error/s);

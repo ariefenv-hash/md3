@@ -14,12 +14,12 @@ const SHOT = args.includes('--shot');
 const OUT = path.join(path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), 'docs/diag-r39');
 if (SHOT) mkdirSync(OUT, { recursive: true });
 
-const LIVE = process.env.MD3_BASE || 'https://ariefenv-hash.github.io/md3/ios-desktop/index.html' + (NOLOCK ? '?nolock=1' : '');
+const LIVE = process.env.MD3_BASE || 'https://ariefenv-hash.github.io/md3/aosp-desktop/index.html' + (NOLOCK ? '?nolock=1' : '');
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // 应用注册表解析（与 e2e-dist-smoke 同口径：js/apps/*.js 单一真源）
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const appsJsDir = path.join(root, 'ios-desktop', 'js', 'apps');
+const appsJsDir = path.join(root, 'aosp-desktop', 'js', 'apps');
 const APPS = [];
 for (const f of readdirSync(appsJsDir).filter((n) => n.endsWith('.js'))) {
   const txt = readFileSync(path.join(appsJsDir, f), 'utf-8');

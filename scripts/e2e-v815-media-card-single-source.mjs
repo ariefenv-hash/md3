@@ -20,7 +20,7 @@ import { fileURLToPath } from 'node:url';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(root, 'docs/v815');
 mkdirSync(OUT, { recursive: true });
-const BASE = 'http://127.0.0.1:8081/ios-desktop/index.html';
+const BASE = 'http://127.0.0.1:8081/aosp-desktop/index.html';
 const EXE = '/home/z/.cache/ms-playwright/chromium-1200/chrome-linux64/chrome';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -58,7 +58,7 @@ const census = `
 
 async function startMediaSession(page) {
   return page.evaluate(async () => {
-    const m = await import('/ios-desktop/js/media-service.js');
+    const m = await import('/aosp-desktop/js/media-service.js');
     m.mediaService.applyExternalState({
       title: '李奕遐', artist: 'E2E v8.15', isPlaying: true, currentTime: 30, duration: 200,
     });
@@ -67,7 +67,7 @@ async function startMediaSession(page) {
 }
 async function clearMediaSession(page) {
   return page.evaluate(async () => {
-    const m = await import('/ios-desktop/js/media-service.js');
+    const m = await import('/aosp-desktop/js/media-service.js');
     m.mediaService.applyExternalState({ title: '', isPlaying: false });
     return true;
   });

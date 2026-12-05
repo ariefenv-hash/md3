@@ -52,7 +52,7 @@ if (!existsSync(path.join(distDir, 'index.html'))) {
 }
 
 // ---------- 应用注册表解析（id ↔ iframe 目录，单一真源 = js/apps/*.js） ----------
-const appsJsDir = path.join(root, 'ios-desktop', 'js', 'apps');
+const appsJsDir = path.join(root, 'aosp-desktop', 'js', 'apps');
 const APPS = [];
 for (const f of readdirSync(appsJsDir).filter((n) => n.endsWith('.js'))) {
   const txt = readFileSync(path.join(appsJsDir, f), 'utf-8');
@@ -156,7 +156,7 @@ attachConsoleGuard(page);
 await page.route(/^https?:\/\/(?!127\.0\.0\.1)[^/]+/, (route) => route.abort());
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const SHELL = `http://127.0.0.1:${PORT}/ios-desktop/index.html?nolock=1`;
+const SHELL = `http://127.0.0.1:${PORT}/aosp-desktop/index.html?nolock=1`;
 const ERROR_TEXT_RE = /(不可用|加载失败|无法加载|请重开应用|重新加载该应用)/;
 
 // ---------- ① 全应用可达性冒烟 ----------
@@ -311,13 +311,13 @@ try {
 console.log('④ dist 关键资源存在性清单（#299：HTTP 逐项 200 非空，与构建对账门禁互补双保险）');
 const KEY_RESOURCES = [
   'index.html',                        // 根入口
-  'ios-desktop/index.html',            // shell 主入口
+  'aosp-desktop/index.html',            // shell 主入口
   'launch.html',                       // 第二入口（#293 盘点对象）
   'manifest.webmanifest',              // PWA 清单（index.html 引用）
   'precache-manifest.json',            // precache 清单自体
   'sw.js',                             // Service Worker（根注册面）
-  'ios-desktop/catalog.json',          // #298 实证缺件回归锚（市场目录）
-  'ios-desktop/js/aosp/alarm-ringtone.js', // #297 实证缺件回归锚（闹钟铃声）
+  'aosp-desktop/catalog.json',          // #298 实证缺件回归锚（市场目录）
+  'aosp-desktop/js/aosp/alarm-ringtone.js', // #297 实证缺件回归锚（闹钟铃声）
 ];
 let keyResOk = true, keyResBad = [];
 for (const kr of KEY_RESOURCES) {

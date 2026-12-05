@@ -33,7 +33,7 @@ async function newPage(viewport) {
   p.on('pageerror', (e) => pageErrors.push(String(e).slice(0, 200)));
   p.on('console', (m) => { if (m.type() === 'error') pageErrors.push('console: ' + m.text().slice(0, 160)); });
   p.on('response', (r) => { if (r.status() === 404) pageErrors.push('404 ' + r.url()); });
-  await p.goto(BASE + '/ios-desktop/apps/clock-app/index.html', { waitUntil: 'load', timeout: 30000 });
+  await p.goto(BASE + '/aosp-desktop/apps/clock-app/index.html', { waitUntil: 'load', timeout: 30000 });
   await p.waitForFunction(() => !!window.__clock93, { timeout: 15000 });
   await p.waitForTimeout(250);
   return p;
@@ -179,7 +179,7 @@ ok('横屏 80px NavigationRail 侧轨', layouts[3].navDir === 'column' && layout
 
 const desk = await browser.newPage({ viewport: { width: 390, height: 844 } });
 desk.on('pageerror', (e) => pageErrors.push('desktop: ' + String(e).slice(0, 160)));
-await desk.goto(BASE + '/ios-desktop/index.html', { waitUntil: 'load', timeout: 30000 });
+await desk.goto(BASE + '/aosp-desktop/index.html', { waitUntil: 'load', timeout: 30000 });
 await desk.waitForSelector('#desktop .app-icon', { timeout: 20000 });
 const deskInfo = await desk.evaluate(() => ({
   icon: !!document.querySelector('#desktop .app-icon[data-id="clock93"]'),

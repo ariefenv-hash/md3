@@ -20,7 +20,7 @@ const ROOT = resolve(__dirname, '..');
 const src = (p) => readFileSync(resolve(ROOT, p), 'utf8');
 
 describe('v8.24 #47 TP_PLATE 色板（m3_ref_palette 权威 hex 防调参守卫）', () => {
-  const tp = src('ios-desktop/js/apps/settings-two-pane.js');
+  const tp = src('aosp-desktop/js/apps/settings-two-pane.js');
 
   const iPlate = tp.indexOf('const TP_PLATE = {');
   const iPlateEnd = tp.indexOf('};', iPlate);
@@ -83,7 +83,7 @@ describe('v8.24 #47 TP_PLATE 色板（m3_ref_palette 权威 hex 防调参守卫�
 });
 
 describe('v8.24 #47 CSS 变量两套明暗（settings-two-pane.css）', () => {
-  const css = src('ios-desktop/css/settings-two-pane.css');
+  const css = src('aosp-desktop/css/settings-two-pane.css');
 
   const iRoot = css.indexOf(':root {');
   const iLight = css.indexOf('body.light-theme {', iRoot);
@@ -116,14 +116,14 @@ describe('v8.24 #47 CSS 变量两套明暗（settings-two-pane.css）', () => {
   });
 
   it('glyph 仍复用 icons-aosp.js（TintDrawable=同 path 换 tint，无新 path 转换必要）', () => {
-    const tp = src('ios-desktop/js/apps/settings-two-pane.js');
+    const tp = src('aosp-desktop/js/apps/settings-two-pane.js');
     expect(tp).toContain("from '../icons-aosp.js'");
     expect(tp).toContain('AOSP_ICONS[item.icon]');
   });
 });
 
 describe('v8.24 #47 防回潮与勘正留痕', () => {
-  const tp = src('ios-desktop/js/apps/settings-two-pane.js');
+  const tp = src('aosp-desktop/js/apps/settings-two-pane.js');
 
   it('旧 colorPrimary 单色形态退役（v7.98 非 Expressive 结论勘正后不再回锚）', () => {
     const iNav = tp.indexOf('function navRow(item) {');

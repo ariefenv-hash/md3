@@ -8,7 +8,7 @@
 //     由 agent-browser 端到端覆盖，不在单元测试之列。
 
 import { describe, it, expect } from 'vitest';
-import { clamp, smoothstep } from '../ios-desktop/js/utils.js';
+import { clamp, smoothstep } from '../aosp-desktop/js/utils.js';
 
 describe('clamp — 钳制', () => {
   it('区间内原值返回', () => {

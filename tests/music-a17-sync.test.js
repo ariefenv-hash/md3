@@ -20,7 +20,7 @@ const ROOT = resolve(__dirname, '..');
 const src = (p) => readFileSync(resolve(ROOT, p), 'utf8');
 
 describe('v8.25 #46① media-wave.js 颜色参数化（默认白零回归）', () => {
-  const wave = src('ios-desktop/js/aosp/media-wave.js');
+  const wave = src('aosp-desktop/js/aosp/media-wave.js');
 
   it('createMediaWave 增加 opts 可选颜色参数，默认白色系（Media.kt 规格原值）', () => {
     expect(wave).toContain('export function createMediaWave(trackEl, opts = {})');
@@ -45,15 +45,15 @@ describe('v8.25 #46① media-wave.js 颜色参数化（默认白零回归）', (
   });
 
   it('既有单参调用零回归：通知卡/QS 卡仍为 createMediaWave(trackEl) 形态', () => {
-    const noti = src('ios-desktop/js/notifications.js');
+    const noti = src('aosp-desktop/js/notifications.js');
     expect(noti).toContain('createMediaWave(trackContainer)');
-    const qs = src('ios-desktop/js/quick-settings.js');
+    const qs = src('aosp-desktop/js/quick-settings.js');
     expect(qs).toMatch(/createMediaWave\(trackEl\)/);
   });
 });
 
 describe('v8.25 #46② PlayPauseAction 按钮规格（music/index.html）', () => {
-  const page = src('ios-desktop/apps/music/index.html');
+  const page = src('aosp-desktop/apps/music/index.html');
 
   it('CSS：72×48 胶囊（DpSize 逐字）+ 初始 border-radius 48px（暂停端点）', () => {
     expect(page).toMatch(/\.play-btn-large \{[^]*?width: 72px;[^]*?height: 48px;[^]*?border-radius: 48px;/);
@@ -108,7 +108,7 @@ describe('v8.25 #46② PlayPauseAction 按钮规格（music/index.html）', () =
 });
 
 describe('v8.25 #46③ 图标 morph：官方 AVD 数据与几何链（逐字移植）', () => {
-  const page = src('ios-desktop/apps/music/index.html');
+  const page = src('aosp-desktop/apps/music/index.html');
 
   it('AVD pathData 端点（play 三角 / pause 双杠 valueFrom/valueTo 逐字）', () => {
     // play 三角（ic_media_play_button.xml valueFrom；右顶点 20.31,0.25）
@@ -166,7 +166,7 @@ describe('v8.25 #46③ 图标 morph：官方 AVD 数据与几何链（逐字移�
 });
 
 describe('v8.25 #46① 波浪挂载与进度管线（music/index.html）', () => {
-  const page = src('ios-desktop/apps/music/index.html');
+  const page = src('aosp-desktop/apps/music/index.html');
 
   it('共享单源 import：aosp/media-wave.js（与通知卡/QS 卡同一引擎）', () => {
     expect(page).toContain("import { createMediaWave } from '../../js/aosp/media-wave.js';");

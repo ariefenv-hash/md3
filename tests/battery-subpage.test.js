@@ -22,7 +22,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const R = (p) => readFileSync(resolve(__dirname, '..', p), 'utf-8');
 
 describe('v8.06 #23④ — 页 2 标题与 XML 权威条目链（9 keys 声明序）', () => {
-  const s = R('ios-desktop/js/apps/settings.js');
+  const s = R('aosp-desktop/js/apps/settings.js');
 
   it('PreferenceScreen 标题 = power_usage_summary_title「电池」', () => {
     expect(s).toContain('title: \'电池\',');
@@ -46,7 +46,7 @@ describe('v8.06 #23④ — 页 2 标题与 XML 权威条目链（9 keys 声明�
 });
 
 describe('v8.06 #23④ — 渲染行 data-test 钩子与 zh 权威文案', () => {
-  const s = R('ios-desktop/js/apps/settings.js');
+  const s = R('aosp-desktop/js/apps/settings.js');
 
   it('battery_header：UsageProgressBarPreference + setBottomSummary("") 语义', () => {
     expect(s).toContain('data-test="battery-header"');
@@ -101,7 +101,7 @@ describe('v8.06 #23④ — 渲染行 data-test 钩子与 zh 权威文案', () =>
 });
 
 describe('v8.06 #23④ — controller 门控裁决注记（全实拉实证）', () => {
-  const s = R('ios-desktop/js/apps/settings.js');
+  const s = R('aosp-desktop/js/apps/settings.js');
 
   it('battery_help_message：默认 setVisible(false) + 虚拟电池恒存在 → 恒隐藏注记', () => {
     expect(s).toContain('initPreference mHelpPreference');
@@ -142,7 +142,7 @@ describe('v8.06 #23④ — controller 门控裁决注记（全实拉实证）', 
 });
 
 describe('v8.06 #23④ — battery_header_text generateLabel 十分支链（settings-battery.js）', () => {
-  const b = R('ios-desktop/js/apps/settings-battery.js');
+  const b = R('aosp-desktop/js/apps/settings-battery.js');
 
   it('充电态：battery_state_and_duration 同构「正在充电 • 充电剩余时间：X」', () => {
     expect(b).toContain('`正在充电 • ${remaining}`');
@@ -177,7 +177,7 @@ describe('v8.06 #23④ — battery_header_text generateLabel 十分支链（sett
 });
 
 describe('v8.06 #23④ — battery_tip 行为（LowBatteryDetector → BatterySaverAction）', () => {
-  const b = R('ios-desktop/js/apps/settings-battery.js');
+  const b = R('aosp-desktop/js/apps/settings-battery.js');
 
   it('显隐条件同构：!charging && level<=15 && !isPowerSaveOn()', () => {
     expect(b).toContain("(!s.charging && s.level <= 15 && !isPowerSaveOn()) ? '' : 'none'");
@@ -194,11 +194,11 @@ describe('v8.06 #23④ — battery_tip 行为（LowBatteryDetector → BatterySa
 });
 
 describe('v8.06 #23④ — 单一真源矩阵：状态栏百分比开关', () => {
-  const b = R('ios-desktop/js/apps/settings-battery.js');
-  const sb = R('ios-desktop/js/status-bar.js');
+  const b = R('aosp-desktop/js/apps/settings-battery.js');
+  const sb = R('aosp-desktop/js/status-bar.js');
 
-  it('store = ios-desktop:statusbar-battery-percent（默认开，iOS pill 视觉核心注记）', () => {
-    expect(b).toContain("const STATUSBAR_PCT_KEY = 'ios-desktop:statusbar-battery-percent';");
+  it('store = aosp-desktop:statusbar-battery-percent（默认开，AOSP pill 视觉核心注记）', () => {
+    expect(b).toContain("const STATUSBAR_PCT_KEY = 'aosp-desktop:statusbar-battery-percent';");
     expect(b).toContain('config_defaultBatteryPercentageSetting=false 平台差异注记');
   });
 
@@ -209,7 +209,7 @@ describe('v8.06 #23④ — 单一真源矩阵：状态栏百分比开关', () =>
 
   it('消费点：status-bar.js .battery-pct 显隐（System.SHOW_BATTERY_PERCENT 语义映射）', () => {
     expect(sb).toContain("statusbarPctEnabled()");
-    expect(sb).toContain("localStorage.getItem('ios-desktop:statusbar-battery-percent') !== '0'");
+    expect(sb).toContain("localStorage.getItem('aosp-desktop:statusbar-battery-percent') !== '0'");
     expect(sb).toContain("el.style.display = pctVisible ? '' : 'none'");
     expect(sb).toContain("document.addEventListener('statusbar-battery-percent-changed', updateBatteryDisplay)");
   });
@@ -221,7 +221,7 @@ describe('v8.06 #23④ — 单一真源矩阵：状态栏百分比开关', () =>
 });
 
 describe('v8.06 #23④ — 图标忠实性与旧实现退役', () => {
-  const s = R('ios-desktop/js/apps/settings.js');
+  const s = R('aosp-desktop/js/apps/settings.js');
 
   it('XML 全文无 android:icon → AOSP 条目行零图标注记（v8.04 先例）', () => {
     expect(s).toContain('XML 全文无 android:icon → AOSP 条目行零图标');
@@ -247,7 +247,7 @@ describe('v8.06 #23④ — 图标忠实性与旧实现退役', () => {
 });
 
 describe('v8.06 #23④ — 一级菜单电池行既有锚点稳定（pageIdx 0）', () => {
-  const b = R('ios-desktop/js/apps/settings-battery.js');
+  const b = R('aosp-desktop/js/apps/settings-battery.js');
 
   it('仪表盘标签语义保留（power_usage_level_and_status「%1$s - %2$s」同构）', () => {
     expect(b).toContain('`${s.level}% - 正在充电`');

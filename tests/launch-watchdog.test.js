@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url';
 import {
   createLaunchWatchdog, resolveLaunchAction,
   LAUNCH_WATCHDOG_MS, LAUNCH_SCREEN_RELEASE_MS,
-} from '../ios-desktop/js/aosp/launch-watchdog.js';
+} from '../aosp-desktop/js/aosp/launch-watchdog.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => readFileSync(join(root, p), 'utf8');
@@ -139,9 +139,9 @@ describe('v11.50 · #225 A. 看门狗纯逻辑核（rAF 无关的 setTimeout 兜
 });
 
 describe('v11.50 · #225 B. 六条要求接线静态锚（app-window.js 逐字核对）', () => {
-  const src = read('ios-desktop/js/app-window.js');
-  const core = read('ios-desktop/js/aosp/launch-watchdog.js');
-  const loop = read('ios-desktop/js/app-window-physics.js'); // #284 批24：arm/loopGen/正常收敛锚随物理循环簇迁 physics
+  const src = read('aosp-desktop/js/app-window.js');
+  const core = read('aosp-desktop/js/aosp/launch-watchdog.js');
+  const loop = read('aosp-desktop/js/app-window-physics.js'); // #284 批24：arm/loopGen/正常收敛锚随物理循环簇迁 physics
 
   it('① finishAnim watchdog 超时兜底 + loopGen 旧帧早退守卫', () => {
     expect(src).toContain("import { createLaunchWatchdog } from './aosp/launch-watchdog.js'");

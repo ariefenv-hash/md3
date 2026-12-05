@@ -29,8 +29,8 @@ let deck;
 
 beforeAll(async () => {
   W = await bootDesktop();
-  recent = await import('../ios-desktop/js/recent-apps.js');
-  prefs = await import('../ios-desktop/js/desktop-prefs.js');
+  recent = await import('../aosp-desktop/js/recent-apps.js');
+  prefs = await import('../aosp-desktop/js/desktop-prefs.js');
   deck = document.getElementById('recentCardsDeck');
   W.__lockTest.instantUnlock();
 });
@@ -45,7 +45,7 @@ const parseScale = (transform) => {
 };
 
 describe('v7.67 · 源码锚定', () => {
-  const js = src('ios-desktop/js/recent-apps.js');
+  const js = src('aosp-desktop/js/recent-apps.js');
 
   test('统一布局引擎 layoutCardTransform：三分支单一真源', () => {
     expect(js).toContain('function layoutCardTransform(idx, offset, totalCount, M)');
@@ -92,9 +92,9 @@ describe('v7.67 · 源码锚定', () => {
   });
 
   test('偏好白名单三档 + 设置页三 chips + deck-tablet 类', () => {
-    const prefsSrc = src('ios-desktop/js/desktop-prefs.js');
+    const prefsSrc = src('aosp-desktop/js/desktop-prefs.js');
     expect(prefsSrc).toContain("export const RECENTS_STYLE_CHOICES = ['carousel', 'classic', 'tablet'];");
-    const settings = src('ios-desktop/js/apps/settings.js');
+    const settings = src('aosp-desktop/js/apps/settings.js');
     expect(settings).toContain("chipHTML('recentsStyle', 'tablet', p.recentsStyle, '平板网格');");
     expect(js).toContain("deck.classList.toggle('deck-tablet', isTabletRecents());");
   });
@@ -178,7 +178,7 @@ describe('v7.67 · 运行时（真实视口 412×915）', () => {
   test('平板网格持久化：tablet 档位写入/读回/非法值拒绝', () => {
     expect(prefs.setDesktopPref('recentsStyle', 'tablet')).toBe(true);
     expect(prefs.getDesktopPrefs().recentsStyle).toBe('tablet');
-    expect(JSON.parse(localStorage.getItem('ios-desktop:desktop-prefs')).recentsStyle).toBe('tablet');
+    expect(JSON.parse(localStorage.getItem('aosp-desktop:desktop-prefs')).recentsStyle).toBe('tablet');
     expect(prefs.setDesktopPref('recentsStyle', 'bogus')).toBe(false);
     expect(prefs.getDesktopPrefs().recentsStyle).toBe('tablet');
     prefs.setDesktopPref('recentsStyle', 'carousel', { silent: true });

@@ -21,9 +21,9 @@ import { dirname, join } from 'node:path';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const src = (p) => readFileSync(join(ROOT, p), 'utf-8');
 
-const indexHtml = src('ios-desktop/index.html');
-const panelsCss = src('ios-desktop/css/pull-panels.css');
-const statusBarJs = src('ios-desktop/js/status-bar.js');
+const indexHtml = src('aosp-desktop/index.html');
+const panelsCss = src('aosp-desktop/css/pull-panels.css');
+const statusBarJs = src('aosp-desktop/js/status-bar.js');
 const swJs = src('sw.js');
 
 // ==================== A. 版本锚点 ====================
@@ -76,7 +76,7 @@ describe('v7.83 · B 头部两行结构', () => {
     expect(statusBarJs).toContain("querySelectorAll('.panel-big-clock')");
     expect(statusBarJs).toContain("querySelectorAll('.panel-date')");
     // quick-settings.js 运营商图标仍按 class 查询
-    const qsJs = src('ios-desktop/js/quick-settings.js');
+    const qsJs = src('aosp-desktop/js/quick-settings.js');
     expect(qsJs).toContain("querySelectorAll('.panel-carrier-icon')");
   });
 });

@@ -19,7 +19,7 @@ import { fileURLToPath } from 'node:url';
 import {
   createKeyDispatcher, normalizeKeyName,
   POWER_LONG_PRESS_MS, ACCESSIBILITY_CHORD_HOLD_MS,
-} from '../ios-desktop/js/aosp/key-dispatcher.js';
+} from '../aosp-desktop/js/aosp/key-dispatcher.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const repo = join(__dirname, '..');
@@ -247,9 +247,9 @@ describe('I. normalizeKeyName 双平台归一', () => {
 });
 
 describe('J. 接线锚 — volume-dialog / quick-settings / 回归', () => {
-  const vd = read('ios-desktop/js/volume-dialog.js');
-  const qs = read('ios-desktop/js/quick-settings.js');
-  const lock = read('ios-desktop/js/lock-screen.js');
+  const vd = read('aosp-desktop/js/volume-dialog.js');
+  const qs = read('aosp-desktop/js/quick-settings.js');
+  const lock = read('aosp-desktop/js/lock-screen.js');
 
   it('volume-dialog：key-dispatcher 消费 + 音量双键 chord + 截图 chord + keyup 喂流', () => {
     expect(vd).toContain("from './aosp/key-dispatcher.js'");
@@ -273,7 +273,7 @@ describe('J. 接线锚 — volume-dialog / quick-settings / 回归', () => {
     expect(qs).toContain("'power_long_press'");
     expect(qs).toContain('POWER_LONG_PRESS_MS');
     expect(qs).toContain('lockNow');
-    expect(read('ios-desktop/index.html')).toContain('class="qs-action-btn power" id="qsPowerBtn"');
+    expect(read('aosp-desktop/index.html')).toContain('class="qs-action-btn power" id="qsPowerBtn"');
   });
 
   it('lock-screen：lockNow 导出面在库（#35 既有链复用）', () => {
@@ -281,7 +281,7 @@ describe('J. 接线锚 — volume-dialog / quick-settings / 回归', () => {
   });
 
   it('key-dispatcher.js 纯逻辑纪律：零 DOM / 零 window / 零 setTimeout', () => {
-    const src = read('ios-desktop/js/aosp/key-dispatcher.js')
+    const src = read('aosp-desktop/js/aosp/key-dispatcher.js')
       .replace(/\/\*[\s\S]*?\*\//g, '')
       .replace(/^\s*\/\/.*$/gm, '');
     expect(src).not.toMatch(/\bdocument\./);

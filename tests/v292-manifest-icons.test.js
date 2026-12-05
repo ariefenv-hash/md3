@@ -62,7 +62,7 @@ describe('v11.50 #292 theme_color 三方对账', () => {
   it('manifest ≡ index.html meta ≡ --md-primary 回退值（静态默认同源）', () => {
     const metaM = indexHtml.match(/<meta\s+name="theme-color"\s+content="([^"]+)"/);
     expect(metaM).not.toBeNull();
-    const cssM = src('ios-desktop/css/md3-theme.css').match(/--md-primary,\s*(#[0-9a-fA-F]{6})/);
+    const cssM = src('aosp-desktop/css/md3-theme.css').match(/--md-primary,\s*(#[0-9a-fA-F]{6})/);
     expect(cssM).not.toBeNull();
     expect(manifest.theme_color.toLowerCase()).toBe(metaM[1].toLowerCase());
     expect(manifest.theme_color.toLowerCase()).toBe(cssM[1].toLowerCase());
@@ -75,7 +75,7 @@ describe('v11.50 #292 theme_color 三方对账', () => {
 });
 
 describe('v11.50 #292 apple-touch-icon 与门禁接线', () => {
-  it('apple-touch-icon 180×180 声明+实物（iOS 主屏标准）', () => {
+  it('apple-touch-icon 180×180 声明+实物（AOSP 主屏标准）', () => {
     const m = indexHtml.match(/<link\s+rel="apple-touch-icon"\s+href="([^"]+)"/);
     expect(m).not.toBeNull();
     const fp = resolve(ROOT, m[1].replace(/^\.\//, ''));

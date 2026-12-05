@@ -8,7 +8,7 @@
 import { readFileSync, writeFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 
-const ROOTS = ['ios-desktop', 'index.html', 'launch.html', 'sw.js'];
+const ROOTS = ['aosp-desktop', 'index.html', 'launch.html', 'sw.js'];
 const EXCLUDE = /(_shared[/\\]vendor|node_modules|dist[/\\]|\.test\.)/;
 const EXT = /\.(js|mjs|html)$/;
 
@@ -51,8 +51,8 @@ for (const f of files) {
   }
 }
 
-const groupOf = (n) => n.startsWith('ios-desktop:') ? 'ios-desktop' : n.startsWith('settings:') ? 'settings' : n.startsWith('android17:') ? 'android17' : 'bare';
-const groups = { 'ios-desktop': [], settings: [], android17: [], bare: [] };
+const groupOf = (n) => n.startsWith('aosp-desktop:') ? 'aosp-desktop' : n.startsWith('settings:') ? 'settings' : n.startsWith('android17:') ? 'android17' : 'bare';
+const groups = { 'aosp-desktop': [], settings: [], android17: [], bare: [] };
 const sorted = [...keys.values()].sort((a, b) => a.name.localeCompare(b.name));
 for (const k of sorted) {
   const g = groupOf(k.name);
@@ -81,5 +81,5 @@ if (CHECK) {
   console.log('[storage-keys] --check OK（逐字节一致）');
 } else {
   writeFileSync(OUT, json);
-  console.log(`[storage-keys] ${sorted.length} 键 = ios-desktop:${totals['ios-desktop']} / settings:${totals.settings} / android17:${totals.android17} / bare:${totals.bare}`);
+  console.log(`[storage-keys] ${sorted.length} 键 = aosp-desktop:${totals['aosp-desktop']} / settings:${totals.settings} / android17:${totals.android17} / bare:${totals.bare}`);
 }

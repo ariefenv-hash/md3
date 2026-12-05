@@ -12,10 +12,10 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const CORE_SRC = readFileSync(join(ROOT, 'ios-desktop/apps/music/lyric-core.js'), 'utf-8');
-const MUSIC_SRC = readFileSync(join(ROOT, 'ios-desktop/apps/music/index.html'), 'utf-8');
+const CORE_SRC = readFileSync(join(ROOT, 'aosp-desktop/apps/music/lyric-core.js'), 'utf-8');
+const MUSIC_SRC = readFileSync(join(ROOT, 'aosp-desktop/apps/music/index.html'), 'utf-8');
 // #284 批16（v11.50）：歌词双簇单源搬迁 —— 簇体断言随簇切源 apps/music/lyric-views.js（F4 归源分流范式）
-const VIEWS_SRC = readFileSync(join(ROOT, 'ios-desktop/apps/music/lyric-views.js'), 'utf-8');
+const VIEWS_SRC = readFileSync(join(ROOT, 'aosp-desktop/apps/music/lyric-views.js'), 'utf-8');
 
 // ---------- 沙箱提取（经典脚本 IIFE → window.__lyricCore，v122/v123/v124 同范式） ----------
 const ctx = { window: {} };
@@ -138,7 +138,7 @@ describe('v9.13 #180 core：逐字对齐 / 打点单调化 / 卡拉OK定位', ()
 
 describe('v9.13 #180 挂载位：music 二级界面（AOSP 语义：歌词从属于播放器）', () => {
   it('打轴核整体迁入 music：lyric-core.js 在册 + IIFE 双挂载范式不变', () => {
-    expect(existsSync(join(ROOT, 'ios-desktop/apps/music/lyric-core.js'))).toBe(true);
+    expect(existsSync(join(ROOT, 'aosp-desktop/apps/music/lyric-core.js'))).toBe(true);
     expect(CORE_SRC).toContain('window.__lyricCore');
     expect(CORE_SRC).toContain('#180 v9.13 并入 music'); // 挂载位变更留痕
     expect(MUSIC_SRC).toContain('<script src="lyric-core.js"></script>');
@@ -169,15 +169,15 @@ describe('v9.13 #180 挂载位：music 二级界面（AOSP 语义：歌词从属
     expect(MUSIC_SRC).not.toContain("localStorage.setItem('lyricmaker");
   });
   it('撤号：独立应用目录/包装器/终端映射/图标全不在册；apps-data 聚合恰 49 项（v9.16 #165 markdown 上户）', () => {
-    expect(existsSync(join(ROOT, 'ios-desktop/apps/lyricmaker'))).toBe(false);
-    expect(existsSync(join(ROOT, 'ios-desktop/js/apps/lyricmaker.js'))).toBe(false);
-    const appsDataSrc = readFileSync(join(ROOT, 'ios-desktop/js/apps-data.js'), 'utf-8');
+    expect(existsSync(join(ROOT, 'aosp-desktop/apps/lyricmaker'))).toBe(false);
+    expect(existsSync(join(ROOT, 'aosp-desktop/js/apps/lyricmaker.js'))).toBe(false);
+    const appsDataSrc = readFileSync(join(ROOT, 'aosp-desktop/js/apps-data.js'), 'utf-8');
     const importCount = (appsDataSrc.match(/from '\.\/apps\/[\w-]+\.js'/g) || []).length;
     expect(importCount).toBe(52); // v11.50 #132：chess 上户 51 → 52
     expect(appsDataSrc).not.toContain('lyricmaker');
-    const terminal = readFileSync(join(ROOT, 'ios-desktop/js/terminal-core.js'), 'utf-8');
+    const terminal = readFileSync(join(ROOT, 'aosp-desktop/js/terminal-core.js'), 'utf-8');
     expect(terminal).not.toContain('lyricmaker');
-    const icons = readFileSync(join(ROOT, 'ios-desktop/js/app-icons.js'), 'utf-8');
+    const icons = readFileSync(join(ROOT, 'aosp-desktop/js/app-icons.js'), 'utf-8');
     expect(icons).not.toContain('lyricmaker:');
     // 撤号注释留痕（挂载位去向）
     expect(appsDataSrc).toContain('v9.13 #180：歌词制作（原 49 号）撤独立应用户口');

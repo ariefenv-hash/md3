@@ -14,7 +14,7 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync, existsSync, statSync } from 'node:fs';
 import { join } from 'node:path';
-import { launcherClockAngles, createDynamicIconHTML } from '../ios-desktop/js/dynamic-icons.js';
+import { launcherClockAngles, createDynamicIconHTML } from '../aosp-desktop/js/dynamic-icons.js';
 
 const ROOT = process.cwd();
 const read = (p) => readFileSync(join(ROOT, p), 'utf-8');
@@ -30,7 +30,7 @@ const ASSET_SHA256 = {
 describe('v11.60 动态时钟图标：APK 内置位图资产入库', () => {
   it('四资产在位（face/hour/minute/second xxxhdpi webp）', () => {
     for (const name of ['face', 'hour', 'minute', 'second']) {
-      const p = join(ROOT, 'ios-desktop/assets/icons/launcher-clock', name + '.webp');
+      const p = join(ROOT, 'aosp-desktop/assets/icons/launcher-clock', name + '.webp');
       expect(existsSync(p), name).toBe(true);
       expect(statSync(p).size, name).toBeGreaterThan(1000);
     }
@@ -39,7 +39,7 @@ describe('v11.60 动态时钟图标：APK 内置位图资产入库', () => {
   it('sha256 与 base.apk 提取源逐字节一致（真源非手绘）', async () => {
     const { createHash } = await import('node:crypto');
     for (const [name, sha] of Object.entries(ASSET_SHA256)) {
-      const buf = readFileSync(join(ROOT, 'ios-desktop/assets/icons/launcher-clock', name + '.webp'));
+      const buf = readFileSync(join(ROOT, 'aosp-desktop/assets/icons/launcher-clock', name + '.webp'));
       expect(createHash('sha256').update(buf).digest('hex')).toBe(sha);
     }
   });
@@ -114,17 +114,17 @@ describe('v11.60 动态时钟图标：结构与接线锚', () => {
   });
 
   it('资产 URL 单源：相对主文档基准（iframe-app 同律，三构命中）', () => {
-    const src = read('ios-desktop/js/dynamic-icons.js');
+    const src = read('aosp-desktop/js/dynamic-icons.js');
     // bundle 在 dist 落顶层 assets/ → import.meta.url 相对基准失效（vite 静态转换亦
     // 不稳：对象字面量仅首条、动态模板残留 ${e} —— e2e-dist #260/#299 双防线实拦）。
-    // 相对主文档（/ios-desktop/ 基准）与 iframeAppContent('apps/…') 同律。
+    // 相对主文档（/aosp-desktop/ 基准）与 iframeAppContent('apps/…') 同律。
     expect(src).toContain("const LAUNCHER_CLOCK_BASE = 'assets/icons/launcher-clock/';");
     expect(src).not.toContain('import.meta.url');
     expect(src).toContain("launcherClockAsset('face')");
   });
 
   it('tick 接线：updateDynamicIcons 三针 id 经 launcherClockAngles 驱动（值比对去重保留）', () => {
-    const src = read('ios-desktop/js/dynamic-icons.js');
+    const src = read('aosp-desktop/js/dynamic-icons.js');
     expect(src).toMatch(/const a = launcherClockAngles\(now\)/);
     expect(src).toMatch(/syncIconStyle\(p \+ 'hourHand', `rotate\(\$\{a\.hour\}deg\)`\)/);
     expect(src).toMatch(/syncIconStyle\(p \+ 'secondHand', `rotate\(\$\{a\.second\}deg\)`\)/);
@@ -132,7 +132,7 @@ describe('v11.60 动态时钟图标：结构与接线锚', () => {
   });
 
   it('CSS 真源层：lc-hand pivot 50% 50%（RotateDrawable 同构）+ 旧手绘类退役', () => {
-    const css = read('ios-desktop/css/dynamic-icons.css');
+    const css = read('aosp-desktop/css/dynamic-icons.css');
     expect(css).toContain('.dynamic-clock-icon .lc-hand');
     expect(css).toContain('transform-origin: 50% 50%');
     expect(css).not.toMatch(/\.clock-face\s*\{/);
@@ -142,7 +142,7 @@ describe('v11.60 动态时钟图标：结构与接线锚', () => {
   });
 
   it('clock93 注册：type="clock"（桌面/文件夹/全部应用/分屏/启动屏全联动）+ Gastown 深底', () => {
-    const src = read('ios-desktop/js/apps/clock93.js');
+    const src = read('aosp-desktop/js/apps/clock93.js');
     expect(src).toMatch(/type: 'clock'/);
     expect(src).toMatch(/bgColor: '#18181B'/);
     // 旧 #3C5A99 仅允许出现在退役注记注释，不得再作赋值字面
@@ -150,7 +150,7 @@ describe('v11.60 动态时钟图标：结构与接线锚', () => {
   });
 
   it('考证注释在源：manifest 7 键 + applyTime 公式 + from/to 实测值随源码在录', () => {
-    const src = read('ios-desktop/js/dynamic-icons.js');
+    const src = read('aosp-desktop/js/dynamic-icons.js');
     expect(src).toContain('LEVEL_PER_TICK_ICON_ROUND');
     expect(src).toContain('ClockDrawableWrapper.applyTime');
     expect(src).toContain('defaultHour = 10');

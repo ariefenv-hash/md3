@@ -21,7 +21,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => readFileSync(join(root, p), 'utf-8');
 
 describe('v7.50 → ① 翻译应用加载态（v7.73 已演进为 M3E 七形指示器）', () => {
-  const src = read('ios-desktop/apps/translate/index.html');
+  const src = read('aosp-desktop/apps/translate/index.html');
 
   it('非法图标名 progress 退场（本地子集字体无此连字，渲染失败根因）', () => {
     expect(src).not.toContain("setStatus('progress'");
@@ -40,19 +40,19 @@ describe('v7.50 → ① 翻译应用加载态（v7.73 已演进为 M3E 七形指
     // 新引擎接线：经典脚本引入 + setStatus 挂/卸 + reduced-motion 降级在 m3e-mini.js 内实现
     expect(src).toContain('<script src="m3e-mini.js"></script>');
     expect(src).toContain('window.__m3eMini.mount(slot, { size: 14 })');
-    expect(read('ios-desktop/apps/translate/m3e-mini.js')).toContain('prefers-reduced-motion: reduce');
+    expect(read('aosp-desktop/apps/translate/m3e-mini.js')).toContain('prefers-reduced-motion: reduce');
   });
 });
 
 describe('v7.50 → ② 二级菜单铺满（弹簧落定残差根治）', () => {
-  const src = read('ios-desktop/js/app-window.js');
+  const src = read('aosp-desktop/js/app-window.js');
 
   it('渲染侧铺满吸附：距目标 <0.5% 视为完全在场（backProgress 归零）', () => {
     expect(src).toContain('if (1 - subP < 0.005) subP = 1;');
   });
 
   it('主循环停机前弹簧终值吸附（Spring2D 双轴分支 + 终帧 renderSubPages·批24随簇迁 physics）', () => {
-    const loop = read('ios-desktop/js/app-window-physics.js');
+    const loop = read('aosp-desktop/js/app-window-physics.js');
     expect(loop).toContain('[state.posSpring, state.scaleSpring, state.subpageSpring].forEach((s) => {');
     expect(loop).toContain('s.x.x = s.x.target; s.x.v = 0;');
     expect(loop).toContain('s.y.x = s.y.target; s.y.v = 0;');
@@ -60,12 +60,12 @@ describe('v7.50 → ② 二级菜单铺满（弹簧落定残差根治）', () =>
   });
 
   it('拖拽期不吸附不补帧（手势通道不受影响·批24随簇迁 physics）', () => {
-    expect(read('ios-desktop/js/app-window-physics.js')).toContain('if (!state.isDragging) {');
+    expect(read('aosp-desktop/js/app-window-physics.js')).toContain('if (!state.isDragging) {');
   });
 });
 
 describe('v7.50 → ③ 录音权限分层诊断 + V() 调用面修复', () => {
-  const src = read('ios-desktop/js/apps/recorder.js');
+  const src = read('aosp-desktop/js/apps/recorder.js');
 
   it('VFS 桥调用面：list/readURL/move/del 全部经 V()（四处死代码复活）', () => {
     expect(src).toContain('V().list(DIR)');
@@ -108,7 +108,7 @@ describe('v7.50 → ③ 录音权限分层诊断 + V() 调用面修复', () => {
 });
 
 describe('v7.50 → ④ 录音应用 UI 重制要素', () => {
-  const src = read('ios-desktop/js/apps/recorder.js');
+  const src = read('aosp-desktop/js/apps/recorder.js');
 
   it('录制钮圆→圆角方形形变 + 呼吸涟漪环（仅录音中）', () => {
     expect(src).toContain('.rec-shape.recording');
@@ -167,23 +167,23 @@ describe('v7.50 → 拆分：模块链接完整性（导入名必须与提供方
   };
 
   it('app-window.js ⇆ app-window-parallel.js 全量符号对齐', () => {
-    expectLinks('ios-desktop/js/app-window.js', './app-window-parallel.js');
+    expectLinks('aosp-desktop/js/app-window.js', './app-window-parallel.js');
     // re-export 桥同样不能指向不存在的导出
-    const parallelExports = exportsOf(read('ios-desktop/js/app-window-parallel.js'));
+    const parallelExports = exportsOf(read('aosp-desktop/js/app-window-parallel.js'));
     for (const n of ['retargetRadialField', 'syncRadialFieldToProgress', 'isParallelAnimationActive']) {
       expect(parallelExports.has(n)).toBe(true);
     }
   });
 
   it('recent-apps.js ← recent-preview.js / settings.js ← settings-battery.js 对齐', () => {
-    expectLinks('ios-desktop/js/recent-apps.js', './recent-preview.js');
-    expectLinks('ios-desktop/js/apps/settings.js', './settings-battery.js');
+    expectLinks('aosp-desktop/js/recent-apps.js', './recent-preview.js');
+    expectLinks('aosp-desktop/js/apps/settings.js', './settings-battery.js');
   });
 });
 
 describe('v7.50 → 拆分：app-window-parallel.js（放射场/Genie/并行 Actor）', () => {
-  const parallel = read('ios-desktop/js/app-window-parallel.js');
-  const appWindow = read('ios-desktop/js/app-window.js');
+  const parallel = read('aosp-desktop/js/app-window-parallel.js');
+  const appWindow = read('aosp-desktop/js/app-window.js');
 
   it('子系统完整迁出并导出', () => {
     expect(parallel).toContain('function genieFunnelMatrix(');
@@ -201,22 +201,22 @@ describe('v7.50 → 拆分：app-window-parallel.js（放射场/Genie/并行 Act
     expect(appWindow).toContain('export function render(progress, cx, cy)');
     expect(appWindow).toContain("import { startLoop } from './app-window-physics.js';");
     expect(appWindow).toContain('export function renderSubPages(force = false)');
-    expect(read('ios-desktop/js/app-window-physics.js')).toContain('export function startLoop(params)');
+    expect(read('aosp-desktop/js/app-window-physics.js')).toContain('export function startLoop(params)');
   });
 
   it('对外导入路径零改动（gestures.js 等 re-export 桥在位）', () => {
     expect(appWindow).toContain(
       "export { retargetRadialField, syncRadialFieldToProgress, isParallelAnimationActive } from './app-window-parallel.js';"
     );
-    expect(read('ios-desktop/js/gestures.js')).toContain(
+    expect(read('aosp-desktop/js/gestures.js')).toContain(
       "import { startLoop, openApp, closeApp, isParallelAnimationActive, retargetRadialField, scheduleGestureRender, flushGestureRender, clearPendingSwitchRebound } from './app-window.js';"
     );
   });
 });
 
 describe('v7.50 → 拆分：recent-preview.js（卡片预览内容构建）', () => {
-  const preview = read('ios-desktop/js/recent-preview.js');
-  const recent = read('ios-desktop/js/recent-apps.js');
+  const preview = read('aosp-desktop/js/recent-preview.js');
+  const recent = read('aosp-desktop/js/recent-apps.js');
 
   it('两个构建器迁出并导出，依赖仅叶子模块', () => {
     expect(preview).toContain('export function buildColdTaskHTML(');
@@ -236,8 +236,8 @@ describe('v7.50 → 拆分：recent-preview.js（卡片预览内容构建）', (
 });
 
 describe('v7.50 → 拆分：settings-battery.js（电池页实时同步）', () => {
-  const battery = read('ios-desktop/js/apps/settings-battery.js');
-  const settings = read('ios-desktop/js/apps/settings.js');
+  const battery = read('aosp-desktop/js/apps/settings-battery.js');
+  const settings = read('aosp-desktop/js/apps/settings.js');
 
   it('电池同步副作用整体迁出（订阅/省电开关/模拟充电器）', () => {
     expect(battery).toContain('subscribeBattery(renderSettingsBatteryPage)');
@@ -259,8 +259,8 @@ describe('v7.50 → 拆分：settings-battery.js（电池页实时同步）', ()
 
 
 describe('v11.50 · #284 批24 physics 簇单源桥接（G2）', () => {
-  const appWindow = read('ios-desktop/js/app-window.js');
-  const physics = read('ios-desktop/js/app-window-physics.js');
+  const appWindow = read('aosp-desktop/js/app-window.js');
+  const physics = read('aosp-desktop/js/app-window-physics.js');
 
   it('单源真身：startLoop 定义唯一落点在 physics，宿主簇体零残留', () => {
     expect(physics).toContain('export function startLoop(params)');
@@ -290,6 +290,6 @@ describe('v11.50 · #284 批24 physics 簇单源桥接（G2）', () => {
     expect(physics).toContain("} from './app-window-parallel.js';");
     expect(physics).toContain("from './app-window-transitions.js';");
     expect(physics).toContain("from './app-window.js';");
-    expect(read('ios-desktop/js/app-window-parallel.js')).not.toContain("from './app-window.js'");
+    expect(read('aosp-desktop/js/app-window-parallel.js')).not.toContain("from './app-window.js'");
   });
 });

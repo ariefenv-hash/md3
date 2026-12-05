@@ -22,12 +22,12 @@ import { dirname, join } from 'node:path';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const src = (p) => readFileSync(join(ROOT, p), 'utf-8');
 
-const engineJs = src('ios-desktop/js/desktop-blur.js');
-const gestureJs = src('ios-desktop/js/pull-down-gesture.js');
-const appWindowJs = src('ios-desktop/js/app-window.js');
-const parallelJs = src('ios-desktop/js/app-window-parallel.js');
-const themeEngineJs = src('ios-desktop/js/theme-engine.js');
-const desktopCss = src('ios-desktop/css/desktop.css');
+const engineJs = src('aosp-desktop/js/desktop-blur.js');
+const gestureJs = src('aosp-desktop/js/pull-down-gesture.js');
+const appWindowJs = src('aosp-desktop/js/app-window.js');
+const parallelJs = src('aosp-desktop/js/app-window-parallel.js');
+const themeEngineJs = src('aosp-desktop/js/theme-engine.js');
+const desktopCss = src('aosp-desktop/css/desktop.css');
 const swJs = src('sw.js');
 
 // ==================== A. 版本锚点 ====================
@@ -49,7 +49,7 @@ describe('v7.81 · B 双通道模糊引擎行为', () => {
       host.id = 'desktop';
       document.body.appendChild(host);
     }
-    engine = await import(join(ROOT, 'ios-desktop/js/desktop-blur.js'));
+    engine = await import(join(ROOT, 'aosp-desktop/js/desktop-blur.js'));
     // 双通道清零（模块级状态跨 test 持久），再恢复默认开启
     engine.hideDesktopBlur();
     engine.setWallpaperBlurEnabled(true);
@@ -119,9 +119,9 @@ describe('v7.81 · B 双通道模糊引擎行为', () => {
     expect(parseFloat(canvas.style.opacity)).toBeCloseTo(0.36, 3);
     // 持久化：'1'/'0' 写入 localStorage
     engine.setWallpaperBlurEnabled(false);
-    expect(localStorage.getItem('ios-desktop:wallpaper-blur')).toBe('0');
+    expect(localStorage.getItem('aosp-desktop:wallpaper-blur')).toBe('0');
     engine.setWallpaperBlurEnabled(true);
-    expect(localStorage.getItem('ios-desktop:wallpaper-blur')).toBe('1');
+    expect(localStorage.getItem('aosp-desktop:wallpaper-blur')).toBe('1');
   });
 
   test('补间快路径：durMs=0 立即落位目标', () => {
@@ -137,7 +137,7 @@ describe('v7.81 · B 双通道模糊引擎行为', () => {
 // ==================== C. 引擎源锚点 ====================
 describe('v7.81 · C 引擎源锚点（desktop-blur.js）', () => {
   test('存储键与开关 API：默认开启，仅显式 0 关闭', () => {
-    expect(engineJs).toContain("export const WALLPAPER_BLUR_STORAGE_KEY = 'ios-desktop:wallpaper-blur';");
+    expect(engineJs).toContain("export const WALLPAPER_BLUR_STORAGE_KEY = 'aosp-desktop:wallpaper-blur';");
     expect(engineJs).toContain("localStorage.getItem(WALLPAPER_BLUR_STORAGE_KEY) !== '0'");
     expect(engineJs).toContain('export function isWallpaperBlurEnabled()');
     expect(engineJs).toContain('export function setWallpaperBlurEnabled(on)');

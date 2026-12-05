@@ -27,8 +27,8 @@ describe('v7.82 · 版本锚点', () => {
 });
 
 describe('v7.82 · ① 两态圆角 spring（源码常量 + 无过冲）', () => {
-  const css = src('ios-desktop/css/pull-panels.css');
-  const js = src('ios-desktop/js/quick-settings.js');
+  const css = src('aosp-desktop/css/pull-panels.css');
+  const js = src('aosp-desktop/js/quick-settings.js');
 
   test('圆角令牌 = 源码绝对值：OFF 50px（50dp，72dp 高 CSS 自动钳制=全胶囊）/ ON 24px（24dp）', () => {
     expect(css).toContain('--tile-r-off: 50px;');
@@ -62,8 +62,8 @@ describe('v7.82 · ① 两态圆角 spring（源码常量 + 无过冲）', () =>
 });
 
 describe('v7.82 · ② 展开过渡（verticalSquish 布局高度 squish）', () => {
-  const css = src('ios-desktop/css/pull-panels.css');
-  const js = src('ios-desktop/js/pull-down-gesture.js');
+  const css = src('aosp-desktop/css/pull-panels.css');
+  const js = src('aosp-desktop/js/pull-down-gesture.js');
 
   test('磁贴高度 = calc(基高 × var(--qs-squish, 1))（真实布局高度缩放，非 transform）', () => {
     expect(css).toContain('height: calc(72px * var(--qs-squish, 1));');
@@ -85,7 +85,7 @@ describe('v7.82 · ② 展开过渡（verticalSquish 布局高度 squish）', ()
 });
 
 describe('v7.82 · ③ 亮度/音量滑条（v7.87 AOSP 源码 1:1 重植）', () => {
-  const css = src('ios-desktop/css/pull-panels.css');
+  const css = src('aosp-desktop/css/pull-panels.css');
 
   test('亮度 r1 竖柄版：轨 40dp 角 12dp / 竖柄 52h×4w（thumbSize）/ active primary（v8.20：margin 内缩体系）', () => {
     expect(css).toMatch(/\.qs-bs-track \{[^]*?height: 40px;[^]*?border-radius: 12px;/s);
@@ -108,7 +108,7 @@ describe('v7.82 · ③ 亮度/音量滑条（v7.87 AOSP 源码 1:1 重植）', (
 });
 
 describe('v7.82 · ④ 分体磁贴配色（双目标激活语义）', () => {
-  const css = src('ios-desktop/css/pull-panels.css');
+  const css = src('aosp-desktop/css/pull-panels.css');
 
   test('双目标（蓝牙/模式）激活：本体保持中性 surfaceEffect1，仅图标底座变 primary + 16dp 方圆角', () => {
     expect(css).toMatch(/\.qs-tile-pill\.active\[data-tile-id="bluetooth"\],\s*\n\.qs-tile-pill\.active\[data-tile-id="modes"\] \{\s*\n\s*background: var\(--md-surface-container-high/);

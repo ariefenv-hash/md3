@@ -10,10 +10,10 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join, dirname } from 'node:path';
-import { wallpaperBackdropCSS } from '../ios-desktop/js/recent-preview.js';
+import { wallpaperBackdropCSS } from '../aosp-desktop/js/recent-preview.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const SRC = readFileSync(join(ROOT, 'ios-desktop/js/recent-preview.js'), 'utf8');
+const SRC = readFileSync(join(ROOT, 'aosp-desktop/js/recent-preview.js'), 'utf8');
 
 describe('v11.50 wallpaperBackdropCSS 纯函数（#desktop 内联背景四件套快照）', () => {
   it('四件套齐备 → 分号拼接声明串（读内联 style，非 computed）', () => {

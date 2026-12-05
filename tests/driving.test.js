@@ -10,13 +10,13 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const CORE_SRC = readFileSync(join(ROOT, 'ios-desktop/js/driving-core.js'), 'utf8');
-const PAGE_SRC = readFileSync(join(ROOT, 'ios-desktop/apps/driving/index.html'), 'utf8');
-const SHELL_SRC = readFileSync(join(ROOT, 'ios-desktop/js/apps/driving.js'), 'utf8');
-const APPSDATA_SRC = readFileSync(join(ROOT, 'ios-desktop/js/apps-data.js'), 'utf8');
-const ICONS_SRC = readFileSync(join(ROOT, 'ios-desktop/js/app-icons.js'), 'utf8');
-const TCORE_SRC = readFileSync(join(ROOT, 'ios-desktop/js/terminal-core.js'), 'utf8');
-const TPAGE_SRC = readFileSync(join(ROOT, 'ios-desktop/apps/terminal/index.html'), 'utf8');
+const CORE_SRC = readFileSync(join(ROOT, 'aosp-desktop/js/driving-core.js'), 'utf8');
+const PAGE_SRC = readFileSync(join(ROOT, 'aosp-desktop/apps/driving/index.html'), 'utf8');
+const SHELL_SRC = readFileSync(join(ROOT, 'aosp-desktop/js/apps/driving.js'), 'utf8');
+const APPSDATA_SRC = readFileSync(join(ROOT, 'aosp-desktop/js/apps-data.js'), 'utf8');
+const ICONS_SRC = readFileSync(join(ROOT, 'aosp-desktop/js/app-icons.js'), 'utf8');
+const TCORE_SRC = readFileSync(join(ROOT, 'aosp-desktop/js/terminal-core.js'), 'utf8');
+const TPAGE_SRC = readFileSync(join(ROOT, 'aosp-desktop/apps/terminal/index.html'), 'utf8');
 const FIXTURE = JSON.parse(readFileSync(join(ROOT, 'tests/icon-dynamic-colors.generated.json'), 'utf-8'));
 
 // ---------- 沙箱提取（经典脚本 IIFE → window.__drivingCore） ----------
@@ -222,10 +222,10 @@ describe('v8.55 #62 core：错题本（艾宾浩斯同构 #28）', () => {
   it('常量：INTERVALS 五阶阶梯 + 容量封顶 + 持久化键', () => {
     expect(core.INTERVALS).toEqual([1, 2, 4, 7, 15]);
     expect(core.WRONG_MAX).toBe(200);
-    expect(core.WRONG_KEY).toBe('ios-desktop:driving-wrong-v1');
-    expect(core.PROGRESS_KEY).toBe('ios-desktop:driving-progress-v1');
-    expect(core.EXAM_KEY).toBe('ios-desktop:driving-exam-v1');
-    expect(core.SCORE_KEY).toBe('ios-desktop:driving-scores-v1');
+    expect(core.WRONG_KEY).toBe('aosp-desktop:driving-wrong-v1');
+    expect(core.PROGRESS_KEY).toBe('aosp-desktop:driving-progress-v1');
+    expect(core.EXAM_KEY).toBe('aosp-desktop:driving-exam-v1');
+    expect(core.SCORE_KEY).toBe('aosp-desktop:driving-scores-v1');
   });
   it('dayKeyFromTs/isDayKey/addDays：本地时区日键 + 跨月/跨年推算', () => {
     expect(core.dayKeyFromTs(new Date(2026, 0, 5).getTime())).toBe('2026-01-05');

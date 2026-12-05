@@ -9,7 +9,7 @@ import { chromium } from 'playwright';
 import { mkdirSync } from 'node:fs';
 
 const PORT = process.env.PORT || 8099;
-const BASE = `http://localhost:${PORT}/ios-desktop/index.html?nolock=1`;
+const BASE = `http://localhost:${PORT}/aosp-desktop/index.html?nolock=1`;
 const OUT = '/home/z/my-project/e2e-v778';
 mkdirSync(OUT, { recursive: true });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -40,7 +40,7 @@ await sleep(400);
 
 // 拉起 QS 面板（官方入口 openPullPanel(1)：等价下拉手势终态）
 const qsOpened = await page.evaluate(() => {
-  import('/ios-desktop/js/pull-down-gesture.js').then((m) => m.openPullPanel(1)).catch(() => {});
+  import('/aosp-desktop/js/pull-down-gesture.js').then((m) => m.openPullPanel(1)).catch(() => {});
   return 'via-module';
 });
 log('qs open attempt:', JSON.stringify(qsOpened));

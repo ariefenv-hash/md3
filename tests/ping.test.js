@@ -16,8 +16,8 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const CORE_SRC = readFileSync(join(ROOT, 'ios-desktop/js/ping-core.js'), 'utf8');
-const PAGE_SRC = readFileSync(join(ROOT, 'ios-desktop/apps/ping/index.html'), 'utf8');
+const CORE_SRC = readFileSync(join(ROOT, 'aosp-desktop/js/ping-core.js'), 'utf8');
+const PAGE_SRC = readFileSync(join(ROOT, 'aosp-desktop/apps/ping/index.html'), 'utf8');
 
 // ---------- 沙箱提取（经典脚本 IIFE → window.__pingCore） ----------
 const ctx = { window: {} };
@@ -304,34 +304,34 @@ describe('v8.44 #60 页面源码锚：TTFB 计时与状态机', () => {
 // ---------- 注册链四件套 + 联动锚 ----------
 describe('v8.44 #60 注册链四件套 + 联动锚', () => {
   it('apps-data.js：import ping + initialApps 末位（40 应用）', () => {
-    const src = readFileSync(join(ROOT, 'ios-desktop/js/apps-data.js'), 'utf8');
+    const src = readFileSync(join(ROOT, 'aosp-desktop/js/apps-data.js'), 'utf8');
     expect(src).toContain("import ping       from './apps/ping.js'; // v8.44 #60");
     expect(src).toMatch(/reaction, word, terminal, piano, bytebeat, python, ping, codeEditor, midiPlayer, ocr, stt, radio, driving, gravity, drawcircle, typing, markdown, archive, pdf, chess, \/\/ v9\.13 #180[^\n]*\n\];/);
   });
 
   it('apps/ping.js wrapper：id=ping · name=PING · iframeAppContent', () => {
-    const src = readFileSync(join(ROOT, 'ios-desktop/js/apps/ping.js'), 'utf8');
+    const src = readFileSync(join(ROOT, 'aosp-desktop/js/apps/ping.js'), 'utf8');
     expect(src).toContain("id: 'ping'");
     expect(src).toContain("name: 'PING'");
     expect(src).toContain("iframeAppContent('apps/ping/index.html')");
   });
 
   it('app-icons.js 100×100 ping 图标 + icons.js 24px glyph（outline+filled 双映射）', () => {
-    const big = readFileSync(join(ROOT, 'ios-desktop/js/app-icons.js'), 'utf8');
+    const big = readFileSync(join(ROOT, 'aosp-desktop/js/app-icons.js'), 'utf8');
     expect(big).toMatch(/ping: `<svg viewBox="0 0 100 100"/);
     expect(big).toContain('雷达双弧');
-    const glyph = readFileSync(join(ROOT, 'ios-desktop/js/icons.js'), 'utf8');
+    const glyph = readFileSync(join(ROOT, 'aosp-desktop/js/icons.js'), 'utf8');
     expect(glyph).toMatch(/ping: `<svg viewBox="0 0 24 24" class="ic" fill="none"/);
     expect(glyph).toMatch(/ping: `<svg viewBox="0 0 24 24" class="ic" fill="currentColor"/);
   });
 
   it('storage-stats.js：ping_history_v1 归属登记', () => {
-    const src = readFileSync(join(ROOT, 'ios-desktop/js/storage-stats.js'), 'utf8');
+    const src = readFileSync(join(ROOT, 'aosp-desktop/js/storage-stats.js'), 'utf8');
     expect(src).toContain("['ping_history_v1', 'ping']");
   });
 
   it('terminal-core.js：APPS 表入列 ping（41 应用）+ resolveTarget 别名（网络/网络诊断）', () => {
-    const src = readFileSync(join(ROOT, 'ios-desktop/js/terminal-core.js'), 'utf8');
+    const src = readFileSync(join(ROOT, 'aosp-desktop/js/terminal-core.js'), 'utf8');
     expect(src).toContain("['ping', 'PING', 'ping', '网络诊断', '网络']");
     const c2 = { window: {} };
     new Function('window', src)(c2.window);

@@ -90,7 +90,7 @@ const errors = [];
 page.on('pageerror', (e) => errors.push(String(e)));
 await page.route(/^https?:\/\/(?!127\.0\.0\.1)[^/]+/, (route) => route.abort());
 
-const BASE = `http://127.0.0.1:${PORT}/ios-desktop/index.html?nolock=1`;
+const BASE = `http://127.0.0.1:${PORT}/aosp-desktop/index.html?nolock=1`;
 await page.goto(BASE, { waitUntil: 'load', timeout: 30000 });
 await page.waitForTimeout(1400);
 await page.evaluate(() => {

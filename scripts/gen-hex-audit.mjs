@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // ==================== gen-hex-audit.mjs — js 内硬编码 hex 色值热点清单生成器（#277） ====================
 //
-// 卡面（#277）：ios-desktop/js（非 aosp/）中 #rrggbb 字面量 805 处（v10.72 时点基线），
+// 卡面（#277）：aosp-desktop/js（非 aosp/）中 #rrggbb 字面量 805 处（v10.72 时点基线），
 // token 化纪律的旁路洪区。建议①「出 hex 热点清单（按文件计数 top 20），区分设计常量 /
 // 画布绘制（可豁免）/ 遗留」——本生成器产出机器清单 docs/audits/hex-inventory.json（schema 1）：
 //   · files[]：每文件计数（注释剥离后代码面）+ canvasHint（文件含 canvas 绘制面线索）；
@@ -28,7 +28,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const JS = join(ROOT, 'ios-desktop', 'js');
+const JS = join(ROOT, 'aosp-desktop', 'js');
 const OUT = join(ROOT, 'docs', 'audits', 'hex-inventory.json');
 
 /** 剥离块注释与行注释（保留字符串/模板串内容——hex 常量多在字符串内） */
@@ -104,7 +104,7 @@ const total = files.reduce((s, f) => s + f.count, 0);
 const doc = {
   schema: 1,
   generator: 'scripts/gen-hex-audit.mjs',
-  scope: 'ios-desktop/js/**（排除 aosp/ 子目录——AOSP 源码字面值锚豁免域）',
+  scope: 'aosp-desktop/js/**（排除 aosp/ 子目录——AOSP 源码字面值锚豁免域）',
   countingRule: '#RGB/#RGBA/#RRGGBB/#RRGGBBAA 词边界 token；注释剥离后代码面（字符串内计入）',
   baselineRef: { issue: 277, baselineTotal: 805, baselineTree: 'v10.72 时点（信息位，不作断言）' },
   privateFieldSuspects,

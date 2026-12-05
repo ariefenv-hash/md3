@@ -41,10 +41,10 @@ import {
   isReduceMotionActive,
   watchReduceMotion,
   buildDaltonizerDefsSvg,
-} from '../ios-desktop/js/aosp/a11y-settings.js';
-import { applyA11yRuntime, loadA11yStore, ensureDaltonizerDefs } from '../ios-desktop/js/a11y-apply.js';
+} from '../aosp-desktop/js/aosp/a11y-settings.js';
+import { applyA11yRuntime, loadA11yStore, ensureDaltonizerDefs } from '../aosp-desktop/js/a11y-apply.js';
 
-const R = (p) => join(dirname(fileURLToPath(import.meta.url)), '..', 'ios-desktop', p);
+const R = (p) => join(dirname(fileURLToPath(import.meta.url)), '..', 'aosp-desktop', p);
 const REF = (p) => join(dirname(fileURLToPath(import.meta.url)), '..', 'docs', 'reference', p);
 const read = (p) => readFileSync(R(p), 'utf8');
 /** 剥注释扫描（R77 同款：防注释字面误伤） */

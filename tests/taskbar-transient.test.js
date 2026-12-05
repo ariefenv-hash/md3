@@ -36,11 +36,11 @@ let tbHooks;
 beforeAll(async () => {
   W = await bootDesktop(); // 手机断点 412×915 引导（main.js 全链含 initTransientTaskbar）
   W.__lockTest.instantUnlock();
-  try { W.localStorage.removeItem('ios-desktop:tb-transient-edu'); W.localStorage.removeItem('md3.tbTransientEdu'); } catch (e) { /* 忽略 */ } // v11.50 #283 批3：新键清理+旧键回落期兼容清理
-  core = await import('../ios-desktop/js/taskbar-core.js');
-  th = await import('../ios-desktop/js/taskbar-thresholds.js');
-  tt = await import('../ios-desktop/js/taskbar-transient.js');
-  tb = await import('../ios-desktop/js/taskbar.js');
+  try { W.localStorage.removeItem('aosp-desktop:tb-transient-edu'); W.localStorage.removeItem('md3.tbTransientEdu'); } catch (e) { /* 忽略 */ } // v11.50 #283 批3：新键清理+旧键回落期兼容清理
+  core = await import('../aosp-desktop/js/taskbar-core.js');
+  th = await import('../aosp-desktop/js/taskbar-thresholds.js');
+  tt = await import('../aosp-desktop/js/taskbar-transient.js');
+  tb = await import('../aosp-desktop/js/taskbar.js');
   hooks = tt.__transientTestHooks();
   tbHooks = tb.__taskbarTestHooks();
 });
@@ -398,7 +398,7 @@ describe('E4. 首次引导（taskbar_edu_standalone 语义·只弹一次）', ()
 
   test('首次武装（E1 开关恢复用例已消费）→ localStorage 标记已写入', async () => {
     // 首次 armed syncPresence 已在 E1「开关恢复重武装」发生：eduDone 消费 + 标记落盘
-    expect(W.localStorage.getItem('ios-desktop:tb-transient-edu')).toBe('1'); // v11.50 #283 批3：收编 ios-desktop:tb-transient-edu
+    expect(W.localStorage.getItem('aosp-desktop:tb-transient-edu')).toBe('1'); // v11.50 #283 批3：收编 aosp-desktop:tb-transient-edu
   });
   test('标记/eduDone 已消费 → 后续武装不再弹出（只弹一次）', async () => {
     hooks.el.querySelector('.tbt-edu').classList.remove('show');
@@ -414,22 +414,22 @@ describe('E4. 首次引导（taskbar_edu_standalone 语义·只弹一次）', ()
 
 describe('F. 接线锚与原值锚', () => {
   test('main.js：initTransientTaskbar 引入 + 初始化（initTaskbar 之后）', () => {
-    const m = src('ios-desktop/js/main.js');
+    const m = src('aosp-desktop/js/main.js');
     expect(m).toContain("import { initTransientTaskbar } from './taskbar-transient.js'");
     expect(m.indexOf('initTaskbar();')).toBeGreaterThan(-1);
     expect(m.indexOf('initTransientTaskbar();')).toBeGreaterThan(m.indexOf('initTaskbar();'));
   });
   test('index.html：taskbar-transient.css 样式链接在册', () => {
-    expect(src('ios-desktop/index.html')).toContain('css/taskbar-transient.css');
+    expect(src('aosp-desktop/index.html')).toContain('css/taskbar-transient.css');
   });
   test('gestures.js：释放段仲裁块在册（claim 读取 + app_window 阈值 + 回弹）', () => {
-    const g = src('ios-desktop/js/gestures.js');
+    const g = src('aosp-desktop/js/gestures.js');
     expect(g).toContain('__tbTransientClaim');
     expect(g).toContain('__tbTransientThresholds');
     expect(g).toContain('appWindowThr');
   });
   test('taskbar-transient.js：#72 数据层/弹簧参数单源引用（不重复造数据层）', () => {
-    const t = src('ios-desktop/js/taskbar-transient.js');
+    const t = src('aosp-desktop/js/taskbar-transient.js');
     expect(t).toContain("from './taskbar-core.js'");
     expect(t).toContain('STASH_SPRING_STIFFNESS');
     expect(t).toContain('NO_TOUCH_TIMEOUT_TO_STASH_MS');
@@ -437,15 +437,15 @@ describe('F. 接线锚与原值锚', () => {
     expect(t).toContain('getDockItems()');
   });
   test('弹簧纪律：位置动效不经 CSS transition（html.no-anim 不杀动效）', () => {
-    const t = src('ios-desktop/js/taskbar-transient.js');
+    const t = src('aosp-desktop/js/taskbar-transient.js');
     expect(t).not.toContain('style.transition');
-    const c = src('ios-desktop/css/taskbar-transient.css');
+    const c = src('aosp-desktop/css/taskbar-transient.css');
     // CSS transition 仅承载图标 alpha（与 taskbar.css 指示条同纪律），位置量纲归弹簧
     expect(c).toContain('transition: opacity');
     expect(c).not.toMatch(/\.tbt-bar\s*{[^}]*transition:\s*transform/);
   });
   test('观察者纪律：手势三件套 capture + passive、零 preventDefault/stopPropagation 调用', () => {
-    const t = src('ios-desktop/js/taskbar-transient.js');
+    const t = src('aosp-desktop/js/taskbar-transient.js');
     expect(t).toContain("capture: true, passive: true");
     expect(t).not.toMatch(/\.\s*preventDefault\s*\(/);
     expect(t).not.toMatch(/\.\s*stopPropagation\s*\(/);
@@ -455,7 +455,7 @@ describe('F. 接线锚与原值锚', () => {
     expect(core.TRANSIENT_TASKBAR_BOTTOM_MARGIN).toBe(24);
     expect(tt.TRANSIENT_TASKBAR_PADDING).toBe(12);
     expect(tt.TRANSIENT_BAR_HEIGHT).toBe(81); // 57 + 2×12
-    const c = src('ios-desktop/css/taskbar-transient.css');
+    const c = src('aosp-desktop/css/taskbar-transient.css');
     expect(c).toContain('bottom: 24px');
     expect(c).toContain('min-width: 150px');
     expect(c).toContain('z-index: 847');
@@ -464,11 +464,11 @@ describe('F. 接线锚与原值锚', () => {
     expect(th.HOVER_TASKBAR_UNSTASH_TIMEOUT).toBe(500);
   });
   test('层级锚：847 高于常驻手柄 846/常驻栏 845/分屏 760/小窗 590，低于 All Apps 浮层 848/shade 850', () => {
-    const c = src('ios-desktop/css/taskbar-transient.css');
+    const c = src('aosp-desktop/css/taskbar-transient.css');
     expect(c).toContain('z-index: 847');
-    const tbCss = src('ios-desktop/css/taskbar.css');
+    const tbCss = src('aosp-desktop/css/taskbar.css');
     expect(tbCss).toContain('z-index: 845');
-    const aaCss = src('ios-desktop/css/all-apps.css');
+    const aaCss = src('aosp-desktop/css/all-apps.css');
     expect(aaCss).toMatch(/z-index:\s*848/);
   });
 });

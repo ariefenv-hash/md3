@@ -9,13 +9,13 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const CORE_SRC = readFileSync(join(ROOT, 'ios-desktop/js/midi-player-core.js'), 'utf8');
-const PAGE_SRC = readFileSync(join(ROOT, 'ios-desktop/apps/midi-player/index.html'), 'utf8');
-const APP_MJS_SRC = readFileSync(join(ROOT, 'ios-desktop/apps/midi-player/app.mjs'), 'utf8');
-const SHELL_SRC = readFileSync(join(ROOT, 'ios-desktop/js/apps/midi-player.js'), 'utf8');
-const APPSDATA_SRC = readFileSync(join(ROOT, 'ios-desktop/js/apps-data.js'), 'utf8');
-const ICONS_SRC = readFileSync(join(ROOT, 'ios-desktop/js/app-icons.js'), 'utf8');
-const TCORE_SRC = readFileSync(join(ROOT, 'ios-desktop/js/terminal-core.js'), 'utf8');
+const CORE_SRC = readFileSync(join(ROOT, 'aosp-desktop/js/midi-player-core.js'), 'utf8');
+const PAGE_SRC = readFileSync(join(ROOT, 'aosp-desktop/apps/midi-player/index.html'), 'utf8');
+const APP_MJS_SRC = readFileSync(join(ROOT, 'aosp-desktop/apps/midi-player/app.mjs'), 'utf8');
+const SHELL_SRC = readFileSync(join(ROOT, 'aosp-desktop/js/apps/midi-player.js'), 'utf8');
+const APPSDATA_SRC = readFileSync(join(ROOT, 'aosp-desktop/js/apps-data.js'), 'utf8');
+const ICONS_SRC = readFileSync(join(ROOT, 'aosp-desktop/js/app-icons.js'), 'utf8');
+const TCORE_SRC = readFileSync(join(ROOT, 'aosp-desktop/js/terminal-core.js'), 'utf8');
 const FIXTURE = JSON.parse(readFileSync(join(ROOT, 'tests/icon-dynamic-colors.generated.json'), 'utf-8'));
 
 // ---------- 沙箱提取（经典脚本 IIFE → window.__midiPlayerCore） ----------
@@ -24,8 +24,8 @@ new Function('window', CORE_SRC)(ctx.window);
 const core = ctx.window.__midiPlayerCore;
 
 // ---------- 真实样例字节（gen-sample-midis.py 产物，双端锚定） ----------
-const ODE = readFileSync(join(ROOT, 'ios-desktop/apps/midi-player/assets/ode-to-joy.mid'));
-const TWINKLE = readFileSync(join(ROOT, 'ios-desktop/apps/midi-player/assets/twinkle.mid'));
+const ODE = readFileSync(join(ROOT, 'aosp-desktop/apps/midi-player/assets/ode-to-joy.mid'));
+const TWINKLE = readFileSync(join(ROOT, 'aosp-desktop/apps/midi-player/assets/twinkle.mid'));
 
 // ---------- 工艺 MIDI 字节构造器（非法文件矩阵） ----------
 function craftBytes(opts = {}) {
@@ -169,7 +169,7 @@ describe('v8.51 #56 core：深链 / 状态规范化', () => {
     expect(core.normalizeState({ last: { type: 'vfs', path: 'y'.repeat(513) } }).last).toBeNull();
   });
   it('STATE_KEY 专用键 + SAMPLES 公有领域双曲目（字节/音符双端锚）', () => {
-    expect(core.STATE_KEY).toBe('ios-desktop:midi-last-v1');
+    expect(core.STATE_KEY).toBe('aosp-desktop:midi-last-v1');
     expect(core.SAMPLES).toHaveLength(2);
     expect(core.SAMPLES.map((s) => s.id)).toEqual(['ode', 'twinkle']);
     const ode = core.SAMPLES[0], tw = core.SAMPLES[1];
@@ -322,7 +322,7 @@ describe('v8.51 #56 页面接线（index.html + app.mjs）', () => {
 });
 
 describe('v8.51 #56 vendor bundle 与资产', () => {
-  const BUNDLE = join(ROOT, 'ios-desktop/apps/_shared/vendor/midi-player-bundle.mjs');
+  const BUNDLE = join(ROOT, 'aosp-desktop/apps/_shared/vendor/midi-player-bundle.mjs');
   it('bundle 在库且体积受控（100KB–700KB）', () => {
     const st = statSync(BUNDLE);
     expect(st.size).toBeGreaterThan(100 * 1024);
@@ -336,9 +336,9 @@ describe('v8.51 #56 vendor bundle 与资产', () => {
   });
   it('样例 MIDI 资产落库且头字节合法（MThd 魔数）', () => {
     for (const [f, size] of [['ode-to-joy.mid', 562], ['twinkle.mid', 414]]) {
-      const st = statSync(join(ROOT, 'ios-desktop/apps/midi-player/assets', f));
+      const st = statSync(join(ROOT, 'aosp-desktop/apps/midi-player/assets', f));
       expect(st.size).toBe(size);
-      const buf = readFileSync(join(ROOT, 'ios-desktop/apps/midi-player/assets', f));
+      const buf = readFileSync(join(ROOT, 'aosp-desktop/apps/midi-player/assets', f));
       expect([buf[0], buf[1], buf[2], buf[3]]).toEqual([0x4D, 0x54, 0x68, 0x64]);
     }
   });

@@ -2,7 +2,7 @@
 // 覆盖：A 弧形几何纯函数 / B 三段状态机全迁移 / C squeeze-row 按压整排联动 /
 // D 停顿消歧仲裁（集成：让位返回手势 + 接管全链路）/ E I 断言同口径自检（css 令牌面）/
 // F 纪律负向锚（零新全局、零 hex 裸色）/ G 自创标注可见 / H Esc 纪律。
-// 状态机核 import 自 ios-desktop/js/sidebubble.js（零 DOM 纯函数）。
+// 状态机核 import 自 aosp-desktop/js/sidebubble.js（零 DOM 纯函数）。
 
 import { describe, it, expect, beforeAll, afterAll, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
@@ -13,12 +13,12 @@ import {
   createGesture, gBegin, gPending, gDrag, gRelease,
   gCancel, gRestTap, gCollapse, gDismiss,
   isSideBubbleActive, initSideBubble,
-} from '../ios-desktop/js/sidebubble.js';
+} from '../aosp-desktop/js/sidebubble.js';
 import { checkI } from '../scripts/audit-app-quality.mjs';
 
 const ROOT = resolve(__dirname, '..');
-const JS_SRC = readFileSync(resolve(ROOT, 'ios-desktop/js/sidebubble.js'), 'utf8');
-const CSS_SRC = readFileSync(resolve(ROOT, 'ios-desktop/css/sidebubble.css'), 'utf8');
+const JS_SRC = readFileSync(resolve(ROOT, 'aosp-desktop/js/sidebubble.js'), 'utf8');
+const CSS_SRC = readFileSync(resolve(ROOT, 'aosp-desktop/css/sidebubble.css'), 'utf8');
 
 const W = 1024, H = 768; // happy-dom 默认视口
 

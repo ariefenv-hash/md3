@@ -5,7 +5,7 @@
 //   ② appstore.js 静态展示壳退役（假应用/假价格/__demoAction 移除）→ 真数据市场：
 //      已装列表（__pkgInstallerAPI.listInstalled 桥）+ 详情/卸载全链 + 在线目录（catalog.json
 //      fetch → 归一）+ 获取安装（importBlob → installPending 直链全链）+ 降级硬要求
-//   ③ catalog.json 同源账（ios-desktop/demo/hello-world.mdapp 真实可装，size 与包字节双源一致）
+//   ③ catalog.json 同源账（aosp-desktop/demo/hello-world.mdapp 真实可装，size 与包字节双源一致）
 //   ④ 响应式同步（pkg-installer-refresh 四触发点）+ #179 准入（零裸色/@media/平板双栏/m3e-btngroup）
 //   ⑤ pkg-registry 桥增补 importBlob（桥章程：内联脚本消费 pkg 体系唯一通道）
 //
@@ -22,7 +22,7 @@ import {
   CATALOG_URL,
   CATALOG_MAX_ENTRIES,
   PERMS_MAX,
-} from '../ios-desktop/js/pkg/pkg-catalog.js';
+} from '../aosp-desktop/js/pkg/pkg-catalog.js';
 
 const ROOT = resolve(__dirname, '..');
 const src = (p) => readFileSync(resolve(ROOT, p), 'utf8');
@@ -35,7 +35,7 @@ describe('v11.50 #183① pkg-catalog 纯核 · 常量与零环判据', () => {
   });
 
   it('#147 判据同款零环：零 import 零 require 零 DOM 触碰', () => {
-    const s = src('ios-desktop/js/pkg/pkg-catalog.js');
+    const s = src('aosp-desktop/js/pkg/pkg-catalog.js');
     expect(s).not.toMatch(/(^|[^.\w])import\s/);
     expect(s).not.toMatch(/require\(/);
     expect(s).not.toMatch(/document\.|window\./);
@@ -134,8 +134,8 @@ describe('v11.50 #183① normalizeCatalog 整册归一与降级判定', () => {
 });
 
 describe('v11.50 #183③ catalog.json 同源账与 demo 包双源一致', () => {
-  const catPath = resolve(ROOT, 'ios-desktop/catalog.json');
-  const pkgPath = resolve(ROOT, 'ios-desktop/demo/hello-world.mdapp');
+  const catPath = resolve(ROOT, 'aosp-desktop/catalog.json');
+  const pkgPath = resolve(ROOT, 'aosp-desktop/demo/hello-world.mdapp');
 
   it('目录文件存在、归一通过、裁决字段九件齐', () => {
     const raw = JSON.parse(readFileSync(catPath, 'utf8'));
@@ -161,7 +161,7 @@ describe('v11.50 #183③ catalog.json 同源账与 demo 包双源一致', () => 
 });
 
 describe('v11.50 #183②④ appstore.js 真数据市场接线锚', () => {
-  const s = src('ios-desktop/js/apps/appstore.js');
+  const s = src('aosp-desktop/js/apps/appstore.js');
 
   it('静态展示壳退役：假应用/假价格/未定义 __demoAction 全数移除', () => {
     expect(s).not.toMatch(/Things 3|Darkroom|Forest/);
@@ -200,7 +200,7 @@ describe('v11.50 #183②④ appstore.js 真数据市场接线锚', () => {
 
 describe('v11.50 #183⑤ pkg-registry 桥增补与版本锚', () => {
   it('importBlob 直传口在册（与 importFiles 同一校验链）', () => {
-    const s = src('ios-desktop/js/pkg/pkg-registry.js');
+    const s = src('aosp-desktop/js/pkg/pkg-registry.js');
     expect(s).toContain('importBlob: (blob, zipName) => importZipBlob(blob, zipName)');
   });
 

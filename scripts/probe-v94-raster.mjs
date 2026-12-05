@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const PORT = 8996;
-const BASE = `http://127.0.0.1:${PORT}/ios-desktop/index.html`;
+const BASE = `http://127.0.0.1:${PORT}/aosp-desktop/index.html`;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const server = spawn('node', [join(root, 'scripts/serve.mjs'), '--no-open', '--port', String(PORT)], { cwd: root, stdio: 'ignore' });
 await sleep(1200);
@@ -16,7 +16,7 @@ page.on('console', (m) => { if (m.type() === 'error') console.log('CONSOLE-ERR:'
 await page.goto(`${BASE}?nolock=1`, { waitUntil: 'load', timeout: 30000 });
 await sleep(2500);
 const r = await page.evaluate(async () => {
-  const mod = await import('/ios-desktop/js/screenshot-markup.js');
+  const mod = await import('/aosp-desktop/js/screenshot-markup.js');
   try {
     const shot = await mod.rasterizeViewport();
     return { ok: true, len: shot.dataUrl.length, w: shot.width, h: shot.height };

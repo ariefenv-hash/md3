@@ -23,7 +23,7 @@ const ROOT = resolve(__dirname, '..');
 const src = (p) => readFileSync(resolve(ROOT, p), 'utf8');
 
 describe('v8.30 #22① MODES_PAGE_SCRIPT：真源桥与状态语义', () => {
-  const s = src('ios-desktop/js/apps/settings-pages/modes.js');
+  const s = src('aosp-desktop/js/apps/settings-pages/modes.js');
   const i = s.indexOf('const MODES_PAGE_SCRIPT = `');
   expect(i).toBeGreaterThan(-1);
   const seg = s.slice(i); // 常量即新文件主体：自声明行切至文件尾（搬迁后无后续簇）
@@ -54,7 +54,7 @@ describe('v8.30 #22① MODES_PAGE_SCRIPT：真源桥与状态语义', () => {
 });
 
 describe('v8.30 #22② 页 27 content：modes_list_settings.xml 3 keys 1:1', () => {
-  const s = src('ios-desktop/js/apps/settings.js');
+  const s = src('aosp-desktop/js/apps/settings.js');
   const i = s.indexOf('v8.30 #22③：模式页');
   expect(i).toBeGreaterThan(-1);
   const seg = s.slice(i, s.indexOf('  ],\n};', i));
@@ -86,7 +86,7 @@ describe('v8.30 #22② 页 27 content：modes_list_settings.xml 3 keys 1:1', () 
 });
 
 describe('v8.30 #22③ two-pane 转正与注记', () => {
-  const tp = src('ios-desktop/js/apps/settings-two-pane.js');
+  const tp = src('aosp-desktop/js/apps/settings-two-pane.js');
 
   it('modes 项 idx STUB→27（页 27 转正）', () => {
     expect(tp).toContain("{ key: 'modes', icon: 'topModes', plate: 'pink', label: '模式', sub: '', idx: 27, kw: '场景 模式切换' }");
@@ -103,7 +103,7 @@ describe('v8.30 #22③ two-pane 转正与注记', () => {
 });
 
 describe('v8.30 #22④ 字符纪律', () => {
-  const s = src('ios-desktop/js/apps/settings-pages/modes.js');
+  const s = src('aosp-desktop/js/apps/settings-pages/modes.js');
 
   it('零 \\u 转义：modes 段全部字面 CJK（Character Safety 源文件纪律）', () => {
     const i = s.indexOf('const MODES_PAGE_SCRIPT = `');
@@ -113,7 +113,7 @@ describe('v8.30 #22④ 字符纪律', () => {
 });
 
 describe('v8.30 #22⑤（#284 批 2）G2 单源桥接：settings.js import 消费零双轨', () => {
-  const s = src('ios-desktop/js/apps/settings.js');
+  const s = src('aosp-desktop/js/apps/settings.js');
 
   it('settings.js 经 import 消费 settings-pages/modes.js 单一真源（消费面拼接零改动）', () => {
     expect(s).toContain("import { MODES_PAGE_SCRIPT } from './settings-pages/modes.js';");

@@ -1,5 +1,5 @@
 // ==================== chess.test.js — #132 国际象棋（v11.50） ====================
-// 纯逻辑核 ios-desktop/js/chess-core.js（IIFE 沙箱提取）：
+// 纯逻辑核 aosp-desktop/js/chess-core.js（IIFE 沙箱提取）：
 //   A. perft 金标（走法生成正确性唯一权威：初始 20/400/8902/197281 + Kiwipete 48/2039）
 //   B. 特殊规则（易位四门槛/过路兵/升变四选择）
 //   C. 终局判定（将死/逼和/三次重复/五十步/子力不足）+ SAN（含 # 后缀/升变/消歧）
@@ -13,7 +13,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => readFileSync(join(ROOT, p), 'utf8');
 
 // ---------- 沙箱提取（IIFE → window.__chessCore） ----------
-const CORE_SRC = read('ios-desktop/js/chess-core.js');
+const CORE_SRC = read('aosp-desktop/js/chess-core.js');
 const ctx = { window: {} };
 new Function('window', CORE_SRC)(ctx.window);
 const C = ctx.window.__chessCore;
@@ -203,10 +203,10 @@ describe('v11.50 #132 · D AI 与悔棋', () => {
 
 // ==================== E. 应用接线锚 ====================
 describe('v11.50 #132 · E 应用接线（准入六条对齐）', () => {
-  const appHtml = read('ios-desktop/apps/chess/index.html');
-  const shell = read('ios-desktop/js/apps/chess.js');
-  const icons = read('ios-desktop/js/app-icons.js');
-  const appsData = read('ios-desktop/js/apps-data.js');
+  const appHtml = read('aosp-desktop/apps/chess/index.html');
+  const shell = read('aosp-desktop/js/apps/chess.js');
+  const icons = read('aosp-desktop/js/app-icons.js');
+  const appsData = read('aosp-desktop/js/apps-data.js');
 
   it('壳注册三件套：chess.js 壳 + iframe 内容 + 图标 + apps-data 第 52 号', () => {
     expect(shell).toContain("id: 'chess'");

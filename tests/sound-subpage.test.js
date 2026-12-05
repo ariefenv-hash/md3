@@ -17,7 +17,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const R = (p) => readFileSync(resolve(__dirname, '..', p), 'utf-8');
 
 describe('v8.03 #23① — 一级菜单 sound 行（权威 label 不变）', () => {
-  const tp = R('ios-desktop/js/apps/settings-two-pane.js');
+  const tp = R('aosp-desktop/js/apps/settings-two-pane.js');
 
   it('sound 行 idx 4 + 权威 label「提示音和振动」（sound_settings title）', () => {
     expect(tp).toContain("key: 'sound', icon: 'topSound', plate: 'pink', label: '提示音和振动', sub: '音量、振动、勿扰', idx: 4");
@@ -25,7 +25,7 @@ describe('v8.03 #23① — 一级菜单 sound 行（权威 label 不变）', () 
 });
 
 describe('v8.03 #23① — 页 4 标题与 XML 权威条目链（order -185→100）', () => {
-  const s = R('ios-desktop/js/apps/settings.js');
+  const s = R('aosp-desktop/js/apps/settings.js');
 
   it('PreferenceScreen 标题 = sound_settings「提示音和振动」（脱离旧「声音与震动」历史实现）', () => {
     expect(s).toContain("title: '提示音和振动',");
@@ -36,7 +36,7 @@ describe('v8.03 #23① — 页 4 标题与 XML 权威条目链（order -185→10
   it('media_volume（-180）媒体音量滑条 + __settingsMedia 真实联动（接线簇体读 sound.js）', () => {
     expect(s).toContain('media_volume（order -180）：MediaVolumePreferenceController（config_show_media_volume=true）');
     expect(s).toContain('id="sndMediaSlider"');
-    expect(R('ios-desktop/js/apps/settings-pages/sound.js')).toContain('if (window.__settingsMedia) window.__settingsMedia.setVolume(p)');
+    expect(R('aosp-desktop/js/apps/settings-pages/sound.js')).toContain('if (window.__settingsMedia) window.__settingsMedia.setVolume(p)');
   });
 
   it('media_output（-175）动态标题「音频播放位置：」+ 摘要「此设备」', () => {
@@ -135,7 +135,7 @@ describe('v8.03 #23① — 页 4 标题与 XML 权威条目链（order -185→10
 });
 
 describe('v8.03 #23① — controller 门控隐藏注记（8 项全实证）', () => {
-  const s = R('ios-desktop/js/apps/settings.js');
+  const s = R('aosp-desktop/js/apps/settings.js');
 
   it('remote_media_group（-185）：mRoutingSessionInfos 空 → CONDITIONALLY_UNAVAILABLE 白名单外', () => {
     expect(s).toContain('remote_media_group（order -185）：RemoteVolumeGroupController');
@@ -181,8 +181,8 @@ describe('v8.03 #23① — controller 门控隐藏注记（8 项全实证）', (
 });
 
 describe('v8.03 — 单一真源 __settingsSoundStore 与真实接线（v11.50 #284 批 8：簇体断言切读 sound.js 真身，宿主面断言留 settings.js）', () => {
-  const s = R('ios-desktop/js/apps/settings.js');
-  const sd = R('ios-desktop/js/apps/settings-pages/sound.js');
+  const s = R('aosp-desktop/js/apps/settings.js');
+  const sd = R('aosp-desktop/js/apps/settings-pages/sound.js');
 
   it('SOUND_PAGE_SCRIPT 模块级常量（真身）+ 页 4 script 挂接（宿主拼接面）+ pageIdx===4 激活刷新（簇体）', () => {
     expect(sd).toContain('export const SOUND_PAGE_SCRIPT = `');
@@ -225,7 +225,7 @@ describe('v8.03 — 单一真源 __settingsSoundStore 与真实接线（v11.50 #
 });
 
 describe('v8.03 — 5 枚音量图标（icons-aosp 逐 path 实证转换）', () => {
-  const ic = R('ios-desktop/js/icons-aosp.js');
+  const ic = R('aosp-desktop/js/icons-aosp.js');
 
   it('volMedia/volCall/volRing/volNotif/volAlarm 五键注册（总键 42→47）', () => {
     expect(ic).toContain('volMedia: `<svg viewBox="0 0 24.0 24.0"');
@@ -245,7 +245,7 @@ describe('v8.03 — 5 枚音量图标（icons-aosp 逐 path 实证转换）', ()
   });
 
   it('页 4 五滑条行引用 volMedia/volCall/volRing/volNotif/volAlarm', () => {
-    const s = R('ios-desktop/js/apps/settings.js');
+    const s = R('aosp-desktop/js/apps/settings.js');
     expect(s).toContain('${AOSP_ICONS.volMedia || \'\'}');
     expect(s).toContain('${AOSP_ICONS.volCall || \'\'}');
     expect(s).toContain('${AOSP_ICONS.volRing || \'\'}');
@@ -256,8 +256,8 @@ describe('v8.03 — 5 枚音量图标（icons-aosp 逐 path 实证转换）', ()
 
 // #284 批 8（v11.50）G2 单源桥接：settings.js import 消费零双轨（批 6/7 同款四锚）
 describe('#284 批 8（v11.50）G2 单源桥接：settings.js import 消费零双轨', () => {
-  const host = R('ios-desktop/js/apps/settings.js');
-  const single = R('ios-desktop/js/apps/settings-pages/sound.js');
+  const host = R('aosp-desktop/js/apps/settings.js');
+  const single = R('aosp-desktop/js/apps/settings-pages/sound.js');
 
   it('import 面正锚：settings.js 单一 import 消费声明（settings-pages/sound.js）', () => {
     expect(host).toContain("import { SOUND_PAGE_SCRIPT } from './settings-pages/sound.js';");

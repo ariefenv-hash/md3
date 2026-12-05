@@ -15,11 +15,11 @@ import { fileURLToPath } from 'node:url';
 import {
   IMPORTANCE, IMPORTANCE_LABELS, DEFAULT_CHANNEL_ID, CHANNEL_STORAGE_KEY, CHANNEL_SCHEMA_VERSION,
   deliveryGate, createChannelStore, normalizeChannelState,
-} from '../ios-desktop/js/aosp/notification-channel.js';
+} from '../aosp-desktop/js/aosp/notification-channel.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const NC = readFileSync(join(ROOT, 'ios-desktop/js/aosp/notification-channel.js'), 'utf-8');
-const NOTI = readFileSync(join(ROOT, 'ios-desktop/js/notifications.js'), 'utf-8');
+const NC = readFileSync(join(ROOT, 'aosp-desktop/js/aosp/notification-channel.js'), 'utf-8');
+const NOTI = readFileSync(join(ROOT, 'aosp-desktop/js/notifications.js'), 'utf-8');
 
 function memStorage() {
   const m = new Map();
@@ -142,7 +142,7 @@ describe('v11.50 #207 存档归一化与持久化', () => {
     expect(s2.getNotificationChannel('msg', 'gone').importance).toBe(IMPORTANCE.HIGH);
   });
   it('存储键与版本常量（CHANNEL_STORAGE_KEY / SCHEMA_VERSION 1）', () => {
-    expect(CHANNEL_STORAGE_KEY).toBe('ios-desktop:notification-channels');
+    expect(CHANNEL_STORAGE_KEY).toBe('aosp-desktop:notification-channels');
     expect(CHANNEL_SCHEMA_VERSION).toBe(1);
   });
 });
@@ -259,7 +259,7 @@ describe('v11.50 #207 二期接线锚（弹层 + 长按 + M3 开关形态）', (
     expect(NOTI).toContain('open: (appId, appName) => openChannelEditor(appId, appName)');
   });
   it('css：.ch-editor-sw M3 开关形态（轨道 + ::before 滑块 + checked 位移，--md-* 令牌）', () => {
-    const CSS = readFileSync(join(ROOT, 'ios-desktop/css/pull-panels.css'), 'utf-8');
+    const CSS = readFileSync(join(ROOT, 'aosp-desktop/css/pull-panels.css'), 'utf-8');
     expect(CSS).toContain('.ch-editor-sw');
     expect(CSS).toMatch(/\.ch-editor-sw::before/);
     expect(CSS).toMatch(/\.ch-editor-sw:checked::before/);

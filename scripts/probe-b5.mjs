@@ -2,7 +2,7 @@ import { chromium } from 'playwright';
 const browser = await chromium.launch({ executablePath: '/home/z/.cache/ms-playwright/chromium-1200/chrome-linux64/chrome', args: ['--no-sandbox'] });
 const page = await (await browser.newContext({ viewport: { width: 412, height: 915 } })).newPage();
 page.on('pageerror', e => console.log('[pageerror]', e.message.slice(0,140)));
-await page.goto('http://127.0.0.1:8791/md3/ios-desktop/index.html?nolock=1&shadeMode=dual', { waitUntil: 'domcontentloaded' });
+await page.goto('http://127.0.0.1:8791/md3/aosp-desktop/index.html?nolock=1&shadeMode=dual', { waitUntil: 'domcontentloaded' });
 await page.waitForTimeout(2500);
 await page.evaluate(() => { const b = document.querySelector('.power-dialog-card button[data-act="once"]'); if (b) b.click(); });
 await page.waitForTimeout(400);

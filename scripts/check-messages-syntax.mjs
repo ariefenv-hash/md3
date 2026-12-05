@@ -4,7 +4,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const html = readFileSync(join(ROOT, 'ios-desktop/apps/messages/index.html'), 'utf8');
+const html = readFileSync(join(ROOT, 'aosp-desktop/apps/messages/index.html'), 'utf8');
 
 const blocks = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]);
 if (!blocks.length) { console.error('NO_INLINE_SCRIPT'); process.exit(1); }

@@ -17,7 +17,7 @@ import { tmpdir } from 'node:os';
 
 const ROOT = resolve(__dirname, '..');
 const src = (p) => readFileSync(resolve(ROOT, p), 'utf8');
-const VENDOR_DIR = 'ios-desktop/apps/_shared/vendor';
+const VENDOR_DIR = 'aosp-desktop/apps/_shared/vendor';
 const LEDGER = 'docs/vendor-ledger.md';
 
 function runGate(envExtra) {

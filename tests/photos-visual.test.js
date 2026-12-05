@@ -31,7 +31,7 @@ import { auditVisual } from '../scripts/audit-app-quality.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const photosHtml = readFileSync(
-  join(__dirname, '..', 'ios-desktop', 'apps', 'photos', 'index.html'),
+  join(__dirname, '..', 'aosp-desktop', 'apps', 'photos', 'index.html'),
   'utf-8'
 );
 

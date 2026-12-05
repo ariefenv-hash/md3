@@ -86,7 +86,7 @@ try {
   // e2e 惯例：外域断网
   await page.route(/^(?!http:\/\/127\.0\.0\.1|http:\/\/localhost)/, (route) => route.abort());
 
-  await page.goto(`http://127.0.0.1:${PORT}/ios-desktop/index.html`, { waitUntil: 'load', timeout: 30000 });
+  await page.goto(`http://127.0.0.1:${PORT}/aosp-desktop/index.html`, { waitUntil: 'load', timeout: 30000 });
   await sleep(2500);
 
   // S1 桌面就绪

@@ -10,7 +10,7 @@
 //   · 任意采样点无 NaN/Infinity，输出恒为合法 CSS inset(round) 形状
 
 import { describe, it, expect } from 'vitest';
-import { sliderClipPaths, M3_SLIDER_GAP, FILL_RADII, LINE_RADII } from '../ios-desktop/js/slider-geom.js';
+import { sliderClipPaths, M3_SLIDER_GAP, FILL_RADII, LINE_RADII } from '../aosp-desktop/js/slider-geom.js';
 
 const parseRightInset = (clip) => parseFloat(clip.match(/inset\(0 ([\d.]+)px 0 0 round/)[1]);
 const parseLeftInset = (clip) => parseFloat(clip.match(/inset\(0 0 0 ([\d.]+)px round/)[1]);

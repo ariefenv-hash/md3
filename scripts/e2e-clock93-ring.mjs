@@ -33,7 +33,7 @@ const server = http.createServer((req, res) => {
 });
 await new Promise((r) => server.listen(PORT, r));
 
-const BASE = `http://localhost:${PORT}/ios-desktop/index.html?nolock=1`;
+const BASE = `http://localhost:${PORT}/aosp-desktop/index.html?nolock=1`;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const log = (...a) => console.log(...a);
 let failures = 0;
@@ -143,7 +143,7 @@ const afterDismiss = await page.evaluate(() => {
   const w = fr.contentWindow, d = w.document;
   d.getElementById('g93RingDismiss').click();
   const a = w.__clock93.state.alarms.find((x) => x.id === 'e2e-due');
-  const ls = fr.contentWindow.localStorage.getItem('ios-desktop:clock93-v1') || '';
+  const ls = fr.contentWindow.localStorage.getItem('aosp-desktop:clock93-v1') || '';
   return { hidden: d.getElementById('g93RingLayer').hidden, enabled: a && a.enabled, lsOff: ls.includes('"enabled":false') };
 });
 check('单次闹钟 DISMISS 语义停用（enabled=false 落存档）', afterDismiss.hidden && afterDismiss.enabled === false && afterDismiss.lsOff, JSON.stringify(afterDismiss));

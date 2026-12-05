@@ -42,7 +42,7 @@
 
 ## 三、池面终局状态（v11.22 实读，不再逐轮盘点）
 
-- `ios-desktop/js/aosp/` **68 个模块**（首盘 9 → R95 55 → R103 58 → 现 68），范式已从「能跑通」进入流水线化。
+- `aosp-desktop/js/aosp/` **68 个模块**（首盘 9 → R95 55 → R103 58 → 现 68），范式已从「能跑通」进入流水线化。
 - **首盘第二节候选表**：`ShadeInterpolation.kt` → `shade-interpolation.js`（#144）✅；`FontInterpolator.kt` → `font-interpolator.js` + `font-variation-utils.js` ✅；`BackTransformation.kt` / `BackAnimationSpec.kt` → `back-animation.js` ✅；`TextInterpolator.kt` / `TextAnimator.kt` 与字体同域，留待评估。4 组**全部有落点**。
 - **首盘第三节「下一轮待探测」6 项原料已全部入库**（`docs/reference/frameworks-base/SystemUI/...`）：
 

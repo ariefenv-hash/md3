@@ -20,8 +20,8 @@ import { join } from 'node:path';
 const ROOT = join(__dirname, '..');
 const read = (p) => readFileSync(join(ROOT, p), 'utf-8');
 
-const DLG_SRC = read('ios-desktop/apps/_shared/dialog-a11y.js');
-const A11Y_SRC = read('ios-desktop/apps/_shared/a11y.js');
+const DLG_SRC = read('aosp-desktop/apps/_shared/dialog-a11y.js');
+const A11Y_SRC = read('aosp-desktop/apps/_shared/a11y.js');
 
 // #241 建议2 接线面（首批七应用 + 加餐一段 code-editor/clock-app + 加餐三段 books/calculator/contacts/notes + 加餐四段 translate，采用率只增不减）
 const DLG_APPS = ['game2048', 'dice', 'threes', 'stocks', 'camera', 'reminders', 'safari', 'code-editor', 'books', 'calculator', 'contacts', 'notes', 'translate', 'calendar', 'messages'];
@@ -167,57 +167,57 @@ describe('v241-dialog A：核心三件套（happy-dom 真跑）', () => {
 describe('v241-dialog B：接线锚（七应用只增不减）', () => {
   it('B1 七应用引入行全量在位（含 #241 标记注释防误删）', () => {
     for (const app of DLG_APPS) {
-      const html = read(`ios-desktop/apps/${app}/index.html`);
+      const html = read(`aosp-desktop/apps/${app}/index.html`);
       expect(html.includes(INCLUDE_SNIPPET), `${app} 缺 dialog-a11y.js 引入行`).toBe(true);
       expect(/dialog-a11y\.js"><\/script>\s*<!--\s*#241/.test(html), `${app} 引入行缺 #241 注释`).toBe(true);
     }
   });
 
   it('B2 game2048：showModal/closeModal 双端簿记', () => {
-    const s = read('ios-desktop/apps/game2048/index.html');
+    const s = read('aosp-desktop/apps/game2048/index.html');
     expect(s).toContain("window.__mdDialogA11y.open($('#modal'), { onClose: closeModal })");
     expect(s).toContain("function closeModal(){ $('#modal').classList.remove('active'); if (window.__mdDialogA11y) window.__mdDialogA11y.close($('#modal')); }");
   });
 
   it('B3 dice：toggleModal opening 判定双端簿记', () => {
-    const s = read('ios-desktop/apps/dice/index.html');
+    const s = read('aosp-desktop/apps/dice/index.html');
     expect(s).toContain("const opening = !el.classList.contains('active');");
     expect(s).toContain("if (opening) window.__mdDialogA11y.open(el, { onClose: () => window.toggleModal(id) });");
     expect(s).toContain('else window.__mdDialogA11y.close(el);');
   });
 
   it('B4 threes：toggleModal(sel, show) 双端簿记', () => {
-    const s = read('ios-desktop/apps/threes/index.html');
+    const s = read('aosp-desktop/apps/threes/index.html');
     expect(s).toContain("if (show) window.__mdDialogA11y.open(el, { onClose: () => toggleModal(sel, 0) });");
     expect(s).toContain('else window.__mdDialogA11y.close(el);');
   });
 
   it('B5 stocks：openStockDetail/closeStockDetail 双端簿记', () => {
-    const s = read('ios-desktop/apps/stocks/index.html');
+    const s = read('aosp-desktop/apps/stocks/index.html');
     expect(s).toContain('window.__mdDialogA11y.open(overlay, { onClose: closeStockDetail })');
     expect(s).toContain('if (window.__mdDialogA11y) window.__mdDialogA11y.close(overlay);');
   });
 
   it('B6 camera：openMediaModal + 两关闭点三处簿记', () => {
-    const s = read('ios-desktop/apps/camera/index.html');
+    const s = read('aosp-desktop/apps/camera/index.html');
     expect(s).toContain('window.__mdDialogA11y.open(mediaModal, { onClose:');
     expect(s.match(/window\.__mdDialogA11y\.close\(mediaModal\)/g)?.length).toBe(2);
   });
 
   it('B7 reminders：八处簿记（task/group 两弹层全开合路径）', () => {
-    const s = read('ios-desktop/apps/reminders/index.html');
+    const s = read('aosp-desktop/apps/reminders/index.html');
     expect(s.match(/window\.__mdDialogA11y\.open\(/g)?.length).toBe(3); // task-modal + group-modal(两路)
     expect(s.match(/window\.__mdDialogA11y\.close\(/g)?.length).toBe(7); // cancel-task/341/343/cancel-group/submit/两 backdrop
   });
 
   it('B8 safari：toggleMenu/menuAction/click-away 三处簿记', () => {
-    const s = read('ios-desktop/apps/safari/index.html');
+    const s = read('aosp-desktop/apps/safari/index.html');
     expect(s).toContain("const opening = !m.classList.contains('open');");
     expect(s.match(/window\.__mdDialogA11y\.close\(document\.getElementById\('menu'\)\)/g)?.length).toBe(2);
   });
 
   it('B9 code-editor：openModal/closeModal 双端簿记（app.mjs）', () => {
-    const s = read('ios-desktop/apps/code-editor/app.mjs');
+    const s = read('aosp-desktop/apps/code-editor/app.mjs');
     expect(s).toContain('window.__mdDialogA11y.open(modal, { onClose: closeModal })');
     expect(s).toContain("function closeModal() { modal.classList.remove('show'); if (window.__mdDialogA11y) window.__mdDialogA11y.close(modal); }");
   });
@@ -225,42 +225,42 @@ describe('v241-dialog B：接线锚（七应用只增不减）', () => {
 
 
   it('B11 books：readerModal 双端簿记（openReader/closeReader）', () => {
-    const s = read('ios-desktop/apps/books/index.html');
+    const s = read('aosp-desktop/apps/books/index.html');
     expect(s).toContain('window.__mdDialogA11y.open(elements.readerModal, { onClose: closeReader })');
     expect(s).toContain("elements.readerModal.classList.remove('active');\n      if (window.__mdDialogA11y) window.__mdDialogA11y.close(elements.readerModal);");
   });
 
   it('B12 calculator：right-drawer + settings-modal + level-modal 三面七点簿记', () => {
-    const s = read('ios-desktop/apps/calculator/index.html');
+    const s = read('aosp-desktop/apps/calculator/index.html');
     expect(s.match(/window\.__mdDialogA11y\.open\(/g)?.length).toBe(3);
     expect(s.match(/window\.__mdDialogA11y\.close\(/g)?.length).toBe(4); // drawer/settings/level-cancel/level-confirm
   });
 
   it('B13 contacts：openModal/closeModal 双端簿记', () => {
-    const s = read('ios-desktop/apps/contacts/index.html');
+    const s = read('aosp-desktop/apps/contacts/index.html');
     expect(s).toContain('window.__mdDialogA11y.open($modal, { onClose: closeModal })');
     expect(s).toContain("const closeModal = () => { $modal.classList.remove('open'); if (window.__mdDialogA11y) window.__mdDialogA11y.close($modal); };");
   });
 
   it('B14 notes：两开点同型 + closeModalFn 单收口（自带 Escape 链路保留，簿记幂等共存）', () => {
-    const s = read('ios-desktop/apps/notes/index.html');
+    const s = read('aosp-desktop/apps/notes/index.html');
     expect(s.match(/window\.__mdDialogA11y\.open\(modal, \{ onClose: closeModalFn \}\)/g)?.length).toBe(2);
     expect(s).toContain("function closeModalFn() { modal.classList.remove('open'); if (window.__mdDialogA11y) window.__mdDialogA11y.close(modal); }");
   });
 
   it('B15 translate：openMenu/closeMenu 双端簿记（menuScrim+bottomSheet 双 active，overflow 侧效保留；自有 Escape 1437 幂等共存）', () => {
-    const s = read('ios-desktop/apps/translate/index.html');
+    const s = read('aosp-desktop/apps/translate/index.html');
     expect(s).toContain('window.__mdDialogA11y.open(bottomSheet, { onClose: closeMenu })');
     expect(s).toContain("bottomSheet.classList.remove('active');\n  if (window.__mdDialogA11y) window.__mdDialogA11y.close(bottomSheet);");
   });
 
   it('B16 死弹层清账锚：ocr ocMask / midi mp-mask 零 JS 引用（无开合路径无可增强行为，接线面不含）', () => {
-    expect(read('ios-desktop/apps/ocr/index.html').match(/ocMask/g)?.length).toBe(1); // 仅 HTML 定义
-    expect(read('ios-desktop/apps/midi-player/index.html').match(/mpMask/g)?.length).toBe(1); // 仅 HTML 定义
+    expect(read('aosp-desktop/apps/ocr/index.html').match(/ocMask/g)?.length).toBe(1); // 仅 HTML 定义
+    expect(read('aosp-desktop/apps/midi-player/index.html').match(/mpMask/g)?.length).toBe(1); // 仅 HTML 定义
   });
 
   it('B17 calendar：eventDialog + dialog 两弹层四点簿记（长尾余量1批；自有 1071 Esc 链路幂等共存）', () => {
-    const s = read('ios-desktop/apps/calendar/index.html');
+    const s = read('aosp-desktop/apps/calendar/index.html');
     expect(s).toContain("window.__mdDialogA11y.open($('eventDialog'), { onClose: hideEventDialog })");
     expect(s).toContain("function hideEventDialog() { $('eventDialog').classList.remove('active'); if (window.__mdDialogA11y) window.__mdDialogA11y.close($('eventDialog')); }");
     expect(s).toContain('window.__mdDialogA11y.open(dom.dialog, { onClose: hideDialog })');
@@ -268,16 +268,16 @@ describe('v241-dialog B：接线锚（七应用只增不减）', () => {
   });
 
   it('B18 messages：roomModal 双端簿记（长尾余量1批；自有 763 Esc 全关链路幂等共存）', () => {
-    const s = read('ios-desktop/apps/messages/index.html');
+    const s = read('aosp-desktop/apps/messages/index.html');
     expect(s).toContain("window.__mdDialogA11y.open(document.getElementById('roomModal'), { onClose: closeRoomModal })");
     expect(s).toContain("window.__mdDialogA11y.close(document.getElementById('roomModal'))");
   });
 
   it('B19 壳层：dialog-a11y 引入行 + settings-pages/apps.js adrSheet 双端簿记（长尾余量1批，壳层动态 sheet 语义；#284 批 6 adrSheet 随 APPS 簇迁单源真身）', () => {
-    const shell = read('ios-desktop/index.html');
+    const shell = read('aosp-desktop/index.html');
     expect(shell).toContain('<script src="apps/_shared/dialog-a11y.js"></script>');
     expect(shell).toContain('settings.js adrSheet 等壳层动态弹层消费');
-    const ap = read('ios-desktop/js/apps/settings-pages/apps.js');
+    const ap = read('aosp-desktop/js/apps/settings-pages/apps.js');
     expect(ap).toContain('window.__mdDialogA11y.open(adrSheet, { onClose: close })');
     expect(ap).toContain('window.__mdDialogA11y.close(adrSheet)');
   });
@@ -322,7 +322,7 @@ describe('v241-dialog D：#242 登记一致性与注释防误删', () => {
 
   it('D2 引入行注释含「#241」+「弹层三件套」防误删', () => {
     for (const app of DLG_APPS) {
-      const html = read(`ios-desktop/apps/${app}/index.html`);
+      const html = read(`aosp-desktop/apps/${app}/index.html`);
       expect(html, app).toContain('#241 建议2：弹层三件套');
     }
   });

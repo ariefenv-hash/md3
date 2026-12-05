@@ -24,7 +24,7 @@ import {
   LOCATION_DIALOG, LOCATION_PRECISION, grantButtonsFor,
   OneTimeSessions, AUTO_REVOKE_DAYS, maybeAutoRevoke,
   PRIVACY_TYPES, privacyItemsFromSessions,
-} from '../ios-desktop/js/aosp/grant-permissions.js';
+} from '../aosp-desktop/js/aosp/grant-permissions.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const repoRoot = join(__dirname, '..');
@@ -205,7 +205,7 @@ describe('v9.36 · B. 纯逻辑层真跑', () => {
 // vitest 真跑会踩环（_initialApps undefined）—— 行为真跑走 e2e-v195-permission-grant.mjs
 // （真实浏览器无环问题），vitest 侧以 readFileSync+正则静态锚锁定接线契约。
 
-const permSrc = () => read('ios-desktop/js/permissions.js');
+const permSrc = () => read('aosp-desktop/js/permissions.js');
 
 describe('v9.36 · C. permissions.js 消费端接线（静态锚，行为真跑见 e2e-v195）', () => {
   it('C1 纯逻辑层 import + 组队列入口 + 会话态实例 + 回收挂点接线', () => {
@@ -285,7 +285,7 @@ describe('v9.36 · C. permissions.js 消费端接线（静态锚，行为真跑�
     expect(perm).toContain('notifyPrivacyItems(); // 会话态变化 → 状态栏隐私指示器即时对齐');
     expect(perm).toContain('notifyPrivacyItems(); // 任务移除回收 → 指示器熄灭');
     expect(perm).toContain('privacyItemsFromSessions,  // #195 一期加餐：PrivacyItem 同构（无头观测钩子）');
-    const sb = read('ios-desktop/js/status-bar.js');
+    const sb = read('aosp-desktop/js/status-bar.js');
     expect(sb).toContain("import { PRIVACY_TYPES } from './aosp/grant-permissions.js';");
     expect(sb).toContain('buildPrivacyChipHtml()');
     expect(sb).toContain("document.addEventListener('privacy-items-changed'");
@@ -301,10 +301,10 @@ describe('v9.36 · D. 版本真源', () => {
     expect(JSON.parse(read('package.json')).version).toBe('11.60.0');
   });
   it('D2 纯逻辑层文件在位 + permissions.js 接线锚', () => {
-    const gp = read('ios-desktop/js/aosp/grant-permissions.js');
+    const gp = read('aosp-desktop/js/aosp/grant-permissions.js');
     expect(gp).toContain('GrantPermissionsActivity.java L127-143');
     expect(gp).toContain('last_time_visible');
-    const perm = read('ios-desktop/js/permissions.js');
+    const perm = read('aosp-desktop/js/permissions.js');
     expect(perm).toContain("from './aosp/grant-permissions.js'");
     expect(perm).toContain('app-window-closed');
     expect(perm).toContain('oneTimeSessions.grant');

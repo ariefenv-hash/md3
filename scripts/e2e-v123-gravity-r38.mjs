@@ -3,7 +3,7 @@
 // ④清空 + 空白拖拽发射 ⑤暂停/恢复 ⑥K 零 pageerror 全程
 import { chromium } from 'playwright';
 const CHROME = '/home/z/.cache/ms-playwright/chromium-1200/chrome-linux64/chrome';
-const BASE = process.env.E2E_BASE || 'http://127.0.0.1:8080/ios-desktop/index.html?nolock=1';
+const BASE = process.env.E2E_BASE || 'http://127.0.0.1:8080/aosp-desktop/index.html?nolock=1';
 let pass = 0, fail = 0;
 const t = (name, cond, detail = '') => {
   if (cond) { pass++; console.log(`  ok  ${name}${detail ? ' | ' + detail : ''}`); }
@@ -22,8 +22,8 @@ await sleep(2500);
 
 // 打开重力沙盒
 await page.evaluate(async () => {
-  const { initialApps } = await import('/ios-desktop/js/apps-data.js');
-  const { openApp } = await import('/ios-desktop/js/app-window.js');
+  const { initialApps } = await import('/aosp-desktop/js/apps-data.js');
+  const { openApp } = await import('/aosp-desktop/js/app-window.js');
   const idx = initialApps.findIndex(a => a.id === 'gravity');
   openApp(idx);
 });

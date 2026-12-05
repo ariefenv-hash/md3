@@ -27,7 +27,7 @@
 | | **L1 根壳 splash** | **L2 应用开窗启动画面** |
 |---|---|---|
 | DOM | `#splash` / `.splash-hide`（`index.html:226`） | `.app-launch-screen` / `state.launchScreenReleased` |
-| 所在文档 | 根壳 `index.html` | `ios-desktop/index.html` 内（`app-window.js`） |
+| 所在文档 | 根壳 `index.html` | `aosp-desktop/index.html` 内（`app-window.js`） |
 | 出现时机 | 页面导航即显示 | 点击应用图标开窗 |
 | 释放机制 | `frame.addEventListener('load', hideSplash)` + `setTimeout(hideSplash, 3000)` 兜底 → 加 class → CSS `0.45s` 淡出 | #225 看门狗：`LAUNCH_SCREEN_RELEASE_MS=520` 独立释放 + 稳态强制写 `opacity=0` |
 | 关联议题 | **无既有议题**（本卡首次纳入辨析） | **#225**（v10.33 修复） |
@@ -53,7 +53,7 @@
 | 议题 | 交付帖留的口子 | 本轮实证 |
 |---|---|---|
 | **#225** | 「建议保留 open 待用户跨设备真机实测确认」 | 点应用图标后 `.app-window` = **390×844 全屏**、`class="app-window open"`、`launchOpacity=0`、内部文档 **115183 字符**；未复现 44×44 / 启动画面常驻遮挡 |
-| **#226** | 五条加载顺序韧性修复 | 直载 `ios-desktop/apps/clock-app/index.html`：`pageerror=[]`、`window.__clockCore` 就绪、5 个 tab + 「早起闹钟 / 工作日闹钟」正常渲染、`#clockCoreErrorMask` 未出现；未复现整图崩塌 |
+| **#226** | 五条加载顺序韧性修复 | 直载 `aosp-desktop/apps/clock-app/index.html`：`pageerror=[]`、`window.__clockCore` 就绪、5 个 tab + 「早起闹钟 / 工作日闹钟」正常渲染、`#clockCoreErrorMask` 未出现；未复现整图崩塌 |
 | **#228** | 三合一制度改造（认领帖在案，无交付帖） | 本轮未做 41 应用评分卡复跑，如实登记未覆盖 |
 | **#231** | 「议题可关待用户验收」 | 本轮未做壁纸相位跳变复现（需视频壁纸素材 + 长时间线），如实登记未覆盖 |
 

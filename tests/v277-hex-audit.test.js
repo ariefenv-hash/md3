@@ -5,7 +5,7 @@
 // 本文件四闸：
 //   A1 单真源闸：生成器 --check 对盘上件逐字节比对（生成件随树纪律）；
 //   B1 守恒：Σfiles.count = total；top20 ⊆ files 且降序；
-//   B2 口径：scope 全部命中 ios-desktop/js/ 前缀且零 aosp/ 命中（卡面豁免域）；私有字段误计=0；
+//   B2 口径：scope 全部命中 aosp-desktop/js/ 前缀且零 aosp/ 命中（卡面豁免域）；私有字段误计=0；
 //   C1 登记闸：top1 文件+计数在录（现值 settings.js——#284 巨石车道内，只清点不施工；
 //      新 top1 出现即说明热点结构迁移，需在 md 报告 §三 登记）。
 //   D1 生成器纪律：源码无时间戳/随机面（零依赖可重现，vendor-gate D 组字符纪律同律）。
@@ -43,11 +43,11 @@ describe('v277 · A/B 组：单真源与守恒', () => {
     for (const t of doc.top20) expect(fileSet.has(t.file), `top20 项在 files 内：${t.file}`).toBe(true);
   });
 
-  it('B2 口径：scope 全为 ios-desktop/js/ 且零 aosp/ 命中；私有字段误计 = 0', () => {
+  it('B2 口径：scope 全为 aosp-desktop/js/ 且零 aosp/ 命中；私有字段误计 = 0', () => {
     const doc = JSON.parse(readFileSync(JSON_PATH, 'utf-8'));
     expect(doc.fileCount).toBe(doc.files.length);
     for (const f of doc.files) {
-      expect(f.file.startsWith('ios-desktop/js/'), `${f.file} 在 js 树内`).toBe(true);
+      expect(f.file.startsWith('aosp-desktop/js/'), `${f.file} 在 js 树内`).toBe(true);
       expect(f.file.includes('/aosp/'), `非 aosp 域：${f.file}`).toBe(false);
       expect(Number.isInteger(f.count) && f.count > 0).toBe(true);
     }
@@ -59,7 +59,7 @@ describe('v277 · A/B 组：单真源与守恒', () => {
 describe('v277 · C/D 组：登记与生成器纪律', () => {
   it('C1 top1 热点在录（现值 settings.js —— #284 巨石车道内只清点不施工）', () => {
     const doc = JSON.parse(readFileSync(JSON_PATH, 'utf-8'));
-    expect(doc.top20[0].file).toBe('ios-desktop/js/apps/settings.js');
+    expect(doc.top20[0].file).toBe('aosp-desktop/js/apps/settings.js');
     expect(doc.top20[0].count).toBeGreaterThan(100);
   });
 

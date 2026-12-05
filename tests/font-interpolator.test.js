@@ -36,7 +36,7 @@ import {
   FontInterpolator, FontCacheImpl, makeFontRecord, axesToCssString, parseFontVariationSettings,
   mathLerp, TAG_WGHT, TAG_ITAL, FONT_WEIGHT_DEFAULT_VALUE,
   FONT_ITALIC_ANIMATION_STEP, FONT_ITALIC_MAX, FONT_ITALIC_MIN, FONT_ITALIC_DEFAULT_VALUE,
-} from '../ios-desktop/js/aosp/font-interpolator.js';
+} from '../aosp-desktop/js/aosp/font-interpolator.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(__dirname, '..');
@@ -229,7 +229,7 @@ describe('v9.36 · C. 两级缓存真跑（帧量化 / LRU 淘汰 / VarFontKey �
 });
 
 describe('v9.36 · D. 消费端接线锚（lock-screen.js fold 跟手插值）', () => {
-  const lock = () => src('ios-desktop/js/lock-screen.js');
+  const lock = () => src('aosp-desktop/js/lock-screen.js');
 
   test('D1 import 行 + fold 轴动态构造锚（v11.60 #330：基线按五轴 store 动态构造，终点 wght 100=Roboto Flex 轴域下界裁决保留）', () => {
     const t = lock();

@@ -10,16 +10,16 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join, dirname } from 'node:path';
-import { resolveMediaHost, applyMediaHostPolicy } from '../ios-desktop/js/media-host.js';
+import { resolveMediaHost, applyMediaHostPolicy } from '../aosp-desktop/js/media-host.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const SRC_HOST = readFileSync(join(root, 'ios-desktop/js/media-host.js'), 'utf8');
-const SRC_MAIN = readFileSync(join(root, 'ios-desktop/js/main.js'), 'utf8');
-const SRC_CSS = readFileSync(join(root, 'ios-desktop/css/pull-panels.css'), 'utf8');
-const SRC_GESTURE = readFileSync(join(root, 'ios-desktop/js/pull-down-gesture.js'), 'utf8');
-const SRC_QS = readFileSync(join(root, 'ios-desktop/js/quick-settings.js'), 'utf8');
-const SRC_NOTIF = readFileSync(join(root, 'ios-desktop/js/notifications.js'), 'utf8');
-const SRC_HTML = readFileSync(join(root, 'ios-desktop/index.html'), 'utf8');
+const SRC_HOST = readFileSync(join(root, 'aosp-desktop/js/media-host.js'), 'utf8');
+const SRC_MAIN = readFileSync(join(root, 'aosp-desktop/js/main.js'), 'utf8');
+const SRC_CSS = readFileSync(join(root, 'aosp-desktop/css/pull-panels.css'), 'utf8');
+const SRC_GESTURE = readFileSync(join(root, 'aosp-desktop/js/pull-down-gesture.js'), 'utf8');
+const SRC_QS = readFileSync(join(root, 'aosp-desktop/js/quick-settings.js'), 'utf8');
+const SRC_NOTIF = readFileSync(join(root, 'aosp-desktop/js/notifications.js'), 'utf8');
+const SRC_HTML = readFileSync(join(root, 'aosp-desktop/index.html'), 'utf8');
 
 describe('v8.15 resolveMediaHost 宿主裁决纯函数（行为级）', () => {
   it('dual 分家 → 单源 QS（AOSP 17 OverlayShade：通知浮动面板无媒体槽）', () => {

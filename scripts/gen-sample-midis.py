@@ -3,7 +3,7 @@
 # 公有领域曲目程序化编码（零外网依赖，离线沙箱无法下载外部 MIDI 文件）：
 #   1. ode-to-joy.mid   —— 贝多芬《欢乐颂》（1824，Op.125 主旋律 + 和弦伴奏，公有领域）
 #   2. twinkle.mid      —— 《小星星》（法国民谣 Ah! vous dirai-je, maman，1761，公有领域）
-# 输出：ios-desktop/apps/midi-player/assets/*.mid（format 0 / 单轨 / 480 TPQ / 钢琴音色）
+# 输出：aosp-desktop/apps/midi-player/assets/*.mid（format 0 / 单轨 / 480 TPQ / 钢琴音色）
 # 同时落 docs 校验：输出每文件的字节数/音符数供 vitest 锚定。
 
 import struct, os
@@ -141,7 +141,7 @@ def count_notes(data):
     return n
 
 if __name__ == '__main__':
-    outdir = os.path.join(os.path.dirname(__file__), '..', 'ios-desktop', 'apps', 'midi-player', 'assets')
+    outdir = os.path.join(os.path.dirname(__file__), '..', 'aosp-desktop', 'apps', 'midi-player', 'assets')
     os.makedirs(outdir, exist_ok=True)
     for name, fn in [('ode-to-joy.mid', make_ode), ('twinkle.mid', make_twinkle)]:
         data = fn()

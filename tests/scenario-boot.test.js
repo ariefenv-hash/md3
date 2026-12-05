@@ -78,7 +78,7 @@ describe('场景：全应用引导', () => {
     expect(document.getElementById('recentCardsDeck')).toBeTruthy();
     expect(document.getElementById('recentClearAllBtn')).toBeTruthy();
 
-    const recent = await import('../ios-desktop/js/recent-apps.js');
+    const recent = await import('../aosp-desktop/js/recent-apps.js');
     expect(recent.getRecentAppsList().length).toBe(7);
   });
 

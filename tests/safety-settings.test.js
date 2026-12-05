@@ -31,7 +31,7 @@ const ROOT = resolve(__dirname, '..');
 const src = (p) => readFileSync(resolve(ROOT, p), 'utf8');
 
 describe('v8.31 #22⑤ SAFETY_PAGE_SCRIPT：守卫与确定性扫描语义（抽取源随 #284 批 5 迁至 settings-pages/safety.js）', () => {
-  const s = src('ios-desktop/js/apps/settings-pages/safety.js');
+  const s = src('aosp-desktop/js/apps/settings-pages/safety.js');
   const i = s.indexOf('export const SAFETY_PAGE_SCRIPT = `');
   expect(i).toBeGreaterThan(-1);
   const seg = s.slice(i); // 单源真身文件：const 起至文末即模板串全体（批 4 accounts G3 随迁同款）
@@ -58,7 +58,7 @@ describe('v8.31 #22⑤ SAFETY_PAGE_SCRIPT：守卫与确定性扫描语义（抽
 });
 
 describe('v8.31 #22⑤ 页 28 content：security_dashboard_settings.xml 四分区合流 1:1', () => {
-  const s = src('ios-desktop/js/apps/settings.js');
+  const s = src('aosp-desktop/js/apps/settings.js');
   const i = s.indexOf('v8.31 #22⑤⑥：安全和隐私页');
   expect(i).toBeGreaterThan(-1);
   const seg = s.slice(i, s.indexOf('  ],\n};', i));
@@ -115,7 +115,7 @@ describe('v8.31 #22⑤ 页 28 content：security_dashboard_settings.xml 四分�
 });
 
 describe('v8.31 #22⑥ two-pane 转正与形态门控', () => {
-  const tp = src('ios-desktop/js/apps/settings-two-pane.js');
+  const tp = src('aosp-desktop/js/apps/settings-two-pane.js');
 
   it('safety 项 idx STUB→28（页 28 转正）+ kw 修正为安全语义', () => {
     expect(tp).toContain("{ key: 'safety', icon: 'topSafety', plate: 'red', label: '安全和隐私', sub: '应用安全性、设备锁定、权限', idx: 28, kw: '安全 隐私 应用安全 设备锁定 权限 扫描' }");
@@ -141,7 +141,7 @@ describe('v8.31 #22⑥ two-pane 转正与形态门控', () => {
 });
 
 describe('v8.31 #22⑤ 字符纪律（抽取源随 #284 批 5 迁至 settings-pages/safety.js）', () => {
-  const s = src('ios-desktop/js/apps/settings-pages/safety.js');
+  const s = src('aosp-desktop/js/apps/settings-pages/safety.js');
 
   it('零 \\u 转义：safety 段全部字面 CJK（Character Safety 源文件纪律）', () => {
     const i = s.indexOf('export const SAFETY_PAGE_SCRIPT = `');
@@ -151,8 +151,8 @@ describe('v8.31 #22⑤ 字符纪律（抽取源随 #284 批 5 迁至 settings-pa
 });
 
 describe('#284 批 5（R154 窗 · v11.13）G2 单源桥接：settings.js import 消费零双轨', () => {
-  const host = src('ios-desktop/js/apps/settings.js');
-  const single = src('ios-desktop/js/apps/settings-pages/safety.js');
+  const host = src('aosp-desktop/js/apps/settings.js');
+  const single = src('aosp-desktop/js/apps/settings-pages/safety.js');
 
   it('import 面正锚：settings.js 单一 import 消费声明（settings-pages/safety.js）', () => {
     expect(host).toContain("import { SAFETY_PAGE_SCRIPT } from './settings-pages/safety.js';");

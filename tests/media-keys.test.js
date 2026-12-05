@@ -26,10 +26,10 @@ import {
   KEYCODE_MEDIA_REWIND, KEYCODE_MEDIA_FAST_FORWARD, KEYCODE_MEDIA_PLAY_PAUSE,
   WEB_MEDIA_KEYS, keyToMediaAction,
   getPriorityList, resolveMediaButtonSession, streamsToSessions, routeMediaAction,
-} from '../ios-desktop/js/aosp/media-keys.js';
-import { mediaService } from '../ios-desktop/js/media-service.js';
+} from '../aosp-desktop/js/aosp/media-keys.js';
+import { mediaService } from '../aosp-desktop/js/media-service.js';
 
-const R = (p) => join(dirname(fileURLToPath(import.meta.url)), '..', 'ios-desktop', p);
+const R = (p) => join(dirname(fileURLToPath(import.meta.url)), '..', 'aosp-desktop', p);
 const MK = readFileSync(R('js/aosp/media-keys.js'), 'utf8');
 const MS = readFileSync(R('js/media-service.js'), 'utf8');
 const VD = readFileSync(R('js/volume-dialog.js'), 'utf8');

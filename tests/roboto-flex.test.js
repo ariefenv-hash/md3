@@ -23,7 +23,7 @@ const src = (p) => readFileSync(path.join(ROOT, p), 'utf8');
 
 describe('v9.26 · A. vendor 文件在册（#190 第六节要求）', () => {
   test('A1 woff2 存在 + 195,288 字节（#190 实测值逐字）+ wOF2 魔数', () => {
-    const p = path.join(ROOT, 'ios-desktop/assets/fonts/roboto-flex-latin.woff2');
+    const p = path.join(ROOT, 'aosp-desktop/assets/fonts/roboto-flex-latin.woff2');
     expect(statSync(p).size).toBe(195288);
     const head = readFileSync(p).subarray(0, 4).toString('latin1');
     expect(head).toBe('wOF2');
@@ -31,7 +31,7 @@ describe('v9.26 · A. vendor 文件在册（#190 第六节要求）', () => {
 });
 
 describe('v9.26 · B. css 注册形态（范围声明 + 子集留痕）', () => {
-  const css = () => src('ios-desktop/assets/fonts/roboto-flex.css');
+  const css = () => src('aosp-desktop/assets/fonts/roboto-flex.css');
   test('B1 @font-face 家族与可变范围三件套', () => {
     const t = css();
     expect(t).toContain("font-family: 'RobotoFlex'");
@@ -52,31 +52,31 @@ describe('v9.26 · B. css 注册形态（范围声明 + 子集留痕）', () => 
 
 describe('v9.26 · C. 零外链（v9.05 约束）', () => {
   test('C1 css 内零 http(s) 引用（src 相对路径）', () => {
-    const t = src('ios-desktop/assets/fonts/roboto-flex.css');
+    const t = src('aosp-desktop/assets/fonts/roboto-flex.css');
     expect(t).not.toMatch(/https?:\/\//);
   });
 });
 
 describe('v9.26 · D. 加载链路（运行时注入 + 预热）', () => {
   test('D1 lock-screen.js 注入与预热在册，index.html 不静态引用（防 Vite 双份）', () => {
-    const ls = src('ios-desktop/js/lock-screen.js');
+    const ls = src('aosp-desktop/js/lock-screen.js');
     expect(ls).toContain("'assets/fonts/roboto-flex.css'");
     expect(ls).toContain("document.fonts.load('300 88px \"RobotoFlex\"'");
     expect(ls).toContain('robotoFlexInjected');
-    const idx = src('ios-desktop/index.html');
+    const idx = src('aosp-desktop/index.html');
     expect(idx).not.toContain('roboto-flex');
   });
   test('D2 lock-screen.js 字体失败兜底注释（不阻塞锁屏）', () => {
-    const ls = src('ios-desktop/js/lock-screen.js');
+    const ls = src('aosp-desktop/js/lock-screen.js');
     expect(ls).toContain('绝不阻塞锁屏');
   });
 });
 
 describe('v9.26 · E. vite 拷贝链（assets 目录整复制）', () => {
-  test('E1 vite.config.js assets 目录复制在册（ios-desktop/assets → dist）', () => {
+  test('E1 vite.config.js assets 目录复制在册（aosp-desktop/assets → dist）', () => {
     const t = src('vite.config.js');
-    expect(t).toContain("path.join(rootDir, 'ios-desktop', 'assets')");
-    expect(t).toContain("path.join(distDir, 'ios-desktop', 'assets')");
+    expect(t).toContain("path.join(rootDir, 'aosp-desktop', 'assets')");
+    expect(t).toContain("path.join(distDir, 'aosp-desktop', 'assets')");
   });
 });
 

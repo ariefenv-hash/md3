@@ -56,7 +56,7 @@ describe('v230 B · 9 项评分制（A~I）', () => {
   });
   it('v11.50 三 P0 应用过 I（状态层破零红利）+ music 形状+字体通道过 I', () => {
     for (const id of ['terminal', 'driving', 'code-editor', 'music']) {
-      const dir = join(ROOT, 'ios-desktop/apps', id);
+      const dir = join(ROOT, 'aosp-desktop/apps', id);
       const text = readFileSync(dir + '/index.html', 'utf-8');
       expect(checkI(text).pass, id).toBe(true);
       expect(BASELINE[id]?.I, id + ' baseline I').toBe(true);

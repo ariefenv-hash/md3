@@ -16,8 +16,8 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => readFileSync(path.join(root, p), 'utf-8');
 
 describe('v7.74 · A 设置更新图标（issue #9 矢量图修复）', () => {
-  const iconsJs = read('ios-desktop/js/icons.js');
-  const settingsJs = read('ios-desktop/js/apps/settings.js');
+  const iconsJs = read('aosp-desktop/js/icons.js');
+  const settingsJs = read('aosp-desktop/js/apps/settings.js');
 
   it('新增 system_update 语义图标（托盘+上箭头，Material 官方路径）', () => {
     expect(iconsJs).toContain('system_update:');
@@ -45,7 +45,7 @@ describe('v7.74 · A 设置更新图标（issue #9 矢量图修复）', () => {
 });
 
 describe('v7.74 · B QS 磁贴图标动效（v7.79 演进：轴向 squash → 圆↔方圆角 morph）', () => {
-  const css = read('ios-desktop/css/pull-panels.css');
+  const css = read('aosp-desktop/css/pull-panels.css');
 
   it('v7.82 源码重做：旧轴向/blob morph 关键帧全退役（两态 = spring 体系）', () => {
     expect(css).not.toContain('@keyframes qs-icon-squish-on {');
@@ -71,7 +71,7 @@ describe('v7.74 · B QS 磁贴图标动效（v7.79 演进：轴向 squash → �
 });
 
 describe('v7.74 · C 天气定位即时性修复', () => {
-  const weatherHtml = read('ios-desktop/apps/weather/index.html');
+  const weatherHtml = read('aosp-desktop/apps/weather/index.html');
 
   it('GPS 超时 3s→8s 并带 maximumAge（冷启动首修不再半途而废；v11.50 #217 分型对象语义重锚）', () => {
     // v11.50 #217：reject 由 Error 改为 { code, msg } 分型对象（PERMISSION_DENIED(1) 与
@@ -101,7 +101,7 @@ describe('v7.74 · C 天气定位即时性修复', () => {
 
 describe('v7.74 · D M3E LoadingIndicator 对齐官方常数', () => {
   it('宿主引擎：650ms MorphInterval + 4666ms 全局旋转 + spring(0.6,200)', async () => {
-    const m3e = await import('../ios-desktop/js/m3e.js');
+    const m3e = await import('../aosp-desktop/js/m3e.js');
     expect(m3e.M3E_LOADER_SEGMENT_MS).toBe(650);
     expect(m3e.M3E_GLOBAL_ROTATION_MS).toBe(4666);
     expect(m3e.M3E_LOADER_SHAPES).toHaveLength(7);
@@ -114,7 +114,7 @@ describe('v7.74 · D M3E LoadingIndicator 对齐官方常数', () => {
   });
 
   it('官方旋转公式逐字落地（prog×90° + 段序累计 90° + 全局线性）', () => {
-    const m3eJs = read('ios-desktop/js/m3e.js');
+    const m3eJs = read('aosp-desktop/js/m3e.js');
     expect(m3eJs).toContain('const rotDeg = mt * 90');
     expect(m3eJs).toContain("(dt / M3E_GLOBAL_ROTATION_MS * 360) % 360");
     // 同步首帧 + rAF 看门狗（参考件 2.html 特性）
@@ -123,7 +123,7 @@ describe('v7.74 · D M3E LoadingIndicator 对齐官方常数', () => {
   });
 
   it('iframe 内嵌引擎与宿主保持几何管线同构（v7.75 忠实源文件版：常数/顶点表/看门狗同步演进）', () => {
-    const mini = read('ios-desktop/apps/translate/m3e-mini.js');
+    const mini = read('aosp-desktop/apps/translate/m3e-mini.js');
     // 官方常数（源文件逐字命名）
     expect(mini).toContain('var MorphIntervalMillis = 650;');
     expect(mini).toContain('var GlobalRotationDurationMillis = 4666;');
@@ -137,9 +137,9 @@ describe('v7.74 · D M3E LoadingIndicator 对齐官方常数', () => {
 });
 
 describe('v7.74 · E 充电涟漪（SystemUI 1:1 移植集成）', () => {
-  const ripple = read('ios-desktop/js/charging-ripple.js');
-  const battery = read('ios-desktop/js/battery-service.js');
-  const mainJs = read('ios-desktop/js/main.js');
+  const ripple = read('aosp-desktop/js/charging-ripple.js');
+  const battery = read('aosp-desktop/js/battery-service.js');
+  const mainJs = read('aosp-desktop/js/main.js');
 
   it('官方常数落地：1750ms / alpha 115/255 / STANDARD(0.2,0,0,1) / 涟漪起点随横竖屏解析（v7.80 升级）', () => {
     expect(ripple).toContain('const DURATION = 1750;');
@@ -179,15 +179,15 @@ describe('v7.74 · E 充电涟漪（SystemUI 1:1 移植集成）', () => {
 });
 
 describe('v7.74 · F 信息应用 MQTT 联机房间', () => {
-  const appHtml = read('ios-desktop/apps/messages/index.html');
+  const appHtml = read('aosp-desktop/apps/messages/index.html');
 
   it('vendor 库本地化（零 CDN）+ m3e-mini 加载组件就位（v11.50 #184：mqtt 同步标签退役改懒加载接线）', () => {
     expect(appHtml).not.toContain('<script src="mqtt.min.js"></script>');
     expect(appHtml).toContain("s.src = 'mqtt.min.js';"); // 懒加载动态注入（js/lazy-script-gate.js 状态机）
     expect(appHtml).toContain('<script src="m3e-mini.js"></script>');
-    const mqtt = read('ios-desktop/apps/messages/mqtt.min.js');
+    const mqtt = read('aosp-desktop/apps/messages/mqtt.min.js');
     expect(mqtt.length).toBeGreaterThan(200000); // mqtt 5.x 完整浏览器包
-    expect(read('ios-desktop/apps/messages/m3e-mini.js')).toContain('__m3eMini');
+    expect(read('aosp-desktop/apps/messages/m3e-mini.js')).toContain('__m3eMini');
   });
 
   it('房间码 = SHA-256 派生 12 位十六进制（口令不落盘）', () => {
@@ -224,7 +224,7 @@ describe('v7.74 · F 信息应用 MQTT 联机房间', () => {
 });
 
 describe('v7.74 · G 小窗验收遗留修复（issue #8 收尾）', () => {
-  const mini = read('ios-desktop/js/mini-window.js');
+  const mini = read('aosp-desktop/js/mini-window.js');
 
   it('接管等待期关闭：撤销 pendingTakeovers + 解除 __miniHosted 托管', () => {
     expect(mini).toContain('if (pendingTakeovers.has(m.appId)) {');
@@ -249,7 +249,7 @@ describe('v7.74 · 版本与构建锚点', () => {
   });
 
   it('main.js 引入 charging-ripple 且 m3e.js 依旧在依赖链', () => {
-    const mainJs = read('ios-desktop/js/main.js');
+    const mainJs = read('aosp-desktop/js/main.js');
     expect(mainJs).toContain('./m3e.js');
     expect(mainJs).toContain('./charging-ripple.js');
   });

@@ -15,7 +15,7 @@ const R = (p) => readFileSync(resolve(__dirname, '..', p), 'utf-8');
 
 describe('v7.56 — magnifyScale 1:1 曲线', () => {
   it('默认参数 = BuildUI/Apple 双源一致（maxScale 2.25、range 2.75×）', async () => {
-    const { magnifyScale, MAGNIFY_RANGE_K, MAGNIFY_MAX_SCALE } = await import('../ios-desktop/js/dock.js');
+    const { magnifyScale, MAGNIFY_RANGE_K, MAGNIFY_MAX_SCALE } = await import('../aosp-desktop/js/dock.js');
     expect(MAGNIFY_RANGE_K).toBe(2.75);   // BuildUI DISTANCE=110 / 图标 40px
     expect(MAGNIFY_MAX_SCALE).toBe(2.25); // BuildUI SCALE / macOS 默认档观感
     const size = 54;
@@ -27,7 +27,7 @@ describe('v7.56 — magnifyScale 1:1 曲线', () => {
   });
 
   it('邻位图标仍显著放大（macOS 观感：一档距 ≈ 1.76×，两档距 ≈ 1.06×）', async () => {
-    const { magnifyScale } = await import('../ios-desktop/js/dock.js');
+    const { magnifyScale } = await import('../aosp-desktop/js/dock.js');
     const size = 54, pitch = 64; // 54 图标 + 10 间距
     const n1 = magnifyScale(pitch, size);
     expect(n1).toBeGreaterThan(1.6);   // 紧邻图标一眼可见放大（旧版只有 1.36 → 不明显根因）
@@ -39,7 +39,7 @@ describe('v7.56 — magnifyScale 1:1 曲线', () => {
   });
 
   it('单调递减且边界无断崖（余弦路径平滑，无线性递进抖动）', async () => {
-    const { magnifyScale } = await import('../ios-desktop/js/dock.js');
+    const { magnifyScale } = await import('../aosp-desktop/js/dock.js');
     const size = 54, range = 2.75 * size;
     let prev = 3;
     for (let d = 0; d <= range + 1e-6; d += 3) {
@@ -55,7 +55,7 @@ describe('v7.56 — magnifyScale 1:1 曲线', () => {
   });
 
   it('可配参数：maxScale 覆盖生效；maxScale ≤ 1 时恒为 1', async () => {
-    const { magnifyScale } = await import('../ios-desktop/js/dock.js');
+    const { magnifyScale } = await import('../aosp-desktop/js/dock.js');
     const size = 54;
     expect(magnifyScale(0, size, { maxScale: 2.8 })).toBeCloseTo(2.8, 5);
     expect(magnifyScale(0, size, { maxScale: 1.4 })).toBeCloseTo(1.4, 5);
@@ -71,7 +71,7 @@ describe('v7.56 — magnifyScale 1:1 曲线', () => {
 
 describe('v7.56 — spreadLayout 水平回流', () => {
   it('全部静止（scales 全 1）→ 零位移、span = 静止总宽、delta = 0', async () => {
-    const { spreadLayout } = await import('../ios-desktop/js/dock.js');
+    const { spreadLayout } = await import('../aosp-desktop/js/dock.js');
     const r = spreadLayout([1, 1, 1, 1], 54, [10, 10, 10]);
     expect(r.dx).toEqual([0, 0, 0, 0]);
     expect(r.span).toBe(4 * 54 + 30);
@@ -80,7 +80,7 @@ describe('v7.56 — spreadLayout 水平回流', () => {
   });
 
   it('悬停图标锚定（dx=0），左侧负位移右侧正位移，端点悬停全部让位', async () => {
-    const { spreadLayout } = await import('../ios-desktop/js/dock.js');
+    const { spreadLayout } = await import('../aosp-desktop/js/dock.js');
     const w = 54, gaps = [10, 10, 10];
     // 悬停第 2 个（index 1）
     const r1 = spreadLayout([1.8, 2.25, 1.8, 1], w, gaps);
@@ -97,7 +97,7 @@ describe('v7.56 — spreadLayout 水平回流', () => {
   });
 
   it('相邻中心间距 = (wᵢ+wⱼ)/2 + gap（放大宽度精确让位）；守恒：span−静止 = Σextra', async () => {
-    const { spreadLayout } = await import('../ios-desktop/js/dock.js');
+    const { spreadLayout } = await import('../aosp-desktop/js/dock.js');
     const w = 54, gaps = [10, 10, 10];
     const scales = [1.8, 2.25, 1.8, 1.06];
     const r = spreadLayout(scales, w, gaps);
@@ -113,7 +113,7 @@ describe('v7.56 — spreadLayout 水平回流', () => {
   });
 
   it('分隔线场景：非均匀 gaps 被尊重（近槽前间距 33px）', async () => {
-    const { spreadLayout } = await import('../ios-desktop/js/dock.js');
+    const { spreadLayout } = await import('../aosp-desktop/js/dock.js');
     const w = 54, gaps = [10, 33, 10];
     const r = spreadLayout([1, 2.25, 1.8, 1], w, gaps);
     expect(r.hovered).toBe(1);
@@ -131,15 +131,15 @@ describe('v7.56 — dockMagnify 偏好', () => {
   let mod;
   beforeEach(async () => {
     vi.resetModules();
-    localStorage.removeItem('ios-desktop:desktop-prefs');
-    mod = await import('../ios-desktop/js/desktop-prefs.js');
+    localStorage.removeItem('aosp-desktop:desktop-prefs');
+    mod = await import('../aosp-desktop/js/desktop-prefs.js');
   });
 
   it('默认 2.25；合法值写入并持久化；越界钳到 1.4–2.8', () => {
     expect(mod.getDesktopPrefs().dockMagnify).toBe(2.25);
     expect(mod.setDesktopPref('dockMagnify', 2.6)).toBe(true);
     expect(mod.getDesktopPrefs().dockMagnify).toBe(2.6);
-    expect(JSON.parse(localStorage.getItem('ios-desktop:desktop-prefs')).dockMagnify).toBe(2.6);
+    expect(JSON.parse(localStorage.getItem('aosp-desktop:desktop-prefs')).dockMagnify).toBe(2.6);
     mod.setDesktopPref('dockMagnify', 5);
     expect(mod.getDesktopPrefs().dockMagnify).toBe(2.8);
     mod.setDesktopPref('dockMagnify', -1);
@@ -150,8 +150,8 @@ describe('v7.56 — dockMagnify 偏好', () => {
     expect(mod.setDesktopPref('dockMagnify', 'abc')).toBe(false);
     expect(mod.setDesktopPref('dockMagnify', NaN)).toBe(false);
     expect(mod.getDesktopPrefs().dockMagnify).toBe(2.25);
-    localStorage.setItem('ios-desktop:desktop-prefs', JSON.stringify({ dockMagnify: 'oops' }));
-    localStorage.setItem('ios-desktop:desktop-prefs', JSON.stringify({ dockMacEffect: true, dockMagnify: 9 }));
+    localStorage.setItem('aosp-desktop:desktop-prefs', JSON.stringify({ dockMagnify: 'oops' }));
+    localStorage.setItem('aosp-desktop:desktop-prefs', JSON.stringify({ dockMacEffect: true, dockMagnify: 9 }));
     const reloaded = window.__desktopPrefsInternal ? window.__desktopPrefsInternal.reload() : mod.getDesktopPrefs();
     expect(reloaded.dockMagnify).toBe(2.8); // 损坏值钳到上界，布尔偏好照常生效
   });
@@ -202,12 +202,12 @@ describe('v7.56 — 放大帧引擎（DOM 级）', () => {
     }
     // 显式固定项 + 关闭最近槽（happy-dom 视口 1024 命中平板断点，
     // recent-apps 模块种子会额外渲染 3 个最近图标干扰几何断言）
-    localStorage.setItem('ios-desktop:dock-items', JSON.stringify(['phone', 'camera', 'msg', 'safari']));
-    localStorage.setItem('ios-desktop:desktop-prefs', JSON.stringify(
+    localStorage.setItem('aosp-desktop:dock-items', JSON.stringify(['phone', 'camera', 'msg', 'safari']));
+    localStorage.setItem('aosp-desktop:desktop-prefs', JSON.stringify(
       magnify == null ? { dockMacEffect: true, dockRecents: false }
                       : { dockMacEffect: true, dockRecents: false, dockMagnify: magnify },
     ));
-    const dock = await import('../ios-desktop/js/dock.js');
+    const dock = await import('../aosp-desktop/js/dock.js');
     vi.spyOn(window, 'matchMedia').mockReturnValue({ matches: reducedMotion, addEventListener() {}, removeEventListener() {} });
     dock.initDock();
     const bar = document.getElementById('dockBar');
@@ -222,8 +222,8 @@ describe('v7.56 — 放大帧引擎（DOM 级）', () => {
   afterEach(() => {
     vi.unstubAllGlobals();
     vi.restoreAllMocks();
-    localStorage.removeItem('ios-desktop:desktop-prefs');
-    localStorage.removeItem('ios-desktop:dock-items');
+    localStorage.removeItem('aosp-desktop:desktop-prefs');
+    localStorage.removeItem('aosp-desktop:dock-items');
   });
   it('追踪：悬停图标钉在指针下方放至 2.25×，邻位让位、bar 变宽、气泡在场', async () => {
     const { dock, bar, btns, tip } = await boot();
@@ -342,7 +342,7 @@ describe('v7.56 — 放大帧引擎（DOM 级）', () => {
 
 describe('v7.56 — 源码锚定', () => {
   it('dock.js：1:1 引擎三件套在场（曲线常量 / spreadLayout / document 级跟踪）', () => {
-    const src = R('ios-desktop/js/dock.js');
+    const src = R('aosp-desktop/js/dock.js');
     expect(src).toContain('export const MAGNIFY_RANGE_K = 2.75;');
     expect(src).toContain('export const MAGNIFY_MAX_SCALE = 2.25;');
     expect(src).toContain('export function spreadLayout');
@@ -353,20 +353,20 @@ describe('v7.56 — 源码锚定', () => {
     expect(src).toContain('data-name=');
   });
   it('settings.js：放大倍率滑杆（1.4–2.8，input 实时反馈）', () => {
-    const src = R('ios-desktop/js/apps/settings.js');
+    const src = R('aosp-desktop/js/apps/settings.js');
     expect(src).toContain('id="dpMagnify" min="1.4" max="2.8"');
     expect(src).toContain("P.set('dockMagnify', parseFloat(t.value))");
     expect(src).toContain("bindDoc('settings', 'input'");
     expect(src).toContain('dpMagnifyVal');
   });
   it('dock.css：名称气泡样式；desktop-prefs.js：倍率边界导出', () => {
-    expect(R('ios-desktop/css/dock.css')).toContain('.dock-tip');
-    const src = R('ios-desktop/js/desktop-prefs.js');
+    expect(R('aosp-desktop/css/dock.css')).toContain('.dock-tip');
+    const src = R('aosp-desktop/js/desktop-prefs.js');
     expect(src).toContain('export const DOCK_MAGNIFY_MIN = 1.4;');
     expect(src).toContain('export const DOCK_MAGNIFY_MAX = 2.8;');
   });
   it('dock.js：默认播种 id 修正（msg 而非不存在的 messages，Dock 默认 4 应用齐全）', () => {
-    const src = R('ios-desktop/js/dock.js');
+    const src = R('aosp-desktop/js/dock.js');
     expect(src).toContain("const DEFAULT_DOCK_IDS = ['phone', 'camera', 'msg', 'safari'];");
   });
   it("sw.js VERSION 为 __SW_VERSION__ 占位", () => {

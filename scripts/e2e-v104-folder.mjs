@@ -17,7 +17,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const PORT = 8994;
-const BASE = `http://127.0.0.1:${PORT}/ios-desktop/index.html?nolock=1`;
+const BASE = `http://127.0.0.1:${PORT}/aosp-desktop/index.html?nolock=1`;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const results = [];
@@ -46,8 +46,8 @@ await sleep(1000);
 
 // 种子：data-version 门控双写（loadPagesApps 版本闸）——文件夹(伽马/阿尔法) + 天气/音乐 + 页 2 记事本
 await page.evaluate(() => {
-  localStorage.setItem('ios-desktop:data-version', 'v7_2026_08_16_threes_dice_flow11_parallel');
-  localStorage.setItem('ios-desktop:pages-apps', JSON.stringify([
+  localStorage.setItem('aosp-desktop:data-version', 'v7_2026_08_16_threes_dice_flow11_parallel');
+  localStorage.setItem('aosp-desktop:pages-apps', JSON.stringify([
     [
       { id: 'folder_t1', type: 'folder', name: '整理', slot: 0, apps: [
         { id: 'clock', name: '伽马', slot: 0 },
@@ -90,7 +90,7 @@ const q2after = await page.evaluate(() => ({
   title: document.getElementById('folderTitle').textContent,
   inputGone: !document.querySelector('#folderTitle .folder-title-input'),
   deskLabel: document.querySelector('#desktopSlider .app-folder[data-id="folder_t1"] span')?.textContent,
-  saved: JSON.parse(localStorage.getItem('ios-desktop:pages-apps'))[0][0].name,
+  saved: JSON.parse(localStorage.getItem('aosp-desktop:pages-apps'))[0][0].name,
 }));
 A('Q2a 内联命名：输入即现 + 现值全选（FolderNameEditText 对标）',
   q2sel.present && q2sel.value === '整理' && q2sel.s === 0 && q2sel.e === 2, JSON.stringify(q2sel));
@@ -105,7 +105,7 @@ await page.keyboard.press('Enter');
 await sleep(400);
 const q3 = await page.evaluate(() => ({
   title: document.getElementById('folderTitle').textContent,
-  saved: JSON.parse(localStorage.getItem('ios-desktop:pages-apps'))[0][0].name,
+  saved: JSON.parse(localStorage.getItem('aosp-desktop:pages-apps'))[0][0].name,
 }));
 A('Q3 空名守卫：清空提交 → 恢复原名不落盘', q3.title === '工作集' && q3.saved === '工作集', JSON.stringify(q3));
 
@@ -117,7 +117,7 @@ await page.keyboard.press('Escape');
 await sleep(400);
 const q4 = await page.evaluate(() => ({
   title: document.getElementById('folderTitle').textContent,
-  saved: JSON.parse(localStorage.getItem('ios-desktop:pages-apps'))[0][0].name,
+  saved: JSON.parse(localStorage.getItem('aosp-desktop:pages-apps'))[0][0].name,
 }));
 A('Q4 Esc 取消：恢复原名不落盘', q4.title === '工作集' && q4.saved === '工作集', JSON.stringify(q4));
 
@@ -126,7 +126,7 @@ await page.evaluate(() => document.getElementById('folderSortBtn').click());
 await sleep(400);
 const q5 = await page.evaluate(() => ({
   order: [...document.querySelectorAll('#folderGrid .app-icon')].map((el) => el.dataset.appId),
-  slots: JSON.parse(localStorage.getItem('ios-desktop:pages-apps'))[0][0].apps.map((a) => `${a.id}:${a.slot}`),
+  slots: JSON.parse(localStorage.getItem('aosp-desktop:pages-apps'))[0][0].apps.map((a) => `${a.id}:${a.slot}`),
 }));
 A('Q5 自动排列：网格序 阿尔法(calculator)→伽马(clock) + slot 重编落盘',
   JSON.stringify(q5.order) === '["calculator","clock"]' && JSON.stringify(q5.slots) === '["calculator:0","clock:1"]', JSON.stringify(q5));
@@ -154,7 +154,7 @@ const q6after = await page.evaluate(() => ({
   hidden: document.getElementById('folderAddSheet').hidden,
   icons: document.querySelectorAll('#folderGrid .app-icon').length,
   deskWeather: document.querySelectorAll('#desktopSlider .app-icon[data-id="weather"]').length,
-  folderApps: JSON.parse(localStorage.getItem('ios-desktop:pages-apps'))[0][0].apps.map((a) => a.id),
+  folderApps: JSON.parse(localStorage.getItem('aosp-desktop:pages-apps'))[0][0].apps.map((a) => a.id),
 }));
 A('Q6b 收编天气：网格 3 图标 / 桌面剔除 / 落盘 apps 3 项',
   q6after.hidden && q6after.icons === 3 && q6after.deskWeather === 0

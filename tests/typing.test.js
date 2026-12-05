@@ -15,8 +15,8 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const CORE_SRC = readFileSync(join(ROOT, 'ios-desktop/apps/typing/core.js'), 'utf-8');
-const UI_SRC = readFileSync(join(ROOT, 'ios-desktop/apps/typing/index.html'), 'utf-8');
+const CORE_SRC = readFileSync(join(ROOT, 'aosp-desktop/apps/typing/core.js'), 'utf-8');
+const UI_SRC = readFileSync(join(ROOT, 'aosp-desktop/apps/typing/index.html'), 'utf-8');
 
 // ---------- 沙箱提取（经典脚本 IIFE → window.__typingCore，v840/v123/v124 同范式） ----------
 const ctx = { window: {} };
@@ -187,25 +187,25 @@ describe('v9.06 #122 UI 与注册链', () => {
   it('注册链：apps-data 聚合 48 项 + 包装器 + 终端映射 + 图标在册', () => {
     // v123 同范式：apps-data 聚合断言走源码读取（裸动态 import 会踩
     // state.js↔apps-data.js 初始化环，见 v861「boot 先于模块 import」教训）
-    const appsDataSrc = readFileSync(join(ROOT, 'ios-desktop/js/apps-data.js'), 'utf-8');
+    const appsDataSrc = readFileSync(join(ROOT, 'aosp-desktop/js/apps-data.js'), 'utf-8');
     const importCount = (appsDataSrc.match(/from '\.\/apps\/[\w-]+\.js'/g) || []).length;
     expect(importCount).toBe(52); // v11.50 #132：51 → 52（chess 上户）
     expect(appsDataSrc).toContain("import typing from './apps/typing.js'");
     expect(appsDataSrc).toContain('gravity, drawcircle, typing,');
 
-    expect(existsSync(join(ROOT, 'ios-desktop/apps/typing/index.html'))).toBe(true);
-    expect(existsSync(join(ROOT, 'ios-desktop/apps/typing/core.js'))).toBe(true);
-    expect(existsSync(join(ROOT, 'ios-desktop/js/apps/typing.js'))).toBe(true);
+    expect(existsSync(join(ROOT, 'aosp-desktop/apps/typing/index.html'))).toBe(true);
+    expect(existsSync(join(ROOT, 'aosp-desktop/apps/typing/core.js'))).toBe(true);
+    expect(existsSync(join(ROOT, 'aosp-desktop/js/apps/typing.js'))).toBe(true);
 
-    const wrapper = readFileSync(join(ROOT, 'ios-desktop/js/apps/typing.js'), 'utf-8');
+    const wrapper = readFileSync(join(ROOT, 'aosp-desktop/js/apps/typing.js'), 'utf-8');
     expect(wrapper).toContain("id: 'typing'");
     expect(wrapper).toContain('iframeAppContent');
 
-    const terminal = readFileSync(join(ROOT, 'ios-desktop/js/terminal-core.js'), 'utf-8');
+    const terminal = readFileSync(join(ROOT, 'aosp-desktop/js/terminal-core.js'), 'utf-8');
     expect(terminal).toContain('打字');
     expect(terminal).toContain("['typing', '打字练习', 'typing', '打字', '键入', 'wpm']");
 
-    const icons = readFileSync(join(ROOT, 'ios-desktop/js/app-icons.js'), 'utf-8');
+    const icons = readFileSync(join(ROOT, 'aosp-desktop/js/app-icons.js'), 'utf-8');
     expect(icons).toContain('typing: `<svg');
   });
   it('版本真源与 README 同步（v150 同口径）', () => {

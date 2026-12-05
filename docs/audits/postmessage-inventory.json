@@ -14,7 +14,7 @@
   },
   "entries": [
     {
-      "file": "ios-desktop/apps/_shared/pb-nav.js",
+      "file": "aosp-desktop/apps/_shared/pb-nav.js",
       "line": 431,
       "cls": "data-whitelist",
       "originCheck": false,
@@ -23,7 +23,7 @@
       "head": "window.addEventListener('message', function (e) {"
     },
     {
-      "file": "ios-desktop/apps/_shared/vendor/epub.min.js",
+      "file": "aosp-desktop/apps/_shared/vendor/epub.min.js",
       "line": 2,
       "cls": "bare",
       "originCheck": false,
@@ -32,7 +32,7 @@
       "head": "!function(t,e){\"object\"==typeof exports&&\"object\"==typeof module?module.exports=e(require("
     },
     {
-      "file": "ios-desktop/apps/_shared/vendor/jszip.min.js",
+      "file": "aosp-desktop/apps/_shared/vendor/jszip.min.js",
       "line": 14,
       "cls": "bare",
       "originCheck": false,
@@ -41,7 +41,7 @@
       "head": "!function(e){if(\"object\"==typeof exports&&\"undefined\"!=typeof module)module.exports=e();el"
     },
     {
-      "file": "ios-desktop/apps/_shared/vendor/midi-player-bundle.mjs",
+      "file": "aosp-desktop/apps/_shared/vendor/midi-player-bundle.mjs",
       "line": 42,
       "cls": "bare",
       "originCheck": false,
@@ -50,7 +50,7 @@
       "head": "In order to be iterable, non-array objects must have a [Symbol.iterator]() method.`)},s.ex"
     },
     {
-      "file": "ios-desktop/apps/_shared/vendor/midi-player-bundle.mjs",
+      "file": "aosp-desktop/apps/_shared/vendor/midi-player-bundle.mjs",
       "line": 44,
       "cls": "bare",
       "originCheck": false,
@@ -59,7 +59,7 @@
       "head": "})(${z?\"AudioWorkletProcessor\":\"class extends AudioWorkletProcessor {__b=new WeakSet();con"
     },
     {
-      "file": "ios-desktop/apps/_shared/vendor/midi-player-bundle.mjs",
+      "file": "aosp-desktop/apps/_shared/vendor/midi-player-bundle.mjs",
       "line": 48,
       "cls": "data-whitelist",
       "originCheck": false,
@@ -68,7 +68,7 @@
       "head": "self.onmessage = function(msg){"
     },
     {
-      "file": "ios-desktop/apps/_shared/vendor/midi-player-bundle.mjs",
+      "file": "aosp-desktop/apps/_shared/vendor/midi-player-bundle.mjs",
       "line": 59,
       "cls": "bare",
       "originCheck": false,
@@ -77,7 +77,7 @@
       "head": "`],{type:\"text/javascript\"}),e=URL.createObjectURL(t),i=new Worker(e);i.onmessage=this._ca"
     },
     {
-      "file": "ios-desktop/apps/_shared/vendor/midi-player-bundle.mjs",
+      "file": "aosp-desktop/apps/_shared/vendor/midi-player-bundle.mjs",
       "line": 82,
       "cls": "bare",
       "originCheck": false,
@@ -86,7 +86,7 @@
       "head": "this.port.onmessage = (event) => {"
     },
     {
-      "file": "ios-desktop/apps/_shared/vendor/ocr/tesseract-bundle.mjs",
+      "file": "aosp-desktop/apps/_shared/vendor/ocr/tesseract-bundle.mjs",
       "line": 1,
       "cls": "bare",
       "originCheck": false,
@@ -95,7 +95,7 @@
       "head": "var st=Object.create;var le=Object.defineProperty;var it=Object.getOwnPropertyDescriptor;v"
     },
     {
-      "file": "ios-desktop/apps/_shared/vendor/ocr/worker.min.js",
+      "file": "aosp-desktop/apps/_shared/vendor/ocr/worker.min.js",
       "line": 2,
       "cls": "bare",
       "originCheck": false,
@@ -104,7 +104,7 @@
       "head": "(()=>{var t={919:(t,e)=>{\"use strict\";e.byteLength=function(t){var e=u(t),r=e[0],n=e[1];re"
     },
     {
-      "file": "ios-desktop/apps/_shared/vendor/pdf.min.js",
+      "file": "aosp-desktop/apps/_shared/vendor/pdf.min.js",
       "line": 23,
       "cls": "bare",
       "originCheck": false,
@@ -113,7 +113,7 @@
       "head": "!function webpackUniversalModuleDefinition(t,e){\"object\"==typeof exports&&\"object\"==typeof"
     },
     {
-      "file": "ios-desktop/apps/_shared/vendor/pdf.worker.min.js",
+      "file": "aosp-desktop/apps/_shared/vendor/pdf.worker.min.js",
       "line": 23,
       "cls": "bare",
       "originCheck": false,
@@ -122,7 +122,7 @@
       "head": "!function webpackUniversalModuleDefinition(e,t){\"object\"==typeof exports&&\"object\"==typeof"
     },
     {
-      "file": "ios-desktop/apps/bytebeat/index.html",
+      "file": "aosp-desktop/apps/bytebeat/index.html",
       "line": 592,
       "cls": "data-whitelist",
       "originCheck": false,
@@ -131,7 +131,7 @@
       "head": "window.addEventListener('message', function (e) {"
     },
     {
-      "file": "ios-desktop/apps/calendar/index.html",
+      "file": "aosp-desktop/apps/calendar/index.html",
       "line": 1172,
       "cls": "data-whitelist",
       "originCheck": false,
@@ -140,7 +140,7 @@
       "head": "window.addEventListener('message', (e) => {"
     },
     {
-      "file": "ios-desktop/apps/camera/index.html",
+      "file": "aosp-desktop/apps/camera/index.html",
       "line": 1333,
       "cls": "data-whitelist",
       "originCheck": false,
@@ -149,7 +149,7 @@
       "head": "window.addEventListener('message', (e) => {"
     },
     {
-      "file": "ios-desktop/apps/code-editor/app.mjs",
+      "file": "aosp-desktop/apps/code-editor/app.mjs",
       "line": 62,
       "cls": "data-whitelist",
       "originCheck": false,
@@ -158,7 +158,7 @@
       "head": "window.addEventListener('message', function (e) {"
     },
     {
-      "file": "ios-desktop/apps/code-editor/app.mjs",
+      "file": "aosp-desktop/apps/code-editor/app.mjs",
       "line": 438,
       "cls": "data-whitelist",
       "originCheck": false,
@@ -167,7 +167,7 @@
       "head": "window.addEventListener('message', function (e) {"
     },
     {
-      "file": "ios-desktop/apps/code-editor/index.html",
+      "file": "aosp-desktop/apps/code-editor/index.html",
       "line": 183,
       "cls": "data-whitelist",
       "originCheck": false,
@@ -176,7 +176,7 @@
       "head": "window.addEventListener('message', function (e) {"
     },
     {
-      "file": "ios-desktop/apps/driving/index.html",
+      "file": "aosp-desktop/apps/driving/index.html",
       "line": 862,
       "cls": "data-whitelist",
       "originCheck": false,
@@ -185,7 +185,7 @@
       "head": "window.addEventListener('message', function (e) {"
     },
     {
-      "file": "ios-desktop/apps/driving/index.html",
+      "file": "aosp-desktop/apps/driving/index.html",
       "line": 890,
       "cls": "data-whitelist",
       "originCheck": false,
@@ -194,7 +194,7 @@
       "head": "window.addEventListener('message', function (e) {"
     },
     {
-      "file": "ios-desktop/apps/flow11/index.html",
+      "file": "aosp-desktop/apps/flow11/index.html",
       "line": 639,
       "cls": "data-whitelist",
       "originCheck": false,
@@ -203,7 +203,7 @@
       "head": "window.addEventListener('message', (e) => {"
     },
     {
-      "file": "ios-desktop/apps/freeze-shim.js",
+      "file": "aosp-desktop/apps/freeze-shim.js",
       "line": 114,
       "cls": "data-whitelist",
       "originCheck": false,
@@ -212,7 +212,7 @@
       "head": "window.addEventListener('message', function (e) {"
     },
     {
-      "file": "ios-desktop/apps/game2048/index.html",
+      "file": "aosp-desktop/apps/game2048/index.html",
       "line": 682,
       "cls": "data-whitelist",
       "originCheck": false,
@@ -221,7 +221,7 @@
       "head": "window.addEventListener('message', (e) => {"
     },
     {
-      "file": "ios-desktop/apps/messages/index.html",
+      "file": "aosp-desktop/apps/messages/index.html",
       "line": 621,
       "cls": "data-whitelist",
       "originCheck": false,
@@ -230,7 +230,7 @@
       "head": "window.addEventListener('message', (e) => {"
     },
     {
-      "file": "ios-desktop/apps/messages/index.html",
+      "file": "aosp-desktop/apps/messages/index.html",
       "line": 1411,
       "cls": "data-whitelist",
       "originCheck": false,
@@ -239,7 +239,7 @@
       "head": "window.addEventListener('message', (e) => {"
     },
     {
-      "file": "ios-desktop/apps/messages/index.html",
+      "file": "aosp-desktop/apps/messages/index.html",
       "line": 1676,
       "cls": "data-whitelist",
       "originCheck": false,
@@ -248,7 +248,7 @@
       "head": "window.addEventListener('message', (e) => {"
     },
     {
-      "file": "ios-desktop/apps/messages/mqtt.min.js",
+      "file": "aosp-desktop/apps/messages/mqtt.min.js",
       "line": 2,
       "cls": "bare",
       "originCheck": false,
@@ -257,7 +257,7 @@
       "head": "`;super(r),this.name=\"AggregateError\",this.errors=e}};Ss.exports={AggregateError:Es,kEmpty"
     },
     {
-      "file": "ios-desktop/apps/messages/mqtt.min.js",
+      "file": "aosp-desktop/apps/messages/mqtt.min.js",
       "line": 5,
       "cls": "bare",
       "originCheck": false,
@@ -266,7 +266,7 @@
       "head": "`,\"\t\"]),il=[\"'\"].concat(yE),lg=[\"%\",\"/\",\"?\",\";\",\"#\"].concat(il),ug=[\"/\",\"?\",\"#\"],fg=/^[+a-"
     },
     {
-      "file": "ios-desktop/apps/midi-player/app.mjs",
+      "file": "aosp-desktop/apps/midi-player/app.mjs",
       "line": 71,
       "cls": "data-whitelist",
       "originCheck": false,
@@ -275,7 +275,7 @@
       "head": "window.addEventListener('message', function (e) {"
     },
     {
-      "file": "ios-desktop/apps/midi-player/app.mjs",
+      "file": "aosp-desktop/apps/midi-player/app.mjs",
       "line": 307,
       "cls": "data-whitelist",
       "originCheck": false,
@@ -284,7 +284,7 @@
       "head": "window.addEventListener('message', function (e) {"
     },
     {
-      "file": "ios-desktop/apps/midi-player/app.mjs",
+      "file": "aosp-desktop/apps/midi-player/app.mjs",
       "line": 321,
       "cls": "data-whitelist",
       "originCheck": false,
@@ -293,7 +293,7 @@
       "head": "window.addEventListener('message', function (e) {"
     },
     {
-      "file": "ios-desktop/apps/midi-player/index.html",
+      "file": "aosp-desktop/apps/midi-player/index.html",
       "line": 197,
       "cls": "data-whitelist",
       "originCheck": false,
@@ -302,7 +302,7 @@
       "head": "window.addEventListener('message', function (e) {"
     },
     {
-      "file": "ios-desktop/apps/music/index.html",
+      "file": "aosp-desktop/apps/music/index.html",
       "line": 2104,
       "cls": "data-whitelist",
       "originCheck": false,
@@ -311,7 +311,7 @@
       "head": "window.addEventListener('message', (e) => {"
     },
     {
-      "file": "ios-desktop/apps/notes/index.html",
+      "file": "aosp-desktop/apps/notes/index.html",
       "line": 290,
       "cls": "data-whitelist",
       "originCheck": false,
@@ -320,7 +320,7 @@
       "head": "window.addEventListener('message', e => {"
     },
     {
-      "file": "ios-desktop/apps/notes/index.html",
+      "file": "aosp-desktop/apps/notes/index.html",
       "line": 306,
       "cls": "data-whitelist",
       "originCheck": false,
@@ -329,7 +329,7 @@
       "head": "window.addEventListener('message', e => {"
     },
     {
-      "file": "ios-desktop/apps/ocr/app.mjs",
+      "file": "aosp-desktop/apps/ocr/app.mjs",
       "line": 72,
       "cls": "data-whitelist",
       "originCheck": false,
@@ -338,7 +338,7 @@
       "head": "window.addEventListener('message', function (e) {"
     },
     {
-      "file": "ios-desktop/apps/ocr/app.mjs",
+      "file": "aosp-desktop/apps/ocr/app.mjs",
       "line": 564,
       "cls": "data-whitelist",
       "originCheck": false,
@@ -347,7 +347,7 @@
       "head": "window.addEventListener('message', function (e) {"
     },
     {
-      "file": "ios-desktop/apps/ocr/app.mjs",
+      "file": "aosp-desktop/apps/ocr/app.mjs",
       "line": 578,
       "cls": "data-whitelist",
       "originCheck": false,
@@ -356,7 +356,7 @@
       "head": "window.addEventListener('message', function (e) {"
     },
     {
-      "file": "ios-desktop/apps/ocr/index.html",
+      "file": "aosp-desktop/apps/ocr/index.html",
       "line": 254,
       "cls": "data-whitelist",
       "originCheck": false,
@@ -365,7 +365,7 @@
       "head": "window.addEventListener('message', function (e) {"
     },
     {
-      "file": "ios-desktop/apps/phone/index.html",
+      "file": "aosp-desktop/apps/phone/index.html",
       "line": 643,
       "cls": "data-whitelist",
       "originCheck": false,
@@ -374,7 +374,7 @@
       "head": "window.addEventListener('message', (e) => {"
     },
     {
-      "file": "ios-desktop/apps/photos/index.html",
+      "file": "aosp-desktop/apps/photos/index.html",
       "line": 627,
       "cls": "data-whitelist",
       "originCheck": false,
@@ -383,7 +383,7 @@
       "head": "window.addEventListener('message', (e) => {"
     },
     {
-      "file": "ios-desktop/apps/ping/index.html",
+      "file": "aosp-desktop/apps/ping/index.html",
       "line": 413,
       "cls": "bare",
       "originCheck": false,
@@ -392,7 +392,7 @@
       "head": "window.addEventListener('message', function (e) {"
     },
     {
-      "file": "ios-desktop/apps/python/index.html",
+      "file": "aosp-desktop/apps/python/index.html",
       "line": 503,
       "cls": "data-whitelist",
       "originCheck": false,
@@ -401,7 +401,7 @@
       "head": "window.addEventListener('message', function (e) {"
     },
     {
-      "file": "ios-desktop/apps/radio/index.html",
+      "file": "aosp-desktop/apps/radio/index.html",
       "line": 228,
       "cls": "data-whitelist",
       "originCheck": false,
@@ -410,7 +410,7 @@
       "head": "window.addEventListener('message', function (e) {"
     },
     {
-      "file": "ios-desktop/apps/radio/index.html",
+      "file": "aosp-desktop/apps/radio/index.html",
       "line": 603,
       "cls": "data-whitelist",
       "originCheck": false,
@@ -419,7 +419,7 @@
       "head": "window.addEventListener('message', function (e) {"
     },
     {
-      "file": "ios-desktop/apps/radio/index.html",
+      "file": "aosp-desktop/apps/radio/index.html",
       "line": 631,
       "cls": "data-whitelist",
       "originCheck": false,
@@ -428,7 +428,7 @@
       "head": "window.addEventListener('message', function (e) {"
     },
     {
-      "file": "ios-desktop/apps/reminders/index.html",
+      "file": "aosp-desktop/apps/reminders/index.html",
       "line": 379,
       "cls": "data-whitelist",
       "originCheck": false,
@@ -437,7 +437,7 @@
       "head": "window.addEventListener('message', (e) => {"
     },
     {
-      "file": "ios-desktop/apps/safari/index.html",
+      "file": "aosp-desktop/apps/safari/index.html",
       "line": 1047,
       "cls": "data-whitelist",
       "originCheck": false,
@@ -446,7 +446,7 @@
       "head": "window.addEventListener('message', (e) => {"
     },
     {
-      "file": "ios-desktop/apps/safari/index.html",
+      "file": "aosp-desktop/apps/safari/index.html",
       "line": 1212,
       "cls": "data-whitelist",
       "originCheck": false,
@@ -455,7 +455,7 @@
       "head": "window.addEventListener('message', (e) => {"
     },
     {
-      "file": "ios-desktop/apps/stocks/index.html",
+      "file": "aosp-desktop/apps/stocks/index.html",
       "line": 252,
       "cls": "data-whitelist",
       "originCheck": false,
@@ -464,7 +464,7 @@
       "head": "window.addEventListener('message', function(e) {"
     },
     {
-      "file": "ios-desktop/apps/stocks/index.html",
+      "file": "aosp-desktop/apps/stocks/index.html",
       "line": 602,
       "cls": "data-whitelist",
       "originCheck": false,
@@ -473,7 +473,7 @@
       "head": "window.addEventListener('message', (e) => {"
     },
     {
-      "file": "ios-desktop/apps/stt/index.html",
+      "file": "aosp-desktop/apps/stt/index.html",
       "line": 205,
       "cls": "data-whitelist",
       "originCheck": false,
@@ -482,7 +482,7 @@
       "head": "window.addEventListener('message', function (e) {"
     },
     {
-      "file": "ios-desktop/apps/stt/index.html",
+      "file": "aosp-desktop/apps/stt/index.html",
       "line": 541,
       "cls": "data-whitelist",
       "originCheck": false,
@@ -491,7 +491,7 @@
       "head": "window.addEventListener('message', function (e) {"
     },
     {
-      "file": "ios-desktop/apps/stt/index.html",
+      "file": "aosp-desktop/apps/stt/index.html",
       "line": 567,
       "cls": "data-whitelist",
       "originCheck": false,
@@ -500,7 +500,7 @@
       "head": "window.addEventListener('message', function (e) {"
     },
     {
-      "file": "ios-desktop/apps/stt/index.html",
+      "file": "aosp-desktop/apps/stt/index.html",
       "line": 663,
       "cls": "data-whitelist",
       "originCheck": false,
@@ -509,7 +509,7 @@
       "head": "window.addEventListener('message', function (e) {"
     },
     {
-      "file": "ios-desktop/apps/terminal/index.html",
+      "file": "aosp-desktop/apps/terminal/index.html",
       "line": 151,
       "cls": "data-whitelist",
       "originCheck": false,
@@ -518,7 +518,7 @@
       "head": "window.addEventListener('message', onMsg);"
     },
     {
-      "file": "ios-desktop/apps/threes/index.html",
+      "file": "aosp-desktop/apps/threes/index.html",
       "line": 956,
       "cls": "data-whitelist",
       "originCheck": false,
@@ -527,7 +527,7 @@
       "head": "window.addEventListener('message', (e) => {"
     },
     {
-      "file": "ios-desktop/apps/translate/index.html",
+      "file": "aosp-desktop/apps/translate/index.html",
       "line": 1471,
       "cls": "data-whitelist",
       "originCheck": false,
@@ -536,7 +536,7 @@
       "head": "window.addEventListener('message', (e) => {"
     },
     {
-      "file": "ios-desktop/apps/translate/index.html",
+      "file": "aosp-desktop/apps/translate/index.html",
       "line": 1525,
       "cls": "data-whitelist",
       "originCheck": false,
@@ -545,7 +545,7 @@
       "head": "window.addEventListener('message', function (e) {"
     },
     {
-      "file": "ios-desktop/apps/translate/index.html",
+      "file": "aosp-desktop/apps/translate/index.html",
       "line": 1571,
       "cls": "data-whitelist",
       "originCheck": false,
@@ -554,7 +554,7 @@
       "head": "window.addEventListener('message', function (e) {"
     },
     {
-      "file": "ios-desktop/apps/weather/index.html",
+      "file": "aosp-desktop/apps/weather/index.html",
       "line": 498,
       "cls": "data-whitelist",
       "originCheck": false,
@@ -563,7 +563,7 @@
       "head": "window.addEventListener('message', function(e) {"
     },
     {
-      "file": "ios-desktop/apps/weather/index.html",
+      "file": "aosp-desktop/apps/weather/index.html",
       "line": 1278,
       "cls": "data-whitelist",
       "originCheck": false,
@@ -572,7 +572,7 @@
       "head": "window.addEventListener('message', (e) => {"
     },
     {
-      "file": "ios-desktop/js/app-bus.js",
+      "file": "aosp-desktop/js/app-bus.js",
       "line": 247,
       "cls": "data-whitelist",
       "originCheck": false,
@@ -581,7 +581,7 @@
       "head": "window.addEventListener('message', (e) => {"
     },
     {
-      "file": "ios-desktop/js/bg-freeze.js",
+      "file": "aosp-desktop/js/bg-freeze.js",
       "line": 337,
       "cls": "data-whitelist",
       "originCheck": false,
@@ -590,7 +590,7 @@
       "head": "window.addEventListener('message', (e) => {"
     },
     {
-      "file": "ios-desktop/js/clipboard.js",
+      "file": "aosp-desktop/js/clipboard.js",
       "line": 118,
       "cls": "data-whitelist",
       "originCheck": false,
@@ -599,7 +599,7 @@
       "head": "window.addEventListener('message', (e) => {"
     },
     {
-      "file": "ios-desktop/js/error-hub.js",
+      "file": "aosp-desktop/js/error-hub.js",
       "line": 123,
       "cls": "data-whitelist",
       "originCheck": false,
@@ -608,7 +608,7 @@
       "head": "window.addEventListener('message', function (ev) {"
     },
     {
-      "file": "ios-desktop/js/main.js",
+      "file": "aosp-desktop/js/main.js",
       "line": 412,
       "cls": "data-whitelist",
       "originCheck": false,
@@ -617,7 +617,7 @@
       "head": "window.addEventListener('message', onMsg);"
     },
     {
-      "file": "ios-desktop/js/main.js",
+      "file": "aosp-desktop/js/main.js",
       "line": 437,
       "cls": "data-whitelist",
       "originCheck": false,
@@ -626,7 +626,7 @@
       "head": "window.addEventListener('message', onMsg);"
     },
     {
-      "file": "ios-desktop/js/main.js",
+      "file": "aosp-desktop/js/main.js",
       "line": 463,
       "cls": "data-whitelist",
       "originCheck": false,
@@ -635,7 +635,7 @@
       "head": "window.addEventListener('message', onMsg);"
     },
     {
-      "file": "ios-desktop/js/main.js",
+      "file": "aosp-desktop/js/main.js",
       "line": 487,
       "cls": "data-whitelist",
       "originCheck": false,
@@ -644,7 +644,7 @@
       "head": "window.addEventListener('message', onMsg);"
     },
     {
-      "file": "ios-desktop/js/main.js",
+      "file": "aosp-desktop/js/main.js",
       "line": 520,
       "cls": "data-whitelist",
       "originCheck": false,
@@ -653,7 +653,7 @@
       "head": "window.addEventListener('message', onMsg);"
     },
     {
-      "file": "ios-desktop/js/main.js",
+      "file": "aosp-desktop/js/main.js",
       "line": 585,
       "cls": "data-whitelist",
       "originCheck": false,
@@ -662,7 +662,7 @@
       "head": "window.addEventListener('message', function(e) {"
     },
     {
-      "file": "ios-desktop/js/main.js",
+      "file": "aosp-desktop/js/main.js",
       "line": 683,
       "cls": "data-whitelist",
       "originCheck": false,
@@ -671,7 +671,7 @@
       "head": "window.addEventListener('message', function(e) {"
     },
     {
-      "file": "ios-desktop/js/main.js",
+      "file": "aosp-desktop/js/main.js",
       "line": 893,
       "cls": "data-whitelist",
       "originCheck": false,
@@ -680,7 +680,7 @@
       "head": "window.addEventListener('message', (e) => {"
     },
     {
-      "file": "ios-desktop/js/media-service.js",
+      "file": "aosp-desktop/js/media-service.js",
       "line": 733,
       "cls": "data-whitelist",
       "originCheck": false,
@@ -689,7 +689,7 @@
       "head": "window.addEventListener('message', (e) => {"
     },
     {
-      "file": "ios-desktop/js/notifications.js",
+      "file": "aosp-desktop/js/notifications.js",
       "line": 699,
       "cls": "data-whitelist",
       "originCheck": false,
@@ -698,7 +698,7 @@
       "head": "window.addEventListener('message', (e) => {"
     },
     {
-      "file": "ios-desktop/js/permissions.js",
+      "file": "aosp-desktop/js/permissions.js",
       "line": 576,
       "cls": "data-whitelist",
       "originCheck": false,
@@ -707,7 +707,7 @@
       "head": "window.addEventListener('message', (e) => {"
     },
     {
-      "file": "ios-desktop/js/pkg-sdk.js",
+      "file": "aosp-desktop/js/pkg-sdk.js",
       "line": 40,
       "cls": "bare",
       "originCheck": false,
@@ -716,7 +716,7 @@
       "head": "window.addEventListener('message', onMsg);"
     },
     {
-      "file": "ios-desktop/js/pkg-sdk.js",
+      "file": "aosp-desktop/js/pkg-sdk.js",
       "line": 81,
       "cls": "bare",
       "originCheck": false,
@@ -725,7 +725,7 @@
       "head": "window.addEventListener('message', onMsg);"
     },
     {
-      "file": "ios-desktop/js/pkg-sdk.js",
+      "file": "aosp-desktop/js/pkg-sdk.js",
       "line": 141,
       "cls": "data-whitelist",
       "originCheck": false,
@@ -734,7 +734,7 @@
       "head": "window.addEventListener('message', function (e) {"
     },
     {
-      "file": "ios-desktop/js/qs-zen.js",
+      "file": "aosp-desktop/js/qs-zen.js",
       "line": 70,
       "cls": "data-whitelist",
       "originCheck": false,
@@ -743,7 +743,7 @@
       "head": "window.addEventListener('message', (e) => {"
     },
     {
-      "file": "ios-desktop/js/share-sheet.js",
+      "file": "aosp-desktop/js/share-sheet.js",
       "line": 353,
       "cls": "data-whitelist",
       "originCheck": false,
@@ -752,7 +752,7 @@
       "head": "window.addEventListener('message', (e) => {"
     },
     {
-      "file": "ios-desktop/js/sound-haptics.js",
+      "file": "aosp-desktop/js/sound-haptics.js",
       "line": 409,
       "cls": "data-whitelist",
       "originCheck": false,
@@ -761,7 +761,7 @@
       "head": "window.addEventListener('message', (e) => {"
     },
     {
-      "file": "ios-desktop/js/vfs.js",
+      "file": "aosp-desktop/js/vfs.js",
       "line": 711,
       "cls": "data-whitelist",
       "originCheck": false,

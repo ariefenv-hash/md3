@@ -21,9 +21,9 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const settings = readFileSync(join(root, 'ios-desktop/js/apps/settings.js'), 'utf8');
-const twoPane = readFileSync(join(root, 'ios-desktop/js/apps/settings-two-pane.js'), 'utf8');
-const engine = readFileSync(join(root, 'ios-desktop/js/theme-engine.js'), 'utf8');
+const settings = readFileSync(join(root, 'aosp-desktop/js/apps/settings.js'), 'utf8');
+const twoPane = readFileSync(join(root, 'aosp-desktop/js/apps/settings-two-pane.js'), 'utf8');
+const engine = readFileSync(join(root, 'aosp-desktop/js/theme-engine.js'), 'utf8');
 
 describe('v8.08 #23 矩阵⑥ wallpaper 标注轮（AOSP 空壳 + 动态来源行）', () => {
   it('子页标题 = wallpaper_settings_fragment_title 权威值「选择壁纸来源」（旧值退役）', () => {
@@ -90,7 +90,7 @@ describe('v8.08 #23 矩阵⑥ wallpaper 标注轮（AOSP 空壳 + 动态来源�
 
   it('选择器行为锚保留（procedural 应用 / localStorage 真源 / wallpaper-changed 页外同步）', () => {
     expect(engine).toContain('applyProceduralWallpaper');
-    expect(engine).toContain("'ios-desktop:wallpaper'");
+    expect(engine).toContain("'aosp-desktop:wallpaper'");
     expect(engine).toContain("window.addEventListener('wallpaper-changed', syncFromEvent)");
   });
 

@@ -138,7 +138,7 @@
       "evidence": [
         {
           "lineNo": 18,
-          "line": "import { createChannelStore, CHANNEL_STORAGE_KEY } from '../ios-desktop/js/aosp/notification-channel.js';",
+          "line": "import { createChannelStore, CHANNEL_STORAGE_KEY } from '../aosp-desktop/js/aosp/notification-channel.js';",
           "state": "input"
         },
         {
@@ -174,7 +174,7 @@
       "evidence": [
         {
           "lineNo": 9,
-          "line": "// ④单一真源：window.__settingsAppsBridge.recent() ← ios-desktop/js/recent-apps.js getRecentAppsList",
+          "line": "// ④单一真源：window.__settingsAppsBridge.recent() ← aosp-desktop/js/recent-apps.js getRecentAppsList",
           "state": "comment"
         },
         {
@@ -191,31 +191,31 @@
     },
     {
       "file": "appstore-market.test.js",
-      "ref": "ios-desktop/demo/hello-world.md",
+      "ref": "aosp-desktop/demo/hello-world.md",
       "state": "artifact",
       "disposition": "keep（生成器扩展名交替无词边界截断伪影——真实完整路径现存）",
       "evidence": [
         {
           "lineNo": 8,
-          "line": "//   ③ catalog.json 同源账（ios-desktop/demo/hello-world.mdapp 真实可装，size 与包字节双源一致）",
+          "line": "//   ③ catalog.json 同源账（aosp-desktop/demo/hello-world.mdapp 真实可装，size 与包字节双源一致）",
           "state": "comment"
         },
         {
           "lineNo": 138,
-          "line": "  const pkgPath = resolve(ROOT, 'ios-desktop/demo/hello-world.mdapp');",
+          "line": "  const pkgPath = resolve(ROOT, 'aosp-desktop/demo/hello-world.mdapp');",
           "state": "input"
         }
       ]
     },
     {
       "file": "archive.test.js",
-      "ref": "ios-desktop/apps/archive/jszip.min.js",
+      "ref": "aosp-desktop/apps/archive/jszip.min.js",
       "state": "guard",
       "disposition": "keep（负向存在性守卫·vendor 禁入/旧户口清退纪律——语义即不得存在）",
       "evidence": [
         {
           "lineNo": 91,
-          "line": "    expect(existsSync(join(ROOT, 'ios-desktop/apps/archive/jszip.min.js'))).toBe(false);",
+          "line": "    expect(existsSync(join(ROOT, 'aosp-desktop/apps/archive/jszip.min.js'))).toBe(false);",
           "state": "guard"
         }
       ],
@@ -229,12 +229,12 @@
       "evidence": [
         {
           "lineNo": 4,
-          "line": "//   · ios-desktop/js/aosp/battery-health.js 纯逻辑真跑：常量（CHARGE_LIMIT_PCT=80 A14+ BatteryChargeLimit",
+          "line": "//   · aosp-desktop/js/aosp/battery-health.js 纯逻辑真跑：常量（CHARGE_LIMIT_PCT=80 A14+ BatteryChargeLimit",
           "state": "comment"
         },
         {
           "lineNo": 25,
-          "line": "} from '../ios-desktop/js/aosp/battery-health.js';",
+          "line": "} from '../aosp-desktop/js/aosp/battery-health.js';",
           "state": "input"
         },
         {
@@ -257,12 +257,12 @@
       "evidence": [
         {
           "lineNo": 23,
-          "line": "} from '../ios-desktop/js/pkg/pkg-catalog.js';",
+          "line": "} from '../aosp-desktop/js/pkg/pkg-catalog.js';",
           "state": "input"
         },
         {
           "lineNo": 37,
-          "line": "    const s = src('ios-desktop/js/pkg/pkg-catalog.js');",
+          "line": "    const s = src('aosp-desktop/js/pkg/pkg-catalog.js');",
           "state": "input"
         },
         {
@@ -280,12 +280,12 @@
       "evidence": [
         {
           "lineNo": 10,
-          "line": "//   ③ 落地面：ios-desktop/js/pkg/cdn-health.js 纯逻辑核（零依赖零 DOM，注入式存储）+",
+          "line": "//   ③ 落地面：aosp-desktop/js/pkg/cdn-health.js 纯逻辑核（零依赖零 DOM，注入式存储）+",
           "state": "comment"
         },
         {
           "lineNo": 32,
-          "line": "} from '../ios-desktop/js/pkg/cdn-health.js';",
+          "line": "} from '../aosp-desktop/js/pkg/cdn-health.js';",
           "state": "input"
         },
         {
@@ -295,20 +295,20 @@
         },
         {
           "lineNo": 218,
-          "line": "    const s = src('ios-desktop/js/pkg/cdn-health.js');",
+          "line": "    const s = src('aosp-desktop/js/pkg/cdn-health.js');",
           "state": "input"
         }
       ]
     },
     {
       "file": "chess-grid-a11y.test.js",
-      "ref": "ios-desktop/apps/_shared/chess-a11y-core.js",
+      "ref": "aosp-desktop/apps/_shared/chess-a11y-core.js",
       "state": "guard",
       "disposition": "keep（负向存在性守卫·vendor 禁入/旧户口清退纪律——语义即不得存在）",
       "evidence": [
         {
           "lineNo": 55,
-          "line": "    expect(fs.existsSync(join(ROOT, 'ios-desktop/apps/_shared/chess-a11y-core.js'))).toBe(false);",
+          "line": "    expect(fs.existsSync(join(ROOT, 'aosp-desktop/apps/_shared/chess-a11y-core.js'))).toBe(false);",
           "state": "guard"
         }
       ],
@@ -361,7 +361,7 @@
       "evidence": [
         {
           "lineNo": 219,
-          "line": "    const bundlePath = join(ROOT, 'ios-desktop/apps/_shared/vendor/codemirror-bundle.mjs');",
+          "line": "    const bundlePath = join(ROOT, 'aosp-desktop/apps/_shared/vendor/codemirror-bundle.mjs');",
           "state": "input"
         },
         {
@@ -373,26 +373,26 @@
     },
     {
       "file": "error-hub.test.js",
-      "ref": "ios-desktop/apps/music-player/index.html",
+      "ref": "aosp-desktop/apps/music-player/index.html",
       "state": "assertion",
       "disposition": "keep（活断言源码锚/纯函数入参·守锚不动——#291 边界②，改即破坏锚语义）",
       "evidence": [
         {
           "lineNo": 47,
-          "line": "    expect(appFromSrc('/md3/ios-desktop/apps/music-player/index.html')).toBe('music-player');",
+          "line": "    expect(appFromSrc('/md3/aosp-desktop/apps/music-player/index.html')).toBe('music-player');",
           "state": "assertion"
         }
       ]
     },
     {
       "file": "error-hub.test.js",
-      "ref": "ios-desktop/sw.js",
+      "ref": "aosp-desktop/sw.js",
       "state": "comment",
       "disposition": "keep（历史实证注释·规范化仅限文档卫生头注不改账面）",
       "evidence": [
         {
           "lineNo": 269,
-          "line": "    // → /ios-desktop/sw.js 404（#260 同源资源错误防线抓获）——../sw.js 双态命中",
+          "line": "    // → /aosp-desktop/sw.js 404（#260 同源资源错误防线抓获）——../sw.js 双态命中",
           "state": "comment"
         }
       ]
@@ -446,7 +446,7 @@
         },
         {
           "lineNo": 88,
-          "line": "    expect(resolveImportPath('ios-desktop/apps/clock-app', '../../js/aosp/alarm-ringtone.js'))",
+          "line": "    expect(resolveImportPath('aosp-desktop/apps/clock-app', '../../js/aosp/alarm-ringtone.js'))",
           "state": "assertion"
         }
       ]
@@ -489,13 +489,13 @@
     },
     {
       "file": "lyric-merge.test.js",
-      "ref": "ios-desktop/js/apps/lyricmaker.js",
+      "ref": "aosp-desktop/js/apps/lyricmaker.js",
       "state": "guard",
       "disposition": "keep（负向存在性守卫·vendor 禁入/旧户口清退纪律——语义即不得存在）",
       "evidence": [
         {
           "lineNo": 173,
-          "line": "    expect(existsSync(join(ROOT, 'ios-desktop/js/apps/lyricmaker.js'))).toBe(false);",
+          "line": "    expect(existsSync(join(ROOT, 'aosp-desktop/js/apps/lyricmaker.js'))).toBe(false);",
           "state": "guard"
         }
       ],
@@ -503,13 +503,13 @@
     },
     {
       "file": "lyric-merge.test.js",
-      "ref": "ios-desktop/apps/lyricmaker",
+      "ref": "aosp-desktop/apps/lyricmaker",
       "state": "guard",
       "disposition": "keep（负向存在性守卫·vendor 禁入/旧户口清退纪律——语义即不得存在）",
       "evidence": [
         {
           "lineNo": 172,
-          "line": "    expect(existsSync(join(ROOT, 'ios-desktop/apps/lyricmaker'))).toBe(false);",
+          "line": "    expect(existsSync(join(ROOT, 'aosp-desktop/apps/lyricmaker'))).toBe(false);",
           "state": "guard"
         }
       ],
@@ -530,13 +530,13 @@
     },
     {
       "file": "markdown.test.js",
-      "ref": "ios-desktop/apps/markdown/marked.min.js",
+      "ref": "aosp-desktop/apps/markdown/marked.min.js",
       "state": "guard",
       "disposition": "keep（负向存在性守卫·vendor 禁入/旧户口清退纪律——语义即不得存在）",
       "evidence": [
         {
           "lineNo": 121,
-          "line": "    expect(existsSync(join(ROOT, 'ios-desktop/apps/markdown/marked.min.js'))).toBe(false);",
+          "line": "    expect(existsSync(join(ROOT, 'aosp-desktop/apps/markdown/marked.min.js'))).toBe(false);",
           "state": "guard"
         }
       ],
@@ -607,7 +607,7 @@
       "evidence": [
         {
           "lineNo": 14,
-          "line": "import { PAGED_VIEW, SNAP, resolveSnapTarget, resolveSnapFromDisplacement } from '../ios-desktop/js/aosp/paged-view.js';",
+          "line": "import { PAGED_VIEW, SNAP, resolveSnapTarget, resolveSnapFromDisplacement } from '../aosp-desktop/js/aosp/paged-view.js';",
           "state": "input"
         },
         {
@@ -629,13 +629,13 @@
     },
     {
       "file": "pdf.test.js",
-      "ref": "ios-desktop/apps/pdf/pdf.min.js",
+      "ref": "aosp-desktop/apps/pdf/pdf.min.js",
       "state": "guard",
       "disposition": "keep（负向存在性守卫·vendor 禁入/旧户口清退纪律——语义即不得存在）",
       "evidence": [
         {
           "lineNo": 130,
-          "line": "    expect(existsSync(join(ROOT, 'ios-desktop/apps/pdf/pdf.min.js'))).toBe(false);",
+          "line": "    expect(existsSync(join(ROOT, 'aosp-desktop/apps/pdf/pdf.min.js'))).toBe(false);",
           "state": "guard"
         }
       ],
@@ -643,13 +643,13 @@
     },
     {
       "file": "pdf.test.js",
-      "ref": "ios-desktop/apps/pdf/pdf.worker.min.js",
+      "ref": "aosp-desktop/apps/pdf/pdf.worker.min.js",
       "state": "guard",
       "disposition": "keep（负向存在性守卫·vendor 禁入/旧户口清退纪律——语义即不得存在）",
       "evidence": [
         {
           "lineNo": 131,
-          "line": "    expect(existsSync(join(ROOT, 'ios-desktop/apps/pdf/pdf.worker.min.js'))).toBe(false);",
+          "line": "    expect(existsSync(join(ROOT, 'aosp-desktop/apps/pdf/pdf.worker.min.js'))).toBe(false);",
           "state": "guard"
         }
       ],
@@ -694,12 +694,12 @@
       "evidence": [
         {
           "lineNo": 106,
-          "line": "    const ps = src('ios-desktop/js/page-stack.js');",
+          "line": "    const ps = src('aosp-desktop/js/page-stack.js');",
           "state": "input"
         },
         {
           "lineNo": 136,
-          "line": "    const ps = src('ios-desktop/js/page-stack.js');",
+          "line": "    const ps = src('aosp-desktop/js/page-stack.js');",
           "state": "input"
         },
         {
@@ -722,7 +722,7 @@
         },
         {
           "lineNo": 269,
-          "line": "    const aw = src('ios-desktop/js/app-window.js');",
+          "line": "    const aw = src('aosp-desktop/js/app-window.js');",
           "state": "input"
         }
       ]
@@ -766,12 +766,12 @@
       "evidence": [
         {
           "lineNo": 4,
-          "line": "//   · ios-desktop/js/aosp/wellbeing-focus.js 纯逻辑真跑：常量（KEY/schema/限时上限 1440/清单上限 64）/",
+          "line": "//   · aosp-desktop/js/aosp/wellbeing-focus.js 纯逻辑真跑：常量（KEY/schema/限时上限 1440/清单上限 64）/",
           "state": "comment"
         },
         {
           "lineNo": 31,
-          "line": "} from '../ios-desktop/js/aosp/wellbeing-focus.js';",
+          "line": "} from '../aosp-desktop/js/aosp/wellbeing-focus.js';",
           "state": "input"
         },
         {

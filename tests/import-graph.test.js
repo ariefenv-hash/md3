@@ -85,21 +85,21 @@ describe('A. extractRelImports（三类相对 import 收口）', () => {
 
 describe('B. 相对 import 解析（扩展名策略 + 越界防护）', () => {
   test('B1 带扩展名直接归一（#260 真实形态：apps/clock-app → js/aosp）', () => {
-    expect(resolveImportPath('ios-desktop/apps/clock-app', '../../js/aosp/alarm-ringtone.js'))
-      .toBe('ios-desktop/js/aosp/alarm-ringtone.js');
+    expect(resolveImportPath('aosp-desktop/apps/clock-app', '../../js/aosp/alarm-ringtone.js'))
+      .toBe('aosp-desktop/js/aosp/alarm-ringtone.js');
   });
 
 
 
   test('B3 带扩展名 → 单候选（不发散）', () => {
-    expect(resolveImportCandidates('ios-desktop/js', './pkg/zip-reader.js'))
-      .toEqual(['ios-desktop/js/pkg/zip-reader.js']);
+    expect(resolveImportCandidates('aosp-desktop/js', './pkg/zip-reader.js'))
+      .toEqual(['aosp-desktop/js/pkg/zip-reader.js']);
   });
 
   test('B4 越出根返回 null / 非相对说明符拒绝', () => {
-    expect(resolveImportPath('ios-desktop/apps/x', '../../../../outside.js')).toBe(null);
-    expect(resolveImportPath('ios-desktop/apps/x', 'vue')).toBe(null);
-    expect(resolveImportPath('ios-desktop/apps/x', '')).toBe(null);
+    expect(resolveImportPath('aosp-desktop/apps/x', '../../../../outside.js')).toBe(null);
+    expect(resolveImportPath('aosp-desktop/apps/x', 'vue')).toBe(null);
+    expect(resolveImportPath('aosp-desktop/apps/x', '')).toBe(null);
     expect(resolveImportPath('', './a.js')).toBe(null);
   });
 
@@ -169,7 +169,7 @@ describe('D. 根因面实况（源码在位 + import 链真实）', () => {
 
 
   test('D2 alarm-ringtone.js 源码在位（补复制通道的数据源）', () => {
-    expect(existsSync(path.join(ROOT, 'ios-desktop/js/aosp/alarm-ringtone.js'))).toBe(true);
+    expect(existsSync(path.join(ROOT, 'aosp-desktop/js/aosp/alarm-ringtone.js'))).toBe(true);
   });
 
 

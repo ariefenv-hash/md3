@@ -20,14 +20,14 @@ import { dirname, join } from 'node:path';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const src = (p) => readFileSync(join(ROOT, p), 'utf-8');
 
-const settingsJs = src('ios-desktop/js/apps/settings.js');
-const installerJs = src('ios-desktop/js/apps/installer.js');
-const installerCss = src('ios-desktop/css/installer-app.css');
-const recorderJs = src('ios-desktop/js/apps/recorder.js');
-const mailJs = src('ios-desktop/js/apps/mail.js');
-const m3eJs = src('ios-desktop/js/m3e.js');
-const miniJs = src('ios-desktop/apps/translate/m3e-mini.js');
-const translateHtml = src('ios-desktop/apps/translate/index.html');
+const settingsJs = src('aosp-desktop/js/apps/settings.js');
+const installerJs = src('aosp-desktop/js/apps/installer.js');
+const installerCss = src('aosp-desktop/css/installer-app.css');
+const recorderJs = src('aosp-desktop/js/apps/recorder.js');
+const mailJs = src('aosp-desktop/js/apps/mail.js');
+const m3eJs = src('aosp-desktop/js/m3e.js');
+const miniJs = src('aosp-desktop/apps/translate/m3e-mini.js');
+const translateHtml = src('aosp-desktop/apps/translate/index.html');
 const swJs = src('sw.js');
 
 // ==================== A. LoadingIndicator 全系统铺开 ====================
@@ -55,7 +55,7 @@ describe('v7.73 · A LoadingIndicator 铺进 4 个等待场景', () => {
   test('A3a translate：m3e-mini.js 存在且与宿主 m3e.js 几何管线同构（v7.75 忠实源文件版）', async () => {
     // 宿主纯函数内核（顶点表 + 形变缓冲 + 缩放因子）
     const { M3E_LOADER_SHAPES, M3E_LOADER_MORPHS, M3E_SHAPE_SCALE_FACTOR } = await import(
-      join(ROOT, 'ios-desktop/js/m3e.js')
+      join(ROOT, 'aosp-desktop/js/m3e.js')
     );
     // 内嵌引擎（classic IIFE → 经 new Function 注入假 window 取出导出）
     const fakeWindow = {};
@@ -126,7 +126,7 @@ describe('v7.73 · B installer tabs 换装 M3E connected ButtonGroup', () => {
   });
 
   test('m3e.css 提供 connected 语义（激活段 + 按压内角变形）', () => {
-    const m3eCss = src('ios-desktop/css/m3e.css');
+    const m3eCss = src('aosp-desktop/css/m3e.css');
     expect(m3eCss).toContain('.m3e-btngroup .m3e-bg-seg.on');
     expect(m3eCss).toContain('.m3e-btngroup .m3e-bg-seg:active { border-radius: 15px; }');
   });
@@ -149,7 +149,7 @@ describe('v7.73 · C mail FAB 换装 M3E SplitButton', () => {
 
   test('行为：helpers 在真实 DOM 上驱动（聚焦搜索 / 已读置透明 / 开关菜单）', async () => {
     document.body.innerHTML = '';
-    await import(join(ROOT, 'ios-desktop/js/apps/mail.js'));
+    await import(join(ROOT, 'aosp-desktop/js/apps/mail.js'));
     expect(typeof window.__mailFabMenu).toBe('function');
     expect(typeof window.__mailFabAct).toBe('function');
     expect(typeof window.__mailFabClose).toBe('function');

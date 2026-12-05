@@ -22,14 +22,14 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const src = (p) => readFileSync(join(ROOT, p), 'utf-8');
 
 describe('v7.79→v7.87 · QS 滑条（AOSP 源码 1:1 重植：PlatformSlider + M3E 竖置）', () => {
-  const html = src('ios-desktop/index.html');
-  const css = src('ios-desktop/css/pull-panels.css');
-  const js = src('ios-desktop/js/quick-settings.js');
+  const html = src('aosp-desktop/index.html');
+  const css = src('aosp-desktop/css/pull-panels.css');
+  const js = src('aosp-desktop/js/quick-settings.js');
 
   test('DOM 结构：亮度 r1 竖柄版四层（frame/row/track: active+inactive+thumb+双份图标）；音量滑条已迁出 Shade（v7.88 音量键对话框接管）', () => {
     expect(html).toContain('class="qs-brightness" id="qsBrightnessBar"');
     // v7.90：回归 r1 基准 BrightnessSlider.kt 竖条 thumb 版（几何与被退役的
-    // aosp17-shade 子应用 BrightnessSlider.ts 同源，此次直接落地 ios-desktop 本体）
+    // aosp17-shade 子应用 BrightnessSlider.ts 同源，此次直接落地 aosp-desktop 本体）
     expect(html).toContain('class="qs-bs-frame"');
     expect(html).toContain('class="qs-bs-row"');
     expect(html).toContain('class="qs-bs-track" id="qsBsTrack"');
@@ -94,27 +94,27 @@ describe('v7.79→v7.87 · QS 滑条（AOSP 源码 1:1 重植：PlatformSlider +
   });
 
   test('音量流图标 = AOSP 原始 pathData：ic_volume_media（音符）/ ic_volume_media_mute（斜杠音符），由 volume-dialog.js 驱动', () => {
-    const vd = src('ios-desktop/js/volume-dialog.js');
+    const vd = src('aosp-desktop/js/volume-dialog.js');
     expect(vd).toContain('ICONS.volume_media_mute || ICONS.volume_mute');
     expect(vd).toContain('ICONS.volume_media || ICONS.volume');
-    expect(src('ios-desktop/js/icons.js')).toMatch(/volume_media: `<svg viewBox="0 0 24 24"/);
-    expect(src('ios-desktop/js/icons.js')).toMatch(/volume_media_mute: `<svg viewBox="0 0 24 24"/);
+    expect(src('aosp-desktop/js/icons.js')).toMatch(/volume_media: `<svg viewBox="0 0 24 24"/);
+    expect(src('aosp-desktop/js/icons.js')).toMatch(/volume_media_mute: `<svg viewBox="0 0 24 24"/);
   });
 
   test('v7.88：静音语义由音量键承接（AudioVolumeMute 切换），QS 面板静音钮退役', () => {
     expect(js).not.toContain('muteBtn');
-    expect(src('ios-desktop/js/volume-dialog.js')).toContain("e.key === 'AudioVolumeMute'");
+    expect(src('aosp-desktop/js/volume-dialog.js')).toContain("e.key === 'AudioVolumeMute'");
   });
 });
 
 describe('v7.79 · 磁贴体系（stadium / 图标底座 / zone2 清除）', () => {
-  const css = src('ios-desktop/css/pull-panels.css');
-  const js = src('ios-desktop/js/quick-settings.js');
+  const css = src('aosp-desktop/css/pull-panels.css');
+  const js = src('aosp-desktop/js/quick-settings.js');
 
   test('磁贴统一 stadium：激活不再变形（旧 18px 圆角与 grow/squeeze 全清）', () => {
     // v7.93：scale(0.985) 退役 → Bounceable 容器联动（源码按压无 scale）
     expect(css).not.toContain('.qs-tile-pill:active {\n  transform: scale(0.985);\n}');
-    expect(src('ios-desktop/js/tile-bounce.js')).toContain('BOUNCE_SIZE');
+    expect(src('aosp-desktop/js/tile-bounce.js')).toContain('BOUNCE_SIZE');
     expect(css).not.toContain('qs-grow');
     expect(css).not.toContain('qs-squeeze');
     expect(css).not.toContain('border-radius: 18px;');
@@ -137,26 +137,26 @@ describe('v7.79 · 磁贴体系（stadium / 图标底座 / zone2 清除）', () 
   test('蓝牙激活图标切换：bluetooth_connected（v2 ROSE Ceramics 特写带侧点）', () => {
     expect(js).toContain("tile.id === 'bluetooth' && tileActive && ICONS.bluetooth_connected");
     expect(js).toContain("const iconKey = (tileActive && ICONS.bluetooth_connected) ? 'bluetooth_connected' : tile.iconKey;");
-    expect(src('ios-desktop/js/icons.js')).toMatch(/bluetooth_connected: `<svg viewBox="0 -960 960 960"/);
+    expect(src('aosp-desktop/js/icons.js')).toMatch(/bluetooth_connected: `<svg viewBox="0 -960 960 960"/);
   });
 
   test('蓝牙面板带总开关（开关功能自磁贴迁入面板）', () => {
-    expect(src('ios-desktop/js/qs-sheets.js')).toMatch(/function openBluetoothSheet\(sourceEl\) \{[^]*?trailing: 'switch'/); // 定义随批20迁 QSS
+    expect(src('aosp-desktop/js/qs-sheets.js')).toMatch(/function openBluetoothSheet\(sourceEl\) \{[^]*?trailing: 'switch'/); // 定义随批20迁 QSS
     expect(js).toContain("import { openQsSheet, quantizeCounterScale, closeQsSheet, openNetworkSheet, openBluetoothSheet, openModesSheet } from './qs-sheets.js'"); // 宿主接线锚（批20 六名含转出口三件）
   });
 
   test('编辑视图统一双列宽磁贴清单（v2/v3 编辑器实锤 · 批22 随簇归源 qs-edit.js）', () => {
-    const css2 = src('ios-desktop/css/pull-panels.css');
-    const qse = src('ios-desktop/js/qs-edit.js');
+    const css2 = src('aosp-desktop/css/pull-panels.css');
+    const qse = src('aosp-desktop/js/qs-edit.js');
     expect(css2).toContain('.edit-tiles-view .qs-tiles-grid {\n  grid-template-columns: repeat(2, minmax(0, 1fr));\n}');
     expect(qse).toContain("el.className = `qs-tile-pill active size-wide ${isSmall ? 'is-small-in-editor' : ''}`;");
   });
 });
 
 describe('v7.79 · 页脚与媒体卡', () => {
-  const html = src('ios-desktop/index.html');
-  const css = src('ios-desktop/css/pull-panels.css');
-  const js = src('ios-desktop/js/quick-settings.js');
+  const html = src('aosp-desktop/index.html');
+  const css = src('aosp-desktop/css/pull-panels.css');
+  const js = src('aosp-desktop/js/quick-settings.js');
 
   test('页脚：构建号 + 页码点（激活长条）+ 幽灵铅笔 + 主色电源钮', () => {
     expect(html).toContain('17 (CQ1A.251005.002)'); // v8.22 #55④：构建号文案升 A17（B→C 字母递进）

@@ -19,7 +19,7 @@ import {
   estimateChargeSeconds,
   formatPerPct,
   formatDuration,
-} from '../ios-desktop/js/battery-service.js';
+} from '../aosp-desktop/js/battery-service.js';
 
 const MIN = 60_000;
 

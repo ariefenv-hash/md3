@@ -36,13 +36,13 @@ import {
   createBottomsheetAnimationSpec,
   bottomSheetForSysUi,
   MAX_SCALE_DELTA_DP,
-} from '../ios-desktop/js/aosp/back-animation.js';
+} from '../aosp-desktop/js/aosp/back-animation.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const read = (p) => readFileSync(path.join(here, '..', p), 'utf-8');
 
-const GESTURES = read('ios-desktop/js/gestures.js');
-const MODULE_SRC = read('ios-desktop/js/aosp/back-animation.js');
+const GESTURES = read('aosp-desktop/js/gestures.js');
+const MODULE_SRC = read('aosp-desktop/js/aosp/back-animation.js');
 const PKG = JSON.parse(read('package.json'));
 
 const closeTo = (actual, expected, eps = 1e-3) =>

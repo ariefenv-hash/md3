@@ -25,17 +25,17 @@ const THRESHOLD = 3000;
 // 存量豁免名单（#284 审计卷盘点时点 = v11.03/28f5a243 唯一 >3000 手写文件；只出不进：
 // 文件缩行不退出豁免，防「拆到 2999 行被拦截」乒乓）
 const EXEMPT = [
-  'ios-desktop/js/apps/settings.js',
+  'aosp-desktop/js/apps/settings.js',
 ];
 
 // issue #284 证据表六件（v10.72 实测口径；行数随树演进以生成时现值为准）
 const MONOLITHS = [
-  { path: 'ios-desktop/js/apps/settings.js', kind: 'js' },
-  { path: 'ios-desktop/apps/music/index.html', kind: 'html' },
-  { path: 'ios-desktop/css/pull-panels.css', kind: 'css' },
-  { path: 'ios-desktop/js/app-window.js', kind: 'js' },
-  { path: 'ios-desktop/js/quick-settings.js', kind: 'js' },
-  { path: 'ios-desktop/js/recent-apps.js', kind: 'js' },
+  { path: 'aosp-desktop/js/apps/settings.js', kind: 'js' },
+  { path: 'aosp-desktop/apps/music/index.html', kind: 'html' },
+  { path: 'aosp-desktop/css/pull-panels.css', kind: 'css' },
+  { path: 'aosp-desktop/js/app-window.js', kind: 'js' },
+  { path: 'aosp-desktop/js/quick-settings.js', kind: 'js' },
+  { path: 'aosp-desktop/js/recent-apps.js', kind: 'js' },
 ];
 
 function scanJs(lines) {

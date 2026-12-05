@@ -14,7 +14,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const URL = 'http://127.0.0.1:8081/ios-desktop/index.html?nolock=1';
+const URL = 'http://127.0.0.1:8081/aosp-desktop/index.html?nolock=1';
 const OUT = join(root, 'docs/v810');
 
 const browser = await chromium.launch({
@@ -30,7 +30,7 @@ await page.waitForTimeout(1200);
 
 // ---------- 页面内安装夹具 + 采样循环 ----------
 const installed = await page.evaluate(async () => {
-  const mod = await import('/ios-desktop/js/m3-controls.js');
+  const mod = await import('/aosp-desktop/js/m3-controls.js');
   const label = document.createElement('label');
   label.className = 'md3-switch';
   label.id = 'v810-fixture';

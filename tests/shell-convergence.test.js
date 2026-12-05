@@ -10,7 +10,7 @@
 //     lock-screen / lock-quotes / terminal-core / files / recorder / settings(5 处)
 //     / settings-appnotif / settings-wellbeing —— 18 个调用点
 //   · clock-app 收编（v11.50 九应用清单外余量：app.mjs esc 委托 + head 引入行）
-//   · 壳层 ios-desktop/index.html head 先载 sanitize.js（经典脚本先于 main.js
+//   · 壳层 aosp-desktop/index.html head 先载 sanitize.js（经典脚本先于 main.js
 //     ESM 图谱求值——装载时序评估结论：经典脚本位置即零缺省，dist-smoke 实证）
 //   · recorder.js 历史漏转义 bug 随单源化根治（原 /\\"/g 匹配「反斜杠+引号」
 //     序列、裸引号不转义——潜伏属性注入面）
@@ -19,7 +19,7 @@
 // 断言面（与 sanitize-adoption.test.js 互补不重叠——该文件管 apps/ 面，
 // 本文件管壳层面）：
 //  A. 委托调用面锚（14 文件全量消费 + 规模守恒 ≥19）
-//  B. 壳层全域负向锚（ios-desktop/js/** 零本地转义正则链）
+//  B. 壳层全域负向锚（aosp-desktop/js/** 零本地转义正则链）
 //  C. recorder.js 真 bug 根治锚
 //  D. 壳层装载锚（index.html 引入行 + setup 预载）
 //  E. v801 契约兼容锚（settings escapeHtml 签名保留；v11.50 #284 批 7 簇迁后真身 = settings-pages/notif.js，E1 切源）
@@ -37,21 +37,21 @@ const R = (p) => readFileSync(resolve(ROOT, p), 'utf-8');
 
 // 壳层收编清单（v11.60 起 13 文件，委托调用点合计 15：批 6/批 7 簇迁出后 16，v11.60 app-bus 随 deliveryNotification 退役再退 1）
 const SHELL_FILES = [
-  'ios-desktop/js/notifications.js',
+  'aosp-desktop/js/notifications.js',
   // v11.60 假转发摘除：app-bus.js 退网 —— deliveryNotification 退役后全文件零 HTML 拼装面，
   // escapeHtml（window.__mdEscape 委托）随簇退役；A3 壳层基线同步 16→15
-  'ios-desktop/js/share-sheet.js',
-  'ios-desktop/js/permissions.js',
-  'ios-desktop/js/status-bar.js',
-  'ios-desktop/js/iframe-app.js',
-  'ios-desktop/js/lock-screen.js',
-  'ios-desktop/js/lock-quotes.js',
-  'ios-desktop/js/terminal-core.js',
-  'ios-desktop/js/apps/files.js',
-  'ios-desktop/js/apps/recorder.js',
-  'ios-desktop/js/apps/settings.js',
-  'ios-desktop/js/apps/settings-appnotif.js',
-  'ios-desktop/js/apps/settings-wellbeing.js',
+  'aosp-desktop/js/share-sheet.js',
+  'aosp-desktop/js/permissions.js',
+  'aosp-desktop/js/status-bar.js',
+  'aosp-desktop/js/iframe-app.js',
+  'aosp-desktop/js/lock-screen.js',
+  'aosp-desktop/js/lock-quotes.js',
+  'aosp-desktop/js/terminal-core.js',
+  'aosp-desktop/js/apps/files.js',
+  'aosp-desktop/js/apps/recorder.js',
+  'aosp-desktop/js/apps/settings.js',
+  'aosp-desktop/js/apps/settings-appnotif.js',
+  'aosp-desktop/js/apps/settings-wellbeing.js',
 ];
 
 describe('v240 壳层收编 A：委托调用面（v11.60 起 13 文件全量消费单源）', () => {
@@ -77,7 +77,7 @@ describe('v240 壳层收编 A：委托调用面（v11.60 起 13 文件全量消�
 
 describe('v240 壳层收编 C：recorder.js 真 bug 根治', () => {
   it('C1 历史漏转义形态退役：/\\"/g 序列匹配不再存在，裸引号经单源正确转义', () => {
-    const src = R('ios-desktop/js/apps/recorder.js');
+    const src = R('aosp-desktop/js/apps/recorder.js');
     expect(src).toContain('return window.__mdEscape(s);');
     expect(src).not.toContain("'&quot;'"); // 本地映射字面量退役
     expect(src.includes('/\\\\"/g')).toBe(false);
@@ -88,14 +88,14 @@ describe('v240 壳层收编 C：recorder.js 真 bug 根治', () => {
 
 describe('v240 壳层收编 D：装载时序锚（壳 head 先载 + 测试环境预载）', () => {
   it('D1 壳层 index.html head 引入 sanitize.js（经典脚本先于 main.js ESM 求值）', () => {
-    const shell = R('ios-desktop/index.html');
+    const shell = R('aosp-desktop/index.html');
     expect(shell).toContain('<script src="apps/_shared/sanitize.js"></script>');
     // 先于模块图谱：引入行位置在 main.js module script 之前
     expect(shell.indexOf('apps/_shared/sanitize.js')).toBeLessThan(shell.indexOf('type="module"'));
   });
 
   it('D2 测试环境全环境预载（tests/setup.js import sanitize.js）', () => {
-    expect(R('tests/setup.js')).toContain("import '../ios-desktop/apps/_shared/sanitize.js';");
+    expect(R('tests/setup.js')).toContain("import '../aosp-desktop/apps/_shared/sanitize.js';");
   });
 
   it('D3 happy-dom 真跑：壳层委托链路端到端零缺省（模拟 shell 调用面）', () => {
@@ -107,7 +107,7 @@ describe('v240 壳层收编 D：装载时序锚（壳 head 先载 + 测试环境
 
 describe('v240 壳层收编 E：v801 契约兼容（settings escapeHtml 签名保留；v11.50 #284 批 7 簇迁切源）', () => {
   it('E1 function escapeHtml(s) 签名在（委托体），NOTIF_PAGE_SCRIPT 调用点零改动（真身已迁 settings-pages/notif.js）', () => {
-    const s = R('ios-desktop/js/apps/settings-pages/notif.js');
+    const s = R('aosp-desktop/js/apps/settings-pages/notif.js');
     expect(s).toContain('function escapeHtml(s)');
     expect(s).toContain('return window.__mdEscape(s);');
     const notif = s.slice(s.indexOf('const NOTIF_PAGE_SCRIPT'));
@@ -120,7 +120,7 @@ describe('v240 壳层收编 E：v801 契约兼容（settings escapeHtml 签名�
 
 describe('v240 壳层收编 G：escAttr 属性面超集锚（status-bar）', () => {
   it('G1 escAttr 委托单源（五字符超集，属性值转义安全：历史实现缺 \' 转义收编后补齐）', () => {
-    const s = R('ios-desktop/js/status-bar.js');
+    const s = R('aosp-desktop/js/status-bar.js');
     expect(s).toContain('return window.__mdEscape(v);');
     // 历史 escAttr 只转 & " < >（缺 '）；单源超集补齐 —— 行为锚
     expect(window.__mdEscape("it's")).toBe('it&#39;s');

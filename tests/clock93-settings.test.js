@@ -11,13 +11,13 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import * as C from '../ios-desktop/apps/clock-app/clock93-core.mjs';
+import * as C from '../aosp-desktop/apps/clock-app/clock93-core.mjs';
 
 const ROOT = process.cwd();
 const read = (p) => readFileSync(join(ROOT, p), 'utf8');
-const HTML = () => read('ios-desktop/apps/clock-app/index.html');
-const APP = () => read('ios-desktop/apps/clock-app/app.mjs');
-const CORE = () => read('ios-desktop/apps/clock-app/clock93-core.mjs');
+const HTML = () => read('aosp-desktop/apps/clock-app/index.html');
+const APP = () => read('aosp-desktop/apps/clock-app/app.mjs');
+const CORE = () => read('aosp-desktop/apps/clock-app/clock93-core.mjs');
 const ZH = () => read('docs/reference/deskclock/gastown93/zh-strings.tsv');
 
 // ================================================================ ① 纯函数逻辑核

@@ -1,7 +1,7 @@
 // ==================== wellbeing-focus.test.js — #96 三期 应用计时器 + 专注模式（v11.50 · R110） ====================
 //
 // 覆盖：
-//   · ios-desktop/js/aosp/wellbeing-focus.js 纯逻辑真跑：常量（KEY/schema/限时上限 1440/清单上限 64）/
+//   · aosp-desktop/js/aosp/wellbeing-focus.js 纯逻辑真跑：常量（KEY/schema/限时上限 1440/清单上限 64）/
 //     clampLimitMin 归一（垃圾/负数/布尔→0=floor/上限钳制）/ normalizeWellbeingState
 //     （limits 逐项钳制零值剔除 + focusApps 去空去重保序截断 + focusActive 严格 true）/
 //     setAppLimit 纯函数（0=清除）/ setFocusApps 纯函数 / setFocusActive 纯函数 /
@@ -28,13 +28,13 @@ import {
   setAppLimit, setFocusApps, setFocusActive,
   pausedReason, remainingMs,
   parseWellbeingState, serializeWellbeingState, createWellbeingStore,
-} from '../ios-desktop/js/aosp/wellbeing-focus.js';
+} from '../aosp-desktop/js/aosp/wellbeing-focus.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => readFileSync(join(ROOT, p), 'utf-8');
-const WIN = read('ios-desktop/js/app-window.js');
-const SET = read('ios-desktop/js/apps/settings.js');
-const WB = read('ios-desktop/js/apps/settings-wellbeing.js');
+const WIN = read('aosp-desktop/js/app-window.js');
+const SET = read('aosp-desktop/js/apps/settings.js');
+const WB = read('aosp-desktop/js/apps/settings-wellbeing.js');
 const PKG = JSON.parse(read('package.json'));
 
 /** 极简 storage 桩（注入隔离单测） */
@@ -49,7 +49,7 @@ function memStorage() {
 
 describe('v11.50 #96 三期 常量与冻结形态', () => {
   it('KEY/schema/限时上限/清单上限冻结常量', () => {
-    expect(WELLBEING_FOCUS_KEY).toBe('ios-desktop:wellbeing-focus-v1');
+    expect(WELLBEING_FOCUS_KEY).toBe('aosp-desktop:wellbeing-focus-v1');
     expect(WELLBEING_FOCUS_SCHEMA_VERSION).toBe(1);
     expect(APP_LIMIT_MAX_MIN).toBe(1440);
     expect(FOCUS_APPS_MAX).toBe(64);
@@ -238,18 +238,18 @@ describe('v11.50 #96 三期 接线锚', () => {
 
 describe('v11.50 #96 三期 回归锚（既有面零触碰）', () => {
   it('usageStore 真源键未改写（#96 一期交付面）', () => {
-    const AU = read('ios-desktop/js/aosp/app-usage.js');
-    expect(AU).toContain("APP_USAGE_KEY = 'ios-desktop:app-usage-v1'");
+    const AU = read('aosp-desktop/js/aosp/app-usage.js');
+    expect(AU).toContain("APP_USAGE_KEY = 'aosp-desktop:app-usage-v1'");
   });
   it('focus.js 番茄钟语义未触碰（三模式分层裁决：会话级 DND 循环保留）', () => {
-    const F = read('ios-desktop/js/focus.js');
+    const F = read('aosp-desktop/js/focus.js');
     expect(F).toContain('const FOCUS_MIN = 25;');
     expect(F).toContain('const BREAK_MIN = 5;');
     expect(F).toContain('window.__focus');
   });
   it('profiles.js 快照键未改写（外观域零耦合）', () => {
-    const P = read('ios-desktop/js/profiles.js');
-    expect(P).toContain("const PROFILES_KEY = 'ios-desktop:profiles';");
+    const P = read('aosp-desktop/js/profiles.js');
+    expect(P).toContain("const PROFILES_KEY = 'aosp-desktop:profiles';");
   });
   it('appnotif 页 35 零触碰（v10.24 交付面）', () => {
     expect(SET).toContain('window.pushSubPage && window.pushSubPage(35)');

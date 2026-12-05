@@ -84,7 +84,7 @@ async function proceduralCase(page, c) {
   page.on('pageerror', (e) => out.errors.push(String(e)));
   await page.goto(BASE, { waitUntil: 'load', timeout: 30000 });
   await sleep(2400);
-  let frame = page.frames().find((f) => f.url().includes('ios-desktop/index.html'));
+  let frame = page.frames().find((f) => f.url().includes('aosp-desktop/index.html'));
   if (!frame) throw new Error('未找到 #sim-iframe 桌面文档');
 
   // 清开机弹层 + seed 预设 + 重载桌面帧（restoreWallpaper 启动恢复链接管）
@@ -94,11 +94,11 @@ async function proceduralCase(page, c) {
     ['md3PermissionOverlay', 'headsUpStack'].forEach((id) => {
       const e = document.getElementById(id); if (e) e.remove();
     });
-    localStorage.setItem('ios-desktop:procedural-wallpaper', preset);
+    localStorage.setItem('aosp-desktop:procedural-wallpaper', preset);
     location.reload();
   }, c.preset);
   await sleep(2600);
-  frame = page.frames().find((f) => f.url().includes('ios-desktop/index.html'));
+  frame = page.frames().find((f) => f.url().includes('aosp-desktop/index.html'));
   await frame.evaluate(FP_BOOT);
 
   // ---- 阶段0：桌面播放中，自校准（200ms 漂移率 + 40ms 最小可感差） ----
@@ -194,7 +194,7 @@ async function videoCase(page, c) {
   page.on('pageerror', (e) => out.errors.push(String(e)));
   await page.goto(BASE, { waitUntil: 'load', timeout: 30000 });
   await sleep(2400);
-  let frame = page.frames().find((f) => f.url().includes('ios-desktop/index.html'));
+  let frame = page.frames().find((f) => f.url().includes('aosp-desktop/index.html'));
   if (!frame) throw new Error('未找到 #sim-iframe 桌面文档');
   await frame.evaluate(() => {
     const b = document.querySelector('.power-dialog-card button[data-act="once"]');

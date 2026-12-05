@@ -13,7 +13,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const PORT = 8998;
-const BASE = `http://127.0.0.1:${PORT}/ios-desktop/index.html`;
+const BASE = `http://127.0.0.1:${PORT}/aosp-desktop/index.html`;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const EXE = process.env.CHROME_EXE || '/home/z/.cache/ms-playwright/chromium-1200/chrome-linux64/chrome';
 
@@ -55,20 +55,20 @@ try {
   const badge = await badgeText();
   const oldGone = await page.evaluate(() => ![...document.querySelectorAll('.status-bar .status-right span')].some((el) => el.textContent === '5G' && !el.querySelector('svg')));
   const expectBadge = await page.evaluate(async () => {
-    const { resolveMobileIconGroup, MOBILE_ICON_GROUPS } = await import('/ios-desktop/js/aosp/status-bar-policy.js');
+    const { resolveMobileIconGroup, MOBILE_ICON_GROUPS } = await import('/aosp-desktop/js/aosp/status-bar-policy.js');
     const et = (navigator.connection && navigator.connection.effectiveType) || '';
     return MOBILE_ICON_GROUPS[resolveMobileIconGroup(et)].badge;
   });
   A('P2 MobileIconGroup 徽章（SVG text=分级真值，旧纯文本退役）', badge === expectBadge && oldGone, `badge=${badge} expect=${expectBadge}`);
 
   // P3 ringer 链
-  await page.evaluate(async () => { (await import('/ios-desktop/js/sound-haptics.js')).setRingerMode('silent'); });
+  await page.evaluate(async () => { (await import('/aosp-desktop/js/sound-haptics.js')).setRingerMode('silent'); });
   await sleep(300);
   const s3a = await policySlots();
-  await page.evaluate(async () => { (await import('/ios-desktop/js/sound-haptics.js')).setRingerMode('vibrate'); });
+  await page.evaluate(async () => { (await import('/aosp-desktop/js/sound-haptics.js')).setRingerMode('vibrate'); });
   await sleep(300);
   const s3b = await policySlots();
-  await page.evaluate(async () => { (await import('/ios-desktop/js/sound-haptics.js')).setRingerMode('ring'); });
+  await page.evaluate(async () => { (await import('/aosp-desktop/js/sound-haptics.js')).setRingerMode('ring'); });
   await sleep(300);
   const s3c = await policySlots();
   A('P3 ringer 三态插槽链（silent→mute / vibrate→vibrate / ring→双隐）',
@@ -76,31 +76,31 @@ try {
     `silent=${s3a.join(',')} vibrate=${s3b.join(',')} ring=${s3c.join(',')}`);
 
   // P4 zen 覆盖链（先回 vibrate，再开勿扰 → vibrate 让位 zen）
-  await page.evaluate(async () => { (await import('/ios-desktop/js/sound-haptics.js')).setRingerMode('vibrate'); });
+  await page.evaluate(async () => { (await import('/aosp-desktop/js/sound-haptics.js')).setRingerMode('vibrate'); });
   await sleep(200);
-  await page.evaluate(async () => { (await import('/ios-desktop/js/quick-settings.js')).setDndActive(true, { silent: true }); });
+  await page.evaluate(async () => { (await import('/aosp-desktop/js/quick-settings.js')).setDndActive(true, { silent: true }); });
   await sleep(400);
   const s4 = await policySlots();
-  await page.evaluate(async () => { (await import('/ios-desktop/js/quick-settings.js')).setDndActive(false, { silent: true }); });
+  await page.evaluate(async () => { (await import('/aosp-desktop/js/quick-settings.js')).setDndActive(false, { silent: true }); });
   await sleep(300);
   A('P4 zen 覆盖 ringer（zen 显 + vibrate 隐，双隐语义）', s4.includes('zen') && !s4.includes('vibrate'), `slots=${s4.join(',')}`);
-  await page.evaluate(async () => { (await import('/ios-desktop/js/sound-haptics.js')).setRingerMode('ring'); });
+  await page.evaluate(async () => { (await import('/aosp-desktop/js/sound-haptics.js')).setRingerMode('ring'); });
 
   // P5 蓝牙磁贴链（syncTileState 程序化翻转 → 广播 → 快照重读）
-  await page.evaluate(async () => { (await import('/ios-desktop/js/quick-settings.js')).syncTileState('bluetooth', { active: false }); });
+  await page.evaluate(async () => { (await import('/aosp-desktop/js/quick-settings.js')).syncTileState('bluetooth', { active: false }); });
   await sleep(500);
   const s5a = await policySlots();
-  await page.evaluate(async () => { (await import('/ios-desktop/js/quick-settings.js')).syncTileState('bluetooth', { active: true }); });
+  await page.evaluate(async () => { (await import('/aosp-desktop/js/quick-settings.js')).syncTileState('bluetooth', { active: true }); });
   await sleep(500);
   const s5b = await policySlots();
   A('P5 蓝牙磁贴翻转链（关→插槽消失 / 开→恢复）', !s5a.includes('bluetooth') && s5b.includes('bluetooth'), `off=${s5a.join(',')} on=${s5b.join(',')}`);
 
   // P6 blocklist 治理链（setStatusbarBlocklist 持久化 + 事件同步）
-  await page.evaluate(async () => { (await import('/ios-desktop/js/status-bar.js')).setStatusbarBlocklist(['bluetooth']); });
+  await page.evaluate(async () => { (await import('/aosp-desktop/js/status-bar.js')).setStatusbarBlocklist(['bluetooth']); });
   await sleep(300);
   const s6a = await policySlots();
-  const stored = await page.evaluate(() => localStorage.getItem('ios-desktop:statusbar-icon-blocklist'));
-  await page.evaluate(async () => { (await import('/ios-desktop/js/status-bar.js')).setStatusbarBlocklist([]); });
+  const stored = await page.evaluate(() => localStorage.getItem('aosp-desktop:statusbar-icon-blocklist'));
+  await page.evaluate(async () => { (await import('/aosp-desktop/js/status-bar.js')).setStatusbarBlocklist([]); });
   await sleep(300);
   const s6b = await policySlots();
   A('P6 blocklist 治理链（排除→隐 + 持久化 + 复位→现）',

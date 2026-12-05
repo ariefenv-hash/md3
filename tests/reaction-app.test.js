@@ -21,13 +21,13 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const page = readFileSync(join(root, 'ios-desktop/apps/reaction/index.html'), 'utf8');
-const sanitizeSrc = readFileSync(join(root, 'ios-desktop/apps/_shared/sanitize.js'), 'utf8'); // #240：真实渲染路径含先载的共享净化源
-const wrapper = readFileSync(join(root, 'ios-desktop/js/apps/reaction.js'), 'utf8');
-const appsData = readFileSync(join(root, 'ios-desktop/js/apps-data.js'), 'utf8');
-const appIcons = readFileSync(join(root, 'ios-desktop/js/app-icons.js'), 'utf8');
-const icons = readFileSync(join(root, 'ios-desktop/js/icons.js'), 'utf8');
-const storageStats = readFileSync(join(root, 'ios-desktop/js/storage-stats.js'), 'utf8');
+const page = readFileSync(join(root, 'aosp-desktop/apps/reaction/index.html'), 'utf8');
+const sanitizeSrc = readFileSync(join(root, 'aosp-desktop/apps/_shared/sanitize.js'), 'utf8'); // #240：真实渲染路径含先载的共享净化源
+const wrapper = readFileSync(join(root, 'aosp-desktop/js/apps/reaction.js'), 'utf8');
+const appsData = readFileSync(join(root, 'aosp-desktop/js/apps-data.js'), 'utf8');
+const appIcons = readFileSync(join(root, 'aosp-desktop/js/app-icons.js'), 'utf8');
+const icons = readFileSync(join(root, 'aosp-desktop/js/icons.js'), 'utf8');
+const storageStats = readFileSync(join(root, 'aosp-desktop/js/storage-stats.js'), 'utf8');
 
 // ---------- 沙箱：求值页面内联脚本，取 __rxCore ----------
 function makeSandbox({ search = '', store } = {}) {

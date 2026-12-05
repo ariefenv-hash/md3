@@ -1,5 +1,5 @@
 // #283 处置②批次1：9 裸键收编的迁移回归锚（常青命名，#291 §1）
-// 守护：常量值为 ios-desktop: 新键 / 幂等迁移 IIFE 在位 / 旧键仅存回落引用 / 搬移链路语义。
+// 守护：常量值为 aosp-desktop: 新键 / 幂等迁移 IIFE 在位 / 旧键仅存回落引用 / 搬移链路语义。
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -9,16 +9,16 @@ const read = (f) => readFileSync(join(ROOT, f), 'utf8');
 
 // 与 apply-batch16.py 的 EDITS 同源（9 键 / 10 处常量定义）
 const CASES = [
-  ['ios-desktop/apps/books/index.html', 'BOOKS_PROGRESS_KEY', 'md3_books_progress_v1', 'ios-desktop:books-progress-v1'],
-  ['ios-desktop/apps/books/index.html', 'BOOKS_SETTINGS_KEY', 'md3_books_settings_v1', 'ios-desktop:books-settings-v1'],
-  ['ios-desktop/apps/messages/index.html', 'ROOM_STATE_KEY', 'md3_messages_rooms_v1', 'ios-desktop:messages-rooms-v1'],
-  ['ios-desktop/apps/messages/index.html', 'MSG_STATE_KEY', 'md3_messages_state_v1', 'ios-desktop:messages-state-v1'],
-  ['ios-desktop/apps/music/index.html', 'MUSIC_PREFS_KEY', 'md3_music_prefs_v1', 'ios-desktop:music-prefs-v1'],
-  ['ios-desktop/apps/safari/index.html', 'SESSION_KEY', 'md3_safari_session_v1', 'ios-desktop:safari-session-v1'],
-  ['ios-desktop/apps/stocks/index.html', 'PREFS_KEY', 'md3_stocks_prefs_v1', 'ios-desktop:stocks-prefs-v1'],
-  ['ios-desktop/apps/typing/index.html', 'FONT_KEY', 'typing.fontsize.v1', 'ios-desktop:typing-fontsize-v1'],
-  ['ios-desktop/js/apps/settings-ripple.js', 'RIPPLE_CFG_KEY', 'rippleCfg_v1', 'ios-desktop:ripple-config-v1'],
-  ['ios-desktop/js/charging-ripple.js', 'RIPPLE_CFG_KEY', 'rippleCfg_v1', 'ios-desktop:ripple-config-v1'],
+  ['aosp-desktop/apps/books/index.html', 'BOOKS_PROGRESS_KEY', 'md3_books_progress_v1', 'aosp-desktop:books-progress-v1'],
+  ['aosp-desktop/apps/books/index.html', 'BOOKS_SETTINGS_KEY', 'md3_books_settings_v1', 'aosp-desktop:books-settings-v1'],
+  ['aosp-desktop/apps/messages/index.html', 'ROOM_STATE_KEY', 'md3_messages_rooms_v1', 'aosp-desktop:messages-rooms-v1'],
+  ['aosp-desktop/apps/messages/index.html', 'MSG_STATE_KEY', 'md3_messages_state_v1', 'aosp-desktop:messages-state-v1'],
+  ['aosp-desktop/apps/music/index.html', 'MUSIC_PREFS_KEY', 'md3_music_prefs_v1', 'aosp-desktop:music-prefs-v1'],
+  ['aosp-desktop/apps/safari/index.html', 'SESSION_KEY', 'md3_safari_session_v1', 'aosp-desktop:safari-session-v1'],
+  ['aosp-desktop/apps/stocks/index.html', 'PREFS_KEY', 'md3_stocks_prefs_v1', 'aosp-desktop:stocks-prefs-v1'],
+  ['aosp-desktop/apps/typing/index.html', 'FONT_KEY', 'typing.fontsize.v1', 'aosp-desktop:typing-fontsize-v1'],
+  ['aosp-desktop/js/apps/settings-ripple.js', 'RIPPLE_CFG_KEY', 'rippleCfg_v1', 'aosp-desktop:ripple-config-v1'],
+  ['aosp-desktop/js/charging-ripple.js', 'RIPPLE_CFG_KEY', 'rippleCfg_v1', 'aosp-desktop:ripple-config-v1'],
 ];
 
 describe('#283 批次1 常量收编', () => {
@@ -36,10 +36,10 @@ describe('#283 批次1 常量收编', () => {
     });
   }
 
-  it('生成器分档：139 = ios-desktop 94 / settings 6 / android17 1 / bare 38（v11.60 #330 clock-axes-v1 收编后快照演进；史：原批1/批2 快照 113/67→121/75→批4a 131/85→批4b 134/88）', () => {
+  it('生成器分档：139 = aosp-desktop 94 / settings 6 / android17 1 / bare 38（v11.60 #330 clock-axes-v1 收编后快照演进；史：原批1/批2 快照 113/67→121/75→批4a 131/85→批4b 134/88）', () => {
     const j = JSON.parse(read('docs/audits/storage-keys-registry.json'));
-    expect(j.totals).toMatchObject({ all: 139, 'ios-desktop': 94, settings: 6, android17: 1, bare: 38 });
-    const names = j.groups['ios-desktop'].map((x) => x.name);
+    expect(j.totals).toMatchObject({ all: 139, 'aosp-desktop': 94, settings: 6, android17: 1, bare: 38 });
+    const names = j.groups['aosp-desktop'].map((x) => x.name);
     for (const [, , , NEW] of CASES) expect(names).toContain(NEW);
   });
 
@@ -72,35 +72,35 @@ function migrate(ls, C, OLD) {
 describe('#283 批次1 迁移语义', () => {
   it('旧键存在：搬移到新键并清除旧键', () => {
     const ls = makeLs({ 'md3_books_progress_v1': '{"p":42}' });
-    migrate(ls, 'ios-desktop:books-progress-v1', 'md3_books_progress_v1');
-    expect(ls._dump()).toEqual({ 'ios-desktop:books-progress-v1': '{"p":42}' });
+    migrate(ls, 'aosp-desktop:books-progress-v1', 'md3_books_progress_v1');
+    expect(ls._dump()).toEqual({ 'aosp-desktop:books-progress-v1': '{"p":42}' });
   });
 
   it('幂等：重复执行不产生变化', () => {
     const ls = makeLs({ 'rippleCfg_v1': 'cfg' });
-    migrate(ls, 'ios-desktop:ripple-config-v1', 'rippleCfg_v1');
+    migrate(ls, 'aosp-desktop:ripple-config-v1', 'rippleCfg_v1');
     const a = ls._dump();
-    migrate(ls, 'ios-desktop:ripple-config-v1', 'rippleCfg_v1');
+    migrate(ls, 'aosp-desktop:ripple-config-v1', 'rippleCfg_v1');
     expect(ls._dump()).toEqual(a);
   });
 
   it('新键已存在：不覆盖、不动旧键（回落期双写安全）', () => {
-    const ls = makeLs({ 'ios-desktop:typing-fontsize-v1': 'new', 'typing.fontsize.v1': 'old' });
-    migrate(ls, 'ios-desktop:typing-fontsize-v1', 'typing.fontsize.v1');
-    expect(ls.getItem('ios-desktop:typing-fontsize-v1')).toBe('new');
+    const ls = makeLs({ 'aosp-desktop:typing-fontsize-v1': 'new', 'typing.fontsize.v1': 'old' });
+    migrate(ls, 'aosp-desktop:typing-fontsize-v1', 'typing.fontsize.v1');
+    expect(ls.getItem('aosp-desktop:typing-fontsize-v1')).toBe('new');
     expect(ls.getItem('typing.fontsize.v1')).toBe('old');
   });
 
   it('双文件同键（rippleCfg）：两次 IIFE 先后执行结果一致', () => {
     const ls = makeLs({ rippleCfg_v1: 'cfg' });
-    migrate(ls, 'ios-desktop:ripple-config-v1', 'rippleCfg_v1');
-    migrate(ls, 'ios-desktop:ripple-config-v1', 'rippleCfg_v1');
-    expect(ls._dump()).toEqual({ 'ios-desktop:ripple-config-v1': 'cfg' });
+    migrate(ls, 'aosp-desktop:ripple-config-v1', 'rippleCfg_v1');
+    migrate(ls, 'aosp-desktop:ripple-config-v1', 'rippleCfg_v1');
+    expect(ls._dump()).toEqual({ 'aosp-desktop:ripple-config-v1': 'cfg' });
   });
 
   it('两者皆空 / Storage 抛异常：静默不抛', () => {
-    expect(() => migrate(makeLs(), 'ios-desktop:x', 'x')).not.toThrow();
+    expect(() => migrate(makeLs(), 'aosp-desktop:x', 'x')).not.toThrow();
     const boom = { getItem() { throw new Error('SecurityError'); }, setItem() {}, removeItem() {} };
-    expect(() => migrate(boom, 'ios-desktop:x', 'x')).not.toThrow();
+    expect(() => migrate(boom, 'aosp-desktop:x', 'x')).not.toThrow();
   });
 });

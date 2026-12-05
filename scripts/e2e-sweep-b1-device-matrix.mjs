@@ -34,7 +34,7 @@ const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
 let errors = [];
 page.on('pageerror', e => errors.push(String(e)));
 
-const URL = `http://127.0.0.1:${PORT}/ios-desktop/index.html?nolock=1`;
+const URL = `http://127.0.0.1:${PORT}/aosp-desktop/index.html?nolock=1`;
 
 // 通用几何采集器：桌面结构健康 + 溢出 + （可选）窗口几何
 const COLLECT = () => {

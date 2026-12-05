@@ -12,7 +12,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 
 // 经典脚本：引入即挂 window.PBNav（happy-dom 环境）
-import '../ios-desktop/apps/_shared/pb-nav.js';
+import '../aosp-desktop/apps/_shared/pb-nav.js';
 
 function mount() {
   const mk = (id) => {

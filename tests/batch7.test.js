@@ -18,8 +18,8 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const HTML = readFileSync(join(ROOT, 'ios-desktop/apps/game2048/index.html'), 'utf-8');
-const CORE = readFileSync(join(ROOT, 'ios-desktop/apps/game2048/core.js'), 'utf-8'); // v11.50 #286 续：game2048Core 真身（内联实现锚随上移走 core，v164/v166/v175 先例同律）
+const HTML = readFileSync(join(ROOT, 'aosp-desktop/apps/game2048/index.html'), 'utf-8');
+const CORE = readFileSync(join(ROOT, 'aosp-desktop/apps/game2048/core.js'), 'utf-8'); // v11.50 #286 续：game2048Core 真身（内联实现锚随上移走 core，v164/v166/v175 先例同律）
 const VITE = readFileSync(join(ROOT, 'vite.config.js'), 'utf-8');
 
 describe('v10.76 #181 第七批 game2048：令牌化收尾（非棋子类裸色）', () => {

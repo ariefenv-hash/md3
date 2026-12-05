@@ -4,7 +4,7 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-const ROOT = join(process.cwd(), 'ios-desktop/js');
+const ROOT = join(process.cwd(), 'aosp-desktop/js');
 const read = (f) => readFileSync(join(ROOT, f), 'utf8');
 
 describe('#274 innerHTML 插值转义回归', () => {

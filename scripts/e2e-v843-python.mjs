@@ -22,8 +22,8 @@ import { fileURLToPath } from 'node:url';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(root, 'docs/v843');
 mkdirSync(OUT, { recursive: true });
-const BASE = 'http://127.0.0.1:8084/ios-desktop/index.html';
-const APP_URL = 'http://127.0.0.1:8084/ios-desktop/apps/python/index.html';
+const BASE = 'http://127.0.0.1:8084/aosp-desktop/index.html';
+const APP_URL = 'http://127.0.0.1:8084/aosp-desktop/apps/python/index.html';
 const EXE = '/home/z/.cache/ms-playwright/chromium-1200/chrome-linux64/chrome';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 

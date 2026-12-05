@@ -19,13 +19,13 @@ import {
   VISIBILITY, REDACT_FALLBACK_TEXT, REDACTED_CARD_CLASS, NOTIF_SETTINGS_KEY, LOCK_MODE_DEFAULTS,
   clampVisibility, resolveLockMode, readLockMode, lockscreenGate,
   needsRedaction, redactedView, normalizeRedactionFields,
-} from '../ios-desktop/js/aosp/notification-redaction.js';
+} from '../aosp-desktop/js/aosp/notification-redaction.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const LS = readFileSync(join(ROOT, 'ios-desktop/js/lock-screen.js'), 'utf-8');
-const NOTI = readFileSync(join(ROOT, 'ios-desktop/js/notifications.js'), 'utf-8');
-const SET = readFileSync(join(ROOT, 'ios-desktop/js/apps/settings-pages/notif.js'), 'utf-8'); // v11.50 #284 批 7：默认值互锚切源至 NOTIF 簇真身（settings.js 簇体已迁 settings-pages/notif.js）
-const CSS = readFileSync(join(ROOT, 'ios-desktop/css/lock-screen.css'), 'utf-8');
+const LS = readFileSync(join(ROOT, 'aosp-desktop/js/lock-screen.js'), 'utf-8');
+const NOTI = readFileSync(join(ROOT, 'aosp-desktop/js/notifications.js'), 'utf-8');
+const SET = readFileSync(join(ROOT, 'aosp-desktop/js/apps/settings-pages/notif.js'), 'utf-8'); // v11.50 #284 批 7：默认值互锚切源至 NOTIF 簇真身（settings.js 簇体已迁 settings-pages/notif.js）
+const CSS = readFileSync(join(ROOT, 'aosp-desktop/css/lock-screen.css'), 'utf-8');
 const PKG = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf-8'));
 
 function memStorage(init) {

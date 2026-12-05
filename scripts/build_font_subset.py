@@ -15,7 +15,7 @@ import sys
 
 REPO = "/home/z/my-project/md3_repo"
 SRC = "/home/z/my-project/scripts/fontsrc"
-OUT_DIR = os.path.join(REPO, "ios-desktop", "assets", "fonts")
+OUT_DIR = os.path.join(REPO, "aosp-desktop", "assets", "fonts")
 TMP = "/home/z/my-project/scripts/fontsrc"
 
 FONTS = [
@@ -32,12 +32,12 @@ def walk(st):
 
 # ---------- 1. 扫描项目文本，收集候选图标名 ----------
 scan_files = []
-for root_dir in (os.path.join(REPO, "ios-desktop", "apps"), os.path.join(REPO, "ios-desktop", "js")):
+for root_dir in (os.path.join(REPO, "aosp-desktop", "apps"), os.path.join(REPO, "aosp-desktop", "js")):
     for dp, _, fns in os.walk(root_dir):
         for fn in fns:
             if fn.endswith((".html", ".js", ".css")):
                 scan_files.append(os.path.join(dp, fn))
-scan_files.append(os.path.join(REPO, "ios-desktop", "index.html"))
+scan_files.append(os.path.join(REPO, "aosp-desktop", "index.html"))
 corpus = "\n".join(open(fp, encoding="utf-8", errors="ignore").read() for fp in scan_files)
 
 static_names = set(re.findall(r'material-symbols-(?:rounded|outlined)[^>]*>\s*([a-z0-9_]+)\s*<', corpus))

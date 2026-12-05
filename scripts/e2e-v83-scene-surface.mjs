@@ -5,11 +5,11 @@
 // 判据③：展开后磁贴数量 = 全量集合（QQS 4 隐、网格 19 显）
 // 附加：通知区退场/回程反向交接/零 pageerror/p=0.5 形态截图
 //
-// 用法：MD3_BASE=http://127.0.0.1:8080/ios-desktop/index.html?nolock=1 node scripts/e2e-v83-scene-surface.mjs
+// 用法：MD3_BASE=http://127.0.0.1:8080/aosp-desktop/index.html?nolock=1 node scripts/e2e-v83-scene-surface.mjs
 import { chromium } from 'playwright';
 import { mkdirSync } from 'node:fs';
 
-const LIVE = process.env.MD3_BASE || 'http://127.0.0.1:8080/ios-desktop/index.html?nolock=1';
+const LIVE = process.env.MD3_BASE || 'http://127.0.0.1:8080/aosp-desktop/index.html?nolock=1';
 const OUT = process.env.E2E_OUT || '/home/z/my-project/e2e-v83';
 mkdirSync(OUT, { recursive: true });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));

@@ -51,69 +51,69 @@ beforeAll(async () => {
 
 describe('A. teardown 守卫源码锚（#232 typeof 守卫同族纪律）', () => {
   test('widget-board.js：clockTimer 1s 时钟守卫在位（run#447 实红站点）', () => {
-    const s = src('ios-desktop/js/widget-board.js');
+    const s = src('aosp-desktop/js/widget-board.js');
     expect(s).toContain("clockTimer = setInterval(() => {");
     expect(s).toMatch(/clockTimer = setInterval\(\(\) => \{\s*\n[^\}]*?if \(typeof document === 'undefined'\) \{ clearInterval\(clockTimer\); clockTimer = null; return; \}/);
   });
 
   test('widget-board.js：scheduleTimer 60s 日程轮询守卫在位', () => {
-    const s = src('ios-desktop/js/widget-board.js');
+    const s = src('aosp-desktop/js/widget-board.js');
     expect(s).toMatch(/scheduleTimer = setInterval\(\(\) => \{\s*\n[^\}]*?if \(typeof document === 'undefined'\) \{ clearInterval\(scheduleTimer\); scheduleTimer = null; return; \}/);
   });
 
   test('widget-board.js：pressTimer 两处长按守卫在位', () => {
-    const s = src('ios-desktop/js/widget-board.js');
+    const s = src('aosp-desktop/js/widget-board.js');
     const guards = s.match(/if \(typeof document === 'undefined'\) return;/g) || [];
     expect(guards.length).toBeGreaterThanOrEqual(2);
   });
 
   test('at-a-glance.js：cityTimer 30s 城市时钟守卫在位', () => {
-    const s = src('ios-desktop/js/at-a-glance.js');
+    const s = src('aosp-desktop/js/at-a-glance.js');
     expect(s).toMatch(/cityTimer = setInterval\(\(\) => \{\s*\n[^\}]*?if \(typeof document === 'undefined'\) \{ clearInterval\(cityTimer\); cityTimer = null; return; \}/);
   });
 
   test('focus.js：1s 专注 tick 守卫在位', () => {
-    const s = src('ios-desktop/js/focus.js');
+    const s = src('aosp-desktop/js/focus.js');
     expect(s).toMatch(/timer = setInterval\(\(\) => \{\s*\n[^\}]*?if \(typeof document === 'undefined'\) \{ clearInterval\(timer\); timer = null; return; \}/);
   });
 
   test('lock-screen.js：10s 锁屏时钟守卫在位（v837 刷新链序不破）', () => {
-    const s = src('ios-desktop/js/lock-screen.js');
+    const s = src('aosp-desktop/js/lock-screen.js');
     expect(s).toMatch(/setInterval\(\(\) => \{\s*\n\s*if \(typeof document === 'undefined'\) return;\s*\n\s*refreshClock\(\);\s*\n\s*\}, 10000\)/);
   });
 
   test('quick-settings.js：zen 60s 规则 tick 守卫在位', () => {
-    const s = src('ios-desktop/js/quick-settings.js');
+    const s = src('aosp-desktop/js/quick-settings.js');
     expect(s).toMatch(/setInterval\(\(\) => \{\s*\n\s*if \(typeof document === 'undefined'\) return;\s*\n\s*zenEvalRulesTick\(\);\s*\n\s*\}, 60000\)/);
   });
 
   test('quick-settings.js：recordTimerInterval 1s 录屏计时守卫在位', () => {
-    const s = src('ios-desktop/js/quick-settings.js');
+    const s = src('aosp-desktop/js/quick-settings.js');
     expect(s).toMatch(/recordTimerInterval = setInterval\(\(\) => \{\s*\n[^\}]*?if \(typeof document === 'undefined'\) \{ clearInterval\(recordTimerInterval\); recordTimerInterval = null; return; \}/);
   });
 
   test('volume-dialog.js：hintTimer 500ms 静音提示轮询守卫在位', () => {
-    const s = src('ios-desktop/js/volume-dialog.js');
+    const s = src('aosp-desktop/js/volume-dialog.js');
     expect(s).toMatch(/hintTimer = setInterval\(\(\) => \{\s*\n[^\}]*?if \(typeof document === 'undefined'\) \{ clearInterval\(hintTimer\); hintTimer = null; return; \}/);
   });
 
   test('m3e.js：看门狗自清范式仍在（既有范例回归锚，本版未触碰）', () => {
-    const s = src('ios-desktop/js/m3e.js');
+    const s = src('aosp-desktop/js/m3e.js');
     expect(s).toContain('if (stopped || !el.isConnected) { stopped = true; teardownWatchdog(); return; }');
   });
 
   test('main.js：顶层 1200ms 壁纸刷新回调守卫在位（run#491/#502 实红第三位点）', () => {
-    const s = src('ios-desktop/js/main.js');
+    const s = src('aosp-desktop/js/main.js');
     expect(s).toMatch(/setTimeout\(\(\) => \{\s*\n\s*\/\/ #232 第三位点[\s\S]*?if \(typeof window === 'undefined' \|\| typeof document === 'undefined'\) return;\s*\n\s*if \(window\.__lockTest/);
   });
 
   test('main.js：__tryUnlockAnim 500ms 上锁回调守卫在位（同族位点，v11.50 同律）', () => {
-    const s = src('ios-desktop/js/main.js');
+    const s = src('aosp-desktop/js/main.js');
     expect(s).toMatch(/setTimeout\(\(\) => \{\s*\n\s*\/\/ #232 同族守卫[\s\S]*?if \(typeof window === 'undefined' \|\| typeof document === 'undefined'\) return;\s*\n\s*lockNow\(\);\s*\n\s*\}, 500\)/);
   });
 
   test('status-bar.js：_minuteTimer 分钟级自递归链守卫在位（run#616 实红第十站）', () => {
-    const s = src('ios-desktop/js/status-bar.js');
+    const s = src('aosp-desktop/js/status-bar.js');
     expect(s).toMatch(/_minuteTimer = setTimeout\(\(\) => \{\s*\n\s*\/\/ #235 第十站守卫[\s\S]*?if \(typeof window === 'undefined' \|\| typeof document === 'undefined'\) return;\s*\n\s*updateAllStatusBars\(\);\s*\n\s*scheduleNextMinuteUpdate\(\);/);
   });
 });

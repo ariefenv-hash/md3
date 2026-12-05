@@ -26,7 +26,7 @@ const ROOT = resolve(__dirname, '..');
 const src = (p) => readFileSync(resolve(ROOT, p), 'utf8');
 
 describe('v8.27 #43① 容器几何：编辑视图内嵌 qsColumn（Scene 容器同构）', () => {
-  const html = src('ios-desktop/index.html');
+  const html = src('aosp-desktop/index.html');
 
   it('editTilesView 位于 qsColumn section 内（顶层 body 直属形态退役）', () => {
     const i = html.indexOf('<section class="qs-column" id="qsColumn">');
@@ -47,7 +47,7 @@ describe('v8.27 #43① 容器几何：编辑视图内嵌 qsColumn（Scene 容器
 });
 
 describe('v8.27 #43② 淡切形态：tween 500ms 交叉淡切（translate3d 底部上升退役）', () => {
-  const css = src('ios-desktop/css/pull-panels.css');
+  const css = src('aosp-desktop/css/pull-panels.css');
   const i = css.indexOf('.edit-tiles-view {');
   expect(i).toBeGreaterThan(-1);
   const seg = css.slice(i, css.indexOf('.edit-tiles-appbar', i));
@@ -80,7 +80,7 @@ describe('v8.27 #43② 淡切形态：tween 500ms 交叉淡切（translate3d 底
 });
 
 describe('v8.27 #43③ 宿主双轨跟随：经典 qsColumn ↔ dual dualQsPanel（迁移链同律 · 批22 随簇归源 qs-edit.js）', () => {
-  const js = src('ios-desktop/js/qs-edit.js');
+  const js = src('aosp-desktop/js/qs-edit.js');
   const i = js.indexOf('hostEditViewForCurrentMode');
   expect(i).toBeGreaterThan(-1);
   const seg = js.slice(i, js.indexOf('export function openEditTilesView', i));
@@ -105,7 +105,7 @@ describe('v8.27 #43③ 宿主双轨跟随：经典 qsColumn ↔ dual dualQsPanel
 
 describe('v8.27 #43④ 源码考证注记（勘误留痕）+ 既有编辑能力零回归', () => {
   it('HTML 注记：SceneKeys.EditMode fillMaxSize / tween 500 / 非底部 sheet 勘误', () => {
-    const html = src('ios-desktop/index.html');
+    const html = src('aosp-desktop/index.html');
     const i = html.indexOf('v8.27 #43：A17 Expressive EditMode');
     expect(i).toBeGreaterThan(-1);
     const seg = html.slice(i, i + 700);
@@ -115,25 +115,25 @@ describe('v8.27 #43④ 源码考证注记（勘误留痕）+ 既有编辑能力�
   });
 
   it('CSS 注记：tween(EDIT_MODE_TIME_MILLIS=500) / fractionRange 交叉淡切', () => {
-    const css = src('ios-desktop/css/pull-panels.css');
+    const css = src('aosp-desktop/css/pull-panels.css');
     expect(css).toContain('EDIT_MODE_TIME_MILLIS=500');
     expect(css).toContain('fractionRange');
   });
 
   it('既有编辑能力零回归：增删/尺寸手柄/Undo/Reset/手势拦截全部在位（批22 随簇归源 qs-edit.js）', () => {
-    const js = src('ios-desktop/js/qs-edit.js');
+    const js = src('aosp-desktop/js/qs-edit.js');
     expect(js).toContain('function renderEditTilesLists() {');
     expect(js).toContain('edit-resize-handle');
     expect(js).toContain('editTilesResetBtn');
     expect(js).toContain('function undoEditTiles() {');
     expect(js).not.toContain('function setQsActiveTiles'); // 访问器真源在宿主（胶水三件不随簇复制）
-    const gesture = src('ios-desktop/js/pull-down-gesture.js');
+    const gesture = src('aosp-desktop/js/pull-down-gesture.js');
     // 编辑态打开时阻塞下拉手势（返回手势语义，源码 BackHandler 同向）
     expect(gesture).toContain("editView.classList.contains('open')");
   });
 
   it('编辑视图 DOM 契约不变：back/undo 按钮 + active grid + available categories', () => {
-    const html = src('ios-desktop/index.html');
+    const html = src('aosp-desktop/index.html');
     const i = html.indexOf('id="editTilesView"');
     const seg = html.slice(i, html.indexOf('</section>', i));
     expect(seg).toContain('id="editTilesBackBtn"');

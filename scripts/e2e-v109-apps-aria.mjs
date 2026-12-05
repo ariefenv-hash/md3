@@ -22,7 +22,7 @@ page.on('pageerror', (e) => errors.push(String(e)));
 let pass = 0, fail = 0;
 for (const [app, min] of APPS) {
   try {
-    await page.goto(`${BASE}/ios-desktop/apps/${app}/index.html`, { waitUntil: 'load', timeout: 20000 });
+    await page.goto(`${BASE}/aosp-desktop/apps/${app}/index.html`, { waitUntil: 'load', timeout: 20000 });
     await page.waitForTimeout(600);
     const n = await page.evaluate(() =>
       document.querySelectorAll('[aria-label],[aria-live],[role]').length);
@@ -47,7 +47,7 @@ try {
 
 // weather timer.mjs 动态建面 aria 实测：开 keypad 建一个计时器卡再数
 try {
-  await page.goto(`${BASE}/ios-desktop/apps/weather/index.html`, { waitUntil: 'load', timeout: 20000 });
+  await page.goto(`${BASE}/aosp-desktop/apps/weather/index.html`, { waitUntil: 'load', timeout: 20000 });
   await page.waitForTimeout(800);
   // 动态创建路径依赖桌面注入；退而实证 timer.mjs 源码锚已被 vitest 覆盖，此处验证页面零错
   if (errors.length === 0) { console.log('PASS weather live 零 pageerror'); pass++; }

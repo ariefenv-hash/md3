@@ -7,11 +7,11 @@
 // ⑤ 平板 ≥600px：split 双列（QS 列 | 通知列）+ header 跨列 + QQS 隐藏 + 无场景切换
 // ⑥ 双端零 pageerror
 //
-// 用法：MD3_BASE=http://127.0.0.1:8791/md3/ios-desktop/index.html?nolock=1 node scripts/e2e-v784-unified.mjs
+// 用法：MD3_BASE=http://127.0.0.1:8791/md3/aosp-desktop/index.html?nolock=1 node scripts/e2e-v784-unified.mjs
 import { chromium } from 'playwright';
 import { mkdirSync } from 'node:fs';
 
-const LIVE = process.env.MD3_BASE || 'https://ariefenv-hash.github.io/md3/ios-desktop/index.html?nolock=1';
+const LIVE = process.env.MD3_BASE || 'https://ariefenv-hash.github.io/md3/aosp-desktop/index.html?nolock=1';
 const OUT = process.env.E2E_OUT || '/home/z/my-project/e2e-v784';
 mkdirSync(OUT, { recursive: true });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));

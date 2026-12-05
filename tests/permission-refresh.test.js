@@ -26,9 +26,9 @@ import { join } from 'node:path';
 
 const ROOT = join(__dirname, '..');
 const read = (p) => readFileSync(join(ROOT, p), 'utf-8');
-const PERM = read('ios-desktop/js/permissions.js');
-const MAIN = read('ios-desktop/js/main.js');
-const WEATHER = read('ios-desktop/apps/weather/index.html');
+const PERM = read('aosp-desktop/js/permissions.js');
+const MAIN = read('aosp-desktop/js/main.js');
+const WEATHER = read('aosp-desktop/apps/weather/index.html');
 
 // ==================== A. permissions.js 只读查询桥 ====================
 

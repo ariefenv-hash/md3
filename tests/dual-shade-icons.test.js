@@ -21,14 +21,14 @@ import { dirname, join } from 'node:path';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const src = (p) => readFileSync(join(ROOT, p), 'utf8');
 
-const iconsJs = src('ios-desktop/js/icons.js');
-const qsJs = src('ios-desktop/js/quick-settings.js');
+const iconsJs = src('aosp-desktop/js/icons.js');
+const qsJs = src('aosp-desktop/js/quick-settings.js');
 // #284 批21（v11.50）：电池节省簇（bs-pop 脉冲链）归源 js/qs-zen.js（§3.5 表第五行）
-const qszJs = src('ios-desktop/js/qs-zen.js');
-const html = src('ios-desktop/index.html');
-const css = src('ios-desktop/css/pull-panels.css');
-const dualJs = src('ios-desktop/js/dual-shade.js');
-const mainJs = src('ios-desktop/js/main.js');
+const qszJs = src('aosp-desktop/js/qs-zen.js');
+const html = src('aosp-desktop/index.html');
+const css = src('aosp-desktop/css/pull-panels.css');
+const dualJs = src('aosp-desktop/js/dual-shade.js');
+const mainJs = src('aosp-desktop/js/main.js');
 const swJs = src('sw.js');
 
 describe('v7.85 sw.js 版本推进', () => {

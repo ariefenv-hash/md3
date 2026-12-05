@@ -17,9 +17,9 @@ const R = (p) => readFileSync(path.join(ROOT, p), 'utf-8');
 let swSrc, regSrc, iframeSrc, installerSrc;
 beforeAll(() => {
   swSrc = R('sw.js');
-  regSrc = R('ios-desktop/js/pkg/pkg-registry.js');
-  iframeSrc = R('ios-desktop/js/iframe-app.js');
-  installerSrc = R('ios-desktop/js/apps/installer.js');
+  regSrc = R('aosp-desktop/js/pkg/pkg-registry.js');
+  iframeSrc = R('aosp-desktop/js/iframe-app.js');
+  installerSrc = R('aosp-desktop/js/apps/installer.js');
 });
 
 // ==================== ① 首开 404 自愈三件套 ====================
@@ -86,7 +86,7 @@ describe('v7.60 ② 页面侧：waitPkgServing 探测门 + iframe 自愈', () =>
   });
 
   it('iframeAppContent 支持 onLoadExtra 追加通道且不传时零行为变化', async () => {
-    const { iframeAppContent } = await import('../ios-desktop/js/iframe-app.js');
+    const { iframeAppContent } = await import('../aosp-desktop/js/iframe-app.js');
     const plain = iframeAppContent('apps/notes/index.html');
     expect(plain).toContain("onload=\"this.dataset.loaded='1';window.__syncIframeApp&&window.__syncIframeApp(this)\">");
     expect(plain).not.toContain('__pkgIframeSelfHeal');
@@ -113,7 +113,7 @@ describe('v7.60 ③ 安装器实例级 boot 守卫', () => {
   });
 
   it('page-stack 的 __addAppCleanup 清理口仍存在（登记契约成立）', () => {
-    const ps = R('ios-desktop/js/page-stack.js');
+    const ps = R('aosp-desktop/js/page-stack.js');
     expect(ps).toContain('window.__addAppCleanup = function (appId, fn)');
     expect(ps).toMatch(/releaseAppListeners\(appId\);/);
   });
@@ -148,7 +148,7 @@ describe('v7.60 ④ PKG_HTML_CSP 放行 https CDN', () => {
 
 describe('v7.60 ⑤ 行为级：安装器模块与注册层可用性', () => {
   it('pkg-registry 可导入且 waitPkgServing 可调用（内存回退环境不抛）', async () => {
-    const mod = await import('../ios-desktop/js/pkg/pkg-registry.js');
+    const mod = await import('../aosp-desktop/js/pkg/pkg-registry.js');
     expect(typeof mod.waitPkgServing).toBe('function');
     // 无 SW / 无服务环境：探测失败应返回 false 而非抛错（非致命契约）
     const ok = await mod.waitPkgServing('pkg-nonexistent-probe', 'index.html', 1);
@@ -156,7 +156,7 @@ describe('v7.60 ⑤ 行为级：安装器模块与注册层可用性', () => {
   });
 
   it('buildPkgAppDef 产物含自愈 onload 且 pkgEntry 正确', async () => {
-    const mod = await import('../ios-desktop/js/pkg/pkg-registry.js');
+    const mod = await import('../aosp-desktop/js/pkg/pkg-registry.js');
     const def = mod.buildPkgAppDef({
       appId: 'pkg-com.e2e.demo', name: '演示', version: '1.0.0', entry: 'app/index.html', iconHTML: '',
     });

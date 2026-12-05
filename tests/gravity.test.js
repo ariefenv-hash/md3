@@ -14,8 +14,8 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const CORE_SRC = readFileSync(join(ROOT, 'ios-desktop/apps/gravity/core.js'), 'utf-8');
-const UI_SRC = readFileSync(join(ROOT, 'ios-desktop/apps/gravity/index.html'), 'utf-8');
+const CORE_SRC = readFileSync(join(ROOT, 'aosp-desktop/apps/gravity/core.js'), 'utf-8');
+const UI_SRC = readFileSync(join(ROOT, 'aosp-desktop/apps/gravity/index.html'), 'utf-8');
 
 // ---------- 沙箱提取（经典脚本 IIFE → window.__gravityCore，v840 同范式） ----------
 const ctx = { window: {} };
@@ -164,22 +164,22 @@ describe('v9.03 #123 core：预设工厂与源码纪律', () => {
 });
 
 describe('v9.03 #123 注册链（46 应用单源同口径）', () => {
-  const appsDataSrc = readFileSync(join(ROOT, 'ios-desktop/js/apps-data.js'), 'utf-8');
+  const appsDataSrc = readFileSync(join(ROOT, 'aosp-desktop/js/apps-data.js'), 'utf-8');
   it('apps-data 聚合含 gravity（import + 第 2 页数组双在册）', () => {
     expect(appsDataSrc).toContain("import gravity from './apps/gravity.js'");
     expect(appsDataSrc).toMatch(/driving, gravity,/);
   });
   it('iframe 应用目录就位（index.html + core.js）', () => {
-    const dir = join(ROOT, 'ios-desktop/apps/gravity');
+    const dir = join(ROOT, 'aosp-desktop/apps/gravity');
     expect(existsSync(join(dir, 'index.html'))).toBe(true);
     expect(existsSync(join(dir, 'core.js'))).toBe(true);
-    const appDirs = readdirSync(join(ROOT, 'ios-desktop/apps'), { withFileTypes: true })
-      .filter((d) => d.isDirectory() && existsSync(join(ROOT, 'ios-desktop/apps', d.name, 'index.html'))).length;
+    const appDirs = readdirSync(join(ROOT, 'aosp-desktop/apps'), { withFileTypes: true })
+      .filter((d) => d.isDirectory() && existsSync(join(ROOT, 'aosp-desktop/apps', d.name, 'index.html'))).length;
     expect(appDirs).toBe(41); // v11.50 #132：40 → 41（chess 上户，README 同口径）
   });
   it('终端映射行 + 图标注册 + 包装器 iframeAppContent 接线', () => {
-    expect(readFileSync(join(ROOT, 'ios-desktop/js/terminal-core.js'), 'utf-8')).toContain("['gravity', '重力沙盒', 'gravity', '引力', '轨道', '沙盒']");
-    expect(readFileSync(join(ROOT, 'ios-desktop/js/app-icons.js'), 'utf-8')).toMatch(/gravity: `<svg/);
-    expect(readFileSync(join(ROOT, 'ios-desktop/js/apps/gravity.js'), 'utf-8')).toContain("iframeAppContent('apps/gravity/index.html')");
+    expect(readFileSync(join(ROOT, 'aosp-desktop/js/terminal-core.js'), 'utf-8')).toContain("['gravity', '重力沙盒', 'gravity', '引力', '轨道', '沙盒']");
+    expect(readFileSync(join(ROOT, 'aosp-desktop/js/app-icons.js'), 'utf-8')).toMatch(/gravity: `<svg/);
+    expect(readFileSync(join(ROOT, 'aosp-desktop/js/apps/gravity.js'), 'utf-8')).toContain("iframeAppContent('apps/gravity/index.html')");
   });
 });

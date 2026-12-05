@@ -25,7 +25,7 @@ import { fileURLToPath } from 'node:url';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(root, 'docs/v863');
 mkdirSync(OUT, { recursive: true });
-const BASE = 'http://127.0.0.1:8085/ios-desktop/index.html?nolock=1';
+const BASE = 'http://127.0.0.1:8085/aosp-desktop/index.html?nolock=1';
 const EXE = '/home/z/.cache/ms-playwright/chromium-1200/chrome-linux64/chrome';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -56,7 +56,7 @@ async function openApp(iconId) {
 }
 // 关窗（模块动态导入 —— 与页面同一模块缓存）
 async function closeApp() {
-  return page.evaluate(() => import('/ios-desktop/js/app-window.js').then((m) => { m.closeApp(0, 0, 0); return true; }));
+  return page.evaluate(() => import('/aosp-desktop/js/app-window.js').then((m) => { m.closeApp(0, 0, 0); return true; }));
 }
 
 await page.goto(BASE, { waitUntil: 'load', timeout: 30000 });
@@ -212,14 +212,14 @@ await sleep(2200);
 
 // ---------- H. 旧存档迁移（snappy → native，真实 reload） ----------
 {
-  await page.evaluate(() => localStorage.setItem('ios-desktop:anim-preset', 'snappy'));
+  await page.evaluate(() => localStorage.setItem('aosp-desktop:anim-preset', 'snappy'));
   await page.reload({ waitUntil: 'load', timeout: 30000 });
   await sleep(2000);
   const id = await page.evaluate(() => window.__animPresets.currentId());
   const stored = await page.evaluate(() => window.__animPresets.currentKind());
   A('H1 旧存档 snappy 迁移：reload 后回落 native（不空档不报错）', id === 'native', `currentId=${id}`);
   A('H2 迁移后引擎 = timed', stored === 'timed');
-  await page.evaluate(() => localStorage.removeItem('ios-desktop:anim-preset'));
+  await page.evaluate(() => localStorage.removeItem('aosp-desktop:anim-preset'));
 }
 
 // ---------- K. 零 pageerror ----------

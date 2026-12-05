@@ -7,7 +7,7 @@ import { mkdirSync } from 'node:fs';
 
 const SHOT = new URL('../docs/v906/typing-app.png', import.meta.url).pathname;
 const CHROME = '/home/z/.cache/ms-playwright/chromium-1200/chrome-linux64/chrome';
-const BASE = process.env.E2E_BASE || 'http://127.0.0.1:8080/ios-desktop/index.html?nolock=1';
+const BASE = process.env.E2E_BASE || 'http://127.0.0.1:8080/aosp-desktop/index.html?nolock=1';
 let pass = 0, fail = 0;
 const t = (name, cond, detail = '') => {
   if (cond) { pass++; console.log(`  ok  ${name}${detail ? ' | ' + detail : ''}`); }
@@ -25,8 +25,8 @@ await sleep(2500);
 
 // 打开打字练习
 await page.evaluate(async () => {
-  const { initialApps } = await import('/ios-desktop/js/apps-data.js');
-  const { openApp } = await import('/ios-desktop/js/app-window.js');
+  const { initialApps } = await import('/aosp-desktop/js/apps-data.js');
+  const { openApp } = await import('/aosp-desktop/js/app-window.js');
   openApp(initialApps.findIndex(a => a.id === 'typing'));
 });
 await sleep(1800);
@@ -68,8 +68,8 @@ const bestBefore = await tframe().evaluate(() => window.__typingUI.best);
 await page.reload({ waitUntil: 'load' });
 await sleep(2500);
 await page.evaluate(async () => {
-  const { initialApps } = await import('/ios-desktop/js/apps-data.js');
-  const { openApp } = await import('/ios-desktop/js/app-window.js');
+  const { initialApps } = await import('/aosp-desktop/js/apps-data.js');
+  const { openApp } = await import('/aosp-desktop/js/app-window.js');
   openApp(initialApps.findIndex(a => a.id === 'typing'));
 });
 await sleep(1800);

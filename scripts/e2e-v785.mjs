@@ -7,11 +7,11 @@
 // ⑤ Panels 弹层：长按齿轮呼出，Separate/Combined 切换 + DOM 迁移可逆
 // ⑥ 双模式零 pageerror
 //
-// 用法：MD3_BASE=http://127.0.0.1:8791/md3/ios-desktop/index.html node scripts/e2e-v785.mjs
+// 用法：MD3_BASE=http://127.0.0.1:8791/md3/aosp-desktop/index.html node scripts/e2e-v785.mjs
 import { chromium } from 'playwright';
 import { mkdirSync } from 'node:fs';
 
-const BASE = process.env.MD3_BASE || 'https://ariefenv-hash.github.io/md3/ios-desktop/index.html?nolock=1';
+const BASE = process.env.MD3_BASE || 'https://ariefenv-hash.github.io/md3/aosp-desktop/index.html?nolock=1';
 const OUT = process.env.E2E_OUT || '/home/z/my-project/e2e-v785';
 mkdirSync(OUT, { recursive: true });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));

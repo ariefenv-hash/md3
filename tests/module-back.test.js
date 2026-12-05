@@ -7,8 +7,8 @@
 //   · 注册项消费器回调透传（triggerBack / 手势三段）
 
 import { describe, it, expect, beforeEach, vi } from 'vitest';
-import { registerModuleBack, getActiveModuleBack, __moduleBackSnapshot } from '../ios-desktop/js/module-back.js';
-import { state } from '../ios-desktop/js/state.js';
+import { registerModuleBack, getActiveModuleBack, __moduleBackSnapshot } from '../aosp-desktop/js/module-back.js';
+import { state } from '../aosp-desktop/js/state.js';
 
 const noopDef = (over = {}) => ({
   canBack: () => true,

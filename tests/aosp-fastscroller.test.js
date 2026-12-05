@@ -9,7 +9,7 @@
 //   · 轨道两端缩进半个滑块（updateOffsetAndRange，THUMB_POSITION_MIDPOINT）
 
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { FastScroller, STATE_NONE, STATE_VISIBLE, STATE_DRAGGING } from '../ios-desktop/js/aosp/fast-scroller.js';
+import { FastScroller, STATE_NONE, STATE_VISIBLE, STATE_DRAGGING } from '../aosp-desktop/js/aosp/fast-scroller.js';
 
 describe('FastScroller', () => {
   const W = 400, H = 800;

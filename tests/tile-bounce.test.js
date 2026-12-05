@@ -11,15 +11,15 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { bounceLayout } from '../ios-desktop/js/tile-bounce.js';
+import { bounceLayout } from '../aosp-desktop/js/tile-bounce.js';
 
 const root = resolve(import.meta.dirname, '..');
 const src = (p) => readFileSync(resolve(root, p), 'utf8');
 
 describe('v7.93 · 磁贴按压 bounce 联动（AOSP Bounceable 1:1）', () => {
-  const tb = src('ios-desktop/js/tile-bounce.js');
-  const main = src('ios-desktop/js/main.js');
-  const css = src('ios-desktop/css/pull-panels.css');
+  const tb = src('aosp-desktop/js/tile-bounce.js');
+  const main = src('aosp-desktop/js/main.js');
+  const css = src('aosp-desktop/css/pull-panels.css');
 
   it('bounce 布局公式 = BounceableNode.measure：按压者 Δ=sizePrev+sizeNext / ml=−sizePrev', () => {
     // 中间磁贴（有 prev 有 next）：两侧各扩 b

@@ -7,7 +7,7 @@
 //   · calDateKey / formatRelative 相对时间分档
 //
 // 关键业务规则（与 notifications.js 同步逻辑一一对应）：
-//   - 日历应用（iframe）写入 calnotes_v2（v11.50 #283 批4a 收编 ios-desktop:calnotes-v2）→ 宿主 storage 事件 → 通知中心 n2 条目刷新为真实摘要
+//   - 日历应用（iframe）写入 calnotes_v2（v11.50 #283 批4a 收编 aosp-desktop:calnotes-v2）→ 宿主 storage 事件 → 通知中心 n2 条目刷新为真实摘要
 //   - 通知点击深链 payload.date 即 compose 返回的 key
 //   - 滑掉记忆按 digest 比对：数据不变不复现，变化后重新浮现
 
@@ -20,7 +20,7 @@ import {
   calDateKey,
   calNoteTitle,
   formatRelative,
-} from '../ios-desktop/js/cal-sync.js';
+} from '../aosp-desktop/js/cal-sync.js';
 
 function mockStorage() {
   const store = new Map();
@@ -180,7 +180,7 @@ describe('readCalendarNotes · 批4a 旧键回落（#283 处置②）', () => {
     expect(ls.getItem('calnotes_v2')).not.toBeNull();
   });
 
-  it('新键优先：两键并存时以 ios-desktop:calnotes-v2 为准', () => {
+  it('新键优先：两键并存时以 aosp-desktop:calnotes-v2 为准', () => {
     const ls = mockStorage();
     ls.setItem(CAL_DB_KEY, JSON.stringify({ '2026-01-03': [{ id: 'n2', content: '新键笔记', created: 2 }] }));
     ls.setItem('calnotes_v2', JSON.stringify({ '2026-01-04': [{ id: 'n3', content: '旧键笔记', created: 3 }] }));

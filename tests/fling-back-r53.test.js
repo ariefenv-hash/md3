@@ -28,13 +28,13 @@ import {
   DragForce,
   FlingAnimation,
   FlingOnBackAnimationCallback,
-} from '../ios-desktop/js/aosp/fling-back-callback.js';
-import { BACK_GESTURE, LINEAR } from '../ios-desktop/js/aosp/back-animation.js';
-import { ProgressVelocityTracker } from '../ios-desktop/js/back-pill.js';
+} from '../aosp-desktop/js/aosp/fling-back-callback.js';
+import { BACK_GESTURE, LINEAR } from '../aosp-desktop/js/aosp/back-animation.js';
+import { ProgressVelocityTracker } from '../aosp-desktop/js/back-pill.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const repoRoot = join(__dirname, '..');
-const fbcSrc = () => readFileSync(join(repoRoot, 'ios-desktop/js/aosp/fling-back-callback.js'), 'utf-8');
+const fbcSrc = () => readFileSync(join(repoRoot, 'aosp-desktop/js/aosp/fling-back-callback.js'), 'utf-8');
 
 describe('v9.36 · A. AOSP 快照在册', () => {
   it('A1 FlingOnBackAnimationCallback.kt 168 行快照 + 常量与关键行逐字', () => {
@@ -359,7 +359,7 @@ describe('v9.36 · D. FlingOnBackAnimationCallback 真跑', () => {
 });
 
 describe('v9.36 · E. gestures.js 消费端接线静态锚', () => {
-  const gs = readFileSync(join(repoRoot, 'ios-desktop/js/gestures.js'), 'utf-8');
+  const gs = readFileSync(join(repoRoot, 'aosp-desktop/js/gestures.js'), 'utf-8');
   const fbc = fbcSrc();
 
   it('E1 import 接线：FlingOnBackAnimationCallback + LINEAR（fling-back-callback.js）', () => {

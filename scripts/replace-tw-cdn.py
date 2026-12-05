@@ -3,7 +3,7 @@
 import pathlib, re, sys
 
 APPS = ['notes', 'safari', 'photos', 'books', 'stocks', 'messages', 'weather']
-ROOT = pathlib.Path('/home/z/my-project/md3-project/ios-desktop/apps')
+ROOT = pathlib.Path('/home/z/my-project/md3-project/aosp-desktop/apps')
 
 total = 0
 for app in APPS:

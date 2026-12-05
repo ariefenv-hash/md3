@@ -41,7 +41,7 @@ if (sw.includes("const VERSION = '__SW_VERSION__';")) {
 }
 
 // M2 settings.js（文件缺失/不可读时跳过不阻断——迁移工具对可选面必须容忍）
-const stPath = path.join(root, 'ios-desktop', 'js', 'apps', 'settings.js');
+const stPath = path.join(root, 'aosp-desktop', 'js', 'apps', 'settings.js');
 let st = null;
 try {
   st = readFileSync(stPath, 'utf-8');

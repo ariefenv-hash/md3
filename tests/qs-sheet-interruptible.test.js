@@ -14,12 +14,12 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join, dirname } from 'node:path';
 
-import { quantizeCounterScale } from '../ios-desktop/js/quick-settings.js';
-import { PathInterpolatorCubic } from '../ios-desktop/js/aosp/expressive-ripple.js';
+import { quantizeCounterScale } from '../aosp-desktop/js/quick-settings.js';
+import { PathInterpolatorCubic } from '../aosp-desktop/js/aosp/expressive-ripple.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const QS_SRC = readFileSync(join(root, 'ios-desktop/js/qs-sheets.js'), 'utf-8'); // #284 批20：面板体单源随簇迁 qs-sheets.js（容器变换/对冲/U+ 时序全部在簇内）
-const CSS_SRC = readFileSync(join(root, 'ios-desktop/css/pull-panels.css'), 'utf-8');
+const QS_SRC = readFileSync(join(root, 'aosp-desktop/js/qs-sheets.js'), 'utf-8'); // #284 批20：面板体单源随簇迁 qs-sheets.js（容器变换/对冲/U+ 时序全部在簇内）
+const CSS_SRC = readFileSync(join(root, 'aosp-desktop/css/pull-panels.css'), 'utf-8');
 
 describe('v8.14 #39 quantizeCounterScale（body 对冲预采样关键帧）', () => {
   it('结构：13 点关键帧，offset 均匀 0→1，transform 为 scale() 形态', () => {

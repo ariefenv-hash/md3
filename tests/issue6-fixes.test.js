@@ -13,7 +13,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const read = (p) => readFileSync(join(ROOT, p), "utf8");
 
 describe("issue #6 img6 — 分屏合并卡预览几何重写", () => {
-  const src = read("ios-desktop/js/recent-apps.js");
+  const src = read("aosp-desktop/js/recent-apps.js");
 
   it("buildSplitGroupCard 弃用 translate 百分比锚定（未缩放盒解析导致内容飘出窗格）", () => {
     // 旧实现的两个致命锚定：translate(-100%,-100%) / translate(-50%,-50%) + scale 组合
@@ -41,7 +41,7 @@ describe("issue #6 img6 — 分屏合并卡预览几何重写", () => {
 });
 
 describe("issue #6 img2 — 相机模式条并入底部泊坞", () => {
-  const src = read("ios-desktop/apps/camera/index.html");
+  const src = read("aosp-desktop/apps/camera/index.html");
 
   it("bottom-dock 容器存在且包裹 mode-selector 与 bottom-controls", () => {
     const dockStart = src.indexOf('<div class="bottom-dock">');
@@ -63,8 +63,8 @@ describe("issue #6 img2 — 相机模式条并入底部泊坞", () => {
 });
 
 describe("issue #6 img1 — 设置电池图标改普通电池字形", () => {
-  const icons = read("ios-desktop/js/icons.js");
-  const settings = read("ios-desktop/js/apps/settings.js");
+  const icons = read("aosp-desktop/js/icons.js");
+  const settings = read("aosp-desktop/js/apps/settings.js");
 
   it("icons.js 新增 battery_full（无加号路径）", () => {
     expect(icons).toContain("battery_full: `<svg");
@@ -78,7 +78,7 @@ describe("issue #6 img1 — 设置电池图标改普通电池字形", () => {
     // v7.98 #10 重锚：一级清单重建为 AOSP 权威形态 —— 电池行 key=battery、
     // 图标=AOSP ic_settings_battery_white 逐 path 移植的 topBattery
     //（考证源：top_level_settings.xml order -110 + values-zh-rCN power_usage_summary_title）
-    const twoPane = read("ios-desktop/js/apps/settings-two-pane.js");
+    const twoPane = read("aosp-desktop/js/apps/settings-two-pane.js");
     const row = twoPane.slice(
       twoPane.indexOf("key: 'battery',"),
       twoPane.indexOf("key: 'storage',")
@@ -92,7 +92,7 @@ describe("issue #6 img1 — 设置电池图标改普通电池字形", () => {
 });
 
 describe("issue #6 img4 — 多任务空状态副标题对比度", () => {
-  const src = read("ios-desktop/js/recent-apps.js");
+  const src = read("aosp-desktop/js/recent-apps.js");
   it("副标题 opacity 提至 0.82 并显式指定 on-surface 色", () => {
     expect(src).toContain('opacity:0.82;color:var(--md-on-surface,#fff)');
     expect(src).not.toContain("opacity:0.65;margin-top:6px");
@@ -100,7 +100,7 @@ describe("issue #6 img4 — 多任务空状态副标题对比度", () => {
 });
 
 describe("issue #6 img5 — 快速切换提示浮层防残留看门狗", () => {
-  const src = read("ios-desktop/js/gestures.js");
+  const src = read("aosp-desktop/js/gestures.js");
 
   it("armHintWatchdog 存在：无活跃手势即强制回收，长拖拽续期有上限", () => {
     expect(src).toContain("function armHintWatchdog()");
@@ -120,7 +120,7 @@ describe("issue #6 img5 — 快速切换提示浮层防残留看门狗", () => {
 });
 
 describe("issue #6 img9/img10 — 控制中心磁贴自愈", () => {
-  const src = read("ios-desktop/js/pull-down-gesture.js");
+  const src = read("aosp-desktop/js/pull-down-gesture.js");
 
   it("openPullPanel 检测空磁贴网格并动态导入渲染器重建", () => {
     expect(src).toContain("qsTilesContainer");

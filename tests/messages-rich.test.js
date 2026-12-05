@@ -13,8 +13,8 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const CORE_SRC = readFileSync(join(ROOT, 'ios-desktop/js/messages-rich-core.js'), 'utf8');
-const PAGE_SRC = readFileSync(join(ROOT, 'ios-desktop/apps/messages/index.html'), 'utf8');
+const CORE_SRC = readFileSync(join(ROOT, 'aosp-desktop/js/messages-rich-core.js'), 'utf8');
+const PAGE_SRC = readFileSync(join(ROOT, 'aosp-desktop/apps/messages/index.html'), 'utf8');
 
 // ---------- 沙箱提取（经典脚本 IIFE → window.__messagesRichCore） ----------
 const ctx = { window: {} };

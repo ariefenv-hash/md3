@@ -12,7 +12,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const PORT = 8998;
-const BASE = `http://127.0.0.1:${PORT}/ios-desktop/index.html`;
+const BASE = `http://127.0.0.1:${PORT}/aosp-desktop/index.html`;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const EXE = process.env.CHROME_EXE || '/home/z/.cache/ms-playwright/chromium-1200/chrome-linux64/chrome';
 
@@ -41,8 +41,8 @@ try {
     return null;
   });
   const pageCount = await page.evaluate(async () => {
-    const m = await import('/ios-desktop/js/desktop.js');
-    const s = (await import('/ios-desktop/js/state.js')).state;
+    const m = await import('/aosp-desktop/js/desktop.js');
+    const s = (await import('/aosp-desktop/js/state.js')).state;
     if (s.pagesApps.length < 2) {
       s.pagesApps.push([{ id: 'calc2', name: '第二页应用', icon: '🧮' }]);
       m.renderDesktopPages();
@@ -51,8 +51,8 @@ try {
   });
   A('P0 测试前置：桌面 ≥2 页', pageCount >= 2, `pages=${pageCount}`);
 
-  const getPage = () => page.evaluate(async () => (await import('/ios-desktop/js/state.js')).state.currentPage);
-  const liveActive = () => page.evaluate(async () => (await import('/ios-desktop/js/desktop.js')).isLiveSwipeActive());
+  const getPage = () => page.evaluate(async () => (await import('/aosp-desktop/js/state.js')).state.currentPage);
+  const liveActive = () => page.evaluate(async () => (await import('/aosp-desktop/js/desktop.js')).isLiveSwipeActive());
 
   /** 合成触摸滑动：从 (x0,y0) 起，分帧横移 dx（总时长 ms，帧数帧），可选末帧前的速度曲线 */
   const swipe = async (x0, y0, dx, ms, frames) => {

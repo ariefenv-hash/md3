@@ -22,10 +22,10 @@ import { fileURLToPath } from 'node:url';
 import { join, dirname } from 'node:path';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const src = readFileSync(join(root, 'ios-desktop/js/m3-controls.js'), 'utf8');
-const css = readFileSync(join(root, 'ios-desktop/css/md3-theme.css'), 'utf8');
+const src = readFileSync(join(root, 'aosp-desktop/js/m3-controls.js'), 'utf8');
+const css = readFileSync(join(root, 'aosp-desktop/css/md3-theme.css'), 'utf8');
 
-const { initM3Switch } = await import('../ios-desktop/js/m3-controls.js');
+const { initM3Switch } = await import('../aosp-desktop/js/m3-controls.js');
 
 // ---------- 行为级夹具 ----------
 

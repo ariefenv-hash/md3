@@ -32,7 +32,7 @@ const ok = (cond, name, extra = '') => {
 };
 
 const browser = await chromium.launch({ headless: true, executablePath: CHROME, args: ['--no-sandbox'] });
-const URL = `http://127.0.0.1:${PORT}/ios-desktop/index.html?nolock=1`;
+const URL = `http://127.0.0.1:${PORT}/aosp-desktop/index.html?nolock=1`;
 
 // 动画收敛等待（v8.46 教训：固定等待 > spring 全收敛期，勿用条件式）
 const waitWinSettled = async (page) => {

@@ -40,7 +40,7 @@ const browser = await chromium.launch({ executablePath: resolveChromium() });
 const page = await browser.newPage({ viewport: { width: 820, height: 1180 } }); // 平板档（分屏适配面）
 page.on('pageerror', (e) => console.log('[pageerror]', String(e).slice(0, 160)));
 page.on('crash', () => console.log('[PAGE CRASHED]'));
-await page.goto(`http://127.0.0.1:${PORT}/ios-desktop/index.html?nolock=1`, { waitUntil: 'load' });
+await page.goto(`http://127.0.0.1:${PORT}/aosp-desktop/index.html?nolock=1`, { waitUntil: 'load' });
 await page.waitForTimeout(1500);
 
 const SAMPLE = (idPrefix) => {
@@ -74,8 +74,8 @@ async function openFilesAndSheet(inSplit) {
     browser.on('disconnected', () => console.log('[event] browser disconnected'));
     process.on('exit', () => console.log('[event] node process exit'));
     const loaded = await page.evaluate(async () => {
-      // dist 档：vite 动态 import 重写为 assets chunk（源码档动态 import 真身在 ios-desktop/js/，
-      // dist/ios-desktop/js/ 无此文件 —— 404 路径尝试会触发页面关闭，实证直连 chunk 安全）
+      // dist 档：vite 动态 import 重写为 assets chunk（源码档动态 import 真身在 aosp-desktop/js/，
+      // dist/aosp-desktop/js/ 无此文件 —— 404 路径尝试会触发页面关闭，实证直连 chunk 安全）
       const chunks = [...document.querySelectorAll('script[src]')]
         .map((x) => x.getAttribute('src'))
         .filter((x) => x && x.includes('desktop'));

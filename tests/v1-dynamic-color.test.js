@@ -35,7 +35,7 @@ import { auditVisual } from '../scripts/audit-app-quality.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, '..');
-const APPS_DIR = join(ROOT, 'ios-desktop', 'apps');
+const APPS_DIR = join(ROOT, 'aosp-desktop', 'apps');
 const readApp = (id) => readFileSync(join(APPS_DIR, id, 'index.html'), 'utf-8');
 /** 审计同口径：应用目录 .html/.css/.js/.mjs 合并文本（跳过 vendor/ 与 *.min.*） */
 const readAppDir = (id) => {

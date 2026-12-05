@@ -18,7 +18,7 @@ import { fileURLToPath } from 'node:url';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(root, 'docs/v195');
 mkdirSync(OUT, { recursive: true });
-const BASE = process.env.E2E_BASE || 'http://127.0.0.1:8080/ios-desktop/index.html';
+const BASE = process.env.E2E_BASE || 'http://127.0.0.1:8080/aosp-desktop/index.html';
 const EXE = process.env.CHROME_EXE || '/home/z/.cache/ms-playwright/chromium-1200/chrome-linux64/chrome';
 const APP = 'e2e195c';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -64,7 +64,7 @@ await sleep(500);
 
 // ---------- Q1 前置：VFS 预置三张照片 + 清理权限存量 ----------
 const seeded = await page.evaluate(async (png) => {
-  try { localStorage.removeItem('ios-desktop:permissions'); } catch (e) {}
+  try { localStorage.removeItem('aosp-desktop:permissions'); } catch (e) {}
   const vfs = window.__vfs;
   await vfs.write('/photos/a_alpha.png', png, { mime: 'image/png' });
   await vfs.write('/photos/b_beta.png', png, { mime: 'image/png' });

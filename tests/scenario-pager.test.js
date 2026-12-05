@@ -22,7 +22,7 @@ const mouse = (el, type, x, y) =>
 
 beforeAll(async () => {
   W = await bootDesktop();
-  desktop = await import('../ios-desktop/js/desktop.js');
+  desktop = await import('../aosp-desktop/js/desktop.js');
   slider = document.getElementById('desktopSlider');
   W.__lockTest.instantUnlock();
 });

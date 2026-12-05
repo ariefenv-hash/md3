@@ -48,7 +48,7 @@ describe('#105 二期 · 批1 脚手架模板 aria 基建', () => {
 
 describe('#105 二期 · 批2 title→aria-label 双写平移批', () => {
   it('safari：存量 title 全部保留（双写纪律「不摘除」回归锁）', () => {
-    const h = read('ios-desktop/apps/safari/index.html');
+    const h = read('aosp-desktop/apps/safari/index.html');
     ['新建标签页 (Ctrl+T)', '自定义及控制 Mirror', '后退 (Alt+Left)', '前进 (Alt+Right)',
       '刷新 (Ctrl+R)', '主页', '收藏此页', '扩展程序', '阅读模式', '账户'].forEach((t) => {
       expect(h).toContain(`title="${t}"`);
@@ -56,7 +56,7 @@ describe('#105 二期 · 批2 title→aria-label 双写平移批', () => {
   });
 
   it('safari：十枚图标钮 + 地址栏输入 + 动态标签页/关闭/快捷方式 aria 具名', () => {
-    const h = read('ios-desktop/apps/safari/index.html');
+    const h = read('aosp-desktop/apps/safari/index.html');
     expect(h).toContain('aria-label="新建标签页"');
     expect(h).toContain('aria-label="自定义及控制"');
     expect(h).toContain('aria-label="后退"');
@@ -74,7 +74,7 @@ describe('#105 二期 · 批2 title→aria-label 双写平移批', () => {
   });
 
   it('camera：五工具钮 title 保留 + 具名；gallery/shutter div 面 role=button+tabindex', () => {
-    const h = read('ios-desktop/apps/camera/index.html');
+    const h = read('aosp-desktop/apps/camera/index.html');
     ['闪光灯', '画幅比例', '构图参考线', '滤镜', '定时拍摄'].forEach((t) => {
       expect(h).toContain(`title="${t}" aria-label="${t}"`);
     });
@@ -85,7 +85,7 @@ describe('#105 二期 · 批2 title→aria-label 双写平移批', () => {
   });
 
   it('messages：头部/房间弹窗/输入区/动态会话卡 aria 具名', () => {
-    const h = read('ios-desktop/apps/messages/index.html');
+    const h = read('aosp-desktop/apps/messages/index.html');
     expect(h).toContain('aria-label="创建 / 加入房间"');
     expect(h).toContain('aria-label="切换侧栏"');
     expect(h).toContain('id="roomCodePill" title="点击复制房间码" role="button" tabindex="0" aria-label="复制房间码"');
@@ -103,7 +103,7 @@ describe('#105 二期 · 批2 title→aria-label 双写平移批', () => {
 
 describe('#105 二期 · 批3 纯图形钮批', () => {
   it('shortcuts：十卡 role=button + tabindex + 全名 aria-label', () => {
-    const h = read('ios-desktop/apps/shortcuts/index.html');
+    const h = read('aosp-desktop/apps/shortcuts/index.html');
     ['打开天气——查看当前天气', '5分钟计时器——打开时钟并立即开始计时', '翻译剪贴板——读取剪贴板文本并自动翻译',
       '发送消息——快速发消息给联系人', '新建备忘——打开备忘录并新建便签', '回家路线——导航回家',
       '播放音乐——继续播放上次歌曲', '添加提醒——新建一条待办任务', '记今日笔记——打开日历定位到今天编辑',
@@ -114,7 +114,7 @@ describe('#105 二期 · 批3 纯图形钮批', () => {
   });
 
   it('threes：五 icon 钮具名 + 棋盘 role=application（裁决注）+ 四输入具名', () => {
-    const h = read('ios-desktop/apps/threes/index.html');
+    const h = read('aosp-desktop/apps/threes/index.html');
     expect(h).toContain('id="histBtn" title="战绩" aria-label="战绩"');
     expect(h).toContain('id="aiBtn" title="AI推演" aria-label="AI推演"');
     expect(h).toContain('id="sndBtn" title="音效" aria-label="音效开关"');
@@ -130,7 +130,7 @@ describe('#105 二期 · 批3 纯图形钮批', () => {
 
 describe('#105 二期 · 批5 状态语义批', () => {
   it('reminders：生成面勾选态命名（renderTasks aria-label 动态前缀）+ 删除钮具名 + 静态五件', () => {
-    const h = read('ios-desktop/apps/reminders/index.html');
+    const h = read('aosp-desktop/apps/reminders/index.html');
     expect(h).toContain(`inp.setAttribute('aria-label', (task.completed ? '取消完成：' : '标记完成：') + task.title)`);
     expect(h).toContain(`del.setAttribute('aria-label', '删除任务：' + task.title)`);
     expect(h).toContain('id="menu-toggle" aria-label="切换侧栏菜单"');
@@ -141,7 +141,7 @@ describe('#105 二期 · 批5 状态语义批', () => {
   });
 
   it('dice：总点数 role=status + aria-live 播报 + 步进/开关/滑条具名', () => {
-    const h = read('ios-desktop/apps/dice/index.html');
+    const h = read('aosp-desktop/apps/dice/index.html');
     expect(h).toContain('id="total-score-display" class="total-score-badge" role="status" aria-live="polite"');
     expect(h).toContain('title="抛掷统计" aria-label="抛掷统计"');
     expect(h).toContain('title="参数设置" aria-label="参数设置"');
@@ -162,7 +162,7 @@ describe('#105 二期 · 批4 动态建面（部分落地）+ 静态余量', () 
 
 
   it('stocks：工具钮/搜索/关闭面板具名', () => {
-    const h = read('ios-desktop/apps/stocks/index.html');
+    const h = read('aosp-desktop/apps/stocks/index.html');
     expect(h).toContain('title="切换红涨绿跌/绿涨红跌" aria-label="切换红涨绿跌"');
     expect(h).toContain('title="刷新行情" aria-label="刷新行情"');
     expect(h).toContain('aria-label="搜索股票"');
@@ -170,17 +170,17 @@ describe('#105 二期 · 批4 动态建面（部分落地）+ 静态余量', () 
   });
 
   it('code-editor / midi-player / ping：文件树刷新钮 + 文件域 + 目标输入具名（带文本钮不覆盖可见名——Label in Name 纪律锚）', () => {
-    expect(read('ios-desktop/apps/code-editor/index.html')).toContain('id="ceRefreshBtn" data-test="ce-refresh" title="刷新" aria-label="刷新文件列表"');
-    expect(read('ios-desktop/apps/code-editor/index.html')).toContain('aria-label="文件名"');
-    const mp = read('ios-desktop/apps/midi-player/index.html');
+    expect(read('aosp-desktop/apps/code-editor/index.html')).toContain('id="ceRefreshBtn" data-test="ce-refresh" title="刷新" aria-label="刷新文件列表"');
+    expect(read('aosp-desktop/apps/code-editor/index.html')).toContain('aria-label="文件名"');
+    const mp = read('aosp-desktop/apps/midi-player/index.html');
     expect(mp).toContain('aria-label="MIDI 文件"');
     expect(mp).toContain('title="切换音色引擎" aria-label="音色引擎：切换"');
-    expect(read('ios-desktop/apps/ping/index.html')).toContain('aria-label="Ping 目标地址"');
+    expect(read('aosp-desktop/apps/ping/index.html')).toContain('aria-label="Ping 目标地址"');
   });
 });
 
 describe('#105 二期尾账 · calculator 动态/静态图标面（R101 加餐补齐）', () => {
-  const h = read('ios-desktop/apps/calculator/index.html');
+  const h = read('aosp-desktop/apps/calculator/index.html');
   it('七 title 钮双写 + 显示区 role=button + 四退格/换向/刷新/关闭/重置具名', () => {
     ['主菜单', '切换全屏', '设置', '历史记录', '清除历史'].forEach((t) => {
       expect(h).toContain(`title="${t}" aria-label="${t}"`);
@@ -198,18 +198,18 @@ describe('#105 二期 · 普查口径复跑（静态 grep 三键计数锚）', (
   // R99 普查帖同口径：aria-label/aria-live/role= 三键出现次数（v11.22 时点）。
   // 锚值为本窗实测，防回退（任一应用 aria 标记被删除即红）。
   const CASES = [
-    ['ios-desktop/apps/safari/index.html', 14],
-    ['ios-desktop/apps/camera/index.html', 9],
-    ['ios-desktop/apps/messages/index.html', 14],
-    ['ios-desktop/apps/shortcuts/index.html', 11],
-    ['ios-desktop/apps/threes/index.html', 10],
-    ['ios-desktop/apps/reminders/index.html', 5],
-    ['ios-desktop/apps/dice/index.html', 11],
-    ['ios-desktop/apps/stocks/index.html', 4],
-    ['ios-desktop/apps/code-editor/index.html', 2],
-    ['ios-desktop/apps/midi-player/index.html', 2],
-    ['ios-desktop/apps/ping/index.html', 1],
-    ['ios-desktop/apps/calculator/index.html', 15],
+    ['aosp-desktop/apps/safari/index.html', 14],
+    ['aosp-desktop/apps/camera/index.html', 9],
+    ['aosp-desktop/apps/messages/index.html', 14],
+    ['aosp-desktop/apps/shortcuts/index.html', 11],
+    ['aosp-desktop/apps/threes/index.html', 10],
+    ['aosp-desktop/apps/reminders/index.html', 5],
+    ['aosp-desktop/apps/dice/index.html', 11],
+    ['aosp-desktop/apps/stocks/index.html', 4],
+    ['aosp-desktop/apps/code-editor/index.html', 2],
+    ['aosp-desktop/apps/midi-player/index.html', 2],
+    ['aosp-desktop/apps/ping/index.html', 1],
+    ['aosp-desktop/apps/calculator/index.html', 15],
   ];
   CASES.forEach(([p, n]) => {
     it(`${p} ≥ ${n} 处 aria 标记`, () => {

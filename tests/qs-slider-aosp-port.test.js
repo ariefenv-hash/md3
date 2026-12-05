@@ -14,7 +14,7 @@
 //          inactive 贴右端 inactiveTick 色、被 thumb 覆盖时随 thumb 左侧 activeTick 色，
 //          交叉淡入淡出 appear tween(100ms, delay 33ms) / disappear tween(50ms)。
 //          v7.90 回归同时响应上轮教训：竖条 thumb 曾落在被退役的 aosp17-shade 子应用内，
-//          子应用删除后未移植进主应用——本次直接落地 ios-desktop 本体。
+//          子应用删除后未移植进主应用——本次直接落地 aosp-desktop 本体。
 //   音量 = Material3 Slider 竖置（res/layout/volume_dialog_slider.xml；v7.88 起迁入音量键
 //          对话框，见 qs-volume-dialog.test.js——QuickSettingsShadeOverlay.kt 无音量滑块）：
 //          52×254dp（volume_dialog_slider_width/height）/ trackHeight 40dp / trackCornerSize 12dp /
@@ -37,9 +37,9 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const src = (p) => readFileSync(join(ROOT, p), 'utf-8');
 
 describe('v7.90 · 亮度 = BrightnessSlider.kt 竖条 thumb 1:1（回归 r1 基准）', () => {
-  const html = src('ios-desktop/index.html');
-  const css = src('ios-desktop/css/pull-panels.css');
-  const js = src('ios-desktop/js/quick-settings.js');
+  const html = src('aosp-desktop/index.html');
+  const css = src('aosp-desktop/css/pull-panels.css');
+  const js = src('aosp-desktop/js/quick-settings.js');
 
   test('几何：track 40dp 角 12dp + overflow hidden 单源圆角（v8.17）+ frame 24dp 角（6/10 padding，shade_panel_fallback 语义）+ halo 退役（源码两层）\n       + v8.20 #45：trackW = 布局区宽 − thumbW（margin 0 2px = trackOffsetX）+ track 本底透明（drawTrack 无全宽 inactive 底，v=0/100 露 frame 色）', () => {
     expect(css).toContain('.qs-brightness {');
@@ -112,9 +112,9 @@ describe('v7.90 · 亮度 = BrightnessSlider.kt 竖条 thumb 1:1（回归 r1 基
 });
 
 describe('v7.87→v7.88 · 音量 = M3E 竖置滑条 1:1（volume_dialog_slider.xml，迁入音量键对话框）', () => {
-  const html = src('ios-desktop/index.html');
-  const css = src('ios-desktop/css/pull-panels.css');
-  const vd = src('ios-desktop/js/volume-dialog.js');
+  const html = src('aosp-desktop/index.html');
+  const css = src('aosp-desktop/css/pull-panels.css');
+  const vd = src('aosp-desktop/js/volume-dialog.js');
 
   test('容器 52×254dp；轨 40dp 居中（trackHeight）/ trackCornerSize 12dp', () => {
     expect(css).toMatch(/\.vd-slider \{[^]*?width: 52px;[^]*?height: 254px;/s);
@@ -137,7 +137,7 @@ describe('v7.87→v7.88 · 音量 = M3E 竖置滑条 1:1（volume_dialog_slider.
   });
 
   test('AOSP 原始 pathData：ic_volume_media（音符）/ ic_volume_media_mute（斜杠音符）', () => {
-    const icons = src('ios-desktop/js/icons.js');
+    const icons = src('aosp-desktop/js/icons.js');
     expect(icons).toContain('M12 3l0.01 10.55c-0.59-0.34-1.27-0.55-2-0.55C7.79 13 6 14.79 6 17s1.79 4 4.01 4S14 19.21 14 17V7h4V3h-6z');
     expect(icons).toContain('M21.19 21.19L14 14l-2-2-9.2-9.2-1.41 1.42 8.79 8.79c-0.06 0-0.12-0.01-0.18-0.01-2.21 0-4 1.79-4 4s1.79 4 4.01 4S14 19.21 14 17v-0.17l5.78 5.78 1.41-1.42zM14 11.17V7h4V3h-6v6.17z');
     expect(vd).toContain('ICONS.volume_media_mute || ICONS.volume_mute');
@@ -157,9 +157,9 @@ describe('v7.87→v7.88 · 音量 = M3E 竖置滑条 1:1（volume_dialog_slider.
 });
 
 describe('v7.87 · 旧融合方案清除 + 全局一致性', () => {
-  const html = src('ios-desktop/index.html');
-  const css = src('ios-desktop/css/pull-panels.css');
-  const gesture = src('ios-desktop/js/pull-down-gesture.js');
+  const html = src('aosp-desktop/index.html');
+  const css = src('aosp-desktop/css/pull-panels.css');
+  const gesture = src('aosp-desktop/js/pull-down-gesture.js');
 
   test('qs-slider-bar/handle/endcap 三件套全库清除（index/css/js 三面）', () => {
     expect(html).not.toContain('qs-slider-bar');
@@ -174,7 +174,7 @@ describe('v7.87 · 旧融合方案清除 + 全局一致性', () => {
   test('at-zero / on-fill / makeSlider 退役', () => {
     expect(css).not.toContain('at-zero');
     expect(css).not.toContain('on-fill');
-    expect(src('ios-desktop/js/quick-settings.js')).not.toContain('function makeSlider');
+    expect(src('aosp-desktop/js/quick-settings.js')).not.toContain('function makeSlider');
   });
 
   test('手势守卫三处仅亮度（v7.88：音量滑条已迁出 Shade，不再入守卫名单）', () => {
@@ -186,7 +186,7 @@ describe('v7.87 · 旧融合方案清除 + 全局一致性', () => {
 
   test('双模式共享活节点：滑条 DOM 在 qsPanelScroll 内（dual 迁移链唯一来源）', () => {
     expect(html).toMatch(/id="qsInnerScroll">[\s\S]*?qs-sliders-row[\s\S]*?qs-tiles-grid/);
-    expect(src('ios-desktop/js/dual-shade.js')).toContain("moveInto(document.getElementById('qsPanelScroll'), qp);");
+    expect(src('aosp-desktop/js/dual-shade.js')).toContain("moveInto(document.getElementById('qsPanelScroll'), qp);");
   });
 
   test('sw.js VERSION 为 __SW_VERSION__ 占位', () => {

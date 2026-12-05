@@ -9,11 +9,11 @@
 // ⑥ Web 扩展区保留（铁律#2）：速率卡/涟漪卡 + 零 pageerror
 // ⑦ 截图三张落盘 docs/v806/
 //
-// 用法：MD3_BASE=http://127.0.0.1:8081/ios-desktop/index.html?nolock=1 node scripts/e2e-v806-battery-subpage.mjs
+// 用法：MD3_BASE=http://127.0.0.1:8081/aosp-desktop/index.html?nolock=1 node scripts/e2e-v806-battery-subpage.mjs
 import { chromium } from 'playwright';
 import { mkdirSync } from 'node:fs';
 
-const LIVE = process.env.MD3_BASE || 'http://127.0.0.1:8081/ios-desktop/index.html?nolock=1';
+const LIVE = process.env.MD3_BASE || 'http://127.0.0.1:8081/aosp-desktop/index.html?nolock=1';
 const OUT = process.env.E2E_OUT || '/home/z/my-project/md3-repo/docs/v806';
 mkdirSync(OUT, { recursive: true });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -107,7 +107,7 @@ await sleep(900);
 const saverOn = await page.evaluate(() => ({
   summary: (document.getElementById('settingsBatterySaverSummary') || {}).textContent || '',
   bodyClass: document.body.classList.contains('battery-saver-mode'),
-  store: localStorage.getItem('ios-desktop:battery-saver'),
+  store: localStorage.getItem('aosp-desktop:battery-saver'),
 }));
 check('省电开启 → 摘要「已开启」（battery_saver_on_summary）', saverOn.summary === '已开启', `"${saverOn.summary}"`);
 check('省电开启 → body.battery-saver-mode + store 写入（QS 同链）', saverOn.bodyClass && saverOn.store === '1');
@@ -144,7 +144,7 @@ await page.evaluate(() => {
 await sleep(700);
 const pctOff = await page.evaluate(() => {
   const els = Array.from(document.querySelectorAll('.battery-pct'));
-  return { count: els.length, hidden: els.every((el) => el.style.display === 'none'), store: localStorage.getItem('ios-desktop:statusbar-battery-percent') };
+  return { count: els.length, hidden: els.every((el) => el.style.display === 'none'), store: localStorage.getItem('aosp-desktop:statusbar-battery-percent') };
 });
 check('百分比关闭 → 状态栏 .battery-pct 全隐 + store=0', pctOff.count > 0 && pctOff.hidden && pctOff.store === '0', JSON.stringify(pctOff));
 
@@ -156,7 +156,7 @@ await page.evaluate(() => {
 await sleep(700);
 const pctOn = await page.evaluate(() => {
   const els = Array.from(document.querySelectorAll('.battery-pct'));
-  return { visible: els.every((el) => el.style.display !== 'none'), store: localStorage.getItem('ios-desktop:statusbar-battery-percent') };
+  return { visible: els.every((el) => el.style.display !== 'none'), store: localStorage.getItem('aosp-desktop:statusbar-battery-percent') };
 });
 check('百分比重开 → .battery-pct 恢复显示 + store=1', pctOn.visible && pctOn.store === '1', JSON.stringify(pctOn));
 
@@ -169,7 +169,7 @@ await page.evaluate(() => {
 });
 await sleep(900);
 const tipAction = await page.evaluate(() => ({
-  store: localStorage.getItem('ios-desktop:battery-saver'),
+  store: localStorage.getItem('aosp-desktop:battery-saver'),
   summary: (document.getElementById('settingsBatterySaverSummary') || {}).textContent || '',
   toast: (document.querySelector('.system-toast, #systemToast') || {}).textContent || '',
 }));

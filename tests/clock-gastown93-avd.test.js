@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const CLOCK = ROOT + '/ios-desktop/apps/clock-app';
+const CLOCK = ROOT + '/aosp-desktop/apps/clock-app';
 const assets = () => readFileSync(CLOCK + '/avd/gastown93-assets.mjs', 'utf8');
 const runtime = () => readFileSync(CLOCK + '/avd/avd-runtime.mjs', 'utf8');
 const wiring = () => readFileSync(CLOCK + '/avd/gastown-nav.mjs', 'utf8');

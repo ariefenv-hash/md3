@@ -27,15 +27,15 @@ import {
   GEN_CONSTRAINTS, mulberry32, generateFaceConfig, sanitizeConfig,
   buildCustomFaceStyle, buildCustomFaceHTML, dimensionValueLabel,
   normalizeGenState, serializeGenState, createWatchfaceGenStore,
-} from '../ios-desktop/js/aosp/watchface-generator.js';
-import { CLOCK_FACES, buildFaceHTML } from '../ios-desktop/js/aosp/clock-faces.js';
+} from '../aosp-desktop/js/aosp/watchface-generator.js';
+import { CLOCK_FACES, buildFaceHTML } from '../aosp-desktop/js/aosp/clock-faces.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => readFileSync(join(ROOT, p), 'utf-8');
-const CF = read('ios-desktop/js/aosp/clock-faces.js');
-const LS = read('ios-desktop/js/lock-screen.js');
-const AOD = read('ios-desktop/js/aod-ui.js');
-const TE = read('ios-desktop/js/theme-engine.js');
+const CF = read('aosp-desktop/js/aosp/clock-faces.js');
+const LS = read('aosp-desktop/js/lock-screen.js');
+const AOD = read('aosp-desktop/js/aod-ui.js');
+const TE = read('aosp-desktop/js/theme-engine.js');
 const PKG = JSON.parse(read('package.json'));
 
 function memStorage() {
@@ -49,7 +49,7 @@ function memStorage() {
 
 describe('v11.50 #101 常量与维度注册表', () => {
   it('KEY/schema/五维度注册表冻结（layout/weight/tracking/hueShift/decor）', () => {
-    expect(WATCHFACE_GEN_KEY).toBe('ios-desktop:watchface-gen-v1');
+    expect(WATCHFACE_GEN_KEY).toBe('aosp-desktop:watchface-gen-v1');
     expect(WATCHFACE_GEN_SCHEMA_VERSION).toBe(1);
     expect(GEN_DIMENSIONS.map((d) => d.key)).toEqual(['layout', 'weight', 'tracking', 'hueShift', 'decor']);
     expect(Object.isFrozen(GEN_DIMENSIONS)).toBe(true);
@@ -219,8 +219,8 @@ describe('v11.50 #101 接线锚', () => {
 
 describe('v11.50 #101 回归锚（既有面零触碰）', () => {
   it('v20 注册表重锚在位（五脸）+ LOCK_CLOCK_FACE_KEY 真源键未改写', () => {
-    expect(CF).toContain("LOCK_CLOCK_FACE_KEY = 'ios-desktop:lock-clock-face-v1'");
-    expect(CF).toContain("CLOCK_FONT_KEY = 'ios-desktop:clock-font-v1'");
+    expect(CF).toContain("LOCK_CLOCK_FACE_KEY = 'aosp-desktop:lock-clock-face-v1'");
+    expect(CF).toContain("CLOCK_FONT_KEY = 'aosp-desktop:clock-font-v1'");
   });
   it('lock-screen setLockClockFace 桥链未触碰（theme-engine 零 import 解耦纪律保持）', () => {
     expect(LS).toContain('export function setLockClockFace(id, persist = true)');

@@ -25,8 +25,8 @@ beforeAll(async () => {
   // scenario-recents 同款纪律）
   const W = await bootDesktop();
   W.__lockTest.instantUnlock();
-  aa = await import('../ios-desktop/js/all-apps.js');
-  ({ initialApps } = await import('../ios-desktop/js/apps-data.js'));
+  aa = await import('../aosp-desktop/js/all-apps.js');
+  ({ initialApps } = await import('../aosp-desktop/js/apps-data.js'));
 });
 
 // ==================== A. 纯函数核 ====================
@@ -217,7 +217,7 @@ describe('F. 场景：应用抽屉开合与渲染', () => {
   });
 
   test('F7. 守卫：应用窗口开时 open() 拒绝', async () => {
-    const { state } = await import('../ios-desktop/js/state.js');
+    const { state } = await import('../aosp-desktop/js/state.js');
     const prev = state.isOpen;
     state.isOpen = true;
     expect(window.__allApps.open('guarded')).toBe(false);
@@ -233,10 +233,10 @@ describe('F. 场景：应用抽屉开合与渲染', () => {
     target.click();
     await new Promise((r) => setTimeout(r, 120));
     expect(aa.isAllAppsActive()).toBe(false);
-    const { state } = await import('../ios-desktop/js/state.js');
+    const { state } = await import('../aosp-desktop/js/state.js');
     expect(state.isOpen).toBe(true);
     // 收尾：关闭应用窗口还原现场
-    const { closeApp } = await import('../ios-desktop/js/app-window.js');
+    const { closeApp } = await import('../aosp-desktop/js/app-window.js');
     closeApp();
     await new Promise((r) => setTimeout(r, 50));
   });
@@ -246,14 +246,14 @@ describe('F. 场景：应用抽屉开合与渲染', () => {
 
 describe('G. 接线锚点（main.js / quick-settings.js / icons.js / index.html）', () => {
   test('G1. main.js：引入 + initAllApps + classicCloser 同步收抽屉', () => {
-    const m = src('ios-desktop/js/main.js');
+    const m = src('aosp-desktop/js/main.js');
     expect(m).toContain("import { initAllApps, openAllApps, closeAllApps } from './all-apps.js';");
     expect(m).toContain('initAllApps();');
     expect(m).toContain('closeAllApps(); });');
   });
 
   test('G2. main.js：纵向意图手势分支（touch + mouse 双通道，与水平跟手互斥）', () => {
-    const m = src('ios-desktop/js/main.js');
+    const m = src('aosp-desktop/js/main.js');
     expect(m).toContain('desktopDrawerIntent = true;');
     expect(m).toContain("openAllApps('gesture');");
     expect(m).toContain('mouseDrawerIntent = true;');
@@ -263,28 +263,28 @@ describe('G. 接线锚点（main.js / quick-settings.js / icons.js / index.html�
   });
 
   test('G3. QS 磁贴：all_apps 在可用类目 + case 分发 + apps_grid 图标', () => {
-    const qs = src('ios-desktop/js/quick-settings.js');
+    const qs = src('aosp-desktop/js/quick-settings.js');
     // #284 批17（v11.50）：磁贴注册表常量簇迁 qs-tiles.js —— 目录条目锚随簇切源，case 分发留宿主
-    const qst = src('ios-desktop/js/qs-tiles.js');
+    const qst = src('aosp-desktop/js/qs-tiles.js');
     expect(qst).toContain("{ id: 'all_apps', name: 'All apps', sub: '应用抽屉', iconKey: 'apps_grid' }");
     expect(qs).toContain("case 'all_apps':");
     expect(qs).toContain("window.__allApps.open('qs-tile')");
-    expect(src('ios-desktop/js/icons.js')).toContain('apps_grid:');
+    expect(src('aosp-desktop/js/icons.js')).toContain('apps_grid:');
   });
 
   test('G4. index.html：all-apps.css 已链接', () => {
-    expect(src('ios-desktop/index.html')).toContain('css/all-apps.css');
+    expect(src('aosp-desktop/index.html')).toContain('css/all-apps.css');
   });
 
   test('G5. FastScroller 复用零新滚轮（aosp/fast-scroller.js 引入 + previewView 接气泡）', () => {
-    const s = src('ios-desktop/js/all-apps.js');
+    const s = src('aosp-desktop/js/all-apps.js');
     expect(s).toContain("import { FastScroller } from './aosp/fast-scroller.js';");
     expect(s).toContain('previewView: previewEl');
     expect(s).toContain('sections: sectionLetters');
   });
 
   test('G6. AOSP 原值注释纪律（600ms/200ms 溯源在册）', () => {
-    const s = src('ios-desktop/js/all-apps.js');
+    const s = src('aosp-desktop/js/all-apps.js');
     expect(s).toContain('config_allAppsOpenDuration = 600ms');
     expect(s).toContain('REVERT_SWIPE_ALL_APPS_TO_HOME_ANIMATION_DURATION_MS = 200ms');
   });

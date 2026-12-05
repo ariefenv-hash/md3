@@ -9,14 +9,14 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import * as C from '../ios-desktop/apps/clock-app/clock93-core.mjs';
+import * as C from '../aosp-desktop/apps/clock-app/clock93-core.mjs';
 
 const ROOT = process.cwd();
 const read = (p) => readFileSync(join(ROOT, p), 'utf8');
-const HTML = () => read('ios-desktop/apps/clock-app/index.html');
-const APP = () => read('ios-desktop/apps/clock-app/app.mjs');
-const CORE = () => read('ios-desktop/apps/clock-app/clock93-core.mjs');
-const RING_MOD = () => read('ios-desktop/js/aosp/alarm-ringtone.js');
+const HTML = () => read('aosp-desktop/apps/clock-app/index.html');
+const APP = () => read('aosp-desktop/apps/clock-app/app.mjs');
+const CORE = () => read('aosp-desktop/apps/clock-app/clock93-core.mjs');
+const RING_MOD = () => read('aosp-desktop/js/aosp/alarm-ringtone.js');
 
 // ================================================================ ① 纯函数逻辑核
 describe('响铃执行核 · computeCrescendoVolume（AsyncRingtonePlayer.java L194-206）', () => {

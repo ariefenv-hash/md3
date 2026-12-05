@@ -214,7 +214,7 @@ for (const [W, H, label] of [[390, 844, '手机'], [820, 1180, '平板'], [1440,
   const errs = [];
   page.on('pageerror', (e) => errs.push(String(e.message).slice(0, 120)));
   try {
-    await page.goto(`${BASE}/ios-desktop/index.html?nolock=1`, { waitUntil: 'load', timeout: 20000 });
+    await page.goto(`${BASE}/aosp-desktop/index.html?nolock=1`, { waitUntil: 'load', timeout: 20000 });
     await sleep(700);
     await armSampler(page);
 

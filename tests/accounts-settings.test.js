@@ -32,14 +32,14 @@ const ROOT = resolve(__dirname, '..');
 const src = (p) => readFileSync(resolve(ROOT, p), 'utf8');
 
 describe('v8.33 #22⑨ 页 30 content：accounts_dashboard_settings_credman.xml 1:1', () => {
-  const s = src('ios-desktop/js/apps/settings.js');
+  const s = src('aosp-desktop/js/apps/settings.js');
   const i = s.indexOf('v8.33 #22⑨：密码、通行密钥和账号页');
   expect(i).toBeGreaterThan(-1);
   const seg = s.slice(i, s.indexOf('  ],\n};', i));
 
   it('页标题「密码、通行密钥和账号」（account_dashboard_title_with_passkeys zh-rCN 权威值）', () => {
     expect(seg).toContain("title: '密码、通行密钥和账号'");
-    expect(src('ios-desktop/js/apps/settings-pages/accounts.js')).toContain('account_dashboard_title_with_passkeys'); // 考证链随 #284 批 4 迁至新文件
+    expect(src('aosp-desktop/js/apps/settings-pages/accounts.js')).toContain('account_dashboard_title_with_passkeys'); // 考证链随 #284 批 4 迁至新文件
   });
 
   it('TopIntroPreference：credman_main_settings_intro_text 权威全文逐字', () => {
@@ -70,7 +70,7 @@ describe('v8.33 #22⑨ 页 30 content：accounts_dashboard_settings_credman.xml 
   });
 
   it('#22⑨「接 mail/contacts 既有账号数据」核验注记：零结构化账号真源不虚构', () => {
-    expect(src('ios-desktop/js/apps/settings-pages/accounts.js')).toContain('mail.js 仅邮件文本内容'); // 考证链随 #284 批 4 迁至新文件
+    expect(src('aosp-desktop/js/apps/settings-pages/accounts.js')).toContain('mail.js 仅邮件文本内容'); // 考证链随 #284 批 4 迁至新文件
     expect(seg).toContain('不虚构列表');
   });
 
@@ -97,7 +97,7 @@ describe('v8.33 #22⑨ 页 30 content：accounts_dashboard_settings_credman.xml 
 });
 
 describe('v8.33 #22⑨ ACCOUNTS_PAGE_SCRIPT：开关真源 + 确认弹窗语义（抽取源随 #284 批 4 迁至 settings-pages/accounts.js）', () => {
-  const s = src('ios-desktop/js/apps/settings-pages/accounts.js');
+  const s = src('aosp-desktop/js/apps/settings-pages/accounts.js');
   const i = s.indexOf('const ACCOUNTS_PAGE_SCRIPT = `');
   expect(i).toBeGreaterThan(-1);
   const end = s.indexOf('`;', i);
@@ -146,7 +146,7 @@ describe('v8.33 #22⑨ ACCOUNTS_PAGE_SCRIPT：开关真源 + 确认弹窗语义�
 });
 
 describe('v8.33 #22⑨ 二选一裁决取证链：credman 形态门控注记（抽取源随 #284 批 4 迁至 settings-pages/accounts.js）', () => {
-  const s = src('ios-desktop/js/apps/settings-pages/accounts.js');
+  const s = src('aosp-desktop/js/apps/settings-pages/accounts.js');
 
   it('getPreferenceLayoutResId 判定链注记在位（AccountDashboardFragment → CredentialManager.isServiceEnabled → DeviceConfig）', () => {
     expect(s).toContain('getPreferenceLayoutResId');
@@ -163,7 +163,7 @@ describe('v8.33 #22⑨ 二选一裁决取证链：credman 形态门控注记（�
 });
 
 describe('v8.33 #22⑨ two-pane 转正与注记', () => {
-  const tp = src('ios-desktop/js/apps/settings-two-pane.js');
+  const tp = src('aosp-desktop/js/apps/settings-two-pane.js');
 
   it('accounts 行 idx: 30 转正（credman 形态注记）', () => {
     expect(tp).toContain("key: 'accounts', icon: 'topAccounts', plate: 'cyan', label: '密码、通行密钥和账号', sub: '', idx: 30");
@@ -178,10 +178,10 @@ describe('v8.33 #22⑨ two-pane 转正与注记', () => {
 
 describe('v8.33 #22⑨ 字符纪律', () => {
   it('新增段零 emoji（源文件为字面 CJK + ASCII）', () => {
-    const s = src('ios-desktop/js/apps/settings.js');
+    const s = src('aosp-desktop/js/apps/settings.js');
     const i = s.indexOf('v8.33 #22⑨：密码、通行密钥和账号页');
     const seg = s.slice(i, s.indexOf('  ],\n};', i));
-    const sp = src('ios-desktop/js/apps/settings-pages/accounts.js'); // #284 批 4 抽取源随簇走
+    const sp = src('aosp-desktop/js/apps/settings-pages/accounts.js'); // #284 批 4 抽取源随簇走
     const scriptI = sp.indexOf('const ACCOUNTS_PAGE_SCRIPT = `');
     const scriptSeg = sp.slice(scriptI, sp.indexOf('`;', scriptI));
     const emojiRe = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u;
@@ -190,7 +190,7 @@ describe('v8.33 #22⑨ 字符纪律', () => {
   });
 
   it('v811 裸赋值纪律：ACCOUNTS_PAGE_SCRIPT 无带空格裸赋值（豁免形态 a.checked=!!b 唯一；抽取源随 #284 批 4 迁至 settings-pages/accounts.js）', () => {
-    const s = src('ios-desktop/js/apps/settings-pages/accounts.js');
+    const s = src('aosp-desktop/js/apps/settings-pages/accounts.js');
     const i = s.indexOf('const ACCOUNTS_PAGE_SCRIPT = `');
     const seg = s.slice(i, s.indexOf('`;', i));
     const bare = (seg.match(/[^.\w]([\w$]+)\.checked\s*=[^=]/g) || [])
@@ -200,8 +200,8 @@ describe('v8.33 #22⑨ 字符纪律', () => {
 });
 
 describe('#284 批 4（R153 窗 · v11.12）G2 单源桥接：settings.js import 消费零双轨', () => {
-  const host = src('ios-desktop/js/apps/settings.js');
-  const single = src('ios-desktop/js/apps/settings-pages/accounts.js');
+  const host = src('aosp-desktop/js/apps/settings.js');
+  const single = src('aosp-desktop/js/apps/settings-pages/accounts.js');
 
   it('import 面正锚：settings.js 单一 import 消费声明（settings-pages/accounts.js）', () => {
     expect(host).toContain("import { ACCOUNTS_PAGE_SCRIPT } from './settings-pages/accounts.js';");

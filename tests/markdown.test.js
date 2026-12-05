@@ -22,13 +22,13 @@ import { join } from 'node:path';
 const ROOT = join(__dirname, '..');
 const read = (p) => readFileSync(join(ROOT, p), 'utf-8');
 
-const APP_SRC = read('ios-desktop/apps/markdown/index.html');
-const SAN_SRC = read('ios-desktop/apps/_shared/sanitize.js');
-const WRAP_SRC = read('ios-desktop/js/apps/markdown.js');
-const APPS_DATA = read('ios-desktop/js/apps-data.js');
-const TERMINAL = read('ios-desktop/js/terminal-core.js');
-const ICONS = read('ios-desktop/js/app-icons.js');
-const CALENDAR = read('ios-desktop/apps/calendar/index.html');
+const APP_SRC = read('aosp-desktop/apps/markdown/index.html');
+const SAN_SRC = read('aosp-desktop/apps/_shared/sanitize.js');
+const WRAP_SRC = read('aosp-desktop/js/apps/markdown.js');
+const APPS_DATA = read('aosp-desktop/js/apps-data.js');
+const TERMINAL = read('aosp-desktop/js/terminal-core.js');
+const ICONS = read('aosp-desktop/js/app-icons.js');
+const CALENDAR = read('aosp-desktop/apps/calendar/index.html');
 const README = read('README.md');
 const PKG = JSON.parse(read('package.json'));
 
@@ -118,12 +118,12 @@ describe('v9.16 #165：Markdown 应用注册链与准入六条', () => {
 
   it('B1 vendor 复用：引用 _shared/vendor/marked.min.js，未重复 vendor（vendor 目录仅一份）', () => {
     expect(APP_SRC).toContain('src="../_shared/vendor/marked.min.js"');
-    expect(existsSync(join(ROOT, 'ios-desktop/apps/markdown/marked.min.js'))).toBe(false);
-    expect(existsSync(join(ROOT, 'ios-desktop/apps/_shared/vendor/marked.min.js'))).toBe(true);
+    expect(existsSync(join(ROOT, 'aosp-desktop/apps/markdown/marked.min.js'))).toBe(false);
+    expect(existsSync(join(ROOT, 'aosp-desktop/apps/_shared/vendor/marked.min.js'))).toBe(true);
   });
 
   it('B2 sanitize.js 在 _shared 且被 markdown 与 calendar 双消费', () => {
-    expect(existsSync(join(ROOT, 'ios-desktop/apps/_shared/sanitize.js'))).toBe(true);
+    expect(existsSync(join(ROOT, 'aosp-desktop/apps/_shared/sanitize.js'))).toBe(true);
     expect(APP_SRC).toContain('src="../_shared/sanitize.js"');
     expect(CALENDAR).toContain('src="../_shared/sanitize.js"');
   });
@@ -174,7 +174,7 @@ describe('v9.16 #165：Markdown 应用注册链与准入六条', () => {
   it('D5 准入⑤-1 带手柄滑条（v11.22 #227 单源化）：thumb 规范收编 _shared/idle-slider.css，本地零伪元素', () => {
     expect(APP_SRC).toContain('../_shared/idle-slider.css');
     expect(APP_SRC).not.toContain('mdslider::-webkit-slider-thumb');
-    const comp = readFileSync(join(ROOT, 'ios-desktop/apps/_shared/idle-slider.css'), 'utf-8');
+    const comp = readFileSync(join(ROOT, 'aosp-desktop/apps/_shared/idle-slider.css'), 'utf-8');
     expect(comp).toContain('width: 4px;');    // HandleWidth 4dp（组件单一真源）
     expect(comp).toContain('height: 44px;');  // HandleHeight 44dp
     expect(comp).toContain('width: 2px;');    // Focus/PressedHandleWidth 2dp（交互减半变细）
@@ -185,7 +185,7 @@ describe('v9.16 #165：Markdown 应用注册链与准入六条', () => {
     // v11.22 #286 续五批：衰减数学真身上移 apps/markdown/core.js（pressTransform 桥，
     // R142 v175/v181 内联实现锚上移走 core.js 真身先例同律）；
     // 演进前内联锚存档：APP_SRC contains '1 - d * 0.45' / "k.style.borderRadius = (10 + (d === 0 ? 5 : 3) * f) + 'px'"
-    const coreSrc = read('ios-desktop/apps/markdown/core.js');
+    const coreSrc = read('aosp-desktop/apps/markdown/core.js');
     expect(APP_SRC).toContain('pressRipple'); // 消费侧保留内联
     expect(APP_SRC).toContain('window.__markdownCore.pressTransform'); // 桥消费
     expect(coreSrc).toContain('1 - d * 0.45'); // 距离衰减（真身单源）

@@ -14,8 +14,8 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const CORE_SRC = readFileSync(join(ROOT, 'ios-desktop/apps/drawcircle/core.js'), 'utf-8');
-const UI_SRC = readFileSync(join(ROOT, 'ios-desktop/apps/drawcircle/index.html'), 'utf-8');
+const CORE_SRC = readFileSync(join(ROOT, 'aosp-desktop/apps/drawcircle/core.js'), 'utf-8');
+const UI_SRC = readFileSync(join(ROOT, 'aosp-desktop/apps/drawcircle/index.html'), 'utf-8');
 
 // ---------- 沙箱提取（经典脚本 IIFE → window.__drawCircleCore，v840/v123 同范式） ----------
 const ctx = { window: {} };
@@ -133,25 +133,25 @@ describe('v9.05 #124 UI 与注册链', () => {
     // v123 同范式：apps-data 聚合断言走源码读取（裸动态 import 会踩
     // state.js↔apps-data.js 初始化环——state 顶层急切读 initialApps，
     // 须 bootDesktop 引导后方可动态导入，见 v861「boot 先于模块 import」教训）
-    const appsDataSrc = readFileSync(join(ROOT, 'ios-desktop/js/apps-data.js'), 'utf-8');
+    const appsDataSrc = readFileSync(join(ROOT, 'aosp-desktop/js/apps-data.js'), 'utf-8');
     const importCount = (appsDataSrc.match(/from '\.\/apps\/[\w-]+\.js'/g) || []).length;
     expect(importCount).toBe(52); // v11.50 #132：51 → 52（chess 上户）
     expect(appsDataSrc).toContain("import drawcircle from './apps/drawcircle.js'");
     // 第 2 页数组末位在册（v9.05 入列位）
     expect(appsDataSrc).toContain('gravity, drawcircle, typing,'); // v9.06 后 drawcircle 让出末位
 
-    expect(existsSync(join(ROOT, 'ios-desktop/apps/drawcircle/index.html'))).toBe(true);
-    expect(existsSync(join(ROOT, 'ios-desktop/js/apps/drawcircle.js'))).toBe(true);
+    expect(existsSync(join(ROOT, 'aosp-desktop/apps/drawcircle/index.html'))).toBe(true);
+    expect(existsSync(join(ROOT, 'aosp-desktop/js/apps/drawcircle.js'))).toBe(true);
 
-    const wrapper = readFileSync(join(ROOT, 'ios-desktop/js/apps/drawcircle.js'), 'utf-8');
+    const wrapper = readFileSync(join(ROOT, 'aosp-desktop/js/apps/drawcircle.js'), 'utf-8');
     expect(wrapper).toContain("id: 'drawcircle'");
     expect(wrapper).toContain('iframeAppContent');
 
-    const terminal = readFileSync(join(ROOT, 'ios-desktop/js/terminal-core.js'), 'utf-8');
+    const terminal = readFileSync(join(ROOT, 'aosp-desktop/js/terminal-core.js'), 'utf-8');
     expect(terminal).toContain('画圆');
     expect(terminal).toContain('drawcircle');
 
-    const icons = readFileSync(join(ROOT, 'ios-desktop/js/app-icons.js'), 'utf-8');
+    const icons = readFileSync(join(ROOT, 'aosp-desktop/js/app-icons.js'), 'utf-8');
     expect(icons).toContain('drawcircle:');
   });
 

@@ -19,12 +19,12 @@ import { join } from 'node:path';
 const ROOT = join(__dirname, '..');
 const read = (p) => readFileSync(join(ROOT, p), 'utf-8');
 
-const CORE_SRC = read('ios-desktop/apps/_shared/audio-core.js');
-const MUSIC_SRC = read('ios-desktop/apps/music/index.html');
-const PIANO_SRC = read('ios-desktop/apps/piano/index.html');
-const BYTEBEAT_SRC = read('ios-desktop/apps/bytebeat/index.html');
-const RADIO_SRC = read('ios-desktop/apps/radio/index.html');
-const MIDI_SRC = read('ios-desktop/apps/midi-player/index.html');
+const CORE_SRC = read('aosp-desktop/apps/_shared/audio-core.js');
+const MUSIC_SRC = read('aosp-desktop/apps/music/index.html');
+const PIANO_SRC = read('aosp-desktop/apps/piano/index.html');
+const BYTEBEAT_SRC = read('aosp-desktop/apps/bytebeat/index.html');
+const RADIO_SRC = read('aosp-desktop/apps/radio/index.html');
+const MIDI_SRC = read('aosp-desktop/apps/midi-player/index.html');
 const PKG = JSON.parse(read('package.json'));
 
 // ---------- fake AudioContext（记录创建/恢复/连接，真跑语义） ----------

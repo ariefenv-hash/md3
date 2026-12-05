@@ -14,7 +14,7 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 // 求值顺序对齐 main.js：state.js 先于 apps-data（split-groups → apps-data → 应用 → state
 // 的环在反序入口下会触发 TDZ；先锚定 state.js 即复刻桌面真实引导顺序）
-import '../ios-desktop/js/state.js';
+import '../aosp-desktop/js/state.js';
 import {
   initSplitGroups,
   saveSplitGroup,
@@ -22,9 +22,9 @@ import {
   getSplitGroup,
   listSplitGroups,
   buildPairIconHTML,
-} from '../ios-desktop/js/split-groups.js';
+} from '../aosp-desktop/js/split-groups.js';
 
-const STORAGE_KEY = 'ios-desktop:split-groups';
+const STORAGE_KEY = 'aosp-desktop:split-groups';
 
 beforeEach(() => {
   localStorage.removeItem(STORAGE_KEY);

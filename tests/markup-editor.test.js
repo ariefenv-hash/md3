@@ -29,9 +29,9 @@ import {
   hitTestStroke,
   createMarkupSession,
   deserializeMarkup,
-} from '../ios-desktop/js/aosp/markup-editor.js';
+} from '../aosp-desktop/js/aosp/markup-editor.js';
 
-const R = (p) => join(dirname(fileURLToPath(import.meta.url)), '..', 'ios-desktop', p);
+const R = (p) => join(dirname(fileURLToPath(import.meta.url)), '..', 'aosp-desktop', p);
 const ME = readFileSync(R('js/aosp/markup-editor.js'), 'utf8');
 
 const stroke = (over = {}) => ({ tool: 'pen', color: PEN_COLORS[0], width: 5, points: [[0, 0], [100, 0]], ...over });

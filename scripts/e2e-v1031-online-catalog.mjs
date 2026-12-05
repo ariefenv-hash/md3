@@ -14,7 +14,7 @@
 //   T8 平板 768 双栏：.as-grid 两轨 + 外部区块在场
 //   K1 全程零 pageerror
 // 纪律：外域默认 route.abort；CDN 命中用 fulfill 注入；截图入库 docs/v1031/；
-// BASE 直连 /ios-desktop/index.html（serve.mjs 根=仓库根，/index.html 是包装壳 iframe —— R111 勘误同律）。
+// BASE 直连 /aosp-desktop/index.html（serve.mjs 根=仓库根，/index.html 是包装壳 iframe —— R111 勘误同律）。
 
 import { chromium } from 'playwright';
 import fs from 'node:fs';
@@ -23,7 +23,7 @@ import { resolve } from 'node:path';
 fs.mkdirSync('docs/v1031', { recursive: true });
 
 const CHROME = '/home/z/.cache/ms-playwright/chromium-1200/chrome-linux64/chrome';
-const BASE = 'http://127.0.0.1:8100/ios-desktop/index.html?nolock=1';
+const BASE = 'http://127.0.0.1:8100/aosp-desktop/index.html?nolock=1';
 let pass = 0, fail = 0;
 const t = (name, cond, detail = '') => {
   if (cond) { pass++; console.log(`  ok  ${name}${detail ? ' | ' + detail : ''}`); }
@@ -31,7 +31,7 @@ const t = (name, cond, detail = '') => {
 };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-const catRaw = JSON.parse(fs.readFileSync(resolve('ios-desktop/catalog.json'), 'utf8'));
+const catRaw = JSON.parse(fs.readFileSync(resolve('aosp-desktop/catalog.json'), 'utf8'));
 
 const browser = await chromium.launch({ executablePath: CHROME, headless: true, args: ['--no-sandbox', '--disable-dev-shm-usage'] });
 

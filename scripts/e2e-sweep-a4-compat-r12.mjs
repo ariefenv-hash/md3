@@ -1,5 +1,5 @@
 // R12 A 类（兼容性）e2e：R8 修复处 computed 零回归 + 降级演练 + 新组件兼容面抽证
-// 运行纪律传承 R10/R11：服务根=ios-desktop/，断网 route.abort，armed 前置重试，可控超时
+// 运行纪律传承 R10/R11：服务根=aosp-desktop/，断网 route.abort，armed 前置重试，可控超时
 import { chromium } from 'playwright';
 
 const CHROME = '/home/z/.cache/ms-playwright/chromium-1200/chrome-linux64/chrome';

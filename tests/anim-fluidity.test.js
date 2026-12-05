@@ -22,11 +22,11 @@ import { dirname, join } from 'node:path';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const src = (p) => readFileSync(join(ROOT, p), 'utf-8');
 
-const filesCss = src('ios-desktop/css/files-app.css');
-const filesJs = src('ios-desktop/js/apps/files.js');
-const panelsCss = src('ios-desktop/css/pull-panels.css');
-const desktopCss = src('ios-desktop/css/desktop.css');
-const themeCss = src('ios-desktop/css/md3-theme.css');
+const filesCss = src('aosp-desktop/css/files-app.css');
+const filesJs = src('aosp-desktop/js/apps/files.js');
+const panelsCss = src('aosp-desktop/css/pull-panels.css');
+const desktopCss = src('aosp-desktop/css/desktop.css');
+const themeCss = src('aosp-desktop/css/md3-theme.css');
 const swJs = src('sw.js');
 
 // 热面判定：transition: all 出现在生效声明行（行首缩进 + transition 开头；注释行以 /* 开头排除）

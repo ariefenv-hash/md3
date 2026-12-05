@@ -20,8 +20,8 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const HTML = readFileSync(join(ROOT, 'ios-desktop/apps/threes/index.html'), 'utf-8');
-const CORE = readFileSync(join(ROOT, 'ios-desktop/apps/threes/core.js'), 'utf-8'); // #286 续第七批：core 真身对账面
+const HTML = readFileSync(join(ROOT, 'aosp-desktop/apps/threes/index.html'), 'utf-8');
+const CORE = readFileSync(join(ROOT, 'aosp-desktop/apps/threes/core.js'), 'utf-8'); // #286 续第七批：core 真身对账面
 const VITE = readFileSync(join(ROOT, 'vite.config.js'), 'utf-8');
 
 describe('#181 第十二批 threes：令牌化收尾', () => {
@@ -81,7 +81,7 @@ describe('#181 第十二批 threes：SDK 双通道（VFS 历史镜像）', () =>
     expect(HTML).toContain('restoreHistory();     // #181 准入④落点二：启动恢复镜像（宿主在库时异步回填）');
     // 恢复去重键（score|moves|date 三元组）与主存键不变
     expect(HTML).toContain("const keyOf = (r) => [r.score, r.moves, r.date].join('|');");
-    expect(HTML).toContain("localStorage.getItem(RECORDS_KEY)"); // v11.50 #283 批2：threes_records 收编 ios-desktop:threes-records
+    expect(HTML).toContain("localStorage.getItem(RECORDS_KEY)"); // v11.50 #283 批2：threes_records 收编 aosp-desktop:threes-records
     // notify 新纪录既有锚保留（v7.x 统一通知 API）
     expect(HTML).toContain("window.__system.notify({ appId: 'threes', appName: 'Threes!', title: '新纪录诞生！'");
   });

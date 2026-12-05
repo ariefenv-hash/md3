@@ -120,7 +120,7 @@ dimen/fraction/float 全规则 + style bag 逐属性，纯标准库）+ `scripts
    opsz 18(1~144)/wdth 100(25~151)/wght 400(1~1000)/ROND 0(0~100)/slnt 0(-10~0)。
    #190「ROND 无资产方案 A」按铁律 1 翻面；APK fontVariationSettings 的
    CRSV/FILL/GRAD/HEXP 轴不在 OFL 发行列（浏览器对未注册轴静默忽略）。子集 27 码点
-   610,512B woff2 入库 `ios-desktop/assets/fonts/google-sans-flex-latin.woff2`。
+   610,512B woff2 入库 `aosp-desktop/assets/fonts/google-sans-flex-latin.woff2`。
 2. **计时器预设翻面（dex/数组双缺失 → 布局属性取证闭合）**：`core_time_preset_view`
    布局内 4 枚 `MinutesPresetView` 的 `time_digit` 属性逐字 = **5 / 10 / 30 / 45 分钟**
    （HorizontalScrollView 横滚；style=SingleUnitTimerPresetViewShapeStyle 80×80dp；

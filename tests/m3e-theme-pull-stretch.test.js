@@ -16,8 +16,8 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => readFileSync(path.join(root, p), 'utf-8');
 
 describe('v7.77 · A M3E 指示器颜色主题动态（参考件 readColors 语义）', () => {
-  const miniJs = read('ios-desktop/apps/_shared/m3e-mini.js');
-  const hostM3e = read('ios-desktop/js/m3e.js');
+  const miniJs = read('aosp-desktop/apps/_shared/m3e-mini.js');
+  const hostM3e = read('aosp-desktop/js/m3e.js');
 
   it('m3e-mini：主题变更观察器（documentElement class/style/data-theme 属性重读）', () => {
     expect(miniJs).toContain('onThemeChange');
@@ -41,21 +41,21 @@ describe('v7.77 · A M3E 指示器颜色主题动态（参考件 readColors 语�
   });
 
   it('css/m3e.css：contained 圆形容器 = --md-primary-container 官方角色', () => {
-    const css = read('ios-desktop/css/m3e.css');
+    const css = read('aosp-desktop/css/m3e.css');
     expect(css).toContain('background: var(--md-primary-container,');
   });
 
   it('三份 m3e-mini.js 副本完全一致（_shared / messages / translate）', () => {
-    const a = read('ios-desktop/apps/_shared/m3e-mini.js');
-    const b = read('ios-desktop/apps/messages/m3e-mini.js');
-    const c = read('ios-desktop/apps/translate/m3e-mini.js');
+    const a = read('aosp-desktop/apps/_shared/m3e-mini.js');
+    const b = read('aosp-desktop/apps/messages/m3e-mini.js');
+    const c = read('aosp-desktop/apps/translate/m3e-mini.js');
     expect(b).toBe(a);
     expect(c).toBe(a);
   });
 });
 
 describe('v7.77 · B m3e-pull 圆形容器主题动态（primary-container）', () => {
-  const pullJs = read('ios-desktop/apps/_shared/m3e-pull.js');
+  const pullJs = read('aosp-desktop/apps/_shared/m3e-pull.js');
 
   it('圆形容器 = primary-container（不再用 surface/白底盘）', () => {
     expect(pullJs).toContain("cssVar('--md-primary-container', '#EADDFF')");
@@ -86,7 +86,7 @@ describe('v7.77 · B m3e-pull 圆形容器主题动态（primary-container）', 
 });
 
 describe('v7.77 · C 设置应用拉伸修复（宽栏左/右栏纳入增强）', () => {
-  const scrollFx = read('ios-desktop/js/scroll-fx.js');
+  const scrollFx = read('aosp-desktop/js/scroll-fx.js');
 
   it('ENHANCE_SELECTOR 扩展 .tp-left / .tp-right', () => {
     expect(scrollFx).toContain(
@@ -101,7 +101,7 @@ describe('v7.77 · C 设置应用拉伸修复（宽栏左/右栏纳入增强）'
 });
 
 describe('v7.77 · D iframe 应用共享拉伸引擎（AOSP EdgeEffect 逐字常数）', () => {
-  const stretchPath = 'ios-desktop/apps/_shared/stretch.js';
+  const stretchPath = 'aosp-desktop/apps/_shared/stretch.js';
   const stretchJs = existsSync(path.join(root, stretchPath)) ? read(stretchPath) : '';
 
   it('文件存在且暴露 __m3eStretch API', () => {
@@ -151,31 +151,31 @@ describe('v7.77 · E 下拉刷新扩场景（六应用接线）', () => {
   const cases = [
     ['weather', 'apps/weather/index.html', ['_shared/m3e-mini.js', '_shared/m3e-pull.js', 'btnRefresh', 'animate-spin']],
     ['notes', 'apps/notes/index.html', ['_shared/m3e-mini.js', '_shared/m3e-pull.js', 'localStorage.getItem(MEMOS_KEY)']],
-    ['reminders', 'apps/reminders/index.html', ['_shared/m3e-pull.js', 'ios-desktop:reminders-groups', 'renderTasks()']],
-    ['clock', 'apps/weather/index.html', ['_shared/m3e-pull.js', 'ios-desktop:clock-state-v1', 'rA()']],
+    ['reminders', 'apps/reminders/index.html', ['_shared/m3e-pull.js', 'aosp-desktop:reminders-groups', 'renderTasks()']],
+    ['clock', 'apps/weather/index.html', ['_shared/m3e-pull.js', 'aosp-desktop:clock-state-v1', 'rA()']],
     ['music', 'apps/music/index.html', ['_shared/m3e-pull.js', '__cwApp.renderPlaylist', 'trackListContainer']],
-    ['translate', 'apps/translate/index.html', ['_shared/m3e-pull.js', 'ios-desktop:translate-history', 'renderHistory()']],
+    ['translate', 'apps/translate/index.html', ['_shared/m3e-pull.js', 'aosp-desktop:translate-history', 'renderHistory()']],
   ];
   for (const [name, file, needles] of cases) {
 
   }
 
   it('已接线应用（messages / calendar）不回归', () => {
-    expect(read('ios-desktop/apps/messages/index.html')).toContain('_shared/m3e-pull.js');
-    expect(read('ios-desktop/apps/calendar/index.html')).toContain('_shared/m3e-pull.js');
+    expect(read('aosp-desktop/apps/messages/index.html')).toContain('_shared/m3e-pull.js');
+    expect(read('aosp-desktop/apps/calendar/index.html')).toContain('_shared/m3e-pull.js');
   });
 });
 
 describe('v7.77 · F 拉伸扩场景（四应用接线）', () => {
   it('reminders：data-stretch=".tasks-scroll-area"', () => {
-    expect(read('ios-desktop/apps/reminders/index.html')).toContain('data-stretch=".tasks-scroll-area"');
+    expect(read('aosp-desktop/apps/reminders/index.html')).toContain('data-stretch=".tasks-scroll-area"');
   });
 
   it('music：data-stretch=".track-list"', () => {
-    expect(read('ios-desktop/apps/music/index.html')).toContain('data-stretch=".track-list"');
+    expect(read('aosp-desktop/apps/music/index.html')).toContain('data-stretch=".track-list"');
   });
   it('contacts：data-stretch="main"', () => {
-    expect(read('ios-desktop/apps/contacts/index.html')).toContain('data-stretch="main"');
+    expect(read('aosp-desktop/apps/contacts/index.html')).toContain('data-stretch="main"');
   });
 });
 

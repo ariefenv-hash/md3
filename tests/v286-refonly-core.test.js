@@ -28,22 +28,22 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const FILES_CORE_SRC = readFileSync(join(ROOT, 'ios-desktop/js/files-core.js'), 'utf-8');
-const SETTINGS_CORE_SRC = readFileSync(join(ROOT, 'ios-desktop/js/settings-core.js'), 'utf-8');
-const FILES_APP_SRC = readFileSync(join(ROOT, 'ios-desktop/js/apps/files.js'), 'utf-8');
-const SETTINGS_APP_SRC = readFileSync(join(ROOT, 'ios-desktop/js/apps/settings.js'), 'utf-8');
-const NOTIF_PAGE_SRC = readFileSync(join(ROOT, 'ios-desktop/js/apps/settings-pages/notif.js'), 'utf-8'); // v11.50 #284 批 7：NOTIF 簇单源真身（__settingsCore.lockSummary 委托点随簇）
-const DISPLAY_PAGE_SRC = readFileSync(join(ROOT, 'ios-desktop/js/apps/settings-pages/display.js'), 'utf-8'); // v11.50 #284 批 9：DISPLAY 簇单源真身（__settingsCore.timeoutSummaryFrom 委托点随簇）
-const ABOUT_PAGE_SRC = readFileSync(join(ROOT, 'ios-desktop/js/apps/settings-pages/about.js'), 'utf-8'); // v11.50 #284 批 14：ABOUT 簇单源真身（__settingsCore.dHash/fmtUptime 委托点随簇）
-const LOCATION_PAGE_SRC = readFileSync(join(ROOT, 'ios-desktop/js/apps/settings-pages/location.js'), 'utf-8'); // v11.50 #284 批 15：LOCATION 簇单源真身（__settingsCore.relTime/fmtAppPermSummary 委托点随簇）
-const PHOTO_CORE_SRC = readFileSync(join(ROOT, 'ios-desktop/apps/photos/core.js'), 'utf-8');
-const PHOTO_APP_SRC = readFileSync(join(ROOT, 'ios-desktop/apps/photos/index.html'), 'utf-8');
-const TRANSLATE_CORE_SRC = readFileSync(join(ROOT, 'ios-desktop/apps/translate/core.js'), 'utf-8');
-const TRANSLATE_APP_SRC = readFileSync(join(ROOT, 'ios-desktop/apps/translate/index.html'), 'utf-8');
-const WEATHER_CORE_SRC = readFileSync(join(ROOT, 'ios-desktop/apps/weather/core.js'), 'utf-8');
-const WEATHER_APP_SRC = readFileSync(join(ROOT, 'ios-desktop/apps/weather/index.html'), 'utf-8');
-const SAFARI_CORE_SRC = readFileSync(join(ROOT, 'ios-desktop/apps/safari/core.js'), 'utf-8');
-const SAFARI_APP_SRC = readFileSync(join(ROOT, 'ios-desktop/apps/safari/index.html'), 'utf-8');
+const FILES_CORE_SRC = readFileSync(join(ROOT, 'aosp-desktop/js/files-core.js'), 'utf-8');
+const SETTINGS_CORE_SRC = readFileSync(join(ROOT, 'aosp-desktop/js/settings-core.js'), 'utf-8');
+const FILES_APP_SRC = readFileSync(join(ROOT, 'aosp-desktop/js/apps/files.js'), 'utf-8');
+const SETTINGS_APP_SRC = readFileSync(join(ROOT, 'aosp-desktop/js/apps/settings.js'), 'utf-8');
+const NOTIF_PAGE_SRC = readFileSync(join(ROOT, 'aosp-desktop/js/apps/settings-pages/notif.js'), 'utf-8'); // v11.50 #284 批 7：NOTIF 簇单源真身（__settingsCore.lockSummary 委托点随簇）
+const DISPLAY_PAGE_SRC = readFileSync(join(ROOT, 'aosp-desktop/js/apps/settings-pages/display.js'), 'utf-8'); // v11.50 #284 批 9：DISPLAY 簇单源真身（__settingsCore.timeoutSummaryFrom 委托点随簇）
+const ABOUT_PAGE_SRC = readFileSync(join(ROOT, 'aosp-desktop/js/apps/settings-pages/about.js'), 'utf-8'); // v11.50 #284 批 14：ABOUT 簇单源真身（__settingsCore.dHash/fmtUptime 委托点随簇）
+const LOCATION_PAGE_SRC = readFileSync(join(ROOT, 'aosp-desktop/js/apps/settings-pages/location.js'), 'utf-8'); // v11.50 #284 批 15：LOCATION 簇单源真身（__settingsCore.relTime/fmtAppPermSummary 委托点随簇）
+const PHOTO_CORE_SRC = readFileSync(join(ROOT, 'aosp-desktop/apps/photos/core.js'), 'utf-8');
+const PHOTO_APP_SRC = readFileSync(join(ROOT, 'aosp-desktop/apps/photos/index.html'), 'utf-8');
+const TRANSLATE_CORE_SRC = readFileSync(join(ROOT, 'aosp-desktop/apps/translate/core.js'), 'utf-8');
+const TRANSLATE_APP_SRC = readFileSync(join(ROOT, 'aosp-desktop/apps/translate/index.html'), 'utf-8');
+const WEATHER_CORE_SRC = readFileSync(join(ROOT, 'aosp-desktop/apps/weather/core.js'), 'utf-8');
+const WEATHER_APP_SRC = readFileSync(join(ROOT, 'aosp-desktop/apps/weather/index.html'), 'utf-8');
+const SAFARI_CORE_SRC = readFileSync(join(ROOT, 'aosp-desktop/apps/safari/core.js'), 'utf-8');
+const SAFARI_APP_SRC = readFileSync(join(ROOT, 'aosp-desktop/apps/safari/index.html'), 'utf-8');
 const MATRIX_JSON = JSON.parse(readFileSync(join(ROOT, 'docs/test-coverage-matrix.json'), 'utf-8'));
 
 // ---------- 沙箱提取（经典脚本 IIFE → window.__xxxCore，fx-core/v124 同范式） ----------
@@ -71,13 +71,13 @@ const sfCtx = { window: {} };
 new Function('window', SAFARI_CORE_SRC)(sfCtx.window);
 const score2 = sfCtx.window.__safariCore;
 
-const ARCHIVE_CORE_SRC = readFileSync(join(ROOT, 'ios-desktop/apps/archive/core.js'), 'utf-8');
-const ARCHIVE_APP_SRC = readFileSync(join(ROOT, 'ios-desktop/apps/archive/index.html'), 'utf-8');
+const ARCHIVE_CORE_SRC = readFileSync(join(ROOT, 'aosp-desktop/apps/archive/core.js'), 'utf-8');
+const ARCHIVE_APP_SRC = readFileSync(join(ROOT, 'aosp-desktop/apps/archive/index.html'), 'utf-8');
 const arCtx = { window: {} };
 new Function('window', ARCHIVE_CORE_SRC)(arCtx.window);
 const arc3 = arCtx.window.__archiveCore;
-const PDF_CORE_SRC = readFileSync(join(ROOT, 'ios-desktop/apps/pdf/core.js'), 'utf-8');
-const PDF_APP_SRC = readFileSync(join(ROOT, 'ios-desktop/apps/pdf/index.html'), 'utf-8');
+const PDF_CORE_SRC = readFileSync(join(ROOT, 'aosp-desktop/apps/pdf/core.js'), 'utf-8');
+const PDF_APP_SRC = readFileSync(join(ROOT, 'aosp-desktop/apps/pdf/index.html'), 'utf-8');
 const pdCtx = { window: {} };
 new Function('window', PDF_CORE_SRC)(pdCtx.window);
 const pdf3 = pdCtx.window.__pdfCore;
@@ -442,10 +442,10 @@ describe('v11.50 #286 续第三批矩阵归属联动与全局水位终态', () =
 });
 
 // ==================== 第四批（R142 窗撞号合流重放 · v11.50）：cameraCore + notesCore ====================
-const CAMERA_CORE_SRC = readFileSync(join(ROOT, 'ios-desktop/apps/camera/core.js'), 'utf-8');
-const CAMERA_APP_SRC = readFileSync(join(ROOT, 'ios-desktop/apps/camera/index.html'), 'utf-8');
-const NOTES_CORE_SRC = readFileSync(join(ROOT, 'ios-desktop/apps/notes/core.js'), 'utf-8');
-const NOTES_APP_SRC = readFileSync(join(ROOT, 'ios-desktop/apps/notes/index.html'), 'utf-8');
+const CAMERA_CORE_SRC = readFileSync(join(ROOT, 'aosp-desktop/apps/camera/core.js'), 'utf-8');
+const CAMERA_APP_SRC = readFileSync(join(ROOT, 'aosp-desktop/apps/camera/index.html'), 'utf-8');
+const NOTES_CORE_SRC = readFileSync(join(ROOT, 'aosp-desktop/apps/notes/core.js'), 'utf-8');
+const NOTES_APP_SRC = readFileSync(join(ROOT, 'aosp-desktop/apps/notes/index.html'), 'utf-8');
 
 const cameraCtx = { window: {} };
 new Function('window', CAMERA_CORE_SRC)(cameraCtx.window);
@@ -638,10 +638,10 @@ describe('v11.50 #286 续第四批 safariCore：PBK 常量组与返回手势四�
 });
 
 // ==================== 第五批（R143 窗 · v11.50）：phoneCore + markdownCore ====================
-const PHONE_CORE_SRC = readFileSync(join(ROOT, 'ios-desktop/apps/phone/core.js'), 'utf-8');
-const PHONE_APP_SRC = readFileSync(join(ROOT, 'ios-desktop/apps/phone/index.html'), 'utf-8');
-const MARKDOWN_CORE_SRC = readFileSync(join(ROOT, 'ios-desktop/apps/markdown/core.js'), 'utf-8');
-const MARKDOWN_APP_SRC = readFileSync(join(ROOT, 'ios-desktop/apps/markdown/index.html'), 'utf-8');
+const PHONE_CORE_SRC = readFileSync(join(ROOT, 'aosp-desktop/apps/phone/core.js'), 'utf-8');
+const PHONE_APP_SRC = readFileSync(join(ROOT, 'aosp-desktop/apps/phone/index.html'), 'utf-8');
+const MARKDOWN_CORE_SRC = readFileSync(join(ROOT, 'aosp-desktop/apps/markdown/core.js'), 'utf-8');
+const MARKDOWN_APP_SRC = readFileSync(join(ROOT, 'aosp-desktop/apps/markdown/index.html'), 'utf-8');
 
 const phoneCtx = { window: {} };
 new Function('window', PHONE_CORE_SRC)(phoneCtx.window);
@@ -714,7 +714,7 @@ describe('v11.50 #286 续第五批 phoneCore：拨号正规化与通讯录两段
     expect(PHONE_APP_SRC).not.toContain('currentNumber.slice(0, -1)');
     expect(PHONE_APP_SRC).not.toMatch(/i === 3 \|\| i === 7/);
     // 宿主依赖保留内联（notes escape 同律在录）：localStorage IO + tel: 触发
-    expect(PHONE_APP_SRC).toContain("localStorage.getItem('ios-desktop:contacts-v1')"); // v11.50 #283 批4b：主读新键
+    expect(PHONE_APP_SRC).toContain("localStorage.getItem('aosp-desktop:contacts-v1')"); // v11.50 #283 批4b：主读新键
     expect(PHONE_APP_SRC).toContain("localStorage.getItem('md3_contacts')"); // 旧裸键回落（清除权唯一归写端 contacts IIFE）
     expect(PHONE_APP_SRC).toContain('tel:');
   });
@@ -993,8 +993,8 @@ describe('v11.50 #286 续第六批 pdfCore：钳制/扁平化/命中收集纯函
 });
 
 describe('v11.50 #286 续第七批 game2048Core：概率核/AI 2-Ply 模拟器/估值纯函数', () => {
-  const G2048_CORE_SRC = readFileSync(join(ROOT, 'ios-desktop/apps/game2048/core.js'), 'utf-8');
-  const G2048_APP_SRC = readFileSync(join(ROOT, 'ios-desktop/apps/game2048/index.html'), 'utf-8');
+  const G2048_CORE_SRC = readFileSync(join(ROOT, 'aosp-desktop/apps/game2048/core.js'), 'utf-8');
+  const G2048_APP_SRC = readFileSync(join(ROOT, 'aosp-desktop/apps/game2048/index.html'), 'utf-8');
   const g48Ctx = { window: {} };
   new Function('window', G2048_CORE_SRC)(g48Ctx.window);
   const g48 = g48Ctx.window.__game2048Core;
@@ -1092,10 +1092,10 @@ describe('v11.50 #286 续第七批 game2048Core：概率核/AI 2-Ply 模拟器/�
 });
 
 // ==================== 第八批（R145 窗本侧 · v11.50 同槽共号合流重放）：threesCore + diceCore ====================
-const THREES_CORE_SRC = readFileSync(join(ROOT, 'ios-desktop/apps/threes/core.js'), 'utf-8');
-const THREES_APP_SRC = readFileSync(join(ROOT, 'ios-desktop/apps/threes/index.html'), 'utf-8');
-const DICE_CORE_SRC = readFileSync(join(ROOT, 'ios-desktop/apps/dice/core.js'), 'utf-8');
-const DICE_APP_SRC = readFileSync(join(ROOT, 'ios-desktop/apps/dice/index.html'), 'utf-8');
+const THREES_CORE_SRC = readFileSync(join(ROOT, 'aosp-desktop/apps/threes/core.js'), 'utf-8');
+const THREES_APP_SRC = readFileSync(join(ROOT, 'aosp-desktop/apps/threes/index.html'), 'utf-8');
+const DICE_CORE_SRC = readFileSync(join(ROOT, 'aosp-desktop/apps/dice/core.js'), 'utf-8');
+const DICE_APP_SRC = readFileSync(join(ROOT, 'aosp-desktop/apps/dice/index.html'), 'utf-8');
 
 const thCtx = { window: {} };
 new Function('window', THREES_CORE_SRC)(thCtx.window);
@@ -1253,8 +1253,8 @@ describe('v11.50 #286 续第八批 diceCore：骰面数据契约与顶面判定�
 });
 
 // ==================== 第九批（R145 窗加餐本侧 · v11.50）：shortcutsCore（reminders 结构性暂缓登记在案） ====================
-const SHORTCUTS_CORE_SRC = readFileSync(join(ROOT, 'ios-desktop/apps/shortcuts/core.js'), 'utf-8');
-const SHORTCUTS_APP_SRC = readFileSync(join(ROOT, 'ios-desktop/apps/shortcuts/index.html'), 'utf-8');
+const SHORTCUTS_CORE_SRC = readFileSync(join(ROOT, 'aosp-desktop/apps/shortcuts/core.js'), 'utf-8');
+const SHORTCUTS_APP_SRC = readFileSync(join(ROOT, 'aosp-desktop/apps/shortcuts/index.html'), 'utf-8');
 
 const scCtx = { window: {} };
 new Function('window', SHORTCUTS_CORE_SRC)(scCtx.window);
@@ -1318,8 +1318,8 @@ describe('v11.50 #286 续第九批 shortcutsCore：深链契约真源表与用�
 // ==================== 对侧第八批续卡 T 组 stocksCore（680e2bf2 原文回插 · rebase --theirs 方向反转教训：rebase 中 theirs=我方，其 T 组曾被误覆盖，本段原样恢复） ====================
 
 describe('v11.50 #286 续第八批 stocksCore（合流改号 T，避让对侧 threes Q/dice R/shortcuts S 组）：符号映射/模拟行情/双态色值纯函数', () => {
-  const STOCKS_CORE_SRC = readFileSync(join(ROOT, 'ios-desktop/apps/stocks/core.js'), 'utf-8');
-  const STOCKS_APP_SRC = readFileSync(join(ROOT, 'ios-desktop/apps/stocks/index.html'), 'utf-8');
+  const STOCKS_CORE_SRC = readFileSync(join(ROOT, 'aosp-desktop/apps/stocks/core.js'), 'utf-8');
+  const STOCKS_APP_SRC = readFileSync(join(ROOT, 'aosp-desktop/apps/stocks/index.html'), 'utf-8');
   const stCtx = { window: {} };
   new Function('window', STOCKS_CORE_SRC)(stCtx.window);
   const stc = stCtx.window.__stocksCore;
@@ -1388,9 +1388,9 @@ describe('v11.50 #286 续第八批 stocksCore（合流改号 T，避让对侧 th
 // 合流口径：第七批 P 组（035bf11f）/第八批 Q·R 组（423e539f）/第九批 S 组（fcd3f1e4 shortcuts）/第八批续卡 T 组（680e2bf2 stocks）
 // 在先契约原样保留；本段为对侧未触及面的净增深提（game2048 11 出口 / threes 9 出口 GM AI 期望树全链）。
 // 新旧实现等值由 equiv-check 脚本 ALL-EQUIV-OK 实证（与第七/八批内联原文逐点比对）后落锚。
-const G2048_ADD_APP_SRC = readFileSync(join(ROOT, 'ios-desktop/apps/game2048/index.html'), 'utf-8');
+const G2048_ADD_APP_SRC = readFileSync(join(ROOT, 'aosp-desktop/apps/game2048/index.html'), 'utf-8');
 const g8xCtx = { window: {} };
-new Function('window', readFileSync(join(ROOT, 'ios-desktop/apps/game2048/core.js'), 'utf-8'))(g8xCtx.window);
+new Function('window', readFileSync(join(ROOT, 'aosp-desktop/apps/game2048/core.js'), 'utf-8'))(g8xCtx.window);
 const g8x = g8xCtx.window.__game2048Core; // 增值出口与第七批十出口同一桥对象
 
 describe('v11.50 #286 续深提增值 U 组：threesCore GM AI 期望树全链（deckProbs/池/频率/sim/eval/期望树/决策）', () => {
@@ -1538,8 +1538,8 @@ describe('v11.50 #286 续深提增值 V 组：game2048Core 增值 11 出口（�
 });
 
 // ==================== 第十批（R146 窗 · v11.50）：calendarCore ====================
-const CAL_CORE_SRC = readFileSync(join(ROOT, 'ios-desktop/apps/calendar/core.js'), 'utf-8');
-const CAL_APP_SRC = readFileSync(join(ROOT, 'ios-desktop/apps/calendar/index.html'), 'utf-8');
+const CAL_CORE_SRC = readFileSync(join(ROOT, 'aosp-desktop/apps/calendar/core.js'), 'utf-8');
+const CAL_APP_SRC = readFileSync(join(ROOT, 'aosp-desktop/apps/calendar/index.html'), 'utf-8');
 
 const calCtx = { window: {} };
 new Function('window', CAL_CORE_SRC)(calCtx.window);
@@ -1650,8 +1650,8 @@ describe('v11.50 #286 续第十批 calendarCore：日期键/42 格月网格/裁�
   });
 });
 // ==================== 第十批（R146 窗 · v11.50 本侧新提）：contactsCore ====================
-const CONTACTS_CORE_SRC = readFileSync(join(ROOT, 'ios-desktop/apps/contacts/core.js'), 'utf-8');
-const CONTACTS_APP_SRC = readFileSync(join(ROOT, 'ios-desktop/apps/contacts/index.html'), 'utf-8');
+const CONTACTS_CORE_SRC = readFileSync(join(ROOT, 'aosp-desktop/apps/contacts/core.js'), 'utf-8');
+const CONTACTS_APP_SRC = readFileSync(join(ROOT, 'aosp-desktop/apps/contacts/index.html'), 'utf-8');
 
 const contactsCtx = { window: {} };
 new Function('window', CONTACTS_CORE_SRC)(contactsCtx.window);
@@ -1745,8 +1745,8 @@ describe('v11.50 #286 续第十批 contactsCore（合流改号 X，避让对侧�
 
 // ==================== 第十一批（R147 窗 · v11.50 · Job 2932311 第 1 定时消息系列）：flow11Core ====================
 // 备料车道：R146 窗加餐备料帖 6743260765 函数族盘点（A 连线/B 计分/C 生成权重三族整提 11 出口；D 几何 DOM 桥接留 host 硬提即硬造）
-const FLOW11_CORE_SRC = readFileSync(join(ROOT, 'ios-desktop/apps/flow11/core.js'), 'utf-8');
-const FLOW11_APP_SRC = readFileSync(join(ROOT, 'ios-desktop/apps/flow11/index.html'), 'utf-8');
+const FLOW11_CORE_SRC = readFileSync(join(ROOT, 'aosp-desktop/apps/flow11/core.js'), 'utf-8');
+const FLOW11_APP_SRC = readFileSync(join(ROOT, 'aosp-desktop/apps/flow11/index.html'), 'utf-8');
 
 const flow11Ctx = { window: {} };
 new Function('window', FLOW11_CORE_SRC)(flow11Ctx.window);
@@ -1756,8 +1756,8 @@ const f11 = flow11Ctx.window.__flow11Core;
 const seqRng = (vals) => { let i = 0; return () => vals[i++ % vals.length]; };
 
 // ==================== 第十二批（R147 窗 · v11.50 · Job 2931605 第 3 定时消息系列）：recorderCore（native 薄面自有轻量核） ====================
-const RECORDER_CORE_SRC = readFileSync(join(ROOT, 'ios-desktop/js/recorder-core.js'), 'utf-8');
-const RECORDER_APP_SRC = readFileSync(join(ROOT, 'ios-desktop/js/apps/recorder.js'), 'utf-8');
+const RECORDER_CORE_SRC = readFileSync(join(ROOT, 'aosp-desktop/js/recorder-core.js'), 'utf-8');
+const RECORDER_APP_SRC = readFileSync(join(ROOT, 'aosp-desktop/js/apps/recorder.js'), 'utf-8');
 const rCtx = { window: {} };
 new Function('window', RECORDER_CORE_SRC)(rCtx.window);
 const rcore = rCtx.window.__recorderCore;
@@ -1953,8 +1953,8 @@ describe('v11.50 #286 续第十二批 recorderCore：薄面五出口与契约对
 });
 
 // ==================== 第十三批（R148 窗 · v11.50 · Job 2933040 第 2 定时消息系列）：installerCore（native 薄面自有轻量核·ref-only 池收口卷） ====================
-const INSTALLER_CORE_SRC = readFileSync(join(ROOT, 'ios-desktop/js/installer-core.js'), 'utf-8');
-const INSTALLER_APP_SRC = readFileSync(join(ROOT, 'ios-desktop/js/apps/installer.js'), 'utf-8');
+const INSTALLER_CORE_SRC = readFileSync(join(ROOT, 'aosp-desktop/js/installer-core.js'), 'utf-8');
+const INSTALLER_APP_SRC = readFileSync(join(ROOT, 'aosp-desktop/js/apps/installer.js'), 'utf-8');
 const iCtx = { window: {} };
 new Function('window', INSTALLER_CORE_SRC)(iCtx.window);
 const icore = iCtx.window.__installerCore;

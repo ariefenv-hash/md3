@@ -12,7 +12,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const PORT = 8966;
-const BASE = `http://127.0.0.1:${PORT}/ios-desktop/apps`;
+const BASE = `http://127.0.0.1:${PORT}/aosp-desktop/apps`;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const results = [];
@@ -104,11 +104,11 @@ try {
       out.name = document.getElementById('mpStName').textContent;
       out.notes = document.getElementById('mpStNotes').textContent;
       out.trks = document.getElementById('mpStTrks').textContent;
-      out.hist = JSON.parse(localStorage.getItem('ios-desktop:midi-history-v1') || '[]').length;
+      out.hist = JSON.parse(localStorage.getItem('aosp-desktop:midi-history-v1') || '[]').length;
       // 同曲重复装载 → 历史去重仍 1 条（同曲门：notify 不重发口径同源）
       document.querySelector('[data-test="mp-sample-ode"]').click();
       await new Promise((r) => setTimeout(r, 800));
-      out.histAfterReload = JSON.parse(localStorage.getItem('ios-desktop:midi-history-v1') || '[]').length;
+      out.histAfterReload = JSON.parse(localStorage.getItem('aosp-desktop:midi-history-v1') || '[]').length;
     } catch (e) { out.err = String(e); }
     return out;
   });

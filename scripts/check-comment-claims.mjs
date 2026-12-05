@@ -21,7 +21,7 @@
 //   node scripts/check-comment-claims.mjs --audit     # 全量列出失配候选（含已豁免）
 //   node scripts/check-comment-claims.mjs --update    # 以当前扫描结果重建 allowlist
 //
-// 范围：ios-desktop/**/*.js、ios-desktop/**/*.css、sw.js（dist/ 产物不入库不扫）
+// 范围：aosp-desktop/**/*.js、aosp-desktop/**/*.css、sw.js（dist/ 产物不入库不扫）
 //
 // 二期（#296 用途注释契约）：apps-data.js 每个 app import 行必须携带「用途：」尾注——
 //   存在性（含标记且描述非空非过短）+ 非复制粘贴（用途文本全量两两唯一）+ 定义文件在位。
@@ -53,7 +53,7 @@ function walk(dir, exts, out = []) {
   return out;
 }
 const files = [
-  ...walk(path.join(rootDir, 'ios-desktop'), ['.js', '.css']),
+  ...walk(path.join(rootDir, 'aosp-desktop'), ['.js', '.css']),
   path.join(rootDir, 'sw.js'),
 ].filter((f) => existsSync(f));
 
@@ -143,7 +143,7 @@ const active = uniq.filter((r) => !allowSet.has(`${r.rel}::${r.token}`));
 const exempted = uniq.filter((r) => allowSet.has(`${r.rel}::${r.token}`));
 
 // ---------- #296 二期：apps-data.js 用途注释契约 ----------
-const APPSDATA_DEFAULT = path.join(rootDir, 'ios-desktop', 'js', 'apps-data.js');
+const APPSDATA_DEFAULT = path.join(rootDir, 'aosp-desktop', 'js', 'apps-data.js');
 const PURPOSE_MIN_LEN = 4; // 用途描述最小可见字符数（去空白后）；过短视为无实义
 function collectPurposeViolations(appsDataPath) {
   const violations = [];
@@ -160,7 +160,7 @@ function collectPurposeViolations(appsDataPath) {
     appCount++;
     const [, varName, relPath, tail] = m;
     const lineNo = idx + 1;
-    const defPath = path.join(rootDir, 'ios-desktop', 'js', relPath.replace(/^\.\//, ''));
+    const defPath = path.join(rootDir, 'aosp-desktop', 'js', relPath.replace(/^\.\//, ''));
     if (!existsSync(defPath)) {
       violations.push({ line: lineNo, kind: '定义文件缺失', detail: `${varName} → ${relPath}` });
       continue;
@@ -185,7 +185,7 @@ function collectPurposeViolations(appsDataPath) {
 const purposeRun = collectPurposeViolations(process.env.MD3_APPSDATA_PATH || APPSDATA_DEFAULT);
 
 // ---------- #279 三期：vendor 来源头+台账对账契约 ----------
-const VENDOR_DIR_DEFAULT = path.join(rootDir, 'ios-desktop', 'apps', '_shared', 'vendor');
+const VENDOR_DIR_DEFAULT = path.join(rootDir, 'aosp-desktop', 'apps', '_shared', 'vendor');
 const VENDOR_LEDGER_DEFAULT = path.join(rootDir, 'docs', 'vendor-ledger.md');
 function collectVendorViolations(vendorDir, ledgerPath) {
   const violations = [];

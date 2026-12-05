@@ -1,6 +1,6 @@
 // ==================== same-name-facade.test.js — 同名 js/mjs 并存「门面契约」守卫（#270 施工批 · 裁决卷 §5 兑现） ====================
 //
-// 被测真身：ios-desktop/** 同 stem 同目录 js+mjs 并存对（实态唯一：clock-core 一对，
+// 被测真身：aosp-desktop/** 同 stem 同目录 js+mjs 并存对（实态唯一：clock-core 一对，
 // 预扫 node 实证）+ 两件本体头注互指闭环。
 //
 // 守卫语义（#270 裁决卷 2d77a739 §3/§5 的机器化执行面）：
@@ -25,7 +25,7 @@
 //
 // 撰写纪律（自指陷阱防雷，R150 实录）：本文件源码文本会被 gen-test-prefix-inventory
 // 三族正则扫描——合成路径一律运行时 mk() 拆串；真实路径字面量仅允许根相对且现存者
-// （ios-desktop/js/clock-core 两件以根相对全路径书写）；ios-desktop 相对短键一律
+// （aosp-desktop/js/clock-core 两件以根相对全路径书写）；aosp-desktop 相对短键一律
 // mk() 构造；注释内不写带扩展名的存在性路径。
 
 import { describe, it, expect } from 'vitest';
@@ -34,16 +34,16 @@ import { join, dirname, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const IOS = join(ROOT, 'ios-desktop');
+const AOSP = join(ROOT, 'aosp-desktop');
 
 // —— 运行时拆串构造器（自指陷阱防雷） ——
 const mk = (...parts) => parts.join('');
-const CC_KEY = mk('js/', 'clock-core');           // ios-desktop 相对登记键
+const CC_KEY = mk('js/', 'clock-core');           // aosp-desktop 相对登记键
 const CC_JS = mk('clock-core', '.js');
 const CC_MJS = mk('clock-core', '.mjs');
 const SYNTH_DIR = mk('zz', '-synth');
 
-// —— 裁决登记表（并存合法性唯一来源；键 = ios-desktop 相对 dir/stem） ——
+// —— 裁决登记表（并存合法性唯一来源；键 = aosp-desktop 相对 dir/stem） ——
 const FACADE_PAIRS = {
   [CC_KEY]: {
     adjudication: '#270 裁决卷 2d77a739（R150 窗 · 第 1 定时消息系列）',
@@ -86,7 +86,7 @@ function findSameStemPairs(files) {
   for (const [stem, rec] of byStem) {
     if (rec.js && rec.mjs) {
       pairs.push({
-        key: stem.slice(IOS.length + sep.length).split(sep).join('/'),
+        key: stem.slice(AOSP.length + sep.length).split(sep).join('/'),
         jsPath: rec.js,
         mjsPath: rec.mjs,
       });
@@ -175,14 +175,14 @@ function checkRegistry(pairs, registry) {
 
 describe('same-name-facade 纯逻辑层（扫描/剥注/四判据/登记闸）', () => {
   it('A1 同目录同 stem 配对：js+mjs 成对，无 mjs 独立 stem 不成对', () => {
-    const files = [`${IOS}/a/${SYNTH_DIR}.js`, `${IOS}/a/${SYNTH_DIR}.mjs`, `${IOS}/a/${SYNTH_DIR}-solo.js`];
+    const files = [`${AOSP}/a/${SYNTH_DIR}.js`, `${AOSP}/a/${SYNTH_DIR}.mjs`, `${AOSP}/a/${SYNTH_DIR}-solo.js`];
     const pairs = findSameStemPairs(files);
     expect(pairs).toHaveLength(1);
     expect(pairs[0].key).toBe(mk('a/', SYNTH_DIR));
   });
 
   it('A2 跨目录同名不成对（#271 边界语义钉扎）', () => {
-    const files = [`${IOS}/x/${SYNTH_DIR}.js`, `${IOS}/x/sub/${SYNTH_DIR}.mjs`];
+    const files = [`${AOSP}/x/${SYNTH_DIR}.js`, `${AOSP}/x/sub/${SYNTH_DIR}.mjs`];
     expect(findSameStemPairs(files)).toHaveLength(0);
   });
 
@@ -246,8 +246,8 @@ describe('same-name-facade 纯逻辑层（扫描/剥注/四判据/登记闸）',
 
 // ==================== B 组：真身实树守卫（测的即运行真身） ====================
 
-describe('same-name-facade 真实树守卫（ios-desktop/** 扫描 + clock-core 互指闭环）', () => {
-  const files = listFiles(IOS);
+describe('same-name-facade 真实树守卫（aosp-desktop/** 扫描 + clock-core 互指闭环）', () => {
+  const files = listFiles(AOSP);
   const pairs = findSameStemPairs(files);
 
   it('B1 全树同名 js/mjs 并存对实态 = 唯一 clock-core 一对（新增并存对未登记必红）', () => {
@@ -263,8 +263,8 @@ describe('same-name-facade 真实树守卫（ios-desktop/** 扫描 + clock-core 
   });
 
   it('B3 真身四判据逐条正锚（行数比/头注 token/指纹零命中/访问器形直读）', () => {
-    const jsSrc = readFileSync(join(IOS, 'js', CC_JS), 'utf8');
-    const mjsSrc = readFileSync(join(IOS, 'js', CC_MJS), 'utf8');
+    const jsSrc = readFileSync(join(AOSP, 'js', CC_JS), 'utf8');
+    const mjsSrc = readFileSync(join(AOSP, 'js', CC_MJS), 'utf8');
     const { jsLines, mjsLines } = classifyFacadePair(jsSrc, mjsSrc);
     expect(mjsLines * 2).toBeLessThan(jsLines);
     const header = mjsSrc.split('\n').slice(0, 8).join('\n');
@@ -281,16 +281,16 @@ describe('same-name-facade 真实树守卫（ios-desktop/** 扫描 + clock-core 
   });
 
   it('B5 头注互指闭环：.js 侧补齐指向门面件（.mjs→.js 既有，.js→.mjs 本批补）', () => {
-    const jsSrc = readFileSync(join(IOS, 'js', CC_JS), 'utf8');
+    const jsSrc = readFileSync(join(AOSP, 'js', CC_JS), 'utf8');
     expect(jsSrc).toContain(CC_MJS);
     expect(jsSrc).toContain('#270');
-    const mjsSrc = readFileSync(join(IOS, 'js', CC_MJS), 'utf8');
+    const mjsSrc = readFileSync(join(AOSP, 'js', CC_MJS), 'utf8');
     expect(mjsSrc).toContain(CC_JS);
   });
 
   it('B6 守卫自防：真身 mjs 混入业务指纹/裸直读后必红（洗账不可达）', () => {
-    const real = readFileSync(join(IOS, 'js', CC_MJS), 'utf8');
-    const jsSrc = readFileSync(join(IOS, 'js', CC_JS), 'utf8');
+    const real = readFileSync(join(AOSP, 'js', CC_MJS), 'utf8');
+    const jsSrc = readFileSync(join(AOSP, 'js', CC_JS), 'utf8');
     const poisoned = mk(real, '\nfunction evil(){', 'setTimeout(f, 0);', '}\n');
     expect(classifyFacadePair(jsSrc, poisoned).violations.some((v) => v.rule === 'R3-业务逻辑指纹')).toBe(true);
     const stolen = mk(real, '\nconst st = window', '.__clockCore.State;\n');

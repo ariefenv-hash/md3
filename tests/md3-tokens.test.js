@@ -12,11 +12,11 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { generateMD3CssTokens } from '../ios-desktop/js/theme-engine.js';
+import { generateMD3CssTokens } from '../aosp-desktop/js/theme-engine.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const sharedCss = readFileSync(join(root, 'ios-desktop/apps/_shared/md3-tokens.css'), 'utf-8');
-const modeCss = readFileSync(join(root, 'ios-desktop/css/theme-mode.css'), 'utf-8');
+const sharedCss = readFileSync(join(root, 'aosp-desktop/apps/_shared/md3-tokens.css'), 'utf-8');
+const modeCss = readFileSync(join(root, 'aosp-desktop/css/theme-mode.css'), 'utf-8');
 
 /** 从 CSS 文本中提取某块内的令牌映射 */
 function extractTokens(blockCss) {
@@ -124,7 +124,7 @@ describe('v7.26 官方全名别名（--md-sys-color-* → 规范名）', () => {
 });
 
 describe('v7.26 全部 iframe 应用接入共享令牌层', () => {
-  const appsDir = join(root, 'ios-desktop/apps');
+  const appsDir = join(root, 'aosp-desktop/apps');
 
   function iframeApps() {
     return readdirSync(appsDir, { withFileTypes: true })

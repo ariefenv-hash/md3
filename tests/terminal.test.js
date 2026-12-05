@@ -12,8 +12,8 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const CORE_SRC = readFileSync(join(ROOT, 'ios-desktop/js/terminal-core.js'), 'utf8');
-const PAGE_SRC = readFileSync(join(ROOT, 'ios-desktop/apps/terminal/index.html'), 'utf8');
+const CORE_SRC = readFileSync(join(ROOT, 'aosp-desktop/js/terminal-core.js'), 'utf8');
+const PAGE_SRC = readFileSync(join(ROOT, 'aosp-desktop/apps/terminal/index.html'), 'utf8');
 
 // ---------- core 沙箱提取（IIFE 挂 window.__terminalCore） ----------
 // v11.50 #240 重锚：terminal-core esc 已收敛单源委托（window.__mdEscape，_shared/sanitize.js），
@@ -102,7 +102,7 @@ describe('v8.40 #25 core：open 深链映射（37 应用全覆盖验收锚）', 
     });
   });
   it('映射对拍：apps/*.js 全部 47 个 id 都可被 open 启动（v9.05 #124 drawcircle 入列）', () => {
-    const dir = join(ROOT, 'ios-desktop/js/apps');
+    const dir = join(ROOT, 'aosp-desktop/js/apps');
     const files = readdirSync(dir).filter((f) => f.endsWith('.js') && !f.startsWith('settings-'));
     const ids = [];
     for (const f of files) {
@@ -261,7 +261,7 @@ describe('v8.40 #25 页面行为锚（历史/补全/无状态残留/深链）', 
   it('历史：↑↓ 键 + localStorage 持久化 key + 100 上限 + 损坏静默降级', () => {
     expect(PAGE_SRC).toContain('ArrowUp');
     expect(PAGE_SRC).toContain('ArrowDown');
-    expect(PAGE_SRC).toContain("'ios-desktop:terminal-history'");
+    expect(PAGE_SRC).toContain("'aosp-desktop:terminal-history'");
     expect(PAGE_SRC).toContain('HIST_MAX = 100');
     expect(PAGE_SRC).toContain('JSON.parse');
     expect(PAGE_SRC).toMatch(/catch \(e\) \{[^}]*静默/);
@@ -305,24 +305,24 @@ describe('v8.40 #25 页面行为锚（历史/补全/无状态残留/深链）', 
 
 describe('v8.40 #25 注册链四件套', () => {
   it('apps-data.js：import terminal + initialApps 在册（v9.05 drawcircle 入列末位）', () => {
-    const src = readFileSync(join(ROOT, 'ios-desktop/js/apps-data.js'), 'utf8');
+    const src = readFileSync(join(ROOT, 'aosp-desktop/js/apps-data.js'), 'utf8');
     expect(src).toContain("import terminal   from './apps/terminal.js'");
     expect(src).toMatch(/reaction, word, terminal, piano, bytebeat, python, ping, codeEditor, midiPlayer, ocr, stt, radio, driving, gravity, drawcircle, typing, markdown, archive, pdf, chess, \/\/ v9\.13 #180[^\n]*\n\];/);
   });
   it('apps/terminal.js 定义：id=terminal · name=终端 · iframeAppContent', () => {
-    const src = readFileSync(join(ROOT, 'ios-desktop/js/apps/terminal.js'), 'utf8');
+    const src = readFileSync(join(ROOT, 'aosp-desktop/js/apps/terminal.js'), 'utf8');
     expect(src).toContain("id: 'terminal'");
     expect(src).toContain("name: '终端'");
     expect(src).toContain("iframeAppContent('apps/terminal/index.html')");
   });
   it('app-icons.js 100×100 terminal 图标 + icons.js 24px glyph', () => {
-    const big = readFileSync(join(ROOT, 'ios-desktop/js/app-icons.js'), 'utf8');
+    const big = readFileSync(join(ROOT, 'aosp-desktop/js/app-icons.js'), 'utf8');
     expect(big).toMatch(/terminal: `<svg viewBox="0 0 100 100"/);
-    const glyph = readFileSync(join(ROOT, 'ios-desktop/js/icons.js'), 'utf8');
+    const glyph = readFileSync(join(ROOT, 'aosp-desktop/js/icons.js'), 'utf8');
     expect(glyph).toMatch(/terminal: `<svg viewBox="0 0 24 24"/);
   });
   it('storage-stats.js：terminal-history 归属登记', () => {
-    const src = readFileSync(join(ROOT, 'ios-desktop/js/storage-stats.js'), 'utf8');
-    expect(src).toContain("['ios-desktop:terminal-history', 'terminal']");
+    const src = readFileSync(join(ROOT, 'aosp-desktop/js/storage-stats.js'), 'utf8');
+    expect(src).toContain("['aosp-desktop:terminal-history', 'terminal']");
   });
 });

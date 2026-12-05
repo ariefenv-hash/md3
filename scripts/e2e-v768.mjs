@@ -6,7 +6,7 @@
 import { chromium } from 'playwright';
 import { mkdirSync } from 'node:fs';
 
-const BASE = 'http://localhost:8095/ios-desktop/index.html?nolock=1';
+const BASE = 'http://localhost:8095/aosp-desktop/index.html?nolock=1';
 const OUT = '/home/z/my-project/e2e-v768';
 mkdirSync(OUT, { recursive: true });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -15,9 +15,9 @@ const browser = await chromium.launch({ args: ['--force-device-scale-factor=2'] 
 // 预置权限存储（页面脚本运行前）：weather 定位 = denied → 天气应用不再弹权限假弹窗
 const seedPerm = (pg) => pg.addInitScript(() => {
   try {
-    const store = JSON.parse(localStorage.getItem('ios-desktop:permissions') || '{}');
+    const store = JSON.parse(localStorage.getItem('aosp-desktop:permissions') || '{}');
     store.weather = Object.assign({ __name: '天气' }, store.weather, { location: false });
-    localStorage.setItem('ios-desktop:permissions', JSON.stringify(store));
+    localStorage.setItem('aosp-desktop:permissions', JSON.stringify(store));
   } catch (e) {}
 });
 let page;

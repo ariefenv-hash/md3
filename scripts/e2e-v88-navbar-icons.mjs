@@ -15,7 +15,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const PORT = 8987;
-const BASE = `http://127.0.0.1:${PORT}/ios-desktop/index.html?nolock=1`;
+const BASE = `http://127.0.0.1:${PORT}/aosp-desktop/index.html?nolock=1`;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // AOSP 权威 pathData（与 tests/navbar-icons.test.js 同源：docs 入库文件逐字）
@@ -38,7 +38,7 @@ page.on('pageerror', (e) => errors.push(String(e)));
 await page.route(/^https?:\/\/(?!127\.0\.0\.1)/, (r) => r.abort());
 
 try {
-  await page.addInitScript(() => { try { localStorage.setItem('ios-desktop:navbar-enabled', '1'); } catch (e) {} });
+  await page.addInitScript(() => { try { localStorage.setItem('aosp-desktop:navbar-enabled', '1'); } catch (e) {} });
   await page.goto(BASE, { waitUntil: 'load', timeout: 30000 });
   await sleep(2200);
 

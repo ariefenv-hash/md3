@@ -21,7 +21,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const R = (p) => readFileSync(resolve(__dirname, '..', p), 'utf-8');
 
 describe('v8.04 #23② — 一级菜单 display 行', () => {
-  const tp = R('ios-desktop/js/apps/settings-two-pane.js');
+  const tp = R('aosp-desktop/js/apps/settings-two-pane.js');
 
   it('display 行 idx 1 + 权威 label「显示」+ 副题对齐渲染内容', () => {
     expect(tp).toContain("key: 'display', icon: 'topDisplay', plate: 'orange', label: '显示', sub: '深色主题、字体大小、亮度', idx: 1");
@@ -29,7 +29,7 @@ describe('v8.04 #23② — 一级菜单 display 行', () => {
 });
 
 describe('v8.04 #23② — 页 1 标题与 XML 权威条目链（5 分区 23 keys）', () => {
-  const s = R('ios-desktop/js/apps/settings.js');
+  const s = R('aosp-desktop/js/apps/settings.js');
 
   it('PreferenceScreen 标题 = display_settings「显示」（脱离旧「显示与亮度」历史实现）', () => {
     expect(s).toContain("title: '显示',");
@@ -71,8 +71,8 @@ describe('v8.04 #23② — 页 1 标题与 XML 权威条目链（5 分区 23 key
 });
 
 describe('v8.04 #23② — 渲染 7 行（controller 门控 AVAILABLE 实证；v11.50 #284 批 9 混面 it 按断言串归源分流）', () => {
-  const s = R('ios-desktop/js/apps/settings.js');
-  const dsp = R('ios-desktop/js/apps/settings-pages/display.js');
+  const s = R('aosp-desktop/js/apps/settings.js');
+  const dsp = R('aosp-desktop/js/apps/settings-pages/display.js');
 
   it('preference_key_brightness_level：BrightnessLevelPreferenceController AVAILABLE + __qsBrightness 桥（接线簇体随迁 settings-pages/display.js）', () => {
     expect(s).toContain('preference_key_brightness_level');
@@ -135,7 +135,7 @@ describe('v8.04 #23② — 渲染 7 行（controller 门控 AVAILABLE 实证；v
 });
 
 describe('v8.04 #23② — 隐藏 16 项注记（controller 实证逐条）', () => {
-  const s = R('ios-desktop/js/apps/settings.js');
+  const s = R('aosp-desktop/js/apps/settings.js');
 
   it('screen_brightness_mode：config_automatic_brightness_available=false（core/res:500）', () => {
     expect(s).toContain('screen_brightness_mode：PrimarySwitchPreference +');
@@ -221,9 +221,9 @@ describe('v8.04 #23② — 隐藏 16 项注记（controller 实证逐条）', ()
 });
 
 describe('v8.04 #23② — 单一真源矩阵与接线（v11.50 #284 批 9：簇体断言切读 display.js 真身，宿主面断言留 settings.js）', () => {
-  const s = R('ios-desktop/js/apps/settings.js');
-  const qs = R('ios-desktop/js/quick-settings.js');
-  const dsp = R('ios-desktop/js/apps/settings-pages/display.js');
+  const s = R('aosp-desktop/js/apps/settings.js');
+  const qs = R('aosp-desktop/js/quick-settings.js');
+  const dsp = R('aosp-desktop/js/apps/settings-pages/display.js');
 
   it('DISPLAY_PAGE_SCRIPT 模块级常量（真身）+ settings:display-v1 单源（簇体随迁 display.js）', () => {
     expect(dsp).toContain('export const DISPLAY_PAGE_SCRIPT = `');
@@ -245,7 +245,7 @@ describe('v8.04 #23② — 单一真源矩阵与接线（v11.50 #284 批 9：簇
 
   it('自动锁屏 TIMEOUT_LABELS = zh arrays screen_timeout_entries 权威七档（v11.50 重锚：档位表上移 settings-core.js，内联真身委托；v11.50 #284 批 9 接线簇体随迁 display.js）', () => {
     expect(dsp).toContain('window.__settingsCore.timeoutSummaryFrom(state.timeout)');
-    const core = R('ios-desktop/js/settings-core.js');
+    const core = R('aosp-desktop/js/settings-core.js');
     for (const seg of ["15000: '15 秒'", "30000: '30 秒'", "60000: '1 分钟'", "120000: '2 分钟'", "300000: '5 分钟'", "600000: '10 分钟'", "1800000: '30 分钟'"]) {
       expect(core).toContain(seg);
     }
@@ -253,7 +253,7 @@ describe('v8.04 #23② — 单一真源矩阵与接线（v11.50 #284 批 9：簇
 });
 
 describe('v8.04 #23② — 图标忠实性（XML 无 android:icon）', () => {
-  const s = R('ios-desktop/js/apps/settings.js');
+  const s = R('aosp-desktop/js/apps/settings.js');
 
   it('页 1 行零 AOSP_ICONS 引用（XML 无 android:icon 按源码不渲染图标，v7.99 先例）', () => {
     const start = s.indexOf("title: '显示',");
@@ -268,8 +268,8 @@ describe('v8.04 #23② — 图标忠实性（XML 无 android:icon）', () => {
 
 // #284 批 9（v11.50）G2 单源桥接：settings.js import 消费零双轨（批 6/7/8 同款四锚）
 describe('#284 批 9（v11.50）G2 单源桥接：settings.js import 消费零双轨', () => {
-  const host = R('ios-desktop/js/apps/settings.js');
-  const single = R('ios-desktop/js/apps/settings-pages/display.js');
+  const host = R('aosp-desktop/js/apps/settings.js');
+  const single = R('aosp-desktop/js/apps/settings-pages/display.js');
 
   it('import 面正锚：settings.js 单一 import 消费声明（settings-pages/display.js）', () => {
     expect(host).toContain("import { DISPLAY_PAGE_SCRIPT } from './settings-pages/display.js';");

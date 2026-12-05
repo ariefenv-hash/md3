@@ -4,7 +4,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const browser = await chromium.launch({ headless: true, executablePath: EXE });
 const page = await browser.newPage({ viewport: { width: 1280, height: 800 }, colorScheme: 'dark' });
 page.on('pageerror', (e) => console.log('PAGEERROR:', String(e)));
-await page.goto('http://127.0.0.1:8085/ios-desktop/index.html?nolock=1', { waitUntil: 'load', timeout: 30000 });
+await page.goto('http://127.0.0.1:8085/aosp-desktop/index.html?nolock=1', { waitUntil: 'load', timeout: 30000 });
 await sleep(1800);
 await page.evaluate(() => window.__allApps.open('probe'));
 await sleep(700);

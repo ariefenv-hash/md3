@@ -38,7 +38,7 @@ const server = http.createServer((req, res) => {
 });
 await new Promise((r) => server.listen(PORT, r));
 
-const BASE = `http://localhost:${PORT}/ios-desktop/index.html?nolock=1`;
+const BASE = `http://localhost:${PORT}/aosp-desktop/index.html?nolock=1`;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const log = (...a) => console.log(...a);
 let failures = 0;
@@ -132,7 +132,7 @@ const pickRes = await page.evaluate(() => {
     title, names,
     set: w.__clock93.settings().alarmRingtone,
     rowVal,
-    stored: (w.localStorage.getItem('ios-desktop:clock93-v1') || '').includes('"alarmRingtone":"osmium"'),
+    stored: (w.localStorage.getItem('aosp-desktop:clock93-v1') || '').includes('"alarmRingtone":"osmium"'),
   };
 });
 check('④ 选择器弹层标题=默认闹钟提示音 + 池 7 枚（静音+6）+ Osmium 三面一致',

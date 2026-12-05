@@ -28,7 +28,7 @@ import {
   KEYGUARD_CLOCK_SWITCH, ClockSize, fromLegacy,
   ClockSizeSetting, fromSettingValue,
   resolveDisplayedClockSize, applyDoubleLineGate, switchToClock,
-} from '../ios-desktop/js/aosp/clock-size.js';
+} from '../aosp-desktop/js/aosp/clock-size.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(__dirname, '..');
@@ -135,7 +135,7 @@ describe('v9.27 · E. 门控与 switchToClock 真跑', () => {
 
 describe('v9.27 · F. 消费端接线（lock-screen.js + lock-screen.css）', () => {
   test('F1 lock-screen.js 双容器 + DYNAMIC 接线锚', () => {
-    const js = src('ios-desktop/js/lock-screen.js');
+    const js = src('aosp-desktop/js/lock-screen.js');
     expect(js).toContain("from './aosp/clock-size.js'");
     expect(js).toContain('lock-clock-large');
     expect(js).toContain('function updateLockClockSize()');
@@ -151,7 +151,7 @@ describe('v9.27 · F. 消费端接线（lock-screen.js + lock-screen.css）', ()
   });
 
   test('F2 lock-screen.css 大钟容器 region 语义锚', () => {
-    const css = src('ios-desktop/css/lock-screen.css');
+    const css = src('aosp-desktop/css/lock-screen.css');
     expect(css).toContain('.lock-clock-large');
     expect(css).toMatch(/\.lock-clock-large\s*\{[\s\S]*?display:\s*none/); // 默认 GONE
     expect(css).toMatch(/\.lock-clock-large\s*\{[\s\S]*?position:\s*absolute/); // getLargeClockRegion 语义

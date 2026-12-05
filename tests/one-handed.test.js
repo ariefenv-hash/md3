@@ -15,15 +15,15 @@ import {
   offsetForHeight, canEnterOneHanded, resolveTimeoutSeconds,
   shouldScheduleTimeout, timeoutExpiresAt, isWithinTouchOutsideRegion,
   createOneHandedState, createOneHandedTouchHandler,
-} from '../ios-desktop/js/aosp/one-handed.js';
+} from '../aosp-desktop/js/aosp/one-handed.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const js = readFileSync(resolve(__dirname, '../ios-desktop/js/one-handed.js'), 'utf8');
-const qs = readFileSync(resolve(__dirname, '../ios-desktop/js/quick-settings.js'), 'utf8');
+const js = readFileSync(resolve(__dirname, '../aosp-desktop/js/one-handed.js'), 'utf8');
+const qs = readFileSync(resolve(__dirname, '../aosp-desktop/js/quick-settings.js'), 'utf8');
 // #284 批17（v11.50）：磁贴注册表常量簇迁 qs-tiles.js —— 目录条目锚随簇切源
-const qst = readFileSync(resolve(__dirname, '../ios-desktop/js/qs-tiles.js'), 'utf8');
-const nav = readFileSync(resolve(__dirname, '../ios-desktop/js/nav-bar.js'), 'utf8');
-const mainJs = readFileSync(resolve(__dirname, '../ios-desktop/js/main.js'), 'utf8');
+const qst = readFileSync(resolve(__dirname, '../aosp-desktop/js/qs-tiles.js'), 'utf8');
+const nav = readFileSync(resolve(__dirname, '../aosp-desktop/js/nav-bar.js'), 'utf8');
+const mainJs = readFileSync(resolve(__dirname, '../aosp-desktop/js/main.js'), 'utf8');
 
 // ---------- 常量区（AOSP 实锚 1:1） ----------
 describe('v11.50 · 常量区（AOSP wmshell 实锚）', () => {
@@ -207,7 +207,7 @@ describe('v11.50 · DOM 面接线锚（js/one-handed.js）', () => {
     expect(js).toContain("dispatchEvent(new CustomEvent('one-handed-changed'");
   });
 
-  it('持久化键 one_handed_timeout_v1（v11.50 #283 批3 收编 ios-desktop:one-handed-timeout-v1；Settings.Secure.ONE_HANDED_MODE_TIMEOUT 同构）', () => {
+  it('持久化键 one_handed_timeout_v1（v11.50 #283 批3 收编 aosp-desktop:one-handed-timeout-v1；Settings.Secure.ONE_HANDED_MODE_TIMEOUT 同构）', () => {
     expect(js).toContain("'one_handed_timeout_v1'");
   });
 
@@ -232,7 +232,7 @@ describe('v11.50 · QS 磁贴接线锚（quick-settings.js）', () => {
   });
 
   it('编辑器目录大屏隐藏：600px matchMedia 门（#204 验收 3 · 批22 随簇归源 qs-edit.js）', () => {
-    const qse = readFileSync(resolve(__dirname, '../ios-desktop/js/qs-edit.js'), 'utf8');
+    const qse = readFileSync(resolve(__dirname, '../aosp-desktop/js/qs-edit.js'), 'utf8');
     expect(qse).toContain("tile.id === 'one_handed'");
     expect(qse).toContain("window.matchMedia('(min-width: 600px)').matches");
   });

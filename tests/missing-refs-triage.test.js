@@ -28,14 +28,14 @@ const INVENTORY_PATH = join(ROOT, 'docs/audits/test-prefix-inventory.json');
 const mk = (...parts) => parts.join('');
 const synthGuardLine = () => mk('expect(existsSync(join(ROOT, ', "'xx/none.js'", '))).toBe(false);');
 const synthAssertLine = () => mk('expect(src).toContain(', '"from ', "'../aosp/demo-anchor.js'", '");');
-const synthCommentLine = () => mk('// 历史实证：/ios-desktop/sw', '.js 404（#260 防线抓获）');
+const synthCommentLine = () => mk('// 历史实证：/aosp-desktop/sw', '.js 404（#260 防线抓获）');
 const synthInputLine = () => mk('await vfs.write(', "'/vault/note.md'", ", '# hi', { owner: 'test' });");
 const synthArtifactLine = () => mk('const p = resolve(ROOT, ', "'docs/demo", ".mdapp');");
 
 describe('missing-refs-triage 分类器单测（五态判定）', () => {
   it('A1 注释行 → comment 态（历史实证形态）', () => {
     const line = synthCommentLine();
-    const ref = mk('ios-desktop/sw', '.js');
+    const ref = mk('aosp-desktop/sw', '.js');
     expect(classifyLine(line, ref)).toBe('comment');
   });
 
@@ -68,7 +68,7 @@ describe('missing-refs-triage 分类器单测（五态判定）', () => {
 
   it('A7 全候选皆注释 → comment 兜底（error-hub 形态）', () => {
     const src = [synthCommentLine(), '  expect(1).toBe(1);'].join('\n');
-    const tri = triageFile(src, [mk('ios-desktop/sw', '.js')]);
+    const tri = triageFile(src, [mk('aosp-desktop/sw', '.js')]);
     expect(tri[0].state).toBe('comment');
   });
 
@@ -152,27 +152,27 @@ describe('missing-refs-triage 产物对账（防无声劣化）', () => {
 describe('missing-refs-triage 评论位规范化回归（#316 DoD-2）', () => {
   it('D1 battery-health 头注已规范化为仓库根全路径', () => {
     const src = readFileSync(join(ROOT, 'tests/battery-health.test.js'), 'utf8');
-    expect(src).toContain(mk('//   · ios-desktop/js/aosp/battery-health', '.js 纯逻辑真跑'));
+    expect(src).toContain(mk('//   · aosp-desktop/js/aosp/battery-health', '.js 纯逻辑真跑'));
   });
 
   it('D2 wellbeing-focus 头注已规范化为仓库根全路径', () => {
     const src = readFileSync(join(ROOT, 'tests/wellbeing-focus.test.js'), 'utf8');
-    expect(src).toContain(mk('//   · ios-desktop/js/aosp/wellbeing-focus', '.js 纯逻辑真跑'));
+    expect(src).toContain(mk('//   · aosp-desktop/js/aosp/wellbeing-focus', '.js 纯逻辑真跑'));
   });
 
   it('D3 apps-subpage 单一真源注已规范化为仓库根全路径', () => {
     const src = readFileSync(join(ROOT, 'tests/apps-subpage.test.js'), 'utf8');
-    expect(src).toContain(mk('← ios-desktop/js/recent-apps', '.js getRecentAppsList'));
+    expect(src).toContain(mk('← aosp-desktop/js/recent-apps', '.js getRecentAppsList'));
   });
 
   it('D4 appstore-market 同源账注已规范化为仓库根全路径（.mdapp 完整扩展名）', () => {
     const src = readFileSync(join(ROOT, 'tests/appstore-market.test.js'), 'utf8');
-    expect(src).toContain(mk('（ios-desktop/demo/hello-world', '.mdapp 真实可装'));
+    expect(src).toContain(mk('（aosp-desktop/demo/hello-world', '.mdapp 真实可装'));
   });
 
   it('D5 error-hub 历史 404 实证注释原样保留（规范化不触碰历史证据）', () => {
     const src = readFileSync(join(ROOT, 'tests/error-hub.test.js'), 'utf8');
-    expect(src).toContain(mk('/ios-desktop/sw', '.js 404'));
+    expect(src).toContain(mk('/aosp-desktop/sw', '.js 404'));
   });
 });
 

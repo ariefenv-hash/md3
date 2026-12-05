@@ -4,7 +4,7 @@
 import { chromium } from 'playwright';
 import { mkdirSync } from 'node:fs';
 
-const BASE = 'http://localhost:8095/ios-desktop/index.html?nolock=1';
+const BASE = 'http://localhost:8095/aosp-desktop/index.html?nolock=1';
 const OUT = '/home/z/my-project/e2e-v767';
 mkdirSync(OUT, { recursive: true });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));

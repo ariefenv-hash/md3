@@ -41,7 +41,7 @@ import {
   collapseOthers,
   DISMISS_ZONE_HEIGHT,
   __resetBubbles,
-} from '../ios-desktop/js/aosp/bubbles.js';
+} from '../aosp-desktop/js/aosp/bubbles.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -186,9 +186,9 @@ let closeMiniWindow;
 beforeAll(async () => {
   const W = await bootDesktop();
   W.__lockTest.instantUnlock();
-  notiMod = await import('../ios-desktop/js/notifications.js');
-  bubblesMod = await import('../ios-desktop/js/bubbles.js');
-  closeMiniWindow = (await import('../ios-desktop/js/mini-window.js')).closeMiniWindow;
+  notiMod = await import('../aosp-desktop/js/notifications.js');
+  bubblesMod = await import('../aosp-desktop/js/bubbles.js');
+  closeMiniWindow = (await import('../aosp-desktop/js/mini-window.js')).closeMiniWindow;
 });
 
 afterAll(async () => {
@@ -318,19 +318,19 @@ describe('#91③ DOM：纵向拖拽换位（touchSlop 判别 + 钳制）', () =>
 
 describe('#91⑤ 源码锚（接线完整性静态断言）', () => {
   it('main.js：initBubbles 在 initNotifications 之后', () => {
-    const src = readFileSync(join(ROOT, 'ios-desktop/js/main.js'), 'utf-8');
+    const src = readFileSync(join(ROOT, 'aosp-desktop/js/main.js'), 'utf-8');
     expect(src.indexOf('initNotifications();')).toBeGreaterThan(-1);
     expect(src.indexOf('initBubbles();')).toBeGreaterThan(src.indexOf('initNotifications();'));
   });
   it('notifications.js：shade 渲染走抑制过滤 + 会话通知默认资格 + canBubble 透传', () => {
-    const src = readFileSync(join(ROOT, 'ios-desktop/js/notifications.js'), 'utf-8');
+    const src = readFileSync(join(ROOT, 'aosp-desktop/js/notifications.js'), 'utf-8');
     expect(src).toContain("from './aosp/bubbles.js'");
     expect(src).toContain('isSuppressedFromShade(n, expandedIds())');
     expect(src).toContain('canBubble: true');
     expect(src).toContain('canBubble: p.canBubble');
   });
   it('desktop.css：气泡类组在库（badge/expanded/dragging + reduced-motion 豁免）', () => {
-    const css = readFileSync(join(ROOT, 'ios-desktop/css/desktop.css'), 'utf-8');
+    const css = readFileSync(join(ROOT, 'aosp-desktop/css/desktop.css'), 'utf-8');
     expect(css).toContain('.bubble-badge');
     expect(css).toContain('.bubble-badge--expanded');
     expect(css).toContain('@media (prefers-reduced-motion: reduce)');
@@ -474,16 +474,16 @@ describe('#91二期B DOM：拖入 dismiss 区 → 气泡移除 + 通知取消', 
 
 describe('#91二期C 源码锚（二期接线静态断言）', () => {
   it('notifications.js 导出 removeNotificationById（dismiss 消费面）', () => {
-    const src = readFileSync(join(ROOT, 'ios-desktop/js/notifications.js'), 'utf-8');
+    const src = readFileSync(join(ROOT, 'aosp-desktop/js/notifications.js'), 'utf-8');
     expect(src).toContain('export function removeNotificationById');
   });
   it('desktop.css 二期态类组（--fan / --dismiss-target）', () => {
-    const css = readFileSync(join(ROOT, 'ios-desktop/css/desktop.css'), 'utf-8');
+    const css = readFileSync(join(ROOT, 'aosp-desktop/css/desktop.css'), 'utf-8');
     expect(css).toContain('.bubble-badge--fan');
     expect(css).toContain('.bubble-badge--dismiss-target');
   });
   it('aosp/bubbles.js 二期出口（fanOutRow/inDismissZone/collapseOthers）', () => {
-    const src = readFileSync(join(ROOT, 'ios-desktop/js/aosp/bubbles.js'), 'utf-8');
+    const src = readFileSync(join(ROOT, 'aosp-desktop/js/aosp/bubbles.js'), 'utf-8');
     expect(src).toContain('export function fanOutRow');
     expect(src).toContain('export function inDismissZone');
     expect(src).toContain('export function collapseOthers');

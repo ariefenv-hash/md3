@@ -21,16 +21,16 @@ import {
   currentOutputRow,
   deviceIconKey,
   resolveRoute,
-} from '../ios-desktop/js/aosp/media-output.js';
-import { TOUCHABLE_SELECTORS } from '../ios-desktop/js/aosp/volume-touch-insets.js';
-import { mediaService } from '../ios-desktop/js/media-service.js';
+} from '../aosp-desktop/js/aosp/media-output.js';
+import { TOUCHABLE_SELECTORS } from '../aosp-desktop/js/aosp/volume-touch-insets.js';
+import { mediaService } from '../aosp-desktop/js/media-service.js';
 
 const R = (p) => join(dirname(fileURLToPath(import.meta.url)), '..', p);
 const stripComments = (src) => src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
-const VD = stripComments(readFileSync(R('ios-desktop/js/volume-dialog.js'), 'utf8'));
-const MO_SRC = readFileSync(R('ios-desktop/js/aosp/media-output.js'), 'utf8');
-const CSS = readFileSync(R('ios-desktop/css/pull-panels.css'), 'utf8');
-const HTML = readFileSync(R('ios-desktop/index.html'), 'utf8');
+const VD = stripComments(readFileSync(R('aosp-desktop/js/volume-dialog.js'), 'utf8'));
+const MO_SRC = readFileSync(R('aosp-desktop/js/aosp/media-output.js'), 'utf8');
+const CSS = readFileSync(R('aosp-desktop/css/pull-panels.css'), 'utf8');
+const HTML = readFileSync(R('aosp-desktop/index.html'), 'utf8');
 
 const DEVICES = [
   { id: 'builtin-speaker', name: '内置扬声器', kind: 'speaker' },
@@ -158,9 +158,9 @@ describe('v92-D · happy-dom 真跑（接线初始化 + 选择降级链）', () 
         <div class="vd-float-col" id="vdFloatSliders"></div>
         <div class="vd-safety" id="vdSafety" hidden></div>
       </div>`;
-    ({ initVolumeDialog } = await import('../ios-desktop/js/volume-dialog.js'));
+    ({ initVolumeDialog } = await import('../aosp-desktop/js/volume-dialog.js'));
     initVolumeDialog();
-    hooks = (await import('../ios-desktop/js/volume-dialog.js')).__testHooks();
+    hooks = (await import('../aosp-desktop/js/volume-dialog.js')).__testHooks();
   });
 
   beforeEach(() => { try { localStorage.clear(); } catch (e) {} });
@@ -198,7 +198,7 @@ describe('v92-D · happy-dom 真跑（接线初始化 + 选择降级链）', () 
     if (btBtn) {
       btBtn.click();
       expect(hooks.moActiveId).toBe(btBtn.getAttribute('data-device'));
-      expect(localStorage.getItem('ios-desktop:media-output:active')).toBe(btBtn.getAttribute('data-device')); // v11.50 #283 批3
+      expect(localStorage.getItem('aosp-desktop:media-output:active')).toBe(btBtn.getAttribute('data-device')); // v11.50 #283 批3
       expect(evt && evt.degraded).toBe(true);
       expect(dlg.classList.contains('open')).toBe(false);
     } else {
@@ -212,7 +212,7 @@ describe('v92-D · happy-dom 真跑（接线初始化 + 选择降级链）', () 
     const sw = document.querySelector('.media-output-dialog .mo-spatial');
     sw.click();
     expect(hooks.spatialEnabled).toBe(true);
-    expect(localStorage.getItem('ios-desktop:media-output:spatial')).toBe('1'); // v11.50 #283 批3
+    expect(localStorage.getItem('aosp-desktop:media-output:spatial')).toBe('1'); // v11.50 #283 批3
     expect(sw.getAttribute('aria-checked')).toBe('true');
     sw.click();
     expect(hooks.spatialEnabled).toBe(false);

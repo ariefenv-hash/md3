@@ -27,9 +27,9 @@ import {
   isTabletopPosture,
   resolveVolumeGravity,
   resolveVolumePanelPlacement,
-} from '../ios-desktop/js/aosp/volume-position.js';
+} from '../aosp-desktop/js/aosp/volume-position.js';
 
-const R = (p) => join(dirname(fileURLToPath(import.meta.url)), '..', 'ios-desktop', p);
+const R = (p) => join(dirname(fileURLToPath(import.meta.url)), '..', 'aosp-desktop', p);
 const REF = (p) => join(dirname(fileURLToPath(import.meta.url)), '..', 'docs', 'reference', p);
 const VD = readFileSync(R('js/volume-dialog.js'), 'utf8');
 const CSS = readFileSync(R('css/pull-panels.css'), 'utf8');
@@ -55,7 +55,7 @@ describe('v112-A · aosp/volume-position.js 纯逻辑判定表', () => {
     expect(normalizeVolumeSide('bogus')).toBe('right');
     expect(normalizeVolumeSide('LEFT')).toBe('right');   // 大小写敏感，不宽容
     expect(VOLUME_SIDES).toEqual(['right', 'left']);
-    expect(VOLUME_SIDE_STORE_KEY).toBe('ios-desktop:volume-side');
+    expect(VOLUME_SIDE_STORE_KEY).toBe('aosp-desktop:volume-side');
   });
 
   it('A3 sideToGravity：left=19 / right=21 / 非法归 21（mOriginalGravity 等价）', () => {
@@ -193,7 +193,7 @@ describe('v112-D · settings 系统导航页音量面板侧 UI', () => {
     expect(ST).toContain('id="navVolSideList"');
     expect(ST).toContain('data-vside-id');
     expect(ST).toContain("name=\"uiv-nav-vside\"");
-    expect(ST).toContain("localStorage.setItem('ios-desktop:volume-side'");
+    expect(ST).toContain("localStorage.setItem('aosp-desktop:volume-side'");
     expect(ST).toContain("dispatchEvent(new CustomEvent('volume-side-changed'");
     expect(ST).toContain('右侧（默认）');
     expect(ST).toContain('左侧');

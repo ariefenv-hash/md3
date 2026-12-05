@@ -20,7 +20,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const JS = join(ROOT, 'ios-desktop', 'js');
+const JS = join(ROOT, 'aosp-desktop', 'js');
 const AOSP = join(JS, 'aosp');
 const OUT = join(ROOT, 'docs', 'audits', 'dual-name-adjudication.json');
 
@@ -41,8 +41,8 @@ const walk = (dir, exts, acc = []) => {
 const scanFiles = [
   ...walk(JS, ['.js', '.mjs']),
   join(ROOT, 'index.html'),
-  join(ROOT, 'ios-desktop', 'index.html'),
-  ...walk(join(ROOT, 'ios-desktop', 'apps'), ['.js', '.mjs', '.html']),
+  join(ROOT, 'aosp-desktop', 'index.html'),
+  ...walk(join(ROOT, 'aosp-desktop', 'apps'), ['.js', '.mjs', '.html']),
 ];
 
 const shellStems = new Set(readdirSync(JS).filter((f) => f.endsWith('.js')).map((f) => f.slice(0, -3)));
@@ -50,8 +50,8 @@ const aospStems = new Set(readdirSync(AOSP).filter((f) => f.endsWith('.js')).map
 const dualStems = [...shellStems].filter((s) => aospStems.has(s)).sort();
 
 const pairs = dualStems.map((stem) => {
-  const shellPathRel = `ios-desktop/js/${stem}.js`;
-  const corePathRel = `ios-desktop/js/aosp/${stem}.js`;
+  const shellPathRel = `aosp-desktop/js/${stem}.js`;
+  const corePathRel = `aosp-desktop/js/aosp/${stem}.js`;
   // 壳侧引用：stem.js 且前一个路径段不是 aosp/（负向后行断言防 aosp/stem.js 自误吞）
   const shellRefRe = new RegExp(`(?<!aosp/)${stem}\\.js`, 'g');
   // 核侧引用：aosp/stem.js
@@ -88,7 +88,7 @@ const pairs = dualStems.map((stem) => {
 
 // script 标签加载面实查（对账 scriptTagLoads 恒 0 的证据内嵌）
 let scriptTagHits = 0;
-for (const html of [join(ROOT, 'index.html'), join(ROOT, 'ios-desktop', 'index.html')]) {
+for (const html of [join(ROOT, 'index.html'), join(ROOT, 'aosp-desktop', 'index.html')]) {
   const txt = readFileSync(html, 'utf-8');
   for (const stem of dualStems) {
     if (new RegExp(`<script[^>]*src=[^>]*${stem}\\.js`).test(txt)) scriptTagHits++;
@@ -100,7 +100,7 @@ void scriptTagHits; // html 实查已并入 shellConsumers/coreConsumers 的文�
 const doc = {
   schema: 1,
   generator: 'scripts/gen-dual-name-audit.mjs',
-  scope: 'ios-desktop/js × ios-desktop/js/aosp 同 stem 跨目录同名对（#271）',
+  scope: 'aosp-desktop/js × aosp-desktop/js/aosp 同 stem 跨目录同名对（#271）',
   pairs,
 };
 

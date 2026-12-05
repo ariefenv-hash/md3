@@ -22,7 +22,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const PORT = 8978;
-const BASE = `http://127.0.0.1:${PORT}/ios-desktop/index.html?nolock=1`;
+const BASE = `http://127.0.0.1:${PORT}/aosp-desktop/index.html?nolock=1`;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const results = [];
@@ -116,7 +116,7 @@ try {
   });
   await sleep(500);
   const after = await activeIds();
-  const stored = await page.evaluate(() => JSON.parse(localStorage.getItem('ios-desktop:qs-tile-order') || 'null'));
+  const stored = await page.evaluate(() => JSON.parse(localStorage.getItem('aosp-desktop:qs-tile-order') || 'null'));
   const reordered = after[0] === before[1] && after[1] === before[0] && after.slice(2).join() === before.slice(2).join();
   A('Q2 拖拽换位（前两枚交换余序不动）+ qs-tile-order 落盘', drag.ok && reordered && JSON.stringify(stored) === JSON.stringify(after),
     `${before.slice(0, 3).join(',')} → ${after.slice(0, 3).join(',')} mid=${String(drag.midDom || '').slice(0, 20)} end=${String(drag.endDom || '').slice(0, 20)}`);
@@ -175,7 +175,7 @@ try {
     await sleep(500);
   }
   const resetIds = await activeIds();
-  const resetStored = await page.evaluate(() => JSON.parse(localStorage.getItem('ios-desktop:qs-tile-order') || 'null'));
+  const resetStored = await page.evaluate(() => JSON.parse(localStorage.getItem('aosp-desktop:qs-tile-order') || 'null'));
   const factoryFirst = resetIds[0] === 'internet' && resetIds[1] === 'bluetooth';
   A('Q5 Reset 恢复出厂序 + localStorage 同步出厂序', factoryFirst && JSON.stringify(resetStored) === JSON.stringify(resetIds), `${resetIds.slice(0, 3).join(',')}`);
 

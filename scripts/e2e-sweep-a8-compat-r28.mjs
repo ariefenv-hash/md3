@@ -1,5 +1,5 @@
 // R28=A 类（兼容性）e2e：R12/R16/R20/R24 口径原样复验 + R25/R26/R27 新增面兼容维度交叉抽证
-// 传承：服务根=ios-desktop/，断网 route.abort，armed 重试兜底，live 样式表读后立即物化（R12 事实①）
+// 传承：服务根=aosp-desktop/，断网 route.abort，armed 重试兜底，live 样式表读后立即物化（R12 事实①）
 // R27 遗留指向 verbatim：R24 后隔 4 轮回归窗口（v8.84-87 连续零产品变更，兼容面预期稳定），可查面：
 // scan-compat-r12.py 全库前缀配对复扫（R12/R16/R20/R24 四轮口径逐字一致基线直接 diff：22 文件/6465
 // 声明/五族配对 user-select 31/31/appearance 2/2/clip-path 2/2/background-clip 1/1/backdrop-filter

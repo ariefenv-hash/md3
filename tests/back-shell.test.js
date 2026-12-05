@@ -25,21 +25,21 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
-import { backPill, ProgressVelocityTracker } from '../ios-desktop/js/back-pill.js';
+import { backPill, ProgressVelocityTracker } from '../aosp-desktop/js/back-pill.js';
 import {
   UPDATE_SYSUI_FLAGS_THRESHOLD,
   calculateLuminance,
   hslToRgb,
   BackAnimationBackground,
-} from '../ios-desktop/js/aosp/back-animation.js';
+} from '../aosp-desktop/js/aosp/back-animation.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const read = (p) => readFileSync(path.join(here, '..', p), 'utf-8');
 
-const PILL = read('ios-desktop/js/back-pill.js');
-const GESTURES = read('ios-desktop/js/gestures.js');
-const MODULE_SRC = read('ios-desktop/js/aosp/back-animation.js');
-const CSS = read('ios-desktop/css/base.css');
+const PILL = read('aosp-desktop/js/back-pill.js');
+const GESTURES = read('aosp-desktop/js/gestures.js');
+const MODULE_SRC = read('aosp-desktop/js/aosp/back-animation.js');
+const CSS = read('aosp-desktop/css/base.css');
 const PKG = JSON.parse(read('package.json'));
 const README = read('README.md');
 

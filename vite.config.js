@@ -1,13 +1,13 @@
 /* ==================== vite.config.js — Vite 构建配置 ====================
  * 目标：
- *  1. 双 HTML 入口：根壳 index.html + 桌面主文档 ios-desktop/index.html
+ *  1. 双 HTML 入口：根壳 index.html + 桌面主文档 aosp-desktop/index.html
  *     （桌面文档的 10 个 CSS 与 js/main.js 的 ES Module 依赖链会被打包为
  *       dist/assets/ 下带内容哈希的产物，HTML 内引用自动改写）
  *  2. publicDir: false —— 项目没有传统 public 目录，静态资源全部由
  *     自定义插件 copyStaticAndPrecache 在构建收尾阶段手工复制：
- *     - ios-desktop/apps/ 下 20 个 iframe 子应用 HTML：运行时以字符串路径
- *       'apps/xxx/index.html' 动态加载（相对 /ios-desktop/ 解析），Rollup
- *       无法静态分析，必须原样复制到 dist/ios-desktop/apps/
+ *     - aosp-desktop/apps/ 下 20 个 iframe 子应用 HTML：运行时以字符串路径
+ *       'apps/xxx/index.html' 动态加载（相对 /aosp-desktop/ 解析），Rollup
+ *       无法静态分析，必须原样复制到 dist/aosp-desktop/apps/
  *     - icons/ 与 manifest.webmanifest：根 index.html 用绝对路径引用，
  *       Vite 不处理，复制到 dist 根即可命中
  *     - sw.js：复制并替换 __BUILD_ID__ 占位符为本次构建 id
@@ -172,14 +172,14 @@ function copyStaticAndPrecache() {
       // 1) 复制 20+ 个 iframe 子应用（构建期压缩：
       //    注释剥离 + 空白折叠 + 内联 JS/CSS 压缩，源码目录不动）：
       //    运行时由 js 以字符串路径动态 iframe 加载，Vite/Rollup 无法静态分析，
-      //    原样保持 dist/ios-desktop/apps/<name>/index.html 结构即可命中相对路径
+      //    原样保持 dist/aosp-desktop/apps/<name>/index.html 结构即可命中相对路径
       //
       //    v9.05 #152：内联应用支持【多文件形态】—— 除 index.html 外，同目录的
       //    兄弟 .js/.mjs/.css（以及 assets/ 等普通静态文件）一并复制；
       //    js/mjs/css 走 esbuild 压缩，其余原样复制。此前 messages / midi-player /
       //    code-editor / ocr 等带兄弟文件的应用一律原样复制，白白浪费体积。
-      const appsSrc = path.join(rootDir, 'ios-desktop', 'apps');
-      const appsDest = path.join(distDir, 'ios-desktop', 'apps');
+      const appsSrc = path.join(rootDir, 'aosp-desktop', 'apps');
+      const appsDest = path.join(distDir, 'aosp-desktop', 'apps');
       await fsp.mkdir(appsDest, { recursive: true });
       const appFiles = await walkFiles(appsSrc);
       let htmlBytesIn = 0, htmlBytesOut = 0, htmlCount = 0;
@@ -240,7 +240,7 @@ function copyStaticAndPrecache() {
       //      #228 制度性根因修正：原准入 lint 是 17 应用硬编码白名单（清单制），24 个应用完全
       //      绕过检查（41 应用实测 13 个偏薄、3 个严重档全部出自从未被检查的 11 个）——
       //      现删除白名单，改 scripts/audit-app-quality.mjs 全量扫描：
-      //        · fs.readdir 遍历 ios-desktop/apps/ 全部目录（排除 _shared 与文件项），
+      //        · fs.readdir 遍历 aosp-desktop/apps/ 全部目录（排除 _shared 与文件项），
       //          新应用落盘自动纳入，「已检查 N」恒等于实际目录数；
       //        · 8 项评分卡（A 令牌密度 / B 760px 真分栏 / C SDK 真调用 / D 滑块单源 +
       //          形态锚 / E 无障碍 / F 动效 / G 持久化 / H 测试覆盖）+ 分档输出；
@@ -268,10 +268,10 @@ function copyStaticAndPrecache() {
 
       // 1.5) v7.7-A：Material Symbols 本地图标字体（桌面 + 子应用共用）——
       //      与子应用同机制原样复制，保持相对路径 ../../assets/fonts/ 在两端一致命中
-      const assetsSrc = path.join(rootDir, 'ios-desktop', 'assets');
+      const assetsSrc = path.join(rootDir, 'aosp-desktop', 'assets');
       if (await fsp.stat(assetsSrc).then(() => true).catch(() => false)) {
-        await copyDir(assetsSrc, path.join(distDir, 'ios-desktop', 'assets'));
-        log('ios-desktop/assets 本地字体复制完成');
+        await copyDir(assetsSrc, path.join(distDir, 'aosp-desktop', 'assets'));
+        log('aosp-desktop/assets 本地字体复制完成');
       }
 
       // 1.6) v7.52：安装包沙箱 SDK（js/pkg-sdk.js）—— 非模块经典脚本，不被任何
@@ -316,7 +316,7 @@ function copyStaticAndPrecache() {
       //      先剥 type="module" 标签再扫（js/main.js 由 Rollup 打进 assets bundle，
       //      不得按散文件误拷——否则其相对 import 会触发 1.65 递归拉整棵 ESM 图谱）。
       //      与 apps 面同 jsAll 去重合并，同口径走复制 + 双重完整性断言。
-      const shellHtmlScan = (await fsp.readFile(path.join(rootDir, 'ios-desktop', 'index.html'), 'utf-8'))
+      const shellHtmlScan = (await fsp.readFile(path.join(rootDir, 'aosp-desktop', 'index.html'), 'utf-8'))
         .replace(/<script[^>]*type=["']module["'][^>]*>/g, '');
       const SHELL_JS_RE = /<script[^>]*\ssrc=["']js\/([A-Za-z0-9_./@-]+\.js)["']/g;
       for (const m of shellHtmlScan.matchAll(SHELL_JS_RE)) scannedJs.add(m[1]);
@@ -325,9 +325,9 @@ function copyStaticAndPrecache() {
       let jsCopied = 0;
       const jsMissing = [];
       for (const jsRel of jsAll) {
-        const src = path.join(rootDir, 'ios-desktop', 'js', jsRel);
+        const src = path.join(rootDir, 'aosp-desktop', 'js', jsRel);
         if (await fsp.stat(src).then(() => true).catch(() => false)) {
-          const dest = path.join(distDir, 'ios-desktop', 'js', jsRel);
+          const dest = path.join(distDir, 'aosp-desktop', 'js', jsRel);
           await fsp.mkdir(path.dirname(dest), { recursive: true });
           await fsp.copyFile(src, dest);
           jsCopied++;
@@ -335,40 +335,40 @@ function copyStaticAndPrecache() {
           jsMissing.push(jsRel);
         }
       }
-      log(`ios-desktop/js 静态通道复制完成：${jsCopied} 个（白名单 ${jsStaticFiles.length} + 扫描 ${scannedJs.size} → 去重 ${jsAll.length}）`);
+      log(`aosp-desktop/js 静态通道复制完成：${jsCopied} 个（白名单 ${jsStaticFiles.length} + 扫描 ${scannedJs.size} → 去重 ${jsAll.length}）`);
 
       // dist 完整性断言：任何被引用却在源码 tree 中不存在的文件 → 直接 fail 构建
       // （#138 的复发防线：宁可构建失败，也不再静默产出缺文件的部署包）
       if (jsMissing.length) {
         throw new Error(
           `[copy-static-and-precache] dist 完整性校验失败：以下被 apps/*/index.html 引用的 js 在源码中不存在：\n` +
-          jsMissing.map((p) => `  - ios-desktop/js/${p}`).join('\n')
+          jsMissing.map((p) => `  - aosp-desktop/js/${p}`).join('\n')
         );
       }
 
       // 复检：确认每个引用目标在 dist 中确已就位（防复制阶段静默跳过）
       const jsAbsent = jsAll.filter(
-        (jsRel) => !existsSync(path.join(distDir, 'ios-desktop', 'js', jsRel))
+        (jsRel) => !existsSync(path.join(distDir, 'aosp-desktop', 'js', jsRel))
       );
       if (jsAbsent.length) {
         throw new Error(
           `[copy-static-and-precache] dist 完整性校验失败：以下文件复制后仍未就位：\n` +
-          jsAbsent.map((p) => `  - ios-desktop/js/${p}`).join('\n')
+          jsAbsent.map((p) => `  - aosp-desktop/js/${p}`).join('\n')
         );
       }
       log(`dist 完整性校验通过：${jsAll.length} 个 js 引用全部就位`);
       // 共享 CSS 引用复制与完整性断言（与 js 通道同口径）
       for (const cssRel of [...scannedCss].sort()) {
-        const src = path.join(rootDir, 'ios-desktop', 'css', cssRel);
-        const dest = path.join(distDir, 'ios-desktop', 'css', cssRel);
+        const src = path.join(rootDir, 'aosp-desktop', 'css', cssRel);
+        const dest = path.join(distDir, 'aosp-desktop', 'css', cssRel);
         if (await fsp.stat(src).then(() => true).catch(() => false)) {
           await fsp.mkdir(path.dirname(dest), { recursive: true });
           await fsp.copyFile(src, dest);
         } else {
-          throw new Error(`[copy-static-and-precache] dist 完整性校验失败：引用的 css 不存在：ios-desktop/css/${cssRel}`);
+          throw new Error(`[copy-static-and-precache] dist 完整性校验失败：引用的 css 不存在：aosp-desktop/css/${cssRel}`);
         }
       }
-      if (scannedCss.size) log(`ios-desktop/css 共享样式通道复制完成：${scannedCss.size} 个`);
+      if (scannedCss.size) log(`aosp-desktop/css 共享样式通道复制完成：${scannedCss.size} 个`);
 
       // 1.65) v10.67 #260：模块图 import 闭包补复制 —— mjs/js 内部相对 import 的盲区根治。
       //      1.6 扫描只覆盖 apps/**/index.html 内的 '../../js/' 引用；v9.75（#158）给
@@ -385,7 +385,7 @@ function copyStaticAndPrecache() {
         const { extractRelImports, resolveImportCandidates } = await import('./scripts/lib/module-import-graph.js');
         const collectDistJsRel = async () => {
           const out = [];
-          const base = path.join(distDir, 'ios-desktop');
+          const base = path.join(distDir, 'aosp-desktop');
           const walk = async (dir) => {
             for (const name of await fsp.readdir(dir, { withFileTypes: true })) {
               const abs = path.join(dir, name.name);
@@ -441,8 +441,8 @@ function copyStaticAndPrecache() {
       // #298 治本：市场目录数据源 catalog.json 纳入 dist（同源 fetch 链首选位；
       // precache 为 dist 全产物扫描自动纳入 → 生产/离线市场目录均可用）
       await fsp.copyFile(
-        path.join(rootDir, 'ios-desktop', 'catalog.json'),
-        path.join(distDir, 'ios-desktop', 'catalog.json')
+        path.join(rootDir, 'aosp-desktop', 'catalog.json'),
+        path.join(distDir, 'aosp-desktop', 'catalog.json')
       );
       // Uiverse 缝合新增：launch.html（MD3 启动分享页）单文件零构建，压缩后落 dist
       const launchR = await minifyHtmlTo(
@@ -494,7 +494,7 @@ function copyStaticAndPrecache() {
       // 3.5) 双入口 HTML 产物收尾压缩：Vite 只处理模块依赖链，不压缩
       //      入口文档内的空白缩进与内联经典脚本 —— 在此统一补上
       //      （路径与产物名不变，precache 清单与 SW 引用不受影响）
-      for (const entry of ['index.html', 'ios-desktop/index.html']) {
+      for (const entry of ['index.html', 'aosp-desktop/index.html']) {
         const abs = path.join(distDir, entry);
         if (await fsp.stat(abs).then(() => true).catch(() => false)) {
           const r = await minifyHtmlTo(abs, abs);
@@ -561,7 +561,7 @@ export default defineConfig({
         // 根壳：iframe 外层文档（内联经典 script，Vite 原样保留）
         main: fileURLToPath(new URL('./index.html', import.meta.url)),
         // 桌面主文档：10 CSS + main.js 模块依赖链在此打包
-        desktop: fileURLToPath(new URL('./ios-desktop/index.html', import.meta.url)),
+        desktop: fileURLToPath(new URL('./aosp-desktop/index.html', import.meta.url)),
       },
     },
   },

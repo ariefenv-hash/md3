@@ -9,8 +9,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const tokens = readFileSync(path.join(root, 'ios-desktop/apps/_shared/md3-tokens.css'), 'utf-8');
-const shellIndex = readFileSync(path.join(root, 'ios-desktop/index.html'), 'utf-8');
+const tokens = readFileSync(path.join(root, 'aosp-desktop/apps/_shared/md3-tokens.css'), 'utf-8');
+const shellIndex = readFileSync(path.join(root, 'aosp-desktop/index.html'), 'utf-8');
 const AUDIT = path.join(root, 'scripts', 'audit-app-quality.mjs');
 const CHECK = path.join(root, 'scripts', 'check-motion-tokens.mjs');
 const BASELINE = path.join(root, 'scripts', 'motion-token-baseline.json');
@@ -68,7 +68,7 @@ describe('v245 A · 令牌组 legacy 档与过冲语义', () => {
 });
 
 describe('v245 B · 收口完整性与引入链', () => {
-  const files = walk(path.join(root, 'ios-desktop')).filter((f) => !f.endsWith(path.join('_shared', 'md3-tokens.css')));
+  const files = walk(path.join(root, 'aosp-desktop')).filter((f) => !f.endsWith(path.join('_shared', 'md3-tokens.css')));
 
   test('B1 收口完整性：全库非注释非 script 裸曲线中映射表内值 = 0（批 1 精确等值全收）', () => {
     const NUM = /^-?\d*\.?\d+$/;
@@ -143,7 +143,7 @@ describe('v245 D · check-motion-tokens 水位防回退契约', () => {
 
 
 describe('v245 E · 批 2「基础/进阶档」动效补齐守护（R128 窗 · 2026-11-08 10:00 槽 · Job 2931605 实例 3）', () => {
-  const app = (name) => readFileSync(path.join(root, 'ios-desktop/apps', name, 'index.html'), 'utf-8');
+  const app = (name) => readFileSync(path.join(root, 'aosp-desktop/apps', name, 'index.html'), 'utf-8');
 
   test('E1 水位文件含 legacyValues（36 值）+ legacyVerdict 评估结论固化', () => {
     const base = JSON.parse(readFileSync(BASELINE, 'utf-8'));
@@ -216,7 +216,7 @@ describe('v245 E · 批 2「基础/进阶档」动效补齐守护（R128 窗 · 
 });
 
 describe('v245 F · 批 3「进阶档」共享轴转场 + 空状态入场守护（R130 窗 · 2026-11-08 14:00 槽 · Job 2931605 实例 4）', () => {
-  const app = (n) => readFileSync(path.join(root, 'ios-desktop/apps', n, 'index.html'), 'utf-8');
+  const app = (n) => readFileSync(path.join(root, 'aosp-desktop/apps', n, 'index.html'), 'utf-8');
 
   test('F1 空状态入场：三家空态类 animation 声明 + emphasized-decelerate 令牌消费', () => {
     // markdown / pdf：innerHTML 动态插入 CSS animation 自动生效（批 2 同口径零 JS）
@@ -288,7 +288,7 @@ describe('v245 F · 批 3「进阶档」共享轴转场 + 空状态入场守护�
 });
 
 describe('v245 H · 批 3「进阶档」空态入场 7 家 + calendar 双态共享轴（R130 窗 · Job 2932311 本实例 · 与 F 组三家零文件交集合流）', () => {
-  const app = (name) => readFileSync(path.join(root, 'ios-desktop/apps', name, 'index.html'), 'utf-8');
+  const app = (name) => readFileSync(path.join(root, 'aosp-desktop/apps', name, 'index.html'), 'utf-8');
 
   test('H1 空态入场签名七家逐家断言（容器 empty-fade + 子项 empty-rise + 令牌 + keyframes）', () => {
     // photos：V7 布局规则（#262 批 1 先例）+ 批 3 动效规则块并存

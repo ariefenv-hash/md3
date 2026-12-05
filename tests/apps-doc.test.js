@@ -94,7 +94,7 @@ describe('v285 · D 用途契约（#296 联动）', () => {
   });
 
   it('用途与 apps-data.js 行尾注逐条一致（同源消费切分点）', () => {
-    const src = readFileSync(join(ROOT, 'ios-desktop/js/apps-data.js'), 'utf8');
+    const src = readFileSync(join(ROOT, 'aosp-desktop/js/apps-data.js'), 'utf8');
     for (const a of inv().apps) {
       const line = src.split('\n').find((l) => l.includes(`from './apps/${a.defFile.replace('js/apps/', '')}'`));
       expect(line, `${a.defFile} import 行缺失`).toBeTruthy();
@@ -108,7 +108,7 @@ describe('v285 · D 用途契约（#296 联动）', () => {
 describe('v285 · E 入口实存（真源级验证）', () => {
   it('52 行入口路径逐一 fs 实存', () => {
     for (const a of inv().apps) {
-      expect(existsSync(join(ROOT, 'ios-desktop', a.entry)), `${a.id} 入口不存在: ${a.entry}`).toBe(true);
+      expect(existsSync(join(ROOT, 'aosp-desktop', a.entry)), `${a.id} 入口不存在: ${a.entry}`).toBe(true);
     }
   });
 
@@ -129,7 +129,7 @@ describe('v285 · E 入口实存（真源级验证）', () => {
 });
 
 describe('v285 · F 安装面口径（catalog.json，两口径分开列不混计）', () => {
-  const catalog = () => JSON.parse(readFileSync(join(ROOT, 'ios-desktop/catalog.json'), 'utf8'));
+  const catalog = () => JSON.parse(readFileSync(join(ROOT, 'aosp-desktop/catalog.json'), 'utf8'));
 
   it('外部站点 11 家：生成件与 catalog.json 一致且 URL 全 https', () => {
     const s = inv().stats;
@@ -144,7 +144,7 @@ describe('v285 · F 安装面口径（catalog.json，两口径分开列不混计
     const s = inv().stats;
     expect(s.catalogApps).toBe(1);
     const pkg = inv().catalogApps[0];
-    expect(existsSync(join(ROOT, 'ios-desktop', pkg.downloadUrl))).toBe(true);
+    expect(existsSync(join(ROOT, 'aosp-desktop', pkg.downloadUrl))).toBe(true);
     expect(pkg.id).toBe(catalog().apps[0].id);
   });
 
@@ -163,7 +163,7 @@ describe('v285 · G 阴性钩子（MD3_APPSDATA_PATH）', () => {
   const BACKUP_JSON = readFileSync(JSON_PATH, 'utf8');
 
   function runWithCopy(mutate) {
-    const src = readFileSync(join(ROOT, 'ios-desktop/js/apps-data.js'), 'utf8');
+    const src = readFileSync(join(ROOT, 'aosp-desktop/js/apps-data.js'), 'utf8');
     const tmp = join(tmpdir(), `md3-v285-${Date.now()}-${Math.floor(Math.random() * 1e6)}.js`);
     writeFileSync(tmp, mutate(src));
     try {

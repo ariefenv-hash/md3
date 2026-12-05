@@ -11,12 +11,12 @@ issue #284 证据表行数为 v10.72 实测口径，本表以 v11.03 现值全�
 
 | 文件 | 行数 | 段落 banner | 顶层/规则块盘点 | >3000 分档 |
 | --- | --- | --- | --- | --- |
-| ios-desktop/js/apps/settings.js | 4,137 | 1 | 顶层声明 1（const 1：settingsApp；#284 批 2/3/4/5/6/7/8/9/10/11/12/13/14/15 MODES+STATUSBAR+ACCOUNTS+SAFETY+APPS+NOTIF+SOUND+DISPLAY+A11Y+COLOR_MOTION+TEXT_READING+DALTONIZER+ABOUT+LOCATION 已迁出 §3.1——十三簇全迁出、`*_PAGE_SCRIPT` 内联常量清零；模板串内缩进函数不计口径见 §6） | **K-存量曝光**（豁免名单在册；4,137 仍超 3,000，缩行不退出防乒乓） |
-| ios-desktop/apps/music/index.html | 2,414 | 5 | script 块 12（外链 9/内联 3，内联行首 function 7）；内联主逻辑段 1147–2161（约 1,015 行）——批 16 歌词双簇迁出至 lyric-views.js（474 行单源，ESM 直连+桥混合形态） | ok（距阈值余量 586 行，批 16 减重 +413） |
-| ios-desktop/css/pull-panels.css | 2,576 | 19 | 规则块 280 | ok |
-| ios-desktop/js/app-window.js | 2,276 | 6 | 顶层声明 28（function 17/const 1/let 10/class 0，生成件 counts 口径）；批 23 过渡引擎同步簇迁 app-window-transitions.js（§3.4 表首行新模块）+ 批 24 物理渲染循环簇迁 app-window-physics.js（§3.4 表第三行新模块，宿主反向桥接七名补 export——生成器口径 functions 21→17/consts 2→1 即五名转 export 实证） | ok |
-| ios-desktop/js/quick-settings.js | 1,467 | 4 | 顶层声明 24（function 14/const 2/let 8/class 0，生成件 counts 口径）；批 17 三表 + 批 18 调色板簇迁 qs-tiles.js + 批 19 分页接线簇迁 qs-pages.js + 批 20 磁贴底部面板簇迁 qs-sheets.js + 批 21 zen/电池簇迁 qs-zen.js + 批 22 磁贴编辑界面簇迁 qs-edit.js（§3.5 表第三/五/七/八行新模块） | ok |
-| ios-desktop/js/recent-apps.js | 2,062 | 3 | 顶层声明 75（function 43/const 2/let 30） | ok |
+| aosp-desktop/js/apps/settings.js | 4,137 | 1 | 顶层声明 1（const 1：settingsApp；#284 批 2/3/4/5/6/7/8/9/10/11/12/13/14/15 MODES+STATUSBAR+ACCOUNTS+SAFETY+APPS+NOTIF+SOUND+DISPLAY+A11Y+COLOR_MOTION+TEXT_READING+DALTONIZER+ABOUT+LOCATION 已迁出 §3.1——十三簇全迁出、`*_PAGE_SCRIPT` 内联常量清零；模板串内缩进函数不计口径见 §6） | **K-存量曝光**（豁免名单在册；4,137 仍超 3,000，缩行不退出防乒乓） |
+| aosp-desktop/apps/music/index.html | 2,414 | 5 | script 块 12（外链 9/内联 3，内联行首 function 7）；内联主逻辑段 1147–2161（约 1,015 行）——批 16 歌词双簇迁出至 lyric-views.js（474 行单源，ESM 直连+桥混合形态） | ok（距阈值余量 586 行，批 16 减重 +413） |
+| aosp-desktop/css/pull-panels.css | 2,576 | 19 | 规则块 280 | ok |
+| aosp-desktop/js/app-window.js | 2,276 | 6 | 顶层声明 28（function 17/const 1/let 10/class 0，生成件 counts 口径）；批 23 过渡引擎同步簇迁 app-window-transitions.js（§3.4 表首行新模块）+ 批 24 物理渲染循环簇迁 app-window-physics.js（§3.4 表第三行新模块，宿主反向桥接七名补 export——生成器口径 functions 21→17/consts 2→1 即五名转 export 实证） | ok |
+| aosp-desktop/js/quick-settings.js | 1,467 | 4 | 顶层声明 24（function 14/const 2/let 8/class 0，生成件 counts 口径）；批 17 三表 + 批 18 调色板簇迁 qs-tiles.js + 批 19 分页接线簇迁 qs-pages.js + 批 20 磁贴底部面板簇迁 qs-sheets.js + 批 21 zen/电池簇迁 qs-zen.js + 批 22 磁贴编辑界面簇迁 qs-edit.js（§3.5 表第三/五/七/八行新模块） | ok |
+| aosp-desktop/js/recent-apps.js | 2,062 | 3 | 顶层声明 75（function 43/const 2/let 30） | ok |
 
 六件合计 14,937 行（生成件唯一真源 `monolith-inventory.json totals.lines=14937`；v11.48 #284 批 24 后再刷：批 24 app-window −200（物理渲染循环簇 banner+startLoop 208 行迁新模块 js/app-window-physics.js，宿主 −banner −簇体 208 行 +import 回接/转出口/桥接注记 +8 行，新模块 238 行含头注·六件口径不含）；批 23 app-window −30（过渡引擎同步簇 32 行迁新模块 js/app-window-transitions.js，宿主 −banner −32 行 +import 回接 +3 行注记）；批 22 quick-settings −282（磁贴编辑界面簇 289 行迁新模块 js/qs-edit.js，宿主胶水 +5 访问器/import 回接 −editHistory −4 注释+export 两态改写）；批 21 −117（zen/电池簇 121 行迁 js/qs-zen.js）；批 20 −258（磁贴底部面板簇迁 qs-sheets.js）；批 20 quick-settings −258（磁贴底部面板簇迁新模块 js/qs-sheets.js，六件口径不含新模块）；批 19 −64；批 18 −32；批 16 时点本行 15,954 如实留痕）。行数列随本卷全量校正：settings 4,121→4,137 / pull-panels 2,601→2,576 / app-window 2,474→2,506 / quick-settings 2,249→2,211（批 16 随生成件校至 2,259，批 17 磁贴注册表三表迁出后 −48）四行漂移系 v11.32–v11.37 批间演进未随刷（批 3 教训复现：登记面以生成器再生值为准不认脑算），本卷一并如实登记。对比 issue 证据表（v10.72）：settings 5,988→4,137、music 2,818→2,414（批 16 歌词双簇迁出）、pull-panels 2,601→2,576、app-window 2,314→2,506（**+192，增速最快**）、quick-settings 2,204→1,866、recent-apps 2,062→2,062（持平）——app-window 为增长风险位；music 跨阈风险解除（余量 586 行）。
 
@@ -133,7 +133,7 @@ issue 处置建议 1 明文**不做一次性大重构**（#215 files 一次性�
 
 issue 处置建议 3 落地设计（本卷落规则与数据，audit-app-quality 接线 + tests 留后续批——#291 裁决卷→改名机械批两段式先例同律）：
 
-1. **判据**：ios-desktop/ 手写面（.js/.css/.html，剔除 _shared/vendor/）文件行数 > 3,000（行数口径 = `split('\n')`，与生成件一致）。
+1. **判据**：aosp-desktop/ 手写面（.js/.css/.html，剔除 _shared/vendor/）文件行数 > 3,000（行数口径 = `split('\n')`，与生成件一致）。
 2. **存量豁免（只出不进）**：`MONOLITH_EXEMPT = [settings.js]`——本卷盘点时点唯一 >3,000 手写文件；缩行不退出豁免（防「拆到 2,999 行被拦截」乒乓）；名单只收窄不放宽，新增豁免须议题卷对账。
 3. **分档**：超阈且豁免 → **K-存量曝光**（报告级曝光，不入判）；超阈且未豁免 → **K-违规**（增量拦截候选：audit hardFailures 进位——**不入 ITEM_KEYS 九项制、不动 quality-baseline A–I 锚与 v294 J6 负向锚**，#294 J 项报告级并行段先例同律）；未超阈 → ok。
 4. **数据真源**：`node scripts/gen-monolith-inventory.mjs --check`（生成件逐字节校验，check:docs-index 同律）——后续批接线时以 `exceeds3000/exempt/status` 三字段为唯一判据输入，零硬编码文件名。

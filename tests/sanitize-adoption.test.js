@@ -30,9 +30,9 @@ import { join } from 'node:path';
 const ROOT = join(__dirname, '..');
 const read = (p) => readFileSync(join(ROOT, p), 'utf-8');
 
-const SAN_SRC = read('ios-desktop/apps/_shared/sanitize.js');
-const WEATHER = read('ios-desktop/apps/weather/index.html');
-const MARKDOWN = read('ios-desktop/apps/markdown/index.html');
+const SAN_SRC = read('aosp-desktop/apps/_shared/sanitize.js');
+const WEATHER = read('aosp-desktop/apps/weather/index.html');
+const MARKDOWN = read('aosp-desktop/apps/markdown/index.html');
 
 // #240 收敛清单（charmap 退役面全量）
 const RETIRED_APPS = [
@@ -103,7 +103,7 @@ describe('v240 B：weather 插值面净化', () => {
 // ---------- C. apps/ 全量收敛锚 ----------
 describe('v240 C：apps/ 本地 charmap 全退役', () => {
   const sources = Object.fromEntries(
-    RETIRED_APPS.map((a) => [a, read(`ios-desktop/apps/${a}/index.html`)]),
+    RETIRED_APPS.map((a) => [a, read(`aosp-desktop/apps/${a}/index.html`)]),
   );
 
   it('C1 负向锚：charmap 两种实现签名清零（映射字面量与 replace 链）', () => {
@@ -131,13 +131,13 @@ describe('v240 C：apps/ 本地 charmap 全退役', () => {
   it('C4 单一真源结构锚：__mdEscape 与 __mdSanitize 双导出同文件', () => {
     expect(SAN_SRC).toContain('window.__mdEscape = escapeHtml');
     expect(SAN_SRC).toContain('window.__mdSanitize = sanitizeHtml');
-    expect(existsSync(join(ROOT, 'ios-desktop/apps/_shared/sanitize.js'))).toBe(true);
+    expect(existsSync(join(ROOT, 'aosp-desktop/apps/_shared/sanitize.js'))).toBe(true);
   });
 
   it('C5 采用率锚：sanitize.js 引用面不再低于审计基线（11 应用在册）', () => {
     let consumers = 0;
     for (const a of RETIRED_APPS) {
-      if (read(`ios-desktop/apps/${a}/index.html`).includes('_shared/sanitize.js')) consumers += 1;
+      if (read(`aosp-desktop/apps/${a}/index.html`).includes('_shared/sanitize.js')) consumers += 1;
     }
     expect(consumers).toBeGreaterThanOrEqual(11); // #240 审计口径 3 → 本窗 11，只增不减
   });

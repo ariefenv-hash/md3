@@ -21,7 +21,7 @@ import { fileURLToPath } from 'node:url';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(root, 'docs/v859');
 mkdirSync(OUT, { recursive: true });
-const BASE = 'http://127.0.0.1:8085/ios-desktop/index.html?nolock=1';
+const BASE = 'http://127.0.0.1:8085/aosp-desktop/index.html?nolock=1';
 const EXE = '/home/z/.cache/ms-playwright/chromium-1200/chrome-linux64/chrome';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -91,7 +91,7 @@ await page.screenshot({ path: join(OUT, 'picker-open.png') });
 await page.click('.wp-card[data-kind="battery"][data-w="2"][data-h="1"]');
 await sleep(900); // place + rAF 渲染 + toast
 const placedBattery = await page.evaluate(() => {
-  const saved = JSON.parse(localStorage.getItem('ios-desktop:widget-board') || '{}');
+  const saved = JSON.parse(localStorage.getItem('aosp-desktop:widget-board') || '{}');
   const wg = (saved.widgets || []).find((w) => w.kind === 'battery');
   const card = wg && document.querySelector(`.widget-card[data-widget-id="${wg.id}"]`);
   return {
@@ -116,7 +116,7 @@ await page.screenshot({ path: join(OUT, 'battery-on-page2.png') });
 // ---------- D. 编辑拖拽重排（长按 lift → 格点吸附） ----------
 // battery 卡在 slot 16（6 列：row2 col4），拖到 slot 22（row3 col4）
 const dragGeo = await page.evaluate(() => {
-  const saved = JSON.parse(localStorage.getItem('ios-desktop:widget-board') || '{}');
+  const saved = JSON.parse(localStorage.getItem('aosp-desktop:widget-board') || '{}');
   const wg = (saved.widgets || []).find((w) => w.kind === 'battery');
   if (!wg) return { id: null, cx: 0, cy: 0, w: 0, h: 0 };
   const card = document.querySelector(`.widget-card[data-widget-id="${wg.id}"]`);
@@ -166,7 +166,7 @@ A('D2. 落位预览框出现且合法', outlineOk.visible && outlineOk.bad === f
 await page.mouse.up();
 await sleep(700);
 const movedSlot = await page.evaluate(() => {
-  const saved = JSON.parse(localStorage.getItem('ios-desktop:widget-board') || '{}');
+  const saved = JSON.parse(localStorage.getItem('aosp-desktop:widget-board') || '{}');
   return ((saved.widgets || []).find((w) => w.kind === 'battery') || {}).slot;
 });
 A('D3. 拖拽重排落盘（slot 16→22）', movedSlot === 22, `slot=${movedSlot}`);
@@ -186,7 +186,7 @@ A('E1. 垃圾桶悬停高亮', trashHover);
 await page.mouse.up();
 await sleep(700);
 const goneTrash = await page.evaluate(() => {
-  const saved = JSON.parse(localStorage.getItem('ios-desktop:widget-board') || '{}');
+  const saved = JSON.parse(localStorage.getItem('aosp-desktop:widget-board') || '{}');
   return (saved.widgets || []).length === 0;
 });
 A('E2. 拖入垃圾桶 → 移除 + 持久化消失', goneTrash);
@@ -196,7 +196,7 @@ A('E2. 拖入垃圾桶 → 移除 + 持久化消失', goneTrash);
 await page.evaluate(() => window.__widgetBoard.place('weather', 2, 2));
 await sleep(600);
 const gripTest = await page.evaluate(async () => {
-  const saved = JSON.parse(localStorage.getItem('ios-desktop:widget-board') || '{}');
+  const saved = JSON.parse(localStorage.getItem('aosp-desktop:widget-board') || '{}');
   const wg = (saved.widgets || []).find((w) => w.kind === 'weather');
   if (!wg) return { hasGrip: false };
   const card = document.querySelector(`.widget-card[data-widget-id="${wg.id}"]`);
@@ -204,7 +204,7 @@ const gripTest = await page.evaluate(async () => {
   if (!grip) return { hasGrip: false };
   grip.click();
   await new Promise((r) => setTimeout(r, 500));
-  const saved2 = JSON.parse(localStorage.getItem('ios-desktop:widget-board') || '{}');
+  const saved2 = JSON.parse(localStorage.getItem('aosp-desktop:widget-board') || '{}');
   const wg2 = (saved2.widgets || []).find((w) => w.kind === 'weather');
   return { hasGrip: true, w: wg2 ? wg2.w : null, h: wg2 ? wg2.h : null, area: document.querySelector(`.widget-card[data-widget-id="${wg.id}"]`)?.style.gridArea };
 });
@@ -215,7 +215,7 @@ await page.screenshot({ path: join(OUT, 'resize-after.png') });
 await page.reload({ waitUntil: 'load' });
 await sleep(2000);
 const afterReload = await page.evaluate(() => {
-  const saved = JSON.parse(localStorage.getItem('ios-desktop:widget-board') || '{}');
+  const saved = JSON.parse(localStorage.getItem('aosp-desktop:widget-board') || '{}');
   const wg = ((saved.widgets || []).find((w) => w.kind === 'weather')) || null;
   const card = wg && document.querySelector(`.widget-card[data-widget-id="${wg.id}"]`);
   return { saved: wg, cardRestored: !!card, area: card ? card.style.gridArea : '' };

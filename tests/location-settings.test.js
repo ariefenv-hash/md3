@@ -24,7 +24,7 @@ const src = (p) => readFileSync(resolve(ROOT, p), 'utf8');
 describe('v8.29 #22① LOCATION_PAGE_SCRIPT：真源与确定性数据基建（v11.50 #284 批 15 簇迁出后 seg 切源=settings-pages/location.js 单源真身全文件；宿主 pages 注册表面断言留 s=settings.js）', () => {
   // v11.50 #284 批 15：LOCATION 簇单源真身——seg 由「ST indexOf 切片」改读新文件全文件
   // （含文件 banner + 考证链 38 行逐字 + export const + 簇体 69 行，断言面全覆盖）
-  const seg = src('ios-desktop/js/apps/settings-pages/location.js');
+  const seg = src('aosp-desktop/js/apps/settings-pages/location.js');
   expect(seg).toContain('export const LOCATION_PAGE_SCRIPT = `');
 
   it('幂等守卫：window.__settingsLocationV829（v8.26 __aboutV826 同律，三页各内嵌一次不重复绑定）', () => {
@@ -56,7 +56,7 @@ describe('v8.29 #22① LOCATION_PAGE_SCRIPT：真源与确定性数据基建（v
 
   it('相对时间 formatRelativeTime LONG zh 语义映射：分钟/小时/天三段（v11.50 重锚：实现上移 settings-core.js，内联真身委托）', () => {
     expect(seg).toContain('function relTime(mins) { return window.__settingsCore.relTime(mins); }');
-    const core = src('ios-desktop/js/settings-core.js');
+    const core = src('aosp-desktop/js/settings-core.js');
     expect(core).toContain("return '刚刚';");
     expect(core).toContain("return mins + ' 分钟前';");
     expect(core).toContain("Math.floor(mins / 60) + ' 小时前'");
@@ -65,7 +65,7 @@ describe('v8.29 #22① LOCATION_PAGE_SCRIPT：真源与确定性数据基建（v
 
   it('摘要 plural other 形态插值：N 个应用（共 M 个应用）有权获取位置信息 + 关态「位置信息服务已关闭」（v11.50 重锚：参数化核 s+recentCount+totalApps，内联 wrapper 传 RECENT.length/TOTAL_APPS）', () => {
     expect(seg).toContain('window.__settingsCore.fmtAppPermSummary(s, RECENT.length, TOTAL_APPS)');
-    const core = src('ios-desktop/js/settings-core.js');
+    const core = src('aosp-desktop/js/settings-core.js');
     expect(core).toContain("return recentCount + ' 个应用（共 ' + totalApps + ' 个应用）有权获取位置信息'");
     expect(core).toContain("return '位置信息服务已关闭';");
   });
@@ -79,8 +79,8 @@ describe('v8.29 #22① LOCATION_PAGE_SCRIPT：真源与确定性数据基建（v
 describe('v8.29 #22② refresh 联动链（总开关联动五要素 + services 双开关）（v11.50 #284 批 15 簇迁出后 seg 切源=settings-pages/location.js 单源真身全文件；空态 banner 宿主 pages 注册表面断言留 s=settings.js）', () => {
   // v11.50 #284 批 15：簇迁出后切源=settings-pages/location.js 单源真身（批 8 E6 归源分流同律）；
   // 宿主 s 保留=describe② 内「空态 banner」it 切 settingsApp pages 注册表面（批 14 describe① 同款留宿主形态）
-  const s = src('ios-desktop/js/apps/settings.js');
-  const seg = src('ios-desktop/js/apps/settings-pages/location.js');
+  const s = src('aosp-desktop/js/apps/settings.js');
+  const seg = src('aosp-desktop/js/apps/settings-pages/location.js');
 
   it('总开关联动：locMainSwitch.checked + locAppPermSum 摘要 + locRecentGroup 整组隐藏（setVisible(enabled) 同构）', () => {
     expect(seg).toContain("document.getElementById('locMainSwitch')");
@@ -121,7 +121,7 @@ describe('v8.29 #22② refresh 联动链（总开关联动五要素 + services �
 });
 
 describe('v8.29 #22③ 页 24 content：location_settings.xml 1:1 形态', () => {
-  const s = src('ios-desktop/js/apps/settings.js');
+  const s = src('aosp-desktop/js/apps/settings.js');
   const i = s.indexOf('v8.29 #22⑦：位置信息三页');
   expect(i).toBeGreaterThan(-1);
   const seg = s.slice(i, s.indexOf('  ],\n};', i));
@@ -168,7 +168,7 @@ describe('v8.29 #22③ 页 24 content：location_settings.xml 1:1 形态', () =>
 });
 
 describe('v8.29 #22④ 页 25/26 content：see_all 全览与 services 1:1', () => {
-  const s = src('ios-desktop/js/apps/settings.js');
+  const s = src('aosp-desktop/js/apps/settings.js');
   const i = s.indexOf('v8.29 #22⑦：位置信息三页');
   const seg = s.slice(i, s.indexOf('  ],\n};', i));
 
@@ -187,7 +187,7 @@ describe('v8.29 #22④ 页 25/26 content：see_all 全览与 services 1:1', () =
 });
 
 describe('v8.29 #22⑤ two-pane 转正与注记', () => {
-  const tp = src('ios-desktop/js/apps/settings-two-pane.js');
+  const tp = src('aosp-desktop/js/apps/settings-two-pane.js');
 
   it('location 项 idx STUB→24（页 24 转正）', () => {
     expect(tp).toContain("{ key: 'location', icon: 'topLocation', plate: 'cyan', label: '位置信息', sub: '应用位置权限', idx: 24, kw: 'gps 定位 位置权限' }");
@@ -204,14 +204,14 @@ describe('v8.29 #22⑤ two-pane 转正与注记', () => {
 });
 
 describe('v8.29 #22⑥ 权威文案与字符纪律', () => {
-  const s = src('ios-desktop/js/apps/settings.js');
+  const s = src('aosp-desktop/js/apps/settings.js');
 
   it('zh-rCN 权威文案逐字：SwitchBar 标题 = location_settings_primary_switch_title「使用位置信息」', () => {
     expect(s).toContain('使用位置信息');
   });
 
   it('零 \\u 转义：location 段全部字面 CJK（Character Safety 源文件纪律）（v11.50 #284 批 15：簇迁出后切源=settings-pages/location.js 单源真身）', () => {
-    const seg = src('ios-desktop/js/apps/settings-pages/location.js');
+    const seg = src('aosp-desktop/js/apps/settings-pages/location.js');
     expect(seg).not.toMatch(/\\u[0-9a-fA-F]{4}/);
   });
 });
@@ -220,8 +220,8 @@ describe('v8.29 #22⑥ 权威文案与字符纪律', () => {
 // #284 批 15（v11.50）G2 单源桥接：settings.js import 消费零双轨（批 6/7/8/9/10/11/12/13/14 同款四锚）
 describe('#284 批 15（v11.50）G2 单源桥接：settings.js import 消费零双轨', () => {
   const R = (p) => readFileSync(resolve(ROOT, p), 'utf8');
-  const host = R('ios-desktop/js/apps/settings.js');
-  const single = R('ios-desktop/js/apps/settings-pages/location.js');
+  const host = R('aosp-desktop/js/apps/settings.js');
+  const single = R('aosp-desktop/js/apps/settings-pages/location.js');
 
   it('import 面正锚：settings.js 单一 import 消费声明（settings-pages/location.js）', () => {
     expect(host).toContain("import { LOCATION_PAGE_SCRIPT } from './settings-pages/location.js';");

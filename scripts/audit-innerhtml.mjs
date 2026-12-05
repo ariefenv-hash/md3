@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // ==================== audit-innerhtml.mjs — #274 一期：innerHTML 数据来源分级审计 ====================
 //
-// 扫描面：ios-desktop/js + ios-desktop/apps（除 vendor/）所有 `.innerHTML =` / `.innerHTML +=`
+// 扫描面：aosp-desktop/js + aosp-desktop/apps（除 vendor/）所有 `.innerHTML =` / `.innerHTML +=`
 // 赋值语句；语句级提取（括号/字符串/模板串深度平衡扫描），三档分类：
 //   A = 零插值静态（模板串无 ${} 且拼接全是字面量）→ 内部常量
 //   B = 有插值/动态 RHS 且语句内含 escape 助手（escapeHtml / __mdEscape / sanitizeHtml）
@@ -34,7 +34,7 @@ const KEYWORDS = new Set(['true', 'false', 'null', 'undefined', 'typeof', 'new',
   'window', 'document', 'Math', 'String', 'Number', 'Boolean', 'Array', 'Object', 'JSON',
   'Date', 'encodeURIComponent', 'decodeURIComponent', 'parseInt', 'parseFloat', 'String']);
 
-const SCAN_ROOTS = ['ios-desktop/js', 'ios-desktop/apps'];
+const SCAN_ROOTS = ['aosp-desktop/js', 'aosp-desktop/apps'];
 const OUT_PATH = 'docs/innerhtml-inventory.md';
 
 // ---------------- 语句级提取（括号/字符串/模板串平衡扫描） ----------------
@@ -185,7 +185,7 @@ export function scanRepo(rootDir = ROOT) {
         const { text } = extractStatement(src, m.index);
         const cls = classifyStatement(text);
         entries.push({
-          file: relative(join(rootDir, 'ios-desktop'), abs).split(sep).join('/'),
+          file: relative(join(rootDir, 'aosp-desktop'), abs).split(sep).join('/'),
           line, tier: cls.tier, source: cls.source, hits: cls.hits,
           snippet: text.replace(/\s+/g, ' ').slice(0, 96),
         });
@@ -216,7 +216,7 @@ export function renderReport(entries, version, escapeCallSites = 0) {
   L.push('# innerHTML 数据来源分级清单（#274 一期 · 生成件）');
   L.push('');
   L.push('> **生成器**：`scripts/audit-innerhtml.mjs`（默认 check 模式逐字节比对，`--write` 再生——生成件随树再生纪律）。');
-  L.push('> **扫描面**：`ios-desktop/js` + `ios-desktop/apps`（除 vendor/）`.innerHTML =` 与 `.innerHTML +=` 赋值语句；语句级提取（括号/字符串/模板串平衡）。');
+  L.push('> **扫描面**：`aosp-desktop/js` + `aosp-desktop/apps`（除 vendor/）`.innerHTML =` 与 `.innerHTML +=` 赋值语句；语句级提取（括号/字符串/模板串平衡）。');
   L.push('> **三档口径**：A 零插值静态（内部常量）· B 有插值/动态 RHS 且语句内含 escape 助手（`escapeHtml` / `__mdEscape` / `sanitizeHtml`）· C 有插值/动态 RHS 未见 escape（**待人工定性面，非确认漏洞**）。');
   L.push('> **数据来源**：标识符启发词表（用户输入/网络/文件系统/内部），token 精确匹配，仅作二期排查引导；`内部` = 词表零命中。');
   L.push(`> **快照**：package.json ${version} · 总数 ${total} = A ${cnt.A} + B ${cnt.B} + C ${cnt.C}（守恒由 tests/innerhtml-inventory.test.js 守护）。`);

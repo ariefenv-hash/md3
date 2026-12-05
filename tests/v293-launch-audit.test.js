@@ -6,7 +6,7 @@
 //      落地页（og:/twitter: 卡片 + 免安装一键进入主壳），与 index.html 职责互补非重复；
 //      代码层面零引用方（纯 URL 直达入口）——不删（分享链接死链）不并（职责不同）。
 //   ② 版本字样反漂移治本：launch.html 在仓库根、不在 roll-version.py 扫描集
-//      （tests+ios-desktop/**）→ 硬编码版本号必然漂移（实证：badge 落后 41 版
+//      （tests+aosp-desktop/**）→ 硬编码版本号必然漂移（实证：badge 落后 41 版
 //      无人发现）——badge 改 fetch('sw.js') 动态填充（settings.js fillSysVer 提取链
 //      同律；本文件在仓库根 → 源码态 serve 根 / dist 态 dist 根双态命中）；
 //      og:/description 爬虫态静态文案零版本语义（爬虫不执行 JS，不绑动态面）。

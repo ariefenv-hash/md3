@@ -86,7 +86,7 @@ if (display) {
   }
 
   // S3 settings.js —— 设置页「系统版本」提取链
-  const st = read(path.join('ios-desktop', 'js', 'apps', 'settings.js'));
+  const st = read(path.join('aosp-desktop', 'js', 'apps', 'settings.js'));
   if (st === null) {
     check('S3', false, 'settings.js 存在', '文件不可读');
   } else {

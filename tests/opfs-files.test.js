@@ -19,11 +19,11 @@ import { dirname, join } from 'node:path';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const src = (p) => readFileSync(join(ROOT, p), 'utf-8');
 
-const opfsJs = src('ios-desktop/js/opfs.js');
-const vfsJs = src('ios-desktop/js/vfs.js');
-const backupJs = src('ios-desktop/js/data-backup.js');
-const filesJs = src('ios-desktop/js/apps/files.js');
-const filesCss = src('ios-desktop/css/files-app.css');
+const opfsJs = src('aosp-desktop/js/opfs.js');
+const vfsJs = src('aosp-desktop/js/vfs.js');
+const backupJs = src('aosp-desktop/js/data-backup.js');
+const filesJs = src('aosp-desktop/js/apps/files.js');
+const filesCss = src('aosp-desktop/css/files-app.css');
 const swJs = src('sw.js');
 
 // ==================== A. opfs.js 源码锚定 ====================
@@ -242,7 +242,7 @@ describe('v7.69 · D 文件应用 UI 全面增强（源码锚定）', () => {
 
 const { kv } = vi.hoisted(() => ({ kv: new Map() }));
 
-vi.mock('../ios-desktop/js/storage.js', () => ({
+vi.mock('../aosp-desktop/js/storage.js', () => ({
   idbAvailable: () => true,
   idbSet: async (k, v) => { kv.set(String(k), v); return true; },
   idbGet: async (k) => (kv.has(String(k)) ? kv.get(String(k)) : null),
@@ -312,7 +312,7 @@ function installStorage(mock) {
 
 async function freshVfs() {
   vi.resetModules();
-  const mod = await import('../ios-desktop/js/vfs.js');
+  const mod = await import('../aosp-desktop/js/vfs.js');
   const api = mod.initVfs();
   await api.ready;
   return api;
@@ -445,7 +445,7 @@ describe('v7.69 · E OPFS 引擎运行时（mock 注入）', () => {
 describe('v7.69 · E opfs.js 单元（mock 注入）', () => {
   test('pathToKey/keyToPath 往返；opfsList 只收文件并解码回路径；opfsClear 清专用目录', async () => {
     vi.resetModules();
-    const opfs = await import('../ios-desktop/js/opfs.js');
+    const opfs = await import('../aosp-desktop/js/opfs.js');
     expect(opfs.pathToKey('/documents/a.txt')).toBe('%2Fdocuments%2Fa.txt');
     expect(opfs.keyToPath('%2Fdocuments%2Fa.txt')).toBe('/documents/a.txt');
     expect(opfs.OPFS_DIR_NAME).toBe('geek-vfs');
@@ -464,7 +464,7 @@ describe('v7.69 · E opfs.js 单元（mock 注入）', () => {
   test('引擎不可用：storage 未定义时 opfsDir → null，全部操作 fail-soft', async () => {
     installStorage(null);
     vi.resetModules();
-    const opfs = await import('../ios-desktop/js/opfs.js');
+    const opfs = await import('../aosp-desktop/js/opfs.js');
     expect(await opfs.opfsDir()).toBe(null);
     expect(await opfs.opfsWrite('/a', new Blob(['x']))).toBe(false);
     expect(await opfs.opfsRead('/a')).toBe(null);

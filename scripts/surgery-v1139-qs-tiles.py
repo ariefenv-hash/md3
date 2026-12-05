@@ -14,8 +14,8 @@
 import re
 import sys
 
-SRC = 'ios-desktop/js/quick-settings.js'
-DST = 'ios-desktop/js/qs-tiles.js'
+SRC = 'aosp-desktop/js/quick-settings.js'
+DST = 'aosp-desktop/js/qs-tiles.js'
 
 with open(SRC, 'r', encoding='utf-8') as f:
     lines = f.read().split('\n')

@@ -1,6 +1,6 @@
 // ==================== overscroll-guard.test.js — #218 跨浏览器 overscroll 冲突治理 ====================
 //
-// 用户指令（#218 蓝图 #30）：iOS rubber-band / Windows 触控板系统手势干扰
+// 用户指令（#218 蓝图 #30）：AOSP rubber-band / Windows 触控板系统手势干扰
 // AOSP EdgeEffect 拉伸动画 / 触控板横扫触发前进后退导航。
 //
 // 现状盘点（R119 窗实证，交付帖附账）：
@@ -17,16 +17,16 @@ import { describe, test, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
-import { installHistoryGuard } from '../ios-desktop/js/history-guard-core.js';
+import { installHistoryGuard } from '../aosp-desktop/js/history-guard-core.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const src = (p) => readFileSync(join(ROOT, p), 'utf-8');
 
 const MARK = '__md3NavGuard'; // 与 core 私有常量同字面（A 组锚验证一致）
 
-const coreJs = src('ios-desktop/js/history-guard-core.js');
-const mainJs = src('ios-desktop/js/main.js');
-const baseCss = src('ios-desktop/css/base.css');
+const coreJs = src('aosp-desktop/js/history-guard-core.js');
+const mainJs = src('aosp-desktop/js/main.js');
+const baseCss = src('aosp-desktop/css/base.css');
 
 // ==================== A. 源码锚 ====================
 describe('#218 · A 源码锚', () => {
@@ -53,7 +53,7 @@ describe('#218 · B 哨兵行为', () => {
   /** 极简 fake：hist 记录 pushState/replaceState 调用并可手动派发 popstate */
   function makeFake() {
     const win = {
-      location: { href: 'http://x/ios-desktop/index.html?nolock=1' },
+      location: { href: 'http://x/aosp-desktop/index.html?nolock=1' },
       listeners: {},
       addEventListener(type, fn) { (this.listeners[type] ||= []).push(fn); },
       removeEventListener(type, fn) {

@@ -4,7 +4,7 @@
 // + split 旋转中间帧几何不越视口）
 // K 组·全程零 pageerror
 // 纪律：外域 route.abort；armed 重试 ≤3×1.5s（R13 事实③）；evaluate 内一律 new Promise(setTimeout)
-//       （R13 事实①）；live 样式表读后立即物化（R12 事实①）；服务根=ios-desktop/（R9 教训④）
+//       （R13 事实①）；live 样式表读后立即物化（R12 事实①）；服务根=aosp-desktop/（R9 教训④）
 import { chromium } from 'playwright';
 
 const CHROME = '/home/z/.cache/ms-playwright/chromium-1200/chrome-linux64/chrome';

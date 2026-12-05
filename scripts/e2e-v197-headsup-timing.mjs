@@ -14,7 +14,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const PORT = 8958;
-const BASE = `http://127.0.0.1:${PORT}/ios-desktop/index.html?nolock=1`;
+const BASE = `http://127.0.0.1:${PORT}/aosp-desktop/index.html?nolock=1`;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const results = [];
@@ -35,7 +35,7 @@ try {
   await page.goto(BASE, { waitUntil: 'load', timeout: 30000 });
   await sleep(2000);
   // 动态 import 缓存（e2e-v64 先例：notifications.js 无 window 全局导出）
-  await page.evaluate(async () => { window.__notiMod = await import('/ios-desktop/js/notifications.js'); });
+  await page.evaluate(async () => { window.__notiMod = await import('/aosp-desktop/js/notifications.js'); });
   const send = (item) => page.evaluate((it) => window.__notiMod.addSystemNotification(it), item);
   const dbg = () => page.evaluate(() => {
     const d = window.__headsUpDebug;
@@ -136,7 +136,7 @@ try {
   await sleep(1500);
 
   // ---- Q5 锁屏图标上限（max_notif_icons_on_lockscreen=3） ----
-  await page.evaluate(async () => { window.__notiMod = await import('/ios-desktop/js/notifications.js'); });
+  await page.evaluate(async () => { window.__notiMod = await import('/aosp-desktop/js/notifications.js'); });
   for (let i = 1; i <= 5; i++) {
     await page.evaluate((n) => {
       window.__notiMod.addSystemNotification({ id: `q5-n${n}`, app: 'Q5应用', title: `锁屏 ${n}`, desc: '#197 lockscreen cap', time: '刚刚' });

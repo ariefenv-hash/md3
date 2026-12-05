@@ -24,7 +24,7 @@
 
 ## 一、本批施工 4 处（零新增 API，复用 #240 单一真源）
 
-统一用 `window.__mdEscape` —— 主壳 `ios-desktop/index.html:19` 经典脚本先于 main.js 引入 `apps/_shared/sanitize.js`，全局可用；不新建本地 charmap（#240 纪律）。
+统一用 `window.__mdEscape` —— 主壳 `aosp-desktop/index.html:19` 经典脚本先于 main.js 引入 `apps/_shared/sanitize.js`，全局可用；不新建本地 charmap（#240 纪律）。
 
 | 路径:行 | 原插值 | 补后 | 外部可达链路 |
 | --- | --- | --- | --- |

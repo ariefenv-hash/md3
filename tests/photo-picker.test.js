@@ -22,7 +22,7 @@ import {
   BUTTONS, RESULTS,
   PHOTO_PICKER, PHOTO_SELECTED_KEY, PhotoAccess, filterByAcl, grantButtonsFor,
   PERMISSION_GROUPS, groupRequests,
-} from '../ios-desktop/js/aosp/grant-permissions.js';
+} from '../aosp-desktop/js/aosp/grant-permissions.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const repoRoot = join(__dirname, '..');
@@ -165,7 +165,7 @@ describe('v9.36 · B. 纯逻辑层真跑', () => {
 });
 
 describe('v9.36 · C. permissions.js 消费端接线静态锚（循环导入环防复发）', () => {
-  const src = read('ios-desktop/js/permissions.js');
+  const src = read('aosp-desktop/js/permissions.js');
 
   it('C1 photos 组注册 + 五态判定链（granted_selected 免重复弹框）', () => {
     expect(src).toContain("photos:        { label: '照片和视频', icon: 'image'");
@@ -221,7 +221,7 @@ describe('v9.36 · C. permissions.js 消费端接线静态锚（循环导入环�
 });
 
 describe('v9.36 · D. photos 应用接线静态锚', () => {
-  const src = read('ios-desktop/apps/photos/index.html');
+  const src = read('aosp-desktop/apps/photos/index.html');
 
   it('D1 权限门前置（ensurePhotoAccess 于 loadFromVfs 首行）', () => {
     expect(src).toContain("await sys.requestPermission('photos')");
@@ -249,7 +249,7 @@ describe('v9.36 · D. photos 应用接线静态锚', () => {
   });
 
   it('D5 main.js SDK 注入（getPhotoAccess/notifyPhotoContributed 桥函数）', () => {
-    const main = read('ios-desktop/js/main.js');
+    const main = read('aosp-desktop/js/main.js');
     expect(main).toContain('getPhotoAccess: function()');
     expect(main).toContain("type: 'GET_PHOTO_ACCESS', requestId: rid");
     expect(main).toContain("d.type !== 'PHOTO_ACCESS'");
@@ -264,6 +264,6 @@ describe('v9.36 · E. 版本真源', () => {
   });
 
   it('E2 纯逻辑层版本锚 v9.36', () => {
-    expect(read('ios-desktop/js/aosp/grant-permissions.js')).toContain('v11.60');
+    expect(read('aosp-desktop/js/aosp/grant-permissions.js')).toContain('v11.60');
   });
 });

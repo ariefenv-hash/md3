@@ -27,7 +27,7 @@ const src = (p) => readFileSync(join(ROOT, p), 'utf-8');
 
 // ---------- A. 源码锚定 ----------
 describe('v7.82 · 两态 spring 体系源码锚定（quick-settings.js）', () => {
-  const js = src('ios-desktop/js/quick-settings.js');
+  const js = src('aosp-desktop/js/quick-settings.js');
 
   test('旧 morph 体系全部移除：playTileMorph / QS_MORPH_MS / _morphPending', () => {
     expect(js).not.toContain('playTileMorph');
@@ -46,7 +46,7 @@ describe('v7.82 · 两态 spring 体系源码锚定（quick-settings.js）', () 
 });
 
 describe('v7.82 · 两态 spring 体系源码锚定（pull-panels.css）', () => {
-  const css = src('ios-desktop/css/pull-panels.css');
+  const css = src('aosp-desktop/css/pull-panels.css');
 
   test('两态圆角令牌：OFF 32px（50dp 在 64px 高封顶=全胶囊）↔ ON 24px（源码绝对值）', () => {
     expect(css).toContain('--tile-r-off: 50px;');
@@ -81,7 +81,7 @@ describe('v7.82 · 两态 spring 体系源码锚定（pull-panels.css）', () =>
   test('按压反馈（v7.93 重锚）：Bounceable 容器联动（tile-bounce.js）+ 图标底座灰盘保留 —— scale(0.985) 退役', () => {
     expect(css).not.toContain('.qs-tile-pill:active {\n  transform: scale(0.985);\n}');
     expect(css).toContain('.qs-tile-pill:active .qs-tile-icon-wrap {\n  background: rgba(128, 128, 128, 0.28) !important;\n}');
-    expect(src('ios-desktop/js/tile-bounce.js')).toContain('BOUNCE_SIZE');
+    expect(src('aosp-desktop/js/tile-bounce.js')).toContain('BOUNCE_SIZE');
   });
 
   test('滑条源码几何（v7.90 回归 r1 竖柄版；v7.88 音量迁入对话框）：轨 40dp / 竖柄 52h×4w / 竖置音量 52×254 / 无按压加粗', () => {
@@ -98,7 +98,7 @@ describe('v7.82 · 两态 spring 体系源码锚定（pull-panels.css）', () =>
 // ---------- B. 场景运行时（真实引导） ----------
 // 求值顺序守卫（与 scenario-persistence 同策略）：apps-data ← apps/* → quick-settings 构成
 // 依赖环，state.js 必须先完成求值。
-import '../ios-desktop/js/state.js';
+import '../aosp-desktop/js/state.js';
 
 describe('v7.82 · 两态 spring 场景运行时（bootDesktop + 真实点击）', () => {
   let sleep;
@@ -113,9 +113,9 @@ describe('v7.82 · 两态 spring 场景运行时（bootDesktop + 真实点击）
       helpers.installCanvasStub();
       helpers.installFetchStub();
       document.body.dataset.__v764Booted = '1';
-      await import('../ios-desktop/js/main.js');
+      await import('../aosp-desktop/js/main.js');
     }
-    const pdg = await import('../ios-desktop/js/pull-down-gesture.js');
+    const pdg = await import('../aosp-desktop/js/pull-down-gesture.js');
     qsSquishFromExpansion = pdg.qsSquishFromExpansion;
   });
 

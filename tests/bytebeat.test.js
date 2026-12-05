@@ -6,8 +6,8 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const ROOT = join(__dirname, '..');
-const CORE_SRC = readFileSync(join(ROOT, 'ios-desktop/js/bytebeat-core.js'), 'utf8');
-const PAGE_SRC = readFileSync(join(ROOT, 'ios-desktop/apps/bytebeat/index.html'), 'utf8');
+const CORE_SRC = readFileSync(join(ROOT, 'aosp-desktop/js/bytebeat-core.js'), 'utf8');
+const PAGE_SRC = readFileSync(join(ROOT, 'aosp-desktop/apps/bytebeat/index.html'), 'utf8');
 
 // 沙箱提取（terminal-core/piano-core 同款：经典 IIFE → new Function 直驱）
 const ctx = { window: {} };
@@ -237,34 +237,34 @@ describe('v8.42 #30 页面源码锚定（apps/bytebeat/index.html）', () => {
 
 describe('v8.42 #30 注册链四件套 + 联动锚', () => {
   it('apps-data.js：import bytebeat + initialApps 在册（v8.50 code-editor 入列末位·40 应用）', () => {
-    const src = readFileSync(join(ROOT, 'ios-desktop/js/apps-data.js'), 'utf8');
+    const src = readFileSync(join(ROOT, 'aosp-desktop/js/apps-data.js'), 'utf8');
     expect(src).toContain("import bytebeat   from './apps/bytebeat.js'; // v8.42 #30");
     expect(src).toMatch(/reaction, word, terminal, piano, bytebeat, python, ping, codeEditor, midiPlayer, ocr, stt, radio, driving, gravity, drawcircle, typing, markdown, archive, pdf, chess, \/\/ v9\.13 #180[^\n]*\n\];/);
   });
 
   it('apps/bytebeat.js wrapper：id=bytebeat · name=ByteBeat · iframeAppContent', () => {
-    const src = readFileSync(join(ROOT, 'ios-desktop/js/apps/bytebeat.js'), 'utf8');
+    const src = readFileSync(join(ROOT, 'aosp-desktop/js/apps/bytebeat.js'), 'utf8');
     expect(src).toContain("id: 'bytebeat'");
     expect(src).toContain("name: 'ByteBeat'");
     expect(src).toContain("iframeAppContent('apps/bytebeat/index.html')");
   });
 
   it('app-icons.js 100×100 bytebeat 图标 + icons.js 24px glyph（outline+filled 双映射）', () => {
-    const big = readFileSync(join(ROOT, 'ios-desktop/js/app-icons.js'), 'utf8');
+    const big = readFileSync(join(ROOT, 'aosp-desktop/js/app-icons.js'), 'utf8');
     expect(big).toMatch(/bytebeat: `<svg viewBox="0 0 100 100"/);
     expect(big).toContain('方波柱状波形');
-    const glyph = readFileSync(join(ROOT, 'ios-desktop/js/icons.js'), 'utf8');
+    const glyph = readFileSync(join(ROOT, 'aosp-desktop/js/icons.js'), 'utf8');
     expect(glyph).toMatch(/bytebeat: `<svg viewBox="0 0 24 24"/);
   });
 
   it('storage-stats.js：bytebeat_state_v1 + bytebeat_favs_v1 归属登记', () => {
-    const src = readFileSync(join(ROOT, 'ios-desktop/js/storage-stats.js'), 'utf8');
+    const src = readFileSync(join(ROOT, 'aosp-desktop/js/storage-stats.js'), 'utf8');
     expect(src).toContain("['bytebeat_state_v1', 'bytebeat']");
     expect(src).toContain("['bytebeat_favs_v1', 'bytebeat']");
   });
 
   it('terminal-core.js：APPS 表入列 bytebeat（41 应用）+ resolveTarget 别名 + beat desc 转正', () => {
-    const src = readFileSync(join(ROOT, 'ios-desktop/js/terminal-core.js'), 'utf8');
+    const src = readFileSync(join(ROOT, 'aosp-desktop/js/terminal-core.js'), 'utf8');
     expect(src).toContain("['bytebeat', 'ByteBeat', 'bytebeat', 'beat', '音乐编程', '音乐']");
     expect(src).toContain('ByteBeat 公式播放（#30 联动·打开即奏）');
     const c2 = { window: {} };
@@ -277,7 +277,7 @@ describe('v8.42 #30 注册链四件套 + 联动锚', () => {
   });
 
   it('terminal/index.html：beat 命令真实现（usage 引导 + openApp 深链 + 事件载荷）', () => {
-    const src = readFileSync(join(ROOT, 'ios-desktop/apps/terminal/index.html'), 'utf8');
+    const src = readFileSync(join(ROOT, 'aosp-desktop/apps/terminal/index.html'), 'utf8');
     expect(src).toContain("window.__system.openApp('bytebeat'");
     expect(src).toContain("event: 'bytebeat/play'");
     expect(src).toContain('payload: { formula: formula }');

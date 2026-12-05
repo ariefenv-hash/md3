@@ -1,5 +1,5 @@
 // #283 处置②批次4a：C 档跨应用共享双键收编的迁移回归锚（常青命名，#291 §1；批 1/2/3 同款范式 + 双端同批）
-// 守护：写端常量值为 ios-desktop: 新键 + 迁移 IIFE 在位 / 读端主读新键+旧键回落（不清除）/
+// 守护：写端常量值为 aosp-desktop: 新键 + 迁移 IIFE 在位 / 读端主读新键+旧键回落（不清除）/
 //       旧键仅存回落引用 / LS 规则新名在录。
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
@@ -10,8 +10,8 @@ const read = (f) => readFileSync(join(ROOT, f), 'utf8');
 
 const CASES = [
   // [写端文件, 常量, 旧键, 新键, 读端文件]
-  ['ios-desktop/apps/calendar/index.html', 'EV_DB_KEY', 'calevents_v1', 'ios-desktop:calevents-v1', 'ios-desktop/apps/clock-app/app.mjs'],
-  ['ios-desktop/apps/calendar/index.html', 'DB_KEY', 'calnotes_v2', 'ios-desktop:calnotes-v2', 'ios-desktop/js/cal-sync.js'],
+  ['aosp-desktop/apps/calendar/index.html', 'EV_DB_KEY', 'calevents_v1', 'aosp-desktop:calevents-v1', 'aosp-desktop/apps/clock-app/app.mjs'],
+  ['aosp-desktop/apps/calendar/index.html', 'DB_KEY', 'calnotes_v2', 'aosp-desktop:calnotes-v2', 'aosp-desktop/js/cal-sync.js'],
 ];
 
 describe('#283 批次4a 共享双键收编（C 档双端同批）', () => {
@@ -31,16 +31,16 @@ describe('#283 批次4a 共享双键收编（C 档双端同批）', () => {
   }
 
   it('cal-sync 读端回落分支在 readCalendarNotes 内（新键缺失/解析空 → 旧裸键回落）', () => {
-    const s = read('ios-desktop/js/cal-sync.js');
+    const s = read('aosp-desktop/js/cal-sync.js');
     expect(s).toContain("raw = JSON.parse(store.getItem('calnotes_v2') || 'null')");
   });
 
 
 
-  it('生成器分档：139 = ios-desktop 94 / settings 6 / android17 1 / bare 38（v11.60 #330 clock-axes-v1 收编后快照演进；史：bare 不降系设计使然：双旧键字面仅存回落引用）', () => {
+  it('生成器分档：139 = aosp-desktop 94 / settings 6 / android17 1 / bare 38（v11.60 #330 clock-axes-v1 收编后快照演进；史：bare 不降系设计使然：双旧键字面仅存回落引用）', () => {
     const j = JSON.parse(read('docs/audits/storage-keys-registry.json'));
-    expect(j.totals).toMatchObject({ all: 139, 'ios-desktop': 94, settings: 6, android17: 1, bare: 38 });
-    const names = j.groups['ios-desktop'].map((x) => x.name);
+    expect(j.totals).toMatchObject({ all: 139, 'aosp-desktop': 94, settings: 6, android17: 1, bare: 38 });
+    const names = j.groups['aosp-desktop'].map((x) => x.name);
     for (const [, , , NEW] of CASES) expect(names).toContain(NEW);
   });
 
@@ -52,9 +52,9 @@ describe('#283 批次4a 共享双键收编（C 档双端同批）', () => {
   });
 
   it('LS 规则新名在录且 ownerOf 命中 calendar（专规则在通用规则前）', () => {
-    const s = read('ios-desktop/js/storage-stats.js');
-    const iGeneric = s.indexOf("['ios-desktop:', '__system']");
-    const iRule = s.indexOf("['ios-desktop:calevents-v1', 'calendar']");
+    const s = read('aosp-desktop/js/storage-stats.js');
+    const iGeneric = s.indexOf("['aosp-desktop:', '__system']");
+    const iRule = s.indexOf("['aosp-desktop:calevents-v1', 'calendar']");
     expect(iRule).toBeGreaterThan(-1);
     expect(iRule).toBeLessThan(iGeneric);
   });
@@ -88,25 +88,25 @@ function readDual(ls, NEW, OLD) {
 describe('#283 批次4a 迁移语义（写端搬移 + 读端回落）', () => {
   it('写端 IIFE：旧日程搬移新键并清旧键', () => {
     const ls = makeLs({ calevents_v1: '{"2026-01-01":[{"time":"09:00","title":"晨会"}]}' });
-    migrateWrite(ls, 'ios-desktop:calevents-v1', 'calevents_v1');
-    expect(ls.getItem('ios-desktop:calevents-v1')).toContain('晨会');
+    migrateWrite(ls, 'aosp-desktop:calevents-v1', 'calevents_v1');
+    expect(ls.getItem('aosp-desktop:calevents-v1')).toContain('晨会');
     expect(ls.getItem('calevents_v1')).toBeNull();
   });
 
   it('读端回落：未迁移会话（仅旧键）读端仍可见且旧键保留', () => {
     const ls = makeLs({ calevents_v1: '{"2026-01-01":[{"time":"09:00","title":"晨会"}]}' });
-    expect(readDual(ls, 'ios-desktop:calevents-v1', 'calevents_v1')).toContain('晨会');
+    expect(readDual(ls, 'aosp-desktop:calevents-v1', 'calevents_v1')).toContain('晨会');
     expect(ls.getItem('calevents_v1')).not.toBeNull();
   });
 
   it('新键优先：两键并存读端以新键为准', () => {
-    const ls = makeLs({ 'ios-desktop:calevents-v1': '{"new":1}', calevents_v1: '{"old":1}' });
-    expect(readDual(ls, 'ios-desktop:calevents-v1', 'calevents_v1')).toBe('{"new":1}');
+    const ls = makeLs({ 'aosp-desktop:calevents-v1': '{"new":1}', calevents_v1: '{"old":1}' });
+    expect(readDual(ls, 'aosp-desktop:calevents-v1', 'calevents_v1')).toBe('{"new":1}');
   });
 
   it('异常静默：Storage 抛错不炸', () => {
     const boom = { getItem() { throw new Error('SecurityError'); }, setItem() {}, removeItem() {} };
-    expect(() => migrateWrite(boom, 'ios-desktop:x', 'x')).not.toThrow();
-    expect(() => readDual(boom, 'ios-desktop:x', 'x')).not.toThrow();
+    expect(() => migrateWrite(boom, 'aosp-desktop:x', 'x')).not.toThrow();
+    expect(() => readDual(boom, 'aosp-desktop:x', 'x')).not.toThrow();
   });
 });

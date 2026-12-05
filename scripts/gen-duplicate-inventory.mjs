@@ -3,7 +3,7 @@
 //
 // 职责（#269 处置①「CI 加同 md5 多副本检测（超出 N 份同名同内容文件即警告清单化）」+③「若已有更多此类副本一并清单化」
 // 的可执行化——与 gen-vendor-audit.mjs / gen-pm-inventory.mjs 先例同律：零依赖 / 无时间戳 / 逐字节可重现 / --check 闸）：
-//   ① 枚举 ios-desktop/{apps,js,css} 三根全文件（.js/.mjs/.css/.html；_shared/vendor 与 dist/node_modules 排除
+//   ① 枚举 aosp-desktop/{apps,js,css} 三根全文件（.js/.mjs/.css/.html；_shared/vendor 与 dist/node_modules 排除
 //      ——第三方与构建产物不属单文件自包含范式管辖面）；
 //   ② sha256 内容分组，≥2 副本成组（minBytes 200 噪声下限：占位壳/空文件不计）；
 //   ③ 生成 docs/audits/duplicate-inventory.json（--write）；默认 check 模式重生成并逐字节比对，
@@ -17,7 +17,7 @@ import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const SCAN_ROOTS = ['ios-desktop/apps', 'ios-desktop/js', 'ios-desktop/css'];
+const SCAN_ROOTS = ['aosp-desktop/apps', 'aosp-desktop/js', 'aosp-desktop/css'];
 const EXT = new Set(['.js', '.mjs', '.css', '.html']);
 const MIN_BYTES = 200;
 const SKIP_DIRS = new Set(['node_modules', 'dist']);

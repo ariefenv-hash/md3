@@ -17,7 +17,7 @@ import { describe, test, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
-import { FontVariationUtils, TAG_WGHT, TAG_WDTH, TAG_OPSZ, TAG_ROND } from '../ios-desktop/js/aosp/font-variation-utils.js';
+import { FontVariationUtils, TAG_WGHT, TAG_WDTH, TAG_OPSZ, TAG_ROND } from '../aosp-desktop/js/aosp/font-variation-utils.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(__dirname, '..');
@@ -107,7 +107,7 @@ describe('v9.26 · D. 生成串真跑（kt L39-52 逐字）', () => {
 
 describe('v9.26 · E. 消费端接线（lock-screen.js + lock-screen.css）', () => {
   test('E1 lock-screen.js 四轴管线消费在册', () => {
-    const t = src('ios-desktop/js/lock-screen.js');
+    const t = src('aosp-desktop/js/lock-screen.js');
     expect(t).toContain("import { FontVariationUtils } from './aosp/font-variation-utils.js'");
     // v9.27 #186 二期：单实例 → 每视图独立实例（WeakMap 按元素缓存，AOSP TextAnimator
     // 同构；单实例消费双容器时第二容器因「同值重入零变化」拿不到注入——R50 实测复现）
@@ -119,12 +119,12 @@ describe('v9.26 · E. 消费端接线（lock-screen.js + lock-screen.css）', ()
     expect(t).toContain('applyClockVariation()');
   });
   test('E2 lock-screen.css 时钟字体栈与轴兜底值在册', () => {
-    const t = src('ios-desktop/css/lock-screen.css');
+    const t = src('aosp-desktop/css/lock-screen.css');
     expect(t).toContain("font-family: 'RobotoFlex', 'Noto Serif SC'");
     expect(t).toContain("font-variation-settings: 'wght' 300, 'wdth' 100, 'opsz' 96;");
   });
   test('E3 aosp 层头注含快照路径与 ROND 方案 A 留痕', () => {
-    const t = src('ios-desktop/js/aosp/font-variation-utils.js');
+    const t = src('aosp-desktop/js/aosp/font-variation-utils.js');
     expect(t).toContain('docs/reference/frameworks-base/systemui/animation/FontVariationUtils.kt');
     expect(t).toContain('方案 A');
   });

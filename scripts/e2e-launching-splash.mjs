@@ -104,7 +104,7 @@ try {
   page.on('pageerror', (e) => errs.push(String(e.message).slice(0, 160)));
   await page.goto(`${BASE}/index.html?nolock=1`, { waitUntil: 'commit' });
   await sleep(4200);
-  const frame = page.frames().find((f) => f.url().includes('ios-desktop/index.html'));
+  const frame = page.frames().find((f) => f.url().includes('aosp-desktop/index.html'));
   if (!frame) hard('#225: 桌面 iframe 未找到');
   else {
     const opened = await frame.evaluate(() => {
@@ -142,7 +142,7 @@ try {
   const page = await ctx.newPage();
   const errs = [];
   page.on('pageerror', (e) => errs.push(String(e.message).slice(0, 160)));
-  await page.goto(`${BASE}/ios-desktop/apps/weather/index.html`, { waitUntil: 'domcontentloaded' }).catch(() => {});
+  await page.goto(`${BASE}/aosp-desktop/apps/weather/index.html`, { waitUntil: 'domcontentloaded' }).catch(() => {});
   await sleep(1600);
   const info = await page.evaluate(() => ({
     coreReady: !!window.__clockCore,

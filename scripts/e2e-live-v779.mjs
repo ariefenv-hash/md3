@@ -6,8 +6,8 @@
 import { chromium } from 'playwright';
 import { mkdirSync } from 'node:fs';
 
-const LIVE = process.env.MD3_BASE || 'https://ariefenv-hash.github.io/md3/ios-desktop/index.html?nolock=1';
-const PREFIX = new URL(LIVE.replace('?nolock=1', '')).pathname.replace('/ios-desktop/index.html', '');
+const LIVE = process.env.MD3_BASE || 'https://ariefenv-hash.github.io/md3/aosp-desktop/index.html?nolock=1';
+const PREFIX = new URL(LIVE.replace('?nolock=1', '')).pathname.replace('/aosp-desktop/index.html', '');
 const OUT = '/home/z/my-project/e2e-live-v779';
 mkdirSync(OUT, { recursive: true });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));

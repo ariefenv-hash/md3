@@ -14,7 +14,7 @@ import { fileURLToPath } from 'node:url';
 import { runQualityAudit, checkB, checkC, checkD, checkE, checkI } from '../scripts/audit-app-quality.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const PAGE = () => readFileSync(join(ROOT, 'ios-desktop/apps/word/index.html'), 'utf-8');
+const PAGE = () => readFileSync(join(ROOT, 'aosp-desktop/apps/word/index.html'), 'utf-8');
 
 describe('#261 批 1 word：B 760 真布局分栏', () => {
   it('A1 checkB 语义实跑通过（@media ≥1 且 760 块内实质布局差异）', () => {
@@ -107,7 +107,7 @@ describe('#261 批 1 word：I 令牌接入不被整改破坏 + 端到端达标',
 });
 
 describe('#261 批 2 chess：B D I 三面闭合', () => {
-  const CHESS = () => readFileSync(join(ROOT, 'ios-desktop/apps/chess/index.html'), 'utf-8');
+  const CHESS = () => readFileSync(join(ROOT, 'aosp-desktop/apps/chess/index.html'), 'utf-8');
 
   it('E1 checkB/checkD/checkI 语义实跑全过（760 第二断点 + pressRipple + 状态层破零）', () => {
     const page = CHESS();
@@ -155,7 +155,7 @@ describe('#261 批 2 chess：B D I 三面闭合', () => {
 });
 
 describe('#261 批 3 driving：C D E 三面闭合', () => {
-  const DV = () => readFileSync(join(ROOT, 'ios-desktop/apps/driving/index.html'), 'utf-8');
+  const DV = () => readFileSync(join(ROOT, 'aosp-desktop/apps/driving/index.html'), 'utf-8');
 
   it('F1 checkC/checkD/checkE 语义实跑全过（SDK 双通道 + pressRipple + aria ≥3）', () => {
     const page = DV();
@@ -201,8 +201,8 @@ describe('#261 批 3 driving：C D E 三面闭合', () => {
 });
 
 describe('#261 批 4 piano/reaction：五面全补收官（新增组 100% 关单）', () => {
-  const PN = () => readFileSync(join(ROOT, 'ios-desktop/apps/piano/index.html'), 'utf-8');
-  const RX = () => readFileSync(join(ROOT, 'ios-desktop/apps/reaction/index.html'), 'utf-8');
+  const PN = () => readFileSync(join(ROOT, 'aosp-desktop/apps/piano/index.html'), 'utf-8');
+  const RX = () => readFileSync(join(ROOT, 'aosp-desktop/apps/reaction/index.html'), 'utf-8');
 
   it('G1 piano 五 check 语义实跑全过（B 真分栏 + C SDK + D 形态锚 + E aria ≥3 + I 状态层）', () => {
     const page = PN();

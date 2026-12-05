@@ -11,7 +11,7 @@
 
 import { describe, it, expect, vi } from 'vitest';
 
-const KEY = 'ios-desktop:notifications';
+const KEY = 'aosp-desktop:notifications';
 
 function seedList(n) {
   const apps = ['msg', 'cal_app', 'settings', 'phone', 'notes', 'game2048'];
@@ -37,8 +37,8 @@ async function freshStatusBar(seed) {
   // 预存循环，若 apps-data 先于 state 求值（如经 status-bar→notifications→apps-data
   // 路径），state.js 顶层 _initialApps.slice 会撞上未完成命名空间。state 先行 =
   // 与 main.js 生产求值序一致，循环安全。
-  await import('../ios-desktop/js/state.js');
-  return import('../ios-desktop/js/status-bar.js');
+  await import('../aosp-desktop/js/state.js');
+  return import('../aosp-desktop/js/status-bar.js');
 }
 
 function parseArea(html) {

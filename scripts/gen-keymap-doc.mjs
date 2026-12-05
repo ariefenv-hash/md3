@@ -2,7 +2,7 @@
 // gen-keymap-doc.mjs — #305 全局键位契约真源生成器（keymap.md 生成 + 对账闸落地）
 //
 // 职责（#305 处置建议 ①③ 的生成面；建议② README 挂链由交付提交落地并由 v305 锚守护）：
-//   ① 组合键契约：解析 ios-desktop/js 全树 createKeyDispatcher 接线点（chord id / keys / holdMs
+//   ① 组合键契约：解析 aosp-desktop/js 全树 createKeyDispatcher 接线点（chord id / keys / holdMs
 //      / onTrigger 体字面去向）——系统组合键真源 = aosp/key-dispatcher.js + 两处接线（volume-dialog
 //      无障碍双键与截图 sysrq、quick-settings 电源长按）；
 //   ② 键绑定注册表：扫描全树 addEventListener('keydown', …) 注册点，按块扫描提取消费键面
@@ -32,7 +32,7 @@ import { readFileSync, writeFileSync, readdirSync, statSync, existsSync, mkdirSy
 import { join, relative } from 'node:path';
 
 const ROOT = join(new URL('..', import.meta.url).pathname);
-const SRC = join(ROOT, 'ios-desktop');
+const SRC = join(ROOT, 'aosp-desktop');
 const JS_DIR = join(SRC, 'js');
 const DOCS = join(ROOT, 'docs');
 const MODE_CHECK = process.argv.includes('--check');
@@ -41,7 +41,7 @@ const TASKBAR_OVERRIDE = process.env.MD3_KEYMAP_PATH || null;
 
 const fail = (msg) => { console.error(`[keymap] ERROR: ${msg}`); process.exit(1); };
 
-// ---------- 源文件集（ios-desktop/js 全树 .js，排除 .mjs 生成变体） ----------
+// ---------- 源文件集（aosp-desktop/js 全树 .js，排除 .mjs 生成变体） ----------
 function walkJs(dir) {
   const out = [];
   for (const e of readdirSync(dir, { withFileTypes: true })) {
@@ -52,12 +52,12 @@ function walkJs(dir) {
   return out;
 }
 function readSrc(relPath) {
-  // relPath 形如 'js/taskbar.js'（相对 ios-desktop）
+  // relPath 形如 'js/taskbar.js'（相对 aosp-desktop）
   if (TASKBAR_OVERRIDE && relPath === 'js/taskbar.js') return readFileSync(TASKBAR_OVERRIDE, 'utf8');
   return readFileSync(join(SRC, relPath), 'utf8');
 }
 const allFiles = walkJs(JS_DIR).map((p) => 'js/' + relative(JS_DIR, p).split(join.sep).join('/')).sort();
-if (allFiles.length === 0) fail('扫描集为空：ios-desktop/js 下零 .js 文件');
+if (allFiles.length === 0) fail('扫描集为空：aosp-desktop/js 下零 .js 文件');
 
 // ---------- ① createKeyDispatcher 接线点解析 ----------
 function parseDispatcherWiring() {
@@ -280,7 +280,7 @@ function render(md, inv) {
   L.push('# 全局键位契约（keymap.md · #305）');
   L.push('');
   L.push('> **生成件单真源，禁手改**（check:docs-index / check:apps-doc 同律）：由 `scripts/gen-keymap-doc.mjs` 从');
-  L.push('> ios-desktop/js 全树键处理源码扫描生成，无时间戳逐字节可重现；再生成 `node scripts/gen-keymap-doc.mjs`，');
+  L.push('> aosp-desktop/js 全树键处理源码扫描生成，无时间戳逐字节可重现；再生成 `node scripts/gen-keymap-doc.mjs`，');
   L.push('> 对账闸 `npm run check:keymap`（--check 逐字节）。绑定注册点即契约：源码增删键面 → 本件随树再生。');
   L.push('');
   L.push('## ① 组合键契约（createKeyDispatcher 接线点）');
@@ -296,7 +296,7 @@ function render(md, inv) {
   L.push('');
   L.push('## ② 键绑定注册表（keydown 注册点 × 消费键面）');
   L.push('');
-  L.push(`扫描集：ios-desktop/js 全树 ${inv.boundary.scannedFiles} 个 .js（含 aosp/ 与 apps/）。target 三类：document / window / element（组件内焦点层）。键面 = 注册块内 \`*.key === 'X'\` 字面比较（lower-case 比较已归一登记）。`);
+  L.push(`扫描集：aosp-desktop/js 全树 ${inv.boundary.scannedFiles} 个 .js（含 aosp/ 与 apps/）。target 三类：document / window / element（组件内焦点层）。键面 = 注册块内 \`*.key === 'X'\` 字面比较（lower-case 比较已归一登记）。`);
   L.push('');
   L.push('| 注册点 | target | capture | 消费键面 | 注册行前注释尾注（verbatim） |');
   L.push('|---|---|---|---|---|');
@@ -335,7 +335,7 @@ function render(md, inv) {
   L.push('');
   L.push('## ⑥ 边界声明');
   L.push('');
-  L.push(`- 系统契约 v1 面 = ios-desktop/js 全树 keydown 注册点（${inv.bindings.length} 处，target=document/window/element）；`);
+  L.push(`- 系统契约 v1 面 = aosp-desktop/js 全树 keydown 注册点（${inv.bindings.length} 处，target=document/window/element）；`);
   L.push(`- js/apps/ 应用层 ${inv.boundary.appLayerFiles} 个 .js 文件的 element 级焦点键（Enter 提交等）随窗口文档自治，不入系统契约 v1（应用清单口径见 docs/APPS.md，#285 车道）；`);
   L.push(`- iframe 应用 ${inv.boundary.iframeDirs} 家（#267 countIframeApps 口径）内部键面随各自 index.html 文档自治；`);
   L.push('- 锁屏解锁沿唯一性见 ④ D 键裁决（lock-screen.js 零 keydown 注册为本件扫描实证，回归即随树再生暴露）。');

@@ -9,8 +9,8 @@ import { readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { onFrame, tweenValue, tokens, cssEase, dur, after, springEta } from '../ios-desktop/js/motion.js';
-import { makeSpringParams } from '../ios-desktop/js/spring.js';
+import { onFrame, tweenValue, tokens, cssEase, dur, after, springEta } from '../aosp-desktop/js/motion.js';
+import { makeSpringParams } from '../aosp-desktop/js/spring.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => readFileSync(join(root, p), 'utf-8');
@@ -114,7 +114,7 @@ describe('motion.js — 统一动效编排器 API', () => {
 // ---------- B. 接缝速度契约 ----------
 
 describe('app-window.js — closeApp 速度契约重建', () => {
-  const src = read('ios-desktop/js/app-window.js');
+  const src = read('aosp-desktop/js/app-window.js');
 
   it('废除 ×0.08 / ×0.06 两级衰减（3000px/s 甩动不再被湮灭到 0.29px/s）', () => {
     expect(src).not.toContain('clamp(vx * 0.08');
@@ -130,7 +130,7 @@ describe('app-window.js — closeApp 速度契约重建', () => {
 });
 
 describe('app-window.js — flyAppToCard RK4 弹簧飞行', () => {
-  const src = read('ios-desktop/js/app-window.js');
+  const src = read('aosp-desktop/js/app-window.js');
 
   it('cubicBezierEase 求解器已整体退役（飞行不再走固定时长贝塞尔）', () => {
     expect(src).not.toContain('cubicBezierEase');
@@ -166,7 +166,7 @@ describe('app-window.js — flyAppToCard RK4 弹簧飞行', () => {
 });
 
 describe('gestures.js — 手势→弹簧速度交接', () => {
-  const src = read('ios-desktop/js/gestures.js');
+  const src = read('aosp-desktop/js/gestures.js');
 
   it('回桌甩动直接传屏幕物理速度（不再 ×0.0012 归一化误用）', () => {
     expect(src).toContain('closeApp(vx, vy, scaleVel);');
@@ -182,7 +182,7 @@ describe('gestures.js — 手势→弹簧速度交接', () => {
 // ---------- C. 双物理世界合流 ----------
 
 describe('recent-apps.js — deck 吸附弹簧化与编排物理化', () => {
-  const src = read('ios-desktop/js/recent-apps.js');
+  const src = read('aosp-desktop/js/recent-apps.js');
 
   it('quartic 定时补间退役，吸附改走 tweenValue 弹簧', () => {
     expect(src).not.toContain('1 - Math.pow(1 - progress, 4)');
@@ -219,7 +219,7 @@ describe('recent-apps.js — deck 吸附弹簧化与编排物理化', () => {
 });
 
 describe('folder.js — 面板弹簧化', () => {
-  const src = read('ios-desktop/js/folder.js');
+  const src = read('aosp-desktop/js/folder.js');
 
   it('开/关/收缩三路径均走 tweenPanel（同一族弹簧参数）', () => {
     expect(src.match(/tweenPanel\(\{/g) || []).toHaveLength(3);
@@ -239,7 +239,7 @@ describe('folder.js — 面板弹簧化', () => {
 });
 
 describe('pull-down-gesture.js — 曲线令牌统一', () => {
-  const src = read('ios-desktop/js/pull-down-gesture.js');
+  const src = read('aosp-desktop/js/pull-down-gesture.js');
 
   it('0.18,0.9 / 0.4,0 家族退役，全部走 gentle/emphasized 令牌', () => {
     expect(src).not.toContain('cubic-bezier(0.18, 0.9, 0.2, 1.02)');

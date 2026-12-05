@@ -19,7 +19,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 // 副作用导入：IIFE 挂载 window.__md3ErrorHub（happy-dom 环境 window 在场）
-import '../ios-desktop/js/error-hub.js';
+import '../aosp-desktop/js/error-hub.js';
 
 const ROOT = resolve(__dirname, '..');
 const src = (p) => readFileSync(resolve(ROOT, p), 'utf8');
@@ -44,7 +44,7 @@ describe('v11.50 #281 纯逻辑核：app 推断 / 版本提取 / 归一化', () 
   it('appFromSrc：apps/<id>/index.html → <id>；非 apps 路径 → null', () => {
     const { appFromSrc } = IT();
     expect(appFromSrc('apps/chess/index.html')).toBe('chess');
-    expect(appFromSrc('/md3/ios-desktop/apps/music-player/index.html')).toBe('music-player');
+    expect(appFromSrc('/md3/aosp-desktop/apps/music-player/index.html')).toBe('music-player');
     expect(appFromSrc('js/main.js')).toBe(null);
     expect(appFromSrc('')).toBe(null);
     expect(appFromSrc(null)).toBe(null);
@@ -218,7 +218,7 @@ describe('v11.50 #281 环形缓冲与指纹去重', () => {
 
 describe('v11.50 #281 接线真源锚（文本形态）', () => {
   it('index.html：error-hub.js 先于 main.js 引入（head 最早捕获序）+ #281 注记', () => {
-    const s = src('ios-desktop/index.html');
+    const s = src('aosp-desktop/index.html');
     const iHub = s.indexOf('js/error-hub.js');
     const iMain = s.indexOf('js/main.js');
     expect(iHub).toBeGreaterThan(-1);
@@ -227,7 +227,7 @@ describe('v11.50 #281 接线真源锚（文本形态）', () => {
   });
 
   it('error-hub.js：环形 200 / 零覆盖（不赋值 onerror）/ 零上报通道', () => {
-    const s = src('ios-desktop/js/error-hub.js');
+    const s = src('aosp-desktop/js/error-hub.js');
     expect(s).toContain('MAX_ENTRIES = 200');
     expect(s).not.toMatch(/window\.onerror\s*=/); // 只多播不覆盖
     expect(s).not.toContain('XMLHttpRequest');
@@ -236,7 +236,7 @@ describe('v11.50 #281 接线真源锚（文本形态）', () => {
   });
 
   it('main.js 注入段：APP_ERROR 转发 + 幂等守卫 + 500 截断（切片锚）', () => {
-    const s = src('ios-desktop/js/main.js');
+    const s = src('aosp-desktop/js/main.js');
     const seg = s.slice(s.indexOf("#281 错误转发"), s.indexOf('#281 错误转发') + 2400);
     expect(seg).toContain("type: 'APP_ERROR'");
     expect(seg).toContain('__md3ErrForwardHooked');
@@ -247,8 +247,8 @@ describe('v11.50 #281 接线真源锚（文本形态）', () => {
   });
 
   it('转发/接收两端 kind 枚举一致（error/resource/promise 全链路同契约）', () => {
-    const hubS = src('ios-desktop/js/error-hub.js');
-    const mainS = src('ios-desktop/js/main.js');
+    const hubS = src('aosp-desktop/js/error-hub.js');
+    const mainS = src('aosp-desktop/js/main.js');
     for (const kind of ["'resource'", "'error'", "'promise'"]) {
       expect(mainS).toContain("__fwdErr(" + kind);
       expect(hubS).toContain(kind === "'error'" ? "kind: kind || 'error'" : 'normalize(' + kind);
@@ -263,10 +263,10 @@ describe('v11.50 #281 接线真源锚（文本形态）', () => {
     expect(cfg).toContain('type=["\']module["\']');
   });
 
-  it('版本 fetch 路径锚：../sw.js 双态解析（sw.js 真源在仓库根/dist 根，非 ios-desktop/ 子目录）', () => {
-    const s = src('ios-desktop/js/error-hub.js');
-    // e2e:dist 43/44 FAIL 实证根因：fetch('sw.js') 从根壳 /ios-desktop/ 文档解析
-    // → /ios-desktop/sw.js 404（#260 同源资源错误防线抓获）——../sw.js 双态命中
+  it('版本 fetch 路径锚：../sw.js 双态解析（sw.js 真源在仓库根/dist 根，非 aosp-desktop/ 子目录）', () => {
+    const s = src('aosp-desktop/js/error-hub.js');
+    // e2e:dist 43/44 FAIL 实证根因：fetch('sw.js') 从根壳 /aosp-desktop/ 文档解析
+    // → /aosp-desktop/sw.js 404（#260 同源资源错误防线抓获）——../sw.js 双态命中
     expect(s).toContain("fetch('../sw.js'");
     expect(s).not.toContain("fetch('sw.js'");
   });

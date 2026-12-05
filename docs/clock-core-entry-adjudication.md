@@ -19,7 +19,7 @@
 
 ## §2 定性改判
 
-卡面「双版本并存无说明谁是真源」定性**不成立**：本仓同名 js/mjs 并存对**全仓仅此一对**（python 全扫 ios-desktop/** 实证：仅 clock-core 一对；其余 .mjs 均无同名 .js 兄弟），且 `.mjs` 头注第二行起即自述「逻辑单源 = 经典 IIFE clock-core.js…零逻辑复制」+ 两测试锚（F7 断言 `export const getClockCore/ensureClockCore` 在位 + 门面零 `let x=window.__clockCore.` 顶层直读）契约化钉扎——**「逻辑单源+形态门面」共生对**，非竞争实现。
+卡面「双版本并存无说明谁是真源」定性**不成立**：本仓同名 js/mjs 并存对**全仓仅此一对**（python 全扫 aosp-desktop/** 实证：仅 clock-core 一对；其余 .mjs 均无同名 .js 兄弟），且 `.mjs` 头注第二行起即自述「逻辑单源 = 经典 IIFE clock-core.js…零逻辑复制」+ 两测试锚（F7 断言 `export const getClockCore/ensureClockCore` 在位 + 门面零 `let x=window.__clockCore.` 顶层直读）契约化钉扎——**「逻辑单源+形态门面」共生对**，非竞争实现。
 
 ## §3 裁决三条
 
@@ -38,7 +38,7 @@
 ## §5 施工批建议（后续窗认领，本卷零施工）
 
 1. **js 侧头注互指注记**：clock-core.js 头注补一行「ESM 双形态门面见 clock-core.mjs（#270 裁决）」——可发现性缺口实为 js 侧单向（.mjs→.js 已互指，.js→.mjs 缺），纯注释零运行时风险；
-2. **「并存即须门面契约」守卫测试**：扫描 ios-desktop/** 同 stem js+mjs 对 → 断言每对满足 §3 门面纪律四判据（或落入白名单豁免表——现表天然单条目 clock-core）→ 违反即红；同步 docs/index.md 与矩阵随再生；
+2. **「并存即须门面契约」守卫测试**：扫描 aosp-desktop/** 同 stem js+mjs 对 → 断言每对满足 §3 门面纪律四判据（或落入白名单豁免表——现表天然单条目 clock-core）→ 违反即红；同步 docs/index.md 与矩阵随再生；
 3. **#271 边界**：js/ 与 js/aosp/ 同名三对系**跨目录**并存（非本卷同目录同名形态），另卡裁决零越界；守卫测试若扩至跨目录形态须先有 #271 裁决再施工。
 
 ## §6 诚实边界

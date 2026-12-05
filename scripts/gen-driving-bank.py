@@ -9,7 +9,7 @@
 import json, os, sys
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
-CORE = os.path.join(ROOT, 'ios-desktop', 'js', 'driving-core.js')
+CORE = os.path.join(ROOT, 'aosp-desktop', 'js', 'driving-core.js')
 
 # 交通标志键（与 driving-core.js SIGN_SHAPES 一一对应——新增标志须两处同步）
 SIGN_KEYS = [

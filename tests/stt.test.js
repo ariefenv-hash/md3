@@ -9,13 +9,13 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const CORE_SRC = readFileSync(join(ROOT, 'ios-desktop/js/stt-core.js'), 'utf8');
-const PAGE_SRC = readFileSync(join(ROOT, 'ios-desktop/apps/stt/index.html'), 'utf8');
-const SHELL_SRC = readFileSync(join(ROOT, 'ios-desktop/js/apps/stt.js'), 'utf8');
-const APPSDATA_SRC = readFileSync(join(ROOT, 'ios-desktop/js/apps-data.js'), 'utf8');
-const ICONS_SRC = readFileSync(join(ROOT, 'ios-desktop/js/app-icons.js'), 'utf8');
-const TCORE_SRC = readFileSync(join(ROOT, 'ios-desktop/js/terminal-core.js'), 'utf8');
-const TPAGE_SRC = readFileSync(join(ROOT, 'ios-desktop/apps/terminal/index.html'), 'utf8');
+const CORE_SRC = readFileSync(join(ROOT, 'aosp-desktop/js/stt-core.js'), 'utf8');
+const PAGE_SRC = readFileSync(join(ROOT, 'aosp-desktop/apps/stt/index.html'), 'utf8');
+const SHELL_SRC = readFileSync(join(ROOT, 'aosp-desktop/js/apps/stt.js'), 'utf8');
+const APPSDATA_SRC = readFileSync(join(ROOT, 'aosp-desktop/js/apps-data.js'), 'utf8');
+const ICONS_SRC = readFileSync(join(ROOT, 'aosp-desktop/js/app-icons.js'), 'utf8');
+const TCORE_SRC = readFileSync(join(ROOT, 'aosp-desktop/js/terminal-core.js'), 'utf8');
+const TPAGE_SRC = readFileSync(join(ROOT, 'aosp-desktop/apps/terminal/index.html'), 'utf8');
 const FIXTURE = JSON.parse(readFileSync(join(ROOT, 'tests/icon-dynamic-colors.generated.json'), 'utf-8'));
 
 // ---------- 沙箱提取（经典脚本 IIFE → window.__sttCore） ----------

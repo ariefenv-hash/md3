@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const PORT = 8965;
-const BASE = `http://127.0.0.1:${PORT}/ios-desktop/apps`;
+const BASE = `http://127.0.0.1:${PORT}/aosp-desktop/apps`;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const results = [];

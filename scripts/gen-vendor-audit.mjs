@@ -3,9 +3,9 @@
 //
 // 职责（#280 处置建议④「vendor 消费方=0 的孤儿库检测」的可执行化——独立生成器形态，
 // 与 #276 gen-pm-inventory.mjs 先例同律：零依赖 / 无时间戳 / 逐字节可重现 / --check 闸）：
-//   ① 枚举 ios-desktop/apps/_shared/vendor/ 全目录文件（含 geometries/ phosphor/ ocr/ 子目录）；
+//   ① 枚举 aosp-desktop/apps/_shared/vendor/ 全目录文件（含 geometries/ phosphor/ ocr/ 子目录）；
 //   ② 扫描消费面源文件（apps/*/index.html + apps/**/*.mjs|js + js/**/*.{js,mjs}（aosp 镜像跳过）+
-//      根壳 index.html / ios-desktop/index.html / launch.html / sw.js），字面 basename 匹配 +
+//      根壳 index.html / aosp-desktop/index.html / launch.html / sw.js），字面 basename 匹配 +
 //      两类专案解析（见下）；
 //   ③ 交叉引用 dist/precache-manifest.json（存在时）：预缓存成员 + dist 压缩复制字节；
 //   ④ 生成 docs/audits/vendor-consumers.json（--write）；默认 check 模式重生成并逐字节比对，
@@ -28,7 +28,7 @@ import { readFileSync, writeFileSync, readdirSync, statSync, existsSync } from '
 import { join, relative } from 'node:path';
 
 const ROOT = join(new URL('..', import.meta.url).pathname);
-const VENDOR = join(ROOT, 'ios-desktop/apps/_shared/vendor');
+const VENDOR = join(ROOT, 'aosp-desktop/apps/_shared/vendor');
 const OUT = join(ROOT, 'docs/audits/vendor-consumers.json');
 const PRECACHE_MANIFEST = join(ROOT, 'dist/precache-manifest.json');
 
@@ -52,7 +52,7 @@ function* walkSrc(p) {
     yield* walkSrc(join(p, e));
   }
 }
-const srcRoots = ['ios-desktop/apps', 'ios-desktop/js', 'index.html', 'ios-desktop/index.html', 'launch.html', 'sw.js']
+const srcRoots = ['aosp-desktop/apps', 'aosp-desktop/js', 'index.html', 'aosp-desktop/index.html', 'launch.html', 'sw.js']
   .map((r) => join(ROOT, r))
   .filter((p) => existsSync(p));
 // needle 覆写表：basename 非唯一（子串误吞风险）的文件用路径尾段精确匹配。
@@ -72,19 +72,19 @@ const srcTexts = new Map(
 
 function kindOf(f) {
   const rel = relative(ROOT, f);
-  if (rel === 'index.html' || rel === 'ios-desktop/index.html') return 'shell';
+  if (rel === 'index.html' || rel === 'aosp-desktop/index.html') return 'shell';
   if (rel === 'launch.html') return 'shell';
   if (rel === 'sw.js') return 'sw';
-  if (rel.startsWith('ios-desktop/apps/')) return 'app';
+  if (rel.startsWith('aosp-desktop/apps/')) return 'app';
   return 'js';
 }
 function refName(f) {
   const rel = relative(ROOT, f);
   if (rel === 'index.html') return 'root-shell';
-  if (rel === 'ios-desktop/index.html') return 'desktop-shell';
+  if (rel === 'aosp-desktop/index.html') return 'desktop-shell';
   if (rel === 'launch.html') return 'launch';
   if (rel === 'sw.js') return 'sw';
-  if (rel.startsWith('ios-desktop/apps/')) return rel.split('/')[2];
+  if (rel.startsWith('aosp-desktop/apps/')) return rel.split('/')[2];
   return rel.split('/').pop();
 }
 
@@ -127,7 +127,7 @@ if (existsSync(PRECACHE_MANIFEST)) {
 // ---------- 组装 ----------
 const outFiles = vendorFiles.map((vf) => {
   const relVendor = relative(VENDOR, vf);
-  const relRoot = relative(ROOT, vf); // ios-desktop/apps/_shared/vendor/<rel>
+  const relRoot = relative(ROOT, vf); // aosp-desktop/apps/_shared/vendor/<rel>
   const st = statSync(vf);
   const { consumers, resolution } = consumersFor(vf);
   const distPath = join(ROOT, 'dist', relRoot);
@@ -169,8 +169,8 @@ const totals = {
 const doc = {
   schema: 1,
   generator: 'scripts/gen-vendor-audit.mjs（#280 · 零依赖无时间戳逐字节可重现）',
-  vendorRoot: 'ios-desktop/apps/_shared/vendor',
-  scanRoots: ['ios-desktop/apps（_shared 除外）', 'ios-desktop/js（aosp 除外）', 'index.html', 'ios-desktop/index.html', 'launch.html', 'sw.js'],
+  vendorRoot: 'aosp-desktop/apps/_shared/vendor',
+  scanRoots: ['aosp-desktop/apps（_shared 除外）', 'aosp-desktop/js（aosp 除外）', 'index.html', 'aosp-desktop/index.html', 'launch.html', 'sw.js'],
   resolutionRules: {
     literal: '字面 basename 匹配',
     'tesseract-namespace': '#280 专案 A：ocr/langs + tesseract-core wasm + tesseract-bundle 经 [Tt]esseract 运行时构造装载',

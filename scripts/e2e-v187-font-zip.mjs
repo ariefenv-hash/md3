@@ -19,7 +19,7 @@ const BASE = `http://127.0.0.1:${PORT}`;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // ---------- 造 zip fixture：MyFont 包（manifest 把 SemiBold 显式声明为 610 压过文件名推断） ----------
-const JSZip = (await import(join(root, 'ios-desktop/apps/_shared/vendor/jszip.min.js'))).default || globalThis.JSZip;
+const JSZip = (await import(join(root, 'aosp-desktop/apps/_shared/vendor/jszip.min.js'))).default || globalThis.JSZip;
 const zip = new JSZip();
 zip.file('MyFont-Regular.ttf', 'FAKE-TTF-REGULAR-' + 'A'.repeat(2048));
 zip.file('weights/MyFont-SemiBold.ttf', 'FAKE-TTF-SEMIBOLD-' + 'B'.repeat(2048));
@@ -59,7 +59,7 @@ try {
 
   // Q1 zip 导入
   await page.setViewportSize({ width: 1280, height: 800 });
-  await page.goto(`${BASE}/ios-desktop/index.html`, { waitUntil: 'load', timeout: 30000 });
+  await page.goto(`${BASE}/aosp-desktop/index.html`, { waitUntil: 'load', timeout: 30000 });
   await sleep(2500); // 桌面启动（service worker 注册等）
   await page.setInputFiles('#fontInput', zipPath);
   await sleep(1500); // JSZip 懒加载 + 解包 + IDB 落库
@@ -80,7 +80,7 @@ try {
     };
   });
   const q1idb = await page.evaluate(async () => new Promise((res) => {
-    const req = indexedDB.open('ios-desktop-files');
+    const req = indexedDB.open('aosp-desktop-files');
     req.onsuccess = () => {
       const db = req.result;
       try {
@@ -95,7 +95,7 @@ try {
     };
     req.onerror = () => res({ multi: false, n: 0, w: [], err: 'idb open fail' });
   }));
-  const q1ls = await page.evaluate(() => localStorage.getItem('ios-desktop:font-name'));
+  const q1ls = await page.evaluate(() => localStorage.getItem('aosp-desktop:font-name'));
   A('Q1 zip 导入：3 档 face（400/610/700）+ 族名接线 + font-changed 广播',
     q1.hasStyle && q1.faces === 3 && q1.w400 && q1.w610 && q1.w700 && q1.italic && q1.family && q1.rootVar
       && Array.isArray(q1.events) && q1.events.some((e) => e && e.name === 'MyFont' && e.count === 3),
@@ -155,7 +155,7 @@ try {
       clearHidden: document.querySelector('#setFontClearBtn')?.style.display === 'none',
     }));
     const q4idb = await page.evaluate(async () => new Promise((res) => {
-      const req = indexedDB.open('ios-desktop-files');
+      const req = indexedDB.open('aosp-desktop-files');
       req.onsuccess = () => {
         const db = req.result;
         try {

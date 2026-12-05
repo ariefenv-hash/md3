@@ -43,7 +43,7 @@ const ROOT = resolve(__dirname, '..');
 const src = (p) => readFileSync(resolve(ROOT, p), 'utf8');
 
 describe('v8.28 #53① 阈值权威化：AOSP 600/720 OR 规则', () => {
-  const tp = src('ios-desktop/js/apps/settings-two-pane.js');
+  const tp = src('aosp-desktop/js/apps/settings-two-pane.js');
 
   it('双常量权威值落源（min_cur 720 / min_sw 600）', () => {
     expect(tp).toContain('const TP_MIN_CUR_DP = 720;');
@@ -69,7 +69,7 @@ describe('v8.28 #53① 阈值权威化：AOSP 600/720 OR 规则', () => {
 });
 
 describe('v8.28 #53② 三级保宽托管：evalWide 栈语义重做（A17 嵌入对齐）', () => {
-  const tp = src('ios-desktop/js/apps/settings-two-pane.js');
+  const tp = src('aosp-desktop/js/apps/settings-two-pane.js');
 
   it('栈深>1 且宽容器 → 保持双栏 + syncWithStack 托管栈顶（推栈即退窄退役）', () => {
     expect(tp).toMatch(/inSettings && depth > 1 && wide/);
@@ -103,7 +103,7 @@ describe('v8.28 #53② 三级保宽托管：evalWide 栈语义重做（A17 嵌�
   });
 
   it('page-stack renderPageStack 末尾挂 sync 桥（push/pop 收敛/激活统一入口）', () => {
-    const ps = src('ios-desktop/js/page-stack.js');
+    const ps = src('aosp-desktop/js/page-stack.js');
     const anchor = ps.indexOf("document.dispatchEvent(new CustomEvent('app-page-active'");
     expect(anchor).toBeGreaterThan(0);
     const tail = ps.slice(anchor, anchor + 1400);
@@ -133,20 +133,20 @@ describe('v8.28 #53② 三级保宽托管：evalWide 栈语义重做（A17 嵌�
 
 describe('v8.28 #53③ 返回按钮层级规则（AOSP shouldHideNavigateUpButton 映射自洽）', () => {
   it('backBtn 显隐判定保留栈深>1 形态（三级+显示 / 根隐藏 = 嵌入模式二层隐藏映射）', () => {
-    const ps = src('ios-desktop/js/page-stack.js');
+    const ps = src('aosp-desktop/js/page-stack.js');
     expect(ps).toMatch(/if \(state\.navHistory\.length > 1 && state\.currentApp\.pages\[activeNavIdx\]\) \{\s*\n\s*dom\.backBtn\.style\.display = 'flex';/);
     expect(ps).toMatch(/const depth = state\.navHistory\.length - popOffset;\s*\n\s*if \(depth > 1 && state\.currentApp\) \{/);
   });
 
   it('考证注记：shouldHideNavigateUpButton 三分支规则落 two-pane 头注', () => {
-    const tp = src('ios-desktop/js/apps/settings-two-pane.js');
+    const tp = src('aosp-desktop/js/apps/settings-two-pane.js');
     expect(tp).toContain('shouldHideNavigateUpButton(activity, isSecondLayerPage)');
     expect(tp).toContain('SubSettings.onNavigateUp() = finish()');
   });
 });
 
 describe('v8.28 #53④ 右栏横滑返回手势（Launcher3 PagedView 判定基准）', () => {
-  const tp = src('ios-desktop/js/apps/settings-two-pane.js');
+  const tp = src('aosp-desktop/js/apps/settings-two-pane.js');
 
   it('判定参数全部源码实证值（16dp slop / 500 fling / 0.4 significant / 0.33 return-orig；v11.50 #102 收编单一真源别名绑定）', () => {
     expect(tp).toContain('const TP_PAGED_SLOP = PAGED_VIEW.PAGING_TOUCH_SLOP;');
@@ -240,7 +240,7 @@ describe('v8.28 #53④ 右栏横滑返回手势（Launcher3 PagedView 判定基�
 });
 
 describe('v8.28 #53⑥ 双栏容器页豁免（真实指针 hit-testing 修复）', () => {
-  const tp = src('ios-desktop/js/apps/settings-two-pane.js');
+  const tp = src('aosp-desktop/js/apps/settings-two-pane.js');
 
   it('markContainerExempt：wide 态页 0 打 tpHosted 豁免 + 清 park 残留位姿（pe:none 点击吞没修复）', () => {
     const i = tp.indexOf('function markContainerExempt(st) {');
@@ -266,7 +266,7 @@ describe('v8.28 #53⑥ 双栏容器页豁免（真实指针 hit-testing 修复�
   });
 
   it('renderSubPages 视觉前页钩子（app-window 侧消费 __tpVisualPrevIdx）', () => {
-    const aw = src('ios-desktop/js/app-window.js');
+    const aw = src('aosp-desktop/js/app-window.js');
     expect(aw).toMatch(/let prevIdx = state\.navHistory\[state\.navHistory\.length - 2\];/);
     expect(aw).toContain('__tpVisualPrevIdx');
   });
@@ -274,7 +274,7 @@ describe('v8.28 #53⑥ 双栏容器页豁免（真实指针 hit-testing 修复�
 
 describe('v8.28 #53⑤ 议题注记同步（settings.js 关于手机跳转注记重写）', () => {
   it('旧「宽栏由 evalWide isStackCtx 分支退窄-弹回恢复」注记退役', () => {
-    const s = src('ios-desktop/js/apps/settings.js');
+    const s = src('aosp-desktop/js/apps/settings.js');
     expect(s).not.toContain('宽栏由\n    // evalWide isStackCtx 分支退窄-弹回恢复');
     expect(s).toContain('v8.28 #53 起\n    // 宽栏保持双栏（A17 ActivityEmbedding 嵌入语义）');
   });

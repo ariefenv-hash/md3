@@ -12,7 +12,7 @@ let recent;
 
 beforeAll(async () => {
   W = await bootDesktop();
-  recent = await import('../ios-desktop/js/recent-apps.js');
+  recent = await import('../aosp-desktop/js/recent-apps.js');
   W.__lockTest.instantUnlock();
 });
 

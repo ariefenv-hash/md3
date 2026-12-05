@@ -21,8 +21,8 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const HTML = readFileSync(join(ROOT, 'ios-desktop/apps/camera/index.html'), 'utf-8');
-const CAM_CORE = readFileSync(join(ROOT, 'ios-desktop/apps/camera/core.js'), 'utf-8'); // v11.50 #286 续：cameraCore 真身单源
+const HTML = readFileSync(join(ROOT, 'aosp-desktop/apps/camera/index.html'), 'utf-8');
+const CAM_CORE = readFileSync(join(ROOT, 'aosp-desktop/apps/camera/core.js'), 'utf-8'); // v11.50 #286 续：cameraCore 真身单源
 const VITE = readFileSync(join(ROOT, 'vite.config.js'), 'utf-8');
 
 describe('#181 第十一批 camera：令牌化收尾', () => {
@@ -120,8 +120,8 @@ describe('#181 第十一批 camera：回归锚（拍摄/相册核心零变化）
     expect(HTML).toContain("const flashIcons = { auto: 'flash_auto', on: 'flash_on', off: 'flash_off' };");
     expect(HTML).toContain("const ratioLabels = { '4-3': '4:3', '16-9': '16:9', '1-1': '1:1', 'full': '全屏' };");
     expect(HTML).toContain("const timerIcons = { 0: 'timer_off', 3: 'timer_3', 10: 'timer_10' };");
-    // 相册主存键收编（v11.17 #283：ios-desktop:camera-gallery；旧键 pixel_camera_gallery 仅迁移读回落）
-    expect(HTML).toContain("localStorage.setItem('ios-desktop:camera-gallery', JSON.stringify(pruned.serializable))"); // v11.50 裁剪段上移 + v11.17 键收编重锚
+    // 相册主存键收编（v11.17 #283：aosp-desktop:camera-gallery；旧键 pixel_camera_gallery 仅迁移读回落）
+    expect(HTML).toContain("localStorage.setItem('aosp-desktop:camera-gallery', JSON.stringify(pruned.serializable))"); // v11.50 裁剪段上移 + v11.17 键收编重锚
     // 统一权限前置（桌面权限对话框）不变
     expect(HTML).toContain('window.__system.requestPermission(name).then(done).catch(() => done(true));');
   });

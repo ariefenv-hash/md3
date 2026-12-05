@@ -4,7 +4,7 @@
 //   A. 断网状态锁屏诗词正常显示且按日切换（确定性轮换当日条 + route abort 模拟断网）
 //   B. 与 #20 表盘样式共存无排版冲突（一言行在时钟下方，boundingBox 不遮挡）
 //   C. 在线增强（默认关）→ 开启后 hitokoto 拉取成功渲染（route fulfill mock，零真实网络）
-//   D. 缓存当日复用（localStorage ios-desktop:lock-quote-cache）
+//   D. 缓存当日复用（localStorage aosp-desktop:lock-quote-cache）
 //   E. 零 pageerror
 //
 // 驱动：真实加载（默认锁屏在场，?nolock=1 不用）；在线开关走 localStorage 直写 +
@@ -18,7 +18,7 @@ import { fileURLToPath } from 'node:url';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(root, 'docs/v837');
 mkdirSync(OUT, { recursive: true });
-const BASE = 'http://127.0.0.1:8081/ios-desktop/index.html';
+const BASE = 'http://127.0.0.1:8081/aosp-desktop/index.html';
 const EXE = '/home/z/.cache/ms-playwright/chromium-1200/chrome-linux64/chrome';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -74,7 +74,7 @@ A('宽度受 max-width 78vw 约束', geo.quoteWidth <= geo.vw * 0.78 + 1,
 
 console.log('C. 缓存当日复用');
 const cached = await page.evaluate(() => {
-  const raw = localStorage.getItem('ios-desktop:lock-quote-cache');
+  const raw = localStorage.getItem('aosp-desktop:lock-quote-cache');
   if (!raw) return null;
   try { return JSON.parse(raw); } catch (e) { return null; }
 });
@@ -94,8 +94,8 @@ await page.route('**v1.hitokoto.cn**', (route) => route.fulfill({
   }),
 }));
 await page.evaluate(() => {
-  localStorage.removeItem('ios-desktop:lock-quote-cache');
-  localStorage.setItem('ios-desktop:lock-quote-online', '1');
+  localStorage.removeItem('aosp-desktop:lock-quote-cache');
+  localStorage.setItem('aosp-desktop:lock-quote-online', '1');
   document.dispatchEvent(new CustomEvent('lock-quote-online-changed', { detail: { on: true } }));
 });
 await sleep(600);
@@ -103,7 +103,7 @@ const d = await quoteState();
 A('在线一言渲染（mock hitokoto 内容）', d.text === '山中何事？松花酿酒，春水煎茶。', d.text);
 A('出处切换为 mock from/from_who', d.src === '——张可久《人月圆·山中书事》', d.src);
 const dCache = await page.evaluate(() => {
-  try { return JSON.parse(localStorage.getItem('ios-desktop:lock-quote-cache')); } catch (e) { return null; }
+  try { return JSON.parse(localStorage.getItem('aosp-desktop:lock-quote-cache')); } catch (e) { return null; }
 });
 A('在线结果落缓存（src=online 当日复用）', dCache && dCache.src === 'online' && dCache.q.t === d.text);
 await page.screenshot({ path: join(OUT, 'lock-quote-online.png') });
@@ -112,14 +112,14 @@ console.log('E. 断网回落（在线开着 + route abort → 离线条保持不
 await page.unroute('**v1.hitokoto.cn**');
 await page.route('**v1.hitokoto.cn**', (route) => route.abort());
 await page.evaluate(() => {
-  localStorage.removeItem('ios-desktop:lock-quote-cache');
+  localStorage.removeItem('aosp-desktop:lock-quote-cache');
   document.dispatchEvent(new CustomEvent('lock-quote-online-changed', { detail: { on: true } }));
 });
 await sleep(1200); // 等 fetch 超时/拒绝路径走完
 const e = await quoteState();
 A('离线条回落在场（绝白屏）', e.text.length > 0 && e.text !== '山中何事？松花酿酒，春水煎茶。', `「${e.text.slice(0, 18)}…」`);
 const eCache = await page.evaluate(() => {
-  try { return JSON.parse(localStorage.getItem('ios-desktop:lock-quote-cache')); } catch (e2) { return null; }
+  try { return JSON.parse(localStorage.getItem('aosp-desktop:lock-quote-cache')); } catch (e2) { return null; }
 });
 A('回落条重写缓存（src=offline）', eCache && eCache.src === 'offline');
 

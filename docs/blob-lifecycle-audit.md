@@ -5,7 +5,7 @@
 
 ## 一、全库 createObjectURL / revokeObjectURL 配对盘点
 
-扫描面：`ios-desktop/**/*.{js,mjs,html}`，**排除 `.min.js` 与 `vendor/`**（首次粗扫被 `apps/messages/mqtt.min.js` 压缩代码污染，已剔除）。共 48 处调用，分布 18 个宿主。
+扫描面：`aosp-desktop/**/*.{js,mjs,html}`，**排除 `.min.js` 与 `vendor/`**（首次粗扫被 `apps/messages/mqtt.min.js` 压缩代码污染，已剔除）。共 48 处调用，分布 18 个宿主。
 
 | 宿主 | create | revoke | 配对判定 |
 |---|---|---|---|

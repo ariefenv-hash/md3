@@ -30,7 +30,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const tmp = '/tmp/ocr-vendor-build';
-const out = join(root, 'ios-desktop/apps/_shared/vendor/ocr');
+const out = join(root, 'aosp-desktop/apps/_shared/vendor/ocr');
 const langsOut = join(out, 'langs');
 
 mkdirSync(tmp, { recursive: true });

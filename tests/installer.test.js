@@ -12,16 +12,16 @@
 
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { readZip, crc32, PkgZipError } from '../ios-desktop/js/pkg/zip-reader.js';
+import { readZip, crc32, PkgZipError } from '../aosp-desktop/js/pkg/zip-reader.js';
 import {
   validateManifest, safePkgPath, sanitizeIconSVG, guessTitleFromHTML, guessFaviconFromHTML,
   isValidManifestId, mimeFromPath, isInstallablePath, pkgAppId, nameFromZipName, PKG_LIMITS, PKG_PERMISSIONS,
-} from '../ios-desktop/js/pkg/pkg-manifest.js';
-import { pkgStore, __forceMemoryBackendForTests } from '../ios-desktop/js/pkg/pkg-store.js';
-import { buildPkgAppDef, analyzeZipBlob, importZipBlob, PKG_SANDBOX } from '../ios-desktop/js/pkg/pkg-registry.js';
-import { buildIconHTML } from '../ios-desktop/js/pkg/pkg-icon.js';
-import { registerAppIcon, unregisterAppIcon, getAppIconSVG } from '../ios-desktop/js/app-icons.js';
-import { iframeAppContent } from '../ios-desktop/js/iframe-app.js';
+} from '../aosp-desktop/js/pkg/pkg-manifest.js';
+import { pkgStore, __forceMemoryBackendForTests } from '../aosp-desktop/js/pkg/pkg-store.js';
+import { buildPkgAppDef, analyzeZipBlob, importZipBlob, PKG_SANDBOX } from '../aosp-desktop/js/pkg/pkg-registry.js';
+import { buildIconHTML } from '../aosp-desktop/js/pkg/pkg-icon.js';
+import { registerAppIcon, unregisterAppIcon, getAppIconSVG } from '../aosp-desktop/js/app-icons.js';
+import { iframeAppContent } from '../aosp-desktop/js/iframe-app.js';
 
 const R = (p) => readFileSync(p, 'utf8');
 
@@ -468,8 +468,8 @@ describe('v7.52 sw.js — 安装包托管锚点', () => {
     expect(m2[1]).toBe('a');
     expect(m2[2]).toBe('b/c.png');
     // 源码版模块目录（无第三段）不能命中
-    expect('/md3/ios-desktop/js/pkg/pkg-manifest.js'.match(PKG_ROUTE)).toBe(null);
-    expect('/md3/ios-desktop/index.html'.match(PKG_ROUTE)).toBe(null);
+    expect('/md3/aosp-desktop/js/pkg/pkg-manifest.js'.match(PKG_ROUTE)).toBe(null);
+    expect('/md3/aosp-desktop/index.html'.match(PKG_ROUTE)).toBe(null);
   });
 
   it('SDK 注入 + 缓存失效 + CORS 头 + IDB 同库 + CSP 防波堤', () => {
@@ -487,7 +487,7 @@ describe('v7.52 sw.js — 安装包托管锚点', () => {
   });
 
   it('pkg-sdk.js 注入位置在 <head> 之后（沙箱 SDK 先于包内脚本执行）', () => {
-    const sdk = R('ios-desktop/js/pkg-sdk.js');
+    const sdk = R('aosp-desktop/js/pkg-sdk.js');
     expect(sdk).toContain('__pkgSdkInstalled');
     expect(sdk).toContain('REQUEST_PERMISSION');
     expect(sdk).toContain('set-theme-hue');
@@ -500,7 +500,7 @@ describe('v7.52 sw.js — 安装包托管锚点', () => {
 
 describe('v7.52 应用注册 — installer 进桌面与图标体系', () => {
   it('apps-data 注册 installer 应用（第 2 页；v8.36 起 reaction 递补末位）', async () => {
-    const { initialApps } = await import('../ios-desktop/js/apps-data.js');
+    const { initialApps } = await import('../aosp-desktop/js/apps-data.js');
     const inst = initialApps.find((a) => a.id === 'installer');
     expect(inst).toBeTruthy();
     expect(inst.name).toBe('安装包');
@@ -509,24 +509,24 @@ describe('v7.52 应用注册 — installer 进桌面与图标体系', () => {
   });
 
   it('app-icons 提供 installer 内置矢量图标', async () => {
-    const { APP_ICONS } = await import('../ios-desktop/js/app-icons.js');
+    const { APP_ICONS } = await import('../aosp-desktop/js/app-icons.js');
     expect(APP_ICONS.installer).toContain('<svg');
   });
 
   it('desktop.js 桌面渲染支持 customIcon（包图标通道）', () => {
-    const d = R('ios-desktop/js/desktop.js');
+    const d = R('aosp-desktop/js/desktop.js');
     expect(d).toContain('app.customIcon');
   });
 
   it('files.js 压缩包点击交接安装器', () => {
-    const f = R('ios-desktop/js/apps/files.js');
+    const f = R('aosp-desktop/js/apps/files.js');
     expect(f).toContain('__pkgInstallerAPI');
     expect(f).toContain("endsWith('.zip')");
     expect(f).toContain("endsWith('.mdapp')");
   });
 
   it('main.js 启动挂载 initInstaller（含 SDK 双注入幂等守卫）', () => {
-    const m = R('ios-desktop/js/main.js');
+    const m = R('aosp-desktop/js/main.js');
     expect(m).toContain('pkg/pkg-registry.js');
     expect(m).toContain('initInstaller');
     expect(m).toContain('providePermissionMeta');
@@ -541,8 +541,8 @@ describe('v7.52 应用注册 — installer 进桌面与图标体系', () => {
     expect(vc).toContain("'media-meta.js',");
     expect(vc).toContain("'pkg/zip-reader.js',");
     expect(vc).toContain("'pkg/pkg-manifest.js',");
-    expect(vc).toContain("path.join(rootDir, 'ios-desktop', 'js', jsRel)");
-    expect(vc).toContain("path.join(distDir, 'ios-desktop', 'js', jsRel)");
+    expect(vc).toContain("path.join(rootDir, 'aosp-desktop', 'js', jsRel)");
+    expect(vc).toContain("path.join(distDir, 'aosp-desktop', 'js', jsRel)");
   });
 
   it('体量限制与 README 规范表一致（防漂移）', () => {

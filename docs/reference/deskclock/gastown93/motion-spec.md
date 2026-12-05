@@ -147,14 +147,14 @@ float 位模式解码：`0x3f59999a=0.85`、`0x3f933333=1.15`、`0x3f8ccccd=1.1`
 
 | 真源 | 落地文件 | 位置 |
 |---|---|---|
-| duration / easing / FAB / fragment / sheet spec | `ios-desktop/apps/clock-app/g93-motion.mjs` | `MOTION` / `EASE` / `FAB_SPEC` / `FRAGMENT_SPEC` / `SHEET_SPEC` |
-| CSS 变量 + 关键帧 | `ios-desktop/apps/clock-app/index.html` | `<style id="g93-motion-tokens">` |
+| duration / easing / FAB / fragment / sheet spec | `aosp-desktop/apps/clock-app/g93-motion.mjs` | `MOTION` / `EASE` / `FAB_SPEC` / `FRAGMENT_SPEC` / `SHEET_SPEC` |
+| CSS 变量 + 关键帧 | `aosp-desktop/apps/clock-app/index.html` | `<style id="g93-motion-tokens">` |
 | `makePathEasing` 分段贝塞尔 | `g93-motion.mjs` | 承载 emphasized 路径 |
 | `trackGap=12dp` → `stroke-dashoffset` | `app.mjs` 两处热路径 | `M93.ringGeometry(..., C.GASTOWN93_SPEC.timerGap)` |
 
 ## 九、与项目全局令牌的差异（本轮决策记录）
 
-项目真源 `ios-desktop/apps/_shared/md3-tokens.css` 有两条与 9.3 arsc **不一致**：
+项目真源 `aosp-desktop/apps/_shared/md3-tokens.css` 有两条与 9.3 arsc **不一致**：
 
 | 令牌 | 项目现值 | 9.3 arsc 真值 |
 |---|---|---|

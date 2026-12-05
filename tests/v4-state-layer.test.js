@@ -27,7 +27,7 @@ const APPS = [
   'safari', 'shortcuts', 'stocks', 'threes', 'translate', 'weather', 'word',
 ];
 const readApp = (id) =>
-  readFileSync(join(__dirname, '..', 'ios-desktop', 'apps', id, 'index.html'), 'utf-8');
+  readFileSync(join(__dirname, '..', 'aosp-desktop', 'apps', id, 'index.html'), 'utf-8');
 
 describe('v268 · #306 V4 状态层全清 21 家（批 2）', () => {
   it('A1 · 端到端：21 家逐家 auditVisual V4 pass（批 2 前 21 家全缺）', () => {

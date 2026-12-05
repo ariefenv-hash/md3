@@ -1,6 +1,6 @@
 // ==================== media-gain.test.js — #116 媒体 GainNode 音量链 v11.50 ====================
 //
-// 覆盖（R85 窗主作业，iOS audio.volume 只读恒 1 的 P0 地基）：
+// 覆盖（R85 窗主作业，AOSP audio.volume 只读恒 1 的 P0 地基）：
 //   · aosp/media-gain.js 纯逻辑：isSameOriginMediaSource 门控矩阵（blob:/data:/about:/
 //     同源/相对/跨域/协议相对/空值）、resolveGainVolume 钳位、createGainChain 建链
 //     （source→gain→destination 接线序 + 初值 1 + 二次接管 InvalidStateError 回落 null）、
@@ -19,10 +19,10 @@ import {
   createGainChain,
   resumeIfSuspended,
   nextPlayableIndex,
-} from '../ios-desktop/js/aosp/media-gain.js';
-import { mediaService } from '../ios-desktop/js/media-service.js';
+} from '../aosp-desktop/js/aosp/media-gain.js';
+import { mediaService } from '../aosp-desktop/js/media-service.js';
 
-const R = (p) => join(dirname(fileURLToPath(import.meta.url)), '..', 'ios-desktop', p);
+const R = (p) => join(dirname(fileURLToPath(import.meta.url)), '..', 'aosp-desktop', p);
 const MG = readFileSync(R('js/aosp/media-gain.js'), 'utf8');
 const MS = readFileSync(R('js/media-service.js'), 'utf8');
 const SH = readFileSync(R('js/sound-haptics.js'), 'utf8');

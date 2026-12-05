@@ -13,11 +13,11 @@
 //     禁止"排空队列"式驱动；回弹收敛用假定时器推进（AnimationUtils 读 performance.now）。
 
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { state } from '../ios-desktop/js/state.js';
+import { state } from '../aosp-desktop/js/state.js';
 import {
   enhanceScrollContainer,
   getScrollFxInstances,
-} from '../ios-desktop/js/scroll-fx.js';
+} from '../aosp-desktop/js/scroll-fx.js';
 
 /** 构造可滚动容器替身：happy-dom 无真实布局，几何全部显式 stub */
 function makeContainer({ scrollHeight = 8000, clientHeight = 800, clientWidth = 400 } = {}) {

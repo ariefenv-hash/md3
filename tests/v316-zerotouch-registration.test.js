@@ -25,7 +25,7 @@ const read = (p) => readFileSync(join(ROOT, p), 'utf8');
 
 describe('v316 · zero-touch 三家实读裁决（结构性非缺口登记）', () => {
   it('A wallet.js：纯静态模板页——零纯函数面零逻辑导出（default pages 模板 + ICONS 唯一消费）', () => {
-    const src = read('ios-desktop/js/apps/wallet.js');
+    const src = read('aosp-desktop/js/apps/wallet.js');
     expect(src).toContain("id: 'wallet'");
     // 逻辑面裁决：无函数声明/无箭头函数体/无逻辑导出（default 页面对象外零出口）
     expect(src).not.toMatch(/function\s+\w+/);
@@ -40,7 +40,7 @@ describe('v316 · zero-touch 三家实读裁决（结构性非缺口登记）', 
   });
 
   it('B facetime.js：静态入口页——零纯函数面（按钮组+静态列表+__demoAction onclick）', () => {
-    const src = read('ios-desktop/js/apps/facetime.js');
+    const src = read('aosp-desktop/js/apps/facetime.js');
     expect(src).toContain("id: 'facetime'");
     expect(src).not.toMatch(/function\s+\w+/);
     expect(src).not.toMatch(/=>\s*\{/);
@@ -51,7 +51,7 @@ describe('v316 · zero-touch 三家实读裁决（结构性非缺口登记）', 
   });
 
   it('C findmy.js：静态定位视图 + 唯一动态沿=subscribeBattery DOM 直绑（零纯逻辑导出）', () => {
-    const src = read('ios-desktop/js/apps/findmy.js');
+    const src = read('aosp-desktop/js/apps/findmy.js');
     expect(src).toContain("id: 'findmy'");
     expect(src).not.toMatch(/function\s+\w+/);
     expect(src).not.toMatch(/export\s+(const|function|class)/);
@@ -63,7 +63,7 @@ describe('v316 · zero-touch 三家实读裁决（结构性非缺口登记）', 
 
   it('D 零硬造跨批互证：三文件零 *Core 出口 + globals-registry 无三家登记（ref-core 三批对照面）', () => {
     for (const f of ['wallet', 'facetime', 'findmy']) {
-      expect(read(`ios-desktop/js/apps/${f}.js`)).not.toMatch(/__\w+Core/);
+      expect(read(`aosp-desktop/js/apps/${f}.js`)).not.toMatch(/__\w+Core/);
     }
     const registry = read('docs/globals-registry.json');
     expect(registry).not.toContain('__walletCore');

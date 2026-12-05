@@ -16,7 +16,7 @@ const server = http.createServer((req, res) => {
 await new Promise((r) => server.listen(PORT, '127.0.0.1', r));
 const browser = await chromium.launch({ executablePath: process.env.HOME + '/.cache/ms-playwright/chromium-1200/chrome-linux64/chrome' });
 const page = await browser.newPage({ viewport: { width: 820, height: 1180 } });
-await page.goto(`http://127.0.0.1:${PORT}/ios-desktop/index.html?nolock=1`, { waitUntil: 'load' });
+await page.goto(`http://127.0.0.1:${PORT}/aosp-desktop/index.html?nolock=1`, { waitUntil: 'load' });
 await page.waitForTimeout(1500);
 await page.evaluate(async () => { const base = location.pathname.replace(/index\.html.*$/, ''); const _chunkUrl = await (async () => {
         const base = location.pathname.replace(/index\.html.*$/, '');

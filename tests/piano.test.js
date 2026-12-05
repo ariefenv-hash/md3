@@ -13,8 +13,8 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const CORE_SRC = readFileSync(join(ROOT, 'ios-desktop/js/piano-core.js'), 'utf8');
-const PAGE_SRC = readFileSync(join(ROOT, 'ios-desktop/apps/piano/index.html'), 'utf8');
+const CORE_SRC = readFileSync(join(ROOT, 'aosp-desktop/js/piano-core.js'), 'utf8');
+const PAGE_SRC = readFileSync(join(ROOT, 'aosp-desktop/apps/piano/index.html'), 'utf8');
 
 // ---------- core 沙箱提取（IIFE 挂 window.__pianoCore） ----------
 const ctx = { window: {} };
@@ -240,28 +240,28 @@ describe('v8.41 #57 源码纪律锚（无 eval / 无 innerHTML / 缺载守卫 / 
 
 describe('v8.41 #57 注册链四件套 + 联动锚', () => {
   it('apps-data.js：import piano + initialApps 在册（v8.44 ping 入列末位）', () => {
-    const src = readFileSync(join(ROOT, 'ios-desktop/js/apps-data.js'), 'utf8');
+    const src = readFileSync(join(ROOT, 'aosp-desktop/js/apps-data.js'), 'utf8');
     expect(src).toContain("import piano      from './apps/piano.js'");
     expect(src).toMatch(/reaction, word, terminal, piano, bytebeat, python, ping, codeEditor, midiPlayer, ocr, stt, radio, driving, gravity, drawcircle, typing, markdown, archive, pdf, chess, \/\/ v9\.13 #180[^\n]*\n\];/);
   });
   it('apps/piano.js 定义：id=piano · name=电子琴 · iframeAppContent', () => {
-    const src = readFileSync(join(ROOT, 'ios-desktop/js/apps/piano.js'), 'utf8');
+    const src = readFileSync(join(ROOT, 'aosp-desktop/js/apps/piano.js'), 'utf8');
     expect(src).toContain("id: 'piano'");
     expect(src).toContain("name: '电子琴'");
     expect(src).toContain("iframeAppContent('apps/piano/index.html')");
   });
   it('app-icons.js 100×100 piano 图标 + icons.js 24px glyph', () => {
-    const big = readFileSync(join(ROOT, 'ios-desktop/js/app-icons.js'), 'utf8');
+    const big = readFileSync(join(ROOT, 'aosp-desktop/js/app-icons.js'), 'utf8');
     expect(big).toMatch(/piano: `<svg viewBox="0 0 100 100"/);
-    const glyph = readFileSync(join(ROOT, 'ios-desktop/js/icons.js'), 'utf8');
+    const glyph = readFileSync(join(ROOT, 'aosp-desktop/js/icons.js'), 'utf8');
     expect(glyph).toMatch(/piano: `<svg viewBox="0 0 24 24"/);
   });
   it('storage-stats.js：piano_score_v1 归属登记', () => {
-    const src = readFileSync(join(ROOT, 'ios-desktop/js/storage-stats.js'), 'utf8');
+    const src = readFileSync(join(ROOT, 'aosp-desktop/js/storage-stats.js'), 'utf8');
     expect(src).toContain("['piano_score_v1', 'piano']");
   });
   it('terminal-core.js APPS 表入列 piano（41 应用 · open 可启动）', () => {
-    const src = readFileSync(join(ROOT, 'ios-desktop/js/terminal-core.js'), 'utf8');
+    const src = readFileSync(join(ROOT, 'aosp-desktop/js/terminal-core.js'), 'utf8');
     expect(src).toContain("['piano', '电子琴', 'piano', 'keyboard', '琴']");
     const ctx2 = { window: {} };
     new Function('window', src)(ctx2.window);

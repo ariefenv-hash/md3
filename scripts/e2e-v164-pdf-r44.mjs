@@ -8,7 +8,7 @@
 import { chromium } from 'playwright';
 
 const CHROME = '/home/z/.cache/ms-playwright/chromium-1200/chrome-linux64/chrome';
-const BASE = process.env.E2E_BASE || 'http://127.0.0.1:8080/ios-desktop/index.html?nolock=1';
+const BASE = process.env.E2E_BASE || 'http://127.0.0.1:8080/aosp-desktop/index.html?nolock=1';
 let pass = 0, fail = 0;
 const t = (name, cond, detail = '') => {
   if (cond) { pass++; console.log(`  ok  ${name}${detail ? ' | ' + detail : ''}`); }
@@ -65,8 +65,8 @@ async function runViewport(tag, vp, isTablet) {
   }, Array.from(PDF_BYTES));
 
   const openPdf = () => page.evaluate(async () => {
-    const { initialApps } = await import('/ios-desktop/js/apps-data.js');
-    const { openApp } = await import('/ios-desktop/js/app-window.js');
+    const { initialApps } = await import('/aosp-desktop/js/apps-data.js');
+    const { openApp } = await import('/aosp-desktop/js/app-window.js');
     openApp(initialApps.findIndex(a => a.id === 'pdf'));
   });
   await openPdf();
@@ -76,7 +76,7 @@ async function runViewport(tag, vp, isTablet) {
   for (let i = 0; i < 15 && !pf(); i++) await sleep(300);
   t('P1 pdf iframe 挂载（pdfjsLib 就位）', !!pf() && await pf().evaluate(() => typeof window.pdfjsLib !== 'undefined'));
   t('P2 第 51 号在册：apps-data 聚合 51 项含 pdf', await page.evaluate(async () => {
-    const { initialApps } = await import('/ios-desktop/js/apps-data.js');
+    const { initialApps } = await import('/aosp-desktop/js/apps-data.js');
     return initialApps.length === 51 && initialApps.some(a => a.id === 'pdf');
   }));
 

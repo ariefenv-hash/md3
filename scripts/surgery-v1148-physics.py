@@ -6,8 +6,8 @@
 import pathlib, sys, re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-AW = ROOT / 'ios-desktop/js/app-window.js'
-PH = ROOT / 'ios-desktop/js/app-window-physics.js'
+AW = ROOT / 'aosp-desktop/js/app-window.js'
+PH = ROOT / 'aosp-desktop/js/app-window-physics.js'
 
 BANNER = '// ==================== 统一多应用物理渲染循环 ===================='
 NEXT_BANNER = '// ==================== #225 P0 · 根壳开窗动画看门狗接线（与 rAF 解耦） ===================='
@@ -72,7 +72,7 @@ AW.write_text(aw_text, encoding='utf-8')
 # ---------- PART B: 新模块 app-window-physics.js ----------
 header = '''// ==================== app-window-physics.js — 统一多应用物理渲染循环（#284 批24 单源搬迁） ====================
 //
-// 来源：ios-desktop/js/app-window.js（v11.47）「统一多应用物理渲染循环」段——banner + startLoop
+// 来源：aosp-desktop/js/app-window.js（v11.47）「统一多应用物理渲染循环」段——banner + startLoop
 // 全函数逐字节保真迁移（v11.48 批24 · boundary-map §3.4 表第三行兑现）。唯一落点真身：本文件。
 //
 // 依赖面（直连既有单源，零复制）：
@@ -119,11 +119,11 @@ def patch(path, pairs, block_pairs=None):
 
 # C1 anim-gap-clamp：awSrc→phSrc 全量，再回改宿主专属断言（D2 观测面 + D3 三跳变源）
 patch('tests/anim-gap-clamp.test.js', [
-    ("const awSrc = readFileSync(join(root, 'ios-desktop/js/app-window.js'), 'utf8');",
-     "const awSrc = readFileSync(join(root, 'ios-desktop/js/app-window.js'), 'utf8');\n"
+    ("const awSrc = readFileSync(join(root, 'aosp-desktop/js/app-window.js'), 'utf8');",
+     "const awSrc = readFileSync(join(root, 'aosp-desktop/js/app-window.js'), 'utf8');\n"
      "// #284 批24（v11.48）：物理循环簇（dtClamp/gapBuf/STEP/MAX_SUBSTEPS/arm/settle/radialField 口径）单源迁\n"
      "// app-window-physics.js——簇体断言抽取源改读新文件；宿主面（观测桥/三跳变源）留读 app-window.js\n"
-     "const phSrc = readFileSync(join(root, 'ios-desktop/js/app-window-physics.js'), 'utf8');"),
+     "const phSrc = readFileSync(join(root, 'aosp-desktop/js/app-window-physics.js'), 'utf8');"),
     ("describe('v11.47 · A. 双层钳制公式与常数（app-window.js frame()）'",
      "describe('v11.47 · A. 双层钳制公式与常数（app-window-physics.js frame()·批24随簇迁源）'"),
     ("expect(awSrc).toContain(\"window.__launchWatchdog = launchWatchdog;\")",
@@ -147,9 +147,9 @@ for h in HOST_ONLY_D3:
 
 # C2 anim-continuity：C 组（dtClamp/旧口径退役/radialField 口径）整组切源 physics
 patch('tests/anim-continuity.test.js', [
-    ("const AW = 'ios-desktop/js/app-window.js';",
-     "const AW = 'ios-desktop/js/app-window.js';\n"
-     "const PH = 'ios-desktop/js/app-window-physics.js'; // #284 批24（v11.48）：物理循环簇单源迁出，C 组随簇切源"),
+    ("const AW = 'aosp-desktop/js/app-window.js';",
+     "const AW = 'aosp-desktop/js/app-window.js';\n"
+     "const PH = 'aosp-desktop/js/app-window-physics.js'; // #284 批24（v11.48）：物理循环簇单源迁出，C 组随簇切源"),
 ])
 t = (ROOT / 'tests/anim-continuity.test.js').read_text(encoding='utf-8')
 i = t.index("describe('v11.47 · C.")
@@ -162,8 +162,8 @@ t = t[:i] + seg + t[j:]
 # C3 issue8：frame() 心跳正则切源 physics
 t = (ROOT / 'tests/issue8.test.js').read_text(encoding='utf-8')
 i = t.index('it("app-window frame() 每帧刷新心跳"')
-j = t.index('const aw = read("ios-desktop/js/app-window.js");', i)
-t = t[:j] + 'const aw = read("ios-desktop/js/app-window-physics.js"); // #284 批24：frame() 随物理循环簇迁出' + t[j + len('const aw = read("ios-desktop/js/app-window.js");'):]
+j = t.index('const aw = read("aosp-desktop/js/app-window.js");', i)
+t = t[:j] + 'const aw = read("aosp-desktop/js/app-window-physics.js"); // #284 批24：frame() 随物理循环簇迁出' + t[j + len('const aw = read("aosp-desktop/js/app-window.js");'):]
 (ROOT / 'tests/issue8.test.js').write_text(t, encoding='utf-8')
 
 # C4 fixes-batch-750：拆分契约 it 重锚（主渲染留宿主·循环迁 physics）+ 吸附 it2 切源 + G2 组
@@ -176,7 +176,7 @@ patch('tests/fixes-batch-750.test.js', [
     expect(appWindow).toContain('export function render(progress, cx, cy)');
     expect(appWindow).toContain("import { startLoop } from './app-window-physics.js';");
     expect(appWindow).toContain('export function renderSubPages(force = false)');
-    expect(read('ios-desktop/js/app-window-physics.js')).toContain('export function startLoop(params)');"""),
+    expect(read('aosp-desktop/js/app-window-physics.js')).toContain('export function startLoop(params)');"""),
     ("""  it('主循环停机前弹簧终值吸附（Spring2D 双轴分支 + 终帧 renderSubPages）', () => {
     expect(src).toContain('[state.posSpring, state.scaleSpring, state.subpageSpring].forEach((s) => {');
     expect(src).toContain('s.x.x = s.x.target; s.x.v = 0;');
@@ -184,7 +184,7 @@ patch('tests/fixes-batch-750.test.js', [
     expect(src).toContain('renderSubPages(true);');
   });""",
      """  it('主循环停机前弹簧终值吸附（Spring2D 双轴分支 + 终帧 renderSubPages·批24随簇迁 physics）', () => {
-    const loop = read('ios-desktop/js/app-window-physics.js');
+    const loop = read('aosp-desktop/js/app-window-physics.js');
     expect(loop).toContain('[state.posSpring, state.scaleSpring, state.subpageSpring].forEach((s) => {');
     expect(loop).toContain('s.x.x = s.x.target; s.x.v = 0;');
     expect(loop).toContain('s.y.x = s.y.target; s.y.v = 0;');
@@ -195,8 +195,8 @@ patch('tests/fixes-batch-750.test.js', [
 G2 = '''
 
 describe('v11.48 · #284 批24 physics 簇单源桥接（G2）', () => {
-  const appWindow = read('ios-desktop/js/app-window.js');
-  const physics = read('ios-desktop/js/app-window-physics.js');
+  const appWindow = read('aosp-desktop/js/app-window.js');
+  const physics = read('aosp-desktop/js/app-window-physics.js');
 
   it('单源真身：startLoop 定义唯一落点在 physics，宿主簇体零残留', () => {
     expect(physics).toContain('export function startLoop(params)');
@@ -226,7 +226,7 @@ describe('v11.48 · #284 批24 physics 簇单源桥接（G2）', () => {
     expect(physics).toContain("} from './app-window-parallel.js';");
     expect(physics).toContain("from './app-window-transitions.js';");
     expect(physics).toContain("from './app-window.js';");
-    expect(read('ios-desktop/js/app-window-parallel.js')).not.toContain("from './app-window.js'");
+    expect(read('aosp-desktop/js/app-window-parallel.js')).not.toContain("from './app-window.js'");
   });
 });
 '''
@@ -237,8 +237,8 @@ t = t.rstrip('\n') + '\n' + G2
 # C5 launch-watchdog：arm/launchLoopGen/正常收敛 settle 三锚切源 physics（接线面留宿主）
 t = (ROOT / 'tests/launch-watchdog.test.js').read_text(encoding='utf-8')
 i = t.index("describe('v11.47 · #225 B. 六条要求接线静态锚（app-window.js 逐字核对）'")
-j = t.index("const core = read('ios-desktop/js/aosp/launch-watchdog.js');", i)
-t = t[:j] + "const core = read('ios-desktop/js/aosp/launch-watchdog.js');\n  const loop = read('ios-desktop/js/app-window-physics.js'); // #284 批24：arm/loopGen/正常收敛锚随物理循环簇迁 physics" + t[j + len("const core = read('ios-desktop/js/aosp/launch-watchdog.js');"):]
+j = t.index("const core = read('aosp-desktop/js/aosp/launch-watchdog.js');", i)
+t = t[:j] + "const core = read('aosp-desktop/js/aosp/launch-watchdog.js');\n  const loop = read('aosp-desktop/js/app-window-physics.js'); // #284 批24：arm/loopGen/正常收敛锚随物理循环簇迁 physics" + t[j + len("const core = read('aosp-desktop/js/aosp/launch-watchdog.js');"):]
 for old, new in [
     ("    expect(src).toContain('launchWatchdog.arm()');\n    expect(src).toContain('if (state.launchLoopGen !== loopGen) return;');",
      "    expect(loop).toContain('launchWatchdog.arm()');\n    expect(loop).toContain('if (state.launchLoopGen !== loopGen) return;');"),
@@ -251,8 +251,8 @@ for old, new in [
 
 # C6 anim-native：⑦ 引擎分派组（六锚）切源 physics
 t = (ROOT / 'tests/anim-native.test.js').read_text(encoding='utf-8')
-i = t.index("const APP_WINDOW_SRC = readFileSync(join(__dirname, '../ios-desktop/js/app-window.js'), 'utf8');")
-t = t[:i] + "const APP_WINDOW_SRC = readFileSync(join(__dirname, '../ios-desktop/js/app-window.js'), 'utf8');\nconst PHYSICS_SRC = readFileSync(join(__dirname, '../ios-desktop/js/app-window-physics.js'), 'utf8'); // #284 批24：startLoop 引擎分派簇迁 physics" + t[i + len("const APP_WINDOW_SRC = readFileSync(join(__dirname, '../ios-desktop/js/app-window.js'), 'utf8');"):]
+i = t.index("const APP_WINDOW_SRC = readFileSync(join(__dirname, '../aosp-desktop/js/app-window.js'), 'utf8');")
+t = t[:i] + "const APP_WINDOW_SRC = readFileSync(join(__dirname, '../aosp-desktop/js/app-window.js'), 'utf8');\nconst PHYSICS_SRC = readFileSync(join(__dirname, '../aosp-desktop/js/app-window-physics.js'), 'utf8'); // #284 批24：startLoop 引擎分派簇迁 physics" + t[i + len("const APP_WINDOW_SRC = readFileSync(join(__dirname, '../aosp-desktop/js/app-window.js'), 'utf8');"):]
 i = t.index("test('startLoop 经 getTransitionRunner 分派引擎（含定时轴 desc 与弹簧 params 双分支）'")
 j = t.index("});", i)
 seg = t[i:j].replace('APP_WINDOW_SRC', 'PHYSICS_SRC')
@@ -263,7 +263,7 @@ t = t[:i] + seg + t[j:]
 t = (ROOT / 'tests/recents-qs-noti.test.js').read_text(encoding='utf-8')
 old = "    expect(aw).toContain('// v7.65：飞行被渲染循环接管（开窗承接/关闭归巢）→ 同步回落飞行期抬高的舞台 z');"
 assert t.count(old) == 1, f'recents 锚异常 ×{t.count(old)}'
-t = t.replace(old, "    expect(src('ios-desktop/js/app-window-physics.js')).toContain('// v7.65：飞行被渲染循环接管（开窗承接/关闭归巢）→ 同步回落飞行期抬高的舞台 z'); // #284 批24：接管分支随簇迁 physics")
+t = t.replace(old, "    expect(src('aosp-desktop/js/app-window-physics.js')).toContain('// v7.65：飞行被渲染循环接管（开窗承接/关闭归巢）→ 同步回落飞行期抬高的舞台 z'); // #284 批24：接管分支随簇迁 physics")
 (ROOT / 'tests/recents-qs-noti.test.js').write_text(t, encoding='utf-8')
 
 # ---------- PART D: 自验 ----------

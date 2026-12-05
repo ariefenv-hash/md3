@@ -1,7 +1,7 @@
 // ==================== e2e-v1038-anim-continuity.mjs — 开/关动画「中间不连贯」真实时间探针 ====================
 //
 // 口径：Playwright + 系统 Chromium 真实时间（非 --virtual-time-budget，避免 rAF 节流假象）。
-// 直接打开 ios-desktop/index.html?nolock=1（动画载体在桌面文档内，探针注入零跨域成本）。
+// 直接打开 aosp-desktop/index.html?nolock=1（动画载体在桌面文档内，探针注入零跨域成本）。
 //
 // 采样通道：
 //  A. MutationObserver 监听 appWindow.style / header.style / appLaunchScreen.style 的
@@ -62,7 +62,7 @@ for (const c of CASES) {
   const page = await ctx.newPage();
   page.on('pageerror', (e) => pageErrors.push(`[${c.name}] ${e.message}`));
 
-  await page.goto(`http://127.0.0.1:${PORT}/ios-desktop/index.html?nolock=1`, { waitUntil: 'load', timeout: 30000 });
+  await page.goto(`http://127.0.0.1:${PORT}/aosp-desktop/index.html?nolock=1`, { waitUntil: 'load', timeout: 30000 });
   await sleep(1500); // 桌面就绪
 
   // 注入探针：MO 相位流 + rAF 心跳

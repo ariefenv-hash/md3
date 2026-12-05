@@ -13,7 +13,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(__dirname, '..');
 const R = (p) => readFileSync(resolve(ROOT, p), 'utf-8');
 
-import { AOD_DEFAULT_IDLE_MS, AOD_MIN_IDLE_MS, normalizeIdleMs, createAodController } from '../ios-desktop/js/aosp/aod-core.js';
+import { AOD_DEFAULT_IDLE_MS, AOD_MIN_IDLE_MS, normalizeIdleMs, createAodController } from '../aosp-desktop/js/aosp/aod-core.js';
 
 /** 假时钟调度器：捕获 (fn,ms)，手动驱动（fired 标记 + cancel 拦截，模拟真实 setTimeout 语义） */
 const fakeScheduler = () => {
@@ -113,12 +113,12 @@ describe('A. aod-core 纯逻辑', () => {
 
 describe('B. 零 rAF 纪律（issue 验收「rAF 停用」）', () => {
   it('B1 aod-core.js / aod-ui.js / aod.css 全文无 requestAnimationFrame', () => {
-    for (const f of ['ios-desktop/js/aosp/aod-core.js', 'ios-desktop/js/aod-ui.js', 'ios-desktop/css/aod.css']) {
+    for (const f of ['aosp-desktop/js/aosp/aod-core.js', 'aosp-desktop/js/aod-ui.js', 'aosp-desktop/css/aod.css']) {
       expect(R(f).includes('requestAnimationFrame')).toBe(false);
     }
   });
   it('B2 分钟跳变走 setTimeout 链（对齐下一分钟边界）', () => {
-    const ui = R('ios-desktop/js/aod-ui.js');
+    const ui = R('aosp-desktop/js/aod-ui.js');
     expect(ui).toMatch(/minuteTimer = setTimeout\(tickMinute,/);
     expect(ui).toMatch(/getMinutes\(\) \+ 1, 0, 0\)/);
   });
@@ -126,7 +126,7 @@ describe('B. 零 rAF 纪律（issue 验收「rAF 停用」）', () => {
 
 describe('C. 接线源码锚', () => {
   it('C1 aod-ui：单源 settings:display-v1 + 锁屏兜底 + 上滑唤醒 + 设置变更跟随', () => {
-    const ui = R('ios-desktop/js/aod-ui.js');
+    const ui = R('aosp-desktop/js/aod-ui.js');
     expect(ui).toContain("localStorage.getItem('settings:display-v1')");
     expect(ui).toMatch(/import \{ lockNow, isLockedNow \} from '\.\/lock-screen\.js'/);
     expect(ui).toMatch(/if \(!isLockedNow\(\)\) lockNow\(\);/);
@@ -135,11 +135,11 @@ describe('C. 接线源码锚', () => {
     expect(ui).toContain('window.__aodTest');
   });
   it('C2 lock-screen：isLockedNow 只读导出（零行为变更）', () => {
-    const ls = R('ios-desktop/js/lock-screen.js');
+    const ls = R('aosp-desktop/js/lock-screen.js');
     expect(ls).toMatch(/export function isLockedNow\(\) \{ return isLocked; \}/);
   });
   it('C3 quick-settings：熄屏按钮绑定 + 锁定磁贴单源升级 aodPowerOff', () => {
-    const qs = R('ios-desktop/js/quick-settings.js');
+    const qs = R('aosp-desktop/js/quick-settings.js');
     expect(qs).toContain("import { aodPowerOff } from './aod-ui.js'");
     // v11.50 #113 重锚：aodBtn 经 GA_ITEM_DEFS 循环装配（data-ga="aod"），不再独立 const
     expect(qs).toContain("{ id: 'aod', icon: 'bedtime', label: '熄屏', danger: false }");
@@ -149,22 +149,22 @@ describe('C. 接线源码锚', () => {
     expect(qs).toMatch(/setTimeout\(\(\) => \{ aodPowerOff\(\); \}, 120\)/);
   });
   it('C4 main.js：initAod 接入初始化序列（通知之后）', () => {
-    const m = R('ios-desktop/js/main.js');
+    const m = R('aosp-desktop/js/main.js');
     expect(m).toContain("import { initAod } from './aod-ui.js'");
     expect(m.indexOf('initAod()')).toBeGreaterThan(m.indexOf('initNotifications()'));
   });
   it('C5 settings：dspAodToggle + store.set aod 单源（v11.50 #284 批 9 接线簇体随迁 settings-pages/display.js）+ 默认关摘要', () => {
-    const st = R('ios-desktop/js/apps/settings.js');
+    const st = R('aosp-desktop/js/apps/settings.js');
     expect(st).toContain('id="dspAodToggle"');
-    const dsp = R('ios-desktop/js/apps/settings-pages/display.js');
+    const dsp = R('aosp-desktop/js/apps/settings-pages/display.js');
     expect(dsp).toContain("store.set('aod', at.checked)");
     expect(st).toMatch(/息屏显示（AOD）/);
   });
   it('C6 index.html + css：aod.css 链接 / powerAodBtn / z=99000 层级窗', () => {
-    const html = R('ios-desktop/index.html');
+    const html = R('aosp-desktop/index.html');
     expect(html).toContain('css/aod.css');
     expect(html).toContain('id="powerAodBtn"');
-    const css = R('ios-desktop/css/aod.css');
+    const css = R('aosp-desktop/css/aod.css');
     expect(css).toMatch(/z-index: 99000/);
     expect(css).toMatch(/aod-breathe/);
   });

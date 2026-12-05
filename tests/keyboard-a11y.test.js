@@ -24,7 +24,7 @@ import { join } from 'node:path';
 const ROOT = join(__dirname, '..');
 const read = (p) => readFileSync(join(ROOT, p), 'utf-8');
 
-const A11Y_SRC = read('ios-desktop/apps/_shared/a11y.js');
+const A11Y_SRC = read('aosp-desktop/apps/_shared/a11y.js');
 
 // #241 引入面（运行时消费方全量，采用率只增不减）
 const A11Y_APPS = [
@@ -165,13 +165,13 @@ describe('v241 C：动态渲染覆盖', () => {
 
 // ---------- D. 引入行全量锚（采用率只增不减） ----------
 describe('v241 D：引入行全量锚', () => {
-  const shell = read('ios-desktop/index.html');
+  const shell = read('aosp-desktop/index.html');
 
   it('D1 壳层 + 12 应用引入行在位（≥13 只增不减）', () => {
     expect(shell).toContain('_shared/a11y.js');
     let count = 0;
     for (const a of A11Y_APPS) {
-      const src = read(`ios-desktop/apps/${a}/index.html`);
+      const src = read(`aosp-desktop/apps/${a}/index.html`);
       expect(src).toContain('_shared/a11y.js');
       count++;
     }
@@ -186,7 +186,7 @@ describe('v241 D：引入行全量锚', () => {
   it('D3 有 attribute 形态 onclick 缺口的应用必须已引入 a11y（防新缺口游离）', () => {
     // v11.50 标签级实测：有缺口的应用集合必须被引入面覆盖（js/apps/*.js 的 DOM 在壳层）
     const gapApps = new Set();
-    const appsDir = join(ROOT, 'ios-desktop/apps');
+    const appsDir = join(ROOT, 'aosp-desktop/apps');
     for (const app of readdirSync(appsDir)) {
       const p = join(appsDir, app, 'index.html');
       if (!existsSync(p)) continue;

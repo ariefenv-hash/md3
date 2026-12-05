@@ -20,10 +20,10 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const MAIN = readFileSync(join(ROOT, 'ios-desktop/js/main.js'), 'utf-8');
-const BUS = readFileSync(join(ROOT, 'ios-desktop/js/app-bus.js'), 'utf-8');
-const PSTACK = readFileSync(join(ROOT, 'ios-desktop/js/page-stack.js'), 'utf-8');
-const FREEZE = readFileSync(join(ROOT, 'ios-desktop/js/bg-freeze.js'), 'utf-8');
+const MAIN = readFileSync(join(ROOT, 'aosp-desktop/js/main.js'), 'utf-8');
+const BUS = readFileSync(join(ROOT, 'aosp-desktop/js/app-bus.js'), 'utf-8');
+const PSTACK = readFileSync(join(ROOT, 'aosp-desktop/js/page-stack.js'), 'utf-8');
+const FREEZE = readFileSync(join(ROOT, 'aosp-desktop/js/bg-freeze.js'), 'utf-8');
 
 describe('v169 main.js：__system.on/off 统一订阅 API（#169 注入面）', () => {
   it('on：BUS_DELIVER 过滤 + 监听表 + __busHooked 单次挂监听 + 返回退订函数', () => {

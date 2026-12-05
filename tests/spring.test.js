@@ -17,7 +17,7 @@ import {
   CLOSE_PARAMS,
   Spring,
   Spring2D,
-} from '../ios-desktop/js/spring.js';
+} from '../aosp-desktop/js/spring.js';
 
 const DT = 1 / 120;        // 120Hz 帧间隔（与桌面高频刷新一致）
 const MAX_SECONDS = 8;     // 收敛判定上限模拟时长

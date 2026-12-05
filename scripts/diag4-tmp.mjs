@@ -1,6 +1,6 @@
 import { chromium } from 'playwright';
 const EXE = '/home/z/.cache/ms-playwright/chromium-1200/chrome-linux64/chrome';
-const BASE = 'http://127.0.0.1:8081/ios-desktop/index.html';
+const BASE = 'http://127.0.0.1:8081/aosp-desktop/index.html';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const browser = await chromium.launch({ headless: true, executablePath: EXE });
 const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });

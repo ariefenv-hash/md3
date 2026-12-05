@@ -10,8 +10,8 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const CORE_SRC = readFileSync(join(ROOT, 'ios-desktop/js/chatbot-core.js'), 'utf8');
-const PAGE_SRC = readFileSync(join(ROOT, 'ios-desktop/apps/messages/index.html'), 'utf8');
+const CORE_SRC = readFileSync(join(ROOT, 'aosp-desktop/js/chatbot-core.js'), 'utf8');
+const PAGE_SRC = readFileSync(join(ROOT, 'aosp-desktop/apps/messages/index.html'), 'utf8');
 
 // ---------- 沙箱提取（经典脚本 IIFE → window.__chatbotCore） ----------
 const ctx = { window: {} };
@@ -352,8 +352,8 @@ describe('v8.56 #63 core：持久化归一（normalizeBotState）', () => {
     expect(core.normalizeBotState('str').version).toBe(1);
     expect(core.MSG_CAP).toBe(200);
   });
-  it('页面读写键 ios-desktop:messages-bots-v1 + normalizeBotState 接线（v11.50 #283 批4b 收编）', () => {
-    expect(PAGE_SRC).toContain("const BOT_STATE_KEY = 'ios-desktop:messages-bots-v1'");
+  it('页面读写键 aosp-desktop:messages-bots-v1 + normalizeBotState 接线（v11.50 #283 批4b 收编）', () => {
+    expect(PAGE_SRC).toContain("const BOT_STATE_KEY = 'aosp-desktop:messages-bots-v1'");
     expect(PAGE_SRC).toContain('window.__chatbotCore.normalizeBotState');
   });
 });

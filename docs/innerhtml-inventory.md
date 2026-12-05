@@ -1,7 +1,7 @@
 # innerHTML 数据来源分级清单（#274 一期 · 生成件）
 
 > **生成器**：`scripts/audit-innerhtml.mjs`（默认 check 模式逐字节比对，`--write` 再生——生成件随树再生纪律）。
-> **扫描面**：`ios-desktop/js` + `ios-desktop/apps`（除 vendor/）`.innerHTML =` 与 `.innerHTML +=` 赋值语句；语句级提取（括号/字符串/模板串平衡）。
+> **扫描面**：`aosp-desktop/js` + `aosp-desktop/apps`（除 vendor/）`.innerHTML =` 与 `.innerHTML +=` 赋值语句；语句级提取（括号/字符串/模板串平衡）。
 > **三档口径**：A 零插值静态（内部常量）· B 有插值/动态 RHS 且语句内含 escape 助手（`escapeHtml` / `__mdEscape` / `sanitizeHtml`）· C 有插值/动态 RHS 未见 escape（**待人工定性面，非确认漏洞**）。
 > **数据来源**：标识符启发词表（用户输入/网络/文件系统/内部），token 精确匹配，仅作二期排查引导；`内部` = 词表零命中。
 > **快照**：package.json 11.26.0 · 总数 271 = A 136 + B 11 + C 124（守恒由 tests/innerhtml-inventory.test.js 守护）。

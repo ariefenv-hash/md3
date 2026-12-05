@@ -3,7 +3,7 @@
 // #245「统一」档批 1（R127 窗）：全库裸 cubic-bezier 精确等值收口到
 // --md-easing-* 运动令牌（#239 令牌组 + spring-legacy 自创档）后的护栏：
 //
-//   默认（报告）：扫描 ios-desktop/**/*.css + *.html，输出令牌消费/裸曲线/
+//   默认（报告）：扫描 aosp-desktop/**/*.css + *.html，输出令牌消费/裸曲线/
 //     令牌化率与裸曲线值分布（批 2 遗留清单）
 //   --check（防回退门禁）：与 scripts/motion-token-baseline.json 水位对账，
 //     令牌消费数低于水位 或 非遗留裸曲线数高于水位 → exit 1
@@ -22,7 +22,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const TARGET = path.join(root, 'ios-desktop');
+const TARGET = path.join(root, 'aosp-desktop');
 const BASELINE = path.join(root, 'scripts', 'motion-token-baseline.json');
 const argv = process.argv.slice(2);
 const MODE = argv.includes('--check') ? 'check' : argv.includes('--update') ? 'update' : 'report';

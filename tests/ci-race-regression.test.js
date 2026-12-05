@@ -15,14 +15,14 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
-import { IIOAnimator } from '../ios-desktop/js/aosp/interruptible-in-out-animator.js';
-import { EMPHASIZED_ACCELERATE } from '../ios-desktop/js/aosp/interpolators.js';
-import { U_TIMINGS } from '../ios-desktop/js/aosp/popup-timings.js';
+import { IIOAnimator } from '../aosp-desktop/js/aosp/interruptible-in-out-animator.js';
+import { EMPHASIZED_ACCELERATE } from '../aosp-desktop/js/aosp/interpolators.js';
+import { U_TIMINGS } from '../aosp-desktop/js/aosp/popup-timings.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const R = (p) => readFileSync(join(__dirname, '..', p), 'utf8');
-const MAIN_SRC = () => R('ios-desktop/js/main.js');
-const DESKTOP_SRC = () => R('ios-desktop/js/desktop.js');
+const MAIN_SRC = () => R('aosp-desktop/js/main.js');
+const DESKTOP_SRC = () => R('aosp-desktop/js/desktop.js');
 const S4_SRC = () => R('tests/split-popup-timings.test.js');
 const VITEST_CFG = () => R('vitest.config.js');
 
@@ -88,9 +88,9 @@ describe('#232 · 根因 1：resize/orientationchange teardown 竞态（run 438�
   test('A3 行为：rAF 缺席（模拟 teardown）时 switchDesktopPage(...,false) 不抛错且过渡同步恢复', async () => {
     // 先按正常环境完成模块加载（import 链可能触碰 rAF），再 stub 掉全局 rAF 模拟
     // happy-dom 已拆环境 —— 正是 run 438 堆栈里 double-rAF 抛 ReferenceError 的条件。
-    const { dom } = await import('../ios-desktop/js/dom.js');
-    const { state } = await import('../ios-desktop/js/state.js');
-    const { switchDesktopPage } = await import('../ios-desktop/js/desktop.js');
+    const { dom } = await import('../aosp-desktop/js/dom.js');
+    const { state } = await import('../aosp-desktop/js/state.js');
+    const { switchDesktopPage } = await import('../aosp-desktop/js/desktop.js');
 
     const fakeEl = () => ({
       style: { transition: 'sentinel', transform: '' },

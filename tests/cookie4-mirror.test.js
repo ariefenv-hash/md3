@@ -25,8 +25,8 @@ const src = (p) => readFileSync(join(ROOT, p), 'utf-8');
  *   注：轮廓含弧采样固有 0 距相邻重复点（全部七形皆有，非本缺陷特征，不作判据）。
  */
 describe('v8.18 · #44 cookie4 镜像参数修正（四芒星尖角过重）', () => {
-  const m3eJs = src('ios-desktop/js/m3e.js');
-  const miniJs = src('ios-desktop/apps/translate/m3e-mini.js');
+  const m3eJs = src('aosp-desktop/js/m3e.js');
+  const miniJs = src('aosp-desktop/apps/translate/m3e-mini.js');
 
   const valleyMaxR = (shape) => {
     let m = 0;
@@ -54,12 +54,12 @@ describe('v8.18 · #44 cookie4 镜像参数修正（四芒星尖角过重）', (
     expect(m3eJs).toContain('[pt(0.961, 0.039, 0.426), pt(1.001, 0.428), pt(1.000, 0.609, 1.0)], 2, 0.5, 0.5, true)));');
     // 三份 mini 副本同修（v777 字节一致约束）
     for (const p of ['apps/_shared/m3e-mini.js', 'apps/messages/m3e-mini.js', 'apps/translate/m3e-mini.js']) {
-      expect(src(`ios-desktop/${p}`)).toContain('4, 0.5, 0.5, false)));');
+      expect(src(`aosp-desktop/${p}`)).toContain('4, 0.5, 0.5, false)));');
     }
   });
 
   test('行为级·谷部圆角恢复：谷向（±3°）轮廓最大半径 ≈ 0.440（reflex 凸起），阈值 > 0.38', async () => {
-    const { M3E_LOADER_SHAPES } = await import(join(ROOT, 'ios-desktop/js/m3e.js'));
+    const { M3E_LOADER_SHAPES } = await import(join(ROOT, 'aosp-desktop/js/m3e.js'));
     const vm = valleyMaxR(M3E_LOADER_SHAPES[5]);
     expect(vm).toBeGreaterThan(0.38);
     expect(vm).toBeLessThan(0.48); // 上界守卫：谷不得外溢至尖区（尖 0.600）
@@ -75,20 +75,20 @@ describe('v8.18 · #44 cookie4 镜像参数修正（四芒星尖角过重）', (
     expect(vmMirror).toBeLessThan(0.36); // 谷部圆角被吞（实测 0.332 vs 修复 0.440）
     expect(tipMirror).toBeGreaterThan(0.63); // 尖角过重直接量化（实测 0.665 贴近锐顶 0.707，修复 0.600）
     // 与修复版双指标分离度实证
-    const { M3E_LOADER_SHAPES } = await import(join(ROOT, 'ios-desktop/js/m3e.js'));
+    const { M3E_LOADER_SHAPES } = await import(join(ROOT, 'aosp-desktop/js/m3e.js'));
     expect(valleyMaxR(M3E_LOADER_SHAPES[5]) - vmMirror).toBeGreaterThan(0.08);
     expect(tipMirror - tipMinR(M3E_LOADER_SHAPES[5])).toBeGreaterThan(0.03);
   });
 
   test('行为级·尖角圆滑守卫：尖向（±3°）轮廓最小半径 ≈ 0.600（0.258 尖弧削角；锐顶 0.707），区间锚定', async () => {
-    const { M3E_LOADER_SHAPES } = await import(join(ROOT, 'ios-desktop/js/m3e.js'));
+    const { M3E_LOADER_SHAPES } = await import(join(ROOT, 'aosp-desktop/js/m3e.js'));
     const tr = tipMinR(M3E_LOADER_SHAPES[5]);
     expect(tr).toBeGreaterThan(0.55); // 尖顶点 0.707 被削至 0.600 = 圆滑
     expect(tr).toBeLessThan(0.63);
   });
 
   test('mini 同构：__m3eMini.shapes[5]（cookie4）与宿主逐点一致（双端同步修正）', async () => {
-    const { M3E_LOADER_SHAPES } = await import(join(ROOT, 'ios-desktop/js/m3e.js'));
+    const { M3E_LOADER_SHAPES } = await import(join(ROOT, 'aosp-desktop/js/m3e.js'));
     const fakeWindow = {};
     new Function('window', miniJs)(fakeWindow);
     const mini = fakeWindow.__m3eMini;
@@ -100,7 +100,7 @@ describe('v8.18 · #44 cookie4 镜像参数修正（四芒星尖角过重）', (
   });
 
   test('morph 链完整性：七形两两形变缓冲重建无断裂', async () => {
-    const { M3E_LOADER_MORPHS } = await import(join(ROOT, 'ios-desktop/js/m3e.js'));
+    const { M3E_LOADER_MORPHS } = await import(join(ROOT, 'aosp-desktop/js/m3e.js'));
     expect(M3E_LOADER_MORPHS).toHaveLength(7);
     for (const m of M3E_LOADER_MORPHS) {
       expect(m).toBeTruthy();

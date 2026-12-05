@@ -7,11 +7,11 @@
 // ⑥ 平板 4 列近方磁贴（96px 基高 × squish）+ ON 24px
 // ⑦ 全程零 pageerror
 //
-// 用法：MD3_BASE=http://127.0.0.1:8791/md3/ios-desktop/index.html?nolock=1 node scripts/e2e-v782-qs-motion.mjs
+// 用法：MD3_BASE=http://127.0.0.1:8791/md3/aosp-desktop/index.html?nolock=1 node scripts/e2e-v782-qs-motion.mjs
 import { chromium } from 'playwright';
 import { mkdirSync } from 'node:fs';
 
-const LIVE = process.env.MD3_BASE || 'https://ariefenv-hash.github.io/md3/ios-desktop/index.html?nolock=1';
+const LIVE = process.env.MD3_BASE || 'https://ariefenv-hash.github.io/md3/aosp-desktop/index.html?nolock=1';
 const OUT = process.env.E2E_OUT || '/home/z/my-project/e2e-v782';
 mkdirSync(OUT, { recursive: true });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));

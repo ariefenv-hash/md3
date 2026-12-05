@@ -21,9 +21,9 @@ import {
   resolveVisibleActions,
   createConfirmMachine,
   createShutdownStage,
-} from '../ios-desktop/js/aosp/global-actions.js';
+} from '../aosp-desktop/js/aosp/global-actions.js';
 
-const R = (p) => join(dirname(fileURLToPath(import.meta.url)), '..', 'ios-desktop', p);
+const R = (p) => join(dirname(fileURLToPath(import.meta.url)), '..', 'aosp-desktop', p);
 const QS = readFileSync(R('js/quick-settings.js'), 'utf8');
 const HTML = readFileSync(R('index.html'), 'utf8');
 const CSS = readFileSync(R('css/pull-panels.css'), 'utf8');

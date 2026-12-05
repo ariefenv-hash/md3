@@ -18,10 +18,10 @@ import {
   KEYBOARD_ROWS, ADJACENT_MIN_LEN, REPEAT_MIN_LEN, COMMON_WEAK_SET, PBKDF2_ITERATIONS,
   findAdjacentRun, findRepeatingRun, findSequentialRun, assessPassword,
   generateSalt, hashPassword, verifyPassword,
-} from '../ios-desktop/js/aosp/weak-password-heuristics.js';
+} from '../aosp-desktop/js/aosp/weak-password-heuristics.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const SRC = readFileSync(join(ROOT, 'ios-desktop/js/aosp/weak-password-heuristics.js'), 'utf-8');
+const SRC = readFileSync(join(ROOT, 'aosp-desktop/js/aosp/weak-password-heuristics.js'), 'utf-8');
 const PKG = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf-8'));
 
 describe('v11.50 #185 常量面', () => {

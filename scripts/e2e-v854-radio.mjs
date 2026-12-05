@@ -31,7 +31,7 @@ import { fileURLToPath } from 'node:url';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(root, 'docs/v854');
 mkdirSync(OUT, { recursive: true });
-const BASE = 'http://127.0.0.1:8085/ios-desktop/index.html?nolock=1';
+const BASE = 'http://127.0.0.1:8085/aosp-desktop/index.html?nolock=1';
 const EXE = '/home/z/.cache/ms-playwright/chromium-1200/chrome-linux64/chrome';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -149,7 +149,7 @@ const listB = await frame.evaluate(() => ({
   src: document.getElementById('rdSrc').textContent,
   names: Array.from(document.querySelectorAll('.rd-sname')).map((n) => n.textContent),
   firstMeta: document.querySelector('.rd-smeta')?.textContent,
-  cache: !!localStorage.getItem('ios-desktop:radio-cache-v1'),
+  cache: !!localStorage.getItem('aosp-desktop:radio-cache-v1'),
 }));
 A('过滤管线：11 条 fixture → 6 台（双坑/重复/无URL 全剔除）', listB.count === '6' && listB.names.length === 6, `count=${listB.count}`);
 A('票数降序：CNR-1 居首 + 陷阱台不在列', listB.names[0] === 'CNR-1 中国之声' &&
@@ -194,7 +194,7 @@ await frame.evaluate(() => {
 await sleep(120);
 const volD = await frame.evaluate(() => ({
   vol: document.getElementById('rdAudio').volume,
-  saved: JSON.parse(localStorage.getItem('ios-desktop:radio-state-v1')).volume,
+  saved: JSON.parse(localStorage.getItem('aosp-desktop:radio-state-v1')).volume,
 }));
 A('音量即时同步 0.4 + 持久化', volD.vol === 0.4 && volD.saved === 0.4, JSON.stringify(volD));
 

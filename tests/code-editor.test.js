@@ -17,14 +17,14 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const CORE_SRC = readFileSync(join(ROOT, 'ios-desktop/js/code-editor-core.js'), 'utf8');
-const PAGE_SRC = readFileSync(join(ROOT, 'ios-desktop/apps/code-editor/index.html'), 'utf8');
-const APP_MJS_SRC = readFileSync(join(ROOT, 'ios-desktop/apps/code-editor/app.mjs'), 'utf8');
-const SHELL_SRC = readFileSync(join(ROOT, 'ios-desktop/js/apps/code-editor.js'), 'utf8');
-const APPSDATA_SRC = readFileSync(join(ROOT, 'ios-desktop/js/apps-data.js'), 'utf8');
-const ICONS_SRC = readFileSync(join(ROOT, 'ios-desktop/js/app-icons.js'), 'utf8');
-const TCORE_SRC = readFileSync(join(ROOT, 'ios-desktop/js/terminal-core.js'), 'utf8');
-const TERM_SRC = readFileSync(join(ROOT, 'ios-desktop/apps/terminal/index.html'), 'utf8');
+const CORE_SRC = readFileSync(join(ROOT, 'aosp-desktop/js/code-editor-core.js'), 'utf8');
+const PAGE_SRC = readFileSync(join(ROOT, 'aosp-desktop/apps/code-editor/index.html'), 'utf8');
+const APP_MJS_SRC = readFileSync(join(ROOT, 'aosp-desktop/apps/code-editor/app.mjs'), 'utf8');
+const SHELL_SRC = readFileSync(join(ROOT, 'aosp-desktop/js/apps/code-editor.js'), 'utf8');
+const APPSDATA_SRC = readFileSync(join(ROOT, 'aosp-desktop/js/apps-data.js'), 'utf8');
+const ICONS_SRC = readFileSync(join(ROOT, 'aosp-desktop/js/app-icons.js'), 'utf8');
+const TCORE_SRC = readFileSync(join(ROOT, 'aosp-desktop/js/terminal-core.js'), 'utf8');
+const TERM_SRC = readFileSync(join(ROOT, 'aosp-desktop/apps/terminal/index.html'), 'utf8');
 
 // ---------- 沙箱提取（经典脚本 IIFE → window.__codeEditorCore） ----------
 const ctx = { window: {} };
@@ -33,7 +33,7 @@ const core = ctx.window.__codeEditorCore;
 
 describe('v8.50 #32 core：常量与联动入口', () => {
   it('存储键与常量：STATE_KEY / DEEP_LINK_EVENT / 1MB 大文件阈值 / 256KB 关换行阈值', () => {
-    expect(core.STATE_KEY).toBe('ios-desktop:code-editor-v1');
+    expect(core.STATE_KEY).toBe('aosp-desktop:code-editor-v1');
     expect(core.DEEP_LINK_EVENT).toBe('code-editor/open');
     expect(core.BIG_FILE_BYTES).toBe(1024 * 1024);
     expect(core.BIG_WARN_BYTES).toBe(256 * 1024);
@@ -216,7 +216,7 @@ describe('v8.50 #32 core：终端深链解析（`code <file>` 联动入口）', 
 
 describe('v8.50 #32 页面接线锚（index.html + app.mjs）', () => {
   it('CM6 vendor 离线内嵌 bundle 存在且体积受控（<700KB minified）', () => {
-    const bundlePath = join(ROOT, 'ios-desktop/apps/_shared/vendor/codemirror-bundle.mjs');
+    const bundlePath = join(ROOT, 'aosp-desktop/apps/_shared/vendor/codemirror-bundle.mjs');
     expect(existsSync(bundlePath)).toBe(true);
     const size = statSync(bundlePath).size;
     expect(size).toBeGreaterThan(100 * 1024);   // 完整 bundle 非空壳

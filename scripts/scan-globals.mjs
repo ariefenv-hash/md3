@@ -3,14 +3,14 @@
 // 本脚本是登记表的单一真源生成器：
 //   node scripts/scan-globals.mjs            → 写 docs/globals-registry.json + docs/globals-registry.md
 //   node scripts/scan-globals.mjs --check    → 只校验源树与登记表一致（不一致 exit 1，供 CI/手跑）
-// 纯函数（extractGlobals/classify）可被 tests/v242 直接 import 锚定；扫描范围：ios-desktop/**/*.{js,mjs,html}，
+// 纯函数（extractGlobals/classify）可被 tests/v242 直接 import 锚定；扫描范围：aosp-desktop/**/*.{js,mjs,html}，
 // 豁免 *.min.js（vendor）与 dist（构建产物非源）。括号形式 window["__X"] 全库实测为零，不设规则（负向锚在测试）。
 import { readFileSync, writeFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join, relative, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const SCAN_ROOTS = ['ios-desktop'];
+const SCAN_ROOTS = ['aosp-desktop'];
 const SKIP_PARTS = new Set(['node_modules', 'dist', '.git']);
 const NAME_RE = /window\.(__[a-zA-Z0-9_]+)/g;
 const DEF_RE = /window\.(__[a-zA-Z0-9_]+)\s*=[^=]/;

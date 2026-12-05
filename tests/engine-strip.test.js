@@ -12,7 +12,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const auditPath = path.join(root, 'scripts', 'audit-app-quality.mjs');
-const photosHtml = readFileSync(path.join(root, 'ios-desktop/apps/photos/index.html'), 'utf-8');
+const photosHtml = readFileSync(path.join(root, 'aosp-desktop/apps/photos/index.html'), 'utf-8');
 const VB = JSON.parse(readFileSync(path.join(root, 'scripts', 'visual-baseline.json'), 'utf-8'));
 
 describe('v265 A · stripCssJsComments 属性值守护（引擎盲区修复）', () => {

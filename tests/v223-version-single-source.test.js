@@ -26,7 +26,7 @@ function runNode(script, args) {
 describe('v223 · A 组 · 消费面静态锚', () => {
   const sw = readFileSync(path.join(repoRoot, 'sw.js'), 'utf-8');
   const vc = readFileSync(path.join(repoRoot, 'vite.config.js'), 'utf-8');
-  const st = readFileSync(path.join(repoRoot, 'ios-desktop', 'js', 'apps', 'settings.js'), 'utf-8');
+  const st = readFileSync(path.join(repoRoot, 'aosp-desktop', 'js', 'apps', 'settings.js'), 'utf-8');
   const rd = readFileSync(path.join(repoRoot, 'README.md'), 'utf-8');
   const pkg = JSON.parse(readFileSync(path.join(repoRoot, 'package.json'), 'utf-8'));
 

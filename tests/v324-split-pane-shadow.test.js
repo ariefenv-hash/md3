@@ -23,7 +23,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const CSS = readFileSync(path.join(ROOT, 'ios-desktop/css/split-screen.css'), 'utf-8');
+const CSS = readFileSync(path.join(ROOT, 'aosp-desktop/css/split-screen.css'), 'utf-8');
 
 describe('#324 窗格投影收敛（v11.50）', () => {
   it('A1 .split-pane 窗口投影 = 收敛值 0 2px 12px（裙边不越 24px 分栏带）', () => {
@@ -42,7 +42,7 @@ describe('#324 窗格投影收敛（v11.50）', () => {
   });
 
   it('A4 菜单本体零阴影语义不受本卡影响（.fj-sheet 无 box-shadow 声明，#215 面零触碰）', () => {
-    const filesCss = readFileSync(path.join(ROOT, 'ios-desktop/css/files-app.css'), 'utf-8');
+    const filesCss = readFileSync(path.join(ROOT, 'aosp-desktop/css/files-app.css'), 'utf-8');
     expect(filesCss).toMatch(/\.fj-sheet\s*\{[^}]*\}/);
     expect(filesCss).not.toMatch(/\.fj-sheet\s*\{[^}]*box-shadow/);
   });

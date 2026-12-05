@@ -22,18 +22,18 @@ import {
   daysToBitmask, bitmaskToDays, nextDay, prevDay, isScheduleInRange, evalScheduleRules,
   categoryAllows, categoryFromNotification, shouldEnqueueNotification, shouldPeekNotification,
   deviceEffectsOverlayStyle, defaultZenState, normalizeZenState, createZenStore,
-} from '../ios-desktop/js/aosp/zen-mode.js';
+} from '../aosp-desktop/js/aosp/zen-mode.js';
 import {
   HUN_DECAY_MS, HUN_TOUCH_ACCEPTANCE_MS,
-} from '../ios-desktop/js/aosp/heads-up-timing.js';
+} from '../aosp-desktop/js/aosp/heads-up-timing.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const ZEN = readFileSync(join(ROOT, 'ios-desktop/js/aosp/zen-mode.js'), 'utf-8');
-const NOTI = readFileSync(join(ROOT, 'ios-desktop/js/notifications.js'), 'utf-8');
-const QS = readFileSync(join(ROOT, 'ios-desktop/js/quick-settings.js'), 'utf-8');
+const ZEN = readFileSync(join(ROOT, 'aosp-desktop/js/aosp/zen-mode.js'), 'utf-8');
+const NOTI = readFileSync(join(ROOT, 'aosp-desktop/js/notifications.js'), 'utf-8');
+const QS = readFileSync(join(ROOT, 'aosp-desktop/js/quick-settings.js'), 'utf-8');
 // #284 批21（v11.50）：ZenDeviceEffects overlay/规则 eval/电池节省簇归源 js/qs-zen.js（§3.5 表第五行）——接线锚随簇切源
-const QSZEN = readFileSync(join(ROOT, 'ios-desktop/js/qs-zen.js'), 'utf-8');
-const LOCK = readFileSync(join(ROOT, 'ios-desktop/js/lock-screen.js'), 'utf-8');
+const QSZEN = readFileSync(join(ROOT, 'aosp-desktop/js/qs-zen.js'), 'utf-8');
+const LOCK = readFileSync(join(ROOT, 'aosp-desktop/js/lock-screen.js'), 'utf-8');
 
 // —— 内存 storage 桩（工厂隔离测试用） ——
 function memStorage() {
@@ -305,7 +305,7 @@ describe('v11.50 #198 出厂默认态 + 存储版本化（XML_VERSION_MODES_UI �
     expect(s.getState().rules).toHaveLength(0);
   });
   it('持久化键与 schema 版本常量（AOMP MANUAL_RULE_ID / 版本化迁移锚）', () => {
-    expect(ZEN_STORAGE_KEY).toBe('ios-desktop:zen-mode');
+    expect(ZEN_STORAGE_KEY).toBe('aosp-desktop:zen-mode');
     expect(ZEN_SCHEMA_VERSION).toBe(1);
     expect(MANUAL_RULE_ID).toBe('MANUAL_RULE');
   });

@@ -25,9 +25,9 @@ const INV = JSON.parse(readFileSync(join(ROOT, 'docs/audits/duplicate-inventory.
 // 已知同内容组白名单（sha256）：新增组即红——红=提醒先登记 #269 再扩此清单（增量拦截语义）
 const KNOWN_GROUPS = ['367aac9d1f2f2caf54e8f35e6c37f205a2d956ae525d4ca9f7a817c0cbb656b8'];
 const M3E_FILES = [
-  'ios-desktop/apps/_shared/m3e-mini.js',
-  'ios-desktop/apps/messages/m3e-mini.js',
-  'ios-desktop/apps/translate/m3e-mini.js',
+  'aosp-desktop/apps/_shared/m3e-mini.js',
+  'aosp-desktop/apps/messages/m3e-mini.js',
+  'aosp-desktop/apps/translate/m3e-mini.js',
 ];
 
 describe('v11.50 #269 同内容多副本清单（duplicate-inventory 单真源）', () => {

@@ -14,7 +14,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const R = (p) => readFileSync(resolve(__dirname, '..', p), 'utf-8');
 import {
   QS_TILE_ORDER_KEY, loadTileOrder, saveTileOrder, applyTileOrder, reorderTiles,
-} from '../ios-desktop/js/qs-tiles.js';
+} from '../aosp-desktop/js/qs-tiles.js';
 
 const T = (id) => ({ id, name: id.toUpperCase(), sub: '', iconKey: 'settings', active: true, size: 'small' });
 
@@ -66,10 +66,10 @@ describe('v11.50 #34 A — 纯逻辑四函数（零 DOM 直测）', () => {
 });
 
 describe('v11.50 #34 B — 接线锚（quick-settings 六面 + CSS 三面 · 批22 编辑簇归源 qs-edit.js）', () => {
-  const qs = R('ios-desktop/js/quick-settings.js');
-  const qse = R('ios-desktop/js/qs-edit.js');
-  const qt = R('ios-desktop/js/qs-tiles.js');
-  const css = R('ios-desktop/css/pull-panels.css');
+  const qs = R('aosp-desktop/js/quick-settings.js');
+  const qse = R('aosp-desktop/js/qs-edit.js');
+  const qt = R('aosp-desktop/js/qs-tiles.js');
+  const css = R('aosp-desktop/css/pull-panels.css');
 
   it('import 四函数 + init 启动恢复（applyTileOrder(loadTileOrder)）', () => {
     expect(qs).toContain('QS_TILE_ORDER_KEY, loadTileOrder, saveTileOrder, applyTileOrder, reorderTiles');
@@ -97,8 +97,8 @@ describe('v11.50 #34 B — 接线锚（quick-settings 六面 + CSS 三面 · 批
     expect(qse).toMatch(/function persistTileOrder\(\) \{\s*\n\s*saveTileOrder\(activeTiles\.map\(\(t\) => t\.id\)/);
   });
 
-  it('qs-tiles.js 常量与四函数导出齐 + KEY 命名对齐 ios-desktop:qs-tile-order', () => {
-    expect(qt).toContain("export const QS_TILE_ORDER_KEY = 'ios-desktop:qs-tile-order';");
+  it('qs-tiles.js 常量与四函数导出齐 + KEY 命名对齐 aosp-desktop:qs-tile-order', () => {
+    expect(qt).toContain("export const QS_TILE_ORDER_KEY = 'aosp-desktop:qs-tile-order';");
     for (const fn of ['loadTileOrder', 'saveTileOrder', 'applyTileOrder', 'reorderTiles']) {
       expect(qt).toMatch(new RegExp(`export function ${fn}\\(`));
     }
@@ -112,7 +112,7 @@ describe('v11.50 #34 B — 接线锚（quick-settings 六面 + CSS 三面 · 批
   });
 
   it('v7.62 既有锚保持：尺寸表 KEY 与 bindResizeHandle 未被破坏（批22 随簇归源）', () => {
-    expect(qt).toContain("export const TILE_SIZE_KEY = 'ios-desktop:qs-tile-sizes';");
+    expect(qt).toContain("export const TILE_SIZE_KEY = 'aosp-desktop:qs-tile-sizes';");
     expect(qse).toContain('function bindResizeHandle(handle, tileEl, tile)');
     expect(qse).toContain('saveTileSizes(tileSizes, typeof localStorage');
   });

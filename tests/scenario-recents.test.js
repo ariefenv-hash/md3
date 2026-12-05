@@ -24,7 +24,7 @@ const cardByAppId = (id) => deck.querySelector(`.recent-app-card[data-app-id="${
 
 beforeAll(async () => {
   W = await bootDesktop();
-  recent = await import('../ios-desktop/js/recent-apps.js');
+  recent = await import('../aosp-desktop/js/recent-apps.js');
   deck = document.getElementById('recentCardsDeck');
   W.__lockTest.instantUnlock();
   // happy-dom 的 setPointerCapture 对合成 pointerId 可能抛异常 —— 测试层替身

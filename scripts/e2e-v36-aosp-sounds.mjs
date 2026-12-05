@@ -14,7 +14,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const PORT = 8978;
-const BASE = `http://127.0.0.1:${PORT}/ios-desktop/index.html`; // 真锁屏路径（不 nolock）
+const BASE = `http://127.0.0.1:${PORT}/aosp-desktop/index.html`; // 真锁屏路径（不 nolock）
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const results = [];

@@ -20,8 +20,8 @@ const src = (p) => readFileSync(join(ROOT, p), 'utf-8');
  * 附带（议题执行要点）：边缘翻页区 48→60、驻留 300→500ms（~60dp/~500ms 才翻页）。
  */
 describe('v8.19 · #41 图标拖拽与页面滚动解耦', () => {
-  const mainJs = src('ios-desktop/js/main.js');
-  const dragJs = src('ios-desktop/js/drag-reorder.js');
+  const mainJs = src('aosp-desktop/js/main.js');
+  const dragJs = src('aosp-desktop/js/drag-reorder.js');
 
   const slice = (s, startRe, endRe) => {
     const a = s.search(startRe);
@@ -59,7 +59,7 @@ describe('v8.19 · #41 图标拖拽与页面滚动解耦', () => {
   });
 
   test('lift 动画体系在位（放大 + 深层投影，v7.84 → v11.60 白 rim 剔除）：拖起跟手仍 1:1', () => {
-    const css = src('ios-desktop/css/desktop.css');
+    const css = src('aosp-desktop/css/desktop.css');
     // v11.60 拟物高光剔除：外圈白色 drop-shadow（0 0 16px rgba(255,255,255,.15)）与
     // 1px 白 rim（0 0 0 1px rgba(255,255,255,.25)）退役；浮起语义 = 黑投影 + JS 放大，不变。
     expect(css).toMatch(/\.app-icon\.dragging-active,[^]*?filter: drop-shadow\(0 20px 30px rgba\(0, 0, 0, 0\.55\)\);/s);

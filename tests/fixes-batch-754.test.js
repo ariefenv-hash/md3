@@ -14,7 +14,7 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
-import { initM3Switch } from '../ios-desktop/js/m3-controls.js';
+import { initM3Switch } from '../aosp-desktop/js/m3-controls.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => readFileSync(join(root, p), 'utf-8');
@@ -224,7 +224,7 @@ describe('v7.54 → ③ lostpointercapture 兜底 + v7.49 语义回归', () => {
 });
 
 describe('v7.54 源码锚定', () => {
-  const src = read('ios-desktop/js/m3-controls.js');
+  const src = read('aosp-desktop/js/m3-controls.js');
 
   it('比例入队前钳制 [0,1]（哨兵冲突根治）', () => {
     // v7.89 重锚：TRAVEL → DRAG_TRAVEL（常量名与 A17 规格段对齐）
@@ -268,10 +268,10 @@ describe('v7.54 源码锚定', () => {
 });
 
 describe('v7.54 → ⓪ 「桌面与 Dock」设置入口补挂（v7.53 孤岛页根治）', () => {
-  const tp = read('ios-desktop/js/apps/settings-two-pane.js');
+  const tp = read('aosp-desktop/js/apps/settings-two-pane.js');
 
   it('v7.98 重锚：「桌面与 Dock」入口收编至 AOSP 系统仪表盘 hub（页 15），不再是一级清单行', () => {
-    const settings = read('ios-desktop/js/apps/settings.js');
+    const settings = read('aosp-desktop/js/apps/settings.js');
     expect(settings).toMatch(/\{ idx: 14, label: '桌面与 Dock'/);
   });
 

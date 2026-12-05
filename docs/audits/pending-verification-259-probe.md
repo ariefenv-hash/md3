@@ -1,7 +1,7 @@
 # 四卡 `pending-verification` 静态 + 无头取证报告
 
 > 2026-11-14 · #318 / #323 / #325 / #327（均出自 #259 拆解）· 真实 Chromium `/usr/bin/google-chrome`
-> 入口：`ios-desktop/index.html?nolock=1`（根 `/` 只是 LAUNCHING 启动屏 iframe 包装，桌面本体在前者）
+> 入口：`aosp-desktop/index.html?nolock=1`（根 `/` 只是 LAUNCHING 启动屏 iframe 包装，桌面本体在前者）
 > 本报告**不关单**：四条仍挂 `pending-verification`，关单权留真机核。
 
 ## 结论速览
@@ -38,7 +38,7 @@
 
 ### 真因（文件 + 行号）
 
-`ios-desktop/css/pull-panels.css:1617-1646`：
+`aosp-desktop/css/pull-panels.css:1617-1646`：
 
 ```css
 /* A12+ GlobalActionsColumnLayout：侧边竖向卡片列（非居中大菜单）——
@@ -52,7 +52,7 @@
 }
 ```
 
-`ios-desktop/js/permissions.js:357` 头注明写「**复用电源弹窗的 .power-dialog-overlay / .power-dialog-card 结构类保持视觉一致**」，`:397` 落地。**运行时权限对话框借用了电源菜单的侧边列形态。**
+`aosp-desktop/js/permissions.js:357` 头注明写「**复用电源弹窗的 .power-dialog-overlay / .power-dialog-card 结构类保持视觉一致**」，`:397` 落地。**运行时权限对话框借用了电源菜单的侧边列形态。**
 
 AOSP 依据（按 #54 源码优先）：`GrantPermissionsActivity` 用 `Theme.Material.Settings.Dialog` / `windowIsFloating`，是**居中模态 Dialog**，不参与 `SettingsHomepageActivity` 的 `ActivityEmbedding` two-pane；`GlobalActionsDialog` 才是侧边竖列。两者窗口形态不同，共用容器 CSS 是形态错配。
 

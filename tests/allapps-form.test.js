@@ -33,8 +33,8 @@ beforeAll(async () => {
   // v858/v860 同款纪律）
   const W_ = await bootDesktop();
   W_.__lockTest.instantUnlock();
-  af = await import('../ios-desktop/js/allapps-form.js');
-  aa = await import('../ios-desktop/js/all-apps.js');
+  af = await import('../aosp-desktop/js/allapps-form.js');
+  aa = await import('../aosp-desktop/js/all-apps.js');
 });
 
 // ==================== A. 断点形态与生命周期 ====================
@@ -212,7 +212,7 @@ describe('F. 守卫矩阵：锁屏 / 手机应用内拒 / 平板应用内允许�
 
   test('F2. 手机视口 + 应用窗口开 → 拒绝（Launcher 状态机 state 不可达）', async () => {
     W(412);
-    const { state } = await import('../ios-desktop/js/state.js');
+    const { state } = await import('../aosp-desktop/js/state.js');
     const prev = state.isOpen;
     state.isOpen = true;
     expect(window.__allApps.open('inapp-phone')).toBe(false);
@@ -221,7 +221,7 @@ describe('F. 守卫矩阵：锁屏 / 手机应用内拒 / 平板应用内允许�
 
   test('F3. 平板视口 + 应用窗口开 → 允许（任务栏常驻，应用内可拉起浮层）', async () => {
     W(1280);
-    const { state } = await import('../ios-desktop/js/state.js');
+    const { state } = await import('../aosp-desktop/js/state.js');
     const prev = state.isOpen;
     state.isOpen = true;
     expect(window.__allApps.open('inapp-tablet')).toBe(true);
@@ -235,7 +235,7 @@ describe('F. 守卫矩阵：锁屏 / 手机应用内拒 / 平板应用内允许�
     expect(aa.isAllAppsActive()).toBe(false);
     expect(state.isOpen).toBe(true); // 切换而非退出
     state.isOpen = prev;
-    const { closeApp } = await import('../ios-desktop/js/app-window.js');
+    const { closeApp } = await import('../aosp-desktop/js/app-window.js');
     closeApp();
     await new Promise((r) => setTimeout(r, 60));
   });
@@ -293,7 +293,7 @@ describe('G. resize 跨 768 断点：旧形态销毁、新形态重建、无残�
 
 describe('H. 接线锚点（taskbar 导航抽屉优先 / allapps-form 引用 / CSS 形态样式）', () => {
   test('H1. all-apps.js：import allapps-form 全量 + ephemeral 销毁 + 锁屏守卫', () => {
-    const m = src('ios-desktop/js/all-apps.js');
+    const m = src('aosp-desktop/js/all-apps.js');
     expect(m).toContain("from './allapps-form.js'");
     expect(m).toContain("lifecycleFor(form) === 'ephemeral') destroyOverlay()");
     expect(m).toContain("classList.contains('is-locked')");
@@ -301,14 +301,14 @@ describe('H. 接线锚点（taskbar 导航抽屉优先 / allapps-form 引用 / C
   });
 
   test('H2. taskbar.js：sysBack/sysHome 抽屉优先关闭（#73 §三.11 返回键路径）', () => {
-    const t = src('ios-desktop/js/taskbar.js');
+    const t = src('aosp-desktop/js/taskbar.js');
     expect(t).toContain("import { openAllApps, closeAllApps, isAllAppsActive } from './all-apps.js'");
     expect(t).toContain('if (isAllAppsActive()) { closeAllApps(\'nav-back\'); return; }');
     expect(t).toContain('if (isAllAppsActive()) { closeAllApps(\'nav-home\'); return; }');
   });
 
   test('H3. css/all-apps.css：平板浮层样式（留白/267ms/z 848/圆角）+ icon 变量', () => {
-    const c = src('ios-desktop/css/all-apps.css');
+    const c = src('aosp-desktop/css/all-apps.css');
     expect(c).toContain(".all-apps-overlay[data-form='tablet']");
     expect(c).toContain('var(--aa-top-pad, calc(100% / 6))');
     expect(c).toContain('transition-duration: 0.267s');
@@ -318,7 +318,7 @@ describe('H. 接线锚点（taskbar 导航抽屉优先 / allapps-form 引用 / C
   });
 
   test('H4. taskbar All Apps 按钮仍走 openAllApps(\'taskbar\')（#72 锚保持）', () => {
-    const t = src('ios-desktop/js/taskbar.js');
+    const t = src('aosp-desktop/js/taskbar.js');
     expect(t).toContain("openAllApps('taskbar')");
   });
 });

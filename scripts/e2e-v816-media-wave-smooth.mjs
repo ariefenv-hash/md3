@@ -5,7 +5,7 @@
 //      timeupdate ~4Hz 离散驱动，同窗口大多数采样点静止），总推进量 ≈ 速率×时长
 //   B. 暂停：thumb 冻结（rate=0 不外推）
 //   C. 性能红线：进度推进复用 wave 既有 rAF 循环（零新增 rAF 实例）
-// 驱动：动态 import /ios-desktop/js/media-service.js 单例（同 URL 模块缓存）。
+// 驱动：动态 import /aosp-desktop/js/media-service.js 单例（同 URL 模块缓存）。
 // 场景：真实下拉面板 → shade 场景通知侧媒体卡（pixelMediaCard wave）。
 
 import { chromium } from 'playwright';
@@ -16,7 +16,7 @@ import { fileURLToPath } from 'node:url';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(root, 'docs/v816');
 mkdirSync(OUT, { recursive: true });
-const BASE = 'http://127.0.0.1:8081/ios-desktop/index.html';
+const BASE = 'http://127.0.0.1:8081/aosp-desktop/index.html';
 const EXE = '/home/z/.cache/ms-playwright/chromium-1200/chrome-linux64/chrome';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -40,7 +40,7 @@ await page.waitForTimeout(500);
 
 // 播放会话：duration=200s，currentTime=30（progress=15%）
 await page.evaluate(async () => {
-  const m = await import('/ios-desktop/js/media-service.js');
+  const m = await import('/aosp-desktop/js/media-service.js');
   m.mediaService.applyExternalState({
     title: '李奕遐', artist: 'E2E v8.16', isPlaying: true, currentTime: 30, duration: 200,
   });
@@ -75,7 +75,7 @@ A('总推进量与速率匹配（1.1s×rate×track ≈ 1.3~3px）', total > 0.5 
 
 // ---------- 场景 B：暂停冻结 ----------
 await page.evaluate(async () => {
-  const m = await import('/ios-desktop/js/media-service.js');
+  const m = await import('/aosp-desktop/js/media-service.js');
   m.mediaService.applyExternalState({
     title: '李奕遐', artist: 'E2E v8.16', isPlaying: false, currentTime: 31, duration: 200,
   });

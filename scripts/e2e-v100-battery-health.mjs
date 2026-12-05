@@ -7,11 +7,11 @@
 // ⑤ 建议卡随限充开关联动（开→隐藏，关闭限充且非充电→隐藏）
 // ⑥ 零 pageerror + 截图两张落盘 docs/v100/
 //
-// 用法：MD3_BASE=http://127.0.0.1:8081/ios-desktop/index.html?nolock=1 node scripts/e2e-v100-battery-health.mjs
+// 用法：MD3_BASE=http://127.0.0.1:8081/aosp-desktop/index.html?nolock=1 node scripts/e2e-v100-battery-health.mjs
 import { chromium } from 'playwright';
 import { mkdirSync } from 'node:fs';
 
-const LIVE = process.env.MD3_BASE || 'http://127.0.0.1:8081/ios-desktop/index.html?nolock=1';
+const LIVE = process.env.MD3_BASE || 'http://127.0.0.1:8081/aosp-desktop/index.html?nolock=1';
 const OUT = process.env.E2E_OUT || '/home/z/my-project/md3-repo/docs/v100';
 mkdirSync(OUT, { recursive: true });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));

@@ -1,5 +1,5 @@
 // ==================== clipboard-overlay.test.js — #95 剪贴板预览浮层（v11.50） ====================
-// 纯逻辑核 ios-desktop/js/aosp/clipboard-overlay.js（ESM import 直测）：
+// 纯逻辑核 aosp-desktop/js/aosp/clipboard-overlay.js（ESM import 直测）：
 //   A. summarizeClipboardItem 三类分档（换行折叠/截断/URL 检测/文件计数剪切标记）
 //   B. resolveOverlayActions 动作分档（text→share/edit/open？URL 驱动；image→share；files→无）
 //   C. createOverlayScheduler 状态机（show→4s expire 注入时钟/reShow 重置计时/hide 即刻/remainingMs）
@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url';
 import {
   CLIPBOARD_OVERLAY_AUTO_DISMISS_MS, CLIPBOARD_SUMMARY_MAX_LEN,
   summarizeClipboardItem, firstHttpUrl, resolveOverlayActions, createOverlayScheduler,
-} from '../ios-desktop/js/aosp/clipboard-overlay.js';
+} from '../aosp-desktop/js/aosp/clipboard-overlay.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => readFileSync(join(ROOT, p), 'utf8');
@@ -111,9 +111,9 @@ describe('v11.50 #95 · C createOverlayScheduler 状态机', () => {
 
 // ==================== D. 接线锚 ====================
 describe('v11.50 #95 · D 接线（数据层零触碰 + 消费链）', () => {
-  const uiSrc = read('ios-desktop/js/clipboard-overlay-ui.js');
-  const mainSrc = read('ios-desktop/js/main.js');
-  const clipSrc = read('ios-desktop/js/clipboard.js');
+  const uiSrc = read('aosp-desktop/js/clipboard-overlay-ui.js');
+  const mainSrc = read('aosp-desktop/js/main.js');
+  const clipSrc = read('aosp-desktop/js/clipboard.js');
 
   it('main.js 挂载 initClipboardOverlay（initClipboard 之后同区）', () => {
     expect(mainSrc).toContain("import { initClipboardOverlay } from './clipboard-overlay-ui.js'");

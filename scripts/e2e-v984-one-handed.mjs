@@ -16,7 +16,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const PORT = 8986;
-const BASE = `http://127.0.0.1:${PORT}/ios-desktop/index.html?nolock=1`;
+const BASE = `http://127.0.0.1:${PORT}/aosp-desktop/index.html?nolock=1`;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const results = [];
@@ -36,7 +36,7 @@ await page.route(/^https?:\/\/(?!127\.0\.0\.1)/, (r) => r.abort());
 try {
   // v9.84 #204：三键导航默认关闭（手势导航为默认）——导航条下拉/上滑触发面需先开启
   // （AOSP swipe_down_to_enter 同为导航条在手时的触发面；磁贴触发面为另一通道）
-  await page.addInitScript(() => { try { localStorage.setItem('ios-desktop:navbar-enabled', '1'); } catch (e) {} });
+  await page.addInitScript(() => { try { localStorage.setItem('aosp-desktop:navbar-enabled', '1'); } catch (e) {} });
   await page.goto(BASE, { waitUntil: 'load', timeout: 30000 });
   await sleep(2200);
   const navOn = await page.evaluate(() => {

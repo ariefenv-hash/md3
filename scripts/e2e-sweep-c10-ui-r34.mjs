@@ -296,9 +296,9 @@ await esc(); await sleep(600);
 
 // classic 形态零变化（localStorage 预置 + reload）
 await page.evaluate(() => {
-  const raw = JSON.parse(localStorage.getItem('ios-desktop:desktop-prefs') || '{}');
+  const raw = JSON.parse(localStorage.getItem('aosp-desktop:desktop-prefs') || '{}');
   raw.recentsStyle = 'classic';
-  localStorage.setItem('ios-desktop:desktop-prefs', JSON.stringify(raw));
+  localStorage.setItem('aosp-desktop:desktop-prefs', JSON.stringify(raw));
 });
 await page.reload({ waitUntil: 'load' });
 await sleep(2500);
@@ -312,9 +312,9 @@ t('D-4 classic 形态零变化（scale(1)+opacity=1+无 rotateY）', classic.len
 await esc(); await sleep(400);
 // 恢复 carousel
 await page.evaluate(() => {
-  const raw = JSON.parse(localStorage.getItem('ios-desktop:desktop-prefs') || '{}');
+  const raw = JSON.parse(localStorage.getItem('aosp-desktop:desktop-prefs') || '{}');
   raw.recentsStyle = 'carousel';
-  localStorage.setItem('ios-desktop:desktop-prefs', JSON.stringify(raw));
+  localStorage.setItem('aosp-desktop:desktop-prefs', JSON.stringify(raw));
 });
 
 // ============ K 组：全程零 pageerror ============

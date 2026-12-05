@@ -22,7 +22,7 @@
 
 ## ① 全量扫描 —— 白名单确已删除
 
-`vite.config.js:239-267` 已无 `ADMITTED_APPS`；改由 `scripts/audit-app-quality.mjs` 的 `fs.readdir('ios-desktop/apps/')` 遍历（排除 `_shared` 与文件项），`vite.config.js:258` 调用 `runQualityAudit(rootDir, { phase: 1, log })`。
+`vite.config.js:239-267` 已无 `ADMITTED_APPS`；改由 `scripts/audit-app-quality.mjs` 的 `fs.readdir('aosp-desktop/apps/')` 遍历（排除 `_shared` 与文件项），`vite.config.js:258` 调用 `runQualityAudit(rootDir, { phase: 1, log })`。
 
 实测：
 
@@ -88,7 +88,7 @@ runQualityAudit(...).checked                    = 41
 
 最刺眼的两条已翻盘：`terminal` 从「618 行、`--md-*` 引用 **0**」→ **8/9 达标**；`driving` 从「0 断点」→ **9/9 达标**。
 
-**当前全库仅 6 个偏薄**：`calendar` / `messages` / `phone` / `reminders` / `safari` / `stocks`，**全部 6/9、全部缺 B,C,D 同一形态**。其中 5 个是早期 iOS 风格存量应用（不在原 13 名单），只有 `stocks` 属于原名单。按 #230 §四，阶段 1 偏薄只 warn，构建日志持续曝光缺口 —— 这是「防摸底一次性过期」的刻意设计，不是漏做。
+**当前全库仅 6 个偏薄**：`calendar` / `messages` / `phone` / `reminders` / `safari` / `stocks`，**全部 6/9、全部缺 B,C,D 同一形态**。其中 5 个是早期 AOSP 风格存量应用（不在原 13 名单），只有 `stocks` 属于原名单。按 #230 §四，阶段 1 偏薄只 warn，构建日志持续曝光缺口 —— 这是「防摸底一次性过期」的刻意设计，不是漏做。
 
 ## ⑤ 假应用回归断言 —— 唯一与正文有口径差的一项
 

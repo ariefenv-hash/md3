@@ -1,5 +1,5 @@
 // R16 A 类（兼容性）e2e：R12 A 类口径原样复验 + 增量抽证（A8 svg / A9 mini-btn / C3 widget-card bf）
-// 传承：服务根=ios-desktop/，断网 route.abort，armed 重试兜底，live 样式表读后立即物化（R12 事实①）
+// 传承：服务根=aosp-desktop/，断网 route.abort，armed 重试兜底，live 样式表读后立即物化（R12 事实①）
 import { chromium } from 'playwright';
 
 const CHROME = '/home/z/.cache/ms-playwright/chromium-1200/chrome-linux64/chrome';

@@ -15,14 +15,14 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { createChannelStore, CHANNEL_STORAGE_KEY } from '../ios-desktop/js/aosp/notification-channel.js';
-import { groupChannelsByApp } from '../ios-desktop/js/apps/settings-appnotif.js';
+import { createChannelStore, CHANNEL_STORAGE_KEY } from '../aosp-desktop/js/aosp/notification-channel.js';
+import { groupChannelsByApp } from '../aosp-desktop/js/apps/settings-appnotif.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const SET = readFileSync(join(ROOT, 'ios-desktop/js/apps/settings.js'), 'utf-8');
-const APPNOTIF = readFileSync(join(ROOT, 'ios-desktop/js/apps/settings-appnotif.js'), 'utf-8');
-const NOTI = readFileSync(join(ROOT, 'ios-desktop/js/notifications.js'), 'utf-8');
-const SBAT = readFileSync(join(ROOT, 'ios-desktop/js/apps/settings-battery.js'), 'utf-8');
+const SET = readFileSync(join(ROOT, 'aosp-desktop/js/apps/settings.js'), 'utf-8');
+const APPNOTIF = readFileSync(join(ROOT, 'aosp-desktop/js/apps/settings-appnotif.js'), 'utf-8');
+const NOTI = readFileSync(join(ROOT, 'aosp-desktop/js/notifications.js'), 'utf-8');
+const SBAT = readFileSync(join(ROOT, 'aosp-desktop/js/apps/settings-battery.js'), 'utf-8');
 const PKG = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf-8'));
 
 function memStorage(init) {
@@ -91,7 +91,7 @@ describe('v11.50 #207 三期 回归锚（二期弹层链零触碰）', () => {
     expect(SBAT).toContain("getElementById('settingsBatteryHealthPct')"); // v11.50 #100 面在位
   });
   it('CHANNEL_STORAGE_KEY 真源键未被三期改写', () => {
-    expect(CHANNEL_STORAGE_KEY).toBe('ios-desktop:notification-channels');
+    expect(CHANNEL_STORAGE_KEY).toBe('aosp-desktop:notification-channels');
     expect(APPNOTIF).not.toContain('localStorage.setItem');
   });
 });

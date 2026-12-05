@@ -18,11 +18,11 @@ const read = (p) => readFileSync(join(ROOT, p), 'utf8');
 
 // ==================== ① touch 兜底管线 ====================
 
-import { state } from '../ios-desktop/js/state.js';
+import { state } from '../aosp-desktop/js/state.js';
 import {
   enhanceScrollContainer,
   getScrollFxInstances,
-} from '../ios-desktop/js/scroll-fx.js';
+} from '../aosp-desktop/js/scroll-fx.js';
 
 function makeContainer({ scrollHeight = 8000, clientHeight = 800, clientWidth = 400 } = {}) {
   const el = document.createElement('div');
@@ -162,7 +162,7 @@ describe('v7.61 scroll-fx touch 兜底管线', () => {
 import {
   parseLrc, parseId3, parseFlac, parseMp4, parseAudioMeta,
   classifyZipEntries, coverForAudio, parseTar, basenameNoExt,
-} from '../ios-desktop/js/media-meta.js';
+} from '../aosp-desktop/js/media-meta.js';
 
 const enc = new TextEncoder();
 const u8 = (...bytes) => new Uint8Array(bytes);
@@ -330,7 +330,7 @@ describe('v7.61 media-meta — 压缩包分类', () => {
 // ==================== ③ 小窗子页导航 / ④ 涟漪统一（源码锚定） ====================
 
 describe('v7.61 小窗子页导航（miniNav）源码锚定', () => {
-  const src = read('ios-desktop/js/mini-window.js');
+  const src = read('aosp-desktop/js/mini-window.js');
   it('header 返回键 + navStack + 位姿三态（活动/压暗/右侧隐藏）', () => {
     expect(src).toContain('data-act="back"');
     expect(src).toContain('navStack: [0]');
@@ -342,7 +342,7 @@ describe('v7.61 小窗子页导航（miniNav）源码锚定', () => {
   });
   it('__miniNav 桥注册 + 设置行小窗路由', () => {
     expect(src).toContain('window.__miniNav = (appId, pageIdx)');
-    const tp = read('ios-desktop/js/apps/settings-two-pane.js');
+    const tp = read('aosp-desktop/js/apps/settings-two-pane.js');
     expect(tp).toContain("rowEl.closest('.mini-body')");
     expect(tp).toContain('window.__miniNav(appId, pageIdx)');
   });
@@ -350,7 +350,7 @@ describe('v7.61 小窗子页导航（miniNav）源码锚定', () => {
 
 describe('v7.61 M3E 涟漪统一覆盖面', () => {
   it('RIPPLE_SELECTOR 纳入宿主全部可点反馈组件', () => {
-    const src = read('ios-desktop/js/ripple-fx.js');
+    const src = read('aosp-desktop/js/ripple-fx.js');
     for (const sel of ['.tp-row', '.noti-card', '.noti-footer-btn', '.qs-action-btn',
       '.csh-right', '.ga-item', '.back-btn', '.mini-btn', "'button'"]) {
       expect(src).toContain(sel);

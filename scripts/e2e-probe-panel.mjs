@@ -1,7 +1,7 @@
 // e2e-probe-panel.mjs — 网络面板展开 FLIP 逐帧探针：中间帧是否丢失
 import { chromium } from 'playwright';
 
-const BASE = process.env.MD3_BASE || 'http://localhost:8123/md3/ios-desktop/index.html?nolock=1';
+const BASE = process.env.MD3_BASE || 'http://localhost:8123/md3/aosp-desktop/index.html?nolock=1';
 const OUT = '/home/z/my-project/e2e-probe';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 

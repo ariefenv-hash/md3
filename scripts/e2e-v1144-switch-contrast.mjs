@@ -1,6 +1,6 @@
 // ==================== e2e-v1144-switch-contrast.mjs — #325 开关小球可见性真实浏览器回归 ====================
 //
-// 验证链：真实 Chromium 加载壳层（ios-desktop/index.html?nolock=1，css 全链生效），
+// 验证链：真实 Chromium 加载壳层（aosp-desktop/index.html?nolock=1，css 全链生效），
 // 注入与设置应用同构的 .md3-switch 标记（md3-theme.css 全局选择器命中），断言：
 //   1. 暗极性（默认）thumb computedStyle = #938f99（AOSP SwitchTokens 基线）
 //   2. 浅极性（body.light-theme）= #74777f
@@ -62,7 +62,7 @@ const errs = [];
 page.on('pageerror', (e) => errs.push(String(e.message).slice(0, 200)));
 
 try {
-  await page.goto(`${BASE}/ios-desktop/index.html?nolock=1`, { waitUntil: 'load', timeout: 20000 });
+  await page.goto(`${BASE}/aosp-desktop/index.html?nolock=1`, { waitUntil: 'load', timeout: 20000 });
   await sleep(600);
 
   // 注入与设置应用同构的开关标记（md3-theme.css 全局选择器命中；MutationObserver 自动绑定引擎）。

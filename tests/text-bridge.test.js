@@ -1,7 +1,7 @@
 // ==================== text-bridge.test.js — #177 数据孤岛[文本] stt/translate/ocr 互通 ====================
 //
 // 覆盖（三应用内联 JS 源码锚 + 纯桥接语义）：
-//   1. stt：会话级历史三通道（localStorage sttHistory（v11.50 #283 批3 收编 ios-desktop:stt-history）/ VFS /documents/stt-history.json 镜像 /
+//   1. stt：会话级历史三通道（localStorage sttHistory（v11.50 #283 批3 收编 aosp-desktop:stt-history）/ VFS /documents/stt-history.json 镜像 /
 //      notify 低频一次）+ stop() 收尾调用点 + 历史 chips 回填
 //   2. translate：addToHistory 挂 VFS 镜像 + 空态恢复 + notify 一次 + ocr/translate 深链接收
 //   3. ocr：翻译按钮 + BUS_EMIT ocr/translate + 空结果拒绝
@@ -14,10 +14,10 @@ import { fileURLToPath } from 'node:url';
 const read = (p) => readFileSync(join(dirname(fileURLToPath(import.meta.url)), '..', p), 'utf8');
 
 describe('A — stt：会话级历史三通道（v11.50 #177）', () => {
-  const src = read('ios-desktop/apps/stt/index.html');
+  const src = read('aosp-desktop/apps/stt/index.html');
 
-  it('历史引擎在库：ST_HIST_KEY=sttHistory（v11.50 #283 批3 收编 ios-desktop:stt-history）+ VFS 镜像路径 + fsCall 桥（FS_REQUEST/FS_RESULT 同款）', () => {
-    expect(src).toContain("var ST_HIST_KEY = 'ios-desktop:stt-history'"); // v11.50 #283 批3：收编重锚
+  it('历史引擎在库：ST_HIST_KEY=sttHistory（v11.50 #283 批3 收编 aosp-desktop:stt-history）+ VFS 镜像路径 + fsCall 桥（FS_REQUEST/FS_RESULT 同款）', () => {
+    expect(src).toContain("var ST_HIST_KEY = 'aosp-desktop:stt-history'"); // v11.50 #283 批3：收编重锚
     expect(src).toContain("var ST_HIST_PATH = '/documents/stt-history.json'");
     expect(src).toContain("type: 'FS_REQUEST'");
     expect(src).toContain("'FS_RESULT'");
@@ -48,7 +48,7 @@ describe('A — stt：会话级历史三通道（v11.50 #177）', () => {
 });
 
 describe('B — translate：VFS 镜像 + notify + 深链接收（v11.50 #177）', () => {
-  const src = read('ios-desktop/apps/translate/index.html');
+  const src = read('aosp-desktop/apps/translate/index.html');
 
   it('addToHistory 挂双钩：mirrorHistoryToVfs() + notifyTranslatedOnce(item)（既有 localStorage/UI 零触碰）', () => {
     expect(src).toMatch(/renderHistory\(\);\s*\n\s*\/\/ v9\.94 #177：VFS 镜像[\s\S]*?mirrorHistoryToVfs\(\);\s*\n\s*notifyTranslatedOnce\(item\);/);
@@ -81,8 +81,8 @@ describe('B — translate：VFS 镜像 + notify + 深链接收（v11.50 #177）'
 });
 
 describe('C — ocr：结果发送到翻译（v11.50 #177）', () => {
-  const html = read('ios-desktop/apps/ocr/index.html');
-  const src = read('ios-desktop/apps/ocr/app.mjs');
+  const html = read('aosp-desktop/apps/ocr/index.html');
+  const src = read('aosp-desktop/apps/ocr/app.mjs');
 
   it('翻译按钮在场（ocTranslateBtn）+ BUS_EMIT ocr/translate 定向事件（target=translate 触发排队补投）', () => {
     expect(html).toContain('id="ocTranslateBtn"');
@@ -97,18 +97,18 @@ describe('C — ocr：结果发送到翻译（v11.50 #177）', () => {
 
 describe('D — 通道语义回归（桥与总线的既有契约不被破坏）', () => {
   it('app-bus 定向投递排队在库（translate 未开时信封挂起打开补投——串联可达性基础）', () => {
-    const bus = read('ios-desktop/js/app-bus.js');
+    const bus = read('aosp-desktop/js/app-bus.js');
     expect(bus).toContain('pendingDeliveries');
     expect(bus).toMatch(/type: 'BUS_DELIVER', event: entry\.event/);
   });
 
   it('vfs.js FS_REQUEST 宿主路由在库（stt/translate fsCall 桥的对端）', () => {
-    const vfs = read('ios-desktop/js/vfs.js');
+    const vfs = read('aosp-desktop/js/vfs.js');
     expect(vfs).toMatch(/d\.type !== 'FS_REQUEST'/);
   });
 
   it('ocr 既有历史/notify 零触碰（v9.50 范本原样）', () => {
-    const src = read('ios-desktop/apps/ocr/app.mjs');
+    const src = read('aosp-desktop/apps/ocr/app.mjs');
     expect(src).toContain("'/documents/ocr-history.json'");
     expect(src).toMatch(/sys\.notify\(\{ appId: 'ocr', appName: 'OCR 文字识别', title: '识别完成'/);
     expect(src).toContain('copyBtn.addEventListener');

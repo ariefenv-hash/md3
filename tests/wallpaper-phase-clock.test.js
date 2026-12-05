@@ -9,7 +9,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   isWallpaperSuspended, stepPhaseClock, PHASE_TICK_MAX_STEP,
-} from '../ios-desktop/js/aosp/wallpaper-phase-clock.js';
+} from '../aosp-desktop/js/aosp/wallpaper-phase-clock.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => readFileSync(join(root, p), 'utf8');
@@ -104,9 +104,9 @@ describe('v11.50 · #231 B. 相位时钟（暂停冻结，恢复连续）', () =
 });
 
 describe('v11.50 · #231 C. 接线静态锚（两引擎 + 关窗起手信号）', () => {
-  const proc = read('ios-desktop/js/procedural-wallpaper.js');
-  const video = read('ios-desktop/js/video-wallpaper.js');
-  const appwin = read('ios-desktop/js/app-window.js');
+  const proc = read('aosp-desktop/js/procedural-wallpaper.js');
+  const video = read('aosp-desktop/js/video-wallpaper.js');
+  const appwin = read('aosp-desktop/js/app-window.js');
 
   it('C1 程序化壁纸：消费纯逻辑核 + drawFrame 由调用方传 t（墙钟读取已根除）', () => {
     expect(proc).toContain("from './aosp/wallpaper-phase-clock.js'");

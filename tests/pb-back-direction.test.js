@@ -12,7 +12,7 @@
 
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 
-import '../ios-desktop/apps/_shared/pb-nav.js';
+import '../aosp-desktop/apps/_shared/pb-nav.js';
 
 function mount() {
   const mk = (id) => {

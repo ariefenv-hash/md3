@@ -1,6 +1,6 @@
 {
   "generated": "2026-11-10T02:2x+08:00 R148 窗 Job 2932311 第 1 系列 · #291 方案裁决卷备料（v2 内容实引探针）",
-  "method": "证据源=测试文件内容实引（import 路径/window.__*Core 全局/相对导入，含扩展名与 ios-desktop 前缀变体回退）+ 名称快照信号 token（词边界精确匹配）。tier=机器推定档位非终审：evergreen(high)=内容实引现存资产；snapshot(medium)=名称快照信号 token；review(low)=内容零实引人工复核位。retirable 不由机器判定——退役走人工流程（复核后确认+worklog 登记+生成件随再生）。",
+  "method": "证据源=测试文件内容实引（import 路径/window.__*Core 全局/相对导入，含扩展名与 aosp-desktop 前缀变体回退）+ 名称快照信号 token（词边界精确匹配）。tier=机器推定档位非终审：evergreen(high)=内容实引现存资产；snapshot(medium)=名称快照信号 token；review(low)=内容零实引人工复核位。retirable 不由机器判定——退役走人工流程（复核后确认+worklog 登记+生成件随再生）。",
   "tiers": {
     "evergreen": "行为回归锚：测当前活着的行为/契约 → 常青命名（特性名-行为）随特性演进改",
     "snapshot": "交付时点快照：测交付当时计数/基线/形态横切 → 显式 @snapshot 标记，允许随快照失义退役（人工复核）",
@@ -59,10 +59,10 @@
         "living_assets": [
           "scripts/app-template.html",
           "scripts/app-template-multi/index.html",
-          "ios-desktop/apps/safari/index.html",
-          "ios-desktop/apps/camera/index.html",
-          "ios-desktop/apps/messages/index.html",
-          "ios-desktop/apps/shortcuts/index.html"
+          "aosp-desktop/apps/safari/index.html",
+          "aosp-desktop/apps/camera/index.html",
+          "aosp-desktop/apps/messages/index.html",
+          "aosp-desktop/apps/shortcuts/index.html"
         ],
         "cores": [],
         "missing": []
@@ -77,8 +77,8 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/aosp/a11y-settings.js",
-          "ios-desktop/js/a11y-apply.js"
+          "aosp-desktop/js/aosp/a11y-settings.js",
+          "aosp-desktop/js/a11y-apply.js"
         ],
         "cores": [],
         "missing": []
@@ -93,10 +93,10 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/apps/settings.js",
-          "ios-desktop/js/apps/settings-pages/about.js",
-          "ios-desktop/js/apps/settings-two-pane.js",
-          "ios-desktop/js/battery-service.js"
+          "aosp-desktop/js/apps/settings.js",
+          "aosp-desktop/js/apps/settings-pages/about.js",
+          "aosp-desktop/js/apps/settings-two-pane.js",
+          "aosp-desktop/js/battery-service.js"
         ],
         "cores": [],
         "missing": []
@@ -111,10 +111,10 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/apps/settings-two-pane.js",
-          "ios-desktop/js/apps/settings.js",
-          "ios-desktop/js/apps/settings-pages/a11y.js",
-          "ios-desktop/js/icons-aosp.js"
+          "aosp-desktop/js/apps/settings-two-pane.js",
+          "aosp-desktop/js/apps/settings.js",
+          "aosp-desktop/js/apps/settings-pages/a11y.js",
+          "aosp-desktop/js/icons-aosp.js"
         ],
         "cores": [],
         "missing": []
@@ -129,9 +129,9 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/apps/settings.js",
-          "ios-desktop/js/apps/settings-pages/accounts.js",
-          "ios-desktop/js/apps/settings-two-pane.js"
+          "aosp-desktop/js/apps/settings.js",
+          "aosp-desktop/js/apps/settings-pages/accounts.js",
+          "aosp-desktop/js/apps/settings-two-pane.js"
         ],
         "cores": [],
         "missing": []
@@ -146,9 +146,9 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/apps/typing/index.html",
-          "ios-desktop/apps/drawcircle/index.html",
-          "ios-desktop/apps/gravity/index.html",
+          "aosp-desktop/apps/typing/index.html",
+          "aosp-desktop/apps/drawcircle/index.html",
+          "aosp-desktop/apps/gravity/index.html",
           "scripts/app-template-multi/index.html",
           "scripts/app-template-multi/style.css",
           "scripts/app-template-multi/app.mjs"
@@ -167,12 +167,12 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/all-apps.js",
-          "ios-desktop/js/apps-data.js",
-          "ios-desktop/js/state.js",
-          "ios-desktop/js/app-window.js",
-          "ios-desktop/js/main.js",
-          "ios-desktop/js/quick-settings.js"
+          "aosp-desktop/js/all-apps.js",
+          "aosp-desktop/js/apps-data.js",
+          "aosp-desktop/js/state.js",
+          "aosp-desktop/js/app-window.js",
+          "aosp-desktop/js/main.js",
+          "aosp-desktop/js/quick-settings.js"
         ],
         "cores": [],
         "missing": []
@@ -187,12 +187,12 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/allapps-form.js",
-          "ios-desktop/js/all-apps.js",
-          "ios-desktop/js/state.js",
-          "ios-desktop/js/app-window.js",
-          "ios-desktop/js/taskbar.js",
-          "ios-desktop/css/all-apps.css"
+          "aosp-desktop/js/allapps-form.js",
+          "aosp-desktop/js/all-apps.js",
+          "aosp-desktop/js/state.js",
+          "aosp-desktop/js/app-window.js",
+          "aosp-desktop/js/taskbar.js",
+          "aosp-desktop/css/all-apps.css"
         ],
         "cores": [],
         "missing": []
@@ -207,9 +207,9 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/allapps-form.js",
-          "ios-desktop/css/all-apps.css",
-          "ios-desktop/js/all-apps.js"
+          "aosp-desktop/js/allapps-form.js",
+          "aosp-desktop/css/all-apps.css",
+          "aosp-desktop/js/all-apps.js"
         ],
         "cores": [],
         "missing": []
@@ -224,12 +224,12 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/qs-tiles.js",
-          "ios-desktop/js/quick-settings.js",
-          "ios-desktop/js/qs-sheets.js",
-          "ios-desktop/js/qs-edit.js",
-          "ios-desktop/css/pull-panels.css",
-          "ios-desktop/js/split-screen.js"
+          "aosp-desktop/js/qs-tiles.js",
+          "aosp-desktop/js/quick-settings.js",
+          "aosp-desktop/js/qs-sheets.js",
+          "aosp-desktop/js/qs-edit.js",
+          "aosp-desktop/css/pull-panels.css",
+          "aosp-desktop/js/split-screen.js"
         ],
         "cores": [],
         "missing": []
@@ -244,10 +244,10 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/aosp/interpolators.js",
-          "ios-desktop/js/app-window.js",
-          "ios-desktop/js/app-window-physics.js",
-          "ios-desktop/js/state.js"
+          "aosp-desktop/js/aosp/interpolators.js",
+          "aosp-desktop/js/app-window.js",
+          "aosp-desktop/js/app-window-physics.js",
+          "aosp-desktop/js/state.js"
         ],
         "cores": [],
         "missing": []
@@ -262,10 +262,10 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/page-stack.js",
-          "ios-desktop/js/app-window.js",
-          "ios-desktop/js/bg-freeze.js",
-          "ios-desktop/css/app-window.css"
+          "aosp-desktop/js/page-stack.js",
+          "aosp-desktop/js/app-window.js",
+          "aosp-desktop/js/bg-freeze.js",
+          "aosp-desktop/css/app-window.css"
         ],
         "cores": [],
         "missing": []
@@ -280,11 +280,11 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/css/files-app.css",
-          "ios-desktop/js/apps/files.js",
-          "ios-desktop/css/pull-panels.css",
-          "ios-desktop/css/desktop.css",
-          "ios-desktop/css/md3-theme.css"
+          "aosp-desktop/css/files-app.css",
+          "aosp-desktop/js/apps/files.js",
+          "aosp-desktop/css/pull-panels.css",
+          "aosp-desktop/css/desktop.css",
+          "aosp-desktop/css/md3-theme.css"
         ],
         "cores": [],
         "missing": []
@@ -299,9 +299,9 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/aosp/interpolators.js",
-          "ios-desktop/js/app-window.js",
-          "ios-desktop/js/app-window-physics.js",
+          "aosp-desktop/js/aosp/interpolators.js",
+          "aosp-desktop/js/app-window.js",
+          "aosp-desktop/js/app-window-physics.js",
           "scripts/e2e-v1038-anim-continuity.mjs"
         ],
         "cores": [],
@@ -317,12 +317,12 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/animation-presets.js",
-          "ios-desktop/js/aosp/interpolators.js",
-          "ios-desktop/js/spring.js",
-          "ios-desktop/js/app-window.js",
-          "ios-desktop/js/app-window-physics.js",
-          "ios-desktop/js/app-window-parallel.js"
+          "aosp-desktop/js/animation-presets.js",
+          "aosp-desktop/js/aosp/interpolators.js",
+          "aosp-desktop/js/spring.js",
+          "aosp-desktop/js/app-window.js",
+          "aosp-desktop/js/app-window-physics.js",
+          "aosp-desktop/js/app-window-parallel.js"
         ],
         "cores": [],
         "missing": []
@@ -337,8 +337,8 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/spring.js",
-          "ios-desktop/js/animation-presets.js"
+          "aosp-desktop/js/spring.js",
+          "aosp-desktop/js/animation-presets.js"
         ],
         "cores": [],
         "missing": []
@@ -353,12 +353,12 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/aosp/aod-core.js",
-          "ios-desktop/js/aod-ui.js",
-          "ios-desktop/css/aod.css",
-          "ios-desktop/js/lock-screen.js",
-          "ios-desktop/js/quick-settings.js",
-          "ios-desktop/js/main.js"
+          "aosp-desktop/js/aosp/aod-core.js",
+          "aosp-desktop/js/aod-ui.js",
+          "aosp-desktop/css/aod.css",
+          "aosp-desktop/js/lock-screen.js",
+          "aosp-desktop/js/quick-settings.js",
+          "aosp-desktop/js/main.js"
         ],
         "cores": [],
         "missing": []
@@ -373,8 +373,8 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/aosp/edge-effect.js",
-          "ios-desktop/js/aosp/edge-glow.js"
+          "aosp-desktop/js/aosp/edge-effect.js",
+          "aosp-desktop/js/aosp/edge-glow.js"
         ],
         "cores": [],
         "missing": []
@@ -389,7 +389,7 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/aosp/fast-scroller.js"
+          "aosp-desktop/js/aosp/fast-scroller.js"
         ],
         "cores": [],
         "missing": []
@@ -404,12 +404,12 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/sound-haptics.js",
-          "ios-desktop/js/lock-screen.js",
-          "ios-desktop/js/volume-dialog.js",
-          "ios-desktop/js/battery-service.js",
-          "ios-desktop/apps/camera/index.html",
-          "ios-desktop/js/apps/settings.js"
+          "aosp-desktop/js/sound-haptics.js",
+          "aosp-desktop/js/lock-screen.js",
+          "aosp-desktop/js/volume-dialog.js",
+          "aosp-desktop/js/battery-service.js",
+          "aosp-desktop/apps/camera/index.html",
+          "aosp-desktop/js/apps/settings.js"
         ],
         "cores": [],
         "missing": []
@@ -424,9 +424,9 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/app-icons.js",
-          "ios-desktop/js/icons.js",
-          "ios-desktop/css/dynamic-icons.css"
+          "aosp-desktop/js/app-icons.js",
+          "aosp-desktop/js/icons.js",
+          "aosp-desktop/css/dynamic-icons.css"
         ],
         "cores": [],
         "missing": []
@@ -441,9 +441,9 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/apps-data.js",
+          "aosp-desktop/js/apps-data.js",
           "scripts/check-comment-claims.mjs",
-          "ios-desktop/js"
+          "aosp-desktop/js"
         ],
         "cores": [],
         "missing": []
@@ -459,9 +459,9 @@
       "evidence": {
         "living_assets": [
           "scripts/e2e-app-sweep.mjs",
-          "ios-desktop/js/desktop.js",
-          "ios-desktop/js/main.js",
-          "ios-desktop/index.html",
+          "aosp-desktop/js/desktop.js",
+          "aosp-desktop/js/main.js",
+          "aosp-desktop/index.html",
           ".github/workflows/app-sweep.yml"
         ],
         "cores": [],
@@ -477,12 +477,12 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/aosp/app-usage.js",
-          "ios-desktop/js/app-window.js",
-          "ios-desktop/js/apps/settings.js",
-          "ios-desktop/js/apps/settings-two-pane.js",
-          "ios-desktop/js/icons-aosp.js",
-          "ios-desktop/js/apps/settings-wellbeing.js"
+          "aosp-desktop/js/aosp/app-usage.js",
+          "aosp-desktop/js/app-window.js",
+          "aosp-desktop/js/apps/settings.js",
+          "aosp-desktop/js/apps/settings-two-pane.js",
+          "aosp-desktop/js/icons-aosp.js",
+          "aosp-desktop/js/apps/settings-wellbeing.js"
         ],
         "cores": [],
         "missing": []
@@ -497,11 +497,11 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/aosp/notification-channel.js",
-          "ios-desktop/js/apps/settings-appnotif.js",
-          "ios-desktop/js/apps/settings.js",
-          "ios-desktop/js/notifications.js",
-          "ios-desktop/js/apps/settings-battery.js"
+          "aosp-desktop/js/aosp/notification-channel.js",
+          "aosp-desktop/js/apps/settings-appnotif.js",
+          "aosp-desktop/js/apps/settings.js",
+          "aosp-desktop/js/notifications.js",
+          "aosp-desktop/js/apps/settings-battery.js"
         ],
         "cores": [],
         "missing": [
@@ -524,7 +524,7 @@
           "docs/apps-inventory.json",
           "docs/index.md",
           "scripts/check-readme-counts.mjs",
-          "ios-desktop/js/apps-data.js"
+          "aosp-desktop/js/apps-data.js"
         ],
         "cores": [],
         "missing": []
@@ -539,11 +539,11 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/recent-apps.js",
-          "ios-desktop/js/apps/settings-two-pane.js",
-          "ios-desktop/js/apps/settings.js",
-          "ios-desktop/js/apps/settings-pages/apps.js",
-          "ios-desktop/js/icons-aosp.js"
+          "aosp-desktop/js/recent-apps.js",
+          "aosp-desktop/js/apps/settings-two-pane.js",
+          "aosp-desktop/js/apps/settings.js",
+          "aosp-desktop/js/apps/settings-pages/apps.js",
+          "aosp-desktop/js/icons-aosp.js"
         ],
         "cores": [],
         "missing": [
@@ -560,18 +560,18 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/pkg/pkg-catalog.js",
-          "ios-desktop/catalog.json",
-          "ios-desktop/js/apps/appstore.js",
-          "ios-desktop/js/pkg/pkg-registry.js",
-          "ios-desktop/catalog.json",
-          "ios-desktop/demo/hello-world.mdapp"
+          "aosp-desktop/js/pkg/pkg-catalog.js",
+          "aosp-desktop/catalog.json",
+          "aosp-desktop/js/apps/appstore.js",
+          "aosp-desktop/js/pkg/pkg-registry.js",
+          "aosp-desktop/catalog.json",
+          "aosp-desktop/demo/hello-world.mdapp"
         ],
         "cores": [
           "__asCatalogCore"
         ],
         "missing": [
-          "ios-desktop/demo/hello-world.md"
+          "aosp-desktop/demo/hello-world.md"
         ]
       },
       "note": "非版本前缀，已合常青命名范式"
@@ -584,18 +584,18 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/apps/archive/index.html",
-          "ios-desktop/apps/archive/core.js",
-          "ios-desktop/js/apps/archive.js",
-          "ios-desktop/js/apps-data.js",
-          "ios-desktop/js/terminal-core.js",
-          "ios-desktop/js/app-icons.js"
+          "aosp-desktop/apps/archive/index.html",
+          "aosp-desktop/apps/archive/core.js",
+          "aosp-desktop/js/apps/archive.js",
+          "aosp-desktop/js/apps-data.js",
+          "aosp-desktop/js/terminal-core.js",
+          "aosp-desktop/js/app-icons.js"
         ],
         "cores": [
           "__archiveCore"
         ],
         "missing": [
-          "ios-desktop/apps/archive/jszip.min.js"
+          "aosp-desktop/apps/archive/jszip.min.js"
         ]
       },
       "note": "非版本前缀，已合常青命名范式"
@@ -608,12 +608,12 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/apps/_shared/audio-core.js",
-          "ios-desktop/apps/music/index.html",
-          "ios-desktop/apps/piano/index.html",
-          "ios-desktop/apps/bytebeat/index.html",
-          "ios-desktop/apps/radio/index.html",
-          "ios-desktop/apps/midi-player/index.html"
+          "aosp-desktop/apps/_shared/audio-core.js",
+          "aosp-desktop/apps/music/index.html",
+          "aosp-desktop/apps/piano/index.html",
+          "aosp-desktop/apps/bytebeat/index.html",
+          "aosp-desktop/apps/radio/index.html",
+          "aosp-desktop/apps/midi-player/index.html"
         ],
         "cores": [],
         "missing": []
@@ -628,8 +628,8 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/aosp/audio-graph.js",
-          "ios-desktop/js/aosp/volume-sliders.js"
+          "aosp-desktop/js/aosp/audio-graph.js",
+          "aosp-desktop/js/aosp/volume-sliders.js"
         ],
         "cores": [],
         "missing": []
@@ -644,9 +644,9 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/apps/bytebeat/index.html",
-          "ios-desktop/apps/radio/index.html",
-          "ios-desktop/apps/midi-player/app.mjs"
+          "aosp-desktop/apps/bytebeat/index.html",
+          "aosp-desktop/apps/radio/index.html",
+          "aosp-desktop/apps/midi-player/app.mjs"
         ],
         "cores": [],
         "missing": []
@@ -661,8 +661,8 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/storage.js",
-          "ios-desktop/js/vfs.js"
+          "aosp-desktop/js/storage.js",
+          "aosp-desktop/js/vfs.js"
         ],
         "cores": [],
         "missing": []
@@ -677,8 +677,8 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/aosp/back-animation.js",
-          "ios-desktop/js/gestures.js"
+          "aosp-desktop/js/aosp/back-animation.js",
+          "aosp-desktop/js/gestures.js"
         ],
         "cores": [],
         "missing": []
@@ -693,11 +693,11 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/back-pill.js",
-          "ios-desktop/index.html",
-          "ios-desktop/css/base.css",
-          "ios-desktop/js/gestures.js",
-          "ios-desktop/js/main.js"
+          "aosp-desktop/js/back-pill.js",
+          "aosp-desktop/index.html",
+          "aosp-desktop/css/base.css",
+          "aosp-desktop/js/gestures.js",
+          "aosp-desktop/js/main.js"
         ],
         "cores": [],
         "missing": []
@@ -712,10 +712,10 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/back-pill.js",
-          "ios-desktop/js/aosp/back-animation.js",
-          "ios-desktop/js/gestures.js",
-          "ios-desktop/css/base.css"
+          "aosp-desktop/js/back-pill.js",
+          "aosp-desktop/js/aosp/back-animation.js",
+          "aosp-desktop/js/gestures.js",
+          "aosp-desktop/css/base.css"
         ],
         "cores": [],
         "missing": []
@@ -730,7 +730,7 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/apps/python/index.html"
+          "aosp-desktop/apps/python/index.html"
         ],
         "cores": [],
         "missing": []
@@ -745,8 +745,8 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/apps/camera/index.html",
-          "ios-desktop/apps/camera/core.js"
+          "aosp-desktop/apps/camera/index.html",
+          "aosp-desktop/apps/camera/core.js"
         ],
         "cores": [
           "__cameraCore"
@@ -763,8 +763,8 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/apps/threes/index.html",
-          "ios-desktop/apps/threes/core.js"
+          "aosp-desktop/apps/threes/index.html",
+          "aosp-desktop/apps/threes/core.js"
         ],
         "cores": [
           "__threesCore"
@@ -781,8 +781,8 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/apps/calculator/index.html",
-          "ios-desktop/apps/weather/index.html"
+          "aosp-desktop/apps/calculator/index.html",
+          "aosp-desktop/apps/weather/index.html"
         ],
         "cores": [],
         "missing": []
@@ -797,8 +797,8 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/apps/contacts/index.html",
-          "ios-desktop/apps/dice/index.html"
+          "aosp-desktop/apps/contacts/index.html",
+          "aosp-desktop/apps/dice/index.html"
         ],
         "cores": [],
         "missing": []
@@ -813,8 +813,8 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/apps/ocr/index.html",
-          "ios-desktop/apps/ocr/app.mjs"
+          "aosp-desktop/apps/ocr/index.html",
+          "aosp-desktop/apps/ocr/app.mjs"
         ],
         "cores": [],
         "missing": []
@@ -829,7 +829,7 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/apps/bytebeat/index.html"
+          "aosp-desktop/apps/bytebeat/index.html"
         ],
         "cores": [],
         "missing": []
@@ -844,7 +844,7 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/apps/flow11/index.html"
+          "aosp-desktop/apps/flow11/index.html"
         ],
         "cores": [
           "__flow11Core"
@@ -861,8 +861,8 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/apps/game2048/index.html",
-          "ios-desktop/apps/game2048/core.js"
+          "aosp-desktop/apps/game2048/index.html",
+          "aosp-desktop/apps/game2048/core.js"
         ],
         "cores": [
           "__game2048Core"
@@ -879,7 +879,7 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/apps/ping/index.html"
+          "aosp-desktop/apps/ping/index.html"
         ],
         "cores": [],
         "missing": []
@@ -894,8 +894,8 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/apps/midi-player/index.html",
-          "ios-desktop/apps/midi-player/app.mjs"
+          "aosp-desktop/apps/midi-player/index.html",
+          "aosp-desktop/apps/midi-player/app.mjs"
         ],
         "cores": [],
         "missing": []
@@ -910,11 +910,11 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/aosp/battery-health.js",
-          "ios-desktop/js/battery-service.js",
-          "ios-desktop/js/apps/settings-battery.js",
-          "ios-desktop/js/apps/settings.js",
-          "ios-desktop/js/charging-ripple.js"
+          "aosp-desktop/js/aosp/battery-health.js",
+          "aosp-desktop/js/battery-service.js",
+          "aosp-desktop/js/apps/settings-battery.js",
+          "aosp-desktop/js/apps/settings.js",
+          "aosp-desktop/js/charging-ripple.js"
         ],
         "cores": [],
         "missing": [
@@ -931,9 +931,9 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/aosp/battery-drawable-state.js",
-          "ios-desktop/js/status-bar.js",
-          "ios-desktop/css/status-bar.css"
+          "aosp-desktop/js/aosp/battery-drawable-state.js",
+          "aosp-desktop/js/status-bar.js",
+          "aosp-desktop/css/status-bar.css"
         ],
         "cores": [],
         "missing": []
@@ -948,7 +948,7 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/battery-service.js"
+          "aosp-desktop/js/battery-service.js"
         ],
         "cores": [],
         "missing": []
@@ -963,9 +963,9 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/apps/settings.js",
-          "ios-desktop/js/apps/settings-battery.js",
-          "ios-desktop/js/status-bar.js"
+          "aosp-desktop/js/apps/settings.js",
+          "aosp-desktop/js/apps/settings-battery.js",
+          "aosp-desktop/js/status-bar.js"
         ],
         "cores": [],
         "missing": []
@@ -980,12 +980,12 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/aosp/bubbles.js",
-          "ios-desktop/js/notifications.js",
-          "ios-desktop/js/bubbles.js",
-          "ios-desktop/js/mini-window.js",
-          "ios-desktop/js/main.js",
-          "ios-desktop/css/desktop.css"
+          "aosp-desktop/js/aosp/bubbles.js",
+          "aosp-desktop/js/notifications.js",
+          "aosp-desktop/js/bubbles.js",
+          "aosp-desktop/js/mini-window.js",
+          "aosp-desktop/js/main.js",
+          "aosp-desktop/css/desktop.css"
         ],
         "cores": [],
         "missing": []
@@ -1000,12 +1000,12 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/bytebeat-core.js",
-          "ios-desktop/apps/bytebeat/index.html",
-          "ios-desktop/js/apps-data.js",
-          "ios-desktop/js/apps/bytebeat.js",
-          "ios-desktop/js/app-icons.js",
-          "ios-desktop/js/icons.js"
+          "aosp-desktop/js/bytebeat-core.js",
+          "aosp-desktop/apps/bytebeat/index.html",
+          "aosp-desktop/js/apps-data.js",
+          "aosp-desktop/js/apps/bytebeat.js",
+          "aosp-desktop/js/app-icons.js",
+          "aosp-desktop/js/icons.js"
         ],
         "cores": [
           "__bytebeatCore",
@@ -1023,7 +1023,7 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/cal-sync.js"
+          "aosp-desktop/js/cal-sync.js"
         ],
         "cores": [],
         "missing": []
@@ -1038,9 +1038,9 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/apps/camera/index.html",
-          "ios-desktop/apps/camera/core.js",
-          "ios-desktop/apps/photos/index.html"
+          "aosp-desktop/apps/camera/index.html",
+          "aosp-desktop/apps/camera/core.js",
+          "aosp-desktop/apps/photos/index.html"
         ],
         "cores": [
           "__cameraCore"
@@ -1057,10 +1057,10 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/catalog.json",
-          "ios-desktop/js/pkg/pkg-catalog.js",
-          "ios-desktop/js/apps/appstore.js",
-          "ios-desktop/catalog.json"
+          "aosp-desktop/catalog.json",
+          "aosp-desktop/js/pkg/pkg-catalog.js",
+          "aosp-desktop/js/apps/appstore.js",
+          "aosp-desktop/catalog.json"
         ],
         "cores": [],
         "missing": [
@@ -1077,12 +1077,12 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/pkg/cdn-health.js",
-          "ios-desktop/js/pkg/pkg-catalog.js",
-          "ios-desktop/catalog.json",
-          "ios-desktop/js/apps/appstore.js",
-          "ios-desktop/js/python-core.js",
-          "ios-desktop/apps/_shared/vendor/ocr/worker.min.js"
+          "aosp-desktop/js/pkg/cdn-health.js",
+          "aosp-desktop/js/pkg/pkg-catalog.js",
+          "aosp-desktop/catalog.json",
+          "aosp-desktop/js/apps/appstore.js",
+          "aosp-desktop/js/python-core.js",
+          "aosp-desktop/apps/_shared/vendor/ocr/worker.min.js"
         ],
         "cores": [
           "__asCatalogCore"
@@ -1102,8 +1102,8 @@
       "evidence": {
         "living_assets": [
           "scripts/e2e-v856-chatbot.mjs",
-          "ios-desktop/js/chatbot-core.js",
-          "ios-desktop/apps/messages/index.html"
+          "aosp-desktop/js/chatbot-core.js",
+          "aosp-desktop/apps/messages/index.html"
         ],
         "cores": [
           "__chatbotCore"
@@ -1123,7 +1123,7 @@
         "cores": [],
         "missing": []
       },
-      "note": "人工复核终审：path.join(root,\"ios-desktop\",\"apps\",\"chess\",\"index.html\") 多参拼接逃过探针；chess 现存，棋盘行行为锚 → evergreen",
+      "note": "人工复核终审：path.join(root,\"aosp-desktop\",\"apps\",\"chess\",\"index.html\") 多参拼接逃过探针；chess 现存，棋盘行行为锚 → evergreen",
       "reviewed": true
     },
     {
@@ -1134,14 +1134,14 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/apps/chess/index.html",
-          "ios-desktop/js/chess-core.js"
+          "aosp-desktop/apps/chess/index.html",
+          "aosp-desktop/js/chess-core.js"
         ],
         "cores": [
           "__chessA11yCore"
         ],
         "missing": [
-          "ios-desktop/apps/_shared/chess-a11y-core.js"
+          "aosp-desktop/apps/_shared/chess-a11y-core.js"
         ]
       },
       "note": "非版本前缀，已合常青命名范式"
@@ -1155,8 +1155,8 @@
       "evidence": {
         "living_assets": [
           "scripts/e2e-v237-chess.mjs",
-          "ios-desktop/js/chess-core.js",
-          "ios-desktop/apps/chess/index.html"
+          "aosp-desktop/js/chess-core.js",
+          "aosp-desktop/apps/chess/index.html"
         ],
         "cores": [
           "__chessCore"
@@ -1173,11 +1173,11 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/chess-core.js",
-          "ios-desktop/apps/chess/index.html",
-          "ios-desktop/js/apps/chess.js",
-          "ios-desktop/js/app-icons.js",
-          "ios-desktop/js/apps-data.js"
+          "aosp-desktop/js/chess-core.js",
+          "aosp-desktop/apps/chess/index.html",
+          "aosp-desktop/js/apps/chess.js",
+          "aosp-desktop/js/app-icons.js",
+          "aosp-desktop/js/apps-data.js"
         ],
         "cores": [
           "__chessCore"
@@ -1194,9 +1194,9 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/aosp/chooser-rank.js",
-          "ios-desktop/js/share-registry.js",
-          "ios-desktop/js/share-sheet.js",
+          "aosp-desktop/js/aosp/chooser-rank.js",
+          "aosp-desktop/js/share-registry.js",
+          "aosp-desktop/js/share-sheet.js",
           "tests/share-registry.test.js"
         ],
         "cores": [],
@@ -1212,12 +1212,12 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/aosp/interruptible-in-out-animator.js",
-          "ios-desktop/js/aosp/interpolators.js",
-          "ios-desktop/js/aosp/popup-timings.js",
-          "ios-desktop/js/main.js",
-          "ios-desktop/js/desktop.js",
-          "ios-desktop/js/dom.js"
+          "aosp-desktop/js/aosp/interruptible-in-out-animator.js",
+          "aosp-desktop/js/aosp/interpolators.js",
+          "aosp-desktop/js/aosp/popup-timings.js",
+          "aosp-desktop/js/main.js",
+          "aosp-desktop/js/desktop.js",
+          "aosp-desktop/js/dom.js"
         ],
         "cores": [],
         "missing": []
@@ -1232,12 +1232,12 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/widget-board.js",
-          "ios-desktop/js/at-a-glance.js",
-          "ios-desktop/js/focus.js",
-          "ios-desktop/js/lock-screen.js",
-          "ios-desktop/js/quick-settings.js",
-          "ios-desktop/js/volume-dialog.js"
+          "aosp-desktop/js/widget-board.js",
+          "aosp-desktop/js/at-a-glance.js",
+          "aosp-desktop/js/focus.js",
+          "aosp-desktop/js/lock-screen.js",
+          "aosp-desktop/js/quick-settings.js",
+          "aosp-desktop/js/volume-dialog.js"
         ],
         "cores": [],
         "missing": []
@@ -1252,10 +1252,10 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/aosp/clipboard-overlay.js",
-          "ios-desktop/js/clipboard-overlay-ui.js",
-          "ios-desktop/js/main.js",
-          "ios-desktop/js/clipboard.js"
+          "aosp-desktop/js/aosp/clipboard-overlay.js",
+          "aosp-desktop/js/clipboard-overlay-ui.js",
+          "aosp-desktop/js/main.js",
+          "aosp-desktop/js/clipboard.js"
         ],
         "cores": [],
         "missing": []
@@ -1283,9 +1283,9 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/aosp/clock-size.js",
-          "ios-desktop/js/lock-screen.js",
-          "ios-desktop/css/lock-screen.css"
+          "aosp-desktop/js/aosp/clock-size.js",
+          "aosp-desktop/js/lock-screen.js",
+          "aosp-desktop/css/lock-screen.css"
         ],
         "cores": [],
         "missing": []
@@ -1300,10 +1300,10 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/apps/clock-app/clock93-core.mjs",
-          "ios-desktop/apps/clock-app/index.html",
-          "ios-desktop/apps/clock-app/app.mjs",
-          "ios-desktop/js/aosp/alarm-ringtone.js"
+          "aosp-desktop/apps/clock-app/clock93-core.mjs",
+          "aosp-desktop/apps/clock-app/index.html",
+          "aosp-desktop/apps/clock-app/app.mjs",
+          "aosp-desktop/js/aosp/alarm-ringtone.js"
         ],
         "cores": [],
         "missing": [
@@ -1320,9 +1320,9 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/apps/clock-app/clock93-core.mjs",
-          "ios-desktop/apps/clock-app/index.html",
-          "ios-desktop/apps/clock-app/app.mjs"
+          "aosp-desktop/apps/clock-app/clock93-core.mjs",
+          "aosp-desktop/apps/clock-app/index.html",
+          "aosp-desktop/apps/clock-app/app.mjs"
         ],
         "cores": [],
         "missing": [
@@ -1339,12 +1339,12 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/apps/clock-app/clock93-core.mjs",
-          "ios-desktop/apps/clock-app/index.html",
-          "ios-desktop/apps/clock-app/app.mjs",
-          "ios-desktop/apps/clock-app/avd/gastown93-assets.mjs",
-          "ios-desktop/assets/fonts/google-sans-flex.css",
-          "ios-desktop/js/m3-controls.js"
+          "aosp-desktop/apps/clock-app/clock93-core.mjs",
+          "aosp-desktop/apps/clock-app/index.html",
+          "aosp-desktop/apps/clock-app/app.mjs",
+          "aosp-desktop/apps/clock-app/avd/gastown93-assets.mjs",
+          "aosp-desktop/assets/fonts/google-sans-flex.css",
+          "aosp-desktop/js/m3-controls.js"
         ],
         "cores": [],
         "missing": [
@@ -1361,9 +1361,9 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/apps/clock-app/clock93-core.mjs",
-          "ios-desktop/apps/clock-app/app.mjs",
-          "ios-desktop/apps/clock-app/index.html",
+          "aosp-desktop/apps/clock-app/clock93-core.mjs",
+          "aosp-desktop/apps/clock-app/app.mjs",
+          "aosp-desktop/apps/clock-app/index.html",
           "docs/reference/deskclock/gastown93/zh-strings.tsv"
         ],
         "cores": [],
@@ -1379,12 +1379,12 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/code-editor-core.js",
-          "ios-desktop/apps/code-editor/index.html",
-          "ios-desktop/apps/code-editor/app.mjs",
-          "ios-desktop/js/apps/code-editor.js",
-          "ios-desktop/js/apps-data.js",
-          "ios-desktop/js/app-icons.js"
+          "aosp-desktop/js/code-editor-core.js",
+          "aosp-desktop/apps/code-editor/index.html",
+          "aosp-desktop/apps/code-editor/app.mjs",
+          "aosp-desktop/js/apps/code-editor.js",
+          "aosp-desktop/js/apps-data.js",
+          "aosp-desktop/js/app-icons.js"
         ],
         "cores": [
           "__codeEditorCore"
@@ -1403,9 +1403,9 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/apps/settings-two-pane.js",
-          "ios-desktop/js/apps/settings.js",
-          "ios-desktop/js/icons-aosp.js"
+          "aosp-desktop/js/apps/settings-two-pane.js",
+          "aosp-desktop/js/apps/settings.js",
+          "aosp-desktop/js/icons-aosp.js"
         ],
         "cores": [],
         "missing": []
@@ -1420,8 +1420,8 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/m3e.js",
-          "ios-desktop/apps/translate/m3e-mini.js"
+          "aosp-desktop/js/m3e.js",
+          "aosp-desktop/apps/translate/m3e-mini.js"
         ],
         "cores": [],
         "missing": []
@@ -1436,11 +1436,11 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/aosp/desktop-tasks-limiter.js",
-          "ios-desktop/js/aosp/desktop-visual-indicator.js",
-          "ios-desktop/js/aosp/window-caption.js",
-          "ios-desktop/js/mini-window.js",
-          "ios-desktop/css/mini-window.css"
+          "aosp-desktop/js/aosp/desktop-tasks-limiter.js",
+          "aosp-desktop/js/aosp/desktop-visual-indicator.js",
+          "aosp-desktop/js/aosp/window-caption.js",
+          "aosp-desktop/js/mini-window.js",
+          "aosp-desktop/css/mini-window.css"
         ],
         "cores": [],
         "missing": []
@@ -1455,9 +1455,9 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/apps/photos/index.html",
-          "ios-desktop/apps/notes/index.html",
-          "ios-desktop/apps/reminders/index.html"
+          "aosp-desktop/apps/photos/index.html",
+          "aosp-desktop/apps/notes/index.html",
+          "aosp-desktop/apps/reminders/index.html"
         ],
         "cores": [],
         "missing": []
@@ -1472,12 +1472,12 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/apps/_shared/dialog-a11y.js",
-          "ios-desktop/apps/_shared/a11y.js",
-          "ios-desktop/apps/game2048/index.html",
-          "ios-desktop/apps/dice/index.html",
-          "ios-desktop/apps/threes/index.html",
-          "ios-desktop/apps/stocks/index.html"
+          "aosp-desktop/apps/_shared/dialog-a11y.js",
+          "aosp-desktop/apps/_shared/a11y.js",
+          "aosp-desktop/apps/game2048/index.html",
+          "aosp-desktop/apps/dice/index.html",
+          "aosp-desktop/apps/threes/index.html",
+          "aosp-desktop/apps/stocks/index.html"
         ],
         "cores": [],
         "missing": []
@@ -1492,11 +1492,11 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/apps/settings-two-pane.js",
-          "ios-desktop/js/apps/settings.js",
-          "ios-desktop/js/apps/settings-pages/display.js",
-          "ios-desktop/js/quick-settings.js",
-          "ios-desktop/js/settings-core.js"
+          "aosp-desktop/js/apps/settings-two-pane.js",
+          "aosp-desktop/js/apps/settings.js",
+          "aosp-desktop/js/apps/settings-pages/display.js",
+          "aosp-desktop/js/quick-settings.js",
+          "aosp-desktop/js/settings-core.js"
         ],
         "cores": [
           "__settingsCore"
@@ -1514,11 +1514,11 @@
       "evidence": {
         "living_assets": [
           "scripts/check-dist-parity.mjs",
-          "ios-desktop/catalog.json",
-          "ios-desktop/index.html",
-          "ios-desktop/catalog.json",
-          "ios-desktop/demo",
-          "ios-desktop/docs"
+          "aosp-desktop/catalog.json",
+          "aosp-desktop/index.html",
+          "aosp-desktop/catalog.json",
+          "aosp-desktop/demo",
+          "aosp-desktop/docs"
         ],
         "cores": [],
         "missing": []
@@ -1533,11 +1533,11 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/aosp/zen-mode.js",
-          "ios-desktop/js/quick-settings.js",
-          "ios-desktop/js/qs-zen.js",
-          "ios-desktop/js/main.js",
-          "ios-desktop/js/pkg-sdk.js"
+          "aosp-desktop/js/aosp/zen-mode.js",
+          "aosp-desktop/js/quick-settings.js",
+          "aosp-desktop/js/qs-zen.js",
+          "aosp-desktop/js/main.js",
+          "aosp-desktop/js/pkg-sdk.js"
         ],
         "cores": [],
         "missing": []
@@ -1552,10 +1552,10 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/dock.js",
-          "ios-desktop/js/desktop-prefs.js",
-          "ios-desktop/js/apps/settings.js",
-          "ios-desktop/css/dock.css"
+          "aosp-desktop/js/dock.js",
+          "aosp-desktop/js/desktop-prefs.js",
+          "aosp-desktop/js/apps/settings.js",
+          "aosp-desktop/css/dock.css"
         ],
         "cores": [],
         "missing": []
@@ -1570,9 +1570,9 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/dock.js",
-          "ios-desktop/js/app-window.js",
-          "ios-desktop/js/utils.js"
+          "aosp-desktop/js/dock.js",
+          "aosp-desktop/js/app-window.js",
+          "aosp-desktop/js/utils.js"
         ],
         "cores": [],
         "missing": []
@@ -1587,9 +1587,9 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/dock.js",
-          "ios-desktop/js/state.js",
-          "ios-desktop/js/utils.js"
+          "aosp-desktop/js/dock.js",
+          "aosp-desktop/js/state.js",
+          "aosp-desktop/js/utils.js"
         ],
         "cores": [],
         "missing": []
@@ -1638,12 +1638,12 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/apps/drawcircle/core.js",
-          "ios-desktop/apps/drawcircle/index.html",
-          "ios-desktop/js/apps-data.js",
-          "ios-desktop/js/apps/drawcircle.js",
-          "ios-desktop/js/terminal-core.js",
-          "ios-desktop/js/app-icons.js"
+          "aosp-desktop/apps/drawcircle/core.js",
+          "aosp-desktop/apps/drawcircle/index.html",
+          "aosp-desktop/js/apps-data.js",
+          "aosp-desktop/js/apps/drawcircle.js",
+          "aosp-desktop/js/terminal-core.js",
+          "aosp-desktop/js/app-icons.js"
         ],
         "cores": [
           "__drawCircleCore"
@@ -1661,11 +1661,11 @@
       "evidence": {
         "living_assets": [
           "scripts/e2e-v855-driving.mjs",
-          "ios-desktop/js/driving-core.js",
-          "ios-desktop/apps/driving/index.html",
-          "ios-desktop/js/apps/driving.js",
-          "ios-desktop/js/apps-data.js",
-          "ios-desktop/js/app-icons.js"
+          "aosp-desktop/js/driving-core.js",
+          "aosp-desktop/apps/driving/index.html",
+          "aosp-desktop/js/apps/driving.js",
+          "aosp-desktop/js/apps-data.js",
+          "aosp-desktop/js/app-icons.js"
         ],
         "cores": [
           "__drivingCore"
@@ -1682,12 +1682,12 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/icons.js",
-          "ios-desktop/js/quick-settings.js",
-          "ios-desktop/js/qs-zen.js",
-          "ios-desktop/index.html",
-          "ios-desktop/css/pull-panels.css",
-          "ios-desktop/js/dual-shade.js"
+          "aosp-desktop/js/icons.js",
+          "aosp-desktop/js/quick-settings.js",
+          "aosp-desktop/js/qs-zen.js",
+          "aosp-desktop/index.html",
+          "aosp-desktop/css/pull-panels.css",
+          "aosp-desktop/js/dual-shade.js"
         ],
         "cores": [],
         "missing": []
@@ -1705,9 +1705,9 @@
           "docs/HANDOFF.md",
           "docs/worklog.md",
           "docs/audits/duplicate-inventory.json",
-          "ios-desktop/apps/_shared/m3e-mini.js",
-          "ios-desktop/apps/messages/m3e-mini.js",
-          "ios-desktop/apps/translate/m3e-mini.js"
+          "aosp-desktop/apps/_shared/m3e-mini.js",
+          "aosp-desktop/apps/messages/m3e-mini.js",
+          "aosp-desktop/apps/translate/m3e-mini.js"
         ],
         "cores": [],
         "missing": []
@@ -1722,9 +1722,9 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/aosp/monet.js",
-          "ios-desktop/js/wallpaper.js",
-          "ios-desktop/js/theme-engine.js"
+          "aosp-desktop/js/aosp/monet.js",
+          "aosp-desktop/js/wallpaper.js",
+          "aosp-desktop/js/theme-engine.js"
         ],
         "cores": [],
         "missing": []
@@ -1740,9 +1740,9 @@
       "evidence": {
         "living_assets": [
           "scripts/e2e-dist-smoke.mjs",
-          "ios-desktop/index.html",
-          "ios-desktop/catalog.json",
-          "ios-desktop/js/aosp/alarm-ringtone.js"
+          "aosp-desktop/index.html",
+          "aosp-desktop/catalog.json",
+          "aosp-desktop/js/aosp/alarm-ringtone.js"
         ],
         "cores": [],
         "missing": []
@@ -1777,9 +1777,9 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/apps/settings.js",
-          "ios-desktop/js/icons-aosp.js",
-          "ios-desktop/js/apps/settings-two-pane.js"
+          "aosp-desktop/js/apps/settings.js",
+          "aosp-desktop/js/icons-aosp.js",
+          "aosp-desktop/js/apps/settings-two-pane.js"
         ],
         "cores": [],
         "missing": []
@@ -1794,7 +1794,7 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/apps/photos/index.html"
+          "aosp-desktop/apps/photos/index.html"
         ],
         "cores": [],
         "missing": []
@@ -1809,14 +1809,14 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/error-hub.js",
-          "ios-desktop/index.html",
-          "ios-desktop/js/main.js"
+          "aosp-desktop/js/error-hub.js",
+          "aosp-desktop/index.html",
+          "aosp-desktop/js/main.js"
         ],
         "cores": [],
         "missing": [
-          "ios-desktop/apps/music-player/index.html",
-          "ios-desktop/sw.js"
+          "aosp-desktop/apps/music-player/index.html",
+          "aosp-desktop/sw.js"
         ]
       },
       "note": "非版本前缀，已合常青命名范式"
@@ -1829,12 +1829,12 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/pkg/pkg-catalog.js",
-          "ios-desktop/js/iframe-app.js",
-          "ios-desktop/js/external-shell.js",
-          "ios-desktop/js/pkg/pkg-registry.js",
-          "ios-desktop/js/page-stack.js",
-          "ios-desktop/js/split-screen.js"
+          "aosp-desktop/js/pkg/pkg-catalog.js",
+          "aosp-desktop/js/iframe-app.js",
+          "aosp-desktop/js/external-shell.js",
+          "aosp-desktop/js/pkg/pkg-registry.js",
+          "aosp-desktop/js/page-stack.js",
+          "aosp-desktop/js/split-screen.js"
         ],
         "cores": [],
         "missing": []
@@ -1849,9 +1849,9 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/apps/files.js",
-          "ios-desktop/css/files-app.css",
-          "ios-desktop/js/dynamic-icons.js"
+          "aosp-desktop/js/apps/files.js",
+          "aosp-desktop/css/files-app.css",
+          "aosp-desktop/js/dynamic-icons.js"
         ],
         "cores": [],
         "missing": []
@@ -1866,8 +1866,8 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/apps/files.js",
-          "ios-desktop/css/files-app.css"
+          "aosp-desktop/js/apps/files.js",
+          "aosp-desktop/css/files-app.css"
         ],
         "cores": [],
         "missing": []
@@ -1882,12 +1882,12 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/scroll-fx.js",
-          "ios-desktop/js/gestures.js",
-          "ios-desktop/js/config.js",
-          "ios-desktop/js/main.js",
-          "ios-desktop/js/m3-controls.js",
-          "ios-desktop/js/icons.js"
+          "aosp-desktop/js/scroll-fx.js",
+          "aosp-desktop/js/gestures.js",
+          "aosp-desktop/js/config.js",
+          "aosp-desktop/js/main.js",
+          "aosp-desktop/js/m3-controls.js",
+          "aosp-desktop/js/icons.js"
         ],
         "cores": [],
         "missing": []
@@ -1902,12 +1902,12 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/apps/translate/index.html",
-          "ios-desktop/apps/translate/m3e-mini.js",
-          "ios-desktop/js/app-window.js",
-          "ios-desktop/js/app-window-physics.js",
-          "ios-desktop/js/apps/recorder.js",
-          "ios-desktop/js/app-window-parallel.js"
+          "aosp-desktop/apps/translate/index.html",
+          "aosp-desktop/apps/translate/m3e-mini.js",
+          "aosp-desktop/js/app-window.js",
+          "aosp-desktop/js/app-window-physics.js",
+          "aosp-desktop/js/apps/recorder.js",
+          "aosp-desktop/js/app-window-parallel.js"
         ],
         "cores": [],
         "missing": [
@@ -1924,12 +1924,12 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/apps/notes/index.html",
-          "ios-desktop/js/drag-reorder.js",
-          "ios-desktop/css/desktop.css",
-          "ios-desktop/js/apps/settings-two-pane.js",
-          "ios-desktop/js/apps/settings.js",
-          "ios-desktop/css/settings-two-pane.css"
+          "aosp-desktop/apps/notes/index.html",
+          "aosp-desktop/js/drag-reorder.js",
+          "aosp-desktop/css/desktop.css",
+          "aosp-desktop/js/apps/settings-two-pane.js",
+          "aosp-desktop/js/apps/settings.js",
+          "aosp-desktop/css/settings-two-pane.css"
         ],
         "cores": [],
         "missing": [
@@ -1946,12 +1946,12 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/desktop-prefs.js",
-          "ios-desktop/js/state.js",
-          "ios-desktop/js/dock.js",
-          "ios-desktop/js/mini-window.js",
-          "ios-desktop/js/apps/files.js",
-          "ios-desktop/js/vfs.js"
+          "aosp-desktop/js/desktop-prefs.js",
+          "aosp-desktop/js/state.js",
+          "aosp-desktop/js/dock.js",
+          "aosp-desktop/js/mini-window.js",
+          "aosp-desktop/js/apps/files.js",
+          "aosp-desktop/js/vfs.js"
         ],
         "cores": [],
         "missing": []
@@ -1966,9 +1966,9 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/m3-controls.js",
-          "ios-desktop/js/apps/settings-two-pane.js",
-          "ios-desktop/js/apps/settings.js"
+          "aosp-desktop/js/m3-controls.js",
+          "aosp-desktop/js/apps/settings-two-pane.js",
+          "aosp-desktop/js/apps/settings.js"
         ],
         "cores": [],
         "missing": []
@@ -1983,10 +1983,10 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/aosp/fling-back-callback.js",
-          "ios-desktop/js/aosp/back-animation.js",
-          "ios-desktop/js/back-pill.js",
-          "ios-desktop/js/gestures.js"
+          "aosp-desktop/js/aosp/fling-back-callback.js",
+          "aosp-desktop/js/aosp/back-animation.js",
+          "aosp-desktop/js/back-pill.js",
+          "aosp-desktop/js/gestures.js"
         ],
         "cores": [],
         "missing": []
@@ -2001,11 +2001,11 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/folder.js",
-          "ios-desktop/js/state.js",
-          "ios-desktop/index.html",
-          "ios-desktop/css/desktop.css",
-          "ios-desktop/js/dom.js"
+          "aosp-desktop/js/folder.js",
+          "aosp-desktop/js/state.js",
+          "aosp-desktop/index.html",
+          "aosp-desktop/css/desktop.css",
+          "aosp-desktop/js/dom.js"
         ],
         "cores": [],
         "missing": []
@@ -2020,9 +2020,9 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/index.html",
-          "ios-desktop/apps/_shared/md3-tokens.css",
-          "ios-desktop/css/base.css"
+          "aosp-desktop/index.html",
+          "aosp-desktop/apps/_shared/md3-tokens.css",
+          "aosp-desktop/css/base.css"
         ],
         "cores": [],
         "missing": []
@@ -2037,8 +2037,8 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/aosp/font-interpolator.js",
-          "ios-desktop/js/lock-screen.js"
+          "aosp-desktop/js/aosp/font-interpolator.js",
+          "aosp-desktop/js/lock-screen.js"
         ],
         "cores": [],
         "missing": []
@@ -2053,9 +2053,9 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/aosp/font-variation-utils.js",
-          "ios-desktop/js/lock-screen.js",
-          "ios-desktop/css/lock-screen.css"
+          "aosp-desktop/js/aosp/font-variation-utils.js",
+          "aosp-desktop/js/lock-screen.js",
+          "aosp-desktop/css/lock-screen.css"
         ],
         "cores": [],
         "missing": []
@@ -2070,11 +2070,11 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/wallpaper.js",
-          "ios-desktop/js/main.js",
-          "ios-desktop/js/pkg-sdk.js",
-          "ios-desktop/js/theme-engine.js",
-          "ios-desktop/index.html"
+          "aosp-desktop/js/wallpaper.js",
+          "aosp-desktop/js/main.js",
+          "aosp-desktop/js/pkg-sdk.js",
+          "aosp-desktop/js/theme-engine.js",
+          "aosp-desktop/index.html"
         ],
         "cores": [],
         "missing": []
@@ -2089,8 +2089,8 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/fx-core.js",
-          "ios-desktop/apps/calculator/index.html"
+          "aosp-desktop/js/fx-core.js",
+          "aosp-desktop/apps/calculator/index.html"
         ],
         "cores": [
           "__fxCore"
@@ -2107,10 +2107,10 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/apps/game2048/index.html",
-          "ios-desktop/js/ripple-fx.js",
-          "ios-desktop/js/apps/files.js",
-          "ios-desktop/css/files-app.css"
+          "aosp-desktop/apps/game2048/index.html",
+          "aosp-desktop/js/ripple-fx.js",
+          "aosp-desktop/js/apps/files.js",
+          "aosp-desktop/css/files-app.css"
         ],
         "cores": [],
         "missing": []
@@ -2125,7 +2125,7 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/gesture-bubble-core.js"
+          "aosp-desktop/js/gesture-bubble-core.js"
         ],
         "cores": [],
         "missing": []
@@ -2140,7 +2140,7 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/aosp/global-actions.js"
+          "aosp-desktop/js/aosp/global-actions.js"
         ],
         "cores": [],
         "missing": []
@@ -2155,9 +2155,9 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/aosp/grant-permissions.js",
-          "ios-desktop/js/permissions.js",
-          "ios-desktop/js/status-bar.js"
+          "aosp-desktop/js/aosp/grant-permissions.js",
+          "aosp-desktop/js/permissions.js",
+          "aosp-desktop/js/status-bar.js"
         ],
         "cores": [],
         "missing": []
@@ -2172,12 +2172,12 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/apps/gravity/core.js",
-          "ios-desktop/apps/gravity/index.html",
-          "ios-desktop/js/apps-data.js",
-          "ios-desktop/js/terminal-core.js",
-          "ios-desktop/js/app-icons.js",
-          "ios-desktop/js/apps/gravity.js"
+          "aosp-desktop/apps/gravity/core.js",
+          "aosp-desktop/apps/gravity/index.html",
+          "aosp-desktop/js/apps-data.js",
+          "aosp-desktop/js/terminal-core.js",
+          "aosp-desktop/js/app-icons.js",
+          "aosp-desktop/js/apps/gravity.js"
         ],
         "cores": [
           "__gravityCore"
@@ -2194,10 +2194,10 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/index.html",
-          "ios-desktop/css/pull-panels.css",
-          "ios-desktop/js/status-bar.js",
-          "ios-desktop/js/quick-settings.js"
+          "aosp-desktop/index.html",
+          "aosp-desktop/css/pull-panels.css",
+          "aosp-desktop/js/status-bar.js",
+          "aosp-desktop/js/quick-settings.js"
         ],
         "cores": [],
         "missing": []
@@ -2212,7 +2212,7 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/notifications.js"
+          "aosp-desktop/js/notifications.js"
         ],
         "cores": [],
         "missing": []
@@ -2227,10 +2227,10 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/aosp/heads-up-timing.js",
-          "ios-desktop/js/notifications.js",
-          "ios-desktop/js/lock-screen.js",
-          "ios-desktop/js/main.js"
+          "aosp-desktop/js/aosp/heads-up-timing.js",
+          "aosp-desktop/js/notifications.js",
+          "aosp-desktop/js/lock-screen.js",
+          "aosp-desktop/js/main.js"
         ],
         "cores": [],
         "missing": []
@@ -2245,9 +2245,9 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/main.js",
-          "ios-desktop/js/drag-reorder.js",
-          "ios-desktop/css/desktop.css"
+          "aosp-desktop/js/main.js",
+          "aosp-desktop/js/drag-reorder.js",
+          "aosp-desktop/css/desktop.css"
         ],
         "cores": [],
         "missing": []
@@ -2262,9 +2262,9 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/dev-options.js",
-          "ios-desktop/js/app-window-parallel.js",
-          "ios-desktop/js/apps/settings.js"
+          "aosp-desktop/js/dev-options.js",
+          "aosp-desktop/js/app-window-parallel.js",
+          "aosp-desktop/js/apps/settings.js"
         ],
         "cores": [],
         "missing": []
@@ -2279,7 +2279,7 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/aosp/image-exporter.js"
+          "aosp-desktop/js/aosp/image-exporter.js"
         ],
         "cores": [],
         "missing": []
@@ -2295,8 +2295,8 @@
       "evidence": {
         "living_assets": [
           "scripts/lib/module-import-graph.js",
-          "ios-desktop/js/aosp/alarm-ringtone.js",
-          "ios-desktop/js/pkg/zip-reader.js",
+          "aosp-desktop/js/aosp/alarm-ringtone.js",
+          "aosp-desktop/js/pkg/zip-reader.js",
           "scripts/verify-dist.mjs",
           "scripts/e2e-dist-smoke.mjs"
         ],
@@ -2348,12 +2348,12 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/pkg/zip-reader.js",
-          "ios-desktop/js/pkg/pkg-manifest.js",
-          "ios-desktop/js/pkg/pkg-store.js",
-          "ios-desktop/js/pkg/pkg-registry.js",
-          "ios-desktop/js/pkg/pkg-icon.js",
-          "ios-desktop/js/app-icons.js"
+          "aosp-desktop/js/pkg/zip-reader.js",
+          "aosp-desktop/js/pkg/pkg-manifest.js",
+          "aosp-desktop/js/pkg/pkg-store.js",
+          "aosp-desktop/js/pkg/pkg-registry.js",
+          "aosp-desktop/js/pkg/pkg-icon.js",
+          "aosp-desktop/js/app-icons.js"
         ],
         "cores": [],
         "missing": []
@@ -2368,8 +2368,8 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/aosp/interruptible-in-out-animator.js",
-          "ios-desktop/js/aosp/popup-timings.js"
+          "aosp-desktop/js/aosp/interruptible-in-out-animator.js",
+          "aosp-desktop/js/aosp/popup-timings.js"
         ],
         "cores": [],
         "missing": []
@@ -2384,12 +2384,12 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/apps/dice/index.html",
-          "ios-desktop/apps/flow11/index.html",
-          "ios-desktop/js/apps/settings.js",
-          "ios-desktop/js/icons.js",
-          "ios-desktop/apps/translate/index.html",
-          "ios-desktop/js/apps/files.js"
+          "aosp-desktop/apps/dice/index.html",
+          "aosp-desktop/apps/flow11/index.html",
+          "aosp-desktop/js/apps/settings.js",
+          "aosp-desktop/js/icons.js",
+          "aosp-desktop/apps/translate/index.html",
+          "aosp-desktop/js/apps/files.js"
         ],
         "cores": [],
         "missing": []
@@ -2404,12 +2404,12 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/recent-apps.js",
-          "ios-desktop/apps/camera/index.html",
-          "ios-desktop/js/icons.js",
-          "ios-desktop/js/apps/settings.js",
-          "ios-desktop/js/apps/settings-two-pane.js",
-          "ios-desktop/js/gestures.js"
+          "aosp-desktop/js/recent-apps.js",
+          "aosp-desktop/apps/camera/index.html",
+          "aosp-desktop/js/icons.js",
+          "aosp-desktop/js/apps/settings.js",
+          "aosp-desktop/js/apps/settings-two-pane.js",
+          "aosp-desktop/js/gestures.js"
         ],
         "cores": [],
         "missing": []
@@ -2424,12 +2424,12 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/css/pull-panels.css",
-          "ios-desktop/css/base.css",
-          "ios-desktop/js/context-menu.js",
-          "ios-desktop/js/apps/settings.js",
-          "ios-desktop/js/scroll-fx.js",
-          "ios-desktop/js/app-window.js"
+          "aosp-desktop/css/pull-panels.css",
+          "aosp-desktop/css/base.css",
+          "aosp-desktop/js/context-menu.js",
+          "aosp-desktop/js/apps/settings.js",
+          "aosp-desktop/js/scroll-fx.js",
+          "aosp-desktop/js/app-window.js"
         ],
         "cores": [],
         "missing": []
@@ -2444,12 +2444,12 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/visibility-heal.js",
-          "ios-desktop/js/state.js",
-          "ios-desktop/js/app-window-physics.js",
-          "ios-desktop/js/main.js",
-          "ios-desktop/js/apps/installer.js",
-          "ios-desktop/css/installer-app.css"
+          "aosp-desktop/js/visibility-heal.js",
+          "aosp-desktop/js/state.js",
+          "aosp-desktop/js/app-window-physics.js",
+          "aosp-desktop/js/main.js",
+          "aosp-desktop/js/apps/installer.js",
+          "aosp-desktop/css/installer-app.css"
         ],
         "cores": [],
         "missing": []
@@ -2464,12 +2464,12 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/icons.js",
-          "ios-desktop/js/apps/settings.js",
-          "ios-desktop/css/pull-panels.css",
-          "ios-desktop/apps/weather/index.html",
-          "ios-desktop/js/m3e.js",
-          "ios-desktop/apps/translate/m3e-mini.js"
+          "aosp-desktop/js/icons.js",
+          "aosp-desktop/js/apps/settings.js",
+          "aosp-desktop/css/pull-panels.css",
+          "aosp-desktop/apps/weather/index.html",
+          "aosp-desktop/js/m3e.js",
+          "aosp-desktop/apps/translate/m3e-mini.js"
         ],
         "cores": [],
         "missing": []
@@ -2484,11 +2484,11 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/aosp/key-dispatcher.js",
-          "ios-desktop/js/volume-dialog.js",
-          "ios-desktop/js/quick-settings.js",
-          "ios-desktop/js/lock-screen.js",
-          "ios-desktop/index.html"
+          "aosp-desktop/js/aosp/key-dispatcher.js",
+          "aosp-desktop/js/volume-dialog.js",
+          "aosp-desktop/js/quick-settings.js",
+          "aosp-desktop/js/lock-screen.js",
+          "aosp-desktop/index.html"
         ],
         "cores": [],
         "missing": []
@@ -2503,12 +2503,12 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/apps/_shared/a11y.js",
-          "ios-desktop/index.html",
+          "aosp-desktop/apps/_shared/a11y.js",
+          "aosp-desktop/index.html",
           "scripts/app-template.html",
           "scripts/app-template-multi/index.html",
           "docs/globals-registry.json",
-          "ios-desktop/apps"
+          "aosp-desktop/apps"
         ],
         "cores": [],
         "missing": []
@@ -2523,9 +2523,9 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/aosp/keyguard-blueprint.js",
-          "ios-desktop/js/lock-screen.js",
-          "ios-desktop/css/lock-screen.css"
+          "aosp-desktop/js/aosp/keyguard-blueprint.js",
+          "aosp-desktop/js/lock-screen.js",
+          "aosp-desktop/css/lock-screen.css"
         ],
         "cores": [],
         "missing": []
@@ -2555,9 +2555,9 @@
       "evidence": {
         "living_assets": [
           "scripts/e2e-v225-launch-watchdog.mjs",
-          "ios-desktop/js/aosp/launch-watchdog.js",
-          "ios-desktop/js/app-window.js",
-          "ios-desktop/js/app-window-physics.js"
+          "aosp-desktop/js/aosp/launch-watchdog.js",
+          "aosp-desktop/js/app-window.js",
+          "aosp-desktop/js/app-window-physics.js"
         ],
         "cores": [],
         "missing": []
@@ -2572,10 +2572,10 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/dynamic-icons.js",
-          "ios-desktop/css/dynamic-icons.css",
-          "ios-desktop/js/apps/clock93.js",
-          "ios-desktop/assets/icons/launcher-clock"
+          "aosp-desktop/js/dynamic-icons.js",
+          "aosp-desktop/css/dynamic-icons.css",
+          "aosp-desktop/js/apps/clock93.js",
+          "aosp-desktop/assets/icons/launcher-clock"
         ],
         "cores": [],
         "missing": []
@@ -2590,10 +2590,10 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/apps/settings-pages/location.js",
-          "ios-desktop/js/settings-core.js",
-          "ios-desktop/js/apps/settings.js",
-          "ios-desktop/js/apps/settings-two-pane.js"
+          "aosp-desktop/js/apps/settings-pages/location.js",
+          "aosp-desktop/js/settings-core.js",
+          "aosp-desktop/js/apps/settings.js",
+          "aosp-desktop/js/apps/settings-two-pane.js"
         ],
         "cores": [
           "__settingsCore"
@@ -2610,12 +2610,12 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/aosp/lock-pin.js",
-          "ios-desktop/js/lock-screen.js",
-          "ios-desktop/js/apps/settings.js",
-          "ios-desktop/js/apps/settings-pages/safety.js",
-          "ios-desktop/css/lock-screen.css",
-          "ios-desktop/js/aosp/weak-password-heuristics.js"
+          "aosp-desktop/js/aosp/lock-pin.js",
+          "aosp-desktop/js/lock-screen.js",
+          "aosp-desktop/js/apps/settings.js",
+          "aosp-desktop/js/apps/settings-pages/safety.js",
+          "aosp-desktop/css/lock-screen.css",
+          "aosp-desktop/js/aosp/weak-password-heuristics.js"
         ],
         "cores": [],
         "missing": []
@@ -2630,11 +2630,11 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/lock-quotes.js",
-          "ios-desktop/js/apps/settings.js",
-          "ios-desktop/js/lock-screen.js",
-          "ios-desktop/css/lock-screen.css",
-          "ios-desktop/js/apps/settings-pages/display.js"
+          "aosp-desktop/js/lock-quotes.js",
+          "aosp-desktop/js/apps/settings.js",
+          "aosp-desktop/js/lock-screen.js",
+          "aosp-desktop/css/lock-screen.css",
+          "aosp-desktop/js/apps/settings-pages/display.js"
         ],
         "cores": [],
         "missing": []
@@ -2649,19 +2649,19 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/apps/music/lyric-core.js",
-          "ios-desktop/apps/music/index.html",
-          "ios-desktop/apps/music/lyric-views.js",
-          "ios-desktop/js/apps-data.js",
-          "ios-desktop/js/terminal-core.js",
-          "ios-desktop/js/app-icons.js"
+          "aosp-desktop/apps/music/lyric-core.js",
+          "aosp-desktop/apps/music/index.html",
+          "aosp-desktop/apps/music/lyric-views.js",
+          "aosp-desktop/js/apps-data.js",
+          "aosp-desktop/js/terminal-core.js",
+          "aosp-desktop/js/app-icons.js"
         ],
         "cores": [
           "__lyricCore"
         ],
         "missing": [
-          "ios-desktop/js/apps/lyricmaker.js",
-          "ios-desktop/apps/lyricmaker"
+          "aosp-desktop/js/apps/lyricmaker.js",
+          "aosp-desktop/apps/lyricmaker"
         ]
       },
       "note": "非版本前缀，已合常青命名范式"
@@ -2674,9 +2674,9 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/apps/music/lyric-views.js",
-          "ios-desktop/apps/music/index.html",
-          "ios-desktop/apps/music/lyric-core.js"
+          "aosp-desktop/apps/music/lyric-views.js",
+          "aosp-desktop/apps/music/index.html",
+          "aosp-desktop/apps/music/lyric-core.js"
         ],
         "cores": [
           "__lyricCore"
@@ -2693,12 +2693,12 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/apps/settings.js",
-          "ios-desktop/js/apps/installer.js",
-          "ios-desktop/css/installer-app.css",
-          "ios-desktop/js/apps/recorder.js",
-          "ios-desktop/js/apps/mail.js",
-          "ios-desktop/js/m3e.js"
+          "aosp-desktop/js/apps/settings.js",
+          "aosp-desktop/js/apps/installer.js",
+          "aosp-desktop/css/installer-app.css",
+          "aosp-desktop/js/apps/recorder.js",
+          "aosp-desktop/js/apps/mail.js",
+          "aosp-desktop/js/m3e.js"
         ],
         "cores": [],
         "missing": []
@@ -2713,12 +2713,12 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/apps/_shared/m3e-mini.js",
-          "ios-desktop/js/m3e.js",
-          "ios-desktop/css/m3e.css",
-          "ios-desktop/apps/messages/m3e-mini.js",
-          "ios-desktop/apps/translate/m3e-mini.js",
-          "ios-desktop/apps/_shared/m3e-pull.js"
+          "aosp-desktop/apps/_shared/m3e-mini.js",
+          "aosp-desktop/js/m3e.js",
+          "aosp-desktop/css/m3e.css",
+          "aosp-desktop/apps/messages/m3e-mini.js",
+          "aosp-desktop/apps/translate/m3e-mini.js",
+          "aosp-desktop/apps/_shared/m3e-pull.js"
         ],
         "cores": [],
         "missing": []
@@ -2733,19 +2733,19 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/apps/markdown/index.html",
-          "ios-desktop/apps/_shared/sanitize.js",
-          "ios-desktop/js/apps/markdown.js",
-          "ios-desktop/js/apps-data.js",
-          "ios-desktop/js/terminal-core.js",
-          "ios-desktop/js/app-icons.js"
+          "aosp-desktop/apps/markdown/index.html",
+          "aosp-desktop/apps/_shared/sanitize.js",
+          "aosp-desktop/js/apps/markdown.js",
+          "aosp-desktop/js/apps-data.js",
+          "aosp-desktop/js/terminal-core.js",
+          "aosp-desktop/js/app-icons.js"
         ],
         "cores": [
           "__markdownCore"
         ],
         "missing": [
           "docs/a.md",
-          "ios-desktop/apps/markdown/marked.min.js"
+          "aosp-desktop/apps/markdown/marked.min.js"
         ]
       },
       "note": "非版本前缀，已合常青命名范式"
@@ -2758,7 +2758,7 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/aosp/markup-editor.js"
+          "aosp-desktop/js/aosp/markup-editor.js"
         ],
         "cores": [],
         "missing": []
@@ -2773,9 +2773,9 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/theme-engine.js",
-          "ios-desktop/apps/_shared/md3-tokens.css",
-          "ios-desktop/css/theme-mode.css"
+          "aosp-desktop/js/theme-engine.js",
+          "aosp-desktop/apps/_shared/md3-tokens.css",
+          "aosp-desktop/css/theme-mode.css"
         ],
         "cores": [],
         "missing": []
@@ -2790,8 +2790,8 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/media-meta.js",
-          "ios-desktop/js/media-service.js"
+          "aosp-desktop/js/media-meta.js",
+          "aosp-desktop/js/media-service.js"
         ],
         "cores": [],
         "missing": []
@@ -2806,12 +2806,12 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/media-host.js",
-          "ios-desktop/js/main.js",
-          "ios-desktop/css/pull-panels.css",
-          "ios-desktop/js/pull-down-gesture.js",
-          "ios-desktop/js/quick-settings.js",
-          "ios-desktop/js/notifications.js"
+          "aosp-desktop/js/media-host.js",
+          "aosp-desktop/js/main.js",
+          "aosp-desktop/css/pull-panels.css",
+          "aosp-desktop/js/pull-down-gesture.js",
+          "aosp-desktop/js/quick-settings.js",
+          "aosp-desktop/js/notifications.js"
         ],
         "cores": [],
         "missing": []
@@ -2826,8 +2826,8 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/aosp/media-gain.js",
-          "ios-desktop/js/media-service.js"
+          "aosp-desktop/js/aosp/media-gain.js",
+          "aosp-desktop/js/media-service.js"
         ],
         "cores": [],
         "missing": []
@@ -2842,8 +2842,8 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/aosp/media-keys.js",
-          "ios-desktop/js/media-service.js"
+          "aosp-desktop/js/aosp/media-keys.js",
+          "aosp-desktop/js/media-service.js"
         ],
         "cores": [],
         "missing": []
@@ -2858,12 +2858,12 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/state.js",
-          "ios-desktop/js/scroll-fx.js",
-          "ios-desktop/js/media-meta.js",
-          "ios-desktop/js/mini-window.js",
-          "ios-desktop/js/apps/settings-two-pane.js",
-          "ios-desktop/js/ripple-fx.js"
+          "aosp-desktop/js/state.js",
+          "aosp-desktop/js/scroll-fx.js",
+          "aosp-desktop/js/media-meta.js",
+          "aosp-desktop/js/mini-window.js",
+          "aosp-desktop/js/apps/settings-two-pane.js",
+          "aosp-desktop/js/ripple-fx.js"
         ],
         "cores": [],
         "missing": []
@@ -2878,12 +2878,12 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/aosp/media-output.js",
-          "ios-desktop/js/aosp/volume-touch-insets.js",
-          "ios-desktop/js/media-service.js",
-          "ios-desktop/js/volume-dialog.js",
-          "ios-desktop/css/pull-panels.css",
-          "ios-desktop/index.html"
+          "aosp-desktop/js/aosp/media-output.js",
+          "aosp-desktop/js/aosp/volume-touch-insets.js",
+          "aosp-desktop/js/media-service.js",
+          "aosp-desktop/js/volume-dialog.js",
+          "aosp-desktop/css/pull-panels.css",
+          "aosp-desktop/index.html"
         ],
         "cores": [],
         "missing": []
@@ -2898,9 +2898,9 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/aosp/media-wave.js",
-          "ios-desktop/js/notifications.js",
-          "ios-desktop/js/quick-settings.js"
+          "aosp-desktop/js/aosp/media-wave.js",
+          "aosp-desktop/js/notifications.js",
+          "aosp-desktop/js/quick-settings.js"
         ],
         "cores": [],
         "missing": []
@@ -2915,8 +2915,8 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/messages-rich-core.js",
-          "ios-desktop/apps/messages/index.html"
+          "aosp-desktop/js/messages-rich-core.js",
+          "aosp-desktop/apps/messages/index.html"
         ],
         "cores": [
           "__messagesRichCore"
@@ -2933,12 +2933,12 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/midi-player-core.js",
-          "ios-desktop/apps/midi-player/index.html",
-          "ios-desktop/apps/midi-player/app.mjs",
-          "ios-desktop/js/apps/midi-player.js",
-          "ios-desktop/js/apps-data.js",
-          "ios-desktop/js/app-icons.js"
+          "aosp-desktop/js/midi-player-core.js",
+          "aosp-desktop/apps/midi-player/index.html",
+          "aosp-desktop/apps/midi-player/app.mjs",
+          "aosp-desktop/js/apps/midi-player.js",
+          "aosp-desktop/js/apps-data.js",
+          "aosp-desktop/js/app-icons.js"
         ],
         "cores": [
           "__midiPlayerCore",
@@ -2976,9 +2976,9 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/apps/settings-pages/modes.js",
-          "ios-desktop/js/apps/settings.js",
-          "ios-desktop/js/apps/settings-two-pane.js"
+          "aosp-desktop/js/apps/settings-pages/modes.js",
+          "aosp-desktop/js/apps/settings.js",
+          "aosp-desktop/js/apps/settings-two-pane.js"
         ],
         "cores": [],
         "missing": []
@@ -2993,8 +2993,8 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/module-back.js",
-          "ios-desktop/js/state.js"
+          "aosp-desktop/js/module-back.js",
+          "aosp-desktop/js/state.js"
         ],
         "cores": [],
         "missing": []
@@ -3009,10 +3009,10 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/aosp/monet.js",
-          "ios-desktop/js/theme-engine.js",
-          "ios-desktop/js/wallpaper.js",
-          "ios-desktop/js/theme-mode.js"
+          "aosp-desktop/js/aosp/monet.js",
+          "aosp-desktop/js/theme-engine.js",
+          "aosp-desktop/js/wallpaper.js",
+          "aosp-desktop/js/theme-mode.js"
         ],
         "cores": [],
         "missing": []
@@ -3029,7 +3029,7 @@
         "living_assets": [
           "scripts/audit-app-quality.mjs",
           "docs/audits/monolith-inventory.json",
-          "ios-desktop/js/apps/settings.js",
+          "aosp-desktop/js/apps/settings.js",
           "scripts/gen-monolith-inventory.mjs",
           "docs/audits/monolith-inventory.json"
         ],
@@ -3046,8 +3046,8 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/apps/_shared/md3-tokens.css",
-          "ios-desktop/index.html"
+          "aosp-desktop/apps/_shared/md3-tokens.css",
+          "aosp-desktop/index.html"
         ],
         "cores": [],
         "missing": []
@@ -3062,12 +3062,12 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/motion.js",
-          "ios-desktop/js/spring.js",
-          "ios-desktop/js/app-window.js",
-          "ios-desktop/js/gestures.js",
-          "ios-desktop/js/recent-apps.js",
-          "ios-desktop/js/folder.js"
+          "aosp-desktop/js/motion.js",
+          "aosp-desktop/js/spring.js",
+          "aosp-desktop/js/app-window.js",
+          "aosp-desktop/js/gestures.js",
+          "aosp-desktop/js/recent-apps.js",
+          "aosp-desktop/js/folder.js"
         ],
         "cores": [],
         "missing": []
@@ -3096,12 +3096,12 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/css/md3-theme.css",
-          "ios-desktop/css/status-bar.css",
-          "ios-desktop/css/files-app.css",
-          "ios-desktop/css/installer-app.css",
-          "ios-desktop/css/pull-panels.css",
-          "ios-desktop/apps/calendar/index.html"
+          "aosp-desktop/css/md3-theme.css",
+          "aosp-desktop/css/status-bar.css",
+          "aosp-desktop/css/files-app.css",
+          "aosp-desktop/css/installer-app.css",
+          "aosp-desktop/css/pull-panels.css",
+          "aosp-desktop/apps/calendar/index.html"
         ],
         "cores": [],
         "missing": []
@@ -3116,10 +3116,10 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/lazy-script-gate.js",
-          "ios-desktop/apps/messages/index.html",
+          "aosp-desktop/js/lazy-script-gate.js",
+          "aosp-desktop/apps/messages/index.html",
           "scripts/lib/precache-exclude.mjs",
-          "ios-desktop/apps/messages/mqtt.min.js"
+          "aosp-desktop/apps/messages/mqtt.min.js"
         ],
         "cores": [],
         "missing": []
@@ -3134,10 +3134,10 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/aosp/media-wave.js",
-          "ios-desktop/js/notifications.js",
-          "ios-desktop/js/quick-settings.js",
-          "ios-desktop/apps/music/index.html"
+          "aosp-desktop/js/aosp/media-wave.js",
+          "aosp-desktop/js/notifications.js",
+          "aosp-desktop/js/quick-settings.js",
+          "aosp-desktop/apps/music/index.html"
         ],
         "cores": [],
         "missing": [
@@ -3154,11 +3154,11 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/apps/music.js",
-          "ios-desktop/js/apps-data.js",
-          "ios-desktop/apps/music/index.html",
-          "ios-desktop/index.html",
-          "ios-desktop/js/notifications.js"
+          "aosp-desktop/js/apps/music.js",
+          "aosp-desktop/js/apps-data.js",
+          "aosp-desktop/apps/music/index.html",
+          "aosp-desktop/index.html",
+          "aosp-desktop/js/notifications.js"
         ],
         "cores": [],
         "missing": []
@@ -3173,9 +3173,9 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/nav-bar.js",
-          "ios-desktop/css/nav-bar.css",
-          "ios-desktop/js/apps/settings.js"
+          "aosp-desktop/js/nav-bar.js",
+          "aosp-desktop/css/nav-bar.css",
+          "aosp-desktop/js/apps/settings.js"
         ],
         "cores": [],
         "missing": []
@@ -3190,7 +3190,7 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/aosp/navbar-volume-keys.js"
+          "aosp-desktop/js/aosp/navbar-volume-keys.js"
         ],
         "cores": [],
         "missing": []
@@ -3205,12 +3205,12 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/apps/settings-two-pane.js",
-          "ios-desktop/js/apps/settings.js",
-          "ios-desktop/js/apps/settings-battery.js",
-          "ios-desktop/js/quick-settings.js",
-          "ios-desktop/js/qs-tiles.js",
-          "ios-desktop/js/icons-aosp.js"
+          "aosp-desktop/js/apps/settings-two-pane.js",
+          "aosp-desktop/js/apps/settings.js",
+          "aosp-desktop/js/apps/settings-battery.js",
+          "aosp-desktop/js/quick-settings.js",
+          "aosp-desktop/js/qs-tiles.js",
+          "aosp-desktop/js/icons-aosp.js"
         ],
         "cores": [],
         "missing": []
@@ -3225,9 +3225,9 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/aosp/notification-channel.js",
-          "ios-desktop/js/notifications.js",
-          "ios-desktop/css/pull-panels.css"
+          "aosp-desktop/js/aosp/notification-channel.js",
+          "aosp-desktop/js/notifications.js",
+          "aosp-desktop/css/pull-panels.css"
         ],
         "cores": [],
         "missing": []
@@ -3242,7 +3242,7 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/aosp/notification-snooze.js"
+          "aosp-desktop/js/aosp/notification-snooze.js"
         ],
         "cores": [],
         "missing": []
@@ -3257,10 +3257,10 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/apps/settings-two-pane.js",
-          "ios-desktop/js/apps/settings.js",
-          "ios-desktop/js/apps/settings-pages/notif.js",
-          "ios-desktop/js/settings-core.js"
+          "aosp-desktop/js/apps/settings-two-pane.js",
+          "aosp-desktop/js/apps/settings.js",
+          "aosp-desktop/js/apps/settings-pages/notif.js",
+          "aosp-desktop/js/settings-core.js"
         ],
         "cores": [
           "__settingsCore"
@@ -3277,12 +3277,12 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/ocr-core.js",
-          "ios-desktop/apps/ocr/index.html",
-          "ios-desktop/apps/ocr/app.mjs",
-          "ios-desktop/js/apps/ocr.js",
-          "ios-desktop/js/apps-data.js",
-          "ios-desktop/js/app-icons.js"
+          "aosp-desktop/js/ocr-core.js",
+          "aosp-desktop/apps/ocr/index.html",
+          "aosp-desktop/apps/ocr/app.mjs",
+          "aosp-desktop/js/apps/ocr.js",
+          "aosp-desktop/js/apps-data.js",
+          "aosp-desktop/js/app-icons.js"
         ],
         "cores": [
           "__ocrCore"
@@ -3299,12 +3299,12 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/aosp/one-handed.js",
-          "ios-desktop/js/one-handed.js",
-          "ios-desktop/js/quick-settings.js",
-          "ios-desktop/js/qs-tiles.js",
-          "ios-desktop/js/nav-bar.js",
-          "ios-desktop/js/main.js"
+          "aosp-desktop/js/aosp/one-handed.js",
+          "aosp-desktop/js/one-handed.js",
+          "aosp-desktop/js/quick-settings.js",
+          "aosp-desktop/js/qs-tiles.js",
+          "aosp-desktop/js/nav-bar.js",
+          "aosp-desktop/js/main.js"
         ],
         "cores": [],
         "missing": []
@@ -3319,12 +3319,12 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/pkg/pkg-catalog.js",
-          "ios-desktop/js/pkg/pkg-store.js",
-          "ios-desktop/catalog.json",
-          "ios-desktop/js/apps/appstore.js",
-          "ios-desktop/js/pkg/pkg-registry.js",
-          "ios-desktop/catalog.json"
+          "aosp-desktop/js/pkg/pkg-catalog.js",
+          "aosp-desktop/js/pkg/pkg-store.js",
+          "aosp-desktop/catalog.json",
+          "aosp-desktop/js/apps/appstore.js",
+          "aosp-desktop/js/pkg/pkg-registry.js",
+          "aosp-desktop/catalog.json"
         ],
         "cores": [
           "__asCatalogCore"
@@ -3343,12 +3343,12 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/opfs.js",
-          "ios-desktop/js/vfs.js",
-          "ios-desktop/js/data-backup.js",
-          "ios-desktop/js/apps/files.js",
-          "ios-desktop/css/files-app.css",
-          "ios-desktop/js/storage.js"
+          "aosp-desktop/js/opfs.js",
+          "aosp-desktop/js/vfs.js",
+          "aosp-desktop/js/data-backup.js",
+          "aosp-desktop/js/apps/files.js",
+          "aosp-desktop/css/files-app.css",
+          "aosp-desktop/js/storage.js"
         ],
         "cores": [],
         "missing": [
@@ -3381,12 +3381,12 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/aosp/overlay-touch-policy.js",
-          "ios-desktop/js/aosp/volume-touch-insets.js",
-          "ios-desktop/js/quick-settings.js",
-          "ios-desktop/js/share-sheet.js",
-          "ios-desktop/js/taskbar.js",
-          "ios-desktop/js/widget-board.js"
+          "aosp-desktop/js/aosp/overlay-touch-policy.js",
+          "aosp-desktop/js/aosp/volume-touch-insets.js",
+          "aosp-desktop/js/quick-settings.js",
+          "aosp-desktop/js/share-sheet.js",
+          "aosp-desktop/js/taskbar.js",
+          "aosp-desktop/js/widget-board.js"
         ],
         "cores": [],
         "missing": []
@@ -3401,10 +3401,10 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/history-guard-core.js",
-          "ios-desktop/js/main.js",
-          "ios-desktop/css/base.css",
-          "ios-desktop/index.html"
+          "aosp-desktop/js/history-guard-core.js",
+          "aosp-desktop/js/main.js",
+          "aosp-desktop/css/base.css",
+          "aosp-desktop/index.html"
         ],
         "cores": [],
         "missing": []
@@ -3419,7 +3419,7 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/aosp/paged-view.js"
+          "aosp-desktop/js/aosp/paged-view.js"
         ],
         "cores": [],
         "missing": [
@@ -3436,9 +3436,9 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/dual-shade.js",
-          "ios-desktop/js/apps/settings.js",
-          "ios-desktop/index.html"
+          "aosp-desktop/js/dual-shade.js",
+          "aosp-desktop/js/apps/settings.js",
+          "aosp-desktop/index.html"
         ],
         "cores": [],
         "missing": []
@@ -3453,7 +3453,7 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/apps/_shared/pb-nav.js"
+          "aosp-desktop/apps/_shared/pb-nav.js"
         ],
         "cores": [],
         "missing": []
@@ -3468,7 +3468,7 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/apps/_shared/pb-nav.js"
+          "aosp-desktop/apps/_shared/pb-nav.js"
         ],
         "cores": [],
         "missing": []
@@ -3483,19 +3483,19 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/apps/pdf/index.html",
-          "ios-desktop/apps/pdf/core.js",
-          "ios-desktop/js/apps/pdf.js",
-          "ios-desktop/js/apps-data.js",
-          "ios-desktop/js/terminal-core.js",
-          "ios-desktop/js/app-icons.js"
+          "aosp-desktop/apps/pdf/index.html",
+          "aosp-desktop/apps/pdf/core.js",
+          "aosp-desktop/js/apps/pdf.js",
+          "aosp-desktop/js/apps-data.js",
+          "aosp-desktop/js/terminal-core.js",
+          "aosp-desktop/js/app-icons.js"
         ],
         "cores": [
           "__pdfCore"
         ],
         "missing": [
-          "ios-desktop/apps/pdf/pdf.min.js",
-          "ios-desktop/apps/pdf/pdf.worker.min.js"
+          "aosp-desktop/apps/pdf/pdf.min.js",
+          "aosp-desktop/apps/pdf/pdf.worker.min.js"
         ]
       },
       "note": "非版本前缀，已合常青命名范式"
@@ -3508,9 +3508,9 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/permissions.js",
-          "ios-desktop/js/main.js",
-          "ios-desktop/apps/weather/index.html"
+          "aosp-desktop/js/permissions.js",
+          "aosp-desktop/js/main.js",
+          "aosp-desktop/apps/weather/index.html"
         ],
         "cores": [],
         "missing": []
@@ -3525,10 +3525,10 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/aosp/grant-permissions.js",
-          "ios-desktop/js/permissions.js",
-          "ios-desktop/apps/photos/index.html",
-          "ios-desktop/js/main.js"
+          "aosp-desktop/js/aosp/grant-permissions.js",
+          "aosp-desktop/js/permissions.js",
+          "aosp-desktop/apps/photos/index.html",
+          "aosp-desktop/js/main.js"
         ],
         "cores": [],
         "missing": []
@@ -3543,8 +3543,8 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/aosp/grant-permissions.js",
-          "ios-desktop/js/permissions.js"
+          "aosp-desktop/js/aosp/grant-permissions.js",
+          "aosp-desktop/js/permissions.js"
         ],
         "cores": [],
         "missing": []
@@ -3575,12 +3575,12 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/piano-core.js",
-          "ios-desktop/apps/piano/index.html",
-          "ios-desktop/js/apps-data.js",
-          "ios-desktop/js/apps/piano.js",
-          "ios-desktop/js/app-icons.js",
-          "ios-desktop/js/icons.js"
+          "aosp-desktop/js/piano-core.js",
+          "aosp-desktop/apps/piano/index.html",
+          "aosp-desktop/js/apps-data.js",
+          "aosp-desktop/js/apps/piano.js",
+          "aosp-desktop/js/app-icons.js",
+          "aosp-desktop/js/icons.js"
         ],
         "cores": [
           "__pianoCore",
@@ -3598,12 +3598,12 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/ping-core.js",
-          "ios-desktop/apps/ping/index.html",
-          "ios-desktop/js/apps-data.js",
-          "ios-desktop/js/apps/ping.js",
-          "ios-desktop/js/app-icons.js",
-          "ios-desktop/js/icons.js"
+          "aosp-desktop/js/ping-core.js",
+          "aosp-desktop/apps/ping/index.html",
+          "aosp-desktop/js/apps-data.js",
+          "aosp-desktop/js/apps/ping.js",
+          "aosp-desktop/js/app-icons.js",
+          "aosp-desktop/js/icons.js"
         ],
         "cores": [
           "__pingCore",
@@ -3621,10 +3621,10 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/pkg/pkg-registry.js",
-          "ios-desktop/js/iframe-app.js",
-          "ios-desktop/js/apps/installer.js",
-          "ios-desktop/js/page-stack.js"
+          "aosp-desktop/js/pkg/pkg-registry.js",
+          "aosp-desktop/js/iframe-app.js",
+          "aosp-desktop/js/apps/installer.js",
+          "aosp-desktop/js/page-stack.js"
         ],
         "cores": [],
         "missing": []
@@ -3639,12 +3639,12 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/utils.js",
-          "ios-desktop/js/state.js",
-          "ios-desktop/js/app-window.js",
-          "ios-desktop/js/page-stack.js",
-          "ios-desktop/js/gestures.js",
-          "ios-desktop/js/apps/files.js"
+          "aosp-desktop/js/utils.js",
+          "aosp-desktop/js/state.js",
+          "aosp-desktop/js/app-window.js",
+          "aosp-desktop/js/page-stack.js",
+          "aosp-desktop/js/gestures.js",
+          "aosp-desktop/js/apps/files.js"
         ],
         "cores": [],
         "missing": []
@@ -3659,12 +3659,12 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/python-core.js",
-          "ios-desktop/apps/python/index.html",
-          "ios-desktop/js/apps-data.js",
-          "ios-desktop/js/apps/python.js",
-          "ios-desktop/js/app-icons.js",
-          "ios-desktop/js/icons.js"
+          "aosp-desktop/js/python-core.js",
+          "aosp-desktop/apps/python/index.html",
+          "aosp-desktop/js/apps-data.js",
+          "aosp-desktop/js/apps/python.js",
+          "aosp-desktop/js/app-icons.js",
+          "aosp-desktop/js/icons.js"
         ],
         "cores": [
           "__pythonCore",
@@ -3682,11 +3682,11 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/index.html",
-          "ios-desktop/css/pull-panels.css",
-          "ios-desktop/js/quick-settings.js",
-          "ios-desktop/css/md3-theme.css",
-          "ios-desktop/css/theme-mode.css"
+          "aosp-desktop/index.html",
+          "aosp-desktop/css/pull-panels.css",
+          "aosp-desktop/js/quick-settings.js",
+          "aosp-desktop/css/md3-theme.css",
+          "aosp-desktop/css/theme-mode.css"
         ],
         "cores": [],
         "missing": []
@@ -3701,11 +3701,11 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/css/pull-panels.css",
-          "ios-desktop/js/quick-settings.js",
-          "ios-desktop/js/qs-sheets.js",
-          "ios-desktop/js/icons.js",
-          "ios-desktop/js/main.js"
+          "aosp-desktop/css/pull-panels.css",
+          "aosp-desktop/js/quick-settings.js",
+          "aosp-desktop/js/qs-sheets.js",
+          "aosp-desktop/js/icons.js",
+          "aosp-desktop/js/main.js"
         ],
         "cores": [],
         "missing": []
@@ -3720,10 +3720,10 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/index.html",
-          "ios-desktop/css/pull-panels.css",
-          "ios-desktop/js/qs-edit.js",
-          "ios-desktop/js/pull-down-gesture.js"
+          "aosp-desktop/index.html",
+          "aosp-desktop/css/pull-panels.css",
+          "aosp-desktop/js/qs-edit.js",
+          "aosp-desktop/js/pull-down-gesture.js"
         ],
         "cores": [],
         "missing": []
@@ -3738,12 +3738,12 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/index.html",
-          "ios-desktop/css/pull-panels.css",
-          "ios-desktop/js/quick-settings.js",
-          "ios-desktop/js/volume-dialog.js",
-          "ios-desktop/js/icons.js",
-          "ios-desktop/js/tile-bounce.js"
+          "aosp-desktop/index.html",
+          "aosp-desktop/css/pull-panels.css",
+          "aosp-desktop/js/quick-settings.js",
+          "aosp-desktop/js/volume-dialog.js",
+          "aosp-desktop/js/icons.js",
+          "aosp-desktop/js/tile-bounce.js"
         ],
         "cores": [],
         "missing": []
@@ -3758,12 +3758,12 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/aosp/qs-paged-layout.js",
-          "ios-desktop/js/quick-settings.js",
-          "ios-desktop/js/qs-pages.js",
-          "ios-desktop/index.html",
-          "ios-desktop/css/pull-panels.css",
-          "ios-desktop/js/pull-down-gesture.js"
+          "aosp-desktop/js/aosp/qs-paged-layout.js",
+          "aosp-desktop/js/quick-settings.js",
+          "aosp-desktop/js/qs-pages.js",
+          "aosp-desktop/index.html",
+          "aosp-desktop/css/pull-panels.css",
+          "aosp-desktop/js/pull-down-gesture.js"
         ],
         "cores": [],
         "missing": []
@@ -3778,10 +3778,10 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/quick-settings.js",
-          "ios-desktop/js/aosp/expressive-ripple.js",
-          "ios-desktop/js/qs-sheets.js",
-          "ios-desktop/css/pull-panels.css"
+          "aosp-desktop/js/quick-settings.js",
+          "aosp-desktop/js/aosp/expressive-ripple.js",
+          "aosp-desktop/js/qs-sheets.js",
+          "aosp-desktop/css/pull-panels.css"
         ],
         "cores": [],
         "missing": []
@@ -3796,12 +3796,12 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/index.html",
-          "ios-desktop/css/pull-panels.css",
-          "ios-desktop/js/quick-settings.js",
-          "ios-desktop/js/volume-dialog.js",
-          "ios-desktop/js/icons.js",
-          "ios-desktop/js/pull-down-gesture.js"
+          "aosp-desktop/index.html",
+          "aosp-desktop/css/pull-panels.css",
+          "aosp-desktop/js/quick-settings.js",
+          "aosp-desktop/js/volume-dialog.js",
+          "aosp-desktop/js/icons.js",
+          "aosp-desktop/js/pull-down-gesture.js"
         ],
         "cores": [],
         "missing": []
@@ -3816,9 +3816,9 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/css/pull-panels.css",
-          "ios-desktop/js/quick-settings.js",
-          "ios-desktop/js/pull-down-gesture.js"
+          "aosp-desktop/css/pull-panels.css",
+          "aosp-desktop/js/quick-settings.js",
+          "aosp-desktop/js/pull-down-gesture.js"
         ],
         "cores": [],
         "missing": []
@@ -3833,12 +3833,12 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/quick-settings.js",
-          "ios-desktop/css/pull-panels.css",
-          "ios-desktop/js/tile-bounce.js",
-          "ios-desktop/js/state.js",
-          "ios-desktop/js/main.js",
-          "ios-desktop/js/pull-down-gesture.js"
+          "aosp-desktop/js/quick-settings.js",
+          "aosp-desktop/css/pull-panels.css",
+          "aosp-desktop/js/tile-bounce.js",
+          "aosp-desktop/js/state.js",
+          "aosp-desktop/js/main.js",
+          "aosp-desktop/js/pull-down-gesture.js"
         ],
         "cores": [],
         "missing": []
@@ -3853,10 +3853,10 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/qs-tiles.js",
-          "ios-desktop/js/quick-settings.js",
-          "ios-desktop/js/qs-edit.js",
-          "ios-desktop/css/pull-panels.css"
+          "aosp-desktop/js/qs-tiles.js",
+          "aosp-desktop/js/quick-settings.js",
+          "aosp-desktop/js/qs-edit.js",
+          "aosp-desktop/css/pull-panels.css"
         ],
         "cores": [],
         "missing": []
@@ -3871,12 +3871,12 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/aosp/qs-tile-state.js",
-          "ios-desktop/js/aosp/qs-tile-view.js",
-          "ios-desktop/js/quick-settings.js",
-          "ios-desktop/js/qs-tiles.js",
-          "ios-desktop/css/pull-panels.css",
-          "ios-desktop/js/qs-edit.js"
+          "aosp-desktop/js/aosp/qs-tile-state.js",
+          "aosp-desktop/js/aosp/qs-tile-view.js",
+          "aosp-desktop/js/quick-settings.js",
+          "aosp-desktop/js/qs-tiles.js",
+          "aosp-desktop/css/pull-panels.css",
+          "aosp-desktop/js/qs-edit.js"
         ],
         "cores": [],
         "missing": []
@@ -3891,12 +3891,12 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/index.html",
-          "ios-desktop/css/pull-panels.css",
-          "ios-desktop/js/quick-settings.js",
-          "ios-desktop/js/volume-dialog.js",
-          "ios-desktop/js/icons.js",
-          "ios-desktop/js/main.js"
+          "aosp-desktop/index.html",
+          "aosp-desktop/css/pull-panels.css",
+          "aosp-desktop/js/quick-settings.js",
+          "aosp-desktop/js/volume-dialog.js",
+          "aosp-desktop/js/icons.js",
+          "aosp-desktop/js/main.js"
         ],
         "cores": [],
         "missing": []
@@ -3912,11 +3912,11 @@
       "evidence": {
         "living_assets": [
           "scripts/e2e-v854-radio.mjs",
-          "ios-desktop/js/radio-core.js",
-          "ios-desktop/apps/radio/index.html",
-          "ios-desktop/js/apps/radio.js",
-          "ios-desktop/js/apps-data.js",
-          "ios-desktop/js/app-icons.js"
+          "aosp-desktop/js/radio-core.js",
+          "aosp-desktop/apps/radio/index.html",
+          "aosp-desktop/js/apps/radio.js",
+          "aosp-desktop/js/apps-data.js",
+          "aosp-desktop/js/app-icons.js"
         ],
         "cores": [
           "__radioCore"
@@ -3933,12 +3933,12 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/apps/reaction/index.html",
-          "ios-desktop/apps/_shared/sanitize.js",
-          "ios-desktop/js/apps/reaction.js",
-          "ios-desktop/js/apps-data.js",
-          "ios-desktop/js/app-icons.js",
-          "ios-desktop/js/icons.js"
+          "aosp-desktop/apps/reaction/index.html",
+          "aosp-desktop/apps/_shared/sanitize.js",
+          "aosp-desktop/js/apps/reaction.js",
+          "aosp-desktop/js/apps-data.js",
+          "aosp-desktop/js/app-icons.js",
+          "aosp-desktop/js/icons.js"
         ],
         "cores": [
           "__rxCore"
@@ -3955,7 +3955,7 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/recent-preview.js"
+          "aosp-desktop/js/recent-preview.js"
         ],
         "cores": [],
         "missing": []
@@ -3970,9 +3970,9 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/recent-apps.js",
-          "ios-desktop/js/desktop-prefs.js",
-          "ios-desktop/js/apps/settings.js"
+          "aosp-desktop/js/recent-apps.js",
+          "aosp-desktop/js/desktop-prefs.js",
+          "aosp-desktop/js/apps/settings.js"
         ],
         "cores": [],
         "missing": []
@@ -3987,12 +3987,12 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/recent-apps.js",
-          "ios-desktop/js/app-window.js",
-          "ios-desktop/js/app-window-physics.js",
-          "ios-desktop/js/desktop-prefs.js",
-          "ios-desktop/js/apps/settings.js",
-          "ios-desktop/css/pull-panels.css"
+          "aosp-desktop/js/recent-apps.js",
+          "aosp-desktop/js/app-window.js",
+          "aosp-desktop/js/app-window-physics.js",
+          "aosp-desktop/js/desktop-prefs.js",
+          "aosp-desktop/js/apps/settings.js",
+          "aosp-desktop/css/pull-panels.css"
         ],
         "cores": [],
         "missing": []
@@ -4007,9 +4007,9 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/recent-apps.js",
-          "ios-desktop/js/nav-bar.js",
-          "ios-desktop/js/visibility-heal.js"
+          "aosp-desktop/js/recent-apps.js",
+          "aosp-desktop/js/nav-bar.js",
+          "aosp-desktop/js/visibility-heal.js"
         ],
         "cores": [],
         "missing": []
@@ -4024,11 +4024,11 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/aosp/notification-redaction.js",
-          "ios-desktop/js/lock-screen.js",
-          "ios-desktop/js/notifications.js",
-          "ios-desktop/js/apps/settings-pages/notif.js",
-          "ios-desktop/css/lock-screen.css"
+          "aosp-desktop/js/aosp/notification-redaction.js",
+          "aosp-desktop/js/lock-screen.js",
+          "aosp-desktop/js/notifications.js",
+          "aosp-desktop/js/apps/settings-pages/notif.js",
+          "aosp-desktop/css/lock-screen.css"
         ],
         "cores": [],
         "missing": []
@@ -4043,8 +4043,8 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/aosp/expressive-ripple.js",
-          "ios-desktop/js/ripple-fx.js"
+          "aosp-desktop/js/aosp/expressive-ripple.js",
+          "aosp-desktop/js/ripple-fx.js"
         ],
         "cores": [],
         "missing": []
@@ -4059,8 +4059,8 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/aosp/expressive-ripple.js",
-          "ios-desktop/js/ripple-fx.js"
+          "aosp-desktop/js/aosp/expressive-ripple.js",
+          "aosp-desktop/js/ripple-fx.js"
         ],
         "cores": [],
         "missing": []
@@ -4075,8 +4075,8 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/aosp/expressive-ripple.js",
-          "ios-desktop/js/ripple-fx.js"
+          "aosp-desktop/js/aosp/expressive-ripple.js",
+          "aosp-desktop/js/ripple-fx.js"
         ],
         "cores": [],
         "missing": []
@@ -4091,10 +4091,10 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/assets/fonts/roboto-flex.css",
-          "ios-desktop/js/lock-screen.js",
-          "ios-desktop/index.html",
-          "ios-desktop/assets/fonts/roboto-flex-latin.woff2"
+          "aosp-desktop/assets/fonts/roboto-flex.css",
+          "aosp-desktop/js/lock-screen.js",
+          "aosp-desktop/index.html",
+          "aosp-desktop/assets/fonts/roboto-flex-latin.woff2"
         ],
         "cores": [],
         "missing": []
@@ -4109,9 +4109,9 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/apps/settings-pages/safety.js",
-          "ios-desktop/js/apps/settings.js",
-          "ios-desktop/js/apps/settings-two-pane.js"
+          "aosp-desktop/js/apps/settings-pages/safety.js",
+          "aosp-desktop/js/apps/settings.js",
+          "aosp-desktop/js/apps/settings-two-pane.js"
         ],
         "cores": [],
         "missing": []
@@ -4141,9 +4141,9 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/apps/_shared/sanitize.js",
-          "ios-desktop/apps/weather/index.html",
-          "ios-desktop/apps/markdown/index.html",
+          "aosp-desktop/apps/_shared/sanitize.js",
+          "aosp-desktop/apps/weather/index.html",
+          "aosp-desktop/apps/markdown/index.html",
           "scripts/app-template.html",
           "scripts/app-template-multi/index.html"
         ],
@@ -4160,7 +4160,7 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/recent-apps.js"
+          "aosp-desktop/js/recent-apps.js"
         ],
         "cores": [],
         "missing": []
@@ -4175,7 +4175,7 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/recent-apps.js"
+          "aosp-desktop/js/recent-apps.js"
         ],
         "cores": [],
         "missing": []
@@ -4203,7 +4203,7 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/desktop.js"
+          "aosp-desktop/js/desktop.js"
         ],
         "cores": [],
         "missing": []
@@ -4218,8 +4218,8 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/state.js",
-          "ios-desktop/js/apps-data.js"
+          "aosp-desktop/js/state.js",
+          "aosp-desktop/js/apps-data.js"
         ],
         "cores": [],
         "missing": []
@@ -4234,7 +4234,7 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/recent-apps.js"
+          "aosp-desktop/js/recent-apps.js"
         ],
         "cores": [],
         "missing": []
@@ -4250,11 +4250,11 @@
       "evidence": {
         "living_assets": [
           "scripts/e2e-v83-scene-surface.mjs",
-          "ios-desktop/js/scene-morph.js",
-          "ios-desktop/js/pull-down-gesture.js",
-          "ios-desktop/js/quick-settings.js",
-          "ios-desktop/css/pull-panels.css",
-          "ios-desktop/index.html"
+          "aosp-desktop/js/scene-morph.js",
+          "aosp-desktop/js/pull-down-gesture.js",
+          "aosp-desktop/js/quick-settings.js",
+          "aosp-desktop/css/pull-panels.css",
+          "aosp-desktop/index.html"
         ],
         "cores": [],
         "missing": []
@@ -4269,12 +4269,12 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/aosp/screen-pinning.js",
-          "ios-desktop/js/recent-apps.js",
-          "ios-desktop/js/nav-bar.js",
-          "ios-desktop/js/gestures.js",
-          "ios-desktop/js/app-window.js",
-          "ios-desktop/js/screen-pinning.js"
+          "aosp-desktop/js/aosp/screen-pinning.js",
+          "aosp-desktop/js/recent-apps.js",
+          "aosp-desktop/js/nav-bar.js",
+          "aosp-desktop/js/gestures.js",
+          "aosp-desktop/js/app-window.js",
+          "aosp-desktop/js/screen-pinning.js"
         ],
         "cores": [],
         "missing": []
@@ -4289,11 +4289,11 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/aosp/screenshot-shelf.js",
-          "ios-desktop/js/aosp/screen-record-dialog.js",
-          "ios-desktop/js/recent-apps.js",
-          "ios-desktop/js/sound-haptics.js",
-          "ios-desktop/css/pixel-features.css"
+          "aosp-desktop/js/aosp/screenshot-shelf.js",
+          "aosp-desktop/js/aosp/screen-record-dialog.js",
+          "aosp-desktop/js/recent-apps.js",
+          "aosp-desktop/js/sound-haptics.js",
+          "aosp-desktop/css/pixel-features.css"
         ],
         "cores": [],
         "missing": []
@@ -4308,8 +4308,8 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/state.js",
-          "ios-desktop/js/scroll-fx.js"
+          "aosp-desktop/js/state.js",
+          "aosp-desktop/js/scroll-fx.js"
         ],
         "cores": [],
         "missing": []
@@ -4324,10 +4324,10 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/main.js",
-          "ios-desktop/js/app-bus.js",
-          "ios-desktop/js/page-stack.js",
-          "ios-desktop/js/bg-freeze.js"
+          "aosp-desktop/js/main.js",
+          "aosp-desktop/js/app-bus.js",
+          "aosp-desktop/js/page-stack.js",
+          "aosp-desktop/js/bg-freeze.js"
         ],
         "cores": [],
         "missing": []
@@ -4342,8 +4342,8 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/apps/settings-two-pane.js",
-          "ios-desktop/css/settings-two-pane.css"
+          "aosp-desktop/js/apps/settings-two-pane.js",
+          "aosp-desktop/css/settings-two-pane.css"
         ],
         "cores": [],
         "missing": [
@@ -4360,8 +4360,8 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/apps/settings-two-pane.js",
-          "ios-desktop/js/apps/settings.js"
+          "aosp-desktop/js/apps/settings-two-pane.js",
+          "aosp-desktop/js/apps/settings.js"
         ],
         "cores": [],
         "missing": []
@@ -4376,9 +4376,9 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/aosp/shade-interpolation.js",
-          "ios-desktop/js/desktop-blur.js",
-          "ios-desktop/js/pull-down-gesture.js"
+          "aosp-desktop/js/aosp/shade-interpolation.js",
+          "aosp-desktop/js/desktop-blur.js",
+          "aosp-desktop/js/pull-down-gesture.js"
         ],
         "cores": [],
         "missing": []
@@ -4393,10 +4393,10 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/aosp/shade-interpolation.js",
-          "ios-desktop/js/dual-shade.js",
-          "ios-desktop/css/pull-panels.css",
-          "ios-desktop/js/pull-down-gesture.js"
+          "aosp-desktop/js/aosp/shade-interpolation.js",
+          "aosp-desktop/js/dual-shade.js",
+          "aosp-desktop/css/pull-panels.css",
+          "aosp-desktop/js/pull-down-gesture.js"
         ],
         "cores": [],
         "missing": []
@@ -4411,10 +4411,10 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/pull-down-gesture.js",
-          "ios-desktop/index.html",
-          "ios-desktop/assets/fonts/material-symbols.css",
-          "ios-desktop/js/notifications.js"
+          "aosp-desktop/js/pull-down-gesture.js",
+          "aosp-desktop/index.html",
+          "aosp-desktop/assets/fonts/material-symbols.css",
+          "aosp-desktop/js/notifications.js"
         ],
         "cores": [],
         "missing": []
@@ -4429,7 +4429,7 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/share-registry.js"
+          "aosp-desktop/js/share-registry.js"
         ],
         "cores": [],
         "missing": []
@@ -4444,12 +4444,12 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/keyboard-activate.js",
-          "ios-desktop/js/aosp/qs-tile-state.js",
-          "ios-desktop/js/quick-settings.js",
-          "ios-desktop/js/notifications.js",
-          "ios-desktop/js/lock-screen.js",
-          "ios-desktop/apps/chess/index.html"
+          "aosp-desktop/js/keyboard-activate.js",
+          "aosp-desktop/js/aosp/qs-tile-state.js",
+          "aosp-desktop/js/quick-settings.js",
+          "aosp-desktop/js/notifications.js",
+          "aosp-desktop/js/lock-screen.js",
+          "aosp-desktop/apps/chess/index.html"
         ],
         "cores": [
           "__chessCore"
@@ -4466,12 +4466,12 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/index.html",
-          "ios-desktop/js/notifications.js",
-          "ios-desktop/js/share-sheet.js",
-          "ios-desktop/js/permissions.js",
-          "ios-desktop/js/status-bar.js",
-          "ios-desktop/js/iframe-app.js"
+          "aosp-desktop/index.html",
+          "aosp-desktop/js/notifications.js",
+          "aosp-desktop/js/share-sheet.js",
+          "aosp-desktop/js/permissions.js",
+          "aosp-desktop/js/status-bar.js",
+          "aosp-desktop/js/iframe-app.js"
         ],
         "cores": [],
         "missing": []
@@ -4502,9 +4502,9 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/sidebubble.js",
+          "aosp-desktop/js/sidebubble.js",
           "scripts/audit-app-quality.mjs",
-          "ios-desktop/css/sidebubble.css"
+          "aosp-desktop/css/sidebubble.css"
         ],
         "cores": [],
         "missing": []
@@ -4519,7 +4519,7 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/slider-geom.js"
+          "aosp-desktop/js/slider-geom.js"
         ],
         "cores": [],
         "missing": []
@@ -4534,9 +4534,9 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/css/pull-panels.css",
-          "ios-desktop/js/quick-settings.js",
-          "ios-desktop/index.html"
+          "aosp-desktop/css/pull-panels.css",
+          "aosp-desktop/js/quick-settings.js",
+          "aosp-desktop/index.html"
         ],
         "cores": [],
         "missing": []
@@ -4551,10 +4551,10 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/apps/settings-two-pane.js",
-          "ios-desktop/js/apps/settings.js",
-          "ios-desktop/js/apps/settings-pages/sound.js",
-          "ios-desktop/js/icons-aosp.js"
+          "aosp-desktop/js/apps/settings-two-pane.js",
+          "aosp-desktop/js/apps/settings.js",
+          "aosp-desktop/js/apps/settings-pages/sound.js",
+          "aosp-desktop/js/icons-aosp.js"
         ],
         "cores": [],
         "missing": []
@@ -4569,8 +4569,8 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/state.js",
-          "ios-desktop/js/split-groups.js"
+          "aosp-desktop/js/state.js",
+          "aosp-desktop/js/split-groups.js"
         ],
         "cores": [],
         "missing": []
@@ -4585,10 +4585,10 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/aosp/split-timings.js",
-          "ios-desktop/js/aosp/popup-timings.js",
-          "ios-desktop/js/animation-presets.js",
-          "ios-desktop/js/context-menu.js"
+          "aosp-desktop/js/aosp/split-timings.js",
+          "aosp-desktop/js/aosp/popup-timings.js",
+          "aosp-desktop/js/animation-presets.js",
+          "aosp-desktop/js/context-menu.js"
         ],
         "cores": [],
         "missing": []
@@ -4603,8 +4603,8 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/spring.js",
-          "ios-desktop/css/md3-theme.css"
+          "aosp-desktop/js/spring.js",
+          "aosp-desktop/css/md3-theme.css"
         ],
         "cores": [],
         "missing": []
@@ -4619,7 +4619,7 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/spring.js"
+          "aosp-desktop/js/spring.js"
         ],
         "cores": [],
         "missing": []
@@ -4634,7 +4634,7 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/aosp/status-bar-policy.js"
+          "aosp-desktop/js/aosp/status-bar-policy.js"
         ],
         "cores": [],
         "missing": []
@@ -4649,8 +4649,8 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/state.js",
-          "ios-desktop/js/status-bar.js"
+          "aosp-desktop/js/state.js",
+          "aosp-desktop/js/status-bar.js"
         ],
         "cores": [],
         "missing": []
@@ -4665,12 +4665,12 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/apps/books/index.html",
-          "ios-desktop/apps/messages/index.html",
-          "ios-desktop/apps/music/index.html",
-          "ios-desktop/apps/safari/index.html",
-          "ios-desktop/apps/stocks/index.html",
-          "ios-desktop/apps/typing/index.html"
+          "aosp-desktop/apps/books/index.html",
+          "aosp-desktop/apps/messages/index.html",
+          "aosp-desktop/apps/music/index.html",
+          "aosp-desktop/apps/safari/index.html",
+          "aosp-desktop/apps/stocks/index.html",
+          "aosp-desktop/apps/typing/index.html"
         ],
         "cores": [],
         "missing": []
@@ -4685,12 +4685,12 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/apps/dice/index.html",
-          "ios-desktop/apps/flow11/index.html",
-          "ios-desktop/apps/threes/index.html",
-          "ios-desktop/apps/typing/index.html",
+          "aosp-desktop/apps/dice/index.html",
+          "aosp-desktop/apps/flow11/index.html",
+          "aosp-desktop/apps/threes/index.html",
+          "aosp-desktop/apps/typing/index.html",
           "docs/audits/storage-keys-registry.json",
-          "ios-desktop/js/storage-stats.js"
+          "aosp-desktop/js/storage-stats.js"
         ],
         "cores": [],
         "missing": []
@@ -4705,12 +4705,12 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/apps/weather/index.html",
-          "ios-desktop/js/taskbar-transient.js",
-          "ios-desktop/js/volume-dialog.js",
-          "ios-desktop/apps/ocr/app.mjs",
-          "ios-desktop/js/one-handed.js",
-          "ios-desktop/apps/stt/index.html"
+          "aosp-desktop/apps/weather/index.html",
+          "aosp-desktop/js/taskbar-transient.js",
+          "aosp-desktop/js/volume-dialog.js",
+          "aosp-desktop/apps/ocr/app.mjs",
+          "aosp-desktop/js/one-handed.js",
+          "aosp-desktop/apps/stt/index.html"
         ],
         "cores": [],
         "missing": []
@@ -4725,11 +4725,11 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/apps/calendar/index.html",
-          "ios-desktop/apps/clock-app/app.mjs",
-          "ios-desktop/js/cal-sync.js",
+          "aosp-desktop/apps/calendar/index.html",
+          "aosp-desktop/apps/clock-app/app.mjs",
+          "aosp-desktop/js/cal-sync.js",
           "docs/audits/storage-keys-registry.json",
-          "ios-desktop/js/storage-stats.js"
+          "aosp-desktop/js/storage-stats.js"
         ],
         "cores": [],
         "missing": []
@@ -4744,9 +4744,9 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/apps/contacts/index.html",
-          "ios-desktop/apps/phone/index.html",
-          "ios-desktop/apps/messages/index.html",
+          "aosp-desktop/apps/contacts/index.html",
+          "aosp-desktop/apps/phone/index.html",
+          "aosp-desktop/apps/messages/index.html",
           "scripts/e2e-v856-chatbot.mjs",
           "scripts/probe-v856-burst.mjs",
           "scripts/probe-v856-dispatch.mjs"
@@ -4764,12 +4764,12 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/apps/notes/index.html",
-          "ios-desktop/apps/reminders/index.html",
-          "ios-desktop/apps/translate/index.html",
-          "ios-desktop/js/storage-stats.js",
+          "aosp-desktop/apps/notes/index.html",
+          "aosp-desktop/apps/reminders/index.html",
+          "aosp-desktop/apps/translate/index.html",
+          "aosp-desktop/js/storage-stats.js",
           "docs/storage-keys-registry.md",
-          "ios-desktop/js/volume-dialog.js"
+          "aosp-desktop/js/volume-dialog.js"
         ],
         "cores": [],
         "missing": []
@@ -4784,9 +4784,9 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/apps/settings.js",
-          "ios-desktop/js/icons-aosp.js",
-          "ios-desktop/js/vfs.js"
+          "aosp-desktop/js/apps/settings.js",
+          "aosp-desktop/js/icons-aosp.js",
+          "aosp-desktop/js/vfs.js"
         ],
         "cores": [],
         "missing": []
@@ -4802,11 +4802,11 @@
       "evidence": {
         "living_assets": [
           "scripts/e2e-v853-stt.mjs",
-          "ios-desktop/js/stt-core.js",
-          "ios-desktop/apps/stt/index.html",
-          "ios-desktop/js/apps/stt.js",
-          "ios-desktop/js/apps-data.js",
-          "ios-desktop/js/app-icons.js"
+          "aosp-desktop/js/stt-core.js",
+          "aosp-desktop/apps/stt/index.html",
+          "aosp-desktop/js/apps/stt.js",
+          "aosp-desktop/js/apps-data.js",
+          "aosp-desktop/js/app-icons.js"
         ],
         "cores": [
           "__sttCore"
@@ -4823,7 +4823,7 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/apps/settings-two-pane.js"
+          "aosp-desktop/js/apps/settings-two-pane.js"
         ],
         "cores": [],
         "missing": []
@@ -4872,11 +4872,11 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/m3-controls.js",
-          "ios-desktop/js/apps/settings.js",
-          "ios-desktop/js/apps/settings-battery.js",
-          "ios-desktop/js/quick-settings.js",
-          "ios-desktop/js/theme-engine.js"
+          "aosp-desktop/js/m3-controls.js",
+          "aosp-desktop/js/apps/settings.js",
+          "aosp-desktop/js/apps/settings-battery.js",
+          "aosp-desktop/js/quick-settings.js",
+          "aosp-desktop/js/theme-engine.js"
         ],
         "cores": [],
         "missing": []
@@ -4891,8 +4891,8 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/css/md3-theme.css",
-          "ios-desktop/js/m3-controls.js"
+          "aosp-desktop/css/md3-theme.css",
+          "aosp-desktop/js/m3-controls.js"
         ],
         "cores": [],
         "missing": []
@@ -4907,8 +4907,8 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/m3-controls.js",
-          "ios-desktop/css/md3-theme.css"
+          "aosp-desktop/js/m3-controls.js",
+          "aosp-desktop/css/md3-theme.css"
         ],
         "cores": [],
         "missing": []
@@ -4923,8 +4923,8 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/recent-apps.js",
-          "ios-desktop/js/desktop-prefs.js"
+          "aosp-desktop/js/recent-apps.js",
+          "aosp-desktop/js/desktop-prefs.js"
         ],
         "cores": [],
         "missing": []
@@ -4939,10 +4939,10 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/taskbar-core.js",
-          "ios-desktop/js/taskbar.js",
-          "ios-desktop/css/nav-bar.css",
-          "ios-desktop/js/nav-bar.js"
+          "aosp-desktop/js/taskbar-core.js",
+          "aosp-desktop/js/taskbar.js",
+          "aosp-desktop/css/nav-bar.css",
+          "aosp-desktop/js/nav-bar.js"
         ],
         "cores": [],
         "missing": []
@@ -4957,12 +4957,12 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/taskbar-core.js",
-          "ios-desktop/js/taskbar-thresholds.js",
-          "ios-desktop/js/taskbar-transient.js",
-          "ios-desktop/js/taskbar.js",
-          "ios-desktop/js/main.js",
-          "ios-desktop/index.html"
+          "aosp-desktop/js/taskbar-core.js",
+          "aosp-desktop/js/taskbar-thresholds.js",
+          "aosp-desktop/js/taskbar-transient.js",
+          "aosp-desktop/js/taskbar.js",
+          "aosp-desktop/js/main.js",
+          "aosp-desktop/index.html"
         ],
         "cores": [],
         "missing": []
@@ -4977,12 +4977,12 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/taskbar-core.js",
-          "ios-desktop/js/taskbar.js",
-          "ios-desktop/js/recent-apps.js",
-          "ios-desktop/js/main.js",
-          "ios-desktop/index.html",
-          "ios-desktop/js/desktop-prefs.js"
+          "aosp-desktop/js/taskbar-core.js",
+          "aosp-desktop/js/taskbar.js",
+          "aosp-desktop/js/recent-apps.js",
+          "aosp-desktop/js/main.js",
+          "aosp-desktop/index.html",
+          "aosp-desktop/js/desktop-prefs.js"
         ],
         "cores": [],
         "missing": []
@@ -4997,12 +4997,12 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/terminal-core.js",
-          "ios-desktop/apps/terminal/index.html",
-          "ios-desktop/js/apps-data.js",
-          "ios-desktop/js/apps/terminal.js",
-          "ios-desktop/js/app-icons.js",
-          "ios-desktop/js/icons.js"
+          "aosp-desktop/js/terminal-core.js",
+          "aosp-desktop/apps/terminal/index.html",
+          "aosp-desktop/js/apps-data.js",
+          "aosp-desktop/js/apps/terminal.js",
+          "aosp-desktop/js/app-icons.js",
+          "aosp-desktop/js/icons.js"
         ],
         "cores": [
           "__terminalCore"
@@ -5019,12 +5019,12 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/apps/stt/index.html",
-          "ios-desktop/apps/translate/index.html",
-          "ios-desktop/apps/ocr/index.html",
-          "ios-desktop/apps/ocr/app.mjs",
-          "ios-desktop/js/app-bus.js",
-          "ios-desktop/js/vfs.js"
+          "aosp-desktop/apps/stt/index.html",
+          "aosp-desktop/apps/translate/index.html",
+          "aosp-desktop/apps/ocr/index.html",
+          "aosp-desktop/apps/ocr/app.mjs",
+          "aosp-desktop/js/app-bus.js",
+          "aosp-desktop/js/vfs.js"
         ],
         "cores": [],
         "missing": []
@@ -5039,9 +5039,9 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/aosp/theme-color.js",
-          "ios-desktop/js/aosp/monet.js",
-          "ios-desktop/js/theme-engine.js"
+          "aosp-desktop/js/aosp/theme-color.js",
+          "aosp-desktop/js/aosp/monet.js",
+          "aosp-desktop/js/theme-engine.js"
         ],
         "cores": [],
         "missing": []
@@ -5056,9 +5056,9 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/tile-bounce.js",
-          "ios-desktop/js/main.js",
-          "ios-desktop/css/pull-panels.css"
+          "aosp-desktop/js/tile-bounce.js",
+          "aosp-desktop/js/main.js",
+          "aosp-desktop/css/pull-panels.css"
         ],
         "cores": [],
         "missing": []
@@ -5093,8 +5093,8 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/app-window-parallel.js",
-          "ios-desktop/js/app-window.js"
+          "aosp-desktop/js/app-window-parallel.js",
+          "aosp-desktop/js/app-window.js"
         ],
         "cores": [],
         "missing": []
@@ -5109,7 +5109,7 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/css/settings-two-pane.css"
+          "aosp-desktop/css/settings-two-pane.css"
         ],
         "cores": [],
         "missing": []
@@ -5124,10 +5124,10 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/apps/settings-two-pane.js",
-          "ios-desktop/js/page-stack.js",
-          "ios-desktop/js/app-window.js",
-          "ios-desktop/js/apps/settings.js"
+          "aosp-desktop/js/apps/settings-two-pane.js",
+          "aosp-desktop/js/page-stack.js",
+          "aosp-desktop/js/app-window.js",
+          "aosp-desktop/js/apps/settings.js"
         ],
         "cores": [],
         "missing": [
@@ -5146,12 +5146,12 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/apps/typing/core.js",
-          "ios-desktop/apps/typing/index.html",
-          "ios-desktop/js/apps-data.js",
-          "ios-desktop/js/apps/typing.js",
-          "ios-desktop/js/terminal-core.js",
-          "ios-desktop/js/app-icons.js"
+          "aosp-desktop/apps/typing/core.js",
+          "aosp-desktop/apps/typing/index.html",
+          "aosp-desktop/js/apps-data.js",
+          "aosp-desktop/js/apps/typing.js",
+          "aosp-desktop/js/terminal-core.js",
+          "aosp-desktop/js/app-icons.js"
         ],
         "cores": [
           "__typingCore",
@@ -5169,12 +5169,12 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/index.html",
-          "ios-desktop/css/pull-panels.css",
-          "ios-desktop/js/pull-down-gesture.js",
-          "ios-desktop/js/quick-settings.js",
-          "ios-desktop/js/qs-tiles.js",
-          "ios-desktop/js/dom.js"
+          "aosp-desktop/index.html",
+          "aosp-desktop/css/pull-panels.css",
+          "aosp-desktop/js/pull-down-gesture.js",
+          "aosp-desktop/js/quick-settings.js",
+          "aosp-desktop/js/qs-tiles.js",
+          "aosp-desktop/js/dom.js"
         ],
         "cores": [],
         "missing": []
@@ -5189,9 +5189,9 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/aosp/unlock-ripple.js",
-          "ios-desktop/js/lock-screen.js",
-          "ios-desktop/css/lock-screen.css"
+          "aosp-desktop/js/aosp/unlock-ripple.js",
+          "aosp-desktop/js/lock-screen.js",
+          "aosp-desktop/css/lock-screen.css"
         ],
         "cores": [],
         "missing": []
@@ -5206,7 +5206,7 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/utils.js"
+          "aosp-desktop/js/utils.js"
         ],
         "cores": [],
         "missing": []
@@ -5244,8 +5244,8 @@
         "living_assets": [
           "docs/test-naming-evergreen.md",
           "scripts/audit-app-quality.mjs",
-          "ios-desktop/apps/_shared/idle-slider.css",
-          "ios-desktop/apps/_shared/idle-slider.js",
+          "aosp-desktop/apps/_shared/idle-slider.css",
+          "aosp-desktop/apps/_shared/idle-slider.js",
           "scripts/app-template-multi/app.mjs",
           "scripts/app-template-multi/index.html"
         ],
@@ -5264,17 +5264,17 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/aosp/ripple-engine.js",
-          "ios-desktop/js/m3-controls.js",
-          "ios-desktop/css/md3-theme.css",
-          "ios-desktop/apps/clock-app/index.html",
-          "ios-desktop/apps/clock-app/app.mjs",
-          "ios-desktop/css/dynamic-icons.css"
+          "aosp-desktop/js/aosp/ripple-engine.js",
+          "aosp-desktop/js/m3-controls.js",
+          "aosp-desktop/css/md3-theme.css",
+          "aosp-desktop/apps/clock-app/index.html",
+          "aosp-desktop/apps/clock-app/app.mjs",
+          "aosp-desktop/css/dynamic-icons.css"
         ],
         "cores": [],
         "missing": []
       },
-      "note": "内容实引现存资产（ios-desktop/js/aosp/ripple-engine.js 等14）→ 行为锚"
+      "note": "内容实引现存资产（aosp-desktop/js/aosp/ripple-engine.js 等14）→ 行为锚"
     },
     {
       "file": "v150-readme-version.test.js",
@@ -5285,7 +5285,7 @@
       "evidence": {
         "living_assets": [
           "docs/test-naming-evergreen.md",
-          "ios-desktop/js/apps-data.js"
+          "aosp-desktop/js/apps-data.js"
         ],
         "cores": [],
         "missing": []
@@ -5301,10 +5301,10 @@
       "evidence": {
         "living_assets": [
           "docs/test-naming-evergreen.md",
-          "ios-desktop/js/app-data-registry.js",
-          "ios-desktop/js/storage-stats.js",
-          "ios-desktop/js/apps/settings.js",
-          "ios-desktop/js/apps/settings-pages/apps.js"
+          "aosp-desktop/js/app-data-registry.js",
+          "aosp-desktop/js/storage-stats.js",
+          "aosp-desktop/js/apps/settings.js",
+          "aosp-desktop/js/apps/settings-pages/apps.js"
         ],
         "cores": [],
         "missing": []
@@ -5418,8 +5418,8 @@
           "docs/visual-token-adoption.md",
           "scripts/app-template.html",
           "scripts/app-template-multi/style.css",
-          "ios-desktop/apps/terminal/index.html",
-          "ios-desktop/apps/driving/index.html"
+          "aosp-desktop/apps/terminal/index.html",
+          "aosp-desktop/apps/driving/index.html"
         ],
         "cores": [],
         "missing": []
@@ -5435,9 +5435,9 @@
       "evidence": {
         "living_assets": [
           "docs/test-naming-evergreen.md",
-          "ios-desktop/js/apps/settings.js",
-          "ios-desktop/css/pixel-features.css",
-          "ios-desktop/apps/weather/index.html"
+          "aosp-desktop/js/apps/settings.js",
+          "aosp-desktop/css/pixel-features.css",
+          "aosp-desktop/apps/weather/index.html"
         ],
         "cores": [],
         "missing": []
@@ -5503,7 +5503,7 @@
         "living_assets": [
           "scripts/gen-hex-audit.mjs",
           "docs/audits/hex-inventory.json",
-          "ios-desktop/js/apps/settings.js"
+          "aosp-desktop/js/apps/settings.js"
         ],
         "cores": [],
         "missing": []
@@ -5519,8 +5519,8 @@
       "evidence": {
         "living_assets": [
           "docs/test-naming-evergreen.md",
-          "ios-desktop/index.html",
-          "ios-desktop/js/main.js"
+          "aosp-desktop/index.html",
+          "aosp-desktop/js/main.js"
         ],
         "cores": [],
         "missing": []
@@ -5556,11 +5556,11 @@
       "evidence": {
         "living_assets": [
           "docs/test-naming-evergreen.md",
-          "ios-desktop/js/files-core.js",
-          "ios-desktop/js/settings-core.js",
-          "ios-desktop/js/apps/files.js",
-          "ios-desktop/js/apps/settings.js",
-          "ios-desktop/js/apps/settings-pages/notif.js"
+          "aosp-desktop/js/files-core.js",
+          "aosp-desktop/js/settings-core.js",
+          "aosp-desktop/js/apps/files.js",
+          "aosp-desktop/js/apps/settings.js",
+          "aosp-desktop/js/apps/settings-pages/notif.js"
         ],
         "cores": [
           "__filesCore",
@@ -5609,7 +5609,7 @@
         "living_assets": [
           "docs/test-naming-evergreen.md",
           "scripts/audit-manifest-icons.mjs",
-          "ios-desktop/css/md3-theme.css",
+          "aosp-desktop/css/md3-theme.css",
           "icons/icon-maskable-512.png"
         ],
         "cores": [],
@@ -5680,7 +5680,7 @@
           "docs/keymap.md",
           "docs/keymap-inventory.json",
           "docs/index.md",
-          "ios-desktop/js/aosp/key-dispatcher.js"
+          "aosp-desktop/js/aosp/key-dispatcher.js"
         ],
         "cores": [],
         "missing": []
@@ -5697,9 +5697,9 @@
         "living_assets": [
           "docs/test-naming-evergreen.md",
           "docs/globals-registry.json",
-          "ios-desktop/js/apps/wallet.js",
-          "ios-desktop/js/apps/facetime.js",
-          "ios-desktop/js/apps/findmy.js",
+          "aosp-desktop/js/apps/wallet.js",
+          "aosp-desktop/js/apps/facetime.js",
+          "aosp-desktop/js/apps/findmy.js",
           "docs/test-coverage-matrix.json"
         ],
         "cores": [
@@ -5724,16 +5724,16 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/app-window.js",
-          "ios-desktop/js/main.js",
-          "ios-desktop/js/pkg-sdk.js",
-          "ios-desktop/js/recent-preview.js",
-          "ios-desktop/js/aosp/launch-watchdog.js"
+          "aosp-desktop/js/app-window.js",
+          "aosp-desktop/js/main.js",
+          "aosp-desktop/js/pkg-sdk.js",
+          "aosp-desktop/js/recent-preview.js",
+          "aosp-desktop/js/aosp/launch-watchdog.js"
         ],
         "cores": [],
         "missing": []
       },
-      "note": "内容实引现存资产（ios-desktop/js/app-window.js 等5）→ 行为锚"
+      "note": "内容实引现存资产（aosp-desktop/js/app-window.js 等5）→ 行为锚"
     },
     {
       "file": "v323-statusbar-alpha-sync.test.js",
@@ -5744,8 +5744,8 @@
       "evidence": {
         "living_assets": [
           "scripts/e2e-v1144-statusbar-double-render.mjs",
-          "ios-desktop/js/pull-down-gesture.js",
-          "ios-desktop/css/pull-panels.css"
+          "aosp-desktop/js/pull-down-gesture.js",
+          "aosp-desktop/css/pull-panels.css"
         ],
         "cores": [],
         "missing": []
@@ -5761,8 +5761,8 @@
       "evidence": {
         "living_assets": [
           "scripts/diag-324-files-sheet.mjs",
-          "ios-desktop/css/split-screen.css",
-          "ios-desktop/css/files-app.css"
+          "aosp-desktop/css/split-screen.css",
+          "aosp-desktop/css/files-app.css"
         ],
         "cores": [],
         "missing": []
@@ -5777,17 +5777,17 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/css/md3-theme.css",
-          "ios-desktop/css/theme-mode.css",
-          "ios-desktop/js/theme-engine.js",
-          "ios-desktop/js/m3-controls.js",
-          "ios-desktop/js/theme-mode.js",
-          "ios-desktop/apps/_shared/md3-tokens.css"
+          "aosp-desktop/css/md3-theme.css",
+          "aosp-desktop/css/theme-mode.css",
+          "aosp-desktop/js/theme-engine.js",
+          "aosp-desktop/js/m3-controls.js",
+          "aosp-desktop/js/theme-mode.js",
+          "aosp-desktop/apps/_shared/md3-tokens.css"
         ],
         "cores": [],
         "missing": []
       },
-      "note": "内容实引现存资产（ios-desktop/css/md3-theme.css 等6）→ 行为锚"
+      "note": "内容实引现存资产（aosp-desktop/css/md3-theme.css 等6）→ 行为锚"
     },
     {
       "file": "v4-state-layer.test.js",
@@ -5871,10 +5871,10 @@
         "living_assets": [
           "scripts/audit-app-quality.mjs",
           "docs/audits/vendor-consumers.json",
-          "ios-desktop/apps/dice/index.html",
+          "aosp-desktop/apps/dice/index.html",
           "scripts/lib/precache-exclude.mjs",
-          "ios-desktop/apps/_shared/vendor/three.module.js",
-          "ios-desktop/apps/_shared/vendor/cannon-es.js"
+          "aosp-desktop/apps/_shared/vendor/three.module.js",
+          "aosp-desktop/apps/_shared/vendor/cannon-es.js"
         ],
         "cores": [],
         "missing": []
@@ -5905,8 +5905,8 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/video-wallpaper.js",
-          "ios-desktop/js/desktop-blur.js"
+          "aosp-desktop/js/video-wallpaper.js",
+          "aosp-desktop/js/desktop-blur.js"
         ],
         "cores": [],
         "missing": []
@@ -5941,7 +5941,7 @@
           "docs/visual-token-adoption.md",
           "scripts/audit-app-quality.mjs",
           "scripts/quality-baseline.json",
-          "ios-desktop/apps"
+          "aosp-desktop/apps"
         ],
         "cores": [],
         "missing": []
@@ -5956,7 +5956,7 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/aosp/volume-position.js"
+          "aosp-desktop/js/aosp/volume-position.js"
         ],
         "cores": [],
         "missing": []
@@ -5971,10 +5971,10 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/aosp/volume-safety-warning.js",
-          "ios-desktop/js/volume-dialog.js",
-          "ios-desktop/index.html",
-          "ios-desktop/css/pull-panels.css",
+          "aosp-desktop/js/aosp/volume-safety-warning.js",
+          "aosp-desktop/js/volume-dialog.js",
+          "aosp-desktop/index.html",
+          "aosp-desktop/css/pull-panels.css",
           "docs/reference/frameworks-base/systemui/volume-dialog/README.md"
         ],
         "cores": [],
@@ -5990,11 +5990,11 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/aosp/volume-sliders.js",
-          "ios-desktop/js/media-service.js",
-          "ios-desktop/js/volume-dialog.js",
-          "ios-desktop/index.html",
-          "ios-desktop/css/pull-panels.css"
+          "aosp-desktop/js/aosp/volume-sliders.js",
+          "aosp-desktop/js/media-service.js",
+          "aosp-desktop/js/volume-dialog.js",
+          "aosp-desktop/index.html",
+          "aosp-desktop/css/pull-panels.css"
         ],
         "cores": [],
         "missing": []
@@ -6009,10 +6009,10 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/aosp/volume-target-stream.js",
-          "ios-desktop/js/media-service.js",
-          "ios-desktop/js/icons.js",
-          "ios-desktop/js/volume-dialog.js"
+          "aosp-desktop/js/aosp/volume-target-stream.js",
+          "aosp-desktop/js/media-service.js",
+          "aosp-desktop/js/icons.js",
+          "aosp-desktop/js/volume-dialog.js"
         ],
         "cores": [],
         "missing": []
@@ -6027,9 +6027,9 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/aosp/volume-touch-insets.js",
-          "ios-desktop/js/media-service.js",
-          "ios-desktop/js/volume-dialog.js"
+          "aosp-desktop/js/aosp/volume-touch-insets.js",
+          "aosp-desktop/js/media-service.js",
+          "aosp-desktop/js/volume-dialog.js"
         ],
         "cores": [],
         "missing": []
@@ -6044,12 +6044,12 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/desktop-blur.js",
-          "ios-desktop/js/pull-down-gesture.js",
-          "ios-desktop/js/app-window.js",
-          "ios-desktop/js/app-window-parallel.js",
-          "ios-desktop/js/theme-engine.js",
-          "ios-desktop/css/desktop.css"
+          "aosp-desktop/js/desktop-blur.js",
+          "aosp-desktop/js/pull-down-gesture.js",
+          "aosp-desktop/js/app-window.js",
+          "aosp-desktop/js/app-window-parallel.js",
+          "aosp-desktop/js/theme-engine.js",
+          "aosp-desktop/css/desktop.css"
         ],
         "cores": [],
         "missing": []
@@ -6065,10 +6065,10 @@
       "evidence": {
         "living_assets": [
           "scripts/e2e-v231-wallpaper-resume.mjs",
-          "ios-desktop/js/aosp/wallpaper-phase-clock.js",
-          "ios-desktop/js/procedural-wallpaper.js",
-          "ios-desktop/js/video-wallpaper.js",
-          "ios-desktop/js/app-window.js"
+          "aosp-desktop/js/aosp/wallpaper-phase-clock.js",
+          "aosp-desktop/js/procedural-wallpaper.js",
+          "aosp-desktop/js/video-wallpaper.js",
+          "aosp-desktop/js/app-window.js"
         ],
         "cores": [],
         "missing": []
@@ -6083,9 +6083,9 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/apps/settings.js",
-          "ios-desktop/js/apps/settings-two-pane.js",
-          "ios-desktop/js/theme-engine.js"
+          "aosp-desktop/js/apps/settings.js",
+          "aosp-desktop/js/apps/settings-two-pane.js",
+          "aosp-desktop/js/theme-engine.js"
         ],
         "cores": [],
         "missing": []
@@ -6100,11 +6100,11 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/aosp/watchface-generator.js",
-          "ios-desktop/js/aosp/clock-faces.js",
-          "ios-desktop/js/lock-screen.js",
-          "ios-desktop/js/aod-ui.js",
-          "ios-desktop/js/theme-engine.js"
+          "aosp-desktop/js/aosp/watchface-generator.js",
+          "aosp-desktop/js/aosp/clock-faces.js",
+          "aosp-desktop/js/lock-screen.js",
+          "aosp-desktop/js/aod-ui.js",
+          "aosp-desktop/js/theme-engine.js"
         ],
         "cores": [],
         "missing": []
@@ -6119,7 +6119,7 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/aosp/weak-password-heuristics.js"
+          "aosp-desktop/js/aosp/weak-password-heuristics.js"
         ],
         "cores": [],
         "missing": []
@@ -6134,12 +6134,12 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/aosp/wellbeing-focus.js",
-          "ios-desktop/js/app-window.js",
-          "ios-desktop/js/apps/settings.js",
-          "ios-desktop/js/apps/settings-wellbeing.js",
-          "ios-desktop/js/aosp/app-usage.js",
-          "ios-desktop/js/focus.js"
+          "aosp-desktop/js/aosp/wellbeing-focus.js",
+          "aosp-desktop/js/app-window.js",
+          "aosp-desktop/js/apps/settings.js",
+          "aosp-desktop/js/apps/settings-wellbeing.js",
+          "aosp-desktop/js/aosp/app-usage.js",
+          "aosp-desktop/js/focus.js"
         ],
         "cores": [],
         "missing": [
@@ -6156,12 +6156,12 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/widget-core.js",
-          "ios-desktop/js/main.js",
-          "ios-desktop/index.html",
-          "ios-desktop/js/widget-board.js",
-          "ios-desktop/js/at-a-glance.js",
-          "ios-desktop/css/widget-board.css"
+          "aosp-desktop/js/widget-core.js",
+          "aosp-desktop/js/main.js",
+          "aosp-desktop/index.html",
+          "aosp-desktop/js/widget-board.js",
+          "aosp-desktop/js/at-a-glance.js",
+          "aosp-desktop/css/widget-board.css"
         ],
         "cores": [],
         "missing": []
@@ -6176,9 +6176,9 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/widget-core.js",
-          "ios-desktop/js/widget-board.js",
-          "ios-desktop/css/widget-board.css"
+          "aosp-desktop/js/widget-core.js",
+          "aosp-desktop/js/widget-board.js",
+          "aosp-desktop/css/widget-board.css"
         ],
         "cores": [],
         "missing": []
@@ -6193,10 +6193,10 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/window-actor-lease-core.js",
-          "ios-desktop/js/app-window.js",
-          "ios-desktop/js/page-stack.js",
-          "ios-desktop/js/app-window-physics.js"
+          "aosp-desktop/js/window-actor-lease-core.js",
+          "aosp-desktop/js/app-window.js",
+          "aosp-desktop/js/page-stack.js",
+          "aosp-desktop/js/app-window-physics.js"
         ],
         "cores": [],
         "missing": []
@@ -6212,11 +6212,11 @@
       "evidence": {
         "living_assets": [
           "scripts/audit-app-quality.mjs",
-          "ios-desktop/apps/word/index.html",
-          "ios-desktop/apps/chess/index.html",
-          "ios-desktop/apps/driving/index.html",
-          "ios-desktop/apps/piano/index.html",
-          "ios-desktop/apps/reaction/index.html"
+          "aosp-desktop/apps/word/index.html",
+          "aosp-desktop/apps/chess/index.html",
+          "aosp-desktop/apps/driving/index.html",
+          "aosp-desktop/apps/piano/index.html",
+          "aosp-desktop/apps/reaction/index.html"
         ],
         "cores": [],
         "missing": []
@@ -6232,12 +6232,12 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/word-core.js",
-          "ios-desktop/apps/word/index.html",
-          "ios-desktop/js/apps/word.js",
-          "ios-desktop/js/apps-data.js",
-          "ios-desktop/js/app-icons.js",
-          "ios-desktop/js/icons.js"
+          "aosp-desktop/js/word-core.js",
+          "aosp-desktop/apps/word/index.html",
+          "aosp-desktop/js/apps/word.js",
+          "aosp-desktop/js/apps-data.js",
+          "aosp-desktop/js/app-icons.js",
+          "aosp-desktop/js/icons.js"
         ],
         "cores": [
           "__wordCore"
@@ -6254,8 +6254,8 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/word-core.js",
-          "ios-desktop/apps/word/index.html"
+          "aosp-desktop/js/word-core.js",
+          "aosp-desktop/apps/word/index.html"
         ],
         "cores": [
           "__wordCore"
@@ -6272,9 +6272,9 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/apps/music/lyric-core.js",
-          "ios-desktop/apps/music/index.html",
-          "ios-desktop/apps/music/lyric-views.js"
+          "aosp-desktop/apps/music/lyric-core.js",
+          "aosp-desktop/apps/music/index.html",
+          "aosp-desktop/apps/music/lyric-views.js"
         ],
         "cores": [
           "__lyricCore"
@@ -6291,12 +6291,12 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "ios-desktop/js/aosp/zen-mode.js",
-          "ios-desktop/js/aosp/heads-up-timing.js",
-          "ios-desktop/js/notifications.js",
-          "ios-desktop/js/quick-settings.js",
-          "ios-desktop/js/qs-zen.js",
-          "ios-desktop/js/lock-screen.js"
+          "aosp-desktop/js/aosp/zen-mode.js",
+          "aosp-desktop/js/aosp/heads-up-timing.js",
+          "aosp-desktop/js/notifications.js",
+          "aosp-desktop/js/quick-settings.js",
+          "aosp-desktop/js/qs-zen.js",
+          "aosp-desktop/js/lock-screen.js"
         ],
         "cores": [],
         "missing": []

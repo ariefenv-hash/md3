@@ -24,7 +24,7 @@ import { auditVisual } from '../scripts/audit-app-quality.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const readApp = (id) =>
-  readFileSync(join(__dirname, '..', 'ios-desktop', 'apps', id, 'index.html'), 'utf-8');
+  readFileSync(join(__dirname, '..', 'aosp-desktop', 'apps', id, 'index.html'), 'utf-8');
 
 const TIER_A = ['stt', 'camera', 'ping', 'driving', 'midi-player', 'radio', 'stocks', 'weather'];
 const TIER_B = ['dice', 'calculator'];

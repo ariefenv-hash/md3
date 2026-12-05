@@ -1,6 +1,6 @@
 {
   "issue": 285,
-  "source": "ios-desktop/js/apps-data.js",
+  "source": "aosp-desktop/js/apps-data.js",
   "stats": {
     "appsTotal": 52,
     "appsIframe": 41,

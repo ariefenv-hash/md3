@@ -34,7 +34,7 @@ const PLAN = [
   ['stocks',   'st-app-in',  '.stocks-container'],
 ];
 const readApp = (id) =>
-  readFileSync(join(__dirname, '..', 'ios-desktop', 'apps', id, 'index.html'), 'utf-8');
+  readFileSync(join(__dirname, '..', 'aosp-desktop', 'apps', id, 'index.html'), 'utf-8');
 
 describe('v270 · #308 V6 开屏动效 10 家（批 4）', () => {
   it('A1 · 端到端：10 家逐家 auditVisual V6 pass（@keyframes+animation 双要件）', () => {

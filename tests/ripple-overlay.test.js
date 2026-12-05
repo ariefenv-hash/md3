@@ -20,15 +20,15 @@ import { join, dirname } from 'node:path';
 
 import {
   RippleAnimationSession,
-} from '../ios-desktop/js/aosp/expressive-ripple.js';
+} from '../aosp-desktop/js/aosp/expressive-ripple.js';
 import {
   rippleSparkleAlphaScale,
   parseColorToVec4,
-} from '../ios-desktop/js/ripple-fx.js';
+} from '../aosp-desktop/js/ripple-fx.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const FX_SRC = readFileSync(join(root, 'ios-desktop/js/ripple-fx.js'), 'utf-8');
-const ENGINE_SRC = readFileSync(join(root, 'ios-desktop/js/aosp/expressive-ripple.js'), 'utf-8');
+const FX_SRC = readFileSync(join(root, 'aosp-desktop/js/ripple-fx.js'), 'utf-8');
+const ENGINE_SRC = readFileSync(join(root, 'aosp-desktop/js/aosp/expressive-ripple.js'), 'utf-8');
 
 describe('v8.13 #38 rippleSparkleAlphaScale（sparkle 1/n 叠加治理）', () => {
   it('单会话（n<2）不衰减：1 → 1', () => {

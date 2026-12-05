@@ -18,11 +18,11 @@ import {
   sortFolderAppsByName,
   folderAddCandidates,
   addAppToFolder,
-} from '../ios-desktop/js/folder.js';
-import { state } from '../ios-desktop/js/state.js';
+} from '../aosp-desktop/js/folder.js';
+import { state } from '../aosp-desktop/js/state.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const KEY = 'ios-desktop:pages-apps';
+const KEY = 'aosp-desktop:pages-apps';
 
 /** 测试夹具：页 0 = [文件夹(伽马,阿尔法), 天气, 音乐]，页 1 = [记事本] */
 function seed() {
@@ -167,9 +167,9 @@ describe('#104③ 「+」添加区（候选清单 + 收编）', () => {
 });
 
 describe('#104 源码锚（结构与退役回归）', () => {
-  const html = readFileSync(join(ROOT, 'ios-desktop/index.html'), 'utf8');
-  const css = readFileSync(join(ROOT, 'ios-desktop/css/desktop.css'), 'utf8');
-  const js = readFileSync(join(ROOT, 'ios-desktop/js/folder.js'), 'utf8');
+  const html = readFileSync(join(ROOT, 'aosp-desktop/index.html'), 'utf8');
+  const css = readFileSync(join(ROOT, 'aosp-desktop/css/desktop.css'), 'utf8');
+  const js = readFileSync(join(ROOT, 'aosp-desktop/js/folder.js'), 'utf8');
 
   it('index.html：标题行 + 排序按钮 + 添加面板结构齐备（aria 标注在案）', () => {
     expect(html).toContain('folder-title-row');
@@ -199,7 +199,7 @@ describe('#104 源码锚（结构与退役回归）', () => {
   });
 
   it('dom.js：四个新注册引用在案（#104 注册表纪律）', () => {
-    const domjs = readFileSync(join(ROOT, 'ios-desktop/js/dom.js'), 'utf8');
+    const domjs = readFileSync(join(ROOT, 'aosp-desktop/js/dom.js'), 'utf8');
     for (const id of ['folderSortBtn', 'folderAddSheet', 'folderAddGrid', 'folderAddClose']) {
       expect(domjs).toContain(id);
     }

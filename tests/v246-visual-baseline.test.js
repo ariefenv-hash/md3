@@ -30,10 +30,10 @@ const read = (p) => readFileSync(join(ROOT, p), 'utf-8');
 
 const TPL = read('scripts/app-template.html');
 const TPL_MULTI_CSS = read('scripts/app-template-multi/style.css');
-const TERMINAL = read('ios-desktop/apps/terminal/index.html');
-const DRIVING = read('ios-desktop/apps/driving/index.html');
-const CODEEDITOR = read('ios-desktop/apps/code-editor/index.html');
-const CODEEDITOR_MJS = read('ios-desktop/apps/code-editor/app.mjs');
+const TERMINAL = read('aosp-desktop/apps/terminal/index.html');
+const DRIVING = read('aosp-desktop/apps/driving/index.html');
+const CODEEDITOR = read('aosp-desktop/apps/code-editor/index.html');
+const CODEEDITOR_MJS = read('aosp-desktop/apps/code-editor/app.mjs');
 const ADOPTION = read('docs/visual-token-adoption.md');
 
 const count = (text, re) => (text.match(re) || []).length;

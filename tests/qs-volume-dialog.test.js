@@ -30,9 +30,9 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const src = (p) => readFileSync(join(ROOT, p), 'utf-8');
 
 describe('v7.88 · Shade/QS 面板无音量滑块（QuickSettingsShadeOverlay 同构）', () => {
-  const html = src('ios-desktop/index.html');
-  const css = src('ios-desktop/css/pull-panels.css');
-  const qs = src('ios-desktop/js/quick-settings.js');
+  const html = src('aosp-desktop/index.html');
+  const css = src('aosp-desktop/css/pull-panels.css');
+  const qs = src('aosp-desktop/js/quick-settings.js');
 
   test('index.html：qs-volume 全家退役（qsVolumeBar/qsVolumeFill/qsVolumeIcon/qsVolumeHandle/qsVolumeMuteBtn）', () => {
     expect(html).not.toContain('qs-volume');
@@ -54,7 +54,7 @@ describe('v7.88 · Shade/QS 面板无音量滑块（QuickSettingsShadeOverlay �
 });
 
 describe('v7.88 · 音量对话框 DOM（volume_dialog.xml 1:1）', () => {
-  const html = src('ios-desktop/index.html');
+  const html = src('aosp-desktop/index.html');
 
   test('根容器：volume-dialog + 背景胶囊 + 铃声抽屉三钮（silent/vibrate/ring）+ 省略号', () => {
     expect(html).toContain('class="volume-dialog" id="volumeDialog"');
@@ -76,7 +76,7 @@ describe('v7.88 · 音量对话框 DOM（volume_dialog.xml 1:1）', () => {
 });
 
 describe('v7.88 · 音量对话框 CSS（volume_dialog 几何/配色）', () => {
-  const css = src('ios-desktop/css/pull-panels.css');
+  const css = src('aosp-desktop/css/pull-panels.css');
 
   test('右缘竖置胶囊：right 8dp / 宽 60dp / components_spacing 8dp / z 高于电源对话框', () => {
     expect(css).toMatch(/\.volume-dialog \{[^]*?right: 8px;[^]*?gap: 8px;[^]*?width: 60px;[^]*?z-index: 1150;/s);
@@ -105,7 +105,7 @@ describe('v7.88 · 音量对话框 CSS（volume_dialog 几何/配色）', () => 
 });
 
 describe('v7.88 · volume-dialog.js 行为（VisibilityInteractor + 滑条管线 1:1）', () => {
-  const vd = src('ios-desktop/js/volume-dialog.js');
+  const vd = src('aosp-desktop/js/volume-dialog.js');
 
   test('3s 无操作自动收起（MAX_DIALOG_SHOW_TIME = 3.seconds）+ 交互续期', () => {
     expect(vd).toContain('const MAX_DIALOG_SHOW_TIME = 3000;');
@@ -153,7 +153,7 @@ describe('v7.88 · volume-dialog.js 行为（VisibilityInteractor + 滑条管线
 });
 
 describe('v7.88 · 图标与接线', () => {
-  const icons = src('ios-desktop/js/icons.js');
+  const icons = src('aosp-desktop/js/icons.js');
 
   test('AOSP 原始 pathData：铃声三态 + horizontal_ellipsis', () => {
     expect(icons).toMatch(/ring_volume: `<svg viewBox="0 0 24 24"/);
@@ -165,7 +165,7 @@ describe('v7.88 · 图标与接线', () => {
   });
 
   test('main.js：import + 启动序列接线（紧随 initQuickSettings）', () => {
-    const main = src('ios-desktop/js/main.js');
+    const main = src('aosp-desktop/js/main.js');
     expect(main).toContain("import { initVolumeDialog } from './volume-dialog.js';");
     expect(main).toMatch(/initQuickSettings\(\);\s*\n\s*initTileBounce\(\);[^\n]*\n\s*backPill\.init\(\);[^\n]*\n\s*initVolumeDialog\(\);/); // v7.93 bounce + v8.21 #42 backPill 顺延
   });

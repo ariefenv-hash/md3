@@ -5,10 +5,10 @@
 //    双面板独立滚动可同开、classic↔dual 切换通知条目 DOM 迁移回流（moveInto/restoreAll）
 // ③ QS 折合复测（#83 闭环面）：Shade↔QS 场景快速折叠/展开不丢动画、磁贴展开样式还原
 //
-// 用法：MD3_BASE=http://127.0.0.1:8080/ios-desktop/index.html?nolock=1 node scripts/e2e-v220-shade-mode.mjs
+// 用法：MD3_BASE=http://127.0.0.1:8080/aosp-desktop/index.html?nolock=1 node scripts/e2e-v220-shade-mode.mjs
 import { chromium } from 'playwright';
 import { mkdirSync } from 'node:fs';
-const BASE = process.env.MD3_BASE || 'http://127.0.0.1:8080/ios-desktop/index.html?nolock=1';
+const BASE = process.env.MD3_BASE || 'http://127.0.0.1:8080/aosp-desktop/index.html?nolock=1';
 const OUT = process.env.E2E_OUT || '../docs/v220';
 mkdirSync(OUT, { recursive: true });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));

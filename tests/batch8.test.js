@@ -19,7 +19,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const HTML = readFileSync(join(ROOT, 'ios-desktop/apps/ping/index.html'), 'utf-8');
+const HTML = readFileSync(join(ROOT, 'aosp-desktop/apps/ping/index.html'), 'utf-8');
 const VITE = readFileSync(join(ROOT, 'vite.config.js'), 'utf-8');
 
 describe('v11.50 #181 第八批 ping：令牌化收尾', () => {

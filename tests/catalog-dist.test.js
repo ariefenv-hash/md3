@@ -1,7 +1,7 @@
 // ==================== v11.50 #298：市场目录同源治本（dist 拷贝 + fetch 链序翻转） ====================
 //
 // #298 交付守护（P1 实测复现：appstore 生产环境目录双通道全挂）：
-//   ① 治本：ios-desktop/catalog.json 纳入 vite 构建 dist 拷贝（precache 为 dist 全产物
+//   ① 治本：aosp-desktop/catalog.json 纳入 vite 构建 dist 拷贝（precache 为 dist 全产物
 //      扫描自动纳入 → 生产/离线市场目录均可用；verify-dist 双向自洽门禁自动守护）
 //   ② 链序翻转：catalogFetchChain() 同源首选 → CDN 兜底（jsdelivr 对本仓 gh 代理全局
 //      403 实测复现——仓库体积超限，#298/#302；CDN 首选位恒死只会拖慢失败路径）
@@ -20,7 +20,7 @@ import {
   catalogFetchChain,
   CATALOG_URL,
   CDN_CATALOG_URL,
-} from '../ios-desktop/js/pkg/pkg-catalog.js';
+} from '../aosp-desktop/js/pkg/pkg-catalog.js';
 
 const ROOT = resolve(__dirname, '..');
 const src = (p) => readFileSync(resolve(ROOT, p), 'utf8');
@@ -34,7 +34,7 @@ describe('v11.50 #298 catalogFetchChain 链序翻转（同源首选）', () => {
   });
 
   it('pkg-catalog 源码链体定义形态：同源构造在前', () => {
-    const s = src('ios-desktop/js/pkg/pkg-catalog.js');
+    const s = src('aosp-desktop/js/pkg/pkg-catalog.js');
     expect(s).toContain('const chain = [CATALOG_URL];');
     expect(s).toContain('chain.indexOf(CDN_CATALOG_URL) === -1) chain.push(CDN_CATALOG_URL)');
     // 旧形态负断言：CDN 构造在前的旧链体不得残留
@@ -48,14 +48,14 @@ describe('v11.50 #298 catalogFetchChain 链序翻转（同源首选）', () => {
 describe('v11.50 #298 构建侧：catalog.json 纳入 dist 拷贝', () => {
   it('vite.config copyStaticAndPrecache 含 catalog.json 治本拷贝（定义形态锚）', () => {
     const cfg = src('vite.config.js');
-    expect(cfg).toContain("path.join(rootDir, 'ios-desktop', 'catalog.json')");
-    expect(cfg).toContain("path.join(distDir, 'ios-desktop', 'catalog.json')");
+    expect(cfg).toContain("path.join(rootDir, 'aosp-desktop', 'catalog.json')");
+    expect(cfg).toContain("path.join(distDir, 'aosp-desktop', 'catalog.json')");
     // 复制日志行在册（构建可观测性锚）
     expect(cfg).toContain('catalog.json(#298)');
   });
 
   it('源码数据源在场且为合法 JSON（防空壳数据源）', () => {
-    const p = resolve(ROOT, 'ios-desktop/catalog.json');
+    const p = resolve(ROOT, 'aosp-desktop/catalog.json');
     expect(existsSync(p)).toBe(true);
     const raw = JSON.parse(readFileSync(p, 'utf8'));
     expect(raw && typeof raw === 'object').toBe(true);
@@ -63,7 +63,7 @@ describe('v11.50 #298 构建侧：catalog.json 纳入 dist 拷贝', () => {
 });
 
 describe('v11.50 #298 消费面：appstore 桥与命中位判据', () => {
-  const appstore = src('ios-desktop/js/apps/appstore.js');
+  const appstore = src('aosp-desktop/js/apps/appstore.js');
 
   it('import 列表含 CDN_CATALOG_URL（缺失即 ReferenceError 防线）', () => {
     const importBlock = appstore.slice(appstore.indexOf('import {'), appstore.indexOf("} from '../pkg/pkg-catalog.js'"));

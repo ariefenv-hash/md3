@@ -19,13 +19,13 @@ import {
   HUN_STICKY_MS, HUN_DEFAULT_SNOOZE_MS, HUN_TOUCH_ACCEPTANCE_MS, MAX_NOTIF_ICONS_ON_LOCKSCREEN,
   headsUpDecayMs, shouldHeadsUpBecomePinned, headsUpHoldMs, sameNotificationContent,
   createSnoozeStore, createAvalancheQueue,
-} from '../ios-desktop/js/aosp/heads-up-timing.js';
+} from '../aosp-desktop/js/aosp/heads-up-timing.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const TIMING = readFileSync(join(ROOT, 'ios-desktop/js/aosp/heads-up-timing.js'), 'utf-8');
-const NOTI = readFileSync(join(ROOT, 'ios-desktop/js/notifications.js'), 'utf-8');
-const LOCK = readFileSync(join(ROOT, 'ios-desktop/js/lock-screen.js'), 'utf-8');
-const MAIN = readFileSync(join(ROOT, 'ios-desktop/js/main.js'), 'utf-8');
+const TIMING = readFileSync(join(ROOT, 'aosp-desktop/js/aosp/heads-up-timing.js'), 'utf-8');
+const NOTI = readFileSync(join(ROOT, 'aosp-desktop/js/notifications.js'), 'utf-8');
+const LOCK = readFileSync(join(ROOT, 'aosp-desktop/js/lock-screen.js'), 'utf-8');
+const MAIN = readFileSync(join(ROOT, 'aosp-desktop/js/main.js'), 'utf-8');
 
 describe('v11.50 #197 config.xml 时序七常量 + 锁屏上限（实证值）', () => {
   it('七常量逐项 1:1（decay 5000 / auto 3000 / minimum 2000 / throttling 500 / sticky 60000 / snooze 60000 / touch 700）', () => {

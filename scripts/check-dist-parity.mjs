@@ -9,11 +9,11 @@
 // 本脚本是【源→dist 方向】的常驻对账门禁，与 verify-dist（dist→自身自洽）互补成对。
 //
 // 四通道对账（按 vite.config copyStaticAndPrecache 实际拷贝架构分道，防打包类误报）：
-//   A 全量拷贝通道：ios-desktop/apps/** 与 ios-desktop/assets/** 源码逐文件 → dist 同路径
+//   A 全量拷贝通道：aosp-desktop/apps/** 与 aosp-desktop/assets/** 源码逐文件 → dist 同路径
 //     存在性+非空（这两目录构建期整树复制；html/js/css 会被压缩故不做字节比对）
 //   B 运行时 fetch 拼路径白名单：无法静态分析、由 js 运行时拼 URL 的数据资产
-//     （ios-desktop/catalog.json = #298 实证族；apps/*/index.html 已被 A 通道覆盖）
-//   C 入口三件：index.html（根）/ ios-desktop/index.html（壳）/ launch.html（第二入口，
+//     （aosp-desktop/catalog.json = #298 实证族；apps/*/index.html 已被 A 通道覆盖）
+//   C 入口三件：index.html（根）/ aosp-desktop/index.html（壳）/ launch.html（第二入口，
 //     #293 盘点对象）——源文件存在且 dist 对应产物存在
 //   D 排除意图表（EXEMPT，#301 建议②文档化）：demo/（开发示例，非运行时资产）、
 //     docs/（文档，非运行时资产）——有意不进 dist；登记于此即审计基准，翻转须改本表
@@ -45,8 +45,8 @@ if (!existsSync(path.join(distDir, 'index.html'))) {
 
 /** 通道 D：排除意图表（#301 建议②——唯一真源；翻转须改表+交付帖披露） */
 const EXEMPT_INTENT = [
-  { prefix: 'ios-desktop/demo/', reason: '开发示例（.mdapp 模板），非运行时资产，有意不进 dist' },
-  { prefix: 'ios-desktop/docs/', reason: '项目文档（md/说明），非运行时资产，有意不进 dist' },
+  { prefix: 'aosp-desktop/demo/', reason: '开发示例（.mdapp 模板），非运行时资产，有意不进 dist' },
+  { prefix: 'aosp-desktop/docs/', reason: '项目文档（md/说明），非运行时资产，有意不进 dist' },
 ];
 const isExempt = (rel) => EXEMPT_INTENT.some((e) => rel.replace(/\\/g, '/').startsWith(e.prefix));
 
@@ -65,13 +65,13 @@ const nonEmpty = (p) => { try { return statSync(p).size > 0; } catch { return fa
 console.log('A 全量拷贝通道：apps/** + assets/** 源码逐文件 → dist 存在性+非空（压缩类不做字节比对）');
 let aTotal = 0, aBad = [];
 for (const dir of ['apps', 'assets']) {
-  const srcAbs = path.join(root, 'ios-desktop', dir);
-  if (!existsSync(srcAbs)) { aBad.push(`ios-desktop/${dir}/（源目录缺失？）`); continue; }
+  const srcAbs = path.join(root, 'aosp-desktop', dir);
+  if (!existsSync(srcAbs)) { aBad.push(`aosp-desktop/${dir}/（源目录缺失？）`); continue; }
   for (const rel of walkRel(srcAbs)) {
-    const srcRel = `ios-desktop/${dir}/${rel}`;
+    const srcRel = `aosp-desktop/${dir}/${rel}`;
     if (isExempt(srcRel)) continue;
     aTotal++;
-    const distAbs = path.join(distDir, 'ios-desktop', dir, rel);
+    const distAbs = path.join(distDir, 'aosp-desktop', dir, rel);
     if (!existsSync(distAbs)) aBad.push(`${srcRel} → dist 缺失`);
     else if (!nonEmpty(distAbs)) aBad.push(`${srcRel} → dist 空体`);
   }
@@ -81,7 +81,7 @@ A(`apps+assets 全量通道 ${aTotal} 个源文件全数就位`, aBad.length ===
 // ---------- 通道 B：运行时 fetch 拼路径白名单 ----------
 console.log('B 运行时 fetch 白名单：js 运行时拼 URL 的数据资产（静态分析不可达，#298 实证族）');
 const RUNTIME_FETCH = [
-  'ios-desktop/catalog.json', // #298：市场目录，appstore pkg-catalog 同源首选位
+  'aosp-desktop/catalog.json', // #298：市场目录，appstore pkg-catalog 同源首选位
 ];
 let bBad = [];
 for (const rel of RUNTIME_FETCH) {
@@ -93,8 +93,8 @@ for (const rel of RUNTIME_FETCH) {
 A(`fetch 白名单 ${RUNTIME_FETCH.length} 项源↔dist 双侧就位`, bBad.length === 0, bBad.length === 0 ? '' : bBad.join('；'));
 
 // ---------- 通道 C：入口三件 ----------
-console.log('C 入口三件：根 index.html / 壳 ios-desktop/index.html / 第二入口 launch.html');
-const ENTRIES = ['index.html', 'ios-desktop/index.html', 'launch.html'];
+console.log('C 入口三件：根 index.html / 壳 aosp-desktop/index.html / 第二入口 launch.html');
+const ENTRIES = ['index.html', 'aosp-desktop/index.html', 'launch.html'];
 let cBad = [];
 for (const rel of ENTRIES) {
   if (!existsSync(path.join(root, rel))) { cBad.push(`${rel} → 源码缺失`); continue; }
@@ -105,11 +105,11 @@ A(`入口 ${ENTRIES.length} 件源↔dist 双侧就位`, cBad.length === 0, cBad
 // ---------- 通道 D：排除意图在册自证（#301 建议②文档化落点） ----------
 console.log('D 排除意图表：demo/、docs/ 有意不进 dist（登记即审计基准）');
 A('EXEMPT_INTENT 表非空且含 demo/ docs/ 双登记',
-  EXEMPT_INTENT.some((e) => e.prefix === 'ios-desktop/demo/') && EXEMPT_INTENT.some((e) => e.prefix === 'ios-desktop/docs/'),
+  EXEMPT_INTENT.some((e) => e.prefix === 'aosp-desktop/demo/') && EXEMPT_INTENT.some((e) => e.prefix === 'aosp-desktop/docs/'),
   EXEMPT_INTENT.map((e) => `${e.prefix}（${e.reason.slice(0, 18)}…）`).join(' '));
 // 源码侧登记项确实现存（防表腐化：登记者已消失应清表）
-const demoExists = existsSync(path.join(root, 'ios-desktop', 'demo'));
-const docsExists = existsSync(path.join(root, 'ios-desktop', 'docs'));
+const demoExists = existsSync(path.join(root, 'aosp-desktop', 'demo'));
+const docsExists = existsSync(path.join(root, 'aosp-desktop', 'docs'));
 A(`登记项源码实存在场（防表腐化）demo=${demoExists} docs=${docsExists}`, demoExists || docsExists);
 
 console.log('');

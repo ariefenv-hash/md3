@@ -9,9 +9,9 @@
 
 | 建议①三问 | 实测结论 | 证据位 |
 |---|---|---|
-| 根壳 script 预加载？ | **零引用**。根壳 `index.html` 与桌面主文档 `ios-desktop/index.html` 均无 `three`/`cannon` 字面；Vite 仅两个 rollup input（`main`+`desktop`，vite.config.js L539-547），apps 目录走 `copyStaticAndPrecache` 插件**原样静态复制**，dice 的 three/cannon 从未被 Vite 打包进公共 chunk | vite.config.js L535-547；`rg three\|cannon index.html ios-desktop/index.html` 零命中 |
+| 根壳 script 预加载？ | **零引用**。根壳 `index.html` 与桌面主文档 `aosp-desktop/index.html` 均无 `three`/`cannon` 字面；Vite 仅两个 rollup input（`main`+`desktop`，vite.config.js L539-547），apps 目录走 `copyStaticAndPrecache` 插件**原样静态复制**，dice 的 three/cannon 从未被 Vite 打包进公共 chunk | vite.config.js L535-547；`rg three\|cannon index.html aosp-desktop/index.html` 零命中 |
 | dice 内动态 import？ | **非动态 import**——`apps/dice/index.html` L227-235 `<script type="importmap">`（`three`→`../_shared/vendor/three.module.js`、`three/addons/`→`../_shared/vendor/`、`cannon-es`→`../_shared/vendor/cannon-es.js`）+ L237-240 `<script type="module">` **静态 ESM import** 三行。运行时惰性止步于「应用级」：iframe 打开 dice 才拉取两库（其余 40 应用零解析成本），但打开即全量拉取 + 全量解析 | dice/index.html L227-240；L228 注记「importmap 仅在静态直出（非 Vite 处理）时生效」 |
-| SW precache 清单是否含它们？ | **含。** precache 清单 = dist 全产物扫描自动纳入（vite.config.js L422 注释实证），`dist/precache-manifest.json` 21 条 vendor 记录中 `ios-desktop/apps/_shared/vendor/three.module.js` 与 `cannon-es.js` 均在内 → **全体用户 SW install 阶段即预下载两库**，骰子应用首开前载荷已付 | dist/precache-manifest.json（21 vendor 条目）；vite.config.js L422、L499 |
+| SW precache 清单是否含它们？ | **含。** precache 清单 = dist 全产物扫描自动纳入（vite.config.js L422 注释实证），`dist/precache-manifest.json` 21 条 vendor 记录中 `aosp-desktop/apps/_shared/vendor/three.module.js` 与 `cannon-es.js` 均在内 → **全体用户 SW install 阶段即预下载两库**，骰子应用首开前载荷已付 | dist/precache-manifest.json（21 vendor 条目）；vite.config.js L422、L499 |
 
 **卡面问题①裁定**：载荷问题真实存在，且主成本不在首载而在 **SW 首装预缓存**（全部用户为单一应用背库）；解析成本维度卡面判断准确（dice 不打开解析为零收益，其余 40 应用不受影响）。
 
@@ -46,7 +46,7 @@
 
 **目标**：dice 打开时不拉取/不解析 three+cannon，首次真实交互才装载。
 
-**改造位**：`ios-desktop/apps/dice/index.html` L237-240（importmap L227-235 **原样保留**——`import()` 动态导入同样受 importmap 解析，零改动）。
+**改造位**：`aosp-desktop/apps/dice/index.html` L237-240（importmap L227-235 **原样保留**——`import()` 动态导入同样受 importmap 解析，零改动）。
 
 **设计 A（推荐 · 首交互装载）**：静态 import 三行删除，改为惰性装载器：
 

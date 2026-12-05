@@ -26,15 +26,15 @@ import {
   recordUsageOpen, recordUsageClose, usageAppSwitch, pruneUsageDays,
   topUsageApps, usageTotalMs, parseUsageState, serializeUsageState,
   createUsageStore, recordDeviceEvent,
-} from '../ios-desktop/js/aosp/app-usage.js';
+} from '../aosp-desktop/js/aosp/app-usage.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const WIN = readFileSync(join(ROOT, 'ios-desktop/js/app-window.js'), 'utf-8');
-const SET = readFileSync(join(ROOT, 'ios-desktop/js/apps/settings.js'), 'utf-8');
-const TPN = readFileSync(join(ROOT, 'ios-desktop/js/apps/settings-two-pane.js'), 'utf-8');
-const ICONS = readFileSync(join(ROOT, 'ios-desktop/js/icons-aosp.js'), 'utf-8');
-const WB = readFileSync(join(ROOT, 'ios-desktop/js/apps/settings-wellbeing.js'), 'utf-8');
-const RA = readFileSync(join(ROOT, 'ios-desktop/js/recent-apps.js'), 'utf-8');
+const WIN = readFileSync(join(ROOT, 'aosp-desktop/js/app-window.js'), 'utf-8');
+const SET = readFileSync(join(ROOT, 'aosp-desktop/js/apps/settings.js'), 'utf-8');
+const TPN = readFileSync(join(ROOT, 'aosp-desktop/js/apps/settings-two-pane.js'), 'utf-8');
+const ICONS = readFileSync(join(ROOT, 'aosp-desktop/js/icons-aosp.js'), 'utf-8');
+const WB = readFileSync(join(ROOT, 'aosp-desktop/js/apps/settings-wellbeing.js'), 'utf-8');
+const RA = readFileSync(join(ROOT, 'aosp-desktop/js/recent-apps.js'), 'utf-8');
 const PKG = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf-8'));
 
 /** 跨时区稳定时刻：任取非零毫秒（日键断言以镜像构造为准，不硬编码时区日期） */
@@ -42,7 +42,7 @@ const T0 = 1730000000000;
 
 describe('v11.50 #96 常量（UsageStats 口径）', () => {
   it('真源键 / schema 版本 / 滚动 7 天 / 会话 4h 钳制 / 日桶 24h 上限', () => {
-    expect(APP_USAGE_KEY).toBe('ios-desktop:app-usage-v1');
+    expect(APP_USAGE_KEY).toBe('aosp-desktop:app-usage-v1');
     expect(USAGE_SCHEMA_VERSION).toBe(1);
     expect(USAGE_MAX_DAYS).toBe(7);
     expect(SESSION_CAP_MS).toBe(4 * 60 * 60 * 1000);
@@ -261,8 +261,8 @@ describe('v11.50 #96 二期 recordDeviceEvent（解锁/通知计数）', () => {
     expect(store.dayCounters('not-a-day')).toEqual({ unlock: 0, notify: 0 }); // 非法日键 → 当日兑底空
   });
   it('接线锚：lock-screen 双解锁沿 + instantUnlock 零计账注记 + notifications 闸后计账', () => {
-    const LS = readFileSync(join(ROOT, 'ios-desktop/js/lock-screen.js'), 'utf-8');
-    const NT = readFileSync(join(ROOT, 'ios-desktop/js/notifications.js'), 'utf-8');
+    const LS = readFileSync(join(ROOT, 'aosp-desktop/js/lock-screen.js'), 'utf-8');
+    const NT = readFileSync(join(ROOT, 'aosp-desktop/js/notifications.js'), 'utf-8');
     expect(LS).toContain("import { usageStore } from './aosp/app-usage.js';");
     expect(LS.match(/usageStore\.deviceEvent\('unlock'\)/g).length).toBe(2); // completeUnlock + unlockAndOpen
     expect(LS).toContain('instantUnlock');
@@ -329,12 +329,12 @@ describe('v11.50 #96 回归锚（既有面零触碰）', () => {
   it('appnotif 页 35 零触碰（v11.50 交付面）+ channelStore 真源键未改写', () => {
     expect(SET).toContain('window.pushSubPage && window.pushSubPage(35)');
     expect(SET).toContain("import './settings-appnotif.js';");
-    const NC = readFileSync(join(ROOT, 'ios-desktop/js/aosp/notification-channel.js'), 'utf-8');
-    expect(NC).toContain("CHANNEL_STORAGE_KEY = 'ios-desktop:notification-channels'");
+    const NC = readFileSync(join(ROOT, 'aosp-desktop/js/aosp/notification-channel.js'), 'utf-8');
+    expect(NC).toContain("CHANNEL_STORAGE_KEY = 'aosp-desktop:notification-channels'");
   });
   it('battery-health 电池核零触碰（v10.23 交付面）', () => {
-    const BH = readFileSync(join(ROOT, 'ios-desktop/js/aosp/battery-health.js'), 'utf-8');
-    expect(BH).toContain("BATTERY_HEALTH_KEY = 'ios-desktop:battery-health-v1'");
+    const BH = readFileSync(join(ROOT, 'aosp-desktop/js/aosp/battery-health.js'), 'utf-8');
+    expect(BH).toContain("BATTERY_HEALTH_KEY = 'aosp-desktop:battery-health-v1'");
   });
 });
 

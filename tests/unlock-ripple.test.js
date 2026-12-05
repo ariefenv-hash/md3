@@ -34,14 +34,14 @@ import {
   surfaceBehindTransform,
   resolveRippleOrigin,
   createUnlockRippleMachine,
-} from '../ios-desktop/js/aosp/unlock-ripple.js';
+} from '../aosp-desktop/js/aosp/unlock-ripple.js';
 
 const R = (p) => join(dirname(fileURLToPath(import.meta.url)), '..', p);
 /** 剥注释扫描（防注释字面误伤，v108 同款） */
 const stripComments = (src) => src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
-const LS = stripComments(readFileSync(R('ios-desktop/js/lock-screen.js'), 'utf8'));
-const LIB_SRC = readFileSync(R('ios-desktop/js/aosp/unlock-ripple.js'), 'utf8');
-const CSS_SRC = readFileSync(R('ios-desktop/css/lock-screen.css'), 'utf8');
+const LS = stripComments(readFileSync(R('aosp-desktop/js/lock-screen.js'), 'utf8'));
+const LIB_SRC = readFileSync(R('aosp-desktop/js/aosp/unlock-ripple.js'), 'utf8');
+const CSS_SRC = readFileSync(R('aosp-desktop/css/lock-screen.css'), 'utf8');
 
 describe('v19-A · A17 权威常量真源（KeyguardUnlockAnimationController.kt main 实拉）', () => {
   it('A1 surface-behind 三值（L70/76/83）', () => {

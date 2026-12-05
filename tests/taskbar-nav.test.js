@@ -15,12 +15,12 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const CORE = readFileSync(join(ROOT, 'ios-desktop/js/taskbar-core.js'), 'utf-8');
-const TB = readFileSync(join(ROOT, 'ios-desktop/js/taskbar.js'), 'utf-8');
-const NBCSS = readFileSync(join(ROOT, 'ios-desktop/css/nav-bar.css'), 'utf-8');
-const NAVJS = readFileSync(join(ROOT, 'ios-desktop/js/nav-bar.js'), 'utf-8');
+const CORE = readFileSync(join(ROOT, 'aosp-desktop/js/taskbar-core.js'), 'utf-8');
+const TB = readFileSync(join(ROOT, 'aosp-desktop/js/taskbar.js'), 'utf-8');
+const NBCSS = readFileSync(join(ROOT, 'aosp-desktop/css/nav-bar.css'), 'utf-8');
+const NAVJS = readFileSync(join(ROOT, 'aosp-desktop/js/nav-bar.js'), 'utf-8');
 
-import { navButtonHost } from '../ios-desktop/js/taskbar-core.js';
+import { navButtonHost } from '../aosp-desktop/js/taskbar-core.js';
 
 describe('#162 形态分派纯函数（NavButtonLayoutFactory 同构）', () => {
   it('四组合裁决：平板+开→taskbar；其余→floating', () => {
@@ -60,8 +60,8 @@ describe('#162 nav-bar.css 让位规则（消重叠）', () => {
 
 describe('#162 nav-bar.js 手机态回归锚（拖移吸附/融合手势零变化）', () => {
   it('ENABLE/POS 双键 + 长按拖移 + 吸附三档 + 融合手势路由 零触碰', () => {
-    expect(NAVJS).toContain("const ENABLE_KEY = 'ios-desktop:navbar-enabled';");
-    expect(NAVJS).toContain("const POS_KEY = 'ios-desktop:navbar-pos';");
+    expect(NAVJS).toContain("const ENABLE_KEY = 'aosp-desktop:navbar-enabled';");
+    expect(NAVJS).toContain("const POS_KEY = 'aosp-desktop:navbar-pos';");
     expect(NAVJS).toContain("const target = cx < third ? 'left' : cx > third * 2 ? 'right' : 'center';");
     expect(NAVJS).toContain('onDown(x, fusion.startY, \'BOTTOM\')');
     expect(NAVJS).toContain('if (btn.dataset.nvb === \'back\') sysBack();');
