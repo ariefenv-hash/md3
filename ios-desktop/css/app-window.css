@@ -311,7 +311,7 @@
 }
 
 
-/* ==================== v11.58 P2 开合动画期 backdrop 浮层合成器降级 ==================== */
+/* ==================== v11.59 P2 开合动画期 backdrop 浮层合成器降级 ==================== */
 /* 语义：bg-freeze.setAnimFreezeLock(true) 在 openApp/closeApp 同步挂 html.ios-anim-freeze、
    finishAnim 解锁瞬间摘除（异常路径由 app-window 冻结锁 finally 兜底保证解锁）。
    动画期窗口飞越 dock / widget 卡 / 文件夹浮层上方，这些半透毛玻璃层每帧重采样
