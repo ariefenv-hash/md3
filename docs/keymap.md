@@ -16,7 +16,7 @@
 
 ## ② 键绑定注册表（keydown 注册点 × 消费键面）
 
-扫描集：ios-desktop/js 全树 283 个 .js（含 aosp/ 与 apps/）。target 三类：document / window / element（组件内焦点层）。键面 = 注册块内 `*.key === 'X'` 字面比较（lower-case 比较已归一登记）。
+扫描集：ios-desktop/js 全树 284 个 .js（含 aosp/ 与 apps/）。target 三类：document / window / element（组件内焦点层）。键面 = 注册块内 `*.key === 'X'` 字面比较（lower-case 比较已归一登记）。
 
 | 注册点 | target | capture | 消费键面 | 注册行前注释尾注（verbatim） |
 |---|---|---|---|---|
@@ -157,7 +157,7 @@
 
 ## ⑤ 裁决面（源码实证，扫描数据派生）
 
-- **D 键解锁**：成立：全树 0 处 'd'/'D' 键面消费 + lock-screen.js 0 处 keydown 注册 + 解锁唯一沿 = pointerdown 手势/按钮（js/lock-screen.js:713）→ 解锁手势-only，D 键不解锁为设计意图（#305 实测根因闭环）
+- **D 键解锁**：成立：全树 0 处 'd'/'D' 键面消费 + lock-screen.js 0 处 keydown 注册 + 解锁唯一沿 = pointerdown 手势/按钮（js/lock-screen.js:746）→ 解锁手势-only，D 键不解锁为设计意图（#305 实测根因闭环）
 
 - **A 键锁屏感**：成立：全树 0 处 'a'/'A' 键面消费；锁屏任意 keydown 仅 activity 标记（js/aod-ui.js:132）→ 实测「A：锁屏感」= 键盘无解锁沿的必然结果，非绑定行为
 

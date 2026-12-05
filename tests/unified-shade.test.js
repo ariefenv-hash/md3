@@ -85,7 +85,7 @@ describe('v7.84 · B 统一 Shade HTML 结构', () => {
 // ==================== C. CSS 源码几何 ====================
 describe('v7.84 · C CSS 源码几何', () => {
   test('同面展开（v11.50 #83）：轨道单面整屏；canvas 承担打开滑入；QS 列为同画布叠加层', () => {
-    // v11.59 AOSP 17：轨道让位状态栏（面板表面从状态栏下方起算，ShadeHeader.kt
+    // v11.60 AOSP 17：轨道让位状态栏（面板表面从状态栏下方起算，ShadeHeader.kt
     // statusBarHeader 语义）；「单面」契约不变——仍是 100% 单轨（无第二页）
     expect(panelsCss).toMatch(/\.pull-panels-track \{[^}]*height: calc\(100% - var\(--md-status-bar-height, 30px\) - 24px\)/);
     expect(panelsCss).toMatch(/\.pull-panels-canvas \{[^}]*translate3d\(0, -100%, 0\)/);

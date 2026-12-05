@@ -35,10 +35,10 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(__dirname, '..');
 const R = (p) => readFileSync(resolve(ROOT, p), 'utf-8');
 
-// 壳层收编清单（v11.59 起 13 文件，委托调用点合计 15：批 6/批 7 簇迁出后 16，v11.59 app-bus 随 deliveryNotification 退役再退 1）
+// 壳层收编清单（v11.60 起 13 文件，委托调用点合计 15：批 6/批 7 簇迁出后 16，v11.60 app-bus 随 deliveryNotification 退役再退 1）
 const SHELL_FILES = [
   'ios-desktop/js/notifications.js',
-  // v11.59 假转发摘除：app-bus.js 退网 —— deliveryNotification 退役后全文件零 HTML 拼装面，
+  // v11.60 假转发摘除：app-bus.js 退网 —— deliveryNotification 退役后全文件零 HTML 拼装面，
   // escapeHtml（window.__mdEscape 委托）随簇退役；A3 壳层基线同步 16→15
   'ios-desktop/js/share-sheet.js',
   'ios-desktop/js/permissions.js',
@@ -54,7 +54,7 @@ const SHELL_FILES = [
   'ios-desktop/js/apps/settings-wellbeing.js',
 ];
 
-describe('v240 壳层收编 A：委托调用面（v11.59 起 13 文件全量消费单源）', () => {
+describe('v240 壳层收编 A：委托调用面（v11.60 起 13 文件全量消费单源）', () => {
   it('A1 逐文件消费 window.__mdEscape（零缺勤）', () => {
     for (const p of SHELL_FILES) {
       expect(R(p).includes('window.__mdEscape('), `${p} 已接入单源`).toBe(true);
@@ -63,8 +63,8 @@ describe('v240 壳层收编 A：委托调用面（v11.59 起 13 文件全量消�
 
 
 
-  it('A3 只增不减锚：壳层本地 charmap 退役后委托面不得回退（对比 v11.50 壳层零消费基线；v11.14 #284 批 6 APPS 簇搬迁带离 1 委托点 → 壳层基线 18→17；v11.50 #284 批 7 NOTIF 簇搬迁带离 1 委托点 → 壳层基线 17→16，真身在 settings-pages/apps.js+notif.js 调用点全保留；v11.59 假转发摘除 app-bus 退网 → 16→15，消费面随 deliveryNotification 整体退役非搬迁）', () => {
-    // v11.50 壳层基线 = 0 消费；v11.59 起 15（批 6/批 7 簇迁出 + app-bus 退役）。任何回退即红。
+  it('A3 只增不减锚：壳层本地 charmap 退役后委托面不得回退（对比 v11.50 壳层零消费基线；v11.14 #284 批 6 APPS 簇搬迁带离 1 委托点 → 壳层基线 18→17；v11.50 #284 批 7 NOTIF 簇搬迁带离 1 委托点 → 壳层基线 17→16，真身在 settings-pages/apps.js+notif.js 调用点全保留；v11.60 假转发摘除 app-bus 退网 → 16→15，消费面随 deliveryNotification 整体退役非搬迁）', () => {
+    // v11.50 壳层基线 = 0 消费；v11.60 起 15（批 6/批 7 簇迁出 + app-bus 退役）。任何回退即红。
     let shell = 0;
     for (const p of SHELL_FILES) {
       shell += (R(p).match(/window\.__mdEscape\(/g) || []).length;

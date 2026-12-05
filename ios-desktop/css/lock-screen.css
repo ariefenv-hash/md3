@@ -52,29 +52,49 @@
   padding-bottom: calc(26px + env(safe-area-inset-bottom, 0px));
 }
 
-/* ---------- 顶部：锁图标 + 日期 + 大时钟 ---------- */
+/* ==================== v11.60 A17 Keyguard Blueprint 区段 ====================
+   区段序 = DefaultKeyguardBlueprint.kt L80-98（web 适用子集，注册序见
+   js/aosp/keyguard-blueprint.js KEYGUARD_SECTIONS）；几何 = applyDefaultBlueprint
+   Constraints 落位的 CSS 变量（dimens.xml 逐值，px=dp 网页等价层）。
+   ConstraintLayout 约束求解由本列布局承担（ClockSection 顶部→Smartspace→通知栈→
+   指示带→快捷件→设备入口；工程适配：flex 列 + margin-top:auto 推底，语义等价） */
 
-.lock-top-area {
-  text-align: center;
+.kg-root {
+  /* CSS 变量由 applyDefaultBlueprintConstraints 注入；此处为缺省兑底（未注入前恒定） */
+  --kg-clock-top-margin: 18px;              /* keyguard_clock_top_margin */
+  --kg-status-view-bottom-margin: 20px;     /* keyguard_status_view_bottom_margin */
+  --kg-clock-switch-y-shift: 14px;          /* keyguard_clock_switch_y_shift */
+  --kg-affordance-fixed-width: 48px;        /* keyguard_affordance_fixed_width */
+  --kg-affordance-fixed-height: 48px;       /* keyguard_affordance_fixed_height */
+  --kg-affordance-fixed-radius: 24px;       /* keyguard_affordance_fixed_radius */
+  --kg-affordance-fixed-padding: 12px;      /* keyguard_affordance_fixed_padding */
+  --kg-affordance-horizontal-offset: 16px;  /* keyguard_affordance_horizontal_offset */
+  --kg-affordance-vertical-offset: 32px;    /* keyguard_affordance_vertical_offset */
+  --kg-affordance-min-bg-radius: 30px;      /* keyguard_affordance_min_background_radius */
+  --kg-indication-area-padding: 82px;       /* keyguard_indication_area_padding */
+  --kg-indication-margin-bottom: 32px;      /* keyguard_indication_margin_bottom */
+  --kg-indication-text-min-height: 48px;    /* keyguard_indication_text_min_height */
+  --kg-indication-text-padding: 16px;       /* keyguard_indication_text_padding */
+}
+
+/* ---------- ClockSection：钟体左上锚（A17 钟左上、日期带在下） ---------- */
+
+.kg-clock {
+  margin-top: var(--kg-clock-top-margin);
+  text-align: left;
   pointer-events: none;
 }
 
-.lock-badge {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 21px;
-  opacity: 0.92;
-  filter: drop-shadow(0 1px 6px rgba(0, 0, 0, 0.35));
-}
+/* ---------- SmartspaceSection：日期带（bc_smartspace_view 语义，随钟左下） ---------- */
 
-.lock-badge svg {
-  width: 1em;
-  height: 1em;
+.kg-smartspace {
+  margin-top: 4px;
+  text-align: left;
+  pointer-events: none;
 }
 
 .lock-date {
-  margin-top: 16px;
+  margin-top: 0;
   font-size: 19px;
   font-weight: 500;
   letter-spacing: 0.3px;
@@ -83,7 +103,7 @@
 }
 
 .lock-clock {
-  margin-top: 2px;
+  margin-top: 0;
   /* v9.26 #190：Roboto Flex 可变字体（latin 数字+冒号子集 195KB vendor 零外链）——
      AOSP keyguard reactive font 形态（#186 FontVariationUtils 四轴）；HH:MM 全 ASCII
      由 RobotoFlex 覆盖，中文日期仍走下方衬线栈（.lock-date 独立规则不受影响） */
@@ -132,7 +152,7 @@
    Noto Serif SC 与时钟同族；低存在感（小字号 + 降透明度）不抢表盘；
    max-width 78vw 自动换行适配长句；:empty 不占位（数据异常零残留） */
 .lock-quote {
-  margin: 10px auto 0;
+  margin: 10px 0 0;
   max-width: 78vw;
   font-family: 'Noto Serif SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   font-size: clamp(13px, 3.4vw, 16px);
@@ -282,20 +302,61 @@
   padding: 18px 0;
 }
 
-/* ---------- 底部：快捷按钮 + 解锁提示 ---------- */
+/* ---------- DefaultIndicationAreaSection：指示带（底中；keyguard_indication_* 几何） ----------
+   侧 padding 82dp 让位左右快捷件（keyguard_indication_area_padding 注释：至少
+   affordance_width + horizontal_offset 之和）；margin-bottom 32dp；文本带 min-height 48dp */
 
-.lock-bottom-area {
+.kg-indication-area {
   margin-top: auto;
   display: flex;
   align-items: flex-end;
-  justify-content: space-between;
-  padding: 0 30px;
+  justify-content: center;
+  padding: 0 var(--kg-indication-area-padding) var(--kg-indication-margin-bottom);
+  pointer-events: none;
 }
 
-.lock-quick-btn {
-  width: 52px;
-  height: 52px;
-  border-radius: 50%;
+.lock-unlock-hint {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  min-height: var(--kg-indication-text-min-height);
+  padding: var(--kg-indication-text-padding);
+  font-size: 13px;
+  font-weight: 500;
+  opacity: 0.88;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.4);
+}
+
+.lock-hint-chevron {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: lockChevronBob 1.6s ease-in-out infinite;
+}
+
+/* ---------- DefaultShortcutsSection：start_button 左 / end_button 右 ----------
+   几何 = keyguard_affordance_fixed_* 48dp/r24/p12 + offset 16dp/32dp（dimens.xml 逐值）；
+   底色玻璃面 = md3 车道等价实现（AOSP 快捷件底面随 affordance 状态机着色，无固定
+   源色值可搬——按 min_background_radius 30dp 上限取 fixed_radius 24dp 圆角方） */
+
+.kg-shortcuts {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--kg-affordance-fixed-height);
+  pointer-events: none;
+}
+
+.kg-shortcut-btn {
+  position: absolute;
+  bottom: var(--kg-affordance-vertical-offset);
+  width: var(--kg-affordance-fixed-width);
+  height: var(--kg-affordance-fixed-height);
+  padding: var(--kg-affordance-fixed-padding);
+  border-radius: var(--kg-affordance-fixed-radius);
   border: none;
   background: rgba(255, 255, 255, 0.16);
   backdrop-filter: blur(20px);
@@ -306,35 +367,65 @@
   justify-content: center;
   font-size: 20px;
   cursor: pointer;
+  pointer-events: auto;
   transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease;
 }
 
-.lock-quick-btn:active {
+.kg-shortcut-btn[data-kg-view="start_button"] {
+  left: var(--kg-affordance-horizontal-offset);
+}
+
+.kg-shortcut-btn[data-kg-view="end_button"] {
+  right: var(--kg-affordance-horizontal-offset);
+}
+
+/* v8 交互类兼容面（torch active/camera hover 等历史选择器仍命中） */
+.lock-quick-btn {
+  color: #fff;
+}
+
+.kg-shortcut-btn:active {
   transform: scale(0.92);
 }
 
-.lock-quick-btn.active {
+.kg-shortcut-btn.active {
   background: rgba(255, 255, 255, 0.94);
   color: #101413;
 }
 
-.lock-unlock-hint {
+/* ---------- DefaultDeviceEntrySection：设备入口锁图标（底中） ----------
+   device_entry_icon_view 语义 = 解锁可供性；lock_icon_margin_bottom 来自 clocks
+   插件 dimen 未 vendor（md3e-aosp-sources A17 池无 clocks 插件）→ 工程值 26px
+   （对齐指示带 chevron 呼吸带内，勿按源码常量口径核对） */
+
+.kg-device-entry {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 26px;
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  font-size: 13px;
-  font-weight: 500;
-  opacity: 0.88;
-  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.4);
+  justify-content: center;
   pointer-events: none;
 }
 
-.lock-hint-chevron {
+.kg-lock-icon {
   display: flex;
   align-items: center;
   justify-content: center;
-  animation: lockChevronBob 1.6s ease-in-out infinite;
+  width: var(--kg-affordance-fixed-height);
+  height: var(--kg-affordance-fixed-height);
+  padding: calc(var(--kg-affordance-fixed-padding) + 4px);
+  border-radius: var(--kg-affordance-min-bg-radius);
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #fff;
+  font-size: 22px;
+}
+
+.kg-lock-icon svg {
+  width: 1em;
+  height: 1em;
 }
 
 /* ---------- 动画 ---------- */
@@ -400,13 +491,11 @@
   .lock-noti-card {
     padding: 8px 12px;
   }
-  .lock-quick-btn {
+  .kg-shortcut-btn {
     width: 44px;
     height: 44px;
     font-size: 17px;
-  }
-  .lock-bottom-area {
-    padding: 0 22px;
+    bottom: 22px;
   }
 }
 
@@ -421,8 +510,8 @@
   .lock-notifications {
     padding: 0 10px;
   }
-  .lock-bottom-area {
-    padding: 0 16px;
+  .kg-indication-area {
+    padding: 0 var(--kg-indication-area-padding) 18px;
   }
 }
 

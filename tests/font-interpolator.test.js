@@ -231,10 +231,10 @@ describe('v9.36 · C. 两级缓存真跑（帧量化 / LRU 淘汰 / VarFontKey �
 describe('v9.36 · D. 消费端接线锚（lock-screen.js fold 跟手插值）', () => {
   const lock = () => src('ios-desktop/js/lock-screen.js');
 
-  test('D1 import 行 + fold 轴动态构造锚（v11.59 #330：基线按五轴 store 动态构造，终点 wght 100=Roboto Flex 轴域下界裁决保留）', () => {
+  test('D1 import 行 + fold 轴动态构造锚（v11.60 #330：基线按五轴 store 动态构造，终点 wght 100=Roboto Flex 轴域下界裁决保留）', () => {
     const t = lock();
     expect(t).toContain("import { FontInterpolator, makeFontRecord, axesToCssString } from './aosp/font-interpolator.js'");
-    // v11.59 #330：FOLD_START/FOLD_END_AXES 硬编码退役 → buildFoldAxesRecords() 按 store 动态构造
+    // v11.60 #330：FOLD_START/FOLD_END_AXES 硬编码退役 → buildFoldAxesRecords() 按 store 动态构造
     expect(t).toContain('function buildFoldAxesRecords() {');
     expect(t).toContain('const ax = loadClockAxes();');
     expect(t).toContain("{ tag: 'wght', styleValue: ax.wght },");
@@ -252,7 +252,7 @@ describe('v9.36 · D. 消费端接线锚（lock-screen.js fold 跟手插值）',
     const t = lock();
     expect(t).toContain('function applyClockFold(foldFraction) {');
     expect(t).toContain('显式写回非清空');
-    expect(t).toContain('const rec = clockFontInterpolator.lerp(FOLD_AXES.start, FOLD_AXES.end, p)'); // v11.59 动态基线
+    expect(t).toContain('const rec = clockFontInterpolator.lerp(FOLD_AXES.start, FOLD_AXES.end, p)'); // v11.60 动态基线
     expect(t).toContain('el.style.fontVariationSettings = css');
   });
 
@@ -289,11 +289,11 @@ describe('v9.36 · D. 消费端接线锚（lock-screen.js fold 跟手插值）',
 describe('v9.36 · E. 版本真源', () => {
   test('E1 package.json 9.36.0', () => {
     const pkg = JSON.parse(src('package.json'));
-    expect(pkg.version).toBe('11.59.0');
+    expect(pkg.version).toBe('11.60.0');
   });
 
   test('E2 README 当前版本块 v9.36（sync-readme-version.mjs 单一真源）', () => {
     const t = src('README.md');
-    expect(t).toContain('**当前版本 v11.59**');
+    expect(t).toContain('**当前版本 v11.60**');
   });
 });

@@ -1069,8 +1069,8 @@
     "dKey": {
       "bound": false,
       "lockScreenKeydownSites": 0,
-      "unlockGestureAnchor": "js/lock-screen.js:713",
-      "verdict": "成立：全树 0 处 'd'/'D' 键面消费 + lock-screen.js 0 处 keydown 注册 + 解锁唯一沿 = pointerdown 手势/按钮（js/lock-screen.js:713）→ 解锁手势-only，D 键不解锁为设计意图（#305 实测根因闭环）"
+      "unlockGestureAnchor": "js/lock-screen.js:746",
+      "verdict": "成立：全树 0 处 'd'/'D' 键面消费 + lock-screen.js 0 处 keydown 注册 + 解锁唯一沿 = pointerdown 手势/按钮（js/lock-screen.js:746）→ 解锁手势-only，D 键不解锁为设计意图（#305 实测根因闭环）"
     },
     "aKey": {
       "bound": false,
@@ -1080,7 +1080,7 @@
     "spaceSites": 8
   },
   "boundary": {
-    "scannedFiles": 283,
+    "scannedFiles": 284,
     "appLayerFiles": 71,
     "iframeDirs": 41,
     "nativeApps": 71

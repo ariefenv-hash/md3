@@ -368,7 +368,7 @@ describe('v241-dialog E：边界', () => {
   });
 });
 
-// ---------- F. v11.59 返回门闸桥（PB 协议：返回键/边缘手势先关弹层） ----------
+// ---------- F. v11.60 返回门闸桥（PB 协议：返回键/边缘手势先关弹层） ----------
 describe('v1157-dialog F：返回门闸桥（PB_STATE 上报 + PB_TRIGGER_BACK/PB_GESTURE 消费）', () => {
   it('F1 popBack 导出面在册：与 Escape 同动作单一真源（出栈+焦点还原+onClose）', () => {
     expect(typeof dlg.popBack).toBe('function');
@@ -398,12 +398,12 @@ describe('v1157-dialog F：返回门闸桥（PB_STATE 上报 + PB_TRIGGER_BACK/P
     expect(DLG_SRC).toContain("if (d.type === 'PB_TRIGGER_BACK') { if (!popBack()) forwardToNav(); return; }");
     expect(DLG_SRC).toContain("if (d.type === 'PB_GESTURE' && d.phase === 'end' && d.commit) { if (!popBack()) forwardToNav(); }");
     expect(DLG_SRC).toContain('function forwardToNav()');
-    // Escape 分支收敛到 popBack 单一真源（v11.59 起与返回键/手势同动作）
-    expect(DLG_SRC).toContain('popBack(); // v11.59：与返回键/手势同动作（出栈+焦点还原+onClose），单一真源');
+    // Escape 分支收敛到 popBack 单一真源（v11.60 起与返回键/手势同动作）
+    expect(DLG_SRC).toContain('popBack(); // v11.60：与返回键/手势同动作（出栈+焦点还原+onClose），单一真源');
   });
 
   it('F4 接线应用零改动即得返回先关弹层：簿记 open/close 双端上报锚', () => {
-    expect(DLG_SRC).toContain('reportPBState(); // v11.59 返回门闸桥：簿记变化即同步宿主 canBack');
-    expect(DLG_SRC).toMatch(/function close\(layer\) \{[\s\S]{0,300}reportPBState\(\); \/\/ v11\.59 返回门闸桥/);
+    expect(DLG_SRC).toContain('reportPBState(); // v11.60 返回门闸桥：簿记变化即同步宿主 canBack');
+    expect(DLG_SRC).toMatch(/function close\(layer\) \{[\s\S]{0,300}reportPBState\(\); \/\/ v11\.60 返回门闸桥/);
   });
 });
