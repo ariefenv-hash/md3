@@ -1,6 +1,6 @@
 // ==================== app.mjs — Google Clock 9.3「Gastown」DOM 接线（按源码从零重写） ====================
 //
-// v11.58 #330 返工：v11.58 自创交互面全部废弃。本模块只做接线，全部语义来自
+// v11.59 #330 返工：v11.59 自创交互面全部废弃。本模块只做接线，全部语义来自
 // clock93-core.mjs（AOSP 模型逐字）+ gastown93 布局证据：
 //   · 闹钟页 = 城市列表壳：主时钟帧（AutoSizing 56sp + 日期 + 下次闹钟行）+ 城市卡
 //     （fragment_world_clock / gastown_world_clock_item；城市按 City.java 比较器实时排序）
@@ -16,7 +16,7 @@ import { mountGastownNav } from './avd/gastown-nav.mjs';
 // 9.3 动效层：时长/缓动/几何逐值对照 gastown93 arsc 与 RippleShader.java（见文件头注释）
 import * as M93 from './g93-motion.mjs';
 import { initM3Switch, createM3Slider } from '../../js/m3-controls.js'; // 安卓17 Expressive Switch / M3 竖柄滑杆引擎（单一真源）
-// v11.58 响铃执行层：铃声资源真源（AOSP 元素系列 OGG 6 枚 + timer_expire.ogg，sha256 在测）
+// v11.59 响铃执行层：铃声资源真源（AOSP 元素系列 OGG 6 枚 + timer_expire.ogg，sha256 在测）
 import { ALARM_RINGTONES, ALARM_ASSET_POOL, alarmRingtoneUrl, readAudioResourceMode } from '../../js/aosp/alarm-ringtone.js';
 
 const $ = (id) => document.getElementById(id);
@@ -67,7 +67,7 @@ function loadState() {
   return null;
 }
 
-/** v11.58 旧结构（days 数组 / 固定 offset 城市）一次性迁移到位掩码 + IANA tzId */
+/** v11.59 旧结构（days 数组 / 固定 offset 城市）一次性迁移到位掩码 + IANA tzId */
 function migrateLegacy(o) {
   const daysBit = (arr) => ((arr || []).reduce((m, d) => m | ({ 1: 0x01, 2: 0x02, 3: 0x04, 4: 0x08, 5: 0x10, 6: 0x20, 0: 0x40 }[d] || 0), 0));
   return {
@@ -103,11 +103,11 @@ const state = Object.assign(loadState() || {
 if (!Array.isArray(state.alarms)) state.alarms = [];
 if (!Array.isArray(state.cities)) state.cities = [];
 if (!Array.isArray(state.timers)) state.timers = [];
-// v11.58 就寝面归一（makeBed 缺省合并：days/reminderMin/soundId/soundMin/onboarded 逐键补缺）
+// v11.59 就寝面归一（makeBed 缺省合并：days/reminderMin/soundId/soundMin/onboarded 逐键补缺）
 state.bed = C.makeBed(state.bed || {});
-// v11.58 旧存档闹钟逐个 makeAlarm 补 per-alarm 键（ringtone/vibrate 缺省），不改原值
+// v11.59 旧存档闹钟逐个 makeAlarm 补 per-alarm 键（ringtone/vibrate 缺省），不改原值
 state.alarms = state.alarms.map((a) => C.makeAlarm({ ...a }));
-// v11.58 设置面（SettingsActivity 语义；缺省/钳制真源 core.makeSettings，落 clock93-v1.settings）
+// v11.59 设置面（SettingsActivity 语义；缺省/钳制真源 core.makeSettings，落 clock93-v1.settings）
 state.settings = C.makeSettings(state.settings);
 
 let sw = { state: 4, elapsedMs: 0, lastStartMs: 0, laps: [], view: -1 }; // AOSP Stopwatch.State RESET=4/RUNNING=1/PAUSED=2
@@ -118,7 +118,7 @@ function save() {
   try {
     localStorage.setItem(KEY, JSON.stringify({
       alarms: state.alarms, cities: state.cities, bed: state.bed, tab: state.tab,
-      settings: state.settings, // v11.58 SettingsActivity 语义键值入存档
+      settings: state.settings, // v11.59 SettingsActivity 语义键值入存档
     }));
   } catch (e) { /* 隐私模式静默降级 */ }
 }
@@ -153,7 +153,7 @@ document.querySelectorAll('.gastown-nav .nav-item').forEach((it) => {
 });
 
 // ---------------------------------------------------------------- 闹钟页（gastown_alarm_time_collapsed 结构）
-// v11.58 拆分：renderAlarms = 结构重建（增删/开关/编辑交互路径）；tickAlarms =
+// v11.59 拆分：renderAlarms = 结构重建（增删/开关/编辑交互路径）；tickAlarms =
 // 每秒文本级增量（upcoming 文本值比对写入）。旧实现在主循环里每秒全量重建
 // innerHTML —— 全新 DOM 导致开关 transition 重放（「开关小球乱飞」根因之二：
 // 每秒一次小球从初始位置动画到选中位） + 每秒无谓重排，为性能杀手。
@@ -207,7 +207,7 @@ $('alarmList').addEventListener('click', (e) => {
 });
 
 /**
- * 闹钟编辑表单（v11.58 alarm_detail_dialog_fragment 结构逐区段）：
+ * 闹钟编辑表单（v11.59 alarm_detail_dialog_fragment 结构逐区段）：
  *   ① 大钟头 TextTime + clock_edit_button「修改」（time input 收起为编辑态）；
  *   ② 名称行（alarm_label_setting_title「闹钟名称」hint）；
  *   ③ 重复周选择器（gastown_weekdays_selector 序 = weekStart）；
@@ -225,8 +225,7 @@ function alarmSheetBody(draft) {
   return `
     <div class="g93-sheet-bigclock">
       <span class="g93-sheet-bigclock-time g93-time" id="sheetBigClock">${C.formatAlarmTime(draft.h, draft.m)}</span>
-      <button type="button" class="g93-sheet-bigclock-edit" id="sheetTimeEdit" aria-label="${esc(C.ALARM_STRINGS.edit)}">${esc(C.ALARM_STRINGS.edit)}</button>
-      <input type="time" id="sheetTime" value="${C.formatAlarmTime(draft.h, draft.m)}" style="display:none" aria-label="时间">
+      <button type="button" class="g93-sheet-bigclock-edit" id="sheetTimeEdit" aria-label="${esc(C.ALARM_STRINGS.setHour)}">${esc(C.ALARM_STRINGS.edit)}</button>
     </div>
     <div class="g93-sheet-row"><span>${esc(C.ALARM_STRINGS.labelTitle)}</span><input type="text" id="sheetLabel" value="${esc(draft.label)}" maxlength="32" placeholder="${esc(C.ALARM_STRINGS.labelTitle)}"></div>
     <div class="g93-sheet-blocktitle">重复</div>
@@ -359,26 +358,157 @@ function renderAlarmSheetBody(draft) {
   bindAlarmSheet(draft, () => renderAlarmSheetBody(draft));
 }
 
+/**
+ * v11.59 时间选择器（gastown temporalpicker 双样式；用户指令：仿真表盘可转动 + 键盘直输）：
+ *  · 表盘样式 = material timepicker ClockFaceView/ClockHandView 语义——12 刻度盘 + 时/分针，
+ *    指针拖转即时换算（小时拖定自动进到分钟；上午/下午 ChipTextInputComboView 12h 换算）；
+ *  · 键盘样式 = gastown TimeElementTextInputLayout（hour/minute 数字输入，inputmode numeric）；
+ *  · 右上角切换钮在两种样式间切换；确定回写 draft（取消不回写）。
+ */
+function openTimePickerSheet(draft, rerender) {
+  const pick = { h: draft.h, m: draft.m, mode: 'dial', unit: 'hour', ampm: draft.h < 12 ? 'am' : 'pm' };
+  const pad = (n) => C.pad2(n);
+  const ICON_KB = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20 5H4c-1.1 0-1.99.9-1.99 2L2 17c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm-9 3h2v2h-2V8zm0 3h2v2h-2v-2zM8 8h2v2H8V8zm0 3h2v2H8v-2zm-3 0h2v2H5v-2zm0-3h2v2H5V8zm3 6h8v2H8v-2zm6-3h2v2h-2v-2zm0-3h2v2h-2V8zm3 3h2v2h-2v-2zm0-3h2v2h-2V8z"/></svg>';
+  const ICON_DIAL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>';
+  const dialSVG = () => {
+    const cx = 130, cy = 130, r = 118;
+    let nums = '';
+    for (let i = 1; i <= 12; i++) {
+      const a = (i * 30) * Math.PI / 180;
+      const x = cx + Math.sin(a) * 96, y = cy - Math.cos(a) * 96;
+      const active = (pick.unit === 'hour' && ((pick.h % 12) || 12) === i)
+        || (pick.unit === 'minute' && pick.m === ((i % 12) * 5));
+      nums += `<text x="${x.toFixed(1)}" y="${(y + 5).toFixed(1)}" text-anchor="middle" class="g93-tp-num${active ? ' on' : ''}">${i}</text>`;
+    }
+    const ha = ((pick.h % 12) + pick.m / 60) * 30;
+    const ma = pick.m * 6;
+    return `<svg class="g93-tp-dial" id="tpDial" viewBox="0 0 260 260" role="img" aria-label="${esc(C.ALARM_STRINGS.pickerTitle)}">
+      <circle cx="${cx}" cy="${cy}" r="${r}" class="g93-tp-face"/>
+      ${nums}
+      <line x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy - 58}" class="g93-tp-hand-h" transform="rotate(${ha.toFixed(1)} ${cx} ${cy})"/>
+      <line x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy - 92}" class="g93-tp-hand-m" transform="rotate(${ma.toFixed(1)} ${cx} ${cy})"/>
+      <circle cx="${cx}" cy="${cy}" r="5" class="g93-tp-pin"/>
+    </svg>`;
+  };
+  const body = `
+    <div class="g93-tp" id="g93Tp">
+      <div class="g93-tp-head">
+        <div class="g93-tp-time g93-time" id="tpTime">${C.formatAlarmTime(pick.h, pick.m)}</div>
+        <div class="g93-tp-ampm" id="tpAmpm" role="group" aria-label="${esc(C.ALARM_STRINGS.am)}/${esc(C.ALARM_STRINGS.pm)}">
+          <button type="button" data-ampm="am"${pick.ampm === 'am' ? ' class="on"' : ''}>${esc(C.ALARM_STRINGS.am)}</button>
+          <button type="button" data-ampm="pm"${pick.ampm === 'pm' ? ' class="on"' : ''}>${esc(C.ALARM_STRINGS.pm)}</button>
+        </div>
+        <button type="button" class="g93-tp-mode" id="tpModeBtn" aria-label="切换输入方式">${ICON_KB}</button>
+      </div>
+      <div class="g93-tp-dial-wrap" id="tpDialWrap">${dialSVG()}
+        <div class="g93-tp-units" id="tpUnits" role="group" aria-label="${esc(C.ALARM_STRINGS.hourStatic)}/${esc(C.ALARM_STRINGS.minuteStatic)}">
+          <button type="button" data-unit="hour"${pick.unit === 'hour' ? ' class="on"' : ''}>${esc(C.ALARM_STRINGS.hourStatic)}</button>
+          <button type="button" data-unit="minute"${pick.unit === 'minute' ? ' class="on"' : ''}>${esc(C.ALARM_STRINGS.minuteStatic)}</button>
+        </div>
+      </div>
+      <div class="g93-tp-inputs" id="tpInputs" hidden>
+        <label class="g93-tp-field"><span>${esc(C.ALARM_STRINGS.hourStatic)}</span>
+          <input id="tpHour" inputmode="numeric" maxlength="2" value="${pad(pick.h)}" aria-label="${esc(C.ALARM_STRINGS.setHour)}"></label>
+        <span class="g93-tp-colon">:</span>
+        <label class="g93-tp-field"><span>${esc(C.ALARM_STRINGS.minuteStatic)}</span>
+          <input id="tpMinute" inputmode="numeric" maxlength="2" value="${pad(pick.m)}" aria-label="${esc(C.ALARM_STRINGS.setMinute)}"></label>
+      </div>
+    </div>`;
+  openSheet(C.ALARM_STRINGS.pickerTitle, body, () => { draft.h = pick.h; draft.m = pick.m; rerender(); });
+
+  const sync = () => {
+    const timeEl = $('tpTime');
+    if (timeEl) timeEl.textContent = C.formatAlarmTime(pick.h, pick.m);
+    // 表盘就地更新（不替换节点——替换会丢指针监听与 setPointerCapture，拖转中断）
+    const svg = $('tpDial');
+    if (svg) {
+      const h12 = (pick.h % 12) || 12;
+      svg.querySelectorAll('.g93-tp-num').forEach((t) => {
+        const n = Number(t.textContent);
+        const active = (pick.unit === 'hour' && h12 === n)
+          || (pick.unit === 'minute' && pick.m === ((n % 12) * 5));
+        t.classList.toggle('on', active);
+      });
+      const ha = ((pick.h % 12) + pick.m / 60) * 30;
+      const ma = pick.m * 6;
+      svg.querySelector('.g93-tp-hand-h')?.setAttribute('transform', `rotate(${ha.toFixed(1)} 130 130)`);
+      svg.querySelector('.g93-tp-hand-m')?.setAttribute('transform', `rotate(${ma.toFixed(1)} 130 130)`);
+    }
+    const modeBtn = $('tpModeBtn');
+    if (modeBtn) modeBtn.innerHTML = pick.mode === 'dial' ? ICON_KB : ICON_DIAL;
+    $('sheetBody').querySelectorAll('[data-unit]').forEach((b) => b.classList.toggle('on', b.dataset.unit === pick.unit));
+    $('sheetBody').querySelectorAll('[data-ampm]').forEach((b) => b.classList.toggle('on', b.dataset.ampm === pick.ampm));
+    const inputs = $('tpInputs');
+    if (inputs) inputs.hidden = pick.mode !== 'keyboard';
+    const dw = $('tpDialWrap');
+    if (dw) dw.hidden = pick.mode !== 'dial';
+    const hIn = $('tpHour'), mIn = $('tpMinute');
+    if (hIn) hIn.value = pad(pick.h);
+    if (mIn) mIn.value = pad(pick.m);
+  };
+  const setFromPointer = (e) => {
+    const svg = $('tpDial');
+    if (!svg) return;
+    const r = svg.getBoundingClientRect();
+    const dx = e.clientX - (r.left + r.width / 2);
+    const dy = e.clientY - (r.top + r.height / 2);
+    let a = Math.atan2(dx, -dy) * 180 / Math.PI;
+    if (a < 0) a += 360;
+    if (pick.unit === 'hour') {
+      const h12 = Math.round(a / 30) % 12 || 12;
+      pick.h = (pick.ampm === 'pm' ? 12 : 0) + (h12 % 12);
+    } else {
+      pick.m = Math.round(a / 6) % 60;
+    }
+    sync();
+  };
+  const bindDial = () => {
+    const svg = $('tpDial');
+    if (!svg) return;
+    let dragging = false;
+    svg.addEventListener('pointerdown', (e) => { dragging = true; svg.setPointerCapture(e.pointerId); setFromPointer(e); });
+    svg.addEventListener('pointermove', (e) => { if (dragging) setFromPointer(e); });
+    svg.addEventListener('pointerup', () => {
+      dragging = false;
+      if (pick.unit === 'hour') { pick.unit = 'minute'; sync(); } // 小时拖定 → 自动进到分钟
+    });
+  };
+  bindDial();
+  $('sheetBody').querySelectorAll('[data-unit]').forEach((b) => b.addEventListener('click', () => { pick.unit = b.dataset.unit; sync(); bindDial(); }));
+  $('sheetBody').querySelectorAll('[data-ampm]').forEach((b) => b.addEventListener('click', () => {
+    pick.ampm = b.dataset.ampm;
+    pick.h = (pick.ampm === 'pm' ? 12 : 0) + (pick.h % 12);
+    sync(); bindDial();
+  }));
+  $('tpModeBtn')?.addEventListener('click', () => {
+    pick.mode = pick.mode === 'dial' ? 'keyboard' : 'dial';
+    sync(); bindDial();
+    if (pick.mode === 'keyboard') $('tpHour')?.focus();
+  });
+  const bindInputs = () => {
+    const hIn = $('tpHour'), mIn = $('tpMinute');
+    if (hIn) hIn.addEventListener('input', () => {
+      const v = Number(hIn.value);
+      if (Number.isFinite(v)) { pick.h = Math.max(0, Math.min(23, v)); }
+      const t = $('tpTime'); if (t) t.textContent = C.formatAlarmTime(pick.h, pick.m);
+    });
+    if (mIn) mIn.addEventListener('input', () => {
+      const v = Number(mIn.value);
+      if (Number.isFinite(v)) { pick.m = Math.max(0, Math.min(59, v)); }
+      const t = $('tpTime'); if (t) t.textContent = C.formatAlarmTime(pick.h, pick.m);
+    });
+    if (hIn) hIn.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); mIn?.focus(); mIn?.select(); } });
+  };
+  bindInputs();
+  sync();
+}
+
 function bindAlarmSheet(draft, rerender) {
-  const timeEl = $('sheetTime');
   const bigClock = $('sheetBigClock');
   const syncClock = () => { if (bigClock) bigClock.textContent = C.formatAlarmTime(draft.h, draft.m); };
-  if (timeEl) {
-    timeEl.addEventListener('input', () => {
-      const [h, m] = (timeEl.value || '07:00').split(':').map(Number);
-      if (Number.isFinite(h)) draft.h = h;
-      if (Number.isFinite(m)) draft.m = m;
-      syncClock();
-    });
-  }
+  // v11.59：修改 → gastown temporalpicker 双样式（表盘拖转 / 键盘输入）
   const editBtn = $('sheetTimeEdit');
-  if (editBtn && timeEl) {
-    editBtn.addEventListener('click', () => {
-      timeEl.style.display = '';
-      editBtn.hidden = true;
-      timeEl.focus();
-    });
-  }
+  if (editBtn) editBtn.addEventListener('click', () => openTimePickerSheet(draft, () => { syncClock(); rerender(); }));
   const lbl = $('sheetLabel');
   if (lbl) lbl.addEventListener('input', () => { draft.label = lbl.value.trim(); });
   $('sheetBody').querySelectorAll('.g93-day').forEach((b) => {
@@ -404,7 +534,7 @@ function bindAlarmSheet(draft, rerender) {
 }
 
 // ---------------------------------------------------------------- 世界时钟页（主时钟帧 + 城市卡）
-// v11.58：显示序 = 存储序（9.3 popup_window_move_up/down_city 手动排序语义：
+// v11.59：显示序 = 存储序（9.3 popup_window_move_up/down_city 手动排序语义：
 //         上移/下移直接改存储序；City.java 比较器降级为「添加时插入位」真源）。
 // renderWorld = 结构重建（城市增删/排序交互路径）；tickWorld =
 // 每秒文本级增量（时间/时差值比对写入），主循环不再每秒全量重建 innerHTML。
@@ -450,7 +580,7 @@ function tickWorld(now) {
   });
 }
 $('cityList').addEventListener('click', (e) => {
-  // v11.58 城市 popup（popup_window_move_up/down/remove_city 语义；⋮ 展开层内菜单）
+  // v11.59 城市 popup（popup_window_move_up/down/remove_city 语义；⋮ 展开层内菜单）
   const moreId = e.target.closest('[data-city-more]')?.dataset.cityMore;
   if (moreId) {
     const card = e.target.closest('[data-city]');
@@ -530,7 +660,7 @@ function openCitySheet() {
 }
 
 // 主时钟帧（gastown_main_clock_frame：AutoSizing 56sp + 日期 + 下次闹钟行）
-// v11.58：display_clock_seconds 开关（缺省 false，SettingsDAO.java L153）→ 主钟含秒数
+// v11.59：display_clock_seconds 开关（缺省 false，SettingsDAO.java L153）→ 主钟含秒数
 function tickMainClock() {
   const now = NOW();
   const d = new Date(now);
@@ -557,7 +687,7 @@ function renderTimerSetup() {
   $('timerPresets').innerHTML = C.PRESET_MINUTES.map((m) =>
     `<button type="button" class="g93-preset" data-min="${m}" aria-label="${m} 分钟">
       <span class="p g93-preset-num">${m}</span><span class="u">分钟</span></button>`).join('');
-  // v11.58 计时器名称行（timer_label_view：timer_label_setting_title「计时器名称」；
+  // v11.59 计时器名称行（timer_label_view：timer_label_setting_title「计时器名称」；
   // 模型 label 字段 v11.50 起在场，UI 入口本版落地）
   $('timerNameRow').hidden = false;
   $('timerName').placeholder = C.TIMER_STRINGS.labelTitle;
@@ -581,7 +711,7 @@ function renderTimerCards() {
     const expired = t.state === C.TIMER_STATE.EXPIRED || t.state === C.TIMER_STATE.MISSED;
     const p = M93.ringGeometry(expired ? 0 : rem, t.totalLength, RING_C, C.GASTOWN93_SPEC.timerGap);
     const axisCls = items.length > 1 ? ' is-multi' : paused ? ' is-paused' : '';
-    // v11.58 到期停止（timer_stop zh 逐字「停止」；Timer.java 到期停铃 = 回 RESET 语义）
+    // v11.59 到期停止（timer_stop zh 逐字「停止」；Timer.java 到期停铃 = 回 RESET 语义）
     const btn = expired
       ? `<button type="button" class="g93-timer-btn" data-timer-stop="${esc(t.id)}" aria-label="${esc(C.TIMER_STRINGS.stop)}">${esc(C.TIMER_STRINGS.stop)}</button>`
       : `<button type="button" class="g93-timer-btn" data-timer-toggle="${esc(t.id)}" aria-label="${paused ? '继续' : '暂停'}">${paused ? '继续' : '暂停'}</button>`;
@@ -611,7 +741,7 @@ function renderTimerCards() {
 function startDraftTimer() {
   const s = C.digitsToSeconds(timerDraft.digits) * 1000;
   if (s < C.TIMER_MIN_LENGTH) return;
-  // v11.58 勘误：setup 启动 = TimerModel start（RESET → RUNNING 记 lastStartTime）——
+  // v11.59 勘误：setup 启动 = TimerModel start（RESET → RUNNING 记 lastStartTime）——
   // v11.50 起仅 push RESET 态，倒计时根本不走（主循环 some(RUNNING||PAUSED) 不命中）
   state.timers.push(C.timerStart(C.makeTimer({ id: `t${NOW()}`, length: s, label: ($('timerName').value || '').trim().slice(0, 32) }), NOW()));
   $('timerName').value = ''; // 9.3 名称不驻留（下一计时器默认无名）
@@ -645,7 +775,7 @@ $('timerCards').addEventListener('click', (e) => {
   if (e.target.closest('[data-timer-del]')) {
     state.timers = state.timers.filter((x) => x.id !== id);
   } else if (e.target.closest('[data-timer-stop]')) {
-    // v11.58 到期停止：timer_stop「停止」→ Timer.java reset 语义（回原长 RESET 态）
+    // v11.59 到期停止：timer_stop「停止」→ Timer.java reset 语义（回原长 RESET 态）
     t = C.timerReset(t);
     state.timers = state.timers.map((x) => (x.id === id ? t : x));
   } else if (e.target.closest('[data-timer-plus]')) {
@@ -722,7 +852,7 @@ $('lapNext').addEventListener('click', () => {
   renderStopwatch();
 });
 
-// ---------------------------------------------------------------- 就寝页（v11.58 全功能落地）
+// ---------------------------------------------------------------- 就寝页（v11.59 全功能落地）
 // 真值 = bedtime_card 群 + bedtime_dialog_fragment_template + onboarding（gastown93 布局/zh 逐字）：
 //   ① 引导态 bedtime_onboarding_intro（title/description/开始使用）→ 翻面 onboarded；
 //   ② 时间表卡 bedtime_schedule_card_view（就寝/起床分栏 + 开关 + 睡眠时长 + 摘要行 wakeup_alarm_time_and_sleep_duration）；
@@ -984,10 +1114,10 @@ function startSleepSound(id, minutes) {
 }
 
 // ---------------------------------------------------------------- 通用弹层
-// v11.58：opts.hideActions —— ListPreference 语义弹窗（点击即应用即关）隐藏底部 取消/确定；
-// v11.58：opts.actions —— 自定义底部按钮组（alarm_detail_dialog_fragment 底部 删除/保存 行语义：
+// v11.59：opts.hideActions —— ListPreference 语义弹窗（点击即应用即关）隐藏底部 取消/确定；
+// v11.59：opts.actions —— 自定义底部按钮组（alarm_detail_dialog_fragment 底部 删除/保存 行语义：
 //         [{ id, label, cls, onClick }]，保存默认接 sheetOk 链）；弹层关闭时同停铃声预览。
-// v11.58 动效挂接：bottom sheet 150ms translateY 20%→0（motion-spec §六 slide_in/out 逐值，
+// v11.59 动效挂接：bottom sheet 150ms translateY 20%→0（motion-spec §六 slide_in/out 逐值，
 //         g93-sheet-up/down + g93-scrim-in/out keyframes 本版前已定义未接线）。
 let sheetOk = null;
 function openSheet(title, body, onOk, opts = {}) {
@@ -1012,15 +1142,15 @@ function openSheet(title, body, onOk, opts = {}) {
   void $('sheetPanel').offsetHeight;
   $('sheetPanel').classList.add('g93-sheet-up');
   $('sheetMask').classList.add('g93-scrim-in');
-  reportBackState(); // v11.58 返回门闸：canBack 状态同步宿主
-  // v11.58：周选择器改由各表单 bind 函数绑定（需同步 draft 状态，openSheet 不再通用绑定）；
+  reportBackState(); // v11.59 返回门闸：canBack 状态同步宿主
+  // v11.59：周选择器改由各表单 bind 函数绑定（需同步 draft 状态，openSheet 不再通用绑定）；
   // M3 开关统一初始化（振动开关等动态生成面）。
   $('sheetBody').querySelectorAll('.md3-switch').forEach(initM3Switch);
 }
 function closeSheet() {
   $('sheetMask').hidden = true; sheetOk = null; $('sheetActions').hidden = false;
   $('sheetCustomActions').innerHTML = '';
-  stopPreview(); stopSleepSound(); // v11.58：助眠音效预听随弹层关停
+  stopPreview(); stopSleepSound(); // v11.59：助眠音效预听随弹层关停
   reportBackState();
 }
 $('sheetCancel').addEventListener('click', closeSheet);
@@ -1035,7 +1165,7 @@ $('g93Fab').addEventListener('click', () => {
 window.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
     if (!$('sheetMask').hidden) { closeSheet(); return; }
-    if (!$('g93Settings').hidden) { closeSettings(); return; } // v11.58 设置页先于菜单收起
+    if (!$('g93Settings').hidden) { closeSettings(); return; } // v11.59 设置页先于菜单收起
     if (!$('g93Menu').hidden) { closeMenu(); return; }
   }
   if (!$('sheetMask').hidden || !$('g93Settings').hidden) return; // 设置页在场：方向键不切 tab
@@ -1043,7 +1173,7 @@ window.addEventListener('keydown', (e) => {
   else if (e.key === 'ArrowLeft') { selectTab(C.nextTab(state.tab, -1)); e.preventDefault(); }
 });
 
-// ---------------------------------------------------------------- 返回通道（v11.58：返回键 + 返回手势接宿主 PB 协议）
+// ---------------------------------------------------------------- 返回通道（v11.59：返回键 + 返回手势接宿主 PB 协议）
 // 用户指令：应用内有二级/更多菜单打开时，返回键/返回手势应先逐层回退而非直接退出应用。
 // 层序语义与 Escape 链同构（单一真源）：弹层 sheet → 设置页 → 菜单 → null（根层交还
 // 宿主关窗语义）。宿主两端消费：导航栏返回键 PB_TRIGGER_BACK（nav-bar.js sysBack
@@ -1082,12 +1212,12 @@ window.addEventListener('message', (e) => {
 
 // ---------------------------------------------------------------- 顶栏溢出菜单（menu_item_* zh 逐字）
 // 9.3 Toolbar overflow 实锚（zh-strings.tsv L381-386：帮助/设置/发送反馈/
-// 开源许可/屏保/隐私权政策）；v11.58 半成品缺失即用户报告的「设置图标飞到
+// 开源许可/屏保/隐私权政策）；v11.59 半成品缺失即用户报告的「设置图标飞到
 // 哪里去了」。菜单项为系统级入口，桌面复刻仅展开/收起（不伪造行为）。
 function closeMenu() {
   $('g93Menu').hidden = true;
   $('g93MenuBtn').setAttribute('aria-expanded', 'false');
-  reportBackState(); // v11.58 返回门闸：canBack 状态同步宿主
+  reportBackState(); // v11.59 返回门闸：canBack 状态同步宿主
 }
 $('g93MenuBtn').addEventListener('click', (e) => {
   e.stopPropagation();
@@ -1100,7 +1230,7 @@ $('g93Menu').addEventListener('click', (e) => {
   const item = e.target.closest('[data-menu-item]');
   if (!item) return;
   closeMenu();
-  // v11.58：menu_item_settings「设置」→ SettingsActivity 语义全屏页（其馀系统级入口仅展开/收起）
+  // v11.59：menu_item_settings「设置」→ SettingsActivity 语义全屏页（其馀系统级入口仅展开/收起）
   if (item.dataset.menuItem === 'settings') openSettings();
 });
 document.addEventListener('click', (e) => {
@@ -1109,7 +1239,7 @@ document.addEventListener('click', (e) => {
   closeMenu();
 });
 
-// ---------------------------------------------------------------- 响铃执行层（v11.58 · AlarmKlaxon/AsyncRingtonePlayer/AlarmStateManager 逐值移植）
+// ---------------------------------------------------------------- 响铃执行层（v11.59 · AlarmKlaxon/AsyncRingtonePlayer/AlarmStateManager 逐值移植）
 // 触发：isAlarmDueAt 当秒判定（core）+ 贪睡再响（AlarmStateManager.setSnoozeState L438-444
 // 语义：实例时刻 += snooze 分钟）；呈现：AlarmActivity 全屏告警（#g93RingLayer，深底 #18181B）；
 // 音频：aosp/alarm-ringtone.js 资产真源（auto=OGG 优先失败回落合成 / asset / synth，#158 统一开关），
@@ -1143,7 +1273,7 @@ function startSynthRing(crescendoSec) {
   if (!AC) return;
   const ctx = new AC();
   const master = ctx.createGain();
-  // v11.58 闹钟音量（AlarmVolumePreference）：独立增益级乘响铃链，不干扰渐强包络调度
+  // v11.59 闹钟音量（AlarmVolumePreference）：独立增益级乘响铃链，不干扰渐强包络调度
   const volGain = ctx.createGain(); volGain.gain.value = ringVolumeGain();
   master.connect(volGain); volGain.connect(ctx.destination);
   scheduleCrescendoGain(master.gain, ctx.currentTime, crescendoSec);
@@ -1190,7 +1320,7 @@ function ringVolumeGain() {
 
 function startRingAudio(alarm, crescendoSec) {
   const mode = readAudioResourceMode(window.localStorage);
-  // v11.58 per-alarm 铃声消费：本闹钟铃声优先，空值回落全局默认
+  // v11.59 per-alarm 铃声消费：本闹钟铃声优先，空值回落全局默认
   //（DefaultRingtonePreference 语义，resolveAlarmRingtone 单一真源）；
   // silent_ringtone_title 静音 = 响铃层在场无声；资源缺位回落池首位。
   const sel = C.resolveAlarmRingtone(alarm, state.settings);
@@ -1205,7 +1335,7 @@ function startRingAudio(alarm, crescendoSec) {
 
 function stopRingAudio() {
   clearInterval(ring.loopTimer); ring.loopTimer = 0;
-  stopAlarmVibrate(); // v11.58 per-alarm 振动链随停
+  stopAlarmVibrate(); // v11.59 per-alarm 振动链随停
   if (ring.audio) { try { ring.audio.pause(); } catch (e) {} ring.audio = null; }
   if (ring.nodes) {
     try { ring.nodes.master.disconnect(); } catch (e) {}
@@ -1215,7 +1345,7 @@ function stopRingAudio() {
 }
 
 /**
- * per-alarm 振动链（v11.58 alarm_vibrate 消费面）：本闹钟 vibrate=true 时随响铃循环脉冲。
+ * per-alarm 振动链（v11.59 alarm_vibrate 消费面）：本闹钟 vibrate=true 时随响铃循环脉冲。
  * AOSP 振动 pattern 未取证（VibratorClient 无 dex 级证据）——400ms 开/600ms 停循环为自创标注。
  * 静音铃声 + 振动 = alarm_card_vibrate「仅振动」实态（有声面无声，振动独立循环）。
  */
@@ -1241,7 +1371,7 @@ function startRinging(alarm, nowMs, snoozeCount) {
     ? `${C.RING_STRINGS.snoozed} ${snoozeCount} 次`
     : (C.describeDays(alarm.days) || '单次闹钟');
   $('g93RingLayer').hidden = false;
-  // v11.58 per-alarm 铃声（resolveAlarmRingtone：本闹钟优先，空值回落全局默认）+ 振动链（alarm_vibrate）
+  // v11.59 per-alarm 铃声（resolveAlarmRingtone：本闹钟优先，空值回落全局默认）+ 振动链（alarm_vibrate）
   startRingAudio(alarm, state.settings.alarmCrescendoSec);
   if (alarm.vibrate) startAlarmVibrate();
   // 自动静默（SettingsDAO.java L343 缺省 10 分钟；AlarmStateManager L622-635 超时 → MISSED 态语义；
@@ -1300,7 +1430,7 @@ function checkAlarmFiring(now) {
 
 /** 计时器到期音（AsyncRingtonePlayer 双播放器语义：TimerStream 独立；渐强缺省关
  *  SettingsDAO.java L284 KEY_TIMER_CRESCENDO "0"；synth 兜底 = 短促三连音）。
- *  v11.58 消费设置面：KEY_TIMER_RINGTONE（缺省 R.raw.timer_expire）/ silent 静音 /
+ *  v11.59 消费设置面：KEY_TIMER_RINGTONE（缺省 R.raw.timer_expire）/ silent 静音 /
  *  KEY_TIMER_CRESCENDO 包络 / KEY_TIMER_VIBRATE 到期脉冲（web=单次 400ms，AOSP pattern 无取证）。 */
 let timerToneGuard = 0;
 function playTimerExpireTone() {
@@ -1359,7 +1489,7 @@ function playTimerExpireTone() {
 $('g93RingSnooze').addEventListener('click', snoozeRinging);
 $('g93RingDismiss').addEventListener('click', () => stopRinging(false));
 
-// ---------------------------------------------------------------- 设置页（v11.58 · SettingsActivity 语义全屏页）
+// ---------------------------------------------------------------- 设置页（v11.59 · SettingsActivity 语义全屏页）
 // 结构 = AOSP res/xml/settings.xml 三区段（时钟/闹钟/定时器）；区段/行文案 = core.SETTINGS_STRINGS
 // （zh-strings.tsv 逐字优先，缺项 AOSP zh-rCN）。层序 35 压主壳、被 sheet(40)/响铃层(60) 压。
 // ListPreference = 选项单（点击即应用即关，hideActions）；RingtonePicker = 取消/确定 + 逐行预听；
@@ -1395,7 +1525,7 @@ function ringtoneDisplayName(id) {
 function openSettings() {
   $('g93Settings').hidden = false;
   renderSettings();
-  reportBackState(); // v11.58 返回门闸：canBack 状态同步宿主
+  reportBackState(); // v11.59 返回门闸：canBack 状态同步宿主
 }
 function closeSettings() {
   $('g93Settings').hidden = true;
@@ -1592,7 +1722,7 @@ function loop() {
       const next = C.timerExpireIfDue(t, now);
       if (next !== t) { state.timers[i] = next; flipped = true; }
     });
-    if (flipped) { renderTimerCards(); playTimerExpireTone(); } // v11.58：到期音（res/raw/timer_expire.ogg 真源）
+    if (flipped) { renderTimerCards(); playTimerExpireTone(); } // v11.59：到期音（res/raw/timer_expire.ogg 真源）
     else {
       $('timerCards').querySelectorAll('.g93-timer-card').forEach((card) => {
         const t = state.timers.find((x) => x.id === card.dataset.timer);
@@ -1611,8 +1741,8 @@ function loop() {
   if (sec !== lastClockSec) {
     lastClockSec = sec;
     tickMainClock();
-    checkAlarmFiring(now); // v11.58 响铃执行层：当秒触发判定（含贪睡再响）
-    // v11.58：每秒文本级增量（值比对写），结构重建仅由交互路径触发 ——
+    checkAlarmFiring(now); // v11.59 响铃执行层：当秒触发判定（含贪睡再响）
+    // v11.59：每秒文本级增量（值比对写），结构重建仅由交互路径触发 ——
     // 旧版每秒 renderWorld/renderAlarms 全量 innerHTML 是「开关小球乱飞」
     // （transition 重放）与滚动帧抖动的共同根因。
     tickWorld(now);
@@ -1650,8 +1780,8 @@ if (typeof window !== 'undefined' && window.__clock93) {
 }
 
 tickMainClock();
-applyFontScale(); // v11.58 字体大小：boot 恢复用户档位（存档 makeSettings 钳制后）
-reportBackState(); // v11.58 返回门闸：boot 初次上报 canBack=false（宿主记账建立）
+applyFontScale(); // v11.59 字体大小：boot 恢复用户档位（存档 makeSettings 钳制后）
+reportBackState(); // v11.59 返回门闸：boot 初次上报 canBack=false（宿主记账建立）
 requestAnimationFrame(loop);
 
 // 观测面（e2e / 调试）
@@ -1664,21 +1794,21 @@ window.__clock93 = {
   swMain: () => $('swMain').click(), swLap: () => $('swLap').click(), swReset: () => $('swReset').click(),
   openAlarmSheet, openCitySheet,
   closeMenu,
-  // v11.58 设置页观测面（e2e/调试）：settings 只读 + 页面开关/渲染钩
+  // v11.59 设置页观测面（e2e/调试）：settings 只读 + 页面开关/渲染钩
   settings: () => ({ ...state.settings }),
   openSettings, closeSettings, renderSettings,
-  // v11.58 返回门闸 + 字体缩放观测面（e2e/调试）
+  // v11.59 返回门闸 + 字体缩放观测面（e2e/调试）
   backState: () => ({ target: backTarget(), canBack: !!backTarget() }),
   consumeBack, applyFontScale,
   motion: M93,   // g93 动效层（DUR/EASE/ringGeometry）
-  // v11.58 响铃执行层观测面（e2e/调试）：状态只读 + forceRing 强制触发（合成闹钟不落存档）
+  // v11.59 响铃执行层观测面（e2e/调试）：状态只读 + forceRing 强制触发（合成闹钟不落存档）
   ringing: () => (ring.alarmId ? { alarmId: ring.alarmId, snoozeCount: ring.snoozeCount } : null),
   snoozed: () => snoozedAlarms.map((x) => ({ ...x })),
   forceRing: (id, h = 0, m = 0) => {
     const a = state.alarms.find((x) => x.id === String(id)) || C.makeAlarm({ id: String(id || 'x'), h, m, days: 0x7f, label: '响铃测试' });
     startRinging(a, NOW(), 0);
   },
-  // v11.58 观测面（e2e/调试）：Bedtime 引导态/助眠音效 + 城市排序 + 计时器名称
+  // v11.59 观测面（e2e/调试）：Bedtime 引导态/助眠音效 + 城市排序 + 计时器名称
   bed: () => ({ ...state.bed }),
   bedOnboard: () => { $('bedIntroStart').click(); },
   openBedEdit: () => $('bedEdit').click(),

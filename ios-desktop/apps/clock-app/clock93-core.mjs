@@ -1,6 +1,6 @@
 // ==================== clock93-core.mjs — Google Clock 9.3「Gastown」逻辑核（按源码从零重写） ====================
 //
-// v11.58 #330 返工：v11.58 的自创逻辑全部废弃，本文件逐条对齐反编译源码：
+// v11.59 #330 返工：v11.59 的自创逻辑全部废弃，本文件逐条对齐反编译源码：
 //   · 逻辑真源 = docs/reference/deskclock/*.java（AOSP DeskClock 模型，Google Clock 同源逻辑层）
 //     —— Timer.java 五态 / StopwatchModel.java 98 圈 / Weekdays.java 位掩码 / SettingsDAO.java snooze
 //     —— City.java 比较器（按当前 UTC 偏移（DST 实时）→ 名称）
@@ -61,7 +61,7 @@ export const PRESET_MINUTES = GASTOWN93_SPEC.presetMinutes;
 
 /** 闹钟延后时长可选值（settings.xml snooze_duration_values 逐值 = 1..30 每分钟；缺省 10
  *  = SettingsDAO.java L352 getString(KEY_ALARM_SNOOZE, "10")；zh-rCN arrays
- *  snooze_duration_entries「1 分钟…30 分钟」逐字。v11.58 的「5..30 步进 5」与源码不符，本版翻面） */
+ *  snooze_duration_entries「1 分钟…30 分钟」逐字。v11.59 的「5..30 步进 5」与源码不符，本版翻面） */
 export const SNOOZE_CHOICES = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30];
 
 // ---------------------------------------------------------------- 星期（Weekdays.java）
@@ -115,7 +115,7 @@ export function formatDurationZh(mins) {
 // ---------------------------------------------------------------- 世界时钟（City.java 语义）
 /**
  * 城市时区偏移（分钟）——真实 IANA 时区 + DST 实时计算（City.java:
- * TimeZone.getOffset(now) 语义；v11.58 写死固定偏移已废弃）。
+ * TimeZone.getOffset(now) 语义；v11.59 写死固定偏移已废弃）。
  * Intl.DateTimeFormat timeZoneName='longOffset' → "GMT+09:00"。
  */
 export function cityOffsetMinutes(tzId, nowMs) {
@@ -192,7 +192,7 @@ export function worldOffsetText(tzId, nowMs, localOffsetMin) {
 // ---------------------------------------------------------------- 闹钟（Alarm.java / Weekdays.java）
 /**
  * 建闹钟（位掩码 days；label；snooze 分钟缺省 10 —— SettingsDAO 缺省）。
- * v11.58 per-alarm 字段（alarm_detail_dialog_fragment 语义）：
+ * v11.59 per-alarm 字段（alarm_detail_dialog_fragment 语义）：
  *   ringtone —— 本闹钟铃声（'' = 跟随全局默认 KEY_DEFAULT_ALARM_RINGTONE_URI 链；
  *               静音位 RINGTONE_SILENT 共用池 id）；消费面 resolveAlarmRingtone。
  *   vibrate  —— 本闹钟振动（AlarmActivity 振动链；AOSP Alarm.vibrate 缺省 false，标注同源缺省）。
@@ -213,7 +213,7 @@ export function makeAlarm({ id, h, m, days = 0, label = '', enabled = true, snoo
 
 /**
  * 本闹钟铃声实态（AlarmActivity/Klaxon 消费链）：per-alarm 优先，空值回落全局默认
- * （DefaultRingtonePreference 语义）；缺位回落池首位与 v11.58 消费面同构。
+ * （DefaultRingtonePreference 语义）；缺位回落池首位与 v11.59 消费面同构。
  */
 export function resolveAlarmRingtone(alarm, settings = {}) {
   if (alarm && typeof alarm.ringtone === 'string' && alarm.ringtone) return alarm.ringtone;
@@ -424,7 +424,7 @@ export function bedtimeDurationMinutes(bedH, bedM, wakeH, wakeM) {
 }
 
 /**
- * v11.58 就寝页全功能（bedtime_dialog_fragment_template + 卡群真值）：
+ * v11.59 就寝页全功能（bedtime_dialog_fragment_template + 卡群真值）：
  *   days       —— 重复日位掩码（bedtime_dialog 含 weekdays_selector；缺省全选 = 每天沿用闹钟表单缺省语义，推断标注）
  *   reminderMin —— 就寝前提醒（bedtime_reminder_entries 逐值 15/30/45min/1h/Off；缺省 Off 标注推断）
  *   soundId    —— 助眠音效（sleep_sound_title_contemplation/deep_space/waves 三声场；'' = 未选）
@@ -487,6 +487,16 @@ export const ALARM_STRINGS = Object.freeze({
   edit: '修改',                // alarm_edit 0x7f14019b
   cardSilent: '静音',          // alarm_card_silent 0x7f140196
   cardVibrate: '仅振动',        // alarm_card_vibrate 0x7f140198
+  // v11.59 时间选择器（gastown temporalpicker：表盘 ClockFaceView/ClockHandView +
+  // 键盘 TimeElementTextInputLayout 双样式）；标签 zh 逐字：
+  setHour: '设置小时',          // description_set_hour_button 0x7f1402a5
+  setMinute: '设置分钟',        // description_set_minute_button 0x7f1402a6
+  hourStatic: '小时',           // label_hours_static 0x7f14033d
+  minuteStatic: '分钟',         // label_minutes_static 0x7f14033e
+  // 自创标注（APK zh 串无对应键）：选择器标题与上午/下午（Material timepicker zh 惯例）
+  pickerTitle: '设置时间',
+  am: '上午',
+  pm: '下午',
 });
 
 /** 计时器补行 zh 文案（timer_label_setting_title / timer_stop 逐字） */
@@ -522,7 +532,7 @@ export function nextTab(current, dir = 1) {
   return TAB_ORDER[(i + (dir > 0 ? 1 : -1) + TAB_ORDER.length) % TAB_ORDER.length];
 }
 
-// ---------------------------------------------------------------- 响铃执行层（v11.58 · docs/reference/deskclock 逐值移植）
+// ---------------------------------------------------------------- 响铃执行层（v11.59 · docs/reference/deskclock 逐值移植）
 /** 响铃自动静默缺省分钟（SettingsDAO.java L343 getString(KEY_AUTO_SILENCE, "10")） */
 export const AUTO_SILENCE_DEFAULT_MIN = 10;
 /** 闹钟渐强缺省秒（SettingsDAO.java L275 getString(KEY_ALARM_CRESCENDO, "0") = 关） */
@@ -578,7 +588,7 @@ export function snoozeUntilMs(nowMs, minutes) {
   return nowMs + minutes * 60000;
 }
 
-// ---------------------------------------------------------------- 设置页（v11.58 · SettingsActivity/SettingsDAO + settings.xml 逐值）
+// ---------------------------------------------------------------- 设置页（v11.59 · SettingsActivity/SettingsDAO + settings.xml 逐值）
 // 真源链：① 结构 = AOSP res/xml/settings.xml（Android 17，三区段 时钟/闹钟/定时器）
 //         ② 键值缺省 = docs/reference/deskclock/SettingsDAO.java（getString 带缺省实参）
 //         ③ 条目数组 = AOSP arrays.xml 逐值（aosp-mirror 同源 fork 实拉）
@@ -591,7 +601,7 @@ export function snoozeUntilMs(nowMs, minutes) {
 
 /** 设置缺省值（键名注释 = AOSP SharedPreferences 键；storage 落 clock93-v1.settings） */
 export const SETTINGS_DEFAULTS = Object.freeze({
-  alarmRingtone: 'oxygen',       // KEY_DEFAULT_ALARM_RINGTONE_URI：缺省位 = 铃声池首位（v11.58 消费语义延续）
+  alarmRingtone: 'oxygen',       // KEY_DEFAULT_ALARM_RINGTONE_URI：缺省位 = 铃声池首位（v11.59 消费语义延续）
   timerRingtone: 'timer_expire', // KEY_TIMER_RINGTONE：缺省 = R.raw.timer_expire（SettingsModel.getDefaultTimerRingtoneUri L134）
   alarmCrescendoSec: 0,          // KEY_ALARM_CRESCENDO "0"（SettingsDAO.java L275）
   timerCrescendoSec: 0,          // KEY_TIMER_CRESCENDO "0"（SettingsDAO.java L284）
@@ -651,7 +661,7 @@ export function weekdayRing(javaStart) {
 }
 
 /**
- * 重复日文案（weekStart 决定扫描序；缺省周一先行，与 v11.58 及其测试锚零差）。
+ * 重复日文案（weekStart 决定扫描序；缺省周一先行，与 v11.59 及其测试锚零差）。
  * 0x7f → 每天；0 → ''（真机单次闹钟不显示该行）；否则「周一、周三」。
  */
 export function describeDays(days, weekStart = 2) {

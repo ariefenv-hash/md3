@@ -10,9 +10,9 @@
   "read_only_pledge": "本清单为只读盘点：对 230 家裸脚本（生成时点现值）零删除零改写零改名；既有三通道（npm e2e:dist / npm e2e:sweep / 直跑）零触碰",
   "counts": {
     "A": 5,
-    "B": 218,
+    "B": 219,
     "C": 0,
-    "total": 223
+    "total": 224
   },
   "scripts": [
     {
@@ -888,6 +888,19 @@
       "referencedByNpm": false,
       "referencedByWorkflows": false,
       "head": "e2e-v1157-back-font.mjs — v11.57 返回门闸 + 字体大小 真实浏览器核验"
+    },
+    {
+      "file": "scripts/e2e-v1159-picker.mjs",
+      "basename": "e2e-v1159-picker.mjs",
+      "tier": "B",
+      "tierOverride": "",
+      "vPrefix": true,
+      "lines": 168,
+      "importsPlaywright": true,
+      "writesArtifacts": [],
+      "referencedByNpm": false,
+      "referencedByWorkflows": false,
+      "head": ""
     },
     {
       "file": "scripts/e2e-v116-media-gain.mjs",

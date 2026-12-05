@@ -86,10 +86,10 @@
    split ≥600px 既有 grid 分家布局不变（下方媒体查询）。 */
 .pull-panels-track {
   position: absolute;
-  top: 0;
+  top: calc(var(--md-status-bar-height, 30px) + 4px);
   left: 0;
   width: 100%;
-  height: 100%; /* v9.97 #83：200% 双页轨道退役（同面展开无第二页） */
+  height: calc(100% - var(--md-status-bar-height, 30px) - 24px); /* v9.97 #83：200% 双页轨道退役（同面展开无第二页） */
   display: block;
 }
 
@@ -112,6 +112,12 @@
   color: var(--md-on-surface, #e8eaed);
   user-select: none;
   -webkit-user-select: none;
+  /* v11.59 AOSP 17：手机窄屏 Shade 也落为面板表面——旧「全屏通栏无底面」退役。
+     折叠头部/QQS/通知必须落在 shade_panel_fallback（surface-container）表面上
+     （ShadeScene 面板语义）；圆角 46px = overlay_shade_panel_shape_radius
+     （sw600dp desktop_sizing 覆盖 36dp 见下方媒体查询）。 */
+  background: var(--md-shade-panel-fallback, var(--md-surface-container, rgba(28, 30, 34, 0.94)));
+  border-radius: 46px;
 }
 
 /* v9.97 #83 同面展开：QS 列 = 同画布叠加层（absolute inset 0 盖在 Shade 列上，背景

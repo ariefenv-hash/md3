@@ -32,6 +32,17 @@
   transition: opacity 0.22s ease;
 }
 
+/* v11.59 AOSP 17 状态栏明暗随底面（ShadeHeader.kt IsAreaDark 语义）：
+   桌面默认暗色程序化壁纸 → 浅色字；shade 打开后底面为浅色面板 surface → 深色字。
+   （自定义浅色壁纸的逐图亮度判定留待车道，无取证不臆造。） */
+body.light-theme .status-bar { color: #ffffff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45); }
+body.light-theme:has(#pullPanelsOverlay.active) .status-bar { color: var(--md-on-surface, #1C1B1F); text-shadow: none; }
+body.light-theme:has(#pullPanelsOverlay.active) .status-bar .battery-pill {
+  background: var(--md-surface-container-high, rgba(28, 30, 34, 0.08));
+  color: var(--md-on-surface, #1C1B1F);
+  box-shadow: none;
+}
+
 /* 应用窗口内顶部映射状态栏 */
 .app-window-status-bar {
   position: absolute;

@@ -1,4 +1,4 @@
-// ==================== clock93-ring-exec.test.js — v11.58 响铃执行层（AOSP 逐值移植） ====================
+// ==================== clock93-ring-exec.test.js — v11.59 响铃执行层（AOSP 逐值移植） ====================
 // 验收三层（沿 clock93-ui-core.test.js 惯例）：
 //   ① 纯函数逻辑核 —— computeCrescendoVolume 与 AsyncRingtonePlayer.java L194-206 逐点相等；
 //      isAlarmDueAt 当秒单次触发；snoozeUntilMs += snooze 分钟；常量逐值（SettingsDAO L275/L284/L343）
@@ -109,7 +109,7 @@ describe('响铃层结构（AlarmActivity 全屏告警 + zh-strings.tsv 逐字�
 // ================================================================ ③ 接线锚（app.mjs 运行时）
 describe('响铃执行层接线（app.mjs）', () => {
   it('触发判定进主循环 sec 门（每秒一次，含贪睡再响）', () => {
-    expect(APP()).toContain('checkAlarmFiring(now); // v11.58 响铃执行层：当秒触发判定（含贪睡再响）');
+    expect(APP()).toContain('checkAlarmFiring(now); // v11.59 响铃执行层：当秒触发判定（含贪睡再响）');
     expect(APP()).toContain('const idx = snoozedAlarms.findIndex((s) => now >= s.atMs);');
     expect(APP()).toContain('if (ring.alarmId) return;'); // 响铃中不叠铃
   });
@@ -131,7 +131,7 @@ describe('响铃执行层接线（app.mjs）', () => {
   it('音频真源消费：aosp/alarm-ringtone.js（auto=OGG 优先失败回落合成 / asset / synth）', () => {
     expect(APP()).toContain("import { ALARM_RINGTONES, ALARM_ASSET_POOL, alarmRingtoneUrl, readAudioResourceMode } from '../../js/aosp/alarm-ringtone.js';");
     expect(APP()).toContain("readAudioResourceMode(window.localStorage)");
-    expect(APP()).toContain('const sel = C.resolveAlarmRingtone(alarm, state.settings);'); // v11.58 per-alarm 优先回落全局（DefaultRingtonePreference 链）
+    expect(APP()).toContain('const sel = C.resolveAlarmRingtone(alarm, state.settings);'); // v11.59 per-alarm 优先回落全局（DefaultRingtonePreference 链）
     expect(APP()).toContain('const url = alarmRingtoneUrl(sel) || alarmRingtoneUrl(ALARM_RINGTONES[0].id);'); // 缺省位=池首位
     expect(APP()).toContain('startSynthRing(crescendoSec); return;'); // synth 强制路径
     expect(RING_MOD()).toContain('export const ALARM_RINGTONES');

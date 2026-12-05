@@ -281,7 +281,7 @@
       "note": ""
     },
     {
-      "site": "js/sound-haptics.js:387",
+      "site": "js/sound-haptics.js:415",
       "target": "document",
       "capture": false,
       "keys": [],

@@ -45,7 +45,7 @@
 | js/search-service.js:366 | element | false | ArrowDown | ArrowUp | Enter | 键盘导航 |
 | js/share-sheet.js:261 | document | false | Escape |  |
 | js/sidebubble.js:571 | document | true | （无键面比较——行为性监听） |  |
-| js/sound-haptics.js:387 | document | false | （无键面比较——行为性监听） |  |
+| js/sound-haptics.js:415 | document | false | （无键面比较——行为性监听） |  |
 | js/taskbar.js:394 | document | false | Escape |  |
 | js/theme-engine.js:1320 | element | false | （无键面比较——行为性监听） |  |
 | js/theme-engine.js:1461 | element | false | Space | Enter |  |

@@ -11,7 +11,7 @@
 // 投递语义（对齐 Android"后台收到消息"的系统直觉）：
 //   1. 目标实例存活且可见（前台 / 分屏窗格）→ 静默送达，由应用自行刷新 UI
 //   2. 目标实例存活但在后台（display:none 常驻内存）→ 静默送达
-//      （v11.58 用户指令：后台送达不再代发通知横幅——历史上「X 分享到 Y」/
+//      （v11.59 用户指令：后台送达不再代发通知横幅——历史上「X 分享到 Y」/
 //       「照片已同步到相册」类横幅是用户刚完成的操作的回声，结果打开目标应用
 //       立即可见，通知中心里只余噪音；Android 真机同样不为应用间数据投递发通知）
 //   3. 目标实例不存在 → 消息进入排队队列，待实例下次挂载（__syncIframeApp 钩子）补投
@@ -20,7 +20,7 @@
 //   - notes --share/memo--> msg      便签一键分享为"自我对话与备忘"里的新消息
 //   - camera --photo/captured--> photo  相机拍照后相册自动出现新照片
 
-// v11.58 假转发摘除：addSystemNotification/ICONS/getAppIconSVG/hasAppIcon 四 import
+// v11.59 假转发摘除：addSystemNotification/ICONS/getAppIconSVG/hasAppIcon 四 import
 // 随 deliveryNotification 一并退役（唯一消费点在案）。
 import { initialApps } from './apps-data.js';
 
@@ -90,7 +90,7 @@ function queueFor(appId, entry) {
 }
 
 /**
- * 定向投递：目标可见 → 静默送达；存活但在后台 → 静默送达（v11.58 起不代发横幅）；
+ * 定向投递：目标可见 → 静默送达；存活但在后台 → 静默送达（v11.59 起不代发横幅）；
  * 实例不存在 → 排队，等实例挂载后由 flushPendingForIframe 补投。
  */
 export function emitToApp(appId, event, payload, from) {
@@ -99,7 +99,7 @@ export function emitToApp(appId, event, payload, from) {
   // localStorage 相册里，「文件」管理器的 photos 目录永远看不到拍摄产物
   if (event === 'photo/captured' && from === 'camera') persistCapturedPhoto(payload);
   const { delivered } = postToApp(appId, { type: 'BUS_DELIVER', event, payload, from });
-  // v11.58 假转发摘除：后台送达不再代发通知横幅（deliveryNotification 全量退役），
+  // v11.59 假转发摘除：后台送达不再代发通知横幅（deliveryNotification 全量退役），
   // 投递本身保持静默；未送达仍走排队补投
   if (!delivered) {
     queueFor(appId, { event, payload, from, at: Date.now() });
@@ -139,7 +139,7 @@ export function broadcast(event, payload, from, exceptAppId) {
 
 /** v9.94 #169：系统级静默广播原语（生命周期等控制面事件专用）——
  *  与 broadcast() 同一 BUS_DELIVER 投递语义（from='system'），静默投递不代发横幅
- *  （v11.58 假转发摘除后 broadcast/deliveryNotification 全链无横幅；本原语保留独立
+ *  （v11.59 假转发摘除后 broadcast/deliveryNotification 全链无横幅；本原语保留独立
  *  语义标注：生命周期控制面事件永不面向用户呈现）。 */
 export function broadcastSystem(event, payload) {
   const seen = new Set();

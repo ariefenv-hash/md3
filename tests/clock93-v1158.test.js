@@ -1,4 +1,4 @@
-// ================================================================ v11.58 时钟全功能落地（用户指令：落实所有功能，UI 完全移植）
+// ================================================================ v11.59 时钟全功能落地（用户指令：落实所有功能，UI 完全移植）
 // 真源 = alarm_detail_dialog_fragment / bedtime_dialog_fragment_template / bedtime_card 群 /
 //        CitiesActivity(city_search_empty) / popup_window_*_city / timer_label_view / timer_stop /
 //        sleep_sound_* / wakeup_alarm_time_and_sleep_duration（gastown93 zh-strings.tsv 逐字）
@@ -79,7 +79,7 @@ describe('Bedtime 全功能（bedtime_dialog_fragment_template + 卡群真值）
 });
 
 // ================================================================ ③ zh 语料行锚（tsv 逐字在库）
-describe('zh-strings.tsv 语料行锚（v11.58 新落地文案逐字在库）', () => {
+describe('zh-strings.tsv 语料行锚（v11.59 新落地文案逐字在库）', () => {
   const rows = (key) => TSV().split('\n').filter((l) => l.split('\t').includes(key));
   it('闹钟编辑层', () => {
     for (const k of ['ringtone_label', 'alarm_vibrate', 'alarm_label_setting_title', 'delete_button_text', 'save_button_text', 'alarm_card_silent', 'alarm_card_vibrate']) {
@@ -107,7 +107,7 @@ describe('zh-strings.tsv 语料行锚（v11.58 新落地文案逐字在库）', 
 });
 
 // ================================================================ ④ app.mjs 接线锚
-describe('app.mjs 接线锚（v11.58 全功能）', () => {
+describe('app.mjs 接线锚（v11.59 全功能）', () => {
   it('闹钟编辑 sheet：大钟头+修改钮 / 音效行 / 振动开关 / 布局内底部 删除+保存（9.3 无取消钮）', () => {
     expect(APP()).toContain('id="sheetBigClock"');
     expect(APP()).toContain('id="sheetTimeEdit"');
@@ -133,7 +133,7 @@ describe('app.mjs 接线锚（v11.58 全功能）', () => {
     expect(APP()).toContain('function startAlarmVibrate() {');
     expect(APP()).toContain('navigator.vibrate(400)');
     expect(APP()).toContain('function stopAlarmVibrate() {');
-    expect(APP()).toContain('stopAlarmVibrate(); // v11.58 per-alarm 振动链随停');
+    expect(APP()).toContain('stopAlarmVibrate(); // v11.59 per-alarm 振动链随停');
   });
   it('计时器：名称行（timer_label_view）+ 到期停止（timer_stop → timerReset 语义）', () => {
     expect(APP()).toContain("$('timerNameRow').hidden = false;");
@@ -184,7 +184,7 @@ describe('app.mjs 接线锚（v11.58 全功能）', () => {
 });
 
 // ================================================================ ⑤ index.html 结构锚
-describe('index.html 结构锚（v11.58 全功能）', () => {
+describe('index.html 结构锚（v11.59 全功能）', () => {
   it('Bedtime 引导态 + 主卡群 + 助眠音效卡 DOM（zh 逐字在场）', () => {
     expect(HTML()).toContain('id="bedOnboarding"');
     expect(HTML()).toContain('id="bedMainCards"');

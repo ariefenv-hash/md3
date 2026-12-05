@@ -92,6 +92,15 @@ const AUDIO_ASSETS = {
 // 避免 offline/慢网下每次触发都吃一次失败开销）。
 const bufferCache = new Map();
 
+/* v11.59 首击补播（用户反馈「点击音效的 Ogg 没有生效」根因之一）：
+ * AudioContext 在 boot 期由 initSoundHaptics 预创建 → 自动播放策略置 suspended；
+ * 原实现 `ctx.state !== 'running'` 直接 return，而 resume() 是异步的——首次点击
+ * （以及 resume 尚未完成期间的连点）全部静默跳过。现改为挂起态先 resume，恢复后
+ * 补播最新一次请求；generation 去重保证连点只补最后一声（沿用 audit-C #10 的
+ * 「不积压齐爆」纪律：被更新的旧请求直接作废）。 */
+let pendingSfx = null;   // { name, gen } 挂起期间最新一次待播请求
+let sfxGen = 0;          // 请求代际（连点去重）
+
 /** 高频触发并发池：全局活动采样源集合，超上限时停掉最早的（复用语义）。
  *  AudioBufferSourceNode 是一次性节点，无法真正复用；验收要求的「复用节点池」
  *  落在两个层面：① AudioBuffer 复用（解码一次反复 spawn source，零重复解码）
@@ -273,10 +282,29 @@ export function playSfx(name) {
   // asset=强制真实资源（缺失/未就绪→静默，不虚假回落合成——裁决「失败不虚假显示已生效」）
   const resMode = readAudioResourceMode(safeStore());
   const ctx = getCtx();
-  // fix(audit-C #10): 「跳过本次」落地 —— suspended 冻结时间轴上排程的 tone 会在解锁后
-  // 积压齐爆/迟发；非 running（含创建失败/尚未解锁）直接跳过本次。
-  // getCtx 内的 resume 调用保持不变，仍走用户手势路径逐步解锁
-  if (!ctx || ctx.state !== 'running') return;
+  if (!ctx) return;
+  if (ctx.state !== 'running') {
+    // v11.59：挂起态先 resume，恢复后补播最新一次请求（见 pendingSfx 注记；audit-C #10
+    // 的「跳过本次」改为「延后补播最新一次」——既不空窗首击，也不积压齐爆）
+    const gen = ++sfxGen;
+    pendingSfx = { name, gen };
+    ctx.resume().then(() => {
+      if (pendingSfx && pendingSfx.gen === gen && ctx.state === 'running') {
+        const p = pendingSfx;
+        pendingSfx = null;
+        playSfxNow(p.name, resMode, ctx);
+      }
+    }).catch(() => { if (pendingSfx && pendingSfx.gen === gen) pendingSfx = null; });
+    return;
+  }
+  playSfxNow(name, resMode, ctx);
+}
+
+/** 播放内核（running 态专用；采样优先/合成回落/asset 强制三态与 v9.94 语义一致） */
+function playSfxNow(name, resMode, ctx) {
+  const preset = SFX_PRESETS[name];
+  const asset = AUDIO_ASSETS[name];
+  if (!preset && !asset) return;
   // 采样轨未就绪时同步回落合成（首帧不空窗：buffer 异步就绪后由预热带优先）
   const buffer = (asset && resMode !== 'synth') ? peekBuffer(name) : null;
   if (asset && buffer) {
@@ -444,6 +472,37 @@ function installGlobalTapSound() {
   }, { capture: true, passive: true });
 }
 
+/* v11.59 iframe 子应用点按音桥（用户反馈「点击音效的 Ogg 没有生效，内联时钟的 Ogg 却生效」
+ * 根因之二）：宿主 document 级 pointerdown 委托收不到 iframe 内部事件（事件不冒泡跨文档），
+ * 43 个 iframe 应用内的按钮点击因此完全没有系统点按音——AOSP 触屏提示音语义是全局的
+ * （AudioService.playSoundEffect 对任意窗口的 touch 均生效），内联时钟的闹钟 OGG 走
+ * <audio> 媒体通道不受影响，才形成「闹铃响、点按哑」的对照。同源 iframe 直接在
+ * contentDocument 上挂同款委托；跨源/未就绪文档静默跳过（不破坏任何应用）。 */
+function installIframeTapSounds() {
+  const bindDoc = (doc) => {
+    if (!doc || doc.__md3SfxTap) return;
+    try {
+      doc.__md3SfxTap = true;
+      doc.addEventListener('pointerdown', (e) => {
+        if (isTapTarget(e.target)) playSfx('tap');
+      }, { capture: true, passive: true });
+    } catch (e) { /* 跨源文档静默 */ }
+  };
+  const bindFrame = (f) => {
+    try { bindDoc(f.contentDocument); } catch (e) {}
+    if (!f.__md3SfxLoad) {
+      f.__md3SfxLoad = true;
+      f.addEventListener('load', () => { try { bindDoc(f.contentDocument); } catch (e) {} });
+    }
+  };
+  const scan = () => { try { document.querySelectorAll('iframe').forEach(bindFrame); } catch (e) {} };
+  scan();
+  try {
+    const mo = new MutationObserver(scan);
+    mo.observe(document.documentElement, { childList: true, subtree: true });
+  } catch (e) { /* 无 MutationObserver 环境仅首扫 */ }
+}
+
 // ==================== 初始化 ====================
 
 export function initSoundHaptics() {
@@ -452,6 +511,7 @@ export function initSoundHaptics() {
   try { keypressEnabled = localStorage.getItem(KEYPRESS_ENABLED_KEY) === '1'; } catch (e) {}
   installHapticsGate();
   installGlobalTapSound();
+  installIframeTapSounds(); // v11.59：iframe 应用点按音桥（内联时钟等 43 应用）
   installKeypressSound();
   installSfxMessageChannel();
   installBatteryEventSounds();
