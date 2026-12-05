@@ -95,7 +95,7 @@ describe('v7.85 电源菜单容器变换（按钮位置 → 屏幕中央）', ()
 });
 
 describe('v7.85 Dual Shade 分家模式（dual-shade.js）', () => {
-  it('模式开关：上线默认 classic（回归安全），AOSP 源码默认 dual 经开关/URL 可达', () => {
+  it('模式开关：上线默认 classic（回归安全，与 config_dualShadeEnabledByDefault=true 的偏差如实登记），AOSP 源码默认 dual 经开关/URL 可达', () => {
     expect(dualJs).toContain("const MODE_KEY = 'android17:shadeMode'");
     expect(dualJs).toMatch(/let m = 'classic';/);
   });
@@ -127,15 +127,18 @@ describe('v7.85 Dual Shade 分家模式（dual-shade.js）', () => {
 });
 
 describe('v7.85 Dual Shade 面板几何（OverlayShade.kt 同构）', () => {
-  it('浮动面板：宽 min(600px,50vw)，圆角 46px，平板 600px+ 断点 36px', () => {
-    expect(css).toMatch(/\.dual-panel \{[^}]*width: min\(600px, 50vw\);/s);
-    expect(css).toMatch(/\.dual-panel \{[^}]*border-radius: 46px;/s);
-    expect(css).toMatch(/@media \(min-width: 600px\) \{\s*\.dual-panel \{ border-radius: 36px; \}/s);
+  it('A17 全宽浮板：TopCenter 600dp / 顶平底 46dp / sw600dp 底 36dp（Split 双栏退役）', () => {
+    expect(css).toMatch(/\.dual-panel \{[^}]*width: min\(600px, 100%\);/s);
+    expect(css).toMatch(/\.dual-panel \{[^}]*border-radius: 0 0 46px 46px;/s);
+    expect(css).toMatch(/@media \(min-width: 600px\) \{\s*\.dual-panel \{ border-radius: 0 0 36px 36px;/s);
+    expect(css).not.toMatch(/width: min\(600px, 50vw\)/);
+    expect(css).not.toMatch(/max-width: calc\(50vw - 16px\)/);
   });
 
-  it('QS 右浮 / 通知左浮，外缝 16px（视频实锤）', () => {
-    expect(css).toMatch(/\.dual-panel\.notif \{ left: 16px; \}/);
-    expect(css).toMatch(/\.dual-panel\.qs \{ right: 16px; \}/);
+  it('Dual 小屏 sharing a space：两板共用 TopCenter，左右并列退役', () => {
+    expect(css).toMatch(/\.dual-panel\.notif, \.dual-panel\.qs \{ left: 0; right: 0; margin-inline: auto; \}/);
+    expect(css).not.toMatch(/\.dual-panel\.notif \{ left: 16px; \}/);
+    expect(css).not.toMatch(/\.dual-panel\.qs \{ right: 16px; \}/);
   });
 
   it('关闭态 translateY(-105%) + 展开内容纵向 squish 0.92→1', () => {

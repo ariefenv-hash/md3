@@ -138,7 +138,7 @@ describe('v7.84 · C CSS 源码几何', () => {
     expect(panelsCss).toContain(' ShadeMode.Split 已 @Deprecated');
     expect(panelsCss).not.toContain('min-width: 640px');
     // 剩余 ≥600px 媒体块仅 dual 浮板圆角（desktop_sizing 36dp 同源）
-    expect(panelsCss).toMatch(/@media \(min-width: 600px\) \{\s*\.dual-panel \{ border-radius: 36px; \}\s*\}/);
+    expect(panelsCss).toMatch(/@media \(min-width: 600px\) \{\s*\.dual-panel \{ border-radius: 0 0 36px 36px;/);
   });
 });
 

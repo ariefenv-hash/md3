@@ -1863,11 +1863,12 @@ body[data-media-host="qs"] .noti-media-card { display: none !important; }
     animation: none;
   }
 
-/* ==================== v7.85 Dual Shade（安卓17 分家模式，OverlayShade.kt 同构） ====================
- * 浮动面板：宽 min(shade_panel_width=600px, 50vw)；QS=TopEnd 右浮 / 通知=TopStart 左浮；
- * 圆角 overlay_shade_panel_shape_radius=46px（sw600dp 平板 36px）；外缝取视频实锤 ~16px；
- * VerticalExpandContainerSpec：顶部垂直展开 + 内容纵向 squish；scrim 变暗+模糊；
- * 手势分区 config_invocationGestureSplitRatio=0.75。 */
+/* ==================== A17 Dual Shade（ShadeMode.Dual / OverlayShade.kt 逐值） ====================
+ * config_isFullWidthShade=true → Alignment.TopCenter、宽 shade_panel_width=600dp（无半屏切分）；
+ * isFloating=!isFullWidth=false → 顶部圆角 0 / 底部 overlay_shade_panel_shape_radius=46dp（sw600dp 36dp）；
+ * 小屏「sharing a space」：两板共用同一顶部空间、靠 0.75 手势分区分别呼起；Split 左右双栏已 @Deprecated；
+ * 底色 ShadeColors.shadePanel() → --md-shade-panel-fallback；
+ * VerticalExpandContainerSpec：顶部垂直展开 + 内容纵向 squish；scrim 变暗+模糊。 */
 
 .dual-shade-root {
   display: none;
@@ -1910,16 +1911,25 @@ body[data-shade-mode="dual"] .pull-panels-track {
   -webkit-backdrop-filter: none;
 }
 
+/* ===== A17 OverlayShade.kt 真值（config_isFullWidthShade=true）=====
+   · panelAlignment = TopCenter（非 TopStart/TopEnd 左右分列）
+   · width = shade_panel_width = 600dp；shade_panel_margin_horizontal = 0dp
+   · isFloating = !isFullWidth = false → topCornerRadius = 0f，bottomCornerRadius = 46dp
+   · 顶部平齐状态栏下沿（无浮板间隙）；小屏两板 sharing a space（同一顶部空间）
+   · 底色 = ShadeColors.shadePanel() → --md-shade-panel-fallback
+   · 左右各半屏并列（Split）已 @Deprecated，退役 */
 .dual-panel {
   position: fixed;
-  top: calc(var(--md-status-bar-height, 30px) + 4px);
+  top: var(--md-status-bar-height, 30px);
+  left: 0;
+  right: 0;
+  margin-inline: auto;
   z-index: 1070;
-  width: min(600px, 50vw);
-  max-width: calc(50vw - 16px);
-  max-height: calc(100vh - var(--md-status-bar-height, 30px) - 20px);
-  border-radius: 46px; /* overlay_shade_panel_shape_radius=46dp */
+  width: min(600px, 100%);
+  max-height: calc(100vh - var(--md-status-bar-height, 30px));
+  border-radius: 0 0 46px 46px; /* isFloating=false：顶部 0 / 底部 overlay_shade_panel_shape_radius=46dp */
   overflow: hidden;
-  background: var(--md-surface-container, rgba(28, 30, 34, 0.94));
+  background: var(--md-shade-panel-fallback, var(--md-surface-container, rgba(28, 30, 34, 0.94)));
   box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45);
   transform: translateY(-105%);
   transition: transform 0.42s var(--md-easing-emphasized-decelerate, cubic-bezier(0.05, 0.7, 0.1, 1));
@@ -1931,8 +1941,9 @@ body[data-shade-mode="dual"] .pull-panels-track {
 .dual-panel.no-anim { transition: none; }
 .dual-panel.dragging { transition: none; }
 
-.dual-panel.notif { left: 16px; }
-.dual-panel.qs { right: 16px; }
+/* ShadeMode.Dual 小屏「sharing a space」：QS 与通知各持独立开合面板、
+   共用同一顶部空间（config_invocationGestureSplitRatio=0.75 分区呼起），非左右并列。 */
+.dual-panel.notif, .dual-panel.qs { left: 0; right: 0; margin-inline: auto; }
 
 .dual-panel.open { transform: translateY(0); }
 
@@ -2105,15 +2116,15 @@ body[data-shade-mode="dual"] .dual-invocation-zone {
 
 /* 平板（≥600px 视口 = sw600dp 同构）：浮动面板圆角 36px（desktop_sizing 36dp 同源） */
 @media (min-width: 600px) {
-  .dual-panel { border-radius: 36px; }
+  .dual-panel { border-radius: 0 0 36px 36px; } /* sw600dp + desktop_sizing：底部 36dp，顶部恒 0 */
 }
 
 /* ==================== v11.57 classic 统一 Shade 平板收敛（用户指令车道） ====================
    用户实测判定：≥600px 视口下 classic 统一 Shade（通知场景 + QS 场景同一通栏画布）
    被拉伸到全屏宽，占地方且空间利用效率低。收敛形态 = 顶中浮动卡：
-   · 宽度 min(600dp, 视口-32px) —— 与 OverlayShade.shade_panel_width=600dp /
-     dual 浮动面板 .dual-panel width:min(600px,50vw) 同源同构（single shade 的
-     TopCenter 对应形态；dual 分家为 TopStart/TopEnd 左右浮动）；
+    · 宽度 min(600dp, 视口-32px) —— 与 OverlayShade.shade_panel_width=600dp /
+      A17 全宽面板同源同构（isFullWidth=true → panelAlignment=TopCenter；
+      Dual 小屏两板共享同一顶部空间，非 TopStart/TopEnd 左右分列）；
    · 圆角 36px = sw600dp desktop_sizing（上方 dual-panel 同款断点同值）；
    · 底面 var(--md-surface-container) 与 dual-panel 同 token（classic 手机窄屏
      维持全屏通栏无底面语义不变，本收敛仅 ≥600px 生效）；

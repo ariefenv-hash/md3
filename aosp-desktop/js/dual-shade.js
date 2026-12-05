@@ -125,6 +125,9 @@ function panelEl(which) { return document.getElementById(which === 'notif' ? 'du
 function scrimEl(which) { return document.getElementById(which === 'notif' ? 'dualScrimNotif' : 'dualScrimQs'); }
 
 export function openDualPanel(which) {
+  // A17 ShadeMode.Dual 小屏「sharing a space」：两板共用同一顶部空间，
+  // 呼起一块前先收起另一块（左右并列 = 已 @Deprecated 的 Split 形态）。
+  closePanel(which === 'notif' ? 'qs' : 'notif');
   const p = panelEl(which);
   if (!p || p.classList.contains('open')) return;
   p.classList.add('open');           // CSS: translateY(-105%)→0 + 内容 squish 关键帧
