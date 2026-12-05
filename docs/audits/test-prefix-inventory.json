@@ -8,15 +8,15 @@
     "retirable-candidate": "退役候选：仅由 review 复核产生（人工确认），机器永不全自动判退役"
   },
   "counts": {
-    "total": 341,
-    "evergreen": 313,
+    "total": 342,
+    "evergreen": 314,
     "snapshot": 28,
     "review": 0,
     "retirable-candidate": 0,
-    "unversioned": 307
+    "unversioned": 308
   },
   "version_prefix_distribution": {
-    "(none)": 307,
+    "(none)": 308,
     "v1": 1,
     "v1037": 1,
     "v1153": 1,
@@ -1286,6 +1286,23 @@
           "aosp-desktop/js/aosp/clock-size.js",
           "aosp-desktop/js/lock-screen.js",
           "aosp-desktop/css/lock-screen.css"
+        ],
+        "cores": [],
+        "missing": []
+      },
+      "note": "非版本前缀，已合常青命名范式"
+    },
+    {
+      "file": "clock93-aosp17-truth.test.js",
+      "version": null,
+      "stem": "clock93-aosp17-truth",
+      "tier": "evergreen",
+      "confidence": "high",
+      "evidence": {
+        "living_assets": [
+          "aosp-desktop/apps/clock-app/app.mjs",
+          "aosp-desktop/apps/clock-app/index.html",
+          "aosp-desktop/apps/clock-app/clock93-core.mjs"
         ],
         "cores": [],
         "missing": []
