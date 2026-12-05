@@ -370,24 +370,42 @@ function openTimePickerSheet(draft, rerender) {
   const pad = (n) => C.pad2(n);
   const ICON_KB = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20 5H4c-1.1 0-1.99.9-1.99 2L2 17c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm-9 3h2v2h-2V8zm0 3h2v2h-2v-2zM8 8h2v2H8V8zm0 3h2v2H8v-2zm-3 0h2v2H5v-2zm0-3h2v2H5V8zm3 6h8v2H8v-2zm6-3h2v2h-2v-2zm0-3h2v2h-2V8zm3 3h2v2h-2v-2zm0-3h2v2h-2V8z"/></svg>';
   const ICON_DIAL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>';
+  // ===== 9.3 表盘真值（arsc93-full.tsv / axml-all93.txt + MDC ClockFaceView·ClockHandView 同源实现）=====
+  //  material_clock_size 256dp     → viewBox 0 0 256 256
+  //  res/TJ.xml selectorSize 24dp  → ClockHandView.selectorRadius = 24（圆盘直径 48dp = 数字网格）
+  //  material_clock_hand_padding 4dp → ClockFaceView.onMeasure: circleRadius = 128-24-4 = 100dp
+  //  ClockHandView.drawSelector: lineLength = circleRadius - selectorRadius = 76dp
+  //  material_clock_hand_stroke_width 2dp / center_dot_radius 4dp
+  //  res/1R.xml 数字 48dp 网格 · 15sp · colorOnSurface；state_selected → colorOnPrimary
+  //  material_timepicker_clockface = colorOnSurface @0.1 alpha（res/color/*.xml 的 0x3dcccccd）
+  //  ClockFaceView.setValues：首值在 12 点位、每 30° 一格；小时 1..12 / 分钟 00,05…55
+  const DIAL = { cx: 128, cy: 128, selectorR: 24, numberR: 100, lineTo: 76 };
+  // ClockFaceView.setValues：values[0] 落在 12 点位，其后每 30° 一格。
+  // 小时环：12 点位 = "12"、30° = "1"…330° = "11"；分钟环：0° = "00"、30° = "05"…330° = "55"。
+  const dialValues = () => pick.unit === 'hour'
+    ? Array.from({ length: 12 }, (_, i) => String(i === 0 ? 12 : i))
+    : Array.from({ length: 12 }, (_, i) => String(i * 5).padStart(2, '0'));
+  const dialAngle = () => (pick.unit === 'hour' ? (pick.h % 12) * 30 : pick.m * 6);
+  const dialSelected = () => pick.unit === 'hour'
+    ? pick.h % 12
+    : Math.round(pick.m / 5) % 12;
+  const dialNumMarkup = (vals, sel) => vals.map((v, i) => {
+    const a = i * 30 * Math.PI / 180;
+    const x = DIAL.cx + Math.sin(a) * DIAL.numberR;
+    const y = DIAL.cy - Math.cos(a) * DIAL.numberR;
+    return `<text x="${x.toFixed(1)}" y="${(y + 5).toFixed(1)}" text-anchor="middle" class="g93-tp-num${i === sel ? ' on' : ''}">${v}</text>`;
+  }).join('');
   const dialSVG = () => {
-    const cx = 128, cy = 128, r = 124;   // material_clock_size 256dp
-    let nums = '';
-    for (let i = 1; i <= 12; i++) {
-      const a = (i * 30) * Math.PI / 180;
-      const x = cx + Math.sin(a) * 96, y = cy - Math.cos(a) * 96;
-      const active = (pick.unit === 'hour' && ((pick.h % 12) || 12) === i)
-        || (pick.unit === 'minute' && pick.m === ((i % 12) * 5));
-      nums += `<text x="${x.toFixed(1)}" y="${(y + 5).toFixed(1)}" text-anchor="middle" class="g93-tp-num${active ? ' on' : ''}">${i}</text>`;
-    }
-    const ha = ((pick.h % 12) + pick.m / 60) * 30;
-    const ma = pick.m * 6;
+    const { cx, cy, selectorR, numberR, lineTo } = DIAL;
+    const rad = dialAngle() * Math.PI / 180;
+    const sx = cx + Math.sin(rad) * numberR, sy = cy - Math.cos(rad) * numberR;
+    const lx = cx + Math.sin(rad) * lineTo, ly = cy - Math.cos(rad) * lineTo;
     return `<svg class="g93-tp-dial" id="tpDial" viewBox="0 0 256 256" role="img" aria-label="${esc(C.ALARM_STRINGS.pickerTitle)}">
-      <circle cx="${cx}" cy="${cy}" r="${r}" class="g93-tp-face"/>
-      ${nums}
-      <line x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy - 58}" class="g93-tp-hand-h" transform="rotate(${ha.toFixed(1)} ${cx} ${cy})"/>
-      <line x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy - 92}" class="g93-tp-hand-m" transform="rotate(${ma.toFixed(1)} ${cx} ${cy})"/>
+      <circle cx="${cx}" cy="${cy}" r="${cx}" class="g93-tp-face"/>
+      <circle class="g93-tp-selector" cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="${selectorR}"/>
+      <line x1="${cx}" y1="${cy}" x2="${lx.toFixed(1)}" y2="${ly.toFixed(1)}" class="g93-tp-hand"/>
       <circle cx="${cx}" cy="${cy}" r="4" class="g93-tp-pin"/>
+      <g id="tpNums">${dialNumMarkup(dialValues(), dialSelected())}</g>
     </svg>`;
   };
   const body = `
@@ -422,20 +440,34 @@ function openTimePickerSheet(draft, rerender) {
     const hf = $('tpHourField'), mf = $('tpMinuteField');
     if (hf) hf.textContent = pad(pick.h);
     if (mf) mf.textContent = pad(pick.m);
-    // 表盘就地更新（不替换节点——替换会丢指针监听与 setPointerCapture，拖转中断）
+    // 表盘就地更新（不替换 svg 节点——替换会丢 pointer 监听与 setPointerCapture）
     const svg = $('tpDial');
     if (svg) {
-      const h12 = (pick.h % 12) || 12;
-      svg.querySelectorAll('.g93-tp-num').forEach((t) => {
-        const n = Number(t.textContent);
-        const active = (pick.unit === 'hour' && h12 === n)
-          || (pick.unit === 'minute' && pick.m === ((n % 12) * 5));
-        t.classList.toggle('on', active);
-      });
-      const ha = ((pick.h % 12) + pick.m / 60) * 30;
-      const ma = pick.m * 6;
-      svg.querySelector('.g93-tp-hand-h')?.setAttribute('transform', `rotate(${ha.toFixed(1)} 128 128)`);
-      svg.querySelector('.g93-tp-hand-m')?.setAttribute('transform', `rotate(${ma.toFixed(1)} 128 128)`);
+      const { cx, cy, numberR, lineTo } = DIAL;
+      const rad = dialAngle() * Math.PI / 180;
+      const vals = dialValues(), sel = dialSelected();
+      const nums = svg.querySelector('#tpNums');
+      if (nums) {
+        if (nums.dataset.unit !== pick.unit) {
+          nums.innerHTML = dialNumMarkup(vals, sel);  // 小时↔分钟切换：换 12 格数值，不动 svg
+          nums.dataset.unit = pick.unit;
+        } else {
+          nums.querySelectorAll('.g93-tp-num').forEach((t, i) => {
+            t.textContent = vals[i];
+            t.classList.toggle('on', i === sel);     // state_selected → colorOnPrimary
+          });
+        }
+      }
+      const selC = svg.querySelector('.g93-tp-selector');
+      if (selC) {
+        selC.setAttribute('cx', (cx + Math.sin(rad) * numberR).toFixed(1));
+        selC.setAttribute('cy', (cy - Math.cos(rad) * numberR).toFixed(1));
+      }
+      const hand = svg.querySelector('.g93-tp-hand');
+      if (hand) {
+        hand.setAttribute('x2', (cx + Math.sin(rad) * lineTo).toFixed(1));
+        hand.setAttribute('y2', (cy - Math.cos(rad) * lineTo).toFixed(1));
+      }
     }
     const modeBtn = $('tpModeBtn');
     if (modeBtn) modeBtn.innerHTML = pick.mode === 'dial' ? ICON_KB : ICON_DIAL;

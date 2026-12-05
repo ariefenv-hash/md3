@@ -359,14 +359,14 @@
   }
   .g93-tp-mode svg { width: 20px; height: 20px; }
   .g93-tp-dial-wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; }
-  .g93-tp-dial { width: min(260px, 70vw); height: auto; touch-action: none; cursor: pointer; }
-  .g93-tp-face { fill: var(--md-surface-container-high, #ECE6F0); stroke: var(--md-outline-variant, #CAC4D0); stroke-width: 1; }
-  .g93-tp-num { font-size: calc(15px * var(--g93-fs, 1)); fill: var(--md-on-surface-variant, #49454F); }
-  .g93-tp-num.on { fill: var(--md-primary, #6750A4); font-weight: 700; }
-  .g93-tp-hand-h, .g93-tp-hand-m { stroke: var(--md-primary, #6750A4); stroke-linecap: round; }
-  .g93-tp-hand-h { stroke-width: 5; }
-  .g93-tp-hand-m { stroke-width: 3; }
-  .g93-tp-pin { fill: var(--md-primary, #6750A4); }
+  
+  
+  
+  
+  
+  
+  
+  
   .g93-tp-units { display: flex; gap: 8px; }
   .g93-tp-units button {
     border: 0; background: none; padding: 8px 16px; border-radius: 999px; cursor: pointer;
@@ -756,14 +756,26 @@
 .g93-tp-ampm button.on { background: var(--md-primary-container, #EADDFF); color: var(--md-on-primary-container, #21005D); border-radius: 0; }
 #sheetMask.is-dialog .g93-tp-mode { position: absolute; left: 24px; bottom: 18px; margin-left: 0; }
 .g93-tp-dial-wrap { margin: 44px 0 24px; }
-.g93-tp-dial { width: min(256px, 70vw); }
-.g93-tp-hand-h, .g93-tp-hand-m { stroke-width: 2; }
+
+
 .g93-tp-units { display: none; }
 @media (max-width: 360px) { .g93-tp-field-btn { width: 80px; padding: 0 16px; } }
 
 
 /* 触发按钮恒在菜单之上：菜单绝对定位 right/bottom 会盖住 ⋮，导致无法二次点击收起 */
 .g93-city-card [data-city-more] { position: relative; z-index: 5; }
+
+/* ===== 9.3 表盘真值（arsc93-full.tsv / axml-all93.txt / MDC ClockFaceView·ClockHandView）=====
+   material_timepicker_clockface = colorOnSurface @0.1（无描边）
+   material_timepicker_clock_text_color：默认 colorOnSurface / state_selected → colorOnPrimary
+   ClockHandView selector 24dp radius（primary 实心）；数字 15sp；hand 2dp；center dot 4dp */
+.g93-tp-dial { width: min(256px, 70vw); height: auto; touch-action: none; cursor: pointer; }
+.g93-tp-face { fill: var(--md-on-surface, #1C1B1F); fill-opacity: .1; stroke: none; }
+.g93-tp-num { font-size: calc(15px * var(--g93-fs, 1)); fill: var(--md-on-surface, #1C1B1F); }
+.g93-tp-num.on { fill: var(--md-on-primary, #FFFFFF); }
+.g93-tp-selector { fill: var(--md-primary, #6750A4); }
+.g93-tp-hand { stroke: var(--md-primary, #6750A4); stroke-width: 2; stroke-linecap: round; }
+.g93-tp-pin { fill: var(--md-primary, #6750A4); }
 </style>
 </head>
 <body>

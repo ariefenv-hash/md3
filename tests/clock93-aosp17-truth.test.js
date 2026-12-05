@@ -37,6 +37,21 @@ describe('9.3 时间选择器：逐值真源形态', () => {
     expect(APP()).toContain('id="tpHourField"');
     expect(APP()).toContain("{ variant: 'dialog' }");
   });
+  it('表盘真值：selector 24dp / 数字环 100dp / 单指针 76dp / state_selected→onPrimary', () => {
+    const app = APP(), css = HTML();
+    expect(app).toContain('selectorR: 24');            // res/TJ.xml selectorSize
+    expect(app).toContain('numberR: 100');             // 128 - 24 - 4（ClockFaceView.onMeasure）
+    expect(app).toContain('lineTo: 76');               // 100 - 24（ClockHandView.drawSelector）
+    expect(app).toContain('class="g93-tp-selector"');
+    expect(app).toContain('class="g93-tp-hand"');
+    expect(app).not.toContain('g93-tp-hand-h');        // 真源只有一根指针
+    expect(css).toContain('.g93-tp-num.on { fill: var(--md-on-primary');  // state_selected
+    expect(css).toContain('fill-opacity: .1');         // material_timepicker_clockface
+    expect(css).not.toContain('font-weight: 700');
+  });
+  it('分钟集合 00/05…55（ClockFaceView.setValues 12 格均匀）', () => {
+    expect(APP()).toContain("String(i * 5).padStart(2, '0')");
+  });
   it('城市页 = cities_activity_title「城市」+ 全屏 Activity，菜单补 [hidden]', () => {
     expect(APP()).toContain('openSheet(C.CITY_STRINGS.citiesTitle');
     expect(APP()).toContain("variant: 'fullscreen'");
