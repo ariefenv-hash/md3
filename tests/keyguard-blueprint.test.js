@@ -22,7 +22,7 @@ import {
 const ROOT = process.cwd();
 const read = (p) => readFileSync(join(ROOT, p), 'utf-8');
 const BLUEPRINT = () => read('docs/reference/frameworks-base/android17-keyguard/DefaultKeyguardBlueprint.kt');
-const DIMENS = () => readFileSync('/tmp/dimens.xml', 'utf-8');
+const DIMENS = () => read('docs/reference/frameworks-base/android17-keyguard/dimens.xml'); // 真源入库（原 /tmp 路径 CI 不可达）
 
 describe('v11.60 · A 常量逐值（dimens.xml @lineage-24.0）', () => {
   it('快捷件几何 48dp 族逐值', () => {

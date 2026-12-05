@@ -25,7 +25,7 @@
 | 版本截图目录（含变体） | 85 |
 | 其他目录 | 9 |
 | 顶层文件 | 45 |
-| 递归文件总数（.gitignore 排除后） | 805 |
+| 递归文件总数（.gitignore 排除后） | 806 |
 | 其中 png | 280 |
 
 ## 版本截图目录（85 个 · 命名随当时版本号，语义歧义留 #223）
@@ -126,7 +126,7 @@
 | diag-r39 | 2 | R39 诊断产物 |
 | history | 2 | 历史归档（#290 根目录杂散中文文档收编 git mv 入此） |
 | perf | 1 | — |
-| reference | 452 | AOSP 语料（#295 议题正文实证 6 子目录） |
+| reference | 453 | AOSP 语料（#295 议题正文实证 6 子目录） |
 | reports-r120 | 7 | 巡检报告（R120） |
 | reports-r128 | 1 | 巡检报告（R128） |
 | security | 1 | — |
@@ -140,6 +140,7 @@
 | HANDOFF.md | 交接快照入口（#234②，新实例先读本件） |
 | ROADMAP.md | 路线图 |
 | aosp-porting-discipline.md | — |
+| aosp-quirks.md | 浏览器 quirk 台账（#287） |
 | apps-inventory.json | — |
 | blob-lifecycle-audit.md | — |
 | bounce-mid.png | 顶层散置 png（调试样张） |
@@ -149,7 +150,6 @@
 | globals-registry.json | 全局注册表（机读） |
 | globals-registry.md | 全局注册表（人读） |
 | innerhtml-inventory.md | — |
-| aosp-quirks.md | 浏览器 quirk 台账（#287） |
 | issue-259-breakdown.md | — |
 | keymap-inventory.json | — |
 | keymap.md | — |
@@ -185,4 +185,4 @@
 ## 归档提示（提示级，不拦发布）
 
 - v897：png 42 > 20（提示归档，处置方式留 #223 联动裁决）
-- docs/ 递归文件总数 805 > 700（提示瘦身：优先清理历史版本截图目录，方式留 #223 联动裁决）
+- docs/ 递归文件总数 806 > 700（提示瘦身：优先清理历史版本截图目录，方式留 #223 联动裁决）

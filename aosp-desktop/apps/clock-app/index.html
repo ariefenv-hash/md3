@@ -726,6 +726,44 @@
   }
   #g93RingSnooze { background: rgba(255,255,255,0.14); color: #FFFFFF; }
   #g93RingDismiss { background: #B3261E; color: #FFFFFF; }
+
+/* ==================== 9.3 真值形态（AOSP17 基准 · gastown93 arsc/axml 逐值） ====================
+   真源：material_timepicker_dialog res/cv.xml · material_timepicker res/A0.xml ·
+   material_clock_display res/611.xml · material_clock_period_toggle res/2n.xml ·
+   CitiesActivity (cities_activity_title 0x7f140264) · popup_window_* (gastown_world_clock_item)
+   dimen：clock_size 256dp / display 96×80dp padding 24dp / face margin 44dp·24dp /
+   hand_stroke 2dp / center_dot_radius 4dp / number 15sp / period_toggle 52×98dp gap 12dp。
+   上方 v11.x 自绘草稿规则保留作演进史，以下为唯一生效形态。 */
+.g93-city-popup[hidden] { display: none; }  /* 补 UA [hidden] 优先级：修复三张城市卡菜单常显 */
+#sheetMask.is-fullscreen { background: var(--md-surface-container, #F3EDF7); }
+#sheetMask.is-fullscreen #sheetPanel { border-radius: 0; width: 100%; max-width: none; height: 100%; max-height: none; padding: 0; overflow-y: auto; }
+#sheetMask.is-fullscreen #sheetBody { padding: 0 16px 24px; }
+.g93-city-toolbar { display: flex; align-items: center; gap: 12px; height: 64px; position: sticky; top: 0; z-index: 2; background: var(--md-surface-container, #F3EDF7); }
+.g93-city-toolbar-title { font-size: calc(22px * var(--g93-fs, 1)); }
+#sheetMask.is-dialog { align-items: center; }
+#sheetMask.is-dialog #sheetPanel { position: relative; border-radius: 28px; width: calc(100% - 32px); max-width: 360px; max-height: 88%; padding: 24px 24px 16px; overflow-y: auto; }
+#sheetMask.is-dialog #sheetTitle { margin: 0 0 20px; }
+#sheetMask.is-dialog #sheetActions, #sheetMask.is-dialog #sheetCustomActions { justify-content: flex-end; gap: 8px; }
+#sheetMask.is-dialog #sheetCancel, #sheetMask.is-dialog #sheetOk, #sheetMask.is-dialog .g93-sheet-ok { height: 40px; padding: 0 12px; border: 0; border-radius: 20px; background: none; color: var(--md-primary, #6750A4); font-family: inherit; font-size: calc(14px * var(--g93-fs, 1)); cursor: pointer; }
+.g93-tp-head { display: flex; align-items: center; justify-content: flex-start; gap: 12px; width: 100%; }
+.g93-tp-time { display: none; }
+.g93-tp-display { display: flex; align-items: center; }
+.g93-tp-field-btn { width: 96px; height: 80px; padding: 0 24px; border: 0; border-radius: 12px; background: var(--md-surface-container-highest, #E6E0E9); color: var(--md-on-surface, #1C1B1F); font-family: inherit; font-size: calc(40px * var(--g93-fs, 1)); text-align: center; cursor: pointer; }
+.g93-tp-field-btn.on { background: var(--md-primary-container, #EADDFF); color: var(--md-on-primary-container, #21005D); }
+.g93-tp-display-colon { font-size: calc(40px * var(--g93-fs, 1)); padding: 0 4px; }
+.g93-tp-ampm { flex-direction: column; flex: 0 0 52px; width: 52px; height: 98px; border: 1px solid var(--md-outline-variant, #CAC4D0); border-radius: 12px; overflow: hidden; gap: 0; }
+.g93-tp-ampm button { height: 48px; padding: 0; text-align: center; border-radius: 0; font-size: calc(14px * var(--g93-fs, 1)); }
+.g93-tp-ampm button.on { background: var(--md-primary-container, #EADDFF); color: var(--md-on-primary-container, #21005D); border-radius: 0; }
+#sheetMask.is-dialog .g93-tp-mode { position: absolute; left: 24px; bottom: 18px; margin-left: 0; }
+.g93-tp-dial-wrap { margin: 44px 0 24px; }
+.g93-tp-dial { width: min(256px, 70vw); }
+.g93-tp-hand-h, .g93-tp-hand-m { stroke-width: 2; }
+.g93-tp-units { display: none; }
+@media (max-width: 360px) { .g93-tp-field-btn { width: 80px; padding: 0 16px; } }
+
+
+/* 触发按钮恒在菜单之上：菜单绝对定位 right/bottom 会盖住 ⋮，导致无法二次点击收起 */
+.g93-city-card [data-city-more] { position: relative; z-index: 5; }
 </style>
 </head>
 <body>

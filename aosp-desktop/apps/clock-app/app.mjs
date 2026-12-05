@@ -371,7 +371,7 @@ function openTimePickerSheet(draft, rerender) {
   const ICON_KB = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20 5H4c-1.1 0-1.99.9-1.99 2L2 17c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm-9 3h2v2h-2V8zm0 3h2v2h-2v-2zM8 8h2v2H8V8zm0 3h2v2H8v-2zm-3 0h2v2H5v-2zm0-3h2v2H5V8zm3 6h8v2H8v-2zm6-3h2v2h-2v-2zm0-3h2v2h-2V8zm3 3h2v2h-2v-2zm0-3h2v2h-2V8z"/></svg>';
   const ICON_DIAL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>';
   const dialSVG = () => {
-    const cx = 130, cy = 130, r = 118;
+    const cx = 128, cy = 128, r = 124;   // material_clock_size 256dp
     let nums = '';
     for (let i = 1; i <= 12; i++) {
       const a = (i * 30) * Math.PI / 180;
@@ -382,30 +382,30 @@ function openTimePickerSheet(draft, rerender) {
     }
     const ha = ((pick.h % 12) + pick.m / 60) * 30;
     const ma = pick.m * 6;
-    return `<svg class="g93-tp-dial" id="tpDial" viewBox="0 0 260 260" role="img" aria-label="${esc(C.ALARM_STRINGS.pickerTitle)}">
+    return `<svg class="g93-tp-dial" id="tpDial" viewBox="0 0 256 256" role="img" aria-label="${esc(C.ALARM_STRINGS.pickerTitle)}">
       <circle cx="${cx}" cy="${cy}" r="${r}" class="g93-tp-face"/>
       ${nums}
       <line x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy - 58}" class="g93-tp-hand-h" transform="rotate(${ha.toFixed(1)} ${cx} ${cy})"/>
       <line x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy - 92}" class="g93-tp-hand-m" transform="rotate(${ma.toFixed(1)} ${cx} ${cy})"/>
-      <circle cx="${cx}" cy="${cy}" r="5" class="g93-tp-pin"/>
+      <circle cx="${cx}" cy="${cy}" r="4" class="g93-tp-pin"/>
     </svg>`;
   };
   const body = `
     <div class="g93-tp" id="g93Tp">
       <div class="g93-tp-head">
-        <div class="g93-tp-time g93-time" id="tpTime">${C.formatAlarmTime(pick.h, pick.m)}</div>
+        <div class="g93-tp-time g93-time" id="tpTime" hidden>${C.formatAlarmTime(pick.h, pick.m)}</div>
+        <div class="g93-tp-display" role="group" aria-label="${esc(C.ALARM_STRINGS.hourStatic)}/${esc(C.ALARM_STRINGS.minuteStatic)}">
+          <button type="button" class="g93-tp-field-btn${pick.unit === 'hour' ? ' on' : ''}" data-unit="hour" id="tpHourField" aria-label="${esc(C.ALARM_STRINGS.setHour)}">${pad(pick.h)}</button>
+          <span class="g93-tp-display-colon" aria-hidden="true">:</span>
+          <button type="button" class="g93-tp-field-btn${pick.unit === 'minute' ? ' on' : ''}" data-unit="minute" id="tpMinuteField" aria-label="${esc(C.ALARM_STRINGS.setMinute)}">${pad(pick.m)}</button>
+        </div>
         <div class="g93-tp-ampm" id="tpAmpm" role="group" aria-label="${esc(C.ALARM_STRINGS.am)}/${esc(C.ALARM_STRINGS.pm)}">
           <button type="button" data-ampm="am"${pick.ampm === 'am' ? ' class="on"' : ''}>${esc(C.ALARM_STRINGS.am)}</button>
           <button type="button" data-ampm="pm"${pick.ampm === 'pm' ? ' class="on"' : ''}>${esc(C.ALARM_STRINGS.pm)}</button>
         </div>
         <button type="button" class="g93-tp-mode" id="tpModeBtn" aria-label="切换输入方式">${ICON_KB}</button>
       </div>
-      <div class="g93-tp-dial-wrap" id="tpDialWrap">${dialSVG()}
-        <div class="g93-tp-units" id="tpUnits" role="group" aria-label="${esc(C.ALARM_STRINGS.hourStatic)}/${esc(C.ALARM_STRINGS.minuteStatic)}">
-          <button type="button" data-unit="hour"${pick.unit === 'hour' ? ' class="on"' : ''}>${esc(C.ALARM_STRINGS.hourStatic)}</button>
-          <button type="button" data-unit="minute"${pick.unit === 'minute' ? ' class="on"' : ''}>${esc(C.ALARM_STRINGS.minuteStatic)}</button>
-        </div>
-      </div>
+      <div class="g93-tp-dial-wrap" id="tpDialWrap">${dialSVG()}</div>
       <div class="g93-tp-inputs" id="tpInputs" hidden>
         <label class="g93-tp-field"><span>${esc(C.ALARM_STRINGS.hourStatic)}</span>
           <input id="tpHour" inputmode="numeric" maxlength="2" value="${pad(pick.h)}" aria-label="${esc(C.ALARM_STRINGS.setHour)}"></label>
@@ -414,11 +414,14 @@ function openTimePickerSheet(draft, rerender) {
           <input id="tpMinute" inputmode="numeric" maxlength="2" value="${pad(pick.m)}" aria-label="${esc(C.ALARM_STRINGS.setMinute)}"></label>
       </div>
     </div>`;
-  openSheet(C.ALARM_STRINGS.pickerTitle, body, () => { draft.h = pick.h; draft.m = pick.m; rerender(); });
+  openSheet(C.ALARM_STRINGS.pickerTitle, body, () => { draft.h = pick.h; draft.m = pick.m; rerender(); }, { variant: 'dialog' });
 
   const sync = () => {
     const timeEl = $('tpTime');
     if (timeEl) timeEl.textContent = C.formatAlarmTime(pick.h, pick.m);
+    const hf = $('tpHourField'), mf = $('tpMinuteField');
+    if (hf) hf.textContent = pad(pick.h);
+    if (mf) mf.textContent = pad(pick.m);
     // 表盘就地更新（不替换节点——替换会丢指针监听与 setPointerCapture，拖转中断）
     const svg = $('tpDial');
     if (svg) {
@@ -431,8 +434,8 @@ function openTimePickerSheet(draft, rerender) {
       });
       const ha = ((pick.h % 12) + pick.m / 60) * 30;
       const ma = pick.m * 6;
-      svg.querySelector('.g93-tp-hand-h')?.setAttribute('transform', `rotate(${ha.toFixed(1)} 130 130)`);
-      svg.querySelector('.g93-tp-hand-m')?.setAttribute('transform', `rotate(${ma.toFixed(1)} 130 130)`);
+      svg.querySelector('.g93-tp-hand-h')?.setAttribute('transform', `rotate(${ha.toFixed(1)} 128 128)`);
+      svg.querySelector('.g93-tp-hand-m')?.setAttribute('transform', `rotate(${ma.toFixed(1)} 128 128)`);
     }
     const modeBtn = $('tpModeBtn');
     if (modeBtn) modeBtn.innerHTML = pick.mode === 'dial' ? ICON_KB : ICON_DIAL;
@@ -491,11 +494,15 @@ function openTimePickerSheet(draft, rerender) {
       const v = Number(hIn.value);
       if (Number.isFinite(v)) { pick.h = Math.max(0, Math.min(23, v)); }
       const t = $('tpTime'); if (t) t.textContent = C.formatAlarmTime(pick.h, pick.m);
+      const hf = $('tpHourField'), mf = $('tpMinuteField');
+      if (hf) hf.textContent = pad(pick.h); if (mf) mf.textContent = pad(pick.m);
     });
     if (mIn) mIn.addEventListener('input', () => {
       const v = Number(mIn.value);
       if (Number.isFinite(v)) { pick.m = Math.max(0, Math.min(59, v)); }
       const t = $('tpTime'); if (t) t.textContent = C.formatAlarmTime(pick.h, pick.m);
+      const hf = $('tpHourField'), mf = $('tpMinuteField');
+      if (hf) hf.textContent = pad(pick.h); if (mf) mf.textContent = pad(pick.m);
     });
     if (hIn) hIn.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); mIn?.focus(); mIn?.select(); } });
   };
@@ -622,11 +629,12 @@ document.addEventListener('click', (e) => {
  */
 function openCitySheet() {
   const avail = () => CITY_PRESETS.filter((p) => !state.cities.some((c) => c.id === p.id));
-  openSheet(C.CITY_STRINGS.addCity, `
+  openSheet(C.CITY_STRINGS.citiesTitle, `
+    <div class="g93-city-toolbar"><button type="button" class="g93-icon-btn" data-sheet-close aria-label="返回">←</button><span class="g93-city-toolbar-title">${esc(C.CITY_STRINGS.citiesTitle)}</span></div>
     <div class="g93-sheet-row"><input type="search" id="citySearch" placeholder="${esc(C.CITY_STRINGS.searchEmpty)}" aria-label="${esc(C.CITY_STRINGS.searchEmpty)}"></div>
     <div class="g93-city-picker" id="cityPickList" role="listbox" aria-label="${esc(C.CITY_STRINGS.citiesTitle)}"></div>
     <div class="g93-empty" id="cityPickEmpty" hidden>没有匹配的城市</div>
-  `, null, { hideActions: true });
+  `, null, { variant: 'fullscreen', hideActions: true });
   const renderList = () => {
     const q = ($('citySearch').value || '').trim().toLowerCase();
     const rows = avail().filter((p) => !q || p.name.toLowerCase().includes(q));
@@ -1121,6 +1129,9 @@ function startSleepSound(id, minutes) {
 //         g93-sheet-up/down + g93-scrim-in/out keyframes 本版前已定义未接线）。
 let sheetOk = null;
 function openSheet(title, body, onOk, opts = {}) {
+  // 9.3 真值形态：material_timepicker_dialog = 居中 AlertDialog / CitiesActivity = 全屏
+  $('sheetMask').classList.remove('is-dialog', 'is-fullscreen');
+  if (opts.variant) $('sheetMask').classList.add('is-' + opts.variant);
   $('sheetTitle').textContent = title;
   $('sheetBody').innerHTML = body;
   sheetOk = onOk;
@@ -1146,8 +1157,10 @@ function openSheet(title, body, onOk, opts = {}) {
   // v11.60：周选择器改由各表单 bind 函数绑定（需同步 draft 状态，openSheet 不再通用绑定）；
   // M3 开关统一初始化（振动开关等动态生成面）。
   $('sheetBody').querySelectorAll('.md3-switch').forEach(initM3Switch);
+  $('sheetBody').querySelectorAll('[data-sheet-close]').forEach((b) => b.addEventListener('click', closeSheet));
 }
 function closeSheet() {
+  $('sheetMask').classList.remove('is-dialog', 'is-fullscreen');
   $('sheetMask').hidden = true; sheetOk = null; $('sheetActions').hidden = false;
   $('sheetCustomActions').innerHTML = '';
   stopPreview(); stopSleepSound(); // v11.60：助眠音效预听随弹层关停

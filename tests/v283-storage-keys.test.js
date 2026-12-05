@@ -28,7 +28,7 @@ describe('v283 · A 生成器结构锚', () => {
   });
 
   it('A3 四组口径在册（groups 键集封域）', () => {
-    expect(Object.keys(reg.groups).sort()).toEqual(['android17', 'bare', 'aosp-desktop', 'settings']);
+    expect(Object.keys(reg.groups).sort()).toEqual(['android17', 'aosp-desktop', 'bare', 'settings']); // 字典序：aosp-desktop < bare
     expect(reg.totals.all).toBe(reg.totals['aosp-desktop'] + reg.totals.settings + reg.totals.android17 + reg.totals.bare);
   });
 });

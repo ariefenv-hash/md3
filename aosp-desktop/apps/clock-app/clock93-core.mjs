@@ -493,10 +493,10 @@ export const ALARM_STRINGS = Object.freeze({
   setMinute: '设置分钟',        // description_set_minute_button 0x7f1402a6
   hourStatic: '小时',           // label_hours_static 0x7f14033d
   minuteStatic: '分钟',         // label_minutes_static 0x7f14033e
-  // 自创标注（APK zh 串无对应键）：选择器标题与上午/下午（Material timepicker zh 惯例）
-  pickerTitle: '设置时间',
-  am: '上午',
-  pm: '下午',
+  // 真值键（arsc93-full.tsv zhCN）：material_timepicker_select_time 0x7f14037b / am 0x7f140372 / pm 0x7f14037a
+  pickerTitle: '选择时间',       // material_timepicker_select_time zhCN（原自造「设置时间」退役）
+  am: '上午',                   // material_timepicker_am zhCN
+  pm: '下午',                   // material_timepicker_pm zhCN
 });
 
 /** 计时器补行 zh 文案（timer_label_setting_title / timer_stop 逐字） */
