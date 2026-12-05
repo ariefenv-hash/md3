@@ -1160,8 +1160,8 @@ function openSheet(title, body, onOk, opts = {}) {
   $('sheetBody').querySelectorAll('[data-sheet-close]').forEach((b) => b.addEventListener('click', closeSheet));
 }
 function closeSheet() {
-  $('sheetMask').classList.remove('is-dialog', 'is-fullscreen');
   $('sheetMask').hidden = true; sheetOk = null; $('sheetActions').hidden = false;
+  $('sheetMask').classList.remove('is-dialog', 'is-fullscreen');
   $('sheetCustomActions').innerHTML = '';
   stopPreview(); stopSleepSound(); // v11.60：助眠音效预听随弹层关停
   reportBackState();

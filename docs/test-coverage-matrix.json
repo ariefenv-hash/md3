@@ -970,8 +970,8 @@
       "cores": [],
       "coreConsumed": [],
       "coreRefFileCount": 0,
-      "dirRefFiles": 7,
-      "idRefFiles": 6,
+      "dirRefFiles": 8,
+      "idRefFiles": 7,
       "tier": "ref-only"
     }
   ],
