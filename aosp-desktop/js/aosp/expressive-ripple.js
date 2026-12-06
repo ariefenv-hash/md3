@@ -23,6 +23,9 @@
 'use strict';
 
 import { AnimationUtils } from './overscroller.js';
+// 2026-12-06：默认 sparkle 统一到唯一真源（AOSP17 RippleDrawable.java L159 0x8dffffff）；
+// 旧演示默认 0xE6FFFFFF(0.9) 属第二份实现，已退役。
+import { AOSP_SPARKLE_COLOR } from './visual-tokens.js';
 
 /* ---- android.view.animation.PathInterpolator（三次贝塞尔，FOSI = (0.4,0,0.2,1)） ---- */
 class PathInterpolatorCubic {
@@ -313,11 +316,12 @@ function colorToVec4(argb) {
 class ExpressiveRippleSurface {
     /**
      * @param {HTMLCanvasElement} canvas
-     * @param {object} opts color/sparkleColor（argb 整数，AOSP 从主题取色，此处为演示默认值）
+     * @param {object} opts color/sparkleColor（argb 整数；sparkleColor 默认取 AOSP17
+ *        RippleDrawable.java L159 DEFAULT_EFFECT_COLOR = 0x8dffffff，见 visual-tokens.js）
      */
-    constructor(canvas, { color = 0x73FFFFFF, sparkleColor = 0xE6FFFFFF } = {}) {
+    constructor(canvas, { color = 0x73FFFFFF, sparkleColor = AOSP_SPARKLE_COLOR } = {}) {
         // color: AOSP 从 colorControlHighlight 取色（M3 典型 12-24% 黑/白），
-        // 演示默认 0x59FFFFFF (35%) 以在深色底上达到真机观感；sparkleColor 恒白
+        // sparkleColor 默认 = 官方 0x8dffffff（唯一真源，非演示自造值）
         this.mCanvas = canvas;
         this.mColor = color;
         this.mSparkleColor = sparkleColor;

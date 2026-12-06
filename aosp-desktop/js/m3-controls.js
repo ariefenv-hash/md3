@@ -22,6 +22,7 @@ import {
   cssColorToRipple,
   AOSP_MAX_RIPPLES,
   AOSP_DENSITY_SCALE,
+  AOSP_SPARKLE_COLOR,
 } from './aosp/ripple-engine.js';
 
 // ---------- 1. MD3 开关拖拽引擎（v7.89 A17 expressive 源码重写） ----------
@@ -205,7 +206,8 @@ export function initM3Switch(labelEl) {
       const wave = cssColorToRipple(primary || '#00875A', 0.26);
       layerColorCache = {
         wave,
-        sparkle: { r: 1, g: 1, b: 1, a: 0.553 }, // AOSP DEFAULT_EFFECT_COLOR 0x8d / 255
+        // 2026-12-06：a 从唯一真源 AOSP_SPARKLE_COLOR 派生（RippleDrawable.java L159）
+  sparkle: { r: 1, g: 1, b: 1, a: ((AOSP_SPARKLE_COLOR >>> 24) & 255) / 255 },
       };
     }
     return layerColorCache;

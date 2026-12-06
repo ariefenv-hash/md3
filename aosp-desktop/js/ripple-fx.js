@@ -15,6 +15,9 @@
 import { AnimationUtils } from './aosp/overscroller.js';
 import { isReduceMotionActive } from './aosp/a11y-settings.js';
 import { ExpressiveRippleSurface, RippleAnimationSession, computeTurbulenceUniforms } from './aosp/expressive-ripple.js';
+// 2026-12-06 视觉样式来源统一：全站 sparkle 唯一取值出口（AOSP17 RippleDrawable.java L159）
+import { AOSP_SPARKLE_COLOR } from './aosp/visual-tokens.js';
+const AOSP_SPARKLE_ALPHA = ((AOSP_SPARKLE_COLOR >>> 24) & 255) / 255; // 0x8d/255 ≈ 0.553
 
 // v7.61 统一覆盖：宿主侧全部可点反馈组件统一走 M3E Expressive 粒子涟漪（此前仅
 // 4 类组件有涟漪，磁贴外的面板按钮 / 通知卡 / 设置行 / 返回键 / 小窗按钮等各自
@@ -128,8 +131,8 @@ class SharedRippleLayer {
     if (this.surface || this.surfaceFailed) return;
     try {
       const surface = new ExpressiveRippleSurface(this.canvas, {
-        // sparkle 官方 DEFAULT_EFFECT_COLOR 0x8dffffff（≈0.553），与开关状态层同值
-        color: 0x73FFFFFF, sparkleColor: 0x8dffffff,
+        // sparkle 取唯一真源 AOSP_SPARKLE_COLOR（0x8dffffff），与开关状态层同值
+        color: 0x73FFFFFF, sparkleColor: AOSP_SPARKLE_COLOR,
       });
       if (!surface.mSupported) { this.surfaceFailed = true; return; }
       this.surface = surface;
@@ -212,7 +215,7 @@ class SharedRippleLayer {
     // 配色：--ripple-color 覆盖 > 主题缺省（浅=黑12% / 深=白20%，AOSP colorControlHighlight）
     const cssColor = getComputedStyle(el).getPropertyValue('--ripple-color').trim();
     session.color = parseColorToVec4(cssColor) || (isLightTheme() ? [0, 0, 0, 0.12] : [1, 1, 1, 0.20]);
-    session.sparkle = [1, 1, 1, 0.90];
+    session.sparkle = [1, 1, 1, AOSP_SPARKLE_ALPHA];
 
     // fix(v7.42)：宿主层级追踪 —— Android 涟漪绘制在宿主 View 自身图层内，被更高层
     // 窗口（二级菜单/弹窗/应用窗）覆盖后自然不可见；本实现是全局单层 canvas

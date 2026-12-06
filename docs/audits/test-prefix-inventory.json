@@ -2835,7 +2835,10 @@
         "living_assets": [
           "aosp-desktop/js/theme-engine.js",
           "aosp-desktop/apps/_shared/md3-tokens.css",
-          "aosp-desktop/css/theme-mode.css"
+          "aosp-desktop/css/theme-mode.css",
+          "aosp-desktop/css/md3-theme.css",
+          "aosp-desktop/js/aosp/visual-tokens.js",
+          "aosp-desktop/js/ripple-fx.js"
         ],
         "cores": [],
         "missing": []

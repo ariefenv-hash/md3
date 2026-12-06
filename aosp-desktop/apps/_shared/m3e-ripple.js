@@ -14,7 +14,12 @@
  *     triangleNoise 逐行移植 × turbulence（三组旋转圆格 0.17/0.2/0.275）
  *   · 淡出节奏：fadeIn 0→0.13 / fadeOutNoise 0.4→0.5 / fadeOutRipple 0.4→1.0
  *   · 配色：浅色=黑 12%（MD3 state layer）/ 深色=白 20%；--ripple-color 可覆盖；
- *     sparkle = 白 90%
+ *     sparkle = 官方 0x8dffffff（alpha 0x8d/255）—— 2026-12-06 视觉样式来源统一
+ *
+ * ⚠ 通道镜像声明：本文件是零依赖 classic script（iframe 子应用），无法 import ESM。
+ *   下面 AOSP_SPARKLE_ALPHA 是 aosp/visual-tokens.js → AOSP_SPARKLE_COLOR
+ *   （AOSP17 RippleDrawable.java L159 DEFAULT_EFFECT_COLOR = 0x8dffffff）的**通道镜像**，
+ *   不是独立真源。旧值 0.90(0xE6FFFFFF) 已退役；改值必须改 visual-tokens.js 并同步此处。
  *   · 遮罩 = 宿主元素圆角矩形（RippleDrawable 以 View 边界为涟漪遮罩）
  *   · maxRadius = 半对角线 × 2.3（RippleComponent.getTargetRadius × setRadius）
  *   · prefers-reduced-motion / 2D 上下文不可用：静默降级（:active 压暗仍在）
@@ -28,6 +33,8 @@
   'use strict';
 
   /* ---- AOSP 原值常量 ---- */
+  // 唯一真源镜像：0x8d / 255（AOSP17 RippleDrawable.java L159）
+  var AOSP_SPARKLE_ALPHA = 0x8d / 255;
   var ENTER_ANIM_DURATION = 450;
   var EXIT_ANIM_DURATION = 375;
   var NOISE_ANIMATION_DURATION = 7000;
@@ -229,7 +236,7 @@
       [e.clientX, e.clientY],
       Math.hypot(rect.width / 2, rect.height / 2) * 2.3,
       { x: cx0, y: cy0, w: cx1 - cx0, h: cy1 - cy0, r: parseFloat(getComputedStyle(el).borderRadius) || 0 },
-      color, [1, 1, 1, 0.90],
+      color, [1, 1, 1, AOSP_SPARKLE_ALPHA],
       performance.now(),
     );
     state.sessions.push(session);

@@ -117,7 +117,11 @@ describe('v11.61 开关星斑状态层（官方 md-switch 40×40 几何 + asset-
     // 官方语义参数：40×40 状态层 / mask 半径 20 / wave 0.26×0.75 / sparkle 0x8d/255 / strength 0.3
     expect(C).toContain('const STATE_LAYER_SIZE = 40');
     expect(C).toContain('sparkleStrength: 0.3');
-    expect(C).toContain('a: 0.553'); // AOSP DEFAULT_EFFECT_COLOR 0x8d/255
+    // 2026-12-06 视觉样式来源统一：sparkle 不再硬写 0.553，改为从唯一真源
+    // AOSP_SPARKLE_COLOR（AOSP17 RippleDrawable.java L159 0x8dffffff → 0x8d/255）派生。
+    expect(C).toContain('AOSP_SPARKLE_COLOR');
+    expect(C).toContain('((AOSP_SPARKLE_COLOR >>> 24) & 255) / 255');
+    expect(C).not.toContain('a: 0.553');
     expect(C).toContain('densityScale: AOSP_DENSITY_SCALE');
     // TDZ 纪律：声明先于初始 snapTo（render→syncStateLayerPos→currentVisualX 闭包读 moved/visualX）
     const movedIdx = C.indexOf('let moved = false;');

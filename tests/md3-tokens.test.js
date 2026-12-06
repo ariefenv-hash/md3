@@ -161,3 +161,75 @@ describe('v7.26 全部 iframe 应用接入共享令牌层', () => {
     expect(sharedCss.includes(':root:not([data-theme-mode])')).toBe(true);
   });
 });
+
+// ==================== 2026-12-06 视觉样式来源统一（用户指令） ====================
+// 此前「三方一致」只校验了 共享层 / theme-engine / theme-mode，漏掉第四方
+// css/md3-theme.css :root —— 实测 27 个 --md-* 角色与共享层逐值漂移（如 primary
+// 80%32% vs 82%36%），宿主外壳与 iframe 子应用颜色割裂。本组把第四方钉死。
+
+describe('v12.06 视觉样式唯一真源（AOSP17 · drop-in 关键文件接入）', () => {
+  const R = (f) => readFileSync(join(root, f), 'utf-8');
+  const rootMap = (css) => {
+    const i = css.indexOf(':root');
+    const j = css.indexOf('{', i);
+    const k = css.indexOf('\n}', j);
+    const out = {};
+    for (const m of css.slice(j + 1, k).matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g)) {
+      out[m[1]] = m[2].trim();
+    }
+    return out;
+  };
+
+  it('宿主 css/md3-theme.css :root 与共享层逐字同值（27 个漂移角色已对齐）', () => {
+    const host = rootMap(R('aosp-desktop/css/md3-theme.css'));
+    const shared = rootMap(R('aosp-desktop/apps/_shared/md3-tokens.css'));
+    const drift = Object.keys(host).filter((k) => shared[k] !== undefined && host[k] !== shared[k]);
+    expect(drift).toEqual([]);
+    // 抽样钉死最关键的四个角色（防止整组断言被空对象绕过）
+    expect(host['--md-primary']).toBe('hsl(var(--md-h) 82% 36%)');
+    expect(host['--md-surface']).toBe('hsl(var(--md-h) 18% 8%)');
+    expect(host['--md-outline']).toBe('hsl(var(--md-h) 10% 48%)');
+  });
+
+  it('aosp/visual-tokens.js 是唯一出口：聚合全部真值实现线，不自造数值', () => {
+    const vt = R('aosp-desktop/js/aosp/visual-tokens.js');
+    expect(vt).toContain("export const CSS_TOKEN_SOURCE = 'apps/_shared/md3-tokens.css'");
+    expect(vt).toContain("export const AOSP17_BASELINE = 'android-17.0.0_r1@94b4c163'");
+    for (const mod of ['monet.js', 'theme-color.js', 'monet-style-spec.js',
+      'material-shapes.js', 'interpolators.js', 'spring-presets.js',
+      'm3-spring-spec.js', 'ripple-engine.js']) {
+      expect(vt).toContain(`from './${mod}'`);
+    }
+    // 出口只 re-export 真值，不定义新色板（hsl/hex）或新时长（≥4 位 ms）常量；
+    // DEFAULT_SEED_HUE = 215 是 CSS :root --md-h 的登记转出，不是自造值。
+    expect(vt).not.toMatch(/export const [A-Z_]+\s*=\s*(?:hsl|#[0-9a-f]{3,}|\d{4,})/i);
+    expect(vt).toContain('export const DEFAULT_SEED_HUE = 215');
+    expect(rootMap(R('aosp-desktop/apps/_shared/md3-tokens.css'))['--md-h']).toBe('215');
+  });
+
+  it('全站 sparkle 统一 AOSP17 0x8dffffff；旧 0xE6FFFFFF(0.9) 代码面零残留', () => {
+    const files = [
+      'aosp-desktop/js/ripple-fx.js',
+      'aosp-desktop/js/aosp/expressive-ripple.js',
+      'aosp-desktop/js/m3-controls.js',
+      'aosp-desktop/apps/_shared/m3e-ripple.js',
+    ];
+    for (const f of files) {
+      const src = R(f);
+      // 注释里「已退役」的说明允许出现旧值字面，代码面（非 // 或 * 开头）不得出现
+      const codeLines = src.split('\n').filter((l) => !/^\s*(\/\/|\*|\/\*)/.test(l));
+      expect(codeLines.join('\n'), f).not.toContain('0xE6FFFFFF');
+      expect(codeLines.join('\n'), f).not.toContain('[1, 1, 1, 0.90]');
+    }
+    expect(R('aosp-desktop/js/ripple-fx.js')).toContain('AOSP_SPARKLE_ALPHA');
+    expect(R('aosp-desktop/js/aosp/expressive-ripple.js')).toContain('sparkleColor = AOSP_SPARKLE_COLOR');
+  });
+
+  it('字体本轮未接入（用户「字体后续再说」）：无字体组件、字体 @import 未动', () => {
+    for (const f of ['OnlineFontLibrary.tsx', 'VariableFontPlayground.tsx']) {
+      expect(existsSync(join(root, 'aosp-desktop/js/aosp', f))).toBe(false);
+    }
+    expect(R('aosp-desktop/apps/_shared/md3-tokens.css')).toContain('@import url');
+    expect(R('aosp-desktop/js/aosp/visual-tokens.js')).toContain('字体不在本轮范围');
+  });
+});

@@ -220,3 +220,10 @@ export function decelerate(factor = 1.5) {
 
 /** DECELERATE_1_5 —— Interpolators.DECELERATE_1_5（blur/scrim 通道） */
 export const DECELERATE_1_5 = decelerate(1.5);
+
+// ---- 2026-12-06 视觉样式来源统一：补齐 drop-in 接入件所需的两条别名 ----
+// 二者均非新定义：EMPHASIZED 即上方 AOSP17 R.interpolator.emphasized 两段曲线，
+// BACK_PROGRESS 即 Android 17 CrossActivityBackAnimation.kt
+// PathInterpolator(0.1f, 0.1f, 0f, 1f) 的 cubicBezier 同解。
+export const BACK_PROGRESS_INTERPOLATOR = cubicBezier(0.1, 0.1, 0, 1);
+export const EMPHASIZED_INTERPOLATOR = EMPHASIZED;
