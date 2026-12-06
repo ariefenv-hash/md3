@@ -137,6 +137,23 @@ class SharedRippleLayer {
       this.surfaceFailed = false;
     };
     this.canvas.addEventListener('webglcontextlost', this._onContextLost);
+
+    // 2026-12-06 稳定性：页签隐藏时浏览器暂停 rAF，未放完的涟漪会停在最后一帧。
+    // 回前台第一帧才恢复循环 → 用户会看到一帧残留涟漪。隐藏时直接清场并把
+    // canvas 清成全透明，恢复后由下一次交互重新惰性起链（AOSP 无 DOM 隐藏语义，
+    // 属 Web 平台适配；AOSP RippleDrawable 由 Window 不可见自然停止绘制）。
+    /** @type {() => void} */
+    this._onVisibilityHidden = () => {
+      if (!document.hidden) return;
+      this._running = false;
+      this.sessions.length = 0;
+      this.pointers.clear();
+      const gl = this.surface && this.surface.mGl;
+      if (gl) {
+        try { gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); } catch (e) {}
+      }
+    };
+    document.addEventListener('visibilitychange', this._onVisibilityHidden);
   }
 
   /** 惰性初始化 WebGL surface（首次真实涟漪时，失败即永久降级） */
@@ -387,6 +404,7 @@ class SharedRippleLayer {
     window.removeEventListener('pointerup', this._onUp);
     window.removeEventListener('pointercancel', this._onUp);
     this.canvas.removeEventListener('webglcontextlost', this._onContextLost);
+    document.removeEventListener('visibilitychange', this._onVisibilityHidden);
     if (this.canvas.parentNode) this.canvas.parentNode.removeChild(this.canvas);
     layer = null;
   }

@@ -178,3 +178,60 @@ return → **涟漪永久失效**；共享渲染器 `isSupported()` 仍返回 tr
 - drop-in 26 个展示组件（含 `M3CoreComponentsGallery` 等官方 Web 对照素材）
 - 在线字体馆 / 可变字重 / `@import` 字体 CSS / `--md-font`
 - 组件级自创 `cubic-bezier` 与无令牌几何圆角的批量收编（属视觉改良，非性能）
+
+### 7.4 后台降载与可见性驱动（2026-12-06 第二轮 · 继续）
+
+无头 Chromium（本地 `http://127.0.0.1:3000/aosp-desktop/index.html`，`addInitScript`
+hook `setInterval`）实测：稳定态注册 **5 个常驻 interval**（60s×2 / 30s×1 / 10s×1 /
+1s×1）；强制 `document.hidden` 后 3.5s 内 1Hz 时钟仍被唤醒 **4 次**，每次都做
+`querySelectorAll` + `textContent` 写入 —— 后台零收益的 DOM 读写。`m3e.js:445` 与
+`apps/_shared/m3e-mini.js:480` 的 100ms watchdog **早已有 `document.hidden` 早退**，
+`dynamic-icons.js:191` 也有遮挡期降载；本轮只是把这条既有纪律推广到其余常驻轮询。
+
+**改法（零视觉 / 零真值 / 零周期变更，仅加早退）：**
+
+| 落点 | 周期 | 处理 |
+|---|---|---|
+| `widget-board.js` clockTimer / scheduleTimer | 1s / 60s | `document.hidden` 早退 |
+| `at-a-glance.js` cityTimer | 30s | 早退 |
+| `quick-settings.js` Zen 规则 tick | 60s | 早退 + 回前台立即补评（DND 状态语义不滞后） |
+| `lock-screen.js` refreshClock | 10s | 早退 |
+| `volume-dialog.js` hintTimer | 500ms | 早退 |
+| `settings-pages/about.js` uptime/IP/电池 | 30s | 早退 |
+
+**刻意不加快退**（跳过会破坏计时/状态语义）：`focus.js` 专注倒计时、
+`quick-settings.js` 录屏计时、`recent-apps.js` 录屏倒计时、
+`recorder.js` 录音计时与波形、`settings-pages/apps.js` 撤销倒计时。
+
+**视频壁纸（最高收益项）**：`video-wallpaper.js` 的 `shouldPause` 原只看
+`isWallpaperSuspended(state) || reducedMotion`，页签隐藏后 `<video>` 继续解码播放
+—— 后台耗电/GPU 主因。按 AOSP17 `WallpaperService.java` 真值（逐字导出见
+`docs/reference/frameworks-base/android17-wallpaper/A17_WALLPAPER_VISIBILITY_TRUTH.md`）：
+`doVisibilityChanged` → `reportVisibility()` 中 `visible = mVisible &&
+(displayFullyOn || supportsAmbientMode)` → `onVisibilityChanged(visible)`。
+现 `shouldPause` 纳入 `document.hidden`，并由 `visibilitychange` **立即**暂停/恢复，
+复用既有挂起锚点与宽限窗，不等后台被钳制到 ≥1Hz 的看门狗下一拍。
+标注为 **Web 平台适配**（AOSP 由 WallpaperManager 派发，Web 由 Page Visibility API 派发）。
+
+**涟漪残留帧（稳定性）**：`ripple-fx.js` 在页签隐藏时 rAF 被浏览器暂停，未放完的
+会话停在最后一帧；回前台第一帧才恢复循环 → 会看到一帧残留涟漪。现 `visibilitychange`
+隐藏时清会话并把 canvas 清成全透明，恢复后由下一次交互惰性起链。
+
+**量化对照（无头 Chromium · 本地 dist · hook setInterval/querySelectorAll/MediaElement）**：
+
+| 指标 | 改前 `0296a13` | 改后 |
+|---|---|---|
+| 后台 3.5s `querySelectorAll` | **5** | **1** |
+| 其中 1Hz 时钟造成的无效 DOM 读 | 4 | **0** |
+| 剩余 1 次 | — | `performance.js` 的 `iframe` 可见性广播（必要） |
+| 前台 3.5s tick / 注册 interval 数 | 3 / 5 | 3 / 5（**节奏零改动**） |
+| 页签隐藏时视频壁纸 | 继续解码播放 | 构造真实 672B webm 实测：`video.paused=true`、`pause()` 1 次、`play()` 0 次 |
+| 回前台 0.9s | — | `video.paused=false`、`play()` 1 次、`pause()` 0 次 |
+| pageerror | 0 | **0** |
+
+定时器回调数（后台 4 次）不变是预期的：早退在回调内部，浏览器层仍按 1Hz
+唤醒；收益来自**回调内不再做 DOM 读写 / 不再解码视频**，而非注销定时器。
+守护断言见 `tests/widget-board.test.js` ⑪–⑭、
+`tests/video-wallpaper-resume-guard.test.js` ⑮–⑰、
+`tests/ripple-overlay.test.js` ⑱；针对性 **5 文件 98/98** 全绿
+（沙箱 happy-dom 引导需 `--hookTimeout=60000`，CI 默认配置不受影响）。

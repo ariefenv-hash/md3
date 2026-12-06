@@ -10,9 +10,9 @@
 
 | 接线点 | chord id | 键集 | holdMs | holdMs 真源 | 触发去向（onTrigger 体字面） |
 |---|---|---|---|---|---|
-| js/quick-settings.js:189 | power_long_press | power | 500 | POWER_LONG_PRESS_MS | openPowerDialog（GlobalActionsDialog 电源菜单） |
-| js/volume-dialog.js:770 | accessibility_shortcut | volume-up + volume-down | 3000 | ACCESSIBILITY_CHORD_HOLD_MS | accessibility shortcut（无障碍快捷键沿） |
-| js/volume-dialog.js:770 | screenshot_sysrq | control + shift + s | 0 | literal | screenshot（系统截图沿） |
+| js/quick-settings.js:194 | power_long_press | power | 500 | POWER_LONG_PRESS_MS | openPowerDialog（GlobalActionsDialog 电源菜单） |
+| js/volume-dialog.js:771 | accessibility_shortcut | volume-up + volume-down | 3000 | ACCESSIBILITY_CHORD_HOLD_MS | accessibility shortcut（无障碍快捷键沿） |
+| js/volume-dialog.js:771 | screenshot_sysrq | control + shift + s | 0 | literal | screenshot（系统截图沿） |
 
 ## ② 键绑定注册表（keydown 注册点 × 消费键面）
 
@@ -40,7 +40,7 @@
 | js/notifications.js:1267 | element | false | （无键面比较——行为性监听） | a11y 基线：键盘激活同点击路由（Enter/Space） |
 | js/performance.js:18 | window | false | / | Escape | 2. 键盘全局快捷键 |
 | js/qs-pages.js:60 | element | false | ArrowLeft | PageScrollActionListener L298-304：键盘 LEFT/RIGHT 方向翻页（无障碍通道） |
-| js/quick-settings.js:771 | window | true | （无键面比较——行为性监听） |  |
+| js/quick-settings.js:776 | window | true | （无键面比较——行为性监听） |  |
 | js/screenshot-markup.js:306 | document | false | （无键面比较——行为性监听） |  |
 | js/search-service.js:366 | element | false | ArrowDown | ArrowUp | Enter | 键盘导航 |
 | js/share-sheet.js:261 | document | false | Escape |  |
@@ -49,10 +49,10 @@
 | js/taskbar.js:394 | document | false | Escape |  |
 | js/theme-engine.js:1332 | element | false | （无键面比较——行为性监听） |  |
 | js/theme-engine.js:1473 | element | false | Space | Enter |  |
-| js/volume-dialog.js:576 | document | false | Escape |  |
-| js/volume-dialog.js:810 | window | false | AudioVolumeDown | AudioVolumeMute | AudioVolumeUp | Escape | VolumeDown | VolumeMute | VolumeUp | 音量键（浏览器媒体键：Chrome key = AudioVolumeUp/Down/Mute，Windows 旧版 = VolumeUp/Down） |
-| js/widget-board.js:1174 | element | false | Space | Enter |  |
-| js/widget-board.js:750 | window | false | Escape |  |
+| js/volume-dialog.js:577 | document | false | Escape |  |
+| js/volume-dialog.js:811 | window | false | AudioVolumeDown | AudioVolumeMute | AudioVolumeUp | Escape | VolumeDown | VolumeMute | VolumeUp | 音量键（浏览器媒体键：Chrome key = AudioVolumeUp/Down/Mute，Windows 旧版 = VolumeUp/Down） |
+| js/widget-board.js:1176 | element | false | Space | Enter |  |
+| js/widget-board.js:752 | window | false | Escape |  |
 
 ## ③ 消费键面比较点（全树）
 
@@ -73,10 +73,10 @@
 | Space | === | js/desktop.js:76 | js/desktop.js:75 | element | bubble |
 | Space | === | js/folder.js:156 | js/folder.js:155 | element | bubble |
 | Space | === | js/folder.js:384 | js/folder.js:383 | element | bubble |
-| Space | === | js/quick-settings.js:765 | （移位/具名处理器） |  |  |
+| Space | === | js/quick-settings.js:770 | （移位/具名处理器） |  |  |
 | Space | === | js/theme-engine.js:1332 | js/theme-engine.js:1332 | element | bubble |
 | Space | === | js/theme-engine.js:1474 | js/theme-engine.js:1473 | element | bubble |
-| Space | === | js/widget-board.js:1175 | js/widget-board.js:1174 | element | bubble |
+| Space | === | js/widget-board.js:1177 | js/widget-board.js:1176 | element | bubble |
 | / | === | js/performance.js:66 | （移位/具名处理器） |  |  |
 | ArrowDown | === | js/search-service.js:367 | js/search-service.js:366 | element | bubble |
 | ArrowLeft | !== | js/qs-pages.js:61 | js/qs-pages.js:60 | element | bubble |
@@ -85,9 +85,9 @@
 | ArrowRight | !== | js/qs-pages.js:61 | js/qs-pages.js:60 | element | bubble |
 | ArrowRight | === | js/performance.js:83 | （移位/具名处理器） |  |  |
 | ArrowUp | === | js/search-service.js:373 | js/search-service.js:366 | element | bubble |
-| AudioVolumeDown | === | js/volume-dialog.js:828 | js/volume-dialog.js:810 | window | bubble |
-| AudioVolumeMute | === | js/volume-dialog.js:831 | js/volume-dialog.js:810 | window | bubble |
-| AudioVolumeUp | === | js/volume-dialog.js:825 | js/volume-dialog.js:810 | window | bubble |
+| AudioVolumeDown | === | js/volume-dialog.js:829 | js/volume-dialog.js:811 | window | bubble |
+| AudioVolumeMute | === | js/volume-dialog.js:832 | js/volume-dialog.js:811 | window | bubble |
+| AudioVolumeUp | === | js/volume-dialog.js:826 | js/volume-dialog.js:811 | window | bubble |
 | Enter | !== | js/apps/installer.js:499 | js/apps/installer.js:498 | element | bubble |
 | Enter | !== | js/apps/settings.js:1998 | （移位/具名处理器） |  |  |
 | Enter | !== | js/apps/settings.js:2078 | （移位/具名处理器） |  |  |
@@ -105,11 +105,11 @@
 | Enter | === | js/folder.js:156 | js/folder.js:155 | element | bubble |
 | Enter | === | js/folder.js:282 | js/folder.js:280 | element | bubble |
 | Enter | === | js/folder.js:384 | js/folder.js:383 | element | bubble |
-| Enter | === | js/quick-settings.js:765 | （移位/具名处理器） |  |  |
+| Enter | === | js/quick-settings.js:770 | （移位/具名处理器） |  |  |
 | Enter | === | js/search-service.js:379 | js/search-service.js:366 | element | bubble |
 | Enter | === | js/theme-engine.js:1332 | js/theme-engine.js:1332 | element | bubble |
 | Enter | === | js/theme-engine.js:1474 | js/theme-engine.js:1473 | element | bubble |
-| Enter | === | js/widget-board.js:1175 | js/widget-board.js:1174 | element | bubble |
+| Enter | === | js/widget-board.js:1177 | js/widget-board.js:1176 | element | bubble |
 | Escape | !== | js/apps/music.js:29 | js/apps/music.js:28 | document | bubble |
 | Escape | !== | js/sidebubble.js:504 | （移位/具名处理器） |  |  |
 | Escape | === | js/all-apps.js:181 | （移位/具名处理器） |  |  |
@@ -118,18 +118,18 @@
 | Escape | === | js/folder.js:662 | js/folder.js:661 | document | bubble |
 | Escape | === | js/performance.js:21 | js/performance.js:18 | window | bubble |
 | Escape | === | js/performance.js:28 | js/performance.js:18 | window | bubble |
-| Escape | === | js/quick-settings.js:765 | （移位/具名处理器） |  |  |
+| Escape | === | js/quick-settings.js:770 | （移位/具名处理器） |  |  |
 | Escape | === | js/screenshot-markup.js:305 | （移位/具名处理器） |  |  |
 | Escape | === | js/share-sheet.js:262 | js/share-sheet.js:261 | document | bubble |
 | Escape | === | js/taskbar.js:395 | js/taskbar.js:394 | document | bubble |
-| Escape | === | js/volume-dialog.js:577 | js/volume-dialog.js:576 | document | bubble |
-| Escape | === | js/volume-dialog.js:847 | （移位/具名处理器） |  |  |
-| Escape | === | js/widget-board.js:751 | js/widget-board.js:750 | window | bubble |
-| Escape | === | js/widget-board.js:752 | js/widget-board.js:750 | window | bubble |
-| Escape | === | js/widget-board.js:753 | js/widget-board.js:750 | window | bubble |
-| VolumeDown | === | js/volume-dialog.js:828 | js/volume-dialog.js:810 | window | bubble |
-| VolumeMute | === | js/volume-dialog.js:831 | js/volume-dialog.js:810 | window | bubble |
-| VolumeUp | === | js/volume-dialog.js:825 | js/volume-dialog.js:810 | window | bubble |
+| Escape | === | js/volume-dialog.js:578 | js/volume-dialog.js:577 | document | bubble |
+| Escape | === | js/volume-dialog.js:848 | （移位/具名处理器） |  |  |
+| Escape | === | js/widget-board.js:753 | js/widget-board.js:752 | window | bubble |
+| Escape | === | js/widget-board.js:754 | js/widget-board.js:752 | window | bubble |
+| Escape | === | js/widget-board.js:755 | js/widget-board.js:752 | window | bubble |
+| VolumeDown | === | js/volume-dialog.js:829 | js/volume-dialog.js:811 | window | bubble |
+| VolumeMute | === | js/volume-dialog.js:832 | js/volume-dialog.js:811 | window | bubble |
+| VolumeUp | === | js/volume-dialog.js:826 | js/volume-dialog.js:811 | window | bubble |
 
 ## ④ Escape 消费与仲裁
 
@@ -145,19 +145,19 @@
 | 6 | js/performance.js:28 | bubble（js/performance.js:18） |
 | 7 | js/share-sheet.js:262 | bubble（js/share-sheet.js:261） |
 | 8 | js/taskbar.js:395 | bubble（js/taskbar.js:394） |
-| 9 | js/volume-dialog.js:577 | bubble（js/volume-dialog.js:576） |
-| 10 | js/widget-board.js:751 | bubble（js/widget-board.js:750） |
-| 11 | js/widget-board.js:752 | bubble（js/widget-board.js:750） |
-| 12 | js/widget-board.js:753 | bubble（js/widget-board.js:750） |
+| 9 | js/volume-dialog.js:578 | bubble（js/volume-dialog.js:577） |
+| 10 | js/widget-board.js:753 | bubble（js/widget-board.js:752） |
+| 11 | js/widget-board.js:754 | bubble（js/widget-board.js:752） |
+| 12 | js/widget-board.js:755 | bubble（js/widget-board.js:752） |
 | 13 | js/all-apps.js:181 | 移位/具名处理器 |
-| 14 | js/quick-settings.js:765 | 移位/具名处理器 |
+| 14 | js/quick-settings.js:770 | 移位/具名处理器 |
 | 15 | js/screenshot-markup.js:305 | 移位/具名处理器 |
 | 16 | js/sidebubble.js:504（守卫） | 移位/具名处理器 |
-| 17 | js/volume-dialog.js:847 | 移位/具名处理器 |
+| 17 | js/volume-dialog.js:848 | 移位/具名处理器 |
 
 ## ⑤ 裁决面（源码实证，扫描数据派生）
 
-- **D 键解锁**：成立：全树 0 处 'd'/'D' 键面消费 + lock-screen.js 0 处 keydown 注册 + 解锁唯一沿 = pointerdown 手势/按钮（js/lock-screen.js:746）→ 解锁手势-only，D 键不解锁为设计意图（#305 实测根因闭环）
+- **D 键解锁**：成立：全树 0 处 'd'/'D' 键面消费 + lock-screen.js 0 处 keydown 注册 + 解锁唯一沿 = pointerdown 手势/按钮（js/lock-screen.js:747）→ 解锁手势-only，D 键不解锁为设计意图（#305 实测根因闭环）
 
 - **A 键锁屏感**：成立：全树 0 处 'a'/'A' 键面消费；锁屏任意 keydown 仅 activity 标记（js/aod-ui.js:132）→ 实测「A：锁屏感」= 键盘无解锁沿的必然结果，非绑定行为
 

@@ -5973,7 +5973,8 @@
       "evidence": {
         "living_assets": [
           "aosp-desktop/js/video-wallpaper.js",
-          "aosp-desktop/js/desktop-blur.js"
+          "aosp-desktop/js/desktop-blur.js",
+          "docs/reference/frameworks-base/android17-wallpaper/A17_WALLPAPER_VISIBILITY_TRUTH.md"
         ],
         "cores": [],
         "missing": []

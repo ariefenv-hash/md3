@@ -9,6 +9,14 @@
 //     守卫：平台层（Android Chrome 媒体栈在祖先合成层变化/解码器挂起后，老内核尤甚）
 //     可能把挂起中的视频位置丢回 0（#69 实测「应用返回壁纸从头重播」）——以挂起锚点
 //     为恢复基准，意外回卷超容差则恢复锚点再续播，保证「开合应用播放位置连续」
+//   - 2026-12-06 性能/稳定性：页签隐藏时视频继续解码播放（Web 后台耗电/GPU 主因）。
+//     按 AOSP17 真值 WallpaperService.java:1798 doVisibilityChanged(boolean) →
+//     mVisible=visible → reportVisibility():1822 `visible = mVisible &&
+//     (displayFullyOn || supportsAmbientMode)` → onVisibilityChanged(visible)。
+//     即「壁纸可见 = 可见标志 ∧ 屏幕点亮」，不可见即停止渲染。Web 移植以
+//     document.hidden 对齐 mVisible/displayFullyOn（Web 平台适配，AOSP 无 DOM）。
+//     看门狗 shouldPause 纳入 hidden，并由 visibilitychange 立即暂停/恢复，
+//     不等后台被钳制到 ≥1Hz 的下一拍。
 //   - prefers-reduced-motion 用户不自动播放（仅首帧静止呈现）
 //   - 取当前帧同步给 iframe 应用与锁屏（静态画面，保证兼容与性能）
 //   - 毛玻璃预烘焙层（desktop-blur.js）在应用开合时抓当前帧做模糊快照
@@ -291,7 +299,10 @@ function startWatch() {
       stopWatch(); // 壁纸已失效时自动收摊，不留永久定时器
       return;
     }
-    const shouldPause = isWallpaperSuspended(state) || reducedMotion;
+    // AOSP17 WallpaperService.reportVisibility 语义：不可见即停止渲染/播放。
+    // 后台被浏览器钳制到 ≥1Hz 后这一拍仍会到达，必须显式跳过播放态推进。
+    const hidden = typeof document !== 'undefined' && document.hidden;
+    const shouldPause = isWallpaperSuspended(state) || reducedMotion || hidden;
     if (shouldPause) {
       if (!videoEl.paused) {
         anchorTime = videoEl.currentTime || 0; // 挂起锚点：此刻播放位置
@@ -489,4 +500,27 @@ export function initVideoWallpaper() {
   window.__videoWallpaper = { isVideoActive, getVideoEl, getVideoFrameDataURL };
   // 应用内同实例入口（回归测试用：确保与主图同一模块实例）
   window.__videoWallpaperApply = applyVideoWallpaper;
+}
+
+// 2026-12-06：页签可见性桥（AOSP17 WallpaperService.Engine.doVisibilityChanged 语义）。
+// 看门狗在后台被浏览器钳制到 ≥1Hz，单靠它暂停/恢复都会滞后一拍；这里把
+// 「隐藏即暂停 / 回前台即恢复」做成事件驱动，与挂起锚点/宽限窗复用同一套状态。
+// Web 平台适配：AOSP 由 WallpaperManager 派发可见性，Web 由 Page Visibility API 派发。
+if (typeof document !== 'undefined') {
+  document.addEventListener('visibilitychange', () => {
+    if (!active || !videoEl) return;
+    if (document.hidden) {
+      if (!videoEl.paused) {
+        anchorTime = videoEl.currentTime || 0;
+        anchorGen = videoGen;
+        graceRestoreDone = true;
+        videoEl.pause();
+      }
+      return;
+    }
+    if (!isWallpaperSuspended(state) && !reducedMotion && videoEl.paused) {
+      resumeGrace();
+      videoEl.play().catch(() => {});
+    }
+  });
 }

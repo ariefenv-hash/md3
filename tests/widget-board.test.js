@@ -391,3 +391,48 @@ describe('G. 接线锚点', () => {
     expect(css).toContain('.widget-source-menu');
   });
 });
+
+// ==================== 2026-12-06 后台降载（性能/稳定性第二轮） ====================
+// 实测：稳定态 5 个常驻 interval，1Hz 时钟在 document.hidden 后 3.5s 仍被唤醒 4 次，
+// 每次做 querySelectorAll + textContent 写入。m3e.js watchdog 早已有同律早退，
+// 本轮推广到其余纯 DOM/低频轮询；计时类定时器刻意不加（跳过会破坏语义）。
+describe('2026-12-06 后台降载：常驻轮询 hidden 早退', () => {
+  const GUARD = "if (typeof document !== 'undefined' && document.hidden) return;";
+  test('⑪ widget-board / at-a-glance / lock-screen / volume-dialog / about 六处早退在册', () => {
+    const files = {
+      'aosp-desktop/js/widget-board.js': 2,
+      'aosp-desktop/js/at-a-glance.js': 1,
+      'aosp-desktop/js/lock-screen.js': 1,
+      'aosp-desktop/js/volume-dialog.js': 1,
+      'aosp-desktop/js/apps/settings-pages/about.js': 1,
+    };
+    for (const [f, n] of Object.entries(files)) {
+      const s = src(f);
+      const hits = s.split(GUARD).length - 1;
+      expect(hits, `${f} 早退条数`).toBe(n);
+    }
+  });
+
+  test('⑫ 早退不破坏既有节奏：周期常量逐值不变', () => {
+    expect(src('aosp-desktop/js/widget-board.js')).toMatch(/\}, 1000\);/);
+    expect(src('aosp-desktop/js/widget-board.js')).toMatch(/\}, 60000\);/);
+    expect(src('aosp-desktop/js/at-a-glance.js')).toMatch(/\}, 30000\);/);
+    expect(src('aosp-desktop/js/lock-screen.js')).toMatch(/\}, 10000\);/);
+    expect(src('aosp-desktop/js/volume-dialog.js')).toMatch(/\}, 500\);/);
+  });
+
+  test('⑬ 计时类定时器刻意不加早退（状态语义保护）', () => {
+    const q = src('aosp-desktop/js/quick-settings.js');
+    // Zen 60s 规则 tick 有早退，但录屏 1s 计时段不得有
+    const i = q.indexOf('recordTimerInterval = setInterval');
+    expect(i).toBeGreaterThan(-1);
+    expect(q.slice(i, i + 320)).not.toContain('document.hidden');
+    expect(src('aosp-desktop/js/focus.js')).not.toContain('document.hidden');
+  });
+
+  test('⑭ Zen 规则：后台早退 + 回前台立即补评', () => {
+    const q = src('aosp-desktop/js/quick-settings.js');
+    expect(q).toMatch(/setInterval\(\(\) => \{[\s\S]{0,220}document\.hidden\) return;[\s\S]{0,80}zenEvalRulesTick/);
+    expect(q).toMatch(/addEventListener\('visibilitychange'[\s\S]{0,200}zenEvalRulesTick\(\)/);
+  });
+});

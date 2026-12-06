@@ -467,7 +467,7 @@
     {
       "path": "aosp-desktop/js/quick-settings.js",
       "kind": "js",
-      "lines": 1476,
+      "lines": 1481,
       "threshold": 3000,
       "exceeds3000": false,
       "exempt": false,
@@ -478,15 +478,15 @@
           "text": "quick-settings.js — Android 16 / Pixel 10 MD3 系统级快速控制中心"
         },
         {
-          "line": 550,
+          "line": 555,
           "text": "v7.82 两态动画（AOSP 源码重做版）"
         },
         {
-          "line": 962,
+          "line": 967,
           "text": "v7.99 #10 二期：设置子页单一真源 window 桥"
         },
         {
-          "line": 1253,
+          "line": 1258,
           "text": "电源对话框（v9.94 #113 GlobalActionsDialog A17 形态对齐）"
         }
       ],
@@ -512,82 +512,82 @@
           "name": "refreshEnvDependentTiles"
         },
         {
-          "line": 240,
+          "line": 245,
           "kind": "function",
           "name": "initHeaderIcons"
         },
         {
-          "line": 739,
+          "line": 744,
           "kind": "function",
           "name": "toggleTorch"
         },
         {
-          "line": 785,
+          "line": 790,
           "kind": "function",
           "name": "toggleScreenRecord"
         },
         {
-          "line": 823,
+          "line": 828,
           "kind": "function",
           "name": "updatePrivacyIndicators"
         },
         {
-          "line": 874,
+          "line": 879,
           "kind": "let",
           "name": "dndEffLast"
         },
         {
-          "line": 1002,
+          "line": 1007,
           "kind": "function",
           "name": "initBrightnessSlider"
         },
         {
-          "line": 1180,
+          "line": 1185,
           "kind": "function",
           "name": "initSliders"
         },
         {
-          "line": 1188,
+          "line": 1193,
           "kind": "function",
           "name": "initQsMediaCard"
         },
         {
-          "line": 1260,
+          "line": 1265,
           "kind": "const",
           "name": "GA_ITEM_DEFS"
         },
         {
-          "line": 1270,
+          "line": 1275,
           "kind": "let",
           "name": "__gaConfirm"
         },
         {
-          "line": 1271,
+          "line": 1276,
           "kind": "let",
           "name": "__gaStage"
         },
         {
-          "line": 1273,
+          "line": 1278,
           "kind": "let",
           "name": "__gaOutside"
         },
         {
-          "line": 1275,
+          "line": 1280,
           "kind": "const",
           "name": "GA_TOUCHABLE"
         },
         {
-          "line": 1277,
+          "line": 1282,
           "kind": "function",
           "name": "gaHaptic"
         },
         {
-          "line": 1286,
+          "line": 1291,
           "kind": "function",
           "name": "gaShowShutdownScreen"
         },
         {
-          "line": 1299,
+          "line": 1304,
           "kind": "function",
           "name": "initPowerDialog"
         }
@@ -1010,7 +1010,7 @@
   ],
   "totals": {
     "files": 6,
-    "lines": 15028,
+    "lines": 15033,
     "over3000": 1,
     "violations": 0,
     "exemptHits": 1

@@ -18,7 +18,7 @@
 | messages | 信息 | iframe | messages | `chatbotCore`、`messagesRichCore` | 2/2 | 12 | 32 | core-full |
 | mail | 邮件 | native | — | — | — | 0 | 4 | ref-only |
 | photos | 相册 | iframe | photos | `photoCore` | 1/1 | 5 | 27 | core-full |
-| settings | 设置 | native | — | `settingsCore` | 1/1 | 0 | 129 | core-full |
+| settings | 设置 | native | — | `settingsCore` | 1/1 | 0 | 130 | core-full |
 | calendar | 日历 | iframe | calendar | `calendarCore` | 1/1 | 7 | 4 | core-full |
 | weather | 天气 | iframe | weather | `weatherCore` | 1/1 | 8 | 25 | core-full |
 | music | 音乐 | iframe | music | `lyricCore` | 1/1 | 10 | 40 | core-full |
@@ -43,7 +43,7 @@
 | translate | 翻译 | iframe | translate | `translateCore` | 1/1 | 11 | 66 | core-full |
 | game2048 | 2048 接龙 | iframe | game2048 | `game2048Core` | 1/1 | 4 | 17 | core-full |
 | books | 图书 | iframe | books | — | — | 2 | 14 | ref-only |
-| files | 文件 | native | — | `filesCore` | 1/1 | 0 | 52 | core-full |
+| files | 文件 | native | — | `filesCore` | 1/1 | 0 | 53 | core-full |
 | recorder | 录音机 | native | — | `recorderCore` | 1/1 | 0 | 5 | core-full |
 | installer | 安装包 | native | — | `installerCore` | 1/1 | 0 | 11 | core-full |
 | reaction | 反应力测试 | iframe | reaction | `rxCore` | 1/1 | 2 | 18 | core-full |

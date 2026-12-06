@@ -585,6 +585,7 @@ function ensureLockDOM() {
   // v11.50 #235：teardown 后 10s 锁屏时钟 tick 零触碰（v232 同族纪律，CI run#447 族）
   setInterval(() => {
     if (typeof document === 'undefined') return;
+    if (typeof document !== 'undefined' && document.hidden) return; // 2026-12-06 后台降载（m3e.js watchdog 同律）
     refreshClock();
   }, 10000);
   // v8.37 #26：锁屏一言（离线库当日条立即显示；缓存当日复用；在线增强默认关）

@@ -2,7 +2,7 @@
   "generatedBy": "#305 scripts/gen-keymap-doc.mjs（单真源禁手改，无时间戳逐字节可重现）",
   "dispatcherWiring": [
     {
-      "wiring": "js/quick-settings.js:189",
+      "wiring": "js/quick-settings.js:194",
       "chordId": "power_long_press",
       "keys": [
         "power"
@@ -14,7 +14,7 @@
       ]
     },
     {
-      "wiring": "js/volume-dialog.js:770",
+      "wiring": "js/volume-dialog.js:771",
       "chordId": "accessibility_shortcut",
       "keys": [
         "volume-up",
@@ -27,7 +27,7 @@
       ]
     },
     {
-      "wiring": "js/volume-dialog.js:770",
+      "wiring": "js/volume-dialog.js:771",
       "chordId": "screenshot_sysrq",
       "keys": [
         "control",
@@ -235,7 +235,7 @@
       "note": "PageScrollActionListener L298-304：键盘 LEFT/RIGHT 方向翻页（无障碍通道）"
     },
     {
-      "site": "js/quick-settings.js:771",
+      "site": "js/quick-settings.js:776",
       "target": "window",
       "capture": true,
       "keys": [],
@@ -318,7 +318,7 @@
       "note": ""
     },
     {
-      "site": "js/volume-dialog.js:576",
+      "site": "js/volume-dialog.js:577",
       "target": "document",
       "capture": false,
       "keys": [
@@ -328,7 +328,7 @@
       "note": ""
     },
     {
-      "site": "js/volume-dialog.js:810",
+      "site": "js/volume-dialog.js:811",
       "target": "window",
       "capture": false,
       "keys": [
@@ -344,7 +344,7 @@
       "note": "音量键（浏览器媒体键：Chrome key = AudioVolumeUp/Down/Mute，Windows 旧版 = VolumeUp/Down）"
     },
     {
-      "site": "js/widget-board.js:1174",
+      "site": "js/widget-board.js:1176",
       "target": "element",
       "capture": false,
       "keys": [
@@ -355,7 +355,7 @@
       "note": ""
     },
     {
-      "site": "js/widget-board.js:750",
+      "site": "js/widget-board.js:752",
       "target": "window",
       "capture": false,
       "keys": [
@@ -473,7 +473,7 @@
     {
       "key": " ",
       "op": "===",
-      "site": "js/quick-settings.js:765",
+      "site": "js/quick-settings.js:770",
       "contextSite": null,
       "contextTarget": null,
       "contextCapture": null
@@ -497,8 +497,8 @@
     {
       "key": " ",
       "op": "===",
-      "site": "js/widget-board.js:1175",
-      "contextSite": "js/widget-board.js:1174",
+      "site": "js/widget-board.js:1177",
+      "contextSite": "js/widget-board.js:1176",
       "contextTarget": "element",
       "contextCapture": false
     },
@@ -569,24 +569,24 @@
     {
       "key": "AudioVolumeDown",
       "op": "===",
-      "site": "js/volume-dialog.js:828",
-      "contextSite": "js/volume-dialog.js:810",
+      "site": "js/volume-dialog.js:829",
+      "contextSite": "js/volume-dialog.js:811",
       "contextTarget": "window",
       "contextCapture": false
     },
     {
       "key": "AudioVolumeMute",
       "op": "===",
-      "site": "js/volume-dialog.js:831",
-      "contextSite": "js/volume-dialog.js:810",
+      "site": "js/volume-dialog.js:832",
+      "contextSite": "js/volume-dialog.js:811",
       "contextTarget": "window",
       "contextCapture": false
     },
     {
       "key": "AudioVolumeUp",
       "op": "===",
-      "site": "js/volume-dialog.js:825",
-      "contextSite": "js/volume-dialog.js:810",
+      "site": "js/volume-dialog.js:826",
+      "contextSite": "js/volume-dialog.js:811",
       "contextTarget": "window",
       "contextCapture": false
     },
@@ -729,7 +729,7 @@
     {
       "key": "Enter",
       "op": "===",
-      "site": "js/quick-settings.js:765",
+      "site": "js/quick-settings.js:770",
       "contextSite": null,
       "contextTarget": null,
       "contextCapture": null
@@ -761,8 +761,8 @@
     {
       "key": "Enter",
       "op": "===",
-      "site": "js/widget-board.js:1175",
-      "contextSite": "js/widget-board.js:1174",
+      "site": "js/widget-board.js:1177",
+      "contextSite": "js/widget-board.js:1176",
       "contextTarget": "element",
       "contextCapture": false
     },
@@ -833,7 +833,7 @@
     {
       "key": "Escape",
       "op": "===",
-      "site": "js/quick-settings.js:765",
+      "site": "js/quick-settings.js:770",
       "contextSite": null,
       "contextTarget": null,
       "contextCapture": null
@@ -865,15 +865,15 @@
     {
       "key": "Escape",
       "op": "===",
-      "site": "js/volume-dialog.js:577",
-      "contextSite": "js/volume-dialog.js:576",
+      "site": "js/volume-dialog.js:578",
+      "contextSite": "js/volume-dialog.js:577",
       "contextTarget": "document",
       "contextCapture": false
     },
     {
       "key": "Escape",
       "op": "===",
-      "site": "js/volume-dialog.js:847",
+      "site": "js/volume-dialog.js:848",
       "contextSite": null,
       "contextTarget": null,
       "contextCapture": null
@@ -881,48 +881,48 @@
     {
       "key": "Escape",
       "op": "===",
-      "site": "js/widget-board.js:751",
-      "contextSite": "js/widget-board.js:750",
-      "contextTarget": "window",
-      "contextCapture": false
-    },
-    {
-      "key": "Escape",
-      "op": "===",
-      "site": "js/widget-board.js:752",
-      "contextSite": "js/widget-board.js:750",
-      "contextTarget": "window",
-      "contextCapture": false
-    },
-    {
-      "key": "Escape",
-      "op": "===",
       "site": "js/widget-board.js:753",
-      "contextSite": "js/widget-board.js:750",
+      "contextSite": "js/widget-board.js:752",
+      "contextTarget": "window",
+      "contextCapture": false
+    },
+    {
+      "key": "Escape",
+      "op": "===",
+      "site": "js/widget-board.js:754",
+      "contextSite": "js/widget-board.js:752",
+      "contextTarget": "window",
+      "contextCapture": false
+    },
+    {
+      "key": "Escape",
+      "op": "===",
+      "site": "js/widget-board.js:755",
+      "contextSite": "js/widget-board.js:752",
       "contextTarget": "window",
       "contextCapture": false
     },
     {
       "key": "VolumeDown",
       "op": "===",
-      "site": "js/volume-dialog.js:828",
-      "contextSite": "js/volume-dialog.js:810",
+      "site": "js/volume-dialog.js:829",
+      "contextSite": "js/volume-dialog.js:811",
       "contextTarget": "window",
       "contextCapture": false
     },
     {
       "key": "VolumeMute",
       "op": "===",
-      "site": "js/volume-dialog.js:831",
-      "contextSite": "js/volume-dialog.js:810",
+      "site": "js/volume-dialog.js:832",
+      "contextSite": "js/volume-dialog.js:811",
       "contextTarget": "window",
       "contextCapture": false
     },
     {
       "key": "VolumeUp",
       "op": "===",
-      "site": "js/volume-dialog.js:825",
-      "contextSite": "js/volume-dialog.js:810",
+      "site": "js/volume-dialog.js:826",
+      "contextSite": "js/volume-dialog.js:811",
       "contextTarget": "window",
       "contextCapture": false
     }
@@ -995,32 +995,32 @@
     {
       "key": "Escape",
       "op": "===",
-      "site": "js/volume-dialog.js:577",
-      "contextSite": "js/volume-dialog.js:576",
+      "site": "js/volume-dialog.js:578",
+      "contextSite": "js/volume-dialog.js:577",
       "contextTarget": "document",
       "contextCapture": false
     },
     {
       "key": "Escape",
       "op": "===",
-      "site": "js/widget-board.js:751",
-      "contextSite": "js/widget-board.js:750",
-      "contextTarget": "window",
-      "contextCapture": false
-    },
-    {
-      "key": "Escape",
-      "op": "===",
-      "site": "js/widget-board.js:752",
-      "contextSite": "js/widget-board.js:750",
-      "contextTarget": "window",
-      "contextCapture": false
-    },
-    {
-      "key": "Escape",
-      "op": "===",
       "site": "js/widget-board.js:753",
-      "contextSite": "js/widget-board.js:750",
+      "contextSite": "js/widget-board.js:752",
+      "contextTarget": "window",
+      "contextCapture": false
+    },
+    {
+      "key": "Escape",
+      "op": "===",
+      "site": "js/widget-board.js:754",
+      "contextSite": "js/widget-board.js:752",
+      "contextTarget": "window",
+      "contextCapture": false
+    },
+    {
+      "key": "Escape",
+      "op": "===",
+      "site": "js/widget-board.js:755",
+      "contextSite": "js/widget-board.js:752",
       "contextTarget": "window",
       "contextCapture": false
     },
@@ -1035,7 +1035,7 @@
     {
       "key": "Escape",
       "op": "===",
-      "site": "js/quick-settings.js:765",
+      "site": "js/quick-settings.js:770",
       "contextSite": null,
       "contextTarget": null,
       "contextCapture": null
@@ -1059,7 +1059,7 @@
     {
       "key": "Escape",
       "op": "===",
-      "site": "js/volume-dialog.js:847",
+      "site": "js/volume-dialog.js:848",
       "contextSite": null,
       "contextTarget": null,
       "contextCapture": null
@@ -1069,8 +1069,8 @@
     "dKey": {
       "bound": false,
       "lockScreenKeydownSites": 0,
-      "unlockGestureAnchor": "js/lock-screen.js:746",
-      "verdict": "成立：全树 0 处 'd'/'D' 键面消费 + lock-screen.js 0 处 keydown 注册 + 解锁唯一沿 = pointerdown 手势/按钮（js/lock-screen.js:746）→ 解锁手势-only，D 键不解锁为设计意图（#305 实测根因闭环）"
+      "unlockGestureAnchor": "js/lock-screen.js:747",
+      "verdict": "成立：全树 0 处 'd'/'D' 键面消费 + lock-screen.js 0 处 keydown 注册 + 解锁唯一沿 = pointerdown 手势/按钮（js/lock-screen.js:747）→ 解锁手势-only，D 键不解锁为设计意图（#305 实测根因闭环）"
     },
     "aKey": {
       "bound": false,

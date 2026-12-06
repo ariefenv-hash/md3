@@ -416,6 +416,7 @@ const startHintPolling = () => {
   // v11.50 #235：teardown 后 500ms 静音提示轮询零触碰自清（v232 同族纪律，CI run#447 族）
   hintTimer = setInterval(() => {
     if (typeof document === 'undefined') { clearInterval(hintTimer); hintTimer = null; return; }
+    if (typeof document !== 'undefined' && document.hidden) return; // 2026-12-06 后台降载（m3e.js watchdog 同律）
     syncMuteHint();
   }, 500);
   syncMuteHint();

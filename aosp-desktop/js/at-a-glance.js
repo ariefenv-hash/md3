@@ -117,6 +117,7 @@ function initCityPinning() {
   // v11.50 #235：teardown 后 30s 城市时钟 tick 零触碰自清（v232 同族纪律，CI run#447 族）
   cityTimer = setInterval(() => {
     if (typeof document === 'undefined') { clearInterval(cityTimer); cityTimer = null; return; }
+    if (typeof document !== 'undefined' && document.hidden) return; // 2026-12-06 后台降载（m3e.js watchdog 同律）
     updateCityTimes();
   }, 30000);
 }

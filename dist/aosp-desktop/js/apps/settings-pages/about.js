@@ -247,6 +247,7 @@ export const ABOUT_PAGE_SCRIPT=`
             window.__aboutV826 = { refresh: refresh, renameDevice: renameDevice, onBuildTap: onBuildTap, showLegal: showLegal, probeIp: probeIp };
             refresh();
             setInterval(function() {
+              if (typeof document !== 'undefined' && document.hidden) return; // 2026-12-06 \u540E\u53F0\u964D\u8F7D
               var el = byId('aboutUptimeSub');
               if (el && el.isConnected && lastU) el.textContent = fmtUptime();
               probeIp();

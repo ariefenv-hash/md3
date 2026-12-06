@@ -135,6 +135,33 @@ describe('v8.23 #69 防回潮与兼容（video-wallpaper.js / desktop-blur.js）
     // reducedMotion 并入 shouldPause，守卫只活在 resume 路径 —— 首帧静止语义保持
     // （v11.50 #231：门卫表达式换 isWallpaperSuspended，reducedMotion 仍为 OR 项）
     const vwSrc = vw;
-    expect(vwSrc).toMatch(/const shouldPause = isWallpaperSuspended\(state\) \|\| reducedMotion;/);
+    // 2026-12-06 重锚：shouldPause 追加 AOSP17 可见性 OR 项（hidden），
+    // reducedMotion 仍在 OR 链上 → 「恒真 → 永不进入 resume 分支」语义不变。
+    expect(vwSrc).toMatch(/const shouldPause = isWallpaperSuspended\(state\) \|\| reducedMotion \|\| hidden;/);
+    expect(vwSrc).toMatch(/const hidden = typeof document !== 'undefined' && document\.hidden;/);
+  });
+});
+
+// ==================== 2026-12-06 AOSP17 可见性语义（性能/稳定性第二轮） ====================
+// 真值：docs/reference/frameworks-base/android17-wallpaper/A17_WALLPAPER_VISIBILITY_TRUTH.md
+// WallpaperService.java:1798 doVisibilityChanged → reportVisibility():1822
+// `visible = mVisible && (displayFullyOn || supportsAmbientMode)`。
+describe('2026-12-06 视频壁纸页签隐藏降载', () => {
+  const vw2 = src('aosp-desktop/js/video-wallpaper.js');
+  it('⑮ shouldPause 纳入 document.hidden（AOSP mVisible/displayFullyOn 语义）', () => {
+    expect(vw2).toMatch(/const hidden = typeof document !== 'undefined' && document\.hidden/);
+    expect(vw2).toMatch(/const shouldPause = isWallpaperSuspended\(state\) \|\| reducedMotion \|\| hidden/);
+  });
+  it('⑯ visibilitychange 立即暂停/恢复，复用挂起锚点与宽限窗', () => {
+    expect(vw2).toContain("addEventListener('visibilitychange'");
+    expect(vw2).toMatch(/document\.hidden\) \{[\s\S]{0,320}videoEl\.pause\(\)/);
+    expect(vw2).toMatch(/resumeGrace\(\);[\s\S]{0,120}videoEl\.play\(\)/);
+    expect(vw2).toContain('anchorTime = videoEl.currentTime');
+  });
+  it('⑰ 真值文件逐字在册且标注 Web 平台适配边界', () => {
+    const truth = src('docs/reference/frameworks-base/android17-wallpaper/A17_WALLPAPER_VISIBILITY_TRUTH.md');
+    expect(truth).toContain('android-17.0.0_r1');
+    expect(truth).toContain('reportVisibility');
+    expect(truth).toContain('Web 平台适配');
   });
 });

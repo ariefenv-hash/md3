@@ -138,8 +138,13 @@ export function initQuickSettings() {
   // v11.50 #235：teardown 后 60s zen 规则 tick 零触碰（v232 同族纪律，CI run#447 族）
   setInterval(() => {
     if (typeof document === 'undefined') return;
+    if (typeof document !== 'undefined' && document.hidden) return; // 2026-12-06 后台降载
     zenEvalRulesTick();
   }, 60000);
+  // 后台跳过 Zen 规则 eval → 回前台立即补评，避免 DND/规则态滞后一整个周期（AOSP ZenModeConfig 语义）
+  document.addEventListener('visibilitychange', () => {
+    if (typeof document !== 'undefined' && !document.hidden) zenEvalRulesTick();
+  });
   // 存档恢复：manualActive 落盘态 → 磁贴/类/效果 overlay 同步（跨刷新保留，
   // AOSP ZenModeConfig 持久化同语义）。不走 setDndActive（其 setManual 会清
   // ruleDriven 标记，导致 schedule 激活态刷新后无法自动关断）——直接三面同步。

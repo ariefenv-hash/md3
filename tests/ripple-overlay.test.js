@@ -186,3 +186,14 @@ describe('2026-12-06 WebGL 上下文丢失恢复', () => {
     expect(ch).not.toContain('loseContext(');
   });
 });
+
+// ==================== 2026-12-06 涟漪后台残留帧（稳定性第二轮） ====================
+describe('2026-12-06 涟漪后台清场', () => {
+  it('⑱ 页签隐藏清会话 + 清透明 + destroy 解绑', () => {
+    const fx = readFileSync(join(root, 'aosp-desktop/js/ripple-fx.js'), 'utf-8');
+    expect(fx).toContain("addEventListener('visibilitychange', this._onVisibilityHidden)");
+    expect(fx).toContain('if (!document.hidden) return');
+    expect(fx).toMatch(/this\.sessions\.length = 0[\s\S]{0,260}gl\.clear\(gl\.COLOR_BUFFER_BIT\)/);
+    expect(fx).toContain("removeEventListener('visibilitychange', this._onVisibilityHidden)");
+  });
+});

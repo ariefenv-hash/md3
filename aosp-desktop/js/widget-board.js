@@ -439,6 +439,7 @@ function wireDataBindings() {
     // ReferenceError: document is not defined → Unhandled Error → 门禁 exit 1 连坐部署跳过；
     // v232 desktop.js typeof rAF 守卫同族纪律，遗留定时器逐站清零）
     if (typeof document === 'undefined') { clearInterval(clockTimer); clockTimer = null; return; }
+    if (typeof document !== 'undefined' && document.hidden) return; // 2026-12-06 后台降载（m3e.js watchdog 同律）
     const nodes = document.querySelectorAll('[data-wb-clock]');
     if (!nodes.length) return;
     const now = new Date();
@@ -485,6 +486,7 @@ function wireDataBindings() {
   scheduleTimer = setInterval(() => {
     // v11.50 #235：同族守卫（60s 周期恰可在 CI 运行窗内落进 teardown 窗口）
     if (typeof document === 'undefined') { clearInterval(scheduleTimer); scheduleTimer = null; return; }
+    if (typeof document !== 'undefined' && document.hidden) return; // 2026-12-06 后台降载（m3e.js watchdog 同律）
     document.querySelectorAll('.widget-card.wb-kind-schedule .widget-inner').forEach((n) => fillSchedule(n));
   }, 60000);
 }
