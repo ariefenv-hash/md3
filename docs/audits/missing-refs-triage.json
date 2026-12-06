@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "generated": "2026-12-06T04:44:50.880Z",
+  "generated": "2026-12-06T06:01:21.459Z",
   "method": "三态分诊（#316·#291 余量批）：抽取逻辑镜像 gen-test-prefix-inventory.mjs v2 三族正则；五态=断言位/守卫位/评论位（主轴）+输入位/伪影位（如实登记扩展）；跨候选优先级 artifact>guard>assertion>input>comment；处置全量 keep（守锚/守卫/数据面/伪影/历史实证）——评论位规范化仅限文档卫生头注不改账面。",
   "stats": {
-    "files": 30,
-    "refs": 42,
-    "assertion": 23,
+    "files": 31,
+    "refs": 43,
+    "assertion": 24,
     "guard": 7,
     "input": 9,
     "comment": 1,
@@ -91,6 +91,10 @@
     {
       "file": "markdown.test.js",
       "refs": 2
+    },
+    {
+      "file": "md3-tokens.test.js",
+      "refs": 1
     },
     {
       "file": "music-a17-sync.test.js",
@@ -601,6 +605,19 @@
         }
       ],
       "note": "负向守卫（toBe(false) 实证）"
+    },
+    {
+      "file": "md3-tokens.test.js",
+      "ref": "spring.js",
+      "state": "assertion",
+      "disposition": "keep（活断言源码锚/纯函数入参·守锚不动——#291 边界②，改即破坏锚语义）",
+      "evidence": [
+        {
+          "lineNo": 202,
+          "line": "    expect(vt).toContain(\"from '../spring.js'\"); // 首版出口漏登记的弹簧物理实现线",
+          "state": "assertion"
+        }
+      ]
     },
     {
       "file": "music-a17-sync.test.js",

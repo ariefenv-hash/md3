@@ -2841,7 +2841,9 @@
           "aosp-desktop/js/ripple-fx.js"
         ],
         "cores": [],
-        "missing": []
+        "missing": [
+          "spring.js"
+        ]
       },
       "note": "非版本前缀，已合常青命名范式"
     },

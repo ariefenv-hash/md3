@@ -90,38 +90,42 @@
 
 关联：#147 / #144 / #145 / #146 / #135 / #140 / #142 / #143 / #76 / #265 / #291
 
-## 六、视觉样式唯一真源（2026-12-06 用户指令「先统一所有视觉样式的来源」）
+## 六、视觉样式唯一真源（2026-12-06，二次收紧「只选取必要的」）
 
-**唯一出口**：`aosp-desktop/js/aosp/visual-tokens.js`。所有视觉样式取值（色板、形状、
-圆角、动效曲线、弹簧档位、涟漪常量、状态层）一律从此处 `import`，禁止在组件 /
-CSS / 应用内另写第二份。该文件**只 re-export 已考证的真值，不定义新数值**。
+**唯一出口**：`aosp-desktop/js/aosp/visual-tokens.js`。只 re-export 已考证真值，
+不定义新数值。二次收紧后只剩 **6 条 UI 真正消费的既有实现线**：
+`monet.js`（HCT/CAM16/TonalPalette）· `theme-color.js`（Monet 风格/codec）·
+`interpolators.js`（AOSP PathInterpolator）· `spring.js`（弹簧物理，首版出口漏登记，
+本轮补齐）· `ripple-engine.js`（AOSP17 RippleShader）· `md3-tokens.css`（CSS 令牌登记）。
+
+**首轮接入的 4 组 drop-in 文件全部退役**（`material-shapes` / `monet-style-spec` /
+`spring-presets` / `m3-spring-spec`）。核查依据：
+
+- 全树扫描：**UI 零消费**，只有出口自身 re-export（等于接了没用）
+- 各自携带 **第二份实现**：第二套 HCT（内联 dynamicColor）、第二套弹簧档位、
+  md3 不使用的 35 个多边形形状 —— 留着恰恰破坏「来源统一」
+- 真值仍留在 `md3e-try/drop-in` 原仓，未丢；需要时按 AOSP17 逐值重接，**不预留死代码**
+- 为已退役接入件补的 `BACK_PROGRESS_INTERPOLATOR` / `EMPHASIZED_INTERPOLATOR`
+  两条别名同步退役，`interpolators.js` 恢复既有唯一实现线
 
 **CSS 令牌唯一真源**：`aosp-desktop/apps/_shared/md3-tokens.css`（41 个 iframe 子应用
 挂载）。宿主 `css/md3-theme.css :root`、`js/theme-engine.js` 运行时注入、
-`css/theme-mode.css` 浅色覆盖必须与之逐字同值。本轮实测出 **27 个漂移角色**
-（`--md-primary` 80%32% vs 82%36%、`--md-surface` 20%7% vs 18%8%、
-`--md-outline` 10%45% vs 10%48% 等），已全部对齐；`tests/md3-tokens.test.js`
-新增第四方一致性断言钉死，防止回归。
+`css/theme-mode.css` 浅色覆盖必须与之逐字同值；首轮已对齐 **27 个漂移角色**
+（`--md-primary` 80%32% vs 82%36% 等），`tests/md3-tokens.test.js` 钉死第四方一致性。
 
-**本轮从 `md3e-try/drop-in` 仅接入的关键文件**（esbuild 逐字转译，仅擦除 TS 类型；
-不含 26 个展示组件、不含字体、不含 CDN、不含 `lib/publicPath.ts`）：
+**UI 样式来源地图**（出口头注 + 本节）：色板 / 形状圆角 / 时长 / 曲线 / 状态层 /
+阴影 → CSS 令牌层；色彩算法 → monet.js；风格 codec → theme-color.js；JS 动效曲线
+→ interpolators.js；弹簧物理 → spring.js；涟漪 → ripple-engine.js；字体 → 本轮不接入。
 
-| 接入件 | drop-in 源 | 补齐的视觉维度 |
-|---|---|---|
-| `material-shapes.js` | `materialShapes.ts` | 35 形状底板 + Morph（md3 此前完全缺） |
-| `monet-style-spec.js` | `monetStyleSpec.ts` + `dynamicColor.ts`(内联依赖) | AOSP17 ThemePicker 风格 spec + 四象限三色拼盘 |
-| `spring-presets.js` | `springPresets.ts` | androidx 弹簧档位表 |
-| `m3-spring-spec.js` | `spring.ts` + `romSystemModules.ts` | M3 expressive / back 弹簧档 |
-
-`dynamicColor.ts` **未整包接入** —— md3 已有 `aosp/monet.js`（HCT/CAM16/TonalPalette）
-作为色彩唯一实现线，整包搬入会制造第二份 HCT。`interpolators.ts` 同样未接入，
-仅在 `aosp/interpolators.js` 补 `BACK_PROGRESS_INTERPOLATOR` / `EMPHASIZED_INTERPOLATOR`
-两条别名（后者与既有 `EMPHASIZED_PATH` 是同一条 AOSP17 `R.interpolator.emphasized`）。
+**组件级场景值显式豁免**（诚实登记，不假装不存在）：宿主 `css/*.css` 内 28 种自创
+`cubic-bezier`（组件专属进出场，如 files-app 进度条 `0.2,0,0.1,1`）与无令牌圆角
+（组件特有的几何圆角值）由各自组件持有并被精确测试锚定，不参与全局
+样式派生、不是第二份实现。按「只选取必要的」**不批量收编**：批量替换会改视觉、
+撞既有精确断言，属改良而非统一来源。改动须走组件车道，不得反向污染令牌层。
 
 **sparkle 统一**：AOSP17 `RippleDrawable.java` L159 `DEFAULT_EFFECT_COLOR = 0x8dffffff`。
-此前 `ripple-fx.js` 会话内硬写 `0.90`、`expressive-ripple.js` 构造默认 `0xE6FFFFFF`、
-`m3e-ripple.js` 镜像 `0.90`，与开关状态层的 `0.553` 并存 → 设置页点击观感割裂。
-本轮全部收敛到 `AOSP_SPARKLE_COLOR`；classic script 通道保留**镜像**并头注钉死来源。
+首轮已把 `ripple-fx` / `expressive-ripple` / `m3-controls` / `m3e-ripple` 四处收敛到
+`AOSP_SPARKLE_COLOR`（classic script 通道保留镜像并头注钉死来源），本轮保持不变。
 
 **字体不在本轮范围**（用户「字体后续再说」）：`OnlineFontLibrary` /
 `VariableFontPlayground` / `@import` 字体 CSS / `--md-font` 一律未动、未接入。

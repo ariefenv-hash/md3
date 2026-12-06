@@ -191,14 +191,19 @@ describe('v12.06 视觉样式唯一真源（AOSP17 · drop-in 关键文件接入
     expect(host['--md-outline']).toBe('hsl(var(--md-h) 10% 48%)');
   });
 
-  it('aosp/visual-tokens.js 是唯一出口：聚合全部真值实现线，不自造数值', () => {
+  it('aosp/visual-tokens.js 是唯一出口：只转出 6 条既有实现线，不自造数值', () => {
     const vt = R('aosp-desktop/js/aosp/visual-tokens.js');
     expect(vt).toContain("export const CSS_TOKEN_SOURCE = 'apps/_shared/md3-tokens.css'");
     expect(vt).toContain("export const AOSP17_BASELINE = 'android-17.0.0_r1@94b4c163'");
-    for (const mod of ['monet.js', 'theme-color.js', 'monet-style-spec.js',
-      'material-shapes.js', 'interpolators.js', 'spring-presets.js',
-      'm3-spring-spec.js', 'ripple-engine.js']) {
+    // 2026-12-06 二次收紧：「只选取必要的」→ 出口只保留 UI 真正消费的既有唯一实现线
+    for (const mod of ['monet.js', 'theme-color.js', 'interpolators.js', 'ripple-engine.js']) {
       expect(vt).toContain(`from './${mod}'`);
+    }
+    expect(vt).toContain("from '../spring.js'"); // 首版出口漏登记的弹簧物理实现线
+    // 头注会记录「已退役」的历史（必要的可追溯性），只核代码面不得再引用
+    const vtCode = vt.split('\n').filter((l) => !/^\s*(\/\/|\*|\/\*)/.test(l)).join('\n');
+    for (const dead of ['monet-style-spec', 'material-shapes', 'spring-presets', 'm3-spring-spec']) {
+      expect(vtCode, dead).not.toContain(dead);
     }
     // 出口只 re-export 真值，不定义新色板（hsl/hex）或新时长（≥4 位 ms）常量；
     // DEFAULT_SEED_HUE = 215 是 CSS :root --md-h 的登记转出，不是自造值。
@@ -231,5 +236,35 @@ describe('v12.06 视觉样式唯一真源（AOSP17 · drop-in 关键文件接入
     }
     expect(R('aosp-desktop/apps/_shared/md3-tokens.css')).toContain('@import url');
     expect(R('aosp-desktop/js/aosp/visual-tokens.js')).toContain('字体不在本轮范围');
+  });
+
+  it('「只选取必要的」：4 组 UI 零消费的 drop-in 接入件全仓零残留', () => {
+    const dead = ['material-shapes', 'monet-style-spec', 'spring-presets', 'm3-spring-spec'];
+    for (const n of dead) {
+      expect(existsSync(join(root, 'aosp-desktop/js/aosp', n + '.js')), n + ' 源码').toBe(false);
+      expect(existsSync(join(root, 'dist/aosp-desktop/js/aosp', n + '.js')), n + ' dist').toBe(false);
+      expect(R('dist/precache-manifest.json'), n + ' precache').not.toContain(n);
+      const vtCode = R('aosp-desktop/js/aosp/visual-tokens.js')
+        .split('\n').filter((l) => !/^\s*(\/\/|\*|\/\*)/.test(l)).join('\n');
+      expect(vtCode, n + ' 出口代码面').not.toContain(n);
+    }
+    // 为已退役接入件补的两条零消费别名也一并退役
+    const itp = R('aosp-desktop/js/aosp/interpolators.js');
+    expect(itp).not.toContain('BACK_PROGRESS_INTERPOLATOR');
+    expect(itp).not.toContain('EMPHASIZED_INTERPOLATOR');
+  });
+
+  it('UI 样式来源地图逐类登记完整，组件级场景值显式豁免（不假装不存在）', () => {
+    const vt = R('aosp-desktop/js/aosp/visual-tokens.js');
+    for (const k of ['色板', '形状 / 圆角', 'JS 动效曲线', '弹簧物理', '涟漪',
+      '状态层', '字体', '组件级场景值', '唯一来源逐类登记']) {
+      expect(vt, k).toContain(k);
+    }
+    // CSS 令牌层确实持有地图里登记的各类令牌组
+    const css = R('aosp-desktop/apps/_shared/md3-tokens.css');
+    for (const t of ['--md-r-sm', '--md-duration-short', '--md-easing-emphasized',
+      '--md-state-hover', '--md-shadow-1']) {
+      expect(css, t).toContain(t);
+    }
   });
 });
