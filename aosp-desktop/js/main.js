@@ -182,7 +182,7 @@ initTaskbar(); // v8.60 #72：平板任务栏（断点 ≥768 与 Dock 互斥切
 initTransientTaskbar(); // v8.62 #74：Transient Taskbar（须在 initTaskbar 后——常驻栏在场互让判定依赖 #72 DOM）
 initMiniWindow();
 
-// v7.85：Android 17 Dual Shade 分家模式（默认 classic；长按 QS 齿轮或 URL ?shadeMode= 切换）。
+// A17：ShadeMode.Dual 分家模式（config_dualShadeEnabledByDefault=true 出厂默认；长按 QS 齿轮或 URL ?shadeMode= 切换）。
 // 置于初始化链末端：内部 applyMode 已 try/catch 防护，绝不能中断前面的启动序列
 initDualShade();
 registerClassicCloser(() => { if (isPullPanelsActive()) closePullPanels(); closeAllApps(); }); // v8.58：shade 开启同步收抽屉（状态机单态语义）

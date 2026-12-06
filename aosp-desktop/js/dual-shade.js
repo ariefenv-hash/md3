@@ -1,30 +1,67 @@
 // ==================== dual-shade.js — Android 17 Dual Shade 分家模式 ====================
-// 源码同构（android17-release @94b4c163）：
-//  * ShadeModeInteractor.kt：ShadeMode.Dual（Settings.Secure.DUAL_SHADE 用户开关，
-//    config_dualShadeEnabledByDefault=true 默认开启）
-//  * OverlayShade.kt：浮动面板宽 = min(shade_panel_width=600dp, 半屏)；QS=TopEnd 右浮、
-//    通知=TopStart 左浮；圆角 overlay_shade_panel_shape_radius=46dp（sw600dp=36dp）；
-//    VerticalExpandContainerSpec 垂直展开容器变换；scrim 变暗
-//  * shade_config.xml：config_invocationGestureSplitRatio=0.75（左75%通知 / 右25% QS）
-//  * 视频1（BV1B7rnBdEHh）实锤：设置页 Panels=Separate / Combined (classic)；
-//    QS 浮动面板顶行 pencil+gear 左 / 电源符号右
+// 真源：docs/reference/frameworks-base/android17-shade（LineageOS 24.0 = A17 基线）
+//  * ShadeMode.kt：Split 已 @Deprecated；scene container 启用时仅 Single / Dual
+//  * ShadeModeInteractor.kt + shade_config.xml：Settings.Secure.DUAL_SHADE 用户开关，
+//    无显式偏好时取 config_dualShadeEnabledByDefault=true（出厂默认 Dual）
+//  * shade_config.xml：config_isFullWidthShade=true、config_invocationGestureSplitRatio=0.75
+//    （start edge→0.75 开通知 / 0.75→end 开 QS）
+//  * OverlayShade.kt：isFullWidth → Alignment.TopCenter；宽 shade_panel_width=600dp；
+//    isFloating=false → 顶部圆角 0 / 底部 46dp（sw600dp 36dp）；小屏两板 sharing a space
+//  * OverlayShade.Colors.panelBackground(blurSupported=transparencyEnabled, withScrim=false)：
+//    面板是半透明材质而非纯色；OverlayScrim 暗化 + #86-H2 全屏 depth-blur + 面板级
+//    backdrop-filter（A17 强化层）+ v7.81 预烘焙壁纸模糊画布，三层叠加透出壁纸
+//  * GridLayoutTypeRepository.kt：dualShadeLayoutType=InfiniteGridLayoutType（Dual 无分页）
+//  * 设置页 Panels = Separate / Combined (classic)；QS 面板顶行 pencil+gear 左 / 电源符号右
 //  * ShadeInterpolation.kt（#144 逐字直译 → aosp/shade-interpolation.js）：拖拽跟手期 scrim α
 //    由 expansion 连续映射（0→0.5 走完，替代本模块原 .open 类二元切换），松手动画期交回
 //    CSS 类过渡；拖拽期 bf 硬切（frost↔motion 互斥律，v8.95 既有设计律）
 
 import { getNotificationScrimAlpha } from './aosp/shade-interpolation.js';
+import { tweenPanelBlurProgress, setPanelBlurProgress } from './desktop-blur.js';
 
 const MODE_KEY = 'android17:shadeMode';
 const GESTURE_SPLIT_RATIO = 0.75; // config_invocationGestureSplitRatio
 
 let suppressNextSettingsClick = false;
+let dualFrostTimer = 0;
 
-/** 当前面板模式：'dual'（Separate 分家，AOSP 17 默认）| 'classic'（Combined 经典单面板） */
+/* A17 OverlayShade 材质：panelBackground(blurSupported=transparencyEnabled) 为半透明色，
+   OverlayScrim 之外还有 #86-H2 全屏 depth-blur underlay（强化层）与 v7.81 预烘焙
+   壁纸模糊画布 —— 三层叠加，通知/控制中心区域绝非纯色。
+   frost↔motion 互斥律：跟手/开合 motion 期不挂静态 bf（软件光栅逐帧重滤波开销极高），
+   落定后一次性淡入；面板级 backdrop-filter 由 .dragging/.no-anim CSS 硬切。 */
+function stopDualFrost() {
+  if (dualFrostTimer) { clearTimeout(dualFrostTimer); dualFrostTimer = 0; }
+  document.querySelectorAll('.dual-panel.frost-on').forEach((p) => p.classList.remove('frost-on'));
+  const u = document.getElementById('ppBlurUnderlay');
+  if (u && u.classList.contains('on')) {
+    u.style.transition = 'none';
+    u.classList.remove('on');
+    void u.offsetWidth; // 强制重排：立即脱离 bf 合成路径
+    u.style.transition = '';
+  }
+}
+
+function syncDualFrost(open) {
+  stopDualFrost();
+  if (!open) { tweenPanelBlurProgress(0, 250); return; }
+  tweenPanelBlurProgress(1, 300);
+  dualFrostTimer = setTimeout(() => {
+    dualFrostTimer = 0;
+    if (!isDualPanelOpen('notif') && !isDualPanelOpen('qs')) return;
+    document.getElementById('ppBlurUnderlay')?.classList.add('on');
+    document.querySelectorAll('.dual-panel.open').forEach((p) => p.classList.add('frost-on'));
+  }, 340); // 与 openPullPanel 的 scheduleUnderlaySettle 同节拍（motion 落定）
+}
+
+/** 当前面板模式：'dual'（Separate 分家，A17 出厂默认）| 'classic'（Combined 经典单面板）
+ *  解析链 = ShadeModeInteractor.kt：body dataset（URL/启动写入）> localStorage 用户偏好
+ *  > config_dualShadeEnabledByDefault=true；脏值一律回落出厂默认。 */
 export function getShadeMode() {
   if (document.body.dataset.shadeMode) return document.body.dataset.shadeMode;
-  let m = 'classic'; // 上线默认：回归安全（AOSP 源码默认 dual，经开关/URL ?shadeMode=dual 可达）
-  try { m = localStorage.getItem(MODE_KEY) || 'classic'; } catch (e) { /* 忽略 */ }
-  if (m !== 'dual' && m !== 'classic') m = 'classic';
+  let m = 'dual'; // config_dualShadeEnabledByDefault=true（无显式偏好时出厂默认 Dual）
+  try { m = localStorage.getItem(MODE_KEY) || 'dual'; } catch (e) { /* 忽略 */ }
+  if (m !== 'dual' && m !== 'classic') m = 'dual';
   return m;
 }
 
@@ -127,15 +164,16 @@ function scrimEl(which) { return document.getElementById(which === 'notif' ? 'du
 export function openDualPanel(which) {
   // A17 ShadeMode.Dual 小屏「sharing a space」：两板共用同一顶部空间，
   // 呼起一块前先收起另一块（左右并列 = 已 @Deprecated 的 Split 形态）。
-  closePanel(which === 'notif' ? 'qs' : 'notif');
+  closePanel(which === 'notif' ? 'qs' : 'notif', false, true); // 切板不摘 frost，避免闪一帧
   const p = panelEl(which);
-  if (!p || p.classList.contains('open')) return;
+  if (!p) return;
   p.classList.add('open');           // CSS: translateY(-105%)→0 + 内容 squish 关键帧
   const s = scrimEl(which);
   if (s) { s.style.opacity = ''; s.classList.add('open'); } // #144：清跟手内联 α，交回 .open 类过渡
+  syncDualFrost(true);
 }
 
-export function closePanel(which, instant = false) {
+export function closePanel(which, instant = false, skipFrost = false) {
   const p = panelEl(which);
   if (!p) return;
   const s = scrimEl(which);
@@ -149,6 +187,7 @@ export function closePanel(which, instant = false) {
     p.classList.remove('no-anim');
     if (s) s.classList.remove('no-anim');
   });
+  if (!skipFrost && !isDualPanelOpen('notif') && !isDualPanelOpen('qs')) syncDualFrost(false);
 }
 
 export function toggleDualPanel(which) {
@@ -174,8 +213,9 @@ function bindHit(hit, which) {
     dragging = true; pid = e.pointerId; startY = e.clientY; movedPx = 0;
     downTs = performance.now();
     const p = panel();
-    p.classList.add('dragging'); // 去过渡，跟手
+    p.classList.add('dragging'); // 去过渡，跟手（面板级 backdrop-filter 同步硬切）
     scrimEl(which)?.classList.add('dragging'); // #144：拖拽期 scrim 过渡硬切 + bf 硬切（frost↔motion 互斥律）
+    stopDualFrost(); // 静态全屏毛玻璃退出合成路径，motion 期零重滤波
     try { hit.setPointerCapture(pid); } catch (err) { /* 忽略 */ }
   });
 
@@ -192,6 +232,9 @@ function bindHit(hit, which) {
     const s = scrimEl(which);
     if (s && !p.classList.contains('open')) {
       s.style.opacity = getNotificationScrimAlpha(over / h).toFixed(3);
+      // 与经典轨道 applyPanelVisual 同款：跟手帧把展开进度交给预烘焙壁纸模糊画布
+      //（纯合成器 opacity，不触发 backdrop 逐帧重滤波；全局开关关闭时内部 no-op）
+      setPanelBlurProgress(Math.min(1, over / h));
     }
   });
 
@@ -323,4 +366,7 @@ export function initDualShade() {
 
   initPopover();
   applyMode(getShadeMode());
+  // 启动序列收口：initQuickSettings 先于本模块执行，URL 参数/存储恢复后必须把
+  // 最终模式广播一次（与 setShadeMode 同一事件通道），否则首屏网格会按出厂默认值错档。
+  document.dispatchEvent(new CustomEvent('md3-shade-mode-changed', { detail: { mode: getShadeMode() } }));
 }

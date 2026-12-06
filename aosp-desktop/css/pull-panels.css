@@ -978,8 +978,8 @@
 }
 
 .qs-action-btn {
-  width: 44px;
-  height: 44px;
+  width: 48px;   /* toolbar_button_size */
+  height: 48px;
   border-radius: 50%;
   background: var(--md-surface-container-high, rgba(255, 255, 255, 0.14));
   color: var(--md-on-surface, #ffffff);
@@ -994,8 +994,8 @@
 }
 
 .qs-action-btn svg {
-  width: 20px;
-  height: 20px;
+  width: 24px;   /* toolbar_button_icon_size */
+  height: 24px;
 }
 
 .qs-action-btn:active {
@@ -1011,8 +1011,9 @@
   color: var(--md-on-surface, #ffffff);
 }
 
+/* toolbar_button_colored_background_size=36dp：48dp 触摸目标内居中的 36dp 彩底圆 */
 .qs-action-btn.power {
-  background: var(--md-primary, #a8c7fa);
+  background: radial-gradient(circle at center, var(--md-primary, #a8c7fa) 0 18px, transparent 18px);
   color: var(--md-on-primary, #042e4e);
   box-shadow: none;
 }
@@ -1916,7 +1917,9 @@ body[data-shade-mode="dual"] .pull-panels-track {
    · width = shade_panel_width = 600dp；shade_panel_margin_horizontal = 0dp
    · isFloating = !isFullWidth = false → topCornerRadius = 0f，bottomCornerRadius = 46dp
    · 顶部平齐状态栏下沿（无浮板间隙）；小屏两板 sharing a space（同一顶部空间）
-   · 底色 = ShadeColors.shadePanel() → --md-shade-panel-fallback
+   · 底色 = OverlayShade.Colors.panelBackground(blurSupported=transparencyEnabled,
+     withScrim=false) —— 半透明材质，绝非纯色；其下 OverlayScrim 暗化 + #86-H2
+     全屏 depth-blur underlay + 本面板级 backdrop-filter 三层叠加，壁纸经模糊透出。
    · 左右各半屏并列（Split）已 @Deprecated，退役 */
 .dual-panel {
   position: fixed;
@@ -1929,7 +1932,12 @@ body[data-shade-mode="dual"] .pull-panels-track {
   max-height: calc(100vh - var(--md-status-bar-height, 30px));
   border-radius: 0 0 46px 46px; /* isFloating=false：顶部 0 / 底部 overlay_shade_panel_shape_radius=46dp */
   overflow: hidden;
-  background: var(--md-shade-panel-fallback, var(--md-surface-container, rgba(28, 30, 34, 0.94)));
+  /* shadePanel() 在 blurSupported 下为半透明色：78% surface + transparent，
+     让 scrim / underlay / 壁纸模糊透出；与纯色 --md-shade-panel-fallback 分道。 */
+  background: color-mix(in srgb, var(--md-shade-panel-fallback, var(--md-surface-container)) 78%, transparent);
+  /* A17 强化层：面板自身再吃一层 backdrop 模糊（scrim 14px 之外），
+     由 .frost-on 在开合落定后一次性挂载（与全屏 underlay 同节拍），
+     隐藏面板与 motion 期不进 backdrop 合成路径，零常驻开销。 */
   box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45);
   transform: translateY(-105%);
   transition: transform 0.42s var(--md-easing-emphasized-decelerate, cubic-bezier(0.05, 0.7, 0.1, 1));
@@ -1938,8 +1946,20 @@ body[data-shade-mode="dual"] .pull-panels-track {
   flex-direction: column;
 }
 
-.dual-panel.no-anim { transition: none; }
-.dual-panel.dragging { transition: none; }
+/* A17 强化层落定态：blur(28px) 面板级 bf，静止态缓存可复用。 */
+.dual-panel.frost-on {
+  backdrop-filter: blur(28px) saturate(1.5);
+  -webkit-backdrop-filter: blur(28px) saturate(1.5);
+}
+
+/* #86-H2 frost↔motion 互斥律：跟手 / 瞬收期 bf 硬切，
+   面板内容逐帧平移不在 backdrop root 内触发全屏重滤波（与 .dual-scrim.dragging 同律）。 */
+.dual-panel.no-anim,
+.dual-panel.dragging {
+  transition: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
 
 /* ShadeMode.Dual 小屏「sharing a space」：QS 与通知各持独立开合面板、
    共用同一顶部空间（config_invocationGestureSplitRatio=0.75 分区呼起），非左右并列。 */
@@ -1971,11 +1991,15 @@ body[data-shade-mode="dual"] .pull-panels-track {
 }
 
 /* QS 面板：顶行（编辑+齿轮 左 / 电源 右，视频1 t5.0 实锤）+ 迁入的经典滚动内容 */
+/* shade_dimens.xml：overlay_qs_layout_toolbar_height / horizontal_padding /
+   toolbar_bottom_padding 逐值落地 */
 .dual-qs-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 14px 18px 6px;
+  height: 48px;
+  padding: 0 16px 8px;
+  box-sizing: border-box;
   flex: none;
 }
 .dual-qs-top .dqt-left,
@@ -1984,7 +2008,7 @@ body[data-shade-mode="dual"] .pull-panels-track {
   align-items: center;
   gap: 14px;
 }
-.dual-qs-top .qs-action-btn { background: transparent; }
+.dual-qs-top .qs-action-btn:not(.power) { background: transparent; }
 
 .dual-panel.qs .panel-scroll {
   flex: 1;
@@ -2543,6 +2567,15 @@ background: color-mix(in srgb, var(--md-on-surface) 12%, transparent);
   scrollbar-width: none;
   border-radius: 24px;
 }
+/* A17 GridLayoutTypeRepository.kt：Dual = InfiniteGridLayoutType
+   —— 单一纵向网格（4 列、宽磁贴 span2），无 HorizontalPager、无 PagerDots。 */
+body[data-shade-mode="dual"] .qs-paged-viewport {
+  display: block;
+  overflow-x: hidden;
+  scroll-snap-type: none;
+}
+body[data-shade-mode="dual"] .qs-page-indicator { display: none; }
+
 .qs-paged-viewport::-webkit-scrollbar { display: none; }
 .qs-paged-viewport:focus-visible {
   outline: 2px solid var(--md-primary);

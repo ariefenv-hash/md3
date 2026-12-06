@@ -70,7 +70,7 @@ describe('v220 B 组：dual-shade.js 真模块行为（happy-dom 实导入）', 
   let dualShade;
 
   beforeEach(async () => {
-    // 隔离：dataset 与存储清零（getShadeMode 优先级 = dataset > localStorage > 默认 classic）
+    // 隔离：dataset 与存储清零（getShadeMode 优先级 = dataset > localStorage > 出厂默认 dual）
     delete document.body.dataset.shadeMode;
     try { localStorage.removeItem('android17:shadeMode'); } catch (e) { /* 忽略 */ }
     // 最小骨架（index.html 内置骨架同构）：有 #dualShadeRoot + 双面板容器时
@@ -88,8 +88,8 @@ describe('v220 B 组：dual-shade.js 真模块行为（happy-dom 实导入）', 
     }
   });
 
-  it('B1 默认 classic（上线默认：回归安全，AOSP 源码默认 dual 经开关/URL 可达）', () => {
-    expect(dualShade.getShadeMode()).toBe('classic');
+  it('B1 出厂默认 dual（config_dualShadeEnabledByDefault=true）', () => {
+    expect(dualShade.getShadeMode()).toBe('dual');
   });
 
   it('B2 setShadeMode 三联写：存储 + body dataset + md3-shade-mode-changed 事件', () => {
@@ -106,7 +106,7 @@ describe('v220 B 组：dual-shade.js 真模块行为（happy-dom 实导入）', 
 
   it('B3 非法模式拒收（写值白名单 dual|classic，其余零副作用）', () => {
     dualShade.setShadeMode('split');
-    expect(dualShade.getShadeMode()).toBe('classic');
+    expect(dualShade.getShadeMode()).toBe('dual');
     expect(document.body.dataset.shadeMode).toBeUndefined();
   });
 
@@ -118,9 +118,9 @@ describe('v220 B 组：dual-shade.js 真模块行为（happy-dom 实导入）', 
     expect(dualShade.getShadeMode()).toBe('classic');
   });
 
-  it('B5 存储脏值钳制归 classic（非 dual/classic 一律回落默认，URL/手改免疫）', () => {
+  it('B5 存储脏值钳制归出厂默认 dual（非 dual/classic 一律回落，URL/手改免疫）', () => {
     try { localStorage.setItem('android17:shadeMode', 'zzz'); } catch (e) { /* 忽略 */ }
-    expect(dualShade.getShadeMode()).toBe('classic');
+    expect(dualShade.getShadeMode()).toBe('dual');
     try { localStorage.removeItem('android17:shadeMode'); } catch (e) { /* 忽略 */ }
   });
 
@@ -170,7 +170,7 @@ describe('v220 C 组：单一真源不另起炉灶（#178 数据孤岛总纲）'
   });
 
   it('C3 双入口文案一致（设置项说明与 Panels 弹层 pp-note 同义，分家/合一语义对齐）', () => {
-    expect(settingsJs).toContain('Separate（分家双栏）');
+    expect(settingsJs).toContain('Separate（分家浮板）');
     expect(settingsJs).toContain('Combined (classic)（单栏合一）');
     const html = src('aosp-desktop/index.html');
     expect(html).toContain('ppModeSeparate');

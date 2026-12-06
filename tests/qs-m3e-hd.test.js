@@ -165,7 +165,7 @@ describe('v7.79 · 页脚与媒体卡', () => {
     expect(html).toContain('qs-build-version');
     expect(html).toContain('class="qs-action-btn ghost" id="qsEditBtn"');
     expect(html).toContain('class="qs-action-btn power" id="qsPowerBtn"');
-    expect(css).toContain('.qs-action-btn.power {\n  background: var(--md-primary, #a8c7fa);');
+    expect(css).toContain('.qs-action-btn.power {\n  background: radial-gradient(circle at center');
   });
 
   test('QS 媒体卡 DOM 存在且默认折叠（media-hidden）', () => {

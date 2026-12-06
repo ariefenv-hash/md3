@@ -95,9 +95,10 @@ describe('v7.85 电源菜单容器变换（按钮位置 → 屏幕中央）', ()
 });
 
 describe('v7.85 Dual Shade 分家模式（dual-shade.js）', () => {
-  it('模式开关：上线默认 classic（回归安全，与 config_dualShadeEnabledByDefault=true 的偏差如实登记），AOSP 源码默认 dual 经开关/URL 可达', () => {
+  it('模式开关：出厂默认 dual（config_dualShadeEnabledByDefault=true），URL/用户偏好可切 classic', () => {
     expect(dualJs).toContain("const MODE_KEY = 'android17:shadeMode'");
-    expect(dualJs).toMatch(/let m = 'classic';/);
+    expect(dualJs).toMatch(/let m = 'dual';/);
+    expect(dualJs).toContain("localStorage.getItem(MODE_KEY) || 'dual'");
   });
 
   it('手势分区 = config_invocationGestureSplitRatio 0.75', () => {

@@ -25,9 +25,10 @@ describe('A17 模式语义（ShadeMode.kt / shade_config.xml）', () => {
     expect(CONFIG()).toContain('name="config_invocationGestureSplitRatio"');
     expect(CONFIG()).toContain('>0.75</item>');
   });
-  it('本仓默认 classic 与真值 dual 的偏差如实登记（非样式，不擅改产品口径）', () => {
-    expect(JS()).toContain('AOSP 源码默认 dual');
-    expect(JS()).toContain("let m = 'classic'");
+  it('出厂默认 dual 落地（config_dualShadeEnabledByDefault=true），无产品口径偏差', () => {
+    expect(JS()).toContain("let m = 'dual'");
+    expect(JS()).toContain("localStorage.getItem(MODE_KEY) || 'dual'");
+    expect(JS()).not.toContain("let m = 'classic'");
   });
 });
 describe('A17 浮板几何（OverlayShade.kt 逐值）', () => {
@@ -52,9 +53,90 @@ describe('A17 浮板几何（OverlayShade.kt 逐值）', () => {
     expect(css).not.toContain('.dual-panel.qs { right: 16px; }');
   });
   it('Dual 小屏 sharing a space：呼起一块先收另一块，0.75 分区保留', () => {
-    expect(JS()).toContain("closePanel(which === 'notif' ? 'qs' : 'notif')");
+    expect(JS()).toContain("closePanel(which === 'notif' ? 'qs' : 'notif', false, true)");
     expect(JS()).toContain('GESTURE_SPLIT_RATIO = 0.75');
     expect(CSS()).toContain('.dual-invocation-zone .diz-hit.notif { width: 75%; }');
     expect(CSS()).toContain('.dual-invocation-zone .diz-hit.qs { width: 25%; }');
+  });
+  it('A17 面板非纯色：panelBackground(blurSupported=true) 半透明 + 强化模糊层', () => {
+    const css = CSS();
+    const block = css.match(/\.dual-panel \{[\s\S]*?\n\}/)?.[0] || '';
+    expect(block).toContain('color-mix(');
+    expect(block).toContain('transparent');
+    // 纯色兜底（不透明 surface-container）不得再作为面板本体底色
+    expect(block).not.toMatch(/background:\s*var\(--md-shade-panel-fallback[^;]*\);/);
+    // scrim 暗化 + 全屏 underlay + 面板级 bf 三层在场
+    expect(css).toContain('.dual-scrim {');
+    expect(css).toContain('backdrop-filter: blur(14px)');
+    expect(css).toContain('.pp-blur-underlay {');
+    expect(css).toContain('backdrop-filter: blur(20px) saturate(1.8)');
+    // 面板级强化层落定后挂类（隐藏面板 / motion 期不进 backdrop 合成路径）
+    expect(css).toContain('.dual-panel.frost-on {');
+    expect(css).toContain('backdrop-filter: blur(28px) saturate(1.5)');
+    // frost↔motion 互斥律：跟手 / 瞬收期硬切 bf
+    expect(css).toMatch(/\.dual-panel\.no-anim,\s*\n\.dual-panel\.dragging \{[^}]*backdrop-filter: none/);
+  });
+  it('dual-shade.js 接上壁纸模糊通道（落定 frost + 跟手预烘焙）', () => {
+    const js = JS();
+    expect(js).toContain("import { tweenPanelBlurProgress, setPanelBlurProgress } from './desktop-blur.js'");
+    expect(js).toContain("document.getElementById('ppBlurUnderlay')?.classList.add('on')");
+    expect(js).toContain('setPanelBlurProgress(Math.min(1, over / h))');
+    expect(js).toContain('stopDualFrost()');
+    expect(js).toContain("classList.add('frost-on')");
+    expect(js).toContain("classList.remove('frost-on')");
+    expect(js).toContain('syncDualFrost(true)');
+    expect(js).toContain('syncDualFrost(false)');
+  });
+});
+
+describe('A17 网格分派（GridLayoutTypeRepository.kt 逐字）', () => {
+  const REPO = () => read('docs/reference/frameworks-base/android17-shade/GridLayoutTypeRepository.kt');
+  const QS = () => read('aosp-desktop/js/quick-settings.js');
+  it('Single=Paginated / Dual=Infinite 真值在卷', () => {
+    expect(REPO()).toContain('defaultLayoutType = flowOf(PaginatedGridLayoutType)');
+    expect(REPO()).toContain('dualShadeLayoutType = flowOf(InfiniteGridLayoutType)');
+  });
+  it('renderQuickSettingsGrid 按模式分派：Dual 单页、无 PagerDots', () => {
+    const q = QS();
+    expect(q).toContain("import { getShadeMode } from './dual-shade.js'");
+    expect(q).toContain("const dualGrid = getShadeMode() === 'dual'");
+    expect(q).toContain('? [activeTiles]');
+    expect(q).toContain(': distributeTiles(activeTiles');
+    expect(q).toContain('if (!dualGrid) pages.forEach');
+    expect(q).toContain("document.addEventListener('md3-shade-mode-changed'");
+    expect(JS()).toContain("document.dispatchEvent(new CustomEvent('md3-shade-mode-changed'");
+    expect(JS()).toContain('启动序列收口');
+  });
+  it('CSS：Dual 无限网格（无 snap / 无分页圆点）', () => {
+    const css = CSS();
+    expect(css).toContain('body[data-shade-mode="dual"] .qs-paged-viewport');
+    expect(css).toContain('scroll-snap-type: none');
+    expect(css).toContain('body[data-shade-mode="dual"] .qs-page-indicator { display: none; }');
+  });
+});
+
+describe('A17 工具栏与磁贴图标（shade_dimens.xml 逐值）', () => {
+  const DIM = () => read('docs/reference/frameworks-base/android17-shade/shade_dimens.xml');
+  it('尺寸真值在卷：48dp 工具栏/按钮/24dp 图标/36dp 彩底/8dp 底 padding', () => {
+    const d = DIM();
+    for (const v of ['overlay_qs_layout_toolbar_height">48dp', 'toolbar_button_size">48dp',
+      'toolbar_button_icon_size">24dp', 'toolbar_button_colored_background_size">36dp',
+      'toolbar_bottom_padding">8dp', 'overlay_qs_layout_horizontal_padding">16dp']) expect(d).toContain(v);
+  });
+  it('CSS 逐值落地（不沿用 44/20/14 18 6 自造值）', () => {
+    const css = CSS();
+    expect(css).toContain('.qs-action-btn {\n  width: 48px;');
+    expect(css).toContain('.qs-action-btn svg {\n  width: 24px;');
+    expect(css).toContain('height: 48px;');
+    expect(css).toContain('padding: 0 16px 8px;');
+    expect(css).toContain('radial-gradient(circle at center');
+    expect(css).not.toContain('padding: 14px 18px 6px;');
+  });
+  it('磁贴图标已对齐（大磁贴 28dp / 普通 32dp），不再改动', () => {
+    const css = CSS();
+    expect(DIM()).toContain('common_tile_default_icon_size">32dp');
+    expect(DIM()).toContain('common_tile_default_large_tile_icon_size">28dp');
+    expect(css).toContain('.qs-tile-icon-wrap svg {\n  width: 28px;\n  height: 28px;');
+    expect(css).toContain('.qs-tile-pill.size-small .qs-tile-icon-wrap svg {\n  width: 32px;\n  height: 32px;');
   });
 });

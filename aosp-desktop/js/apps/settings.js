@@ -2993,7 +2993,8 @@ const settingsApp = {
           <div class="md3-card" style="margin:12px 12px 0;padding:13px 16px;display:flex;align-items:center;gap:10px;">
             <svg viewBox="0 0 24 24" style="width:20px;height:20px;fill:var(--md-primary,hsl(var(--md-h,215) 80% 55%));flex:none;" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
             <div style="font-size:12px;color:var(--md-on-surface-variant,#9a9b9e);line-height:1.5;">
-              Separate（分家双栏）：从屏幕顶部左侧下拉开通知、右侧下拉开快捷设置，两面板独立滚动；
+              Separate（分家浮板）：通知与快捷设置各持独立开合面板、共用同一顶部空间，
+              从顶部起始侧到 0.75 分区下拉开通知、其余分区下拉开快捷设置（A17 出厂默认）；
               Combined (classic)（单栏合一）：下拉一页内既有通知也有快捷设置（经典单面板）。
               切换即时生效；长按快捷设置面板齿轮可随时切换，与此处同一写入通道。
             </div>
@@ -3112,13 +3113,13 @@ const settingsApp = {
           (function() {
             var bindDoc = window.__bindAppDocListener ? function(t, f, o) { window.__bindAppDocListener(t, f, o); } : function(t, f, o) { document.addEventListener(f, o); };
             var MODES = [
-              { id: 'dual', name: 'Separate', desc: '分家双栏' },
+              { id: 'dual', name: 'Separate', desc: '分家浮板' },
               { id: 'classic', name: 'Combined (classic)', desc: '单栏合一' }
             ];
             function curMode() {
               if (window.__dualShade && window.__dualShade.getShadeMode) return window.__dualShade.getShadeMode();
               try { var m = localStorage.getItem('android17:shadeMode'); if (m === 'dual' || m === 'classic') return m; } catch (e) {}
-              return 'classic';
+              return 'dual'; // config_dualShadeEnabledByDefault=true（桥缺失时回落出厂默认）
             }
             function render() {
               var listEl = document.getElementById('shadeModeList');

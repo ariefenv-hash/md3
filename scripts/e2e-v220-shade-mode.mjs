@@ -1,8 +1,8 @@
-// e2e-v220-shade-mode.mjs — #220 ①②③ E2E 核验：面板模式设置项 + 双栏语义/回流 + QS 折合复测
+// e2e-v220-shade-mode.mjs — #220 ①②③ E2E 核验：面板模式设置项 + 分区语义/回流 + QS 折合复测
 // ① 设置 → 通知 → 面板模式（Separate / Combined (classic)）：写入走 dual-shade.js
 //    setShadeMode 单一真源（window.__dualShade 桥），存储复用 'android17:shadeMode'（#178）
-// ② 双栏语义：左 75% / 右 25% invocation 分区（config_invocationGestureSplitRatio）、
-//    双面板独立滚动可同开、classic↔dual 切换通知条目 DOM 迁移回流（moveInto/restoreAll）
+// ② 分区语义：左 75% / 右 25% invocation 分区（config_invocationGestureSplitRatio）、
+//    小屏 sharing a space 互斥开合、classic↔dual 切换通知条目 DOM 迁移回流（moveInto/restoreAll）
 // ③ QS 折合复测（#83 闭环面）：Shade↔QS 场景快速折叠/展开不丢动画、磁贴展开样式还原
 //
 // 用法：MD3_BASE=http://127.0.0.1:8080/aosp-desktop/index.html?nolock=1 node scripts/e2e-v220-shade-mode.mjs
@@ -39,9 +39,14 @@ const r0 = await page.evaluate(() => ({
   root: !!document.getElementById('dualShadeRoot'),
   notifInDual: document.getElementById('dualNotifPanel') ? !!document.getElementById('dualNotifPanel').contains(document.getElementById('notiPanelScroll')) : null,
 }));
-check('R0-1 默认 classic（上线默认：dataset 空、无存储值）', r0.dataset !== 'dual' && r0.ls !== 'dual', JSON.stringify(r0));
+check('R0-1 出厂默认 dual（config_dualShadeEnabledByDefault=true）', r0.dataset === 'dual', JSON.stringify(r0));
 check('R0-2 window.__dualShade 桥在位（getShadeMode/setShadeMode 双入口）', r0.bridge);
 check('R0-3 dualShadeRoot 骨架在位', r0.root);
+
+// 后续 R1–R4 为 #220 原始核验流程（基于 Combined 单面板启动口径）：
+// 显式 ?shadeMode=classic 重启，避免与 A17 出厂默认 Dual 的 R0 结论互相干扰。
+await page.goto(`${BASE}&shadeMode=classic`, { waitUntil: 'domcontentloaded' });
+await sleep(1400);
 
 // ---------------- R4 经典 QS 折合复测（先于模式切换，#83 闭环面回归） ----------------
 log('R4 QS 折合复测：Shade→QS 场景展开 + 快速折叠/展开');
@@ -145,7 +150,7 @@ const sec = await page.evaluate(() => {
   };
 });
 check('R1-1 面板模式设置项渲染（2 行 Separate/Combined）', sec.found && sec.count === 2 && sec.ids.join() === 'dual,classic', JSON.stringify(sec));
-check('R1-2 默认选中 Combined (classic)', sec.active === 'classic');
+check('R1-2 显式 classic 启动选中 Combined (classic)', sec.active === 'classic');
 await page.screenshot({ path: `${OUT}/v220-r1-settings-panels.png` });
 // 切 Separate：写入走 setShadeMode 单一真源
 await page.evaluate(() => document.querySelector('[data-shademode-id="dual"]').click());
@@ -182,12 +187,12 @@ const both = await page.evaluate(() => ({
   qsInView: document.getElementById('dualQsPanel').getBoundingClientRect().width > 100,
 }));
 check('R2-2 左区开通知面板', openNotif);
-check('R2-3 双面板可同开（分家语义：QS 右浮面板独立）', both.notif && both.qs && both.qsInView, JSON.stringify(both));
+check('R2-3 小屏 sharing a space：开 QS 时通知面板收起（Split 双栏已 @Deprecated）', !both.notif && both.qs && both.qsInView, JSON.stringify(both));
 await page.screenshot({ path: `${OUT}/v220-r2-dual-both-open.png` });
 await page.evaluate(() => document.getElementById('dualScrimQs').click());
 await sleep(500);
 const qsClosed = await page.evaluate(() => !document.getElementById('dualQsPanel').classList.contains('open'));
-check('R2-4 scrim 点击关闭 QS 浮板（通知面板不受扰）', qsClosed && both.notif !== undefined);
+check('R2-4 scrim 点击关闭 QS 浮板', qsClosed);
 
 // ---------------- R3 回流复原（#220 ② 回流重排） ----------------
 log('R3 切回 Combined (classic)：节点回流复原');

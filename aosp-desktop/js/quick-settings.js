@@ -13,6 +13,7 @@ import { mediaService } from './media-service.js';
 import { createMediaWave } from './aosp/media-wave.js';
 import { PathInterpolatorCubic } from './aosp/expressive-ripple.js'; // v8.14 #39：U+ 时序 bezier 解析（预采样关键帧）
 import { closePullPanels } from './pull-down-gesture.js';
+import { getShadeMode } from './dual-shade.js'; // A17 GridLayoutTypeRepository 模式分派单一真源
 import { lockNow } from './lock-screen.js';
 import { aodPowerOff } from './aod-ui.js'; // v9.94 #35：熄屏入口（AOD 开→常显覆盖层；关→沿用 lockNow）
 // v9.94 #111：组合键 dispatcher 复用（电源键长按窗常量 + 路由器）
@@ -117,6 +118,8 @@ export function initQuickSettings() {
   restoreBatterySaverState();
   // v9.94 #204：单手模式状态 → 磁贴 active 同源（OneHandedTile.setState 语义：
   // 磁贴 active = 已进入态；状态变化事件由 one-handed.js dispatch，零 import 解耦）
+  // 模式切换（Separate ↔ Combined）后网格形态随之换档：单一真源事件驱动重渲染
+  document.addEventListener('md3-shade-mode-changed', () => renderQuickSettingsGrid());
   window.addEventListener('one-handed-changed', (e) => {
     const ohTile = activeTiles.find((t) => t.id === 'one_handed');
     if (!ohTile) return;
@@ -283,11 +286,17 @@ export function renderQuickSettingsGrid() {
   // 页容量（columns×rows，v11.50 手机竖屏 4×4=16 格）逐页装填（TileLayout.maxTiles 契约），
   // 宽磁贴 span2 占 2 格、满页即封、溢出进下页；保底一页。增删磁贴后全量重分配 =
   // emptyAndInflateOrRemovePages 语义
-  const pages = distributeTiles(activeTiles, {
-    columns: shape.columns,
-    rows: shape.rows,
-    tileWeight: (t) => ((t.size || FACTORY_TILE_SIZES[t.id]) === QS_TILE_SIZES.WIDE ? 2 : 1),
-  });
+  // A17 GridLayoutTypeRepository.kt 逐字分派：defaultLayoutType=PaginatedGridLayoutType
+  // （Single / classic → 分页 + PagerDots），dualShadeLayoutType=InfiniteGridLayoutType
+  // （Dual → 单页 VerticalSpannedGrid，columns=4、宽磁贴 span2、无分页无圆点）。
+  const dualGrid = getShadeMode() === 'dual';
+  const pages = dualGrid
+    ? [activeTiles]
+    : distributeTiles(activeTiles, {
+      columns: shape.columns,
+      rows: shape.rows,
+      tileWeight: (t) => ((t.size || FACTORY_TILE_SIZES[t.id]) === QS_TILE_SIZES.WIDE ? 2 : 1),
+    });
   // 页 DOM：.qs-page（scroll-snap 页容器，ViewPager 语义）承载 .qs-tiles-grid
   // （TileLayout 单页网格；保留类名使 tile-bounce :scope > 直接子级查询零破坏）
   const pageEls = pages.map((pageTiles) => {
@@ -517,7 +526,8 @@ export function renderQuickSettingsGrid() {
   setQsRestorePage(resolveRestorePage(restorePage, pages.length));
   if (indicator) {
     indicator.innerHTML = '';
-    pages.forEach((_, pi) => {
+    // Dual = InfiniteGridLayoutType：源码无 PagerDots，圆点不生成（CSS 同步隐藏容器）
+    if (!dualGrid) pages.forEach((_, pi) => {
       const dot = document.createElement('button');
       dot.type = 'button';
       dot.className = 'qs-page-dot';
