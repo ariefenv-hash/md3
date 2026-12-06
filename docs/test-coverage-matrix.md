@@ -24,7 +24,7 @@
 | music | 音乐 | iframe | music | `lyricCore` | 1/1 | 10 | 40 | core-full |
 | calculator | 计算器 | iframe | calculator | `fxCore` | 1/1 | 5 | 19 | core-full |
 | camera | 相机 | iframe | camera | `cameraCore` | 1/1 | 9 | 35 | core-full |
-| map | 地图 | native | — | — | — | 0 | 132 | ref-only |
+| map | 地图 | native | — | — | — | 0 | 133 | ref-only |
 | notes | 备忘录 | iframe | notes | `notesCore` | 1/1 | 8 | 33 | core-full |
 | reminders | 提醒 | iframe | reminders | — | — | 6 | 16 | ref-only |
 | health | Fit | native | — | — | — | 0 | 7 | ref-only |
@@ -43,7 +43,7 @@
 | translate | 翻译 | iframe | translate | `translateCore` | 1/1 | 11 | 66 | core-full |
 | game2048 | 2048 接龙 | iframe | game2048 | `game2048Core` | 1/1 | 4 | 17 | core-full |
 | books | 图书 | iframe | books | — | — | 2 | 14 | ref-only |
-| files | 文件 | native | — | `filesCore` | 1/1 | 0 | 51 | core-full |
+| files | 文件 | native | — | `filesCore` | 1/1 | 0 | 52 | core-full |
 | recorder | 录音机 | native | — | `recorderCore` | 1/1 | 0 | 5 | core-full |
 | installer | 安装包 | native | — | `installerCore` | 1/1 | 0 | 11 | core-full |
 | reaction | 反应力测试 | iframe | reaction | `rxCore` | 1/1 | 2 | 18 | core-full |

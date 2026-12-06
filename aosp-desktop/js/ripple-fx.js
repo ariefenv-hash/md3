@@ -124,6 +124,19 @@ class SharedRippleLayer {
     window.addEventListener('pointermove', this._onMove, { passive: true });
     window.addEventListener('pointerup', this._onUp, { passive: true });
     window.addEventListener('pointercancel', this._onUp, { passive: true });
+
+    // Web 平台适配（AOSP 无对应逻辑）：上下文丢失后清场并允许下次交互惰性重建，
+    // 避免旧 surface 失效句柄持续驱动 rAF。preventDefault 允许浏览器派发 restored。
+    /** @type {(e: Event) => void} */
+    this._onContextLost = (e) => {
+      e.preventDefault();
+      this._running = false;
+      this.sessions.length = 0;
+      this.pointers.clear();
+      this.surface = null;
+      this.surfaceFailed = false;
+    };
+    this.canvas.addEventListener('webglcontextlost', this._onContextLost);
   }
 
   /** 惰性初始化 WebGL surface（首次真实涟漪时，失败即永久降级） */
@@ -283,7 +296,21 @@ class SharedRippleLayer {
     requestAnimationFrame(this._raf);
   }
 
+  /** 异常兜底（Web 平台适配）：GL 调用抛错时复位 _running，否则 _ensureLoop 会
+   *  永远直接 return、涟漪永久失效；清空会话后等下一次交互重建 surface。 */
   _raf() {
+    try {
+      this._renderFrame();
+    } catch (e) {
+      this._running = false;
+      this.sessions.length = 0;
+      this.pointers.clear();
+      this.surface = null;
+      this.surfaceFailed = false;
+    }
+  }
+
+  _renderFrame() {
     const surface = this.surface;
     if (!surface) { this._running = false; return; }
     const gl = surface.mGl;
@@ -359,6 +386,7 @@ class SharedRippleLayer {
     window.removeEventListener('pointermove', this._onMove);
     window.removeEventListener('pointerup', this._onUp);
     window.removeEventListener('pointercancel', this._onUp);
+    this.canvas.removeEventListener('webglcontextlost', this._onContextLost);
     if (this.canvas.parentNode) this.canvas.parentNode.removeChild(this.canvas);
     layer = null;
   }

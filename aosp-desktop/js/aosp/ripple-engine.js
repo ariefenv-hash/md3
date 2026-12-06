@@ -613,7 +613,34 @@ export class WebGL2RippleRenderer {
       });
     } catch (e) { /* WebGL2 不可用 → isSupported()=false，调用方走 CSS 兜底 */ }
     this.gl = gl;
+    this.contextLost = false;
+    this.frameworkProgram = null;
+    this.systemUiProgram = null;
+    this.quadVao = null;
+    this.quadVbo = null;
     if (!gl) return;
+
+    // Web 平台适配（AOSP 无对应逻辑）：Android framework 代管 GL context，Web 移植
+    // 必须自行处理上下文丢失。丢失后旧 program/vao/vbo 句柄全部失效，若不重建则
+    // isSupported() 仍为真而渲染静默失效。preventDefault 允许浏览器派发 restored。
+    /** @type {(e: Event) => void} */
+    this._onLost = (e) => { e.preventDefault(); this.contextLost = true; };
+    /** @type {() => void} */
+    this._onRestored = () => { this.contextLost = false; this._initGL(); };
+    this.canvas.addEventListener('webglcontextlost', this._onLost);
+    this.canvas.addEventListener('webglcontextrestored', this._onRestored);
+    this._initGL();
+  }
+
+  /** 编译 program 与全屏四边形资源；restored 后旧句柄已失效，需要整体重建 */
+  _initGL() {
+    const gl = this.gl;
+    if (!gl) return;
+    // 旧句柄在 lost 后由 GL 自身作废，重复 delete 是安全 no-op；置空避免悬空引用
+    if (this.frameworkProgram) { gl.deleteProgram(this.frameworkProgram.program); this.frameworkProgram = null; }
+    if (this.systemUiProgram) { gl.deleteProgram(this.systemUiProgram.program); this.systemUiProgram = null; }
+    if (this.quadVbo) { gl.deleteBuffer(this.quadVbo); this.quadVbo = null; }
+    if (this.quadVao) { gl.deleteVertexArray(this.quadVao); this.quadVao = null; }
 
     this.frameworkProgram = createProgram(gl, VERTEX_SHADER_GLSL, FRAMEWORK_FRAGMENT_SHADER_GLSL, FRAMEWORK_UNIFORM_NAMES);
     this.systemUiProgram = createProgram(gl, VERTEX_SHADER_GLSL, SYSTEMUI_FRAGMENT_SHADER_GLSL, SYSTEMUI_UNIFORM_NAMES);
@@ -630,7 +657,11 @@ export class WebGL2RippleRenderer {
     this.quadVbo = vbo;
   }
 
-  isSupported() { return this.gl !== null; }
+  /** 上下文丢失期间返回 false，让调用方走兜底而不是对着失效 GL 空转 */
+  isSupported() {
+    if (this.gl === null || this.contextLost) return false;
+    return !(typeof this.gl.isContextLost === 'function' && this.gl.isContextLost());
+  }
 
   /**
    * 渲染全部未完成会话到离屏 canvas（物理像素 = CSS × dpr，dpr 不设钳制）。
@@ -639,7 +670,8 @@ export class WebGL2RippleRenderer {
    */
   renderSessions(sessions, widthCss, heightCss, dpr, nowMs) {
     const gl = this.gl;
-    if (!gl || !this.frameworkProgram || !this.systemUiProgram || !this.quadVao) return;
+    if (!gl || this.contextLost || (typeof gl.isContextLost === 'function' && gl.isContextLost())) return;
+    if (!this.frameworkProgram || !this.systemUiProgram || !this.quadVao) return;
 
     const pw = Math.max(1, Math.round(widthCss * dpr));
     const ph = Math.max(1, Math.round(heightCss * dpr));
@@ -760,6 +792,8 @@ export class WebGL2RippleRenderer {
   }
 
   dispose() {
+    if (this._onLost) this.canvas.removeEventListener('webglcontextlost', this._onLost);
+    if (this._onRestored) this.canvas.removeEventListener('webglcontextrestored', this._onRestored);
     const gl = this.gl;
     if (!gl) return;
     if (this.frameworkProgram) gl.deleteProgram(this.frameworkProgram.program);

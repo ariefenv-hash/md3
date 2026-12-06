@@ -129,3 +129,52 @@
 
 **字体不在本轮范围**（用户「字体后续再说」）：`OnlineFontLibrary` /
 `VariableFontPlayground` / `@import` 字体 CSS / `--md-font` 一律未动、未接入。
+
+## 七、性能与稳定性（2026-12-06 · 停止接入剩余组件）
+
+用户裁决：「专注于优化性能以及稳定性，剩余的用不到的组件就没有必要做了」。
+据此**封存**：drop-in 26 个展示组件、在线字体馆 / 可变字体、`lib/publicPath.ts`
+等未接入件一律不再做；第六节已退役的 4 组死代码保持清除态。本节只登记性能与
+稳定性改动：**不新增视觉、不改 AOSP17 真值、不降级任何既有断言**。
+
+### 7.1 SW 首装预缓存分批（削峰）
+
+- 病灶：`sw.js` install 把 precache-manifest 全部条目一次性交给
+  `Promise.allSettled(files.map(...))`。清单 394 条时，浏览器每域连接上限下其余
+  请求长时间排队；弱网排队超时计入 `failed` → #151 零失败激活门把更新永久卡在
+  waiting；瞬时创建全部 Request/Promise 也抬高内存峰值。
+- 改法：固定小批（8）串行推进，批内 `Promise.allSettled`，`results` 汇总后
+  `failed = results.filter(...)`。**条目全集、失败统计、零失败门、首次安装降级
+  语义、SW_PRECACHE_PARTIAL 广播逐项不变**，只削平并发洪峰。
+- 量化（vm 真实执行 `sw.js` install，不是等价模拟）：清单 394 → `cache.add`
+  394/394 全覆盖，峰值并发 **394 → 8（49.3×）**；零失败 `skipWaiting` 1 次；
+  注入 2 条失败时 `skipWaiting` 0 次 + PARTIAL 广播 1 次；首次安装放行 1 次。
+- 守护：`tests/sw-install-gate.test.js` ⑧⑨⑩；既有 ①–⑦ 门控断言全绿。
+
+### 7.2 WebGL 上下文丢失恢复（稳定性）
+
+AOSP17 的 `RippleShader` 由 Android framework 代管 GL context；**Web 移植必须自行
+处理上下文丢失，属 Web 平台适配，AOSP 无对应逻辑**，不得当成真值回归。
+
+旧实现四处入口全无 `webglcontextlost` 监听：`ripple-fx.js`（全站主通道）、
+`aosp/expressive-ripple.js`（shader 载体）、`aosp/ripple-engine.js`（共享离屏
+渲染器）、`charging-ripple.js`（充电涟漪）。后果：丢失后失效 program/vao 句柄
+继续驱动 rAF；`gl.*` 抛错时 `_running` 永远停在 true，`_ensureLoop()` 直接
+return → **涟漪永久失效**；共享渲染器 `isSupported()` 仍返回 true → 静默空绘。
+
+- 共享渲染器：`preventDefault()` 允许 restored；lost 时 `isSupported()` 与
+  `renderSessions()` 早退；restored 时 `_initGL()` 整体重建 program/vao/vbo；
+  `dispose()` 解绑监听。
+- 主通道 / 载体：`_raf` 薄包装 + `_renderFrame` 异常兜底，任何 GL 抛错都复位
+  `_running`、清空会话与失效 surface，等下次交互惰性重建。
+- 充电涟漪：lost 时清场并复位 `playing`；播完删除 program/buffer 释放句柄，
+  避免频繁充电沿累积 GL 句柄逼近 WebView 上下文数量上限。
+  **不调 `loseContext()`** —— frostwaste 实证会在 Android WebView 产生一帧
+  白/黑合成帧（白闪），只清成全透明再移除。
+- 守护：`tests/ripple-overlay.test.js` 新增 2 条源码锚定。
+
+### 7.3 明确不做（封存清单）
+
+- drop-in 26 个展示组件（含 `M3CoreComponentsGallery` 等官方 Web 对照素材）
+- 在线字体馆 / 可变字重 / `@import` 字体 CSS / `--md-font`
+- 组件级自创 `cubic-bezier` 与无令牌几何圆角的批量收编（属视觉改良，非性能）

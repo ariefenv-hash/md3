@@ -73,3 +73,46 @@ describe('v151 SW 全有或全无激活门 (#151)', () => {
     expect(launcherSrc).toMatch(/updatePill\.remove\(\);\s*updatePill\s*=\s*null/);
   });
 });
+
+// ==================== 2026-12-06 首装预缓存分批（性能/稳定性） ====================
+// 背景：清单规模持续增长后，旧实现把全部条目一次性交给 Promise.allSettled，
+// 浏览器每域连接上限下其余请求长时间排队，弱网下排队超时计入 failed →
+// #151 零失败激活门把更新永久卡在 waiting；瞬时创建全部 Request/Promise 也抬高内存峰值。
+// 分批只削平并发洪峰：条目全集、失败统计、零失败门与首次安装降级语义逐项不变。
+describe('2026-12-06 首装预缓存分批削峰', () => {
+  it('⑧ 源码锚：固定小批串行推进，旧的一次性全量并发不得复辟', () => {
+    expect(swSrc).toMatch(/const PRECACHE_BATCH_SIZE = 8;/);
+    expect(swSrc).toMatch(/for \(let i = 0; i < files\.length; i \+= PRECACHE_BATCH_SIZE\)/);
+    expect(swSrc).toMatch(/results\.push\(\.\.\.settled\)/);
+    expect(swSrc).toMatch(/failed = results\.filter\(\(r\) => r\.status === 'rejected'\)\.length/);
+    expect(swSrc).not.toMatch(/Promise\.allSettled\(\s*files\.map/);
+  });
+
+  it('⑨ 门控语义不随分批改变：零失败才接管、部分失败广播、首次安装放行', () => {
+    expect(swSrc).toMatch(/installVerified\s*=\s*failed\s*===\s*0/);
+    expect(swSrc).toMatch(/if\s*\(\s*installVerified\s*\|\|\s*!prevActive\s*\)/);
+    expect(swSrc).toMatch(/SW_PRECACHE_PARTIAL['"],\s*failed,\s*total/);
+    expect(swSrc).toMatch(/installVerified\s*=\s*!self\.registration\.active/);
+  });
+
+  it('⑩ 算法等价：分批峰值并发钉在批大小，失败统计与全量并发一致', async () => {
+    const files = Array.from({ length: 394 }, (_, i) => `f${i}.js`);
+    const BATCH = 8;
+    let inFlight = 0, peak = 0;
+    const results = [];
+    for (let i = 0; i < files.length; i += BATCH) {
+      const settled = await Promise.allSettled(files.slice(i, i + BATCH).map(async (u) => {
+        inFlight++; peak = Math.max(peak, inFlight);
+        await Promise.resolve();
+        inFlight--;
+        if (u === 'f13.js' || u === 'f257.js') throw new Error('simulated 404');
+        return u;
+      }));
+      results.push(...settled);
+    }
+    expect(results.length).toBe(files.length);          // 全集覆盖不变
+    expect(peak).toBe(BATCH);                          // 峰值被钉在小批
+    expect(results.filter((r) => r.status === 'rejected').length).toBe(2);
+    expect(files.length).toBeGreaterThan(BATCH);        // 对照：旧实现峰值等于清单长度
+  });
+});

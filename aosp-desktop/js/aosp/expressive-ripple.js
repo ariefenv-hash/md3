@@ -449,7 +449,18 @@ class ExpressiveRippleSurface {
             requestAnimationFrame(this._raf);
         }
     }
+    /** 异常兜底（Web 平台适配）：上下文失效/GL 抛错时复位 _running 并清场，
+     *  避免 _ensureLoop 永久短路导致涟漪彻底停止。 */
     _raf() {
+        try {
+            this._renderFrame();
+        } catch (e) {
+            this._running = false;
+            this.mSessions.length = 0;
+            this.mDownPointers.clear();
+        }
+    }
+    _renderFrame() {
         const gl = this.mGl;
         const now = AnimationUtils.currentAnimationTimeMillis();
         gl.viewport(0, 0, this.mCanvas.width, this.mCanvas.height);

@@ -4125,7 +4125,9 @@
       "evidence": {
         "living_assets": [
           "aosp-desktop/js/aosp/expressive-ripple.js",
-          "aosp-desktop/js/ripple-fx.js"
+          "aosp-desktop/js/ripple-fx.js",
+          "aosp-desktop/js/aosp/ripple-engine.js",
+          "aosp-desktop/js/charging-ripple.js"
         ],
         "cores": [],
         "missing": []

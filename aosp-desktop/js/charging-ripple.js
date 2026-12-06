@@ -229,6 +229,13 @@ function playRipple(opts) {
   canvas.setAttribute('aria-hidden', 'true');
   canvas.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:98500;';
   document.body.appendChild(canvas);
+  // Web 平台适配（AOSP 无对应逻辑）：短生命周期涟漪遇到上下文丢失直接清场，
+  // 否则失效 GL 会卡住 playing 门，后续充电沿永远不再播放。
+  canvas.addEventListener('webglcontextlost', (e) => {
+    e.preventDefault();
+    playing = false;
+    try { canvas.remove(); } catch (err) {}
+  });
   const gl = canvas.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false });
   if (!gl) { try { canvas.remove(); } catch (e) {} return; } // WebGL2 缺失：静默降级
 
@@ -281,8 +288,15 @@ function playRipple(opts) {
     const raw = Math.min(1, elapsed / DURATION);
     if (raw >= 1 || !canvas.isConnected) {
       playing = false;
-      gl.clearColor(0, 0, 0, 0);
-      gl.clear(gl.COLOR_BUFFER_BIT);
+      // 先清成全透明再移除；不调 loseContext（frostwaste 实证会在 Android WebView
+      // 产生一帧白/黑合成帧）。随后释放本次 program/buffer，避免频繁充电沿累积
+      // GL 句柄逼近 WebView 的上下文数量上限。上下文已失效时 GL 调用会抛错，整体容错。
+      try {
+        gl.clearColor(0, 0, 0, 0);
+        gl.clear(gl.COLOR_BUFFER_BIT);
+        gl.deleteProgram(prog);
+        gl.deleteBuffer(buf);
+      } catch (e) { /* 上下文失效：忽略，canvas 照常移除 */ }
       try { canvas.remove(); } catch (e) {}
       return;
     }

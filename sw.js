@@ -6,11 +6,15 @@
  *  - 版本迭代机制：每次构建时 vite.config.js 的 copyStaticAndPrecache 插件会把
  *    本文件中的 __BUILD_ID__ 替换为本次构建 id → sw.js 字节内容变化 → 浏览器
  *    byte-diff 检测到 SW 更新 → 重新 install 全量预缓存新产物 → activate 清理旧缓存
- *  - install：读取构建期生成的 precache-manifest.json，用 {cache:'reload'} 逐个
+ *  - install：读取构建期生成的 precache-manifest.json，用 {cache:'reload'} 分批
  *    预缓存全部产物（绕过 HTTP 缓存，保证缓存的字节与服务器真实内容一致）；
- *    单个失败不阻断安装（Promise.allSettled）。v9.04(#151) 激活门：仅预缓存零失败
- *    才 skipWaiting 接管；部分失败保持 waiting（旧完整版本继续服务，广播
- *    SW_PRECACHE_PARTIAL 供页面抑制更新胶囊），仅首次安装（无旧版可保）照常放行
+ *    单个失败不阻断安装（Promise.allSettled）。2026-12-06 性能/稳定性：旧实现把
+ *    清单全部条目一次性并发，浏览器每域连接上限下其余请求长时间排队，弱网下
+ *    排队超时即计入失败 → 零失败激活门把更新永久卡在 waiting；同时瞬时创建全部
+ *    Request/Promise 抬高内存峰值。改为固定小批串行推进：条目全集、失败统计、
+ *    v9.04(#151) 零失败激活门与首次安装降级语义逐项不变，仅削平并发洪峰。
+ *    仅预缓存零失败才 skipWaiting 接管；部分失败保持 waiting（旧完整版本继续服务，
+ *    广播 SW_PRECACHE_PARTIAL 供页面抑制更新胶囊）
  *  - activate：删除所有历史旧缓存（aosp-sim-cache- 初代 / zeekr-cache- 误植代 / geek-cache- 旧版本，排除当前），clients.claim() 立即接管
  *  - fetch：仅拦截同源 GET；cacheFirst —— 命中缓存直接响应；未命中回源并回填缓存；
  *    回源失败时导航请求回退应用外壳（离线可打开页面），其余返回 503
@@ -46,10 +50,17 @@ self.addEventListener('install', (event) => {
         const manifest = await manifestRes.json();
         const files = Array.isArray(manifest.files) ? manifest.files : [];
         total = files.length;
-        // 逐个预缓存：单个资源失败只记录、不阻断整体安装（是否接管由下方激活门裁决）
-        const results = await Promise.allSettled(
-          files.map((url) => cache.add(new Request(url, { cache: 'reload' })))
-        );
+        // 固定小批串行推进：单条失败只记录、不阻断整体安装（是否接管由下方激活门裁决）。
+        // 与旧的一次性全量并发相比，峰值并发被钉在批大小上，失败统计与全集覆盖不变。
+        const PRECACHE_BATCH_SIZE = 8;
+        const results = [];
+        for (let i = 0; i < files.length; i += PRECACHE_BATCH_SIZE) {
+          const batch = files.slice(i, i + PRECACHE_BATCH_SIZE);
+          const settled = await Promise.allSettled(
+            batch.map((url) => cache.add(new Request(url, { cache: 'reload' })))
+          );
+          results.push(...settled);
+        }
         failed = results.filter((r) => r.status === 'rejected').length;
         installVerified = failed === 0;
         console.log(`[SW] 版本 ${VERSION} 构建 ${BUILD_ID} 预缓存完成：${total - failed}/${total}`);

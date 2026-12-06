@@ -150,3 +150,39 @@ describe('v8.13 #38 源码锚定（防回退）', () => {
     expect(parseColorToVec4('rgba(255,0,0,1)')).toEqual([1, 0, 0, 1]);
   });
 });
+
+// ==================== 2026-12-06 WebGL 上下文丢失恢复（稳定性） ====================
+// Web 平台适配（AOSP 无对应逻辑）：Android framework 代管 GL context，Web 移植必须
+// 自行处理丢失。旧实现四处入口全无监听，丢失后失效句柄继续驱动 rAF，或 _running
+// 因 GL 抛错永远停在 true 导致 _ensureLoop 永久短路（涟漪彻底失效）。
+describe('2026-12-06 WebGL 上下文丢失恢复', () => {
+  const SRC = (f) => readFileSync(join(root, f), 'utf-8');
+  it('共享渲染器：preventDefault + restored 重建 + isSupported 早退 + 渲染早退 + dispose 解绑', () => {
+    const e = SRC('aosp-desktop/js/aosp/ripple-engine.js');
+    expect(e).toContain("addEventListener('webglcontextlost'");
+    expect(e).toContain("addEventListener('webglcontextrestored'");
+    expect(e).toContain('e.preventDefault()');
+    expect(e).toContain('this._initGL()');
+    expect(e).toMatch(/isSupported\(\)[\s\S]{0,180}contextLost/);
+    expect(e).toMatch(/renderSessions\([\s\S]{0,320}isContextLost/);
+    expect(e).toContain("removeEventListener('webglcontextlost'");
+  });
+
+  it('主涟漪层 / 载体 / 充电涟漪：清场、异常兜底、资源释放逐项在册', () => {
+    const fx = SRC('aosp-desktop/js/ripple-fx.js');
+    expect(fx).toContain("addEventListener('webglcontextlost'");
+    expect(fx).toContain('e.preventDefault()');
+    expect(fx).toContain('_renderFrame()');
+    expect(fx).toMatch(/catch \(e\)[\s\S]{0,220}this\._running = false/);
+    const ex = SRC('aosp-desktop/js/aosp/expressive-ripple.js');
+    expect(ex).toContain('_renderFrame()');
+    expect(ex).toMatch(/catch \(e\)[\s\S]{0,200}this\._running = false/);
+    const ch = SRC('aosp-desktop/js/charging-ripple.js');
+    expect(ch).toContain("addEventListener('webglcontextlost'");
+    expect(ch).toContain('playing = false');
+    expect(ch).toContain('gl.deleteProgram(prog)');
+    expect(ch).toContain('gl.deleteBuffer(buf)');
+    // 不调 loseContext：frostwaste 实证会在 Android WebView 产生一帧白/黑合成帧
+    expect(ch).not.toContain('loseContext(');
+  });
+});
