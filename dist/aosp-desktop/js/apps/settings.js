@@ -2342,7 +2342,8 @@ import{ICONS as i}from"../icons.js";import{getAppIconSVG as k}from"../app-icons.
           <div class="md3-card" style="margin:12px 12px 0;padding:13px 16px;display:flex;align-items:center;gap:10px;">
             <svg viewBox="0 0 24 24" style="width:20px;height:20px;fill:var(--md-primary,hsl(var(--md-h,215) 80% 55%));flex:none;" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
             <div style="font-size:12px;color:var(--md-on-surface-variant,#9a9b9e);line-height:1.5;">
-              Separate\uFF08\u5206\u5BB6\u53CC\u680F\uFF09\uFF1A\u4ECE\u5C4F\u5E55\u9876\u90E8\u5DE6\u4FA7\u4E0B\u62C9\u5F00\u901A\u77E5\u3001\u53F3\u4FA7\u4E0B\u62C9\u5F00\u5FEB\u6377\u8BBE\u7F6E\uFF0C\u4E24\u9762\u677F\u72EC\u7ACB\u6EDA\u52A8\uFF1B
+              Separate\uFF08\u5206\u5BB6\u6D6E\u677F\uFF09\uFF1A\u901A\u77E5\u4E0E\u5FEB\u6377\u8BBE\u7F6E\u5404\u6301\u72EC\u7ACB\u5F00\u5408\u9762\u677F\u3001\u5171\u7528\u540C\u4E00\u9876\u90E8\u7A7A\u95F4\uFF0C
+              \u4ECE\u9876\u90E8\u8D77\u59CB\u4FA7\u5230 0.75 \u5206\u533A\u4E0B\u62C9\u5F00\u901A\u77E5\u3001\u5176\u4F59\u5206\u533A\u4E0B\u62C9\u5F00\u5FEB\u6377\u8BBE\u7F6E\uFF08A17 \u51FA\u5382\u9ED8\u8BA4\uFF09\uFF1B
               Combined (classic)\uFF08\u5355\u680F\u5408\u4E00\uFF09\uFF1A\u4E0B\u62C9\u4E00\u9875\u5185\u65E2\u6709\u901A\u77E5\u4E5F\u6709\u5FEB\u6377\u8BBE\u7F6E\uFF08\u7ECF\u5178\u5355\u9762\u677F\uFF09\u3002
               \u5207\u6362\u5373\u65F6\u751F\u6548\uFF1B\u957F\u6309\u5FEB\u6377\u8BBE\u7F6E\u9762\u677F\u9F7F\u8F6E\u53EF\u968F\u65F6\u5207\u6362\uFF0C\u4E0E\u6B64\u5904\u540C\u4E00\u5199\u5165\u901A\u9053\u3002
             </div>
@@ -2461,13 +2462,13 @@ import{ICONS as i}from"../icons.js";import{getAppIconSVG as k}from"../app-icons.
           (function() {
             var bindDoc = window.__bindAppDocListener ? function(t, f, o) { window.__bindAppDocListener(t, f, o); } : function(t, f, o) { document.addEventListener(f, o); };
             var MODES = [
-              { id: 'dual', name: 'Separate', desc: '\u5206\u5BB6\u53CC\u680F' },
+              { id: 'dual', name: 'Separate', desc: '\u5206\u5BB6\u6D6E\u677F' },
               { id: 'classic', name: 'Combined (classic)', desc: '\u5355\u680F\u5408\u4E00' }
             ];
             function curMode() {
               if (window.__dualShade && window.__dualShade.getShadeMode) return window.__dualShade.getShadeMode();
               try { var m = localStorage.getItem('android17:shadeMode'); if (m === 'dual' || m === 'classic') return m; } catch (e) {}
-              return 'classic';
+              return 'dual'; // config_dualShadeEnabledByDefault=true\uFF08\u6865\u7F3A\u5931\u65F6\u56DE\u843D\u51FA\u5382\u9ED8\u8BA4\uFF09
             }
             function render() {
               var listEl = document.getElementById('shadeModeList');

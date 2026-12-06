@@ -9,8 +9,16 @@
 1. **官方 Web 版不是基准**：`@material/web`、Material Design 3 官网的 Web 组件 / 曲线 / 令牌表，是**为浏览器做过取舍的二次改造**（官方 Web conversion table 只是「用曲线尽量模拟弹簧」的等效近似）。可看效果、找线索，**不得当作真值，不得据此判定「源码就是这样」**。
 2. **真值来源**：AOSP `frameworks/base`（含 `packages/SystemUI`、`packages/EasterEgg/landroid`）、`packages/apps/ThemePicker` / `WallpaperPicker2`、MDC-Android、androidx Compose material3、MCU 的 **Kotlin / Java / XML / res** 原文；常量、状态机、动效 spec 逐字照抄。
 3. **类原生系统也可看**：Pixel 出厂实现、LineageOS 等类原生 ROM 的 framework / SystemUI 实现属同源旁证，可交叉验证；与 AOSP 冲突时**仍以 AOSP 17 为准**。
-4. **取证通道**：国内镜像 TUNA / USTC / **BFSU** 的 `git ls-remote` + `git clone --filter=blob:none` 按需取 blob；`android.googlesource.com` / `cs.android.com` 被出口策略 403，不走 Gitiles / `?format=TEXT` 单文件接口；GitHub `aosp-mirror` 停更（2025-11-12）且无 17 tag，不可用于 A17。
-5. **已落地的本地真源**：`ariefenv-hash/md3e-aosp-sources` → `A17_SOURCES.tsv` / `aosp17/`（103 文件，逐文件 sha256 见 `manifest.a17.sha256`）。
+4. **取证通道（2026-12-06 三家实测更正）**：BFSU `mirrors.bfsu.edu.cn/git/AOSP` / TUNA `mirrors.tuna.tsinghua.edu.cn/git/AOSP` / USTC `mirrors.ustc.edu.cn/aosp` **三家均已同步 A17**，`git ls-remote` 只读 ref 广告全部 rc=0、SHA 逐字一致；按需取 blob 用 `git clone --filter=blob:none`。pack 阶段的 I/O 失败 / sparse 405 是通道问题，**不是源端没同步**，不得据此下「镜像没 A17」的结论。
+
+   | 项目 | A17 r1 tag | peeled | r2 tag | peeled |
+   |---|---|---|---|---|
+   | `platform/manifest` | `7a9e46ba` | `5bc9a7ce` | `d40c0472` | `8946a827` |
+   | `platform/frameworks/base` | `23149ba1` | `94b4c163` | `7ebd30a3` | `008444ab` |
+
+   （旧记录把 `94b4c163` 写成 manifest commit，实为 **frameworks/base** 的 peeled commit，已更正。）分支另有 `android17-qpr2-release` `ca5ae5d0` / `008444ab`、`android17-release`、`android17-security-release`。
+   真正停更在 A16 的只有 GitHub `aosp-mirror`（2025-11-12，无 17 tag），不可用于 A17；`android.googlesource.com` / `cs.android.com` / `dl.google.com` / `maven.google.com` 本侧 403 `policy_default_denied`，`git://` 9418 假通，不走 Gitiles `?format=TEXT` 单文件接口。
+5. **已落地的本地真源**：`ariefenv-hash/md3e-aosp-sources` → `A17_SOURCES.tsv` / `aosp17/`（103 文件，逐文件 sha256 见 `manifest.a17.sha256`）；本仓 `docs/reference/frameworks-base/android17-ripple/` 另收 **AOSP17 framework 涟漪四份官方原文逐字副本** + `A17_RIPPLE_TRUTH.md` 逐值表（含 `0x8dffffff` / 450 / 375 / 7000 / 2.3 / 2.1 / MAX_RIPPLES=10 与三处证伪），由 `git show 94b4c163:<path>` 导出。
 6. 语义冲突（如「平滑不突兀」与源码 spring 过冲）时：**先按源码落地并标注差异**，交用户裁决；不擅自用 Web 版或自创参数替换。
 
 > 本条覆盖并升级 `md3e-try` README「铁律 6」（2026-11-28）。所有新会话、新仓库、新移植一律先读本条。

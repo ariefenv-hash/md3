@@ -33,7 +33,14 @@ describe('v11.61 涟漪引擎入库（asset-drop aosp-ripple-port → aosp/rippl
     expect(E).toContain('AOSP_MAX_RIPPLES = 10');
     expect(E).toContain('AOSP_RADIUS_MULTIPLIER = 2.3');
     expect(E).toContain('AOSP_DENSITY_SCALE = 2.1');
-    expect(E).toContain('AOSP_SYSTEMUI_DURATION = 3000'); // Android 17 DEFAULT_RIPPLE_EFFECT_DURATION
+    // 2026-12-06 按 AOSP17 官方原文 + drop-in 第 41 轮更正：3000ms 查无源码依据，
+    // 退役为真值表 1750 / 1500 / 800；旧名保留为 @deprecated 兼容别名。
+    expect(E).toContain('AOSP_RIPPLE_VIEW_DURATION = 1750');
+    expect(E).toContain('AOSP_MEDIA_TOUCH_RIPPLE_DURATION = 1500');
+    expect(E).toContain('AOSP_AUTH_RIPPLE_DURATION = 800');
+    expect(E).toContain('AOSP_SPARKLE_COLOR = 0x8dffffff');
+    expect(E).toContain('@deprecated 无源码依据的自创值');
+    expect(E).not.toContain('AOSP_SYSTEMUI_DURATION = 3000');
   });
 
   it('双着色器直译在场（framework RippleShader.java + systemui RippleShader.kt + SDF mask）', () => {

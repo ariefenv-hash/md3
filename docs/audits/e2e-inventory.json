@@ -1692,7 +1692,7 @@
       "tier": "B",
       "tierOverride": "",
       "vPrefix": true,
-      "lines": 229,
+      "lines": 234,
       "importsPlaywright": true,
       "writesArtifacts": [],
       "referencedByNpm": false,
@@ -2043,12 +2043,12 @@
       "tier": "B",
       "tierOverride": "v7.785 时点「真实浏览器核验」一次性取证卷（头注实读「e2e-v785.mjs — v7.85 E2E 核验：AOSP 官方三图标重绘 + Dual Shade 分家模式 +」）——v 前缀裸数形态（无行为后缀缀点）机械正则缺口，#291 命名纪律延伸批留改名通道",
       "vPrefix": false,
-      "lines": 284,
+      "lines": 300,
       "importsPlaywright": true,
       "writesArtifacts": [],
       "referencedByNpm": false,
       "referencedByWorkflows": false,
-      "head": "A 段：classic 默认页（图标 + 竖柄 + 电源菜单 + 模式弹层）"
+      "head": "A 段：显式 Combined (classic)（图标 + 竖柄 + 电源菜单 + 模式弹层）"
     },
     {
       "file": "scripts/e2e-v799-network-subpage.mjs",

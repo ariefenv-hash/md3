@@ -1,7 +1,8 @@
 // ==================== ripple-fx.js — M3E 点击涟漪全局集成（Issue #4 附件采纳） ====================
 //
-// Android 16 / API 36 Expressive Ripple（RippleShader + RippleAnimationSession 的
-// JS 1:1 移植，见 aosp/expressive-ripple.js）接入宿主交互组件。
+// AOSP android-17.0.0_r1 Expressive Ripple（RippleShader.java +
+// RippleAnimationSession.java 官方原文逐值，见 docs/reference/frameworks-base/android17-ripple/）
+// 接入宿主交互组件。
 //
 // 架构：共享单例渲染层（全屏 fixed canvas，pointer-events:none）+ 文档级事件委托 ——
 //   · 全页仅 1 个 WebGL 上下文（浏览器每页上限 ~16 个，逐元素建 surface 会爆）
@@ -43,11 +44,14 @@ function clamp01(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
 
 /**
  * fix(v8.13, #38)：多会话叠加时的 sparkle 粒子透明度治理。
- * AOSP 演示默认 sparkleColor alpha = 0.9（0xE6FFFFFF），单层时是真机「粒子闪光」
- * 观感；但本实现为全屏单 canvas 多会话叠绘（premultiplied over）——n 层同位置
+ * 【超越项 · Web 平台适配，非 AOSP 真值】AOSP 每个 ripple 是独立 RippleForeground /
+ * RenderNode，不存在「多会话共画一个全屏 canvas」；官方 DEFAULT_EFFECT_COLOR =
+ * 0x8dffffff（RippleDrawable.java L159，alpha ≈0.553），四份官方原文均无按活跃会话数
+ * 缩放 alpha 的逻辑。本实现为全屏单 canvas 多会话叠绘（premultiplied over）——n 层同位置
  * sparkle 叠加 = 1-(1-0.9)^n → 3 层即 ≈99.9% 纯白，用户实测呈「白色块状残留」。
  * 波纹颜色为低 alpha（12%/20%），over 合成 1-(1-a)^n 自动收敛无需干预；唯独
- * sparkle 高 alpha 需按议题执行要点「透明度按 1/n 或源码规则叠加」衰减。
+ * sparkle 高 alpha 需按 1/n 衰减以消除「白色块状残留」。该 1/n 是自创的 Web 平台
+ * 适配项（放弃的权威行为：AOSP 每涟漪独立绘制、不做跨会话 alpha 衰减），不得称为源码规则。
  * @param {number} n 当前帧活跃会话数
  * @returns {number} sparkle alpha 乘数（n<2 恒 1，n≥2 返回 1/n）
  */
@@ -124,7 +128,8 @@ class SharedRippleLayer {
     if (this.surface || this.surfaceFailed) return;
     try {
       const surface = new ExpressiveRippleSurface(this.canvas, {
-        color: 0x73FFFFFF, sparkleColor: 0xE6FFFFFF,
+        // sparkle 官方 DEFAULT_EFFECT_COLOR 0x8dffffff（≈0.553），与开关状态层同值
+        color: 0x73FFFFFF, sparkleColor: 0x8dffffff,
       });
       if (!surface.mSupported) { this.surfaceFailed = true; return; }
       this.surface = surface;
@@ -304,9 +309,9 @@ class SharedRippleLayer {
       drawing.push(s);
       return true;
     });
-    // fix(v8.13, #38)：n≥2 活跃会话时 sparkle alpha ×1/n——多层 0.9 白点
-    // premultiplied over 叠加趋近纯白（用户实测「电池行下白色块状残留」）；
-    // 波纹（低 alpha）不动，over 合成 1-(1-a)^n 天然给出层叠加深的正确观感。
+    // 超越项（Web 平台适配，AOSP 无此逻辑）：n≥2 活跃会话时 sparkle alpha ×1/n，
+    // 避免全屏单 canvas 多会话叠绘在 premultiplied over 下趋近纯白
+    // （用户实测「电池行下白色块状残留」）。波纹低 alpha 不动，over 合成自收敛。
     const sparkleScale = rippleSparkleAlphaScale(drawing.length);
     for (const s of drawing) {
       // exit 阶段 noise 已停（AOSP loop animator 同样 cancel）：

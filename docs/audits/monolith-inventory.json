@@ -7,7 +7,7 @@
     {
       "path": "aosp-desktop/js/apps/settings.js",
       "kind": "js",
-      "lines": 4137,
+      "lines": 4138,
       "threshold": 3000,
       "exceeds3000": true,
       "exempt": true,
@@ -189,7 +189,7 @@
     {
       "path": "aosp-desktop/css/pull-panels.css",
       "kind": "css",
-      "lines": 2629,
+      "lines": 2673,
       "threshold": 3000,
       "exceeds3000": false,
       "exempt": false,
@@ -232,53 +232,57 @@
           "text": "v7.78 磁贴容器变换面板（替代旧底部上升菜单）"
         },
         {
-          "line": 1041,
+          "line": 1042,
           "text": "v7.79 QS 媒体卡（v2@53s 1080P 实锤）"
         },
         {
-          "line": 1169,
+          "line": 1170,
           "text": "通知中心 (Notification Shade)"
         },
         {
-          "line": 1453,
+          "line": 1454,
           "text": "磁贴编辑界面 (Edit Tiles Modal)"
         },
         {
-          "line": 1611,
+          "line": 1612,
           "text": "v9.92 电源菜单 GlobalActionsDialog A17 形态对齐（#113）"
         },
         {
-          "line": 1660,
+          "line": 1661,
           "text": "#327：运行时权限对话框 = 居中模态（GrantPermissionsActivity 形态）"
         },
         {
-          "line": 1821,
+          "line": 1822,
           "text": "v7.59 面板内容入场编排"
         },
         {
-          "line": 1866,
-          "text": "v7.85 Dual Shade（安卓17 分家模式，OverlayShade.kt 同构）"
+          "line": 1867,
+          "text": "A17 Dual Shade（ShadeMode.Dual / OverlayShade.kt 逐值）"
         },
         {
-          "line": 2010,
+          "line": 1915,
+          "text": "A17 OverlayShade.kt 真值（config_isFullWidthShade=true）"
+        },
+        {
+          "line": 2045,
           "text": "v7.85 Panels 面板模式弹层"
         },
         {
-          "line": 2111,
+          "line": 2146,
           "text": "v11.57 classic 统一 Shade 平板收敛（用户指令车道）"
         },
         {
-          "line": 2167,
+          "line": 2202,
           "text": "v7.88 音量对话框（res/layout/volume_dialog.xml 1:1）"
         },
         {
-          "line": 2520,
+          "line": 2555,
           "text": "v9.81 #203 PagedTileLayout 分页布局"
         }
       ],
       "counts": {
-        "banners": 20,
-        "ruleBlocks": 275
+        "banners": 21,
+        "ruleBlocks": 278
       }
     },
     {
@@ -463,7 +467,7 @@
     {
       "path": "aosp-desktop/js/quick-settings.js",
       "kind": "js",
-      "lines": 1466,
+      "lines": 1476,
       "threshold": 3000,
       "exceeds3000": false,
       "exempt": false,
@@ -474,116 +478,116 @@
           "text": "quick-settings.js — Android 16 / Pixel 10 MD3 系统级快速控制中心"
         },
         {
-          "line": 540,
+          "line": 550,
           "text": "v7.82 两态动画（AOSP 源码重做版）"
         },
         {
-          "line": 952,
+          "line": 962,
           "text": "v7.99 #10 二期：设置子页单一真源 window 桥"
         },
         {
-          "line": 1243,
+          "line": 1253,
           "text": "电源对话框（v9.94 #113 GlobalActionsDialog A17 形态对齐）"
         }
       ],
       "topLevel": [
         {
-          "line": 89,
+          "line": 90,
           "kind": "let",
           "name": "currentBrightness"
         },
         {
-          "line": 94,
+          "line": 95,
           "kind": "let",
           "name": "recordTimerInterval"
         },
         {
-          "line": 98,
+          "line": 99,
           "kind": "function",
           "name": "qsEnvSnapshot"
         },
         {
-          "line": 106,
+          "line": 107,
           "kind": "function",
           "name": "refreshEnvDependentTiles"
         },
         {
-          "line": 237,
+          "line": 240,
           "kind": "function",
           "name": "initHeaderIcons"
         },
         {
-          "line": 729,
+          "line": 739,
           "kind": "function",
           "name": "toggleTorch"
         },
         {
-          "line": 775,
+          "line": 785,
           "kind": "function",
           "name": "toggleScreenRecord"
         },
         {
-          "line": 813,
+          "line": 823,
           "kind": "function",
           "name": "updatePrivacyIndicators"
         },
         {
-          "line": 864,
+          "line": 874,
           "kind": "let",
           "name": "dndEffLast"
         },
         {
-          "line": 992,
+          "line": 1002,
           "kind": "function",
           "name": "initBrightnessSlider"
         },
         {
-          "line": 1170,
+          "line": 1180,
           "kind": "function",
           "name": "initSliders"
         },
         {
-          "line": 1178,
+          "line": 1188,
           "kind": "function",
           "name": "initQsMediaCard"
         },
         {
-          "line": 1250,
+          "line": 1260,
           "kind": "const",
           "name": "GA_ITEM_DEFS"
         },
         {
-          "line": 1260,
+          "line": 1270,
           "kind": "let",
           "name": "__gaConfirm"
         },
         {
-          "line": 1261,
+          "line": 1271,
           "kind": "let",
           "name": "__gaStage"
         },
         {
-          "line": 1263,
+          "line": 1273,
           "kind": "let",
           "name": "__gaOutside"
         },
         {
-          "line": 1265,
+          "line": 1275,
           "kind": "const",
           "name": "GA_TOUCHABLE"
         },
         {
-          "line": 1267,
+          "line": 1277,
           "kind": "function",
           "name": "gaHaptic"
         },
         {
-          "line": 1276,
+          "line": 1286,
           "kind": "function",
           "name": "gaShowShutdownScreen"
         },
         {
-          "line": 1289,
+          "line": 1299,
           "kind": "function",
           "name": "initPowerDialog"
         }
@@ -1006,7 +1010,7 @@
   ],
   "totals": {
     "files": 6,
-    "lines": 14973,
+    "lines": 15028,
     "over3000": 1,
     "violations": 0,
     "exemptHits": 1

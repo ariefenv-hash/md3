@@ -9,7 +9,10 @@
 //   · systemui 着色器 = frameworks/base/packages/SystemUI/.../surfaceeffects/ripple/RippleShader.kt
 //   · 会话状态机 = RippleAnimationSession.java（ENTER 450ms FOSI ×0.5 / EXIT 375ms LINEAR /
 //     noise 7000ms → MAX_NOISE_PHASE 32）
-//   · SystemUI 时长 = Android 17 DEFAULT_RIPPLE_EFFECT_DURATION = 3000ms（旧 750ms 已废）
+//   · SystemUI 时长（2026-12-06 按 AOSP17 原文 + drop-in 第 41 轮真值表更正）：
+//     RippleView 默认 1750ms / MediaControlViewBinder 1500ms / AuthRippleController 800ms。
+//     旧自创值（命名为 DEFAULT_RIPPLE_EFFECT_DURATION）在 AOSP17 frameworks/base
+//     tree 64,869 路径中查无此常量，已退役；对照旧值同样无依据。
 // 与本仓既有 aosp/expressive-ripple.js 的关系：后者是 framework 单模式旧移植（QS 磁贴
 // 消费中，不 retire）；本文件为 asset-drop 全量版（双模式 + maskRadii 四角 SDF + 会话
 // release/finish 语义 + 共享离屏渲染器多面复用），供开关状态层等新消费面使用。
@@ -40,8 +43,18 @@ export const AOSP_MAX_NOISE_PHASE = Math.floor(AOSP_NOISE_ANIMATION_DURATION / 2
 export const AOSP_MAX_RIPPLES = 10;
 export const AOSP_RADIUS_MULTIPLIER = 2.3;
 export const AOSP_DENSITY_SCALE = 2.1;
-/** Android 17 SystemUI DEFAULT_RIPPLE_EFFECT_DURATION = 3000ms */
-export const AOSP_SYSTEMUI_DURATION = 3000;
+/* ---- SystemUI 涟漪时长真值表（drop-in 第 41 轮按 A17 取证，见
+       docs/reference/frameworks-base/android17-ripple/A17_RIPPLE_TRUTH.md）----
+   A 层官方原文：AuthRippleController.kt L423 RIPPLE_ANIMATION_DURATION = 800
+   B 层旁证：RippleView 默认 1750 / MediaControlViewBinder.kt L569 1500
+   （surfaceeffects 实现不在 frameworks/base tree，如实标注，不冒充官方原文） */
+export const AOSP_RIPPLE_VIEW_DURATION = 1750;
+export const AOSP_MEDIA_TOUCH_RIPPLE_DURATION = 1500;
+export const AOSP_AUTH_RIPPLE_DURATION = 800;
+/** framework 涟漪默认闪粒色：RippleDrawable.java L159 DEFAULT_EFFECT_COLOR = 0x8dffffff */
+export const AOSP_SPARKLE_COLOR = 0x8dffffff;
+/** @deprecated 无源码依据的自创值，仅为兼容旧消费面保留；请改用上表真实取值。 */
+export const AOSP_SYSTEMUI_DURATION = AOSP_RIPPLE_VIEW_DURATION;
 
 const PI_ROTATE_RIGHT = Math.PI * 0.0078125;
 const PI_ROTATE_LEFT = Math.PI * -0.0078125;
@@ -88,7 +101,8 @@ function getSystemUiFade(fadeInStart, fadeInEnd, fadeOutStart, fadeOutEnd, rawPr
 
 /**
  * AOSP RippleAnimationSession 会话（ENTER/HOLD/EXIT 状态机，release 后定时退出）。
- * 时钟累积（advanceClock×speedMultiplier）与上游逐字；systemui 模式 3000ms 单段。
+ * 时钟累积（advanceClock×speedMultiplier）与上游逐字；systemui 模式按调用方 durationMs
+ * 单段驱动（默认取 AOSP_RIPPLE_VIEW_DURATION，见上方真值表）。
  */
 export class RippleSession {
   /**

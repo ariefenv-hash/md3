@@ -10,7 +10,7 @@
 
 | 接线点 | chord id | 键集 | holdMs | holdMs 真源 | 触发去向（onTrigger 体字面） |
 |---|---|---|---|---|---|
-| js/quick-settings.js:186 | power_long_press | power | 500 | POWER_LONG_PRESS_MS | openPowerDialog（GlobalActionsDialog 电源菜单） |
+| js/quick-settings.js:189 | power_long_press | power | 500 | POWER_LONG_PRESS_MS | openPowerDialog（GlobalActionsDialog 电源菜单） |
 | js/volume-dialog.js:770 | accessibility_shortcut | volume-up + volume-down | 3000 | ACCESSIBILITY_CHORD_HOLD_MS | accessibility shortcut（无障碍快捷键沿） |
 | js/volume-dialog.js:770 | screenshot_sysrq | control + shift + s | 0 | literal | screenshot（系统截图沿） |
 
@@ -40,7 +40,7 @@
 | js/notifications.js:1267 | element | false | （无键面比较——行为性监听） | a11y 基线：键盘激活同点击路由（Enter/Space） |
 | js/performance.js:18 | window | false | / | Escape | 2. 键盘全局快捷键 |
 | js/qs-pages.js:60 | element | false | ArrowLeft | PageScrollActionListener L298-304：键盘 LEFT/RIGHT 方向翻页（无障碍通道） |
-| js/quick-settings.js:761 | window | true | （无键面比较——行为性监听） |  |
+| js/quick-settings.js:771 | window | true | （无键面比较——行为性监听） |  |
 | js/screenshot-markup.js:306 | document | false | （无键面比较——行为性监听） |  |
 | js/search-service.js:366 | element | false | ArrowDown | ArrowUp | Enter | 键盘导航 |
 | js/share-sheet.js:261 | document | false | Escape |  |
@@ -64,7 +64,7 @@
 | Space | !== | js/apps/settings.js:1998 | （移位/具名处理器） |  |  |
 | Space | !== | js/apps/settings.js:2078 | （移位/具名处理器） |  |  |
 | Space | !== | js/apps/settings.js:2276 | （移位/具名处理器） |  |  |
-| Space | !== | js/apps/settings.js:3143 | （移位/具名处理器） |  |  |
+| Space | !== | js/apps/settings.js:3144 | （移位/具名处理器） |  |  |
 | Space | !== | js/keyboard-activate.js:30 | （移位/具名处理器） |  |  |
 | Space | !== | js/notifications.js:1268 | js/notifications.js:1267 | element | bubble |
 | Space | === | js/all-apps.js:527 | js/all-apps.js:526 | element | bubble |
@@ -73,7 +73,7 @@
 | Space | === | js/desktop.js:76 | js/desktop.js:75 | element | bubble |
 | Space | === | js/folder.js:156 | js/folder.js:155 | element | bubble |
 | Space | === | js/folder.js:384 | js/folder.js:383 | element | bubble |
-| Space | === | js/quick-settings.js:755 | （移位/具名处理器） |  |  |
+| Space | === | js/quick-settings.js:765 | （移位/具名处理器） |  |  |
 | Space | === | js/theme-engine.js:1332 | js/theme-engine.js:1332 | element | bubble |
 | Space | === | js/theme-engine.js:1474 | js/theme-engine.js:1473 | element | bubble |
 | Space | === | js/widget-board.js:1175 | js/widget-board.js:1174 | element | bubble |
@@ -92,7 +92,7 @@
 | Enter | !== | js/apps/settings.js:1998 | （移位/具名处理器） |  |  |
 | Enter | !== | js/apps/settings.js:2078 | （移位/具名处理器） |  |  |
 | Enter | !== | js/apps/settings.js:2276 | （移位/具名处理器） |  |  |
-| Enter | !== | js/apps/settings.js:3143 | （移位/具名处理器） |  |  |
+| Enter | !== | js/apps/settings.js:3144 | （移位/具名处理器） |  |  |
 | Enter | !== | js/keyboard-activate.js:30 | （移位/具名处理器） |  |  |
 | Enter | !== | js/notifications.js:1268 | js/notifications.js:1267 | element | bubble |
 | Enter | === | js/all-apps.js:527 | js/all-apps.js:526 | element | bubble |
@@ -105,7 +105,7 @@
 | Enter | === | js/folder.js:156 | js/folder.js:155 | element | bubble |
 | Enter | === | js/folder.js:282 | js/folder.js:280 | element | bubble |
 | Enter | === | js/folder.js:384 | js/folder.js:383 | element | bubble |
-| Enter | === | js/quick-settings.js:755 | （移位/具名处理器） |  |  |
+| Enter | === | js/quick-settings.js:765 | （移位/具名处理器） |  |  |
 | Enter | === | js/search-service.js:379 | js/search-service.js:366 | element | bubble |
 | Enter | === | js/theme-engine.js:1332 | js/theme-engine.js:1332 | element | bubble |
 | Enter | === | js/theme-engine.js:1474 | js/theme-engine.js:1473 | element | bubble |
@@ -118,7 +118,7 @@
 | Escape | === | js/folder.js:662 | js/folder.js:661 | document | bubble |
 | Escape | === | js/performance.js:21 | js/performance.js:18 | window | bubble |
 | Escape | === | js/performance.js:28 | js/performance.js:18 | window | bubble |
-| Escape | === | js/quick-settings.js:755 | （移位/具名处理器） |  |  |
+| Escape | === | js/quick-settings.js:765 | （移位/具名处理器） |  |  |
 | Escape | === | js/screenshot-markup.js:305 | （移位/具名处理器） |  |  |
 | Escape | === | js/share-sheet.js:262 | js/share-sheet.js:261 | document | bubble |
 | Escape | === | js/taskbar.js:395 | js/taskbar.js:394 | document | bubble |
@@ -150,7 +150,7 @@
 | 11 | js/widget-board.js:752 | bubble（js/widget-board.js:750） |
 | 12 | js/widget-board.js:753 | bubble（js/widget-board.js:750） |
 | 13 | js/all-apps.js:181 | 移位/具名处理器 |
-| 14 | js/quick-settings.js:755 | 移位/具名处理器 |
+| 14 | js/quick-settings.js:765 | 移位/具名处理器 |
 | 15 | js/screenshot-markup.js:305 | 移位/具名处理器 |
 | 16 | js/sidebubble.js:504（守卫） | 移位/具名处理器 |
 | 17 | js/volume-dialog.js:847 | 移位/具名处理器 |

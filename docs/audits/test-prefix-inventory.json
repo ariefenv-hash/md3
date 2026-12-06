@@ -8,15 +8,15 @@
     "retirable-candidate": "退役候选：仅由 review 复核产生（人工确认），机器永不全自动判退役"
   },
   "counts": {
-    "total": 342,
-    "evergreen": 314,
+    "total": 343,
+    "evergreen": 315,
     "snapshot": 28,
     "review": 0,
     "retirable-candidate": 0,
-    "unversioned": 308
+    "unversioned": 309
   },
   "version_prefix_distribution": {
-    "(none)": 308,
+    "(none)": 309,
     "v1": 1,
     "v1037": 1,
     "v1153": 1,
@@ -79,6 +79,23 @@
         "living_assets": [
           "aosp-desktop/js/aosp/a11y-settings.js",
           "aosp-desktop/js/a11y-apply.js"
+        ],
+        "cores": [],
+        "missing": []
+      },
+      "note": "非版本前缀，已合常青命名范式"
+    },
+    {
+      "file": "a17-shade-truth.test.js",
+      "version": null,
+      "stem": "a17-shade-truth",
+      "tier": "evergreen",
+      "confidence": "high",
+      "evidence": {
+        "living_assets": [
+          "aosp-desktop/css/pull-panels.css",
+          "aosp-desktop/js/dual-shade.js",
+          "aosp-desktop/js/quick-settings.js"
         ],
         "cores": [],
         "missing": []

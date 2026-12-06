@@ -2,7 +2,7 @@
   "generatedBy": "#305 scripts/gen-keymap-doc.mjs（单真源禁手改，无时间戳逐字节可重现）",
   "dispatcherWiring": [
     {
-      "wiring": "js/quick-settings.js:186",
+      "wiring": "js/quick-settings.js:189",
       "chordId": "power_long_press",
       "keys": [
         "power"
@@ -235,7 +235,7 @@
       "note": "PageScrollActionListener L298-304：键盘 LEFT/RIGHT 方向翻页（无障碍通道）"
     },
     {
-      "site": "js/quick-settings.js:761",
+      "site": "js/quick-settings.js:771",
       "target": "window",
       "capture": true,
       "keys": [],
@@ -401,7 +401,7 @@
     {
       "key": " ",
       "op": "!==",
-      "site": "js/apps/settings.js:3143",
+      "site": "js/apps/settings.js:3144",
       "contextSite": null,
       "contextTarget": null,
       "contextCapture": null
@@ -473,7 +473,7 @@
     {
       "key": " ",
       "op": "===",
-      "site": "js/quick-settings.js:755",
+      "site": "js/quick-settings.js:765",
       "contextSite": null,
       "contextTarget": null,
       "contextCapture": null
@@ -625,7 +625,7 @@
     {
       "key": "Enter",
       "op": "!==",
-      "site": "js/apps/settings.js:3143",
+      "site": "js/apps/settings.js:3144",
       "contextSite": null,
       "contextTarget": null,
       "contextCapture": null
@@ -729,7 +729,7 @@
     {
       "key": "Enter",
       "op": "===",
-      "site": "js/quick-settings.js:755",
+      "site": "js/quick-settings.js:765",
       "contextSite": null,
       "contextTarget": null,
       "contextCapture": null
@@ -833,7 +833,7 @@
     {
       "key": "Escape",
       "op": "===",
-      "site": "js/quick-settings.js:755",
+      "site": "js/quick-settings.js:765",
       "contextSite": null,
       "contextTarget": null,
       "contextCapture": null
@@ -1035,7 +1035,7 @@
     {
       "key": "Escape",
       "op": "===",
-      "site": "js/quick-settings.js:755",
+      "site": "js/quick-settings.js:765",
       "contextSite": null,
       "contextTarget": null,
       "contextCapture": null
