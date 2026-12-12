@@ -7,7 +7,7 @@
     {
       "path": "aosp-desktop/js/apps/settings.js",
       "kind": "js",
-      "lines": 4138,
+      "lines": 4137,
       "threshold": 3000,
       "exceeds3000": true,
       "exempt": true,
@@ -1010,7 +1010,7 @@
   ],
   "totals": {
     "files": 6,
-    "lines": 15033,
+    "lines": 15032,
     "over3000": 1,
     "violations": 0,
     "exemptHits": 1

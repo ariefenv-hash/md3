@@ -128,30 +128,9 @@
         .rd-vol { flex: 1; min-width: 0; --md-primary: var(--rd-accent); --md-surface-container-highest: var(--rd-line); }
         .rd-reconnect { display: flex; align-items: center; gap: 7px; flex: 0 0 auto; cursor: pointer;
                         font-size: 10.5px; color: var(--rd-dim); user-select: none; white-space: nowrap; }
-        /* A17 Md3Switch / SliderSpec：轨道 52×32、手柄 24dp 两态同尺寸、按压 28dp、✓/✕ 恒显示、2dp 端隙 */
-        .rd-reconnect input { appearance: none; -webkit-appearance: none; margin: 0; flex: 0 0 auto;
-                    width: 52px; height: 32px; border-radius: var(--md-r-full, 999px);
-                    border: 2px solid var(--rd-dim); background: var(--rd-card-3); cursor: pointer;
-                    position: relative; transition: background var(--rd-motion) var(--rd-ease),
-                    border-color var(--rd-motion) var(--rd-ease); }
-        .rd-reconnect input::before { content: ''; position: absolute; top: 50%; left: 2px;
-                    width: 24px; height: 24px; border-radius: 50%; transform: translateY(-50%);
-                    background: var(--md-switch-unselected-handle, var(--rd-dim));
-                    transition: left var(--rd-motion) var(--rd-ease),
-                    background var(--rd-motion) var(--rd-ease), width var(--rd-motion) var(--rd-ease),
-                    height var(--rd-motion) var(--rd-ease); }
-        .rd-reconnect input::after { content: '✕'; position: absolute; top: 50%; left: 2px;
-                    width: 24px; height: 24px; transform: translateY(-50%);
-                    display: flex; align-items: center; justify-content: center;
-                    font: 700 13px/1 var(--md-font-num, ui-monospace, monospace);
-                    color: var(--rd-card-3); transition: left var(--rd-motion) var(--rd-ease),
-                    color var(--rd-motion) var(--rd-ease); pointer-events: none; }
-        .rd-reconnect input:checked { background: var(--rd-accent); border-color: var(--rd-accent); }
-        .rd-reconnect input:checked::before { left: 26px; background: var(--rd-on-accent); }
-        .rd-reconnect input:checked::after { content: '✓'; left: 26px; color: var(--rd-accent); }
-        .rd-reconnect input:active::before { width: 28px; height: 28px; }
-        .rd-reconnect input:active::after { width: 28px; height: 28px; }
-        .rd-reconnect input:focus-visible { outline: 2px solid var(--rd-accent); outline-offset: 2px; }
+        /* 2026-12-12 全库统一：开关几何/图标/动效唯一取自 _shared/m3e-controls.css
+           （实验田 AOSP17 真值：52×32 / 24·28dp / 40dp 状态层 / 官方 Material Symbols SVG path）。
+           本页只做尺寸与标签排版接线，不再自定义任何 switch 几何或图标。 */
 
         /* ---------- 自定义流：ProgramSelector.IDENTIFIER_TYPE 语义 ---------- */
         .rd-urlrow { display: flex; gap: 7px; flex: 0 0 auto; min-width: 0; position: relative; }
@@ -328,7 +307,7 @@
             </svg>
             <input type="range" class="rd-vol mdslider" id="rdVol" data-test="rd-vol" min="0" max="100" step="1" value="90" aria-label="音量">
             <label class="rd-reconnect" for="rdAuto">
-                <input type="checkbox" id="rdAuto" data-test="rd-auto" checked>
+                <input type="checkbox" class="m3e-switch" id="rdAuto" data-test="rd-auto" checked>
                 <span>断流重连</span>
             </label>
         </div>

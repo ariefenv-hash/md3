@@ -14,7 +14,7 @@
       ]
     },
     {
-      "wiring": "js/volume-dialog.js:771",
+      "wiring": "js/volume-dialog.js:773",
       "chordId": "accessibility_shortcut",
       "keys": [
         "volume-up",
@@ -27,7 +27,7 @@
       ]
     },
     {
-      "wiring": "js/volume-dialog.js:771",
+      "wiring": "js/volume-dialog.js:773",
       "chordId": "screenshot_sysrq",
       "keys": [
         "control",
@@ -318,7 +318,7 @@
       "note": ""
     },
     {
-      "site": "js/volume-dialog.js:577",
+      "site": "js/volume-dialog.js:579",
       "target": "document",
       "capture": false,
       "keys": [
@@ -328,7 +328,7 @@
       "note": ""
     },
     {
-      "site": "js/volume-dialog.js:811",
+      "site": "js/volume-dialog.js:813",
       "target": "window",
       "capture": false,
       "keys": [
@@ -401,7 +401,7 @@
     {
       "key": " ",
       "op": "!==",
-      "site": "js/apps/settings.js:3144",
+      "site": "js/apps/settings.js:3143",
       "contextSite": null,
       "contextTarget": null,
       "contextCapture": null
@@ -569,24 +569,24 @@
     {
       "key": "AudioVolumeDown",
       "op": "===",
-      "site": "js/volume-dialog.js:829",
-      "contextSite": "js/volume-dialog.js:811",
+      "site": "js/volume-dialog.js:831",
+      "contextSite": "js/volume-dialog.js:813",
       "contextTarget": "window",
       "contextCapture": false
     },
     {
       "key": "AudioVolumeMute",
       "op": "===",
-      "site": "js/volume-dialog.js:832",
-      "contextSite": "js/volume-dialog.js:811",
+      "site": "js/volume-dialog.js:834",
+      "contextSite": "js/volume-dialog.js:813",
       "contextTarget": "window",
       "contextCapture": false
     },
     {
       "key": "AudioVolumeUp",
       "op": "===",
-      "site": "js/volume-dialog.js:826",
-      "contextSite": "js/volume-dialog.js:811",
+      "site": "js/volume-dialog.js:828",
+      "contextSite": "js/volume-dialog.js:813",
       "contextTarget": "window",
       "contextCapture": false
     },
@@ -625,7 +625,7 @@
     {
       "key": "Enter",
       "op": "!==",
-      "site": "js/apps/settings.js:3144",
+      "site": "js/apps/settings.js:3143",
       "contextSite": null,
       "contextTarget": null,
       "contextCapture": null
@@ -865,15 +865,15 @@
     {
       "key": "Escape",
       "op": "===",
-      "site": "js/volume-dialog.js:578",
-      "contextSite": "js/volume-dialog.js:577",
+      "site": "js/volume-dialog.js:580",
+      "contextSite": "js/volume-dialog.js:579",
       "contextTarget": "document",
       "contextCapture": false
     },
     {
       "key": "Escape",
       "op": "===",
-      "site": "js/volume-dialog.js:848",
+      "site": "js/volume-dialog.js:850",
       "contextSite": null,
       "contextTarget": null,
       "contextCapture": null
@@ -905,24 +905,24 @@
     {
       "key": "VolumeDown",
       "op": "===",
-      "site": "js/volume-dialog.js:829",
-      "contextSite": "js/volume-dialog.js:811",
+      "site": "js/volume-dialog.js:831",
+      "contextSite": "js/volume-dialog.js:813",
       "contextTarget": "window",
       "contextCapture": false
     },
     {
       "key": "VolumeMute",
       "op": "===",
-      "site": "js/volume-dialog.js:832",
-      "contextSite": "js/volume-dialog.js:811",
+      "site": "js/volume-dialog.js:834",
+      "contextSite": "js/volume-dialog.js:813",
       "contextTarget": "window",
       "contextCapture": false
     },
     {
       "key": "VolumeUp",
       "op": "===",
-      "site": "js/volume-dialog.js:826",
-      "contextSite": "js/volume-dialog.js:811",
+      "site": "js/volume-dialog.js:828",
+      "contextSite": "js/volume-dialog.js:813",
       "contextTarget": "window",
       "contextCapture": false
     }
@@ -995,8 +995,8 @@
     {
       "key": "Escape",
       "op": "===",
-      "site": "js/volume-dialog.js:578",
-      "contextSite": "js/volume-dialog.js:577",
+      "site": "js/volume-dialog.js:580",
+      "contextSite": "js/volume-dialog.js:579",
       "contextTarget": "document",
       "contextCapture": false
     },
@@ -1059,7 +1059,7 @@
     {
       "key": "Escape",
       "op": "===",
-      "site": "js/volume-dialog.js:848",
+      "site": "js/volume-dialog.js:850",
       "contextSite": null,
       "contextTarget": null,
       "contextCapture": null

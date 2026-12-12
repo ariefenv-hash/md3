@@ -1,3 +1,6 @@
+/* 2026-12-12 全库控件去旧改新：实验田 AOSP17 统一真值层（宿主唯一注入点） */
+@import url('../apps/_shared/m3e-controls.css');
+
 /* ==================== md3-theme.css — 全局 MD3 主题色与设计系统 ====================
  *
  * 基于 Material Design 3 (Material You / Expressive) 规范。
@@ -220,7 +223,7 @@
  * 关闭 ✕ = UnselectedIconColor = surface-container-highest —— 与轨道同色 =
  * 「挖空」错觉（expressive 设计意图） */
 .md3-switch .thumb .a17-thumb-icon path {
-  fill: var(--md-on-primary-container, var(--md-primary, #00875A));
+  fill: var(--md-primary);  /* 实验田 AospExpressiveSwitch：开启 ✓ = accentHex（球 on-primary 白底） */
   opacity: 0;
   transition: opacity .18s var(--md-easing-emphasized, cubic-bezier(0.2, 0, 0, 1));
 }
@@ -324,25 +327,24 @@
   background: var(--md-on-primary, #ffffff);
 }
 
-/* ==================== MD3 表达性滑块 (Expressive Sliders: 有级 & 无级) ====================
- * v7.39 按用户参考版对齐 Android 原生「厚轨道双段 + 竖柄药丸」形态：
- * 1. 24px 厚双段轨道：激活段(左) 主色 + 未激活段(右) 表面容器色，
- *    竖柄两侧各 10px 物理断开间隙（间隙区透底，非轨道色）
- * 2. 竖直药丸手柄 6×60px 主色（随 Material You 动态取色），上下大跨度超出轨道
- * 3. 有级刻度圆点：激活段 on-primary 色、未激活段主色、手柄间隙 ±13px 内自动隐没
- * 4. 无级末端停止圆点（主色），手柄逼近右端时隐没
- * 5. v7.43 几何驱动改 clip-path: inset(round) 裁剪（原全宽基数 + scaleX）：
- *    scaleX 会把 12px 半圆端帽压成椭圆（水平半径=12×scaleX），段越短越扁，
- *    手柄逼近端点时圆角完全消失（用户报告）；裁剪圆角与段长无关，任意位置
- *    均为完美半圆。clip-path 同为零 layout 属性（合成层仅更新裁剪，纹理缓存
- *    不重光栅），v7.38「拖拽零 layout、fill/thumb 同帧」纪律不变。
- *    border-radius 保留作 clip-path 不可用环境兑底（二者交集不改变视觉）。
+/* ==================== 全库统一滑块 · 实验田 AOSP17 真值（2026-12-12） ====================
+ * 用户指令「彻底去旧改新，完全同步实验田，不要有任何旧版本保留」。
+ * 裁定 = md3e-try/drop-in/components/AospExpressiveSlider.tsx（MDC-Android 1.14.0
+ *   tokens.xml + BaseSlider.java）逐值：
+ *   XS trackHeight 16 / handleHeight 44 / outerRadius 8 / innerRadius 2；
+ *   handleWidth 4 → pressed 2（L3460 即时生效，无宽度动画）；
+ *   thumbTrackGapSize 6；stopIndicatorSize 4（inset = trackHeight*0.5 = 8）；
+ *   active=primary · inactive=secondaryContainer；1:1 跟手零过渡；
+ *   label 进出场时长由统一层 --m3e-label-in-ms / --m3e-label-out-ms 给出。
+ * 间隙由 slider-geom.js M3_SLIDER_GAP 单一实现线给出。
+ * 旧版 24px 厚轨道 / 6×60 竖柄 / 10px 间隙 / box-shadow / transition:transform
+ * 整段退役；类名与 DOM 契约（.m3-slider-root / .m3-slider-stop-dot 等）保留供 JS 消费。
  */
 .md3-slider,
 .m3-slider-root {
   position: relative;
   width: 100%;
-  height: 64px;              /* v7.39: 38 → 64px，容纳 60px 竖柄 */
+  height: 48px;              /* max(handleHeight 44, 48) */
   touch-action: none;
   cursor: pointer;
   display: flex;
@@ -356,13 +358,12 @@
   left: 0;
   right: 0;
   top: 50%;
-  height: 24px;              /* v7.39: 4px 细线 → 24px 厚轨道（未激活段） */
+  height: 16px;
   transform: translateY(-50%);
-  background: var(--md-surface-container-highest, rgba(255, 255, 255, 0.16));
-  border-radius: 6px 12px 12px 6px; /* 近手柄端 6px，外端 12px 全圆（clip-path 兑底） */
-  /* v7.43: 未激活段 [thumbX+gap, w] 由左 inset 裁剪表达；初始全隐，JS 按值落位 */
-  -webkit-clip-path: inset(0 0 0 100% round 6px 12px 12px 6px);
-  clip-path: inset(0 0 0 100% round 6px 12px 12px 6px);
+  background: var(--md-secondary-container);
+  border-radius: 2px 8px 8px 2px;
+  -webkit-clip-path: inset(0 0 0 100% round 2px 8px 8px 2px);
+  clip-path: inset(0 0 0 100% round 2px 8px 8px 2px);
   pointer-events: none;
   overflow: visible;
   will-change: clip-path;
@@ -373,58 +374,48 @@
   left: 0;
   top: 50%;
   width: 100%;
-  height: 24px;              /* v7.39: 18 → 24px 与未激活段同厚 */
+  height: 16px;
   transform: translateY(-50%);
-  background: var(--md-primary, #00875A);
-  border-radius: 12px 6px 6px 12px; /* 外端 12px 全圆，近手柄端 6px（clip-path 兑底） */
-  /* v7.43: 激活段 [0, thumbX-gap] 由右 inset 裁剪表达；初始全隐（原 scaleX(0) 语义） */
-  -webkit-clip-path: inset(0 100% 0 0 round 12px 6px 6px 12px);
-  clip-path: inset(0 100% 0 0 round 12px 6px 6px 12px);
+  background: var(--md-primary);
+  border-radius: 8px 2px 2px 8px;
+  -webkit-clip-path: inset(0 100% 0 0 round 8px 2px 2px 8px);
+  clip-path: inset(0 100% 0 0 round 8px 2px 2px 8px);
   pointer-events: none;
   min-width: 0;
   will-change: clip-path;
 }
-/* 兼容兑底（#77 A 类巡查 v8.48）：clip-path 基本形状不支持的引擎（Chrome <55 /
-   Firefox <63 / Safari <13.1）无法执行 v7.43 的 inset(round) 双段几何 —— 激活段
-   若照常渲染会恒为全宽（值指示失真，静态表 clip-path 亦被忽略、border-radius
-   兑底救不回几何）。退化为「无填充连续轨道」：隐藏激活段，未激活段 line 以
-   border-radius 兑底呈全宽轨道，竖柄照常指示数值。与 color-mix 兑底块同模式。 */
 @supports not (clip-path: inset(0 round 1px)) {
   .md3-slider-fill,
   .m3-slider-track-fill { display: none; }
 }
+/* 竖柄 4×44（实验田 SIZE_TOKENS.xs），按压 2dp 由 JS/统一层即时生效，零过渡零阴影 */
 .md3-slider-thumb,
 .m3-slider-thumb-bar {
   position: absolute;
   top: 50%;
   left: 0;
-  width: 6px;                /* v7.39: 4.5×32 白柄 → 6×60 主色药丸竖柄 */
-  height: 60px;
-  background: var(--md-primary, #00875A);
-  border-radius: 3px;
+  width: var(--m3e-slider-handle-w, 4px);
+  height: var(--m3e-slider-handle-h, 44px);
+  background: var(--md-primary);
+  border-radius: var(--md-r-full, 999px);
   transform: translate(-50%, -50%);
   pointer-events: none;
-  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.3);
-  transition: transform 0.16s var(--md-easing-emphasized, cubic-bezier(0.2, 0, 0, 1));
+  box-shadow: none;
+  transition: none;
   will-change: transform;
   z-index: 2;
 }
-/* v7.39：拖拽期每帧直写 transform，关闭过渡防追赶滞后（松手后过渡恢复 →
-   终值平滑吸附）；按参考版移除按压光晕/变白/scaleY 拉伸 ——
-   Android 原生竖柄拖拽无任何形变 */
-.md3-slider.is-dragging .md3-slider-thumb,
-.m3-slider-root.is-dragging .m3-slider-thumb-bar {
-  transition: none;
+.m3-slider-root:active .m3-slider-thumb-bar,
+.m3-slider-root:focus-visible .m3-slider-thumb-bar {
+  width: var(--m3e-slider-handle-pressed, 2px);
 }
-
-/* 有级滑块刻度点 (Ticks)：全跨度均匀分布；v7.39 激活段 on-primary、
- * 未激活段主色、手柄间隙 ±(gap+3)px 内自动隐没（间隙区不悬浮孤点） */
+/* 有级刻度点：4dp；覆盖区 on-primary，未覆盖区 primary；间隙 ±(GAP+2) 内隐没 */
 .m3-slider-ticks {
   position: absolute;
   left: 2px;
   right: 2px;
   top: 50%;
-  height: 24px;
+  height: 16px;
   transform: translateY(-50%);
   display: flex;
   justify-content: space-between;
@@ -436,33 +427,26 @@
   width: 4px;
   height: 4px;
   border-radius: 50%;
-  background: var(--md-primary, #00875A);
+  background: var(--md-primary);
   transition: background 0.15s ease, opacity 0.12s ease;
 }
-.m3-slider-dot.is-active {
-  background: var(--md-on-primary, rgba(255, 255, 255, 0.85));
-}
-.m3-slider-dot.is-hidden {
-  opacity: 0;
-}
-
-/* 无级滑块末端停止圆点 (Stop Dot)：v7.39 主色标记最右停靠点；
- * 手柄逼近（进入右侧间隙前）时隐没，避免悬浮在间隙区 */
+.m3-slider-dot.is-active { background: var(--md-on-primary); }
+.m3-slider-dot.is-hidden { opacity: 0; }
+/* 末端停止点 4dp，inset = trackHeight*0.5 = 8px（BaseSlider.java） */
 .m3-slider-stop-dot {
   position: absolute;
-  right: 2%;
+  right: 6px;
   top: 50%;
   width: 4px;
   height: 4px;
   border-radius: 50%;
   transform: translateY(-50%);
-  background: var(--md-primary, #a8c7fa);
+  background: var(--md-primary);
   pointer-events: none;
+  opacity: 0.9;
   transition: opacity 0.12s ease;
 }
-.m3-slider-stop-dot.is-hidden {
-  opacity: 0;
-}
+.m3-slider-stop-dot.is-hidden { opacity: 0; }
 
 /* ==================== MD3 卡片 (Cards) ==================== */
 .md3-card {

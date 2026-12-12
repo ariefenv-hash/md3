@@ -1,0 +1,320 @@
+/* ==================== m3e-controls.css — 全库统一控件真值层（实验田同步） ====================
+ * 2026-12-12 用户指令：「统一把所有样式彻底去旧改新，改到实验田的样式完全地同步，
+ * 不要有任何旧版本的保留，无论是滑块还是开关（不只针对于收音机，是对于所有）」。
+ *
+ * 唯一裁定 = md3e-try/drop-in 的 AOSP17 真值转译（非官方 Web 版 C 层取舍）：
+ *   components/AospExpressiveSwitch.tsx  —— TRACK_W 52 / TRACK_H 32 / STATE_LAYER 40 /
+ *       TRAVEL_MIN 16 / TRAVEL_MAX 36 / thumb = pressed?28:(checked||showIcons)?24:16 /
+ *       showIcons 默认 true → 两态恒 24dp / 2dp 端隙 / 40dp 圆形状态层 /
+ *       hover 8% · pressed 12% / M3_SPRING_EXPRESSIVE_FAST k800 ζ0.6 /
+ *       图标 = Material Symbols Check·X 官方 path（16dp 图标盒，fill=currentColor）
+ *   components/AospExpressiveSlider.tsx —— THUMB_WIDTH_REST 4 → PRESSED 2（即时生效，
+ *       BaseSlider.java L3460 无任何宽度过渡）/ THUMB_TRACK_GAP 6 / STOP_INDICATOR_SIZE 4 /
+ *       trackHeight XS16 M40 L56 / handleHeight 44 (L68) /
+ *       active=primary · inactive=secondaryContainer / 1:1 跟手零过渡 /
+ *       label in 83ms · out 117ms / stop dot inset = trackHeight*0.5
+ *   icons/materialSymbols.ts —— Check / X 的 960 网格官方 pathData（原样内联）
+ *   aosp/spring.ts —— M3_SPRING_EXPRESSIVE_FAST（k800 ζ0.6，CSS 等效为
+ *       --md-easing-spring-fast-spatial 单一实现线，不另写裸曲线）
+ *
+ * 本层是全库控件样式的唯一来源：41/41 iframe 经 md3-tokens.css 注入，
+ * 宿主经 css/md3-theme.css 注入，apps/_shared/idle-slider.css 仅作兼容入口。
+ * 任何组件不得再自定义 switch/slider 几何、图标字符、accent-color 原生件。
+ * 扁平态纪律：零装饰渐变、零复古阴影、零左彩条；硬色分段不算渐变色。
+ * ============================================================================ */
+
+:root {
+  /* ---- A17 Expressive Switch 逐值 ---- */
+  --m3e-switch-track-w: 52px;
+  --m3e-switch-track-h: 32px;
+  --m3e-switch-thumb: 24px;
+  --m3e-switch-thumb-pressed: 28px;
+  --m3e-switch-state-layer: 40px;
+  --m3e-switch-icon: 16px;
+  --m3e-switch-travel-min: 16px;   /* 球心左极点 */
+  --m3e-switch-travel-max: 36px;   /* 球心右极点 */
+  --m3e-switch-border: 2px;       /* TrackOutlineWidth（unchecked 侧） */
+  --m3e-switch-press-ms: 100ms;   /* m3_sys_motion_duration_short2 */
+  --m3e-switch-halo-hover: 0.08;
+  --m3e-switch-halo-pressed: 0.12;
+  /* ---- A17 Expressive Slider 逐值 ---- */
+  --m3e-slider-handle-w: 4px;
+  --m3e-slider-handle-pressed: 2px;
+  --m3e-slider-handle-h: 44px;
+  --m3e-slider-gap: 6px;
+  --m3e-slider-stop: 4px;
+  --m3e-slider-track-xs: 16px;
+  --m3e-slider-track-m: 40px;
+  --m3e-slider-track-l: 56px;
+  --m3e-slider-handle-l: 68px;
+  --m3e-label-in-ms: 83ms;
+  --m3e-label-out-ms: 117ms;
+  /* ---- 官方 Material Symbols 路径（materialSymbols.ts 原样，960 网格） ---- */
+  --m3e-icon-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='m382-354 339-339q12-12 28-12t28 12q12 12 12 28.5T777-636L410-268q-12 12-28 12t-28-12L182-440q-12-12-11.5-28.5T183-497q12-12 28.5-12t28.5 12l142 143Z'/%3E%3C/svg%3E");
+  --m3e-icon-close: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='M480-424 284-228q-11 11-28 11t-28-11q-11-11-11-28t11-28l196-196-196-196q-11-11-11-28t11-28q11-11 28-11t28 11l196 196 196-196q11-11 28-11t28 11q11 11 11 28t-11 28L536-480l196 196q11 11 11 28t-11 28q-11 11-28 11t-28-11L480-424Z'/%3E%3C/svg%3E");
+}
+
+/* ==================== 统一开关 · .m3e-switch（官方 SVG 图标，禁用字符 ✓/✕） ====================
+ * 接入契约：<input type="checkbox" class="m3e-switch">
+ * 52×32 轨道 · unchecked 2px outline · checked 无边框 · 24dp 球两态同尺寸 ·
+ * 28dp 按压（纯居中膨胀）· 16dp 官方图标盒 · 40dp 圆形状态层 · 100ms 单调收敛。
+ */
+input[type="checkbox"].m3e-switch,
+.m3e-switch {
+  -webkit-appearance: none;
+  appearance: none;
+  box-sizing: border-box;
+  position: relative;
+  flex: 0 0 auto;
+  width: var(--m3e-switch-track-w);
+  height: var(--m3e-switch-track-h);
+  margin: 0;
+  border: var(--m3e-switch-border) solid var(--md-outline, #74777f);
+  border-radius: var(--md-r-full, 999px);
+  background: var(--md-surface-container-highest, #e2e2e9);
+  cursor: pointer;
+  transition:
+    background var(--m3e-switch-press-ms) var(--md-easing-standard, cubic-bezier(0.2, 0, 0, 1)),
+    border-color var(--m3e-switch-press-ms) var(--md-easing-standard, cubic-bezier(0.2, 0, 0, 1));
+}
+
+/* 球：24dp 两态同尺寸；left 2 → 26（端隙 4px/4px 对称，中心 16/36） */
+input[type="checkbox"].m3e-switch::before,
+.m3e-switch::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 2px;
+  width: var(--m3e-switch-thumb);
+  height: var(--m3e-switch-thumb);
+  border-radius: 50%;
+  transform: translateY(-50%);
+  background: var(--md-switch-unselected-handle, #938f99);
+  transition:
+    left var(--m3e-switch-press-ms) var(--md-easing-standard, cubic-bezier(0.2, 0, 0, 1)),
+    background-color 67ms linear;
+  z-index: 1;
+}
+
+/* 图标：16dp 官方 Material Symbols 盒，mask 裁 path + 纯色填充；绝不写 content:'✓' */
+input[type="checkbox"].m3e-switch::after,
+.m3e-switch::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 6px; /* 球 left 2 + (24−16)/2 = 6，图标恒居球心 */
+  width: var(--m3e-switch-icon);
+  height: var(--m3e-switch-icon);
+  transform: translateY(-50%);
+  background-color: var(--md-surface-container-highest, #e2e2e9);
+  -webkit-mask: var(--m3e-icon-close) center / var(--m3e-switch-icon) var(--m3e-switch-icon) no-repeat;
+  mask: var(--m3e-icon-close) center / var(--m3e-switch-icon) var(--m3e-switch-icon) no-repeat;
+  transition:
+    left var(--m3e-switch-press-ms) var(--md-easing-standard, cubic-bezier(0.2, 0, 0, 1)),
+    background-color 67ms linear;
+  pointer-events: none;
+  z-index: 2;
+}
+
+input[type="checkbox"].m3e-switch:checked,
+.m3e-switch:checked {
+  background: var(--md-primary);
+  border-color: transparent;
+}
+input[type="checkbox"].m3e-switch:checked::before,
+.m3e-switch:checked::before {
+  left: 26px;
+  background: var(--md-on-primary, #ffffff);
+}
+input[type="checkbox"].m3e-switch:checked::after,
+.m3e-switch:checked::after {
+  left: 30px; /* 球 left 26 + 4 */
+  background-color: var(--md-primary);
+  -webkit-mask: var(--m3e-icon-check) center / var(--m3e-switch-icon) var(--m3e-switch-icon) no-repeat;
+  mask: var(--m3e-icon-check) center / var(--m3e-switch-icon) var(--m3e-switch-icon) no-repeat;
+}
+
+/* 40dp 圆形状态层：hover 8% / pressed 12%（球 24 + 两侧各 8 = 40） */
+input[type="checkbox"].m3e-switch:hover:not(:disabled),
+.m3e-switch:hover:not(:disabled) {
+  box-shadow: 0 0 0 8px color-mix(in srgb, var(--md-on-surface) calc(var(--m3e-switch-halo-hover) * 100%), transparent);
+}
+input[type="checkbox"].m3e-switch:active:not(:disabled),
+.m3e-switch:active:not(:disabled) {
+  box-shadow: 0 0 0 8px color-mix(in srgb, var(--md-on-surface) calc(var(--m3e-switch-halo-pressed) * 100%), transparent);
+}
+/* 按压 28dp：纯居中膨胀，不改球心（left −2 / 尺寸 +4 互相抵消） */
+input[type="checkbox"].m3e-switch:active:not(:disabled)::before,
+.m3e-switch:active:not(:disabled)::before {
+  width: var(--m3e-switch-thumb-pressed);
+  height: var(--m3e-switch-thumb-pressed);
+  left: 0;
+}
+input[type="checkbox"].m3e-switch:checked:active:not(:disabled)::before,
+.m3e-switch:checked:active:not(:disabled)::before {
+  left: 24px;
+}
+input[type="checkbox"].m3e-switch:active:not(:disabled)::after,
+.m3e-switch:active:not(:disabled)::after {
+  left: 6px;
+}
+input[type="checkbox"].m3e-switch:checked:active:not(:disabled)::after,
+.m3e-switch:checked:active:not(:disabled)::after {
+  left: 30px;
+}
+
+input[type="checkbox"].m3e-switch:focus-visible,
+.m3e-switch:focus-visible {
+  outline: 2px solid var(--md-secondary);
+  outline-offset: 4px;
+}
+input[type="checkbox"].m3e-switch:disabled,
+.m3e-switch:disabled {
+  opacity: 0.38;
+  cursor: default;
+}
+@media (prefers-reduced-motion: reduce) {
+  input[type="checkbox"].m3e-switch,
+  input[type="checkbox"].m3e-switch::before,
+  input[type="checkbox"].m3e-switch::after,
+  .m3e-switch, .m3e-switch::before, .m3e-switch::after { transition: none; }
+}
+
+/* ==================== 统一滑块 · .mdslider（实验田 AospExpressiveSlider 几何） ====================
+ * 4dp 竖柄 / 按压 2dp（即时，零宽度动画）/ 44dp 高 / 6dp 柄轨间隙 /
+ * 4dp 末端停止点 / active=primary · inactive=secondaryContainer / XS16 M40 L56。
+ * --p 由 _shared/idle-slider.js 同步（原生 range 的 DOM 契约不变）。
+ */
+.mdslider {
+  -webkit-appearance: none;
+  appearance: none;
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--m3e-slider-track-xs);
+  min-width: 0;
+  background: transparent;
+  outline: none;
+  cursor: pointer;
+  --m3e-half-gap: calc(var(--m3e-slider-handle-w) / 2 + var(--m3e-slider-gap)); /* 2+6=8px */
+  --m3e-track-h: var(--m3e-slider-track-xs);
+  --m3e-handle-h: var(--m3e-slider-handle-h);
+}
+.mdslider:focus-visible { outline: 2px solid var(--md-primary); outline-offset: 4px; border-radius: 4px; }
+
+/* 双段硬色 + 6dp 间隙 + 4dp 停止点（纯色圆点，非装饰渐变） */
+.mdslider::-webkit-slider-runnable-track {
+  height: var(--m3e-track-h);
+  border-radius: calc(var(--m3e-track-h) / 2);
+  background:
+    radial-gradient(circle closest-side at calc(100% - var(--m3e-track-h) / 2) 50%,
+      var(--md-primary) 0 99%, transparent 100%) 0 0 / var(--m3e-slider-stop) var(--m3e-slider-stop) no-repeat,
+    linear-gradient(to right,
+      var(--md-primary) 0 calc(var(--p, 0%) - var(--m3e-half-gap)),
+      transparent calc(var(--p, 0%) - var(--m3e-half-gap)) calc(var(--p, 0%) + var(--m3e-half-gap)),
+      var(--md-secondary-container) calc(var(--p, 0%) + var(--m3e-half-gap)) 100%);
+  background-position: calc(100% - var(--m3e-track-h) / 2 - var(--m3e-slider-stop) / 2) 50%, 0 0;
+}
+/* HandleWidth 4dp → 2dp：BaseSlider 即时生效，源码无任何宽度过渡动画 */
+.mdslider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  margin-top: calc((var(--m3e-track-h) - var(--m3e-handle-h)) / 2);
+  width: var(--m3e-slider-handle-w);
+  height: var(--m3e-handle-h);
+  border: none;
+  border-radius: var(--md-r-full, 999px);
+  background: var(--md-primary);
+  box-shadow: none;
+  transition: none;
+}
+.mdslider:focus-visible::-webkit-slider-thumb,
+.mdslider:active::-webkit-slider-thumb { width: var(--m3e-slider-handle-pressed); }
+
+.mdslider::-moz-range-track {
+  height: var(--m3e-track-h);
+  border-radius: calc(var(--m3e-track-h) / 2);
+  background: var(--md-secondary-container);
+}
+.mdslider::-moz-range-progress {
+  height: var(--m3e-track-h);
+  border-radius: calc(var(--m3e-track-h) / 2);
+  background: var(--md-primary);
+}
+.mdslider::-moz-range-thumb {
+  width: var(--m3e-slider-handle-w);
+  height: var(--m3e-handle-h);
+  border: none;
+  border-radius: var(--md-r-full, 999px);
+  background: var(--md-primary);
+  box-shadow: none;
+  transition: none;
+}
+.mdslider:focus-visible::-moz-range-thumb,
+.mdslider:active::-moz-range-thumb { width: var(--m3e-slider-handle-pressed); }
+
+.mdslider:disabled { opacity: 0.38; cursor: default; }
+.mdslider:disabled::-webkit-slider-thumb,
+.mdslider:disabled::-moz-range-thumb { background: var(--md-on-surface); }
+
+/* 尺寸变体（实验田 XS / M / L） */
+.mdslider.m3e-slider-m { --m3e-track-h: var(--m3e-slider-track-m); }
+.mdslider.m3e-slider-l { --m3e-track-h: var(--m3e-slider-track-l); --m3e-handle-h: var(--m3e-slider-handle-l); }
+.mdslider.m3e-slider-m, .mdslider.m3e-slider-l { height: var(--m3e-track-h); }
+
+[dir='rtl'] .mdslider::-webkit-slider-runnable-track,
+.mdslider[dir='rtl']::-webkit-slider-runnable-track {
+  background:
+    radial-gradient(circle closest-side at calc(0% + var(--m3e-track-h) / 2) 50%,
+      var(--md-primary) 0 99%, transparent 100%) 0 0 / var(--m3e-slider-stop) var(--m3e-slider-stop) no-repeat,
+    linear-gradient(to left,
+      var(--md-primary) 0 calc(var(--p, 0%) - var(--m3e-half-gap)),
+      transparent calc(var(--p, 0%) - var(--m3e-half-gap)) calc(var(--p, 0%) + var(--m3e-half-gap)),
+      var(--md-secondary-container) calc(var(--p, 0%) + var(--m3e-half-gap)) 100%);
+}
+
+/* ==================== 统一复选框 · .m3e-checkbox（实验田 MdcCheckboxAvd.tsx 同款） ====================
+ * 18×18 方框 · 2px outline · 选中 primary 填充 + on-primary 官方 Check path（16dp 盒）·
+ * 40dp 状态层（hover 8% / pressed 12%）。原生 accent-color 整段退役。
+ */
+input[type="checkbox"].m3e-checkbox {
+  -webkit-appearance: none;
+  appearance: none;
+  box-sizing: border-box;
+  position: relative;
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  border: 2px solid var(--md-on-surface-variant);
+  border-radius: 2px;
+  background: transparent;
+  cursor: pointer;
+  transition: background 67ms linear, border-color 67ms linear;
+}
+input[type="checkbox"].m3e-checkbox::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: var(--md-on-primary, #ffffff);
+  -webkit-mask: var(--m3e-icon-check) center / 16px 16px no-repeat;
+  mask: var(--m3e-icon-check) center / 16px 16px no-repeat;
+  opacity: 0;
+  transition: opacity 67ms linear;
+  pointer-events: none;
+}
+input[type="checkbox"].m3e-checkbox:checked {
+  background: var(--md-primary);
+  border-color: var(--md-primary);
+}
+input[type="checkbox"].m3e-checkbox:checked::after { opacity: 1; }
+input[type="checkbox"].m3e-checkbox:hover:not(:disabled) {
+  box-shadow: 0 0 0 11px color-mix(in srgb, var(--md-on-surface) 8%, transparent);
+}
+input[type="checkbox"].m3e-checkbox:active:not(:disabled) {
+  box-shadow: 0 0 0 11px color-mix(in srgb, var(--md-on-surface) 12%, transparent);
+}
+input[type="checkbox"].m3e-checkbox:focus-visible { outline: 2px solid var(--md-secondary); outline-offset: 2px; }
+input[type="checkbox"].m3e-checkbox:disabled { opacity: 0.38; cursor: default; }
+@media (prefers-reduced-motion: reduce) {
+  input[type="checkbox"].m3e-checkbox, input[type="checkbox"].m3e-checkbox::after { transition: none; }
+}

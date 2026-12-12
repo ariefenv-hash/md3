@@ -1046,10 +1046,10 @@ export function initWallpaperPage(container) {
             <div id="setThemeColorBlendStrip" data-test="theme-color-blend-strip" style="display:flex;height:18px;border-radius:6px;overflow:hidden;margin-top:8px;"></div>
           </div>
           <div style="margin-top:14px;display:flex;flex-direction:column;gap:10px;">
-            <label style="font-size:12px;color:var(--md-on-surface-variant);display:flex;align-items:center;gap:10px;">主色饱和<input type="range" id="setThemeColorAccentSat" data-test="tc-slider-accent-sat" min="0" max="200" step="1" value="100" style="flex:1;accent-color:var(--md-primary);"></label>
-            <label style="font-size:12px;color:var(--md-on-surface-variant);display:flex;align-items:center;gap:10px;">背景饱和<input type="range" id="setThemeColorBgSat" data-test="tc-slider-bg-sat" min="0" max="200" step="1" value="100" style="flex:1;accent-color:var(--md-primary);"></label>
-            <label style="font-size:12px;color:var(--md-on-surface-variant);display:flex;align-items:center;gap:10px;">背景明度<input type="range" id="setThemeColorBgLight" data-test="tc-slider-bg-light" min="0" max="200" step="1" value="100" style="flex:1;accent-color:var(--md-primary);"></label>
-            <label style="font-size:12px;color:var(--md-on-surface-variant);display:flex;align-items:center;gap:10px;">对比度<input type="range" id="setThemeColorContrast" data-test="tc-slider-contrast" min="-100" max="100" step="1" value="0" style="flex:1;accent-color:var(--md-primary);"></label>
+            <label style="font-size:12px;color:var(--md-on-surface-variant);display:flex;align-items:center;gap:10px;">主色饱和<input type="range" id="setThemeColorAccentSat" data-test="tc-slider-accent-sat" min="0" max="200" step="1" value="100" class="mdslider" style="flex:1"></label>
+            <label style="font-size:12px;color:var(--md-on-surface-variant);display:flex;align-items:center;gap:10px;">背景饱和<input type="range" id="setThemeColorBgSat" data-test="tc-slider-bg-sat" min="0" max="200" step="1" value="100" class="mdslider" style="flex:1"></label>
+            <label style="font-size:12px;color:var(--md-on-surface-variant);display:flex;align-items:center;gap:10px;">背景明度<input type="range" id="setThemeColorBgLight" data-test="tc-slider-bg-light" min="0" max="200" step="1" value="100" class="mdslider" style="flex:1"></label>
+            <label style="font-size:12px;color:var(--md-on-surface-variant);display:flex;align-items:center;gap:10px;">对比度<input type="range" id="setThemeColorContrast" data-test="tc-slider-contrast" min="-100" max="100" step="1" value="0" class="mdslider" style="flex:1"></label>
           </div>
           <input type="file" id="setThemeColorImport" accept=".json,application/json" hidden data-test="theme-color-import">
           <div style="display:flex;gap:8px;margin-top:14px;">
@@ -1750,11 +1750,9 @@ export function initWallpaperPage(container) {
     clockFontGrid.insertAdjacentHTML('afterend', `
       <style>
         /* 五轴滑杆：竖条手柄（铁律合规——4dp 宽 44dp 高圆角条，非默认圆点） */
-        #clockAxesPanel .axis-slider { -webkit-appearance: none; appearance: none; flex: 1; height: 44px; background: transparent; cursor: pointer; min-width: 0; }
-        #clockAxesPanel .axis-slider::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: var(--md-surface-container-highest, rgba(128,128,128,0.25)); }
-        #clockAxesPanel .axis-slider::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 6px; height: 40px; margin-top: -18px; border-radius: 3px; background: var(--md-primary, hsl(215 85% 55%)); border: none; box-shadow: 0 1px 3px rgba(0,0,0,0.3); }
-        #clockAxesPanel .axis-slider::-moz-range-track { height: 4px; border-radius: 2px; background: var(--md-surface-container-highest, rgba(128,128,128,0.25)); }
-        #clockAxesPanel .axis-slider::-moz-range-thumb { width: 6px; height: 40px; border-radius: 3px; background: var(--md-primary, hsl(215 85% 55%)); border: none; }
+        /* 2026-12-12 全库去旧改新：.axis-slider 自定义 6×40 竖柄 / 4px 轨道整段退役，
+   几何唯一取自 _shared/m3e-controls.css 的 .mdslider（实验田 4×44 / 16dp / 6dp 间隙）。 */
+#clockAxesPanel .axis-slider { flex: 1; min-width: 0; }
         #clockAxesPanel .axis-chip { border: 1.5px solid var(--md-outline-variant, rgba(128,128,128,0.35)); background: var(--md-surface-container, rgba(128,128,128,0.08)); color: var(--md-on-surface); border-radius: 999px; padding: 5px 12px; font-size: 11.5px; cursor: pointer; white-space: nowrap; }
         #clockAxesPanel .axis-chip:active { transform: scale(0.96); }
         #clockAxesPanel .axis-row { display: flex; align-items: center; gap: 12px; }
@@ -1774,7 +1772,7 @@ export function initWallpaperPage(container) {
           ${CLOCK_AXIS_ORDER.map((k) => {
             const r = CLOCK_AXIS_RANGES[k];
             return '<div class="axis-row"><span class="axis-label">' + (AX_META[k] || k) + ' <span style="opacity:0.6;font-variant-numeric:tabular-nums;">' + k + '</span></span>'
-              + '<input class="axis-slider" type="range" data-axis="' + k + '" data-test="axes-slider-' + k + '" min="' + r.min + '" max="' + r.max + '" step="' + r.step + '" value="' + ax[k] + '" aria-label="' + (AX_META[k] || k) + '轴">'
+              + '<input class="mdslider axis-slider" type="range" data-axis="' + k + '" data-test="axes-slider-' + k + '" min="' + r.min + '" max="' + r.max + '" step="' + r.step + '" value="' + ax[k] + '" aria-label="' + (AX_META[k] || k) + '轴">'
               + '<span class="axis-val" data-axisval="' + k + '">' + fmt(ax[k]) + '</span></div>';
           }).join('')}
         </div>

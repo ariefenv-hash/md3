@@ -466,7 +466,7 @@ function showPermissionDialog({ appId, appName, group, permissions, kind }) {
       } else {
         listBox.innerHTML = names.map((n) => `
           <label data-picker-item style="display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:8px;cursor:pointer;">
-            <input type="checkbox" data-name="${escapeHtml(n)}" style="accent-color:hsl(var(--md-h,215) 80% 55%);width:16px;height:16px;">
+            <input type="checkbox" class="m3e-checkbox" data-name="${escapeHtml(n)}">
             <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(n)}</span>
           </label>`).join('');
       }

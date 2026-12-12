@@ -85,7 +85,7 @@ import { state as desktopState, savePagesApps } from '../state.js';
 import { dissolveFolderIfSingle } from '../folder.js';
 import { renderDesktopPages } from '../desktop.js';
 // v7.43: 双段轨道几何改 clip-path 裁剪（纯函数模块，tests/slider-geom.test.js 守护）
-import { sliderClipPaths } from '../slider-geom.js';
+import { sliderClipPaths, M3_SLIDER_GAP } from '../slider-geom.js';
 // v7.51 issue#7：Android 16 式双栏分屏（左栏彩色底板列表 + 右栏详情）——
 // 清单/行构建器与挂载逻辑在 settings-two-pane.js，本文件只提供页面定义与内联脚本挂接
 import { renderSettingsListHTML, setPages } from './settings-two-pane.js';
@@ -115,7 +115,7 @@ if (typeof window !== 'undefined') {
     resolved: () => getResolvedTheme(),
     set: (m) => setThemeMode(m),
   };
-  // v7.39 参考版精细化 —— Android 原生「24px 厚双段轨道 + 6×60 竖柄药丸」几何：
+  // 2026-12-12 全库去旧改新 —— 实验田 AOSP17「16dp 厚双段轨道 + 4×44 竖柄」几何：
   //   fill  激活段 [0, thumbX-GAP]     全宽基数 + clip-path 裁剪（v7.43，原 scaleX）
   //   line  未激活段 [thumbX+GAP, w]   全宽基数 + clip-path 裁剪（v7.43，原 scaleX）
   //   thumb 竖柄中心 translateX(thumbX)，GAP=10px 手柄两侧物理断开间隙
@@ -127,7 +127,7 @@ if (typeof window !== 'undefined') {
   //   属性（合成层仅更新裁剪，纹理缓存不重光栅），v7.38 同帧纪律不变。
   //   pressed 参数保留兼容旧调用点，v7.39 移除按压 scaleY（Android 原生竖柄拖拽无形变）。
   if (!window.__md3SliderSet) {
-    var MD3_SLIDER_GAP = 10;
+    var MD3_SLIDER_GAP = M3_SLIDER_GAP;
     window.__md3SliderSet = function (root, fill, thumb, p, pressed) {
       if (!fill) return;
       var w = (root && root.clientWidth) || 0;
@@ -2371,8 +2371,7 @@ const settingsApp = {
           <div class="md3-list-item" style="cursor:default;">
             <span class="md3-list-item-text">放大倍率</span>
             <span style="display:flex;align-items:center;gap:10px;">
-              <input type="range" id="dpMagnify" min="1.4" max="2.8" step="0.05"
-                style="width:130px;accent-color:hsl(var(--md-h,215) 70% 55%);">
+              <input type="range" id="dpMagnify" min="1.4" max="2.8" step="0.05" class="mdslider" style="width:130px">
               <span id="dpMagnifyVal" style="font-size:13px;font-weight:600;min-width:46px;text-align:right;color:var(--md-on-surface);">2.25×</span>
             </span>
           </div>
@@ -3959,7 +3958,7 @@ const settingsApp = {
           <div class="md3-list-item" style="min-height:64px;display:flex;align-items:center;gap:16px;border-radius:16px;">
             <span style="width:32px;height:32px;flex:none;display:inline-flex;align-items:center;justify-content:center;color:var(--md-primary,#0b57d0);">−</span>
             <span style="flex:1;min-width:0;"><span style="display:block;font-size:15px;">字体大小</span><span style="display:block;font-size:13px;color:var(--md-on-surface-variant,#9a9b9e);">放大或缩小文字</span></span>
-            <input type="range" id="a11yFontScale" min="85" max="150" step="5" style="width:130px;accent-color:hsl(var(--md-h,215) 70% 55%);">
+            <input type="range" id="a11yFontScale" min="85" max="150" step="5" class="mdslider" style="width:130px">
             <span id="a11yFontScaleVal" style="font-size:13px;font-weight:600;min-width:44px;text-align:right;color:var(--md-on-surface);">100%</span>
             <span style="width:32px;height:32px;flex:none;display:inline-flex;align-items:center;justify-content:center;color:var(--md-primary,#0b57d0);">＋</span>
           </div>
@@ -3968,7 +3967,7 @@ const settingsApp = {
           <div class="md3-list-item" style="min-height:64px;display:flex;align-items:center;gap:16px;border-radius:16px;">
             <span style="width:32px;height:32px;flex:none;display:inline-flex;align-items:center;justify-content:center;color:var(--md-primary,#0b57d0);">−</span>
             <span style="flex:1;min-width:0;"><span style="display:block;font-size:15px;">显示大小</span><span style="display:block;font-size:13px;color:var(--md-on-surface-variant,#9a9b9e);">放大或缩小所有内容</span></span>
-            <input type="range" id="a11yDisplayScale" min="85" max="130" step="5" style="width:130px;accent-color:hsl(var(--md-h,215) 70% 55%);">
+            <input type="range" id="a11yDisplayScale" min="85" max="130" step="5" class="mdslider" style="width:130px">
             <span id="a11yDisplayScaleVal" style="font-size:13px;font-weight:600;min-width:44px;text-align:right;color:var(--md-on-surface);">100%</span>
             <span style="width:32px;height:32px;flex:none;display:inline-flex;align-items:center;justify-content:center;color:var(--md-primary,#0b57d0);">＋</span>
           </div>
@@ -4021,14 +4020,14 @@ const settingsApp = {
             { v: 0, t: '灰度模式', s: '' },
           ].map((m) => `
           <label class="md3-list-item" style="min-height:56px;display:flex;align-items:center;gap:16px;border-radius:16px;cursor:pointer;">
-            <input type="radio" name="a11yDaltonizerMode" value="${m.v}" style="accent-color:hsl(var(--md-h,215) 70% 55%);width:18px;height:18px;">
+            <input type="radio" name="a11yDaltonizerMode" value="${m.v}" style="accent-color:var(--md-primary);width:18px;height:18px;">
             <span style="flex:1;min-width:0;"><span style="display:block;font-size:15px;">${m.t}</span>${m.s ? '<span style="display:block;font-size:13px;color:var(--md-on-surface-variant,#9a9b9e);">' + m.s + '</span>' : ''}</span>
           </label>`).join('')}
           <!-- daltonizer_saturation：SATURATION_MIN=1/MAX=10/DEFAULT=7（controller 实源）；
               daltonizer_saturation_unavailable_summary 权威语义 = 灰度或停用时不可用 -->
           <div class="md3-list-item" id="a11yDaltonizerSatRow" style="min-height:64px;display:flex;align-items:center;gap:16px;border-radius:16px;">
             <span style="flex:1;min-width:0;"><span style="display:block;font-size:15px;">强度</span><span style="display:block;font-size:13px;color:var(--md-on-surface-variant,#9a9b9e);" id="a11yDaltonizerSatSub"></span></span>
-            <input type="range" id="a11yDaltonizerSat" min="1" max="10" step="1" style="width:130px;accent-color:hsl(var(--md-h,215) 70% 55%);">
+            <input type="range" id="a11yDaltonizerSat" min="1" max="10" step="1" class="mdslider" style="width:130px">
             <span id="a11yDaltonizerSatVal" style="font-size:13px;font-weight:600;min-width:44px;text-align:right;color:var(--md-on-surface);">7/10</span>
           </div>
           <div style="font-size:12px;color:var(--md-on-surface-variant,#9a9b9e);padding:12px 16px;line-height:1.6;">

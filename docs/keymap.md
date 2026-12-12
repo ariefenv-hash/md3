@@ -11,8 +11,8 @@
 | 接线点 | chord id | 键集 | holdMs | holdMs 真源 | 触发去向（onTrigger 体字面） |
 |---|---|---|---|---|---|
 | js/quick-settings.js:194 | power_long_press | power | 500 | POWER_LONG_PRESS_MS | openPowerDialog（GlobalActionsDialog 电源菜单） |
-| js/volume-dialog.js:771 | accessibility_shortcut | volume-up + volume-down | 3000 | ACCESSIBILITY_CHORD_HOLD_MS | accessibility shortcut（无障碍快捷键沿） |
-| js/volume-dialog.js:771 | screenshot_sysrq | control + shift + s | 0 | literal | screenshot（系统截图沿） |
+| js/volume-dialog.js:773 | accessibility_shortcut | volume-up + volume-down | 3000 | ACCESSIBILITY_CHORD_HOLD_MS | accessibility shortcut（无障碍快捷键沿） |
+| js/volume-dialog.js:773 | screenshot_sysrq | control + shift + s | 0 | literal | screenshot（系统截图沿） |
 
 ## ② 键绑定注册表（keydown 注册点 × 消费键面）
 
@@ -49,8 +49,8 @@
 | js/taskbar.js:394 | document | false | Escape |  |
 | js/theme-engine.js:1332 | element | false | （无键面比较——行为性监听） |  |
 | js/theme-engine.js:1473 | element | false | Space | Enter |  |
-| js/volume-dialog.js:577 | document | false | Escape |  |
-| js/volume-dialog.js:811 | window | false | AudioVolumeDown | AudioVolumeMute | AudioVolumeUp | Escape | VolumeDown | VolumeMute | VolumeUp | 音量键（浏览器媒体键：Chrome key = AudioVolumeUp/Down/Mute，Windows 旧版 = VolumeUp/Down） |
+| js/volume-dialog.js:579 | document | false | Escape |  |
+| js/volume-dialog.js:813 | window | false | AudioVolumeDown | AudioVolumeMute | AudioVolumeUp | Escape | VolumeDown | VolumeMute | VolumeUp | 音量键（浏览器媒体键：Chrome key = AudioVolumeUp/Down/Mute，Windows 旧版 = VolumeUp/Down） |
 | js/widget-board.js:1176 | element | false | Space | Enter |  |
 | js/widget-board.js:752 | window | false | Escape |  |
 
@@ -64,7 +64,7 @@
 | Space | !== | js/apps/settings.js:1998 | （移位/具名处理器） |  |  |
 | Space | !== | js/apps/settings.js:2078 | （移位/具名处理器） |  |  |
 | Space | !== | js/apps/settings.js:2276 | （移位/具名处理器） |  |  |
-| Space | !== | js/apps/settings.js:3144 | （移位/具名处理器） |  |  |
+| Space | !== | js/apps/settings.js:3143 | （移位/具名处理器） |  |  |
 | Space | !== | js/keyboard-activate.js:30 | （移位/具名处理器） |  |  |
 | Space | !== | js/notifications.js:1268 | js/notifications.js:1267 | element | bubble |
 | Space | === | js/all-apps.js:527 | js/all-apps.js:526 | element | bubble |
@@ -85,14 +85,14 @@
 | ArrowRight | !== | js/qs-pages.js:61 | js/qs-pages.js:60 | element | bubble |
 | ArrowRight | === | js/performance.js:83 | （移位/具名处理器） |  |  |
 | ArrowUp | === | js/search-service.js:373 | js/search-service.js:366 | element | bubble |
-| AudioVolumeDown | === | js/volume-dialog.js:829 | js/volume-dialog.js:811 | window | bubble |
-| AudioVolumeMute | === | js/volume-dialog.js:832 | js/volume-dialog.js:811 | window | bubble |
-| AudioVolumeUp | === | js/volume-dialog.js:826 | js/volume-dialog.js:811 | window | bubble |
+| AudioVolumeDown | === | js/volume-dialog.js:831 | js/volume-dialog.js:813 | window | bubble |
+| AudioVolumeMute | === | js/volume-dialog.js:834 | js/volume-dialog.js:813 | window | bubble |
+| AudioVolumeUp | === | js/volume-dialog.js:828 | js/volume-dialog.js:813 | window | bubble |
 | Enter | !== | js/apps/installer.js:499 | js/apps/installer.js:498 | element | bubble |
 | Enter | !== | js/apps/settings.js:1998 | （移位/具名处理器） |  |  |
 | Enter | !== | js/apps/settings.js:2078 | （移位/具名处理器） |  |  |
 | Enter | !== | js/apps/settings.js:2276 | （移位/具名处理器） |  |  |
-| Enter | !== | js/apps/settings.js:3144 | （移位/具名处理器） |  |  |
+| Enter | !== | js/apps/settings.js:3143 | （移位/具名处理器） |  |  |
 | Enter | !== | js/keyboard-activate.js:30 | （移位/具名处理器） |  |  |
 | Enter | !== | js/notifications.js:1268 | js/notifications.js:1267 | element | bubble |
 | Enter | === | js/all-apps.js:527 | js/all-apps.js:526 | element | bubble |
@@ -122,14 +122,14 @@
 | Escape | === | js/screenshot-markup.js:305 | （移位/具名处理器） |  |  |
 | Escape | === | js/share-sheet.js:262 | js/share-sheet.js:261 | document | bubble |
 | Escape | === | js/taskbar.js:395 | js/taskbar.js:394 | document | bubble |
-| Escape | === | js/volume-dialog.js:578 | js/volume-dialog.js:577 | document | bubble |
-| Escape | === | js/volume-dialog.js:848 | （移位/具名处理器） |  |  |
+| Escape | === | js/volume-dialog.js:580 | js/volume-dialog.js:579 | document | bubble |
+| Escape | === | js/volume-dialog.js:850 | （移位/具名处理器） |  |  |
 | Escape | === | js/widget-board.js:753 | js/widget-board.js:752 | window | bubble |
 | Escape | === | js/widget-board.js:754 | js/widget-board.js:752 | window | bubble |
 | Escape | === | js/widget-board.js:755 | js/widget-board.js:752 | window | bubble |
-| VolumeDown | === | js/volume-dialog.js:829 | js/volume-dialog.js:811 | window | bubble |
-| VolumeMute | === | js/volume-dialog.js:832 | js/volume-dialog.js:811 | window | bubble |
-| VolumeUp | === | js/volume-dialog.js:826 | js/volume-dialog.js:811 | window | bubble |
+| VolumeDown | === | js/volume-dialog.js:831 | js/volume-dialog.js:813 | window | bubble |
+| VolumeMute | === | js/volume-dialog.js:834 | js/volume-dialog.js:813 | window | bubble |
+| VolumeUp | === | js/volume-dialog.js:828 | js/volume-dialog.js:813 | window | bubble |
 
 ## ④ Escape 消费与仲裁
 
@@ -145,7 +145,7 @@
 | 6 | js/performance.js:28 | bubble（js/performance.js:18） |
 | 7 | js/share-sheet.js:262 | bubble（js/share-sheet.js:261） |
 | 8 | js/taskbar.js:395 | bubble（js/taskbar.js:394） |
-| 9 | js/volume-dialog.js:578 | bubble（js/volume-dialog.js:577） |
+| 9 | js/volume-dialog.js:580 | bubble（js/volume-dialog.js:579） |
 | 10 | js/widget-board.js:753 | bubble（js/widget-board.js:752） |
 | 11 | js/widget-board.js:754 | bubble（js/widget-board.js:752） |
 | 12 | js/widget-board.js:755 | bubble（js/widget-board.js:752） |
@@ -153,7 +153,7 @@
 | 14 | js/quick-settings.js:770 | 移位/具名处理器 |
 | 15 | js/screenshot-markup.js:305 | 移位/具名处理器 |
 | 16 | js/sidebubble.js:504（守卫） | 移位/具名处理器 |
-| 17 | js/volume-dialog.js:848 | 移位/具名处理器 |
+| 17 | js/volume-dialog.js:850 | 移位/具名处理器 |
 
 ## ⑤ 裁决面（源码实证，扫描数据派生）
 

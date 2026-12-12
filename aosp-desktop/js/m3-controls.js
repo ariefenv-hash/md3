@@ -8,13 +8,13 @@
 //        不经 CSS transition → html.no-anim（禁用 CSS 动画）无法杀死开关动效
 //   2. 两种 MD3 Expressive 滑块组件 (Slider)
 //      - 有级滑块 (Discrete)：均匀刻度圆点，激活区 on-primary 点、未激活区主色点，
-//        手柄间隙 ±13px 内自动隐没；竖柄药丸手柄 (6×60px)
-//      - 无级滑块 (Continuous)：连续流体调节，末端停止圆点，竖柄药丸手柄 (6×60px)
-//      - 24px 厚双段轨道（激活段左 + 未激活段右），竖柄两侧各 10px 物理断开间隙
+//        手柄间隙内自动隐没；竖柄几何见统一层 --m3e-slider-handle-* 令牌
+//      - 无级滑块 (Continuous)：连续流体调节，末端停止圆点，竖柄几何见统一层令牌
+//      - 双段轨道（激活段左 + 未激活段右），竖柄两侧物理断开间隙见 --m3e-slider-gap
 //      - 全量跟随 --md-primary 动态主题色
 
 import { clamp } from './utils.js';
-import { sliderClipPaths } from './slider-geom.js';
+import { sliderClipPaths, M3_SLIDER_GAP } from './slider-geom.js';
 import { Spring } from './spring.js';
 import {
   getSharedRippleRenderer,
@@ -68,23 +68,23 @@ export function initM3Switch(labelEl) {
   const slider = labelEl.querySelector('.slider');
   if (!input || !thumb || !slider) return;
 
-  // ---- A17 Expressive Switch：thumb ✓/✕ 状态图标（Android 17 SettingsLib）----
-  // settingslib_expressive_switch_thumb_icon.xml selector：state_checked=true →
-  // icon_check、false → icon_close；pathData = SettingsLib expressive_icon_check /
-  // expressive_icon_close 的 960 网格原始值逐字搬运（android-17.0.0_r1，已逐字节核对）。
-  // 显隐由 CSS 按 input:checked 组合器驱动（无需 JS 状态同步）。
+  // ---- 全库统一开关图标（2026-12-12 去旧改新）----
+  // 唯一来源 = _shared/m3e-controls.css 的 --m3e-icon-check / --m3e-icon-close，
+  // 即实验田 drop-in/icons/materialSymbols.ts 的官方 Material Symbols Check/X pathData
+  // （viewBox 0 -960 960 960）。旧 SettingsLib expressive_icon_check/close path 退役，
+  // 全库不再有任何第二套图标路径或字符 ✓/✕。显隐由 CSS 按 input:checked 驱动。
   if (!thumb.querySelector('.a17-thumb-icon')) {
     const NS = 'http://www.w3.org/2000/svg';
     const svg = document.createElementNS(NS, 'svg');
     svg.setAttribute('class', 'a17-thumb-icon');
-    svg.setAttribute('viewBox', '0 0 960 960');
+    svg.setAttribute('viewBox', '0 -960 960 960');
     svg.setAttribute('aria-hidden', 'true');
     const check = document.createElementNS(NS, 'path');
     check.setAttribute('class', 'icon-check');
-    check.setAttribute('d', 'M382,720L154,492L211,435L382,606L749,239L806,296L382,720Z');
+    check.setAttribute('d', 'm382-354 339-339q12-12 28-12t28 12q12 12 12 28.5T777-636L410-268q-12 12-28 12t-28-12L182-440q-12-12-11.5-28.5T183-497q12-12 28.5-12t28.5 12l142 143Z');
     const close = document.createElementNS(NS, 'path');
     close.setAttribute('class', 'icon-close');
-    close.setAttribute('d', 'M256,760L200,704L424,480L200,256L256,200L480,424L704,200L760,256L536,480L760,704L704,760L480,536L256,760Z');
+    close.setAttribute('d', 'M480-424 284-228q-11 11-28 11t-28-11q-11-11-11-28t11-28l196-196-196-196q-11-11-11-28t11-28q11-11 28-11t28 11l196 196 196-196q11-11 28-11t28 11q11 11 11 28t-11 28L536-480l196 196q11 11 11 28t-11 28q-11 11-28 11t-28-11L480-424Z');
     svg.append(check, close);
     thumb.appendChild(svg);
   }
@@ -622,8 +622,8 @@ export function createM3Slider(containerEl, opts = {}) {
   const thumb = containerEl.querySelector('.m3-slider-thumb-bar');
   const dots = Array.from(containerEl.querySelectorAll('.m3-slider-dot'));
   const stopDot = containerEl.querySelector('.m3-slider-stop-dot');
-  // v7.39 参考版几何：竖柄两侧各 10px 物理断开间隙
-  const GAP = 10;
+  // 2026-12-12 全库去旧改新：实验田 AospExpressiveSlider THUMB_TRACK_GAP（M3_SLIDER_GAP）
+  const GAP = M3_SLIDER_GAP;
 
   function updateVisual(val, fireChange = true) {
     curVal = clamp(val, min, max);
@@ -655,7 +655,7 @@ export function createM3Slider(containerEl, opts = {}) {
       const activeIdx = Math.round(ratio * (dots.length - 1));
       dots.forEach((dot, idx) => {
         const dx = 2 + idx * span / (dots.length - 1);
-        dot.classList.toggle('is-hidden', Math.abs(dx - x) <= GAP + 3);
+        dot.classList.toggle('is-hidden', Math.abs(dx - x) <= GAP + 2);
         dot.classList.toggle('is-active', idx <= activeIdx);
       });
     }

@@ -541,10 +541,12 @@ function ensureMediaOutputDOM() {
 .mo-spatial-icon svg{width:22px;height:22px}
 .mo-spatial-text{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;font:500 14px var(--md-font,sans-serif)}
 .mo-spatial-text em{font-style:normal;font-size:11.5px;opacity:.65}
-.mo-switch{width:40px;height:22px;border-radius:11px;background:var(--md-surface-container-highest,#444);position:relative;transition:background .2s;flex-shrink:0}
-.mo-spatial.on .mo-switch{background:var(--md-primary)}
-.mo-switch-thumb{position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:var(--md-on-surface,#fff);transition:left .2s}
-.mo-spatial.on .mo-switch-thumb{left:21px}
+.mo-switch{width:var(--m3e-switch-track-w);height:var(--m3e-switch-track-h);border-radius:var(--md-r-full,999px);background:var(--md-surface-container-highest);border:2px solid var(--md-outline,var(--md-on-surface-variant));box-sizing:border-box;position:relative;transition:background var(--m3e-switch-press-ms) var(--md-easing-standard,cubic-bezier(0.2,0,0,1));flex-shrink:0}
+.mo-spatial.on .mo-switch{background:var(--md-primary);border-color:transparent}
+.mo-switch-thumb{position:absolute;top:50%;left:2px;width:var(--m3e-switch-thumb);height:var(--m3e-switch-thumb);border-radius:50%;background:var(--md-switch-unselected-handle,#938f99);transform:translateY(-50%);transition:left var(--m3e-switch-press-ms) var(--md-easing-standard,cubic-bezier(0.2,0,0,1)),background-color 67ms linear}
+.mo-switch-thumb::after{content:'';position:absolute;inset:4px;background-color:var(--md-surface-container-highest);-webkit-mask:var(--m3e-icon-close) center / var(--m3e-switch-icon) var(--m3e-switch-icon) no-repeat;mask:var(--m3e-icon-close) center / var(--m3e-switch-icon) var(--m3e-switch-icon) no-repeat}
+.mo-spatial.on .mo-switch-thumb{left:26px;background:var(--md-on-primary,#fff)}
+.mo-spatial.on .mo-switch-thumb::after{background-color:var(--md-primary);-webkit-mask:var(--m3e-icon-check) center / var(--m3e-switch-icon) var(--m3e-switch-icon) no-repeat;mask:var(--m3e-icon-check) center / var(--m3e-switch-icon) var(--m3e-switch-icon) no-repeat}
 @media (prefers-reduced-motion: reduce){.mo-card,.mo-scrim{transition:none}}
 /* a11y 双通道属性副本（v11.50 #105） */
 html[data-a11y-reduce-motion] .mo-card,html[data-a11y-reduce-motion] .mo-scrim{transition:none}

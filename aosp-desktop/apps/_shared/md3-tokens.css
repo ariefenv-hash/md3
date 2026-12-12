@@ -3,6 +3,8 @@
  * crossOriginFontCacheFirst 白名单（fonts.googleapis.com / fonts.gstatic.com）
  * 对子应用文档内发起的字体请求同样缓存，离线不回退系统字体。 */
 @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;600;700&display=swap');
+/* 2026-12-12 全库控件去旧改新：实验田 AOSP17 统一真值层（41/41 iframe 唯一注入点） */
+@import url('./m3e-controls.css');
 
 /* ==================== apps/_shared/md3-tokens.css — 子应用共享 MD3 规范令牌层 ====================
  *

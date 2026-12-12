@@ -5311,10 +5311,10 @@
         "living_assets": [
           "docs/test-naming-evergreen.md",
           "scripts/audit-app-quality.mjs",
+          "aosp-desktop/apps/_shared/m3e-controls.css",
           "aosp-desktop/apps/_shared/idle-slider.css",
           "aosp-desktop/apps/_shared/idle-slider.js",
-          "scripts/app-template-multi/app.mjs",
-          "scripts/app-template-multi/index.html"
+          "scripts/app-template-multi/app.mjs"
         ],
         "cores": [
           "__markdownCore"

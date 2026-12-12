@@ -274,3 +274,59 @@ deep-link 缓冲、autoplay 纪律、音量与自定义流校验）、零 innerH
 无头 Chromium 六档视口（320/360/390/412/768/1024）全部
 `scrollWidth===clientWidth`、越界 0、渐变/阴影 0、刻度尺在位、26 台、
 42 个 data-test、零 pageerror / 零 4xx；A17 开关两态 24/24、按压形状收敛实测通过。
+
+### 7.6 全库控件去旧改新 · 完全同步实验田（2026-12-12）
+
+用户实证（平板截图）：收音机开关是一个**字符对勾**、滑块与实验田「存在很大偏差」，
+指令「统一把所有样式彻底去旧改新，改到实验田的样式完全地同步，不要有任何旧版本
+的保留，无论是滑块还是开关（不只针对于收音机，是对于所有），还有一些其他的组件」。
+
+**真值裁定（A 层）**：`md3e-try/drop-in`（第 41 轮）的
+`components/AospExpressiveSwitch.tsx` / `AospExpressiveSlider.tsx` /
+`icons/materialSymbols.ts` / `aosp/spring.ts`，即 AOSP17 + MDC-Android 1.14.0
+`tokens.xml` / `BaseSlider.java` 的逐值转译；官方 Web 版仍是 C 层取舍，不当基准。
+逐值：switch 52×32 / thumb 24·28 / state layer 40 / travel 16·36 / press 100ms /
+hover 8%·pressed 12% / k800 ζ0.6；slider handle 4→2（即时无宽度动画）/ 44（L68）/
+gap 6 / stop 4 / track XS16 M40 L56 / outer 8 inner 2 / active primary ·
+inactive secondaryContainer / label 83·117ms；图标 = 官方 Material Symbols
+Check·X path（16dp 盒，fill=currentColor），**不是字符 ✓/✕**。
+
+**唯一实现线**：新建 `apps/_shared/m3e-controls.css`，经 `md3-tokens.css`
+（41/41 iframe）与 `css/md3-theme.css`（宿主）注入；`idle-slider.css` 旧几何整段
+退役，只留一条兼容 `@import`；`idle-slider.js` 的 `--p` 同步升为全库唯一
+（宿主 index.html 同款加载）；`slider-geom.js M3_SLIDER_GAP` 升为唯一间隙常量
+（m3-controls.js / settings.js 直接消费，不再各自写 10）。
+
+**去旧清单（零旧版本保留）**：
+- 收音机 `content:'✓'`/`'✕'` 字符勾开关 → `.m3e-switch` 官方 SVG mask 图标；
+- `m3-controls.js` 的 SettingsLib expressive_icon_check/close path → 实验田
+  Material Symbols path（与统一层同源），`.a17-thumb-icon` viewBox 同步 `0 -960 960 960`；
+  `.a17-thumb-icon path` 开启色 → `accentHex`（实验田渲染值）；
+- `.mdslider` 旧几何（transition:width 0.2s / 无间隙 / 无停止点 /
+  surface-container-highest 未激活段）→ 实验田 4→2 即时、6dp 间隙、4dp 停止点、
+  secondaryContainer、1:1 跟手零过渡；
+- `.m3-slider-root` 旧 24px 厚轨道 / 6×60 竖柄 / 10px 间隙 / box-shadow /
+  transition:transform → 16dp 轨道 / 4×44 竖柄 / 6dp 间隙 / 8·2 圆角 / 零阴影零过渡；
+- `.mo-switch`（媒体输出，40×22 / 16px 球）→ 52×32 / 24dp / 官方 SVG path；
+- `.axis-slider`（时钟轴，6×40 / 4px 轨道）→ `.mdslider` 统一层；
+- 全库 `accent-color:hsl(...)` 原生件（settings 5 / theme-engine 4 / permissions 1）
+  → `.mdslider` / `.m3e-checkbox`（MdcCheckboxAvd 同款官方 Check path）/ 令牌色；
+- 新增 `.m3e-checkbox`：18×18、2px outline、选中 primary + on-primary ✓、40dp 状态层。
+
+**不动清单**：类名与 DOM 契约（`.md3-switch` / `.m3-slider-root` / `.rd-auto` 等）、
+JS 拖拽弹簧与星斑状态层、`radio-core.js`、全部 data-test、零 innerHTML、
+autoplay / 生命周期守卫、平板真分栏；本轮**零新增定时器、零新增 CDN 请求**
+（统一层一个新本地 CSS，precache 394→395）。
+
+**验证（先命令行核完才汇报）**：`tests/radio.test.js` 51/51（含 4 条统一层守护）、
+`tests/v1037-app-quality-audit.test.js` 18/18（#227 组件规范值重锚到实验田真值）、
+控件相关 11 文件 192/192（含 switch-thumb / v325 / v1153 / v246 / qs-squish 等）；
+11 项静态门禁全绿；9 个生成件再生；vite build 通过、dist 重建、precache 395。
+无头 Chromium 实测：radio 四档视口开关 52×32 / 24·24 两态 / 28 按压 /
+`content=""` + 官方 mask（含 `m382-354` / `M480-424`）/ 40dp 状态层 halo 12% /
+零越界零 pageerror 零 4xx；CSSOM 确认 `.mdslider::-webkit-slider-thumb` 真实匹配
+统一层规则（4px×44px、margin-top calc、transition none）；5 个 iframe 应用
+`--m3e-*` 变量与 `--p` 注入正常；宿主 `--m3e-switch-track-w=52px` /
+`--m3e-slider-gap=6px` / `window.__idleSlider` 在位。
+> Chromium `getComputedStyle(el,'::-webkit-slider-thumb')` 返回父元素尺寸属已知限制，
+> 伪元素几何以 CSSOM 规则匹配为准，不以该 API 数字为据。

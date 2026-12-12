@@ -397,15 +397,15 @@ describe('2026-12-12 AOSP17 收音机 UI 重构（页面源码锚）', () => {
     expect(css).toContain('counter(rd-station, decimal-leading-zero)');
   });
 
-  it('③ A17 Md3Switch 几何：52×32 轨道 / 24dp 两态同尺寸 / 2dp 端隙 / ✓✕ 恒显示 / 28dp 按压', () => {
-    expect(css).toMatch(/width: 52px; height: 32px/);
-    expect(css).toContain('--md-switch-unselected-handle');
-    expect(PAGE_SRC).toContain('content: \'✕\'');
-    expect(PAGE_SRC).toContain("content: '✓'");
-    expect(css).toMatch(/left: 26px/);
-    expect(css).toMatch(/:active::before \{ width: 28px; height: 28px/);
-    // 关闭态手柄不得缩小（用户实证：关闭态小球小了一圈属自造样式）
-    expect(css).not.toMatch(/input:not\(:checked\)::before[\s\S]{0,120}width: 16px/);
+  it('③ 全库统一开关接入：官方 SVG path（非字符勾）/ 零自定义几何 / 实验田真值', () => {
+    // 2026-12-12 用户实证：「开关你为什么要偷懒使用一个对勾的符号呢」
+    // → 字符 content:'✓'/'✕' 整段退役，唯一来源 _shared/m3e-controls.css
+    expect(PAGE_SRC).toContain('class="m3e-switch" id="rdAuto"');
+    expect(PAGE_SRC).not.toContain("content: '✓'");
+    expect(PAGE_SRC).not.toContain("content: '✕'");
+    expect(css).not.toMatch(/width: 52px; height: 32px/);   // 几何不得再在单页自造
+    expect(css).not.toMatch(/::before[\s\S]{0,90}width: 24px/);
+    expect(css).toContain('m3e-controls.css');              // 统一层接入留痕
   });
 
   it('④ 调谐刻度尺与形状幅度按钮在册（BandDescriptor / M3E）', () => {
@@ -422,5 +422,60 @@ describe('2026-12-12 AOSP17 收音机 UI 重构（页面源码锚）', () => {
     expect(css).toContain('@media (max-width: 360px)');
     expect(PAGE_SRC).not.toContain('setInterval(');
     expect(PAGE_SRC).toContain('prefers-reduced-motion');
+  });
+});
+
+// ==================== 2026-12-12 全库控件去旧改新 · 实验田 AOSP17 统一真值层 ====================
+// 用户指令：「统一把所有样式彻底去旧改新，改到实验田的样式完全地同步，不要有任何
+// 旧版本的保留，无论是滑块还是开关（不只针对于收音机，是对于所有）」。
+describe('2026-12-12 全库统一控件真值层（m3e-controls.css）', () => {
+  const SRC = (rel) => readFileSync(join(ROOT, rel), 'utf-8');
+  const layer = SRC('aosp-desktop/apps/_shared/m3e-controls.css');
+  const tokens = SRC('aosp-desktop/apps/_shared/md3-tokens.css');
+  const host = SRC('aosp-desktop/css/md3-theme.css');
+  const compat = SRC('aosp-desktop/apps/_shared/idle-slider.css');
+  const strip = (t) => t.replace(/\/\*[\s\S]*?\*\//g, ''); // 只查真实规则，注释说明不参与匹配
+  const layerRules = strip(layer);
+  const compatRules = strip(compat);
+
+  it('① 唯一注入点：41/41 iframe 令牌层 + 宿主主题层 + idle-slider 兼容入口', () => {
+    expect(tokens).toContain("@import url('./m3e-controls.css');");
+    expect(host).toContain("@import url('../apps/_shared/m3e-controls.css');");
+    expect(compat).toContain("@import url('./m3e-controls.css');");
+    expect(compatRules).not.toMatch(/transition:\s*width/);  // 旧几何零保留
+  });
+
+  it('② 开关真值逐值在册（AospExpressiveSwitch.tsx）', () => {
+    ['--m3e-switch-track-w: 52px', '--m3e-switch-track-h: 32px',
+     '--m3e-switch-thumb: 24px', '--m3e-switch-thumb-pressed: 28px',
+     '--m3e-switch-state-layer: 40px', '--m3e-switch-icon: 16px',
+     '--m3e-switch-travel-min: 16px', '--m3e-switch-travel-max: 36px',
+     '--m3e-switch-press-ms: 100ms', '--m3e-switch-halo-hover: 0.08',
+     '--m3e-switch-halo-pressed: 0.12'].forEach((k) => expect(layer).toContain(k));
+    expect(layer).toContain('input[type="checkbox"].m3e-switch');
+    expect(layer).toContain('left: 26px');   // 端隙 4/4 对称
+    expect(layer).toContain('left: 30px');   // 图标恒居球心
+  });
+
+  it('③ 官方 Material Symbols SVG path：check/close 原样内联，零字符勾', () => {
+    expect(layer).toContain('--m3e-icon-check: url("data:image/svg+xml,');
+    expect(layer).toContain('--m3e-icon-close: url("data:image/svg+xml,');
+    expect(layer).toContain('m382-354 339-339');        // materialSymbols.ts Check pathData
+    expect(layer).toContain('M480-424 284-228');        // materialSymbols.ts X pathData
+    expect(layer).toContain('mask: var(--m3e-icon-check)');
+    expect(layer).toContain('mask: var(--m3e-icon-close)');
+    expect(layerRules).not.toMatch(/content:\s*['"]✓|content:\s*['"]✕/);
+  });
+
+  it('④ 滑块真值逐值在册（AospExpressiveSlider.tsx / BaseSlider.java）', () => {
+    ['--m3e-slider-handle-w: 4px', '--m3e-slider-handle-pressed: 2px',
+     '--m3e-slider-handle-h: 44px', '--m3e-slider-gap: 6px',
+     '--m3e-slider-stop: 4px', '--m3e-slider-track-xs: 16px',
+     '--m3e-slider-track-m: 40px', '--m3e-slider-track-l: 56px',
+     '--m3e-slider-handle-l: 68px', '--m3e-label-in-ms: 83ms',
+     '--m3e-label-out-ms: 117ms'].forEach((k) => expect(layer).toContain(k));
+    expect(layer).toContain('var(--md-secondary-container)');  // inactive 真值
+    expect(layer).toContain('transition: none');                // 4→2dp 即时生效
+    expect(layerRules).not.toMatch(/transition:[^;]*width\s+0\.2s/);  // 旧版宽度过渡退役
   });
 });

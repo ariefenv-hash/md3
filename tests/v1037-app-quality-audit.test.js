@@ -29,7 +29,8 @@ import {
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const VITE_CFG = readFileSync(join(ROOT, 'vite.config.js'), 'utf-8');
-const COMPONENT_CSS = readFileSync(join(ROOT, 'aosp-desktop/apps/_shared/idle-slider.css'), 'utf-8');
+const COMPONENT_CSS = readFileSync(join(ROOT, 'aosp-desktop/apps/_shared/m3e-controls.css'), 'utf-8');
+const COMPONENT_COMPAT = readFileSync(join(ROOT, 'aosp-desktop/apps/_shared/idle-slider.css'), 'utf-8');
 const COMPONENT_JS = readFileSync(join(ROOT, 'aosp-desktop/apps/_shared/idle-slider.js'), 'utf-8');
 const AUDIT_SRC = readFileSync(join(ROOT, 'scripts/audit-app-quality.mjs'), 'utf-8');
 
@@ -157,15 +158,26 @@ describe('#230 评分卡 · 分档与全量扫描（#228 要求①⑤）', () =>
 });
 
 describe('#227 滑块单源化 · 组件真源与全库接入', () => {
-  it('组件规范值（#227 几何对齐 · SliderTokens 原值）：常态 4×44/2px、交互 2×44/1px、轨道 16/8px、focus/disabled/RTL/-moz 全套', () => {
-    expect(COMPONENT_CSS).toMatch(/width:\s*4px;\s*\n\s*height:\s*44px;\s*\n\s*border-radius:\s*2px/);
-    expect(COMPONENT_CSS).toContain('margin-top: -14px;');   // (16−44)/2 居中溢出
-    expect(COMPONENT_CSS).toContain('height: 16px;');         // TrackHeight 16dp
-    expect(COMPONENT_CSS).toMatch(/\.mdslider:focus-visible::-webkit-slider-thumb,\s*\.mdslider:active::-webkit-slider-thumb \{\s*width: 2px;\s*border-radius: 1px;/);
+  it('组件规范值（2026-12-12 全库去旧改新 · 实验田 AOSP17 逐值）：4→2dp 竖柄 / 44dp 高 / 16dp 轨 / 6dp 间隙 / 4dp 停止点 / focus·disabled·RTL·-moz 全套', () => {
+    // 唯一真值层 = m3e-controls.css（实验田 AospExpressiveSlider.tsx + BaseSlider.java）
+    expect(COMPONENT_CSS).toContain('--m3e-slider-handle-w: 4px');
+    expect(COMPONENT_CSS).toContain('--m3e-slider-handle-pressed: 2px');
+    expect(COMPONENT_CSS).toContain('--m3e-slider-handle-h: 44px');
+    expect(COMPONENT_CSS).toContain('--m3e-slider-gap: 6px');
+    expect(COMPONENT_CSS).toContain('--m3e-slider-stop: 4px');
+    expect(COMPONENT_CSS).toContain('--m3e-slider-track-xs: 16px');
+    expect(COMPONENT_CSS).toContain('border-radius: calc(var(--m3e-track-h) / 2)'); // 16/8
+    expect(COMPONENT_CSS).toContain('margin-top: calc((var(--m3e-track-h) - var(--m3e-handle-h)) / 2)'); // (16−44)/2
+    expect(COMPONENT_CSS).toContain('transition: none');       // 4→2dp 即时生效，零宽度动画
+    expect(COMPONENT_CSS).toMatch(/\.mdslider:focus-visible::-webkit-slider-thumb,\s*\n\s*\.mdslider:active::-webkit-slider-thumb \{ width: var\(--m3e-slider-handle-pressed\);/);
+    expect(COMPONENT_CSS).toContain('var(--md-secondary-container)'); // inactive 真值
     expect(COMPONENT_CSS).toContain(':focus-visible');
     expect(COMPONENT_CSS).toContain(':disabled');
     expect(COMPONENT_CSS).toContain("dir='rtl']");
     expect(COMPONENT_CSS).toContain('::-moz-range-progress');
+    // 兼容入口：旧几何零保留，仅一条 @import 指向唯一真值层
+    expect(COMPONENT_COMPAT).toContain("@import url('./m3e-controls.css');");
+    expect(COMPONENT_COMPAT).not.toMatch(/transition:\s*width/);
   });
   it('组件 JS 三通道（载入全量 / input 委托 / sync 手动）+ 经典脚本零框架依赖', () => {
     expect(COMPONENT_JS).toContain('syncAll');
