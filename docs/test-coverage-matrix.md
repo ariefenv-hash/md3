@@ -24,7 +24,7 @@
 | music | 音乐 | iframe | music | `lyricCore` | 1/1 | 10 | 40 | core-full |
 | calculator | 计算器 | iframe | calculator | `fxCore` | 1/1 | 5 | 19 | core-full |
 | camera | 相机 | iframe | camera | `cameraCore` | 1/1 | 9 | 35 | core-full |
-| map | 地图 | native | — | — | — | 0 | 133 | ref-only |
+| map | 地图 | native | — | — | — | 0 | 134 | ref-only |
 | notes | 备忘录 | iframe | notes | `notesCore` | 1/1 | 8 | 33 | core-full |
 | reminders | 提醒 | iframe | reminders | — | — | 6 | 16 | ref-only |
 | health | Fit | native | — | — | — | 0 | 7 | ref-only |

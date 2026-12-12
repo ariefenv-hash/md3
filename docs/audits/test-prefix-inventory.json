@@ -2354,7 +2354,8 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "docs/innerhtml-inventory.md"
+          "docs/innerhtml-inventory.md",
+          "scripts/audit-innerhtml.mjs"
         ],
         "cores": [],
         "missing": []
