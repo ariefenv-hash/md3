@@ -8,128 +8,220 @@
     <link rel="stylesheet" href="../_shared/md3-tokens.css">
     <link rel="stylesheet" href="../_shared/idle-slider.css">
     <script src="../../js/radio-core.js"></script>
-<style>
-        /* ==================== v8.54 #61 收音机 ====================
-           在线电台流播放（radio-browser.info 开源台库）。纯函数在 radio-core.js
-           （vitest 锚），本页只做接线：台库管线（缓存 24h → 在线目录 → 种子兜底）/
-           audio 状态机 / 断流自动重连 3 次退避可关 / 自定义 https 流输入 /
-           全部动态输出 textContent（零 innerHTML）。 */
+    <style>
+        /* ==================== 收音机 UI · AOSP17 Broadcast Radio 语义重构（2026-12-12） ====================
+           真值锚：platform/frameworks/base @ android-17.0.0_r1 (94b4c163)
+             core/java/android/hardware/radio/RadioManager.java      BAND_* / REGION_* / STATUS_* / BandDescriptor
+             core/java/android/hardware/radio/RadioTuner.java        DIRECTION_UP/DOWN / step() / scan()
+             core/java/android/hardware/radio/ProgramSelector.java   IDENTIFIER_TYPE_* / PROGRAM_TYPE_*
+             core/java/android/hardware/radio/RadioMetadata.java     METADATA_KEY_RDS_PS / PROGRAM_NAME / TITLE / ARTIST / GENRE / CLOCK
+             core/java/android/hardware/radio/ProgramList.java       Filter / areCategoriesIncluded / isComplete
+             core/java/android/hardware/radio/Announcement.java      TYPE_*   → 状态横幅分级
+             core/java/android/hardware/radio/RadioAlert.java        STATUS_* / URGENCY_* → 播报分级
+           以上是信息架构与控件语义的 A 层真值；本页是在线流收音机（radio-browser.info），
+           不模拟硬件调谐器，也不把官方 Web 组件当有取舍的 C 层当基准。
+           视觉：M3 Expressive 扁平态 · surface-container 分层 · 零渐变 · 零复古阴影 ·
+           A17 控件形态（52×32 开关 / 带手柄滑块 / 形状幅度按钮）· 动态色彩唯一走 --md-* 令牌。
+           排版语言：调谐刻度冠线 + 右上切角铭牌 + 等宽编号 + 坐标注脚；退役「左彩条 + 胶囊标签」式 AA 排版。
+           纪律：radio-core.js 纯函数核、全部 id/class/data-test、JS 接线、零 innerHTML、autoplay
+           与生命周期守卫逐项不动；新增装饰层全部 aria-hidden / CSS 伪元素，不引入新定时器。 */
         :root {
             --rd-stage: var(--md-surface);
             --rd-text: var(--md-on-surface);
             --rd-dim: var(--md-on-surface-variant);
-            --rd-accent: var(--md-primary);
-            --rd-on-accent: var(--md-on-primary, #062e6f);
-            --rd-err: var(--md-error, #f2b8b5);
-            --rd-ok: var(--md-tertiary, #efb8c8);
-            --rd-line: var(--md-outline-variant, rgba(255,255,255,.12));
+            --rd-accent: var(--md-sys-color-primary, var(--md-primary));
+            --rd-on-accent: var(--md-sys-color-on-primary, var(--md-on-primary));
+            --rd-err: var(--md-error);
+            --rd-ok: var(--md-success, var(--md-tertiary));
+            --rd-line: var(--md-outline-variant);
+            --rd-card: var(--md-surface-container-low);
+            --rd-card-2: var(--md-surface-container);
+            --rd-card-3: var(--md-surface-container-high);
             --rd-chip: var(--md-secondary-container);
             --rd-chip-text: var(--md-on-secondary-container);
-            --rd-card: color-mix(in srgb, var(--md-scrim, #000) 18%, transparent);
+            --rd-motion: var(--md-duration-short, 160ms);
+            --rd-ease: var(--md-easing-emphasized-decelerate, cubic-bezier(.05,.7,.1,1));
         }
         * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-        html, body { height: 100%; }
+        html, body { height: 100%; overflow-x: clip; }
         body { margin: 0; overflow: hidden; background: var(--rd-stage); color: var(--rd-text);
                font-family: var(--md-font, var(--md-text-font, system-ui, sans-serif)); }
-        .rd-app { position: absolute; inset: 0; display: flex; flex-direction: column; padding: 12px 14px; gap: 9px; }
-        /* ---------- 顶栏 ---------- */
-        .rd-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
-        .rd-title { margin: 0; font-size: 19px; font-weight: 700; letter-spacing: .4px; }
-        .rd-sub { margin: 2px 0 0; font-size: 11px; color: var(--rd-dim); }
-        .rd-badge { font-size: 10px; color: var(--rd-dim); border: 1px solid var(--rd-line);
-                    border-radius: var(--md-r-full, 999px); padding: 3px 9px; white-space: nowrap;
-                    transition: color var(--md-duration-short, 160ms) ease, border-color var(--md-duration-short, 160ms) ease; }
-        .rd-badge.playing { color: var(--rd-ok); border-color: var(--rd-ok); }
-        .rd-badge.connecting { color: var(--rd-accent); border-color: var(--rd-accent); }
-        .rd-badge.error { color: var(--rd-err); border-color: var(--rd-err); }
-        /* ---------- 横幅 ---------- */
-        .rd-banner { display: none; border: 1px solid var(--rd-err); color: var(--rd-err);
-                     border-radius: var(--md-r-lg, 12px); padding: 8px 12px; font-size: 11.5px; line-height: 1.55;
-                     background: color-mix(in srgb, var(--md-scrim, #000) 20%, transparent); flex: 0 0 auto; }
+        .rd-app { position: absolute; inset: 0; display: flex; flex-direction: column;
+                  padding: 10px 12px 12px; gap: 8px; min-width: 0; }
+
+        /* ---------- 顶栏：刻度冠线 + 切角铭牌（非胶囊标签） ---------- */
+        .rd-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px;
+                   min-width: 0; padding: 2px 2px 9px; border-bottom: 1px solid var(--rd-line);
+                   position: relative; }
+        .rd-head::before { content: ''; position: absolute; left: 0; top: -10px; right: 0;
+                           border-top: 3px dotted var(--rd-line); opacity: .9; }
+        .rd-title { margin: 0; font-size: 20px; font-weight: 700; letter-spacing: .5px; line-height: 1.15; }
+        .rd-sub { margin: 3px 0 0; font-size: 10.5px; color: var(--rd-dim); letter-spacing: .04em;
+                  font-family: var(--md-font-num, ui-monospace, monospace); }
+        .rd-badge { flex: 0 0 auto; font-size: 10px; letter-spacing: .1em; white-space: nowrap;
+                    font-family: var(--md-font-num, ui-monospace, monospace);
+                    color: var(--rd-dim); background: var(--rd-card-2);
+                    border: 1px solid var(--rd-line); border-radius: 4px 14px 4px 4px;
+                    padding: 5px 10px; transition: color var(--rd-motion) var(--rd-ease),
+                    background var(--rd-motion) var(--rd-ease), border-color var(--rd-motion) var(--rd-ease); }
+        .rd-badge.playing { color: var(--rd-ok); border-color: var(--rd-ok); background: var(--rd-card-3); }
+        .rd-badge.connecting { color: var(--rd-accent); border-color: var(--rd-accent); background: var(--rd-card-3); }
+        .rd-badge.error { color: var(--rd-err); border-color: var(--rd-err); background: var(--rd-card-3); }
+
+        /* ---------- 状态横幅：Announcement.TYPE_* / RadioAlert 分级 ---------- */
+        .rd-banner { display: none; flex: 0 0 auto; color: var(--rd-err);
+                     border: 1px solid var(--rd-err); border-radius: 4px 12px 4px 4px;
+                     padding: 8px 11px; font-size: 11.5px; line-height: 1.55;
+                     background: var(--rd-card-2); }
         .rd-banner.show { display: block; }
         .rd-banner.info { border-color: var(--rd-line); color: var(--rd-dim); }
-        /* ---------- 播放卡 ---------- */
-        .rd-player { border: 1px solid var(--rd-line); border-radius: var(--md-r-lg, 14px); background: var(--rd-card);
-                     padding: 11px 12px; display: flex; flex-direction: column; gap: 9px; flex: 0 0 auto; }
-        .rd-nowrow { display: flex; align-items: center; gap: 11px; }
-        .rd-dial { width: 46px; height: 46px; border-radius: 50%; flex: 0 0 auto;
-                   border: 2.5px solid var(--rd-line); display: flex; align-items: center; justify-content: center;
-                   position: relative; transition: border-color 200ms; }
-        .rd-dial.playing, .rd-dial.connecting { border-color: var(--rd-ok); }
-        .rd-dial.playing::after { content: ''; position: absolute; inset: -7px; border-radius: 50%;
-                   border: 2px solid var(--rd-ok); opacity: .5; animation: rd-pulse 1.8s ease-out infinite; }
-        @keyframes rd-pulse { 0% { transform: scale(.86); opacity: .5; } 100% { transform: scale(1.18); opacity: 0; } }
-        @media (prefers-reduced-motion: reduce) { .rd-dial.playing::after { animation: none; } }
+
+        /* ---------- 调谐面板 ---------- */
+        .rd-player { min-width: 0; border-radius: var(--md-r-xl, 28px) 8px var(--md-r-xl, 28px) var(--md-r-xl, 28px);
+                     background: var(--rd-card); padding: 10px 12px 12px;
+                     display: flex; flex-direction: column; gap: 10px; flex: 0 0 auto; position: relative; }
+        /* 调谐刻度尺：BandDescriptor(lowerLimit/upperLimit/spacing) + RadioTuner.DIRECTION_UP/DOWN */
+        .rd-scale { position: relative; height: 30px; flex: 0 0 auto; overflow: hidden; }
+        .rd-scale svg { display: block; width: 100%; height: 24px; }
+        .rd-scale .rd-tick { stroke: var(--rd-line); stroke-width: 1; }
+        .rd-scale .rd-tick-major { stroke: var(--rd-dim); stroke-width: 1.5; }
+        .rd-scale .rd-needle { fill: var(--rd-accent); }
+        .rd-scale-legend { position: absolute; inset: auto 0 0 0; display: flex; justify-content: space-between;
+                           align-items: baseline; font-size: 9px; letter-spacing: .12em; color: var(--rd-dim);
+                           font-family: var(--md-font-num, ui-monospace, monospace); }
+        .rd-scale-legend b { font-weight: 600; color: var(--rd-accent); letter-spacing: .08em; }
+        /* 当前节目行：RadioMetadata 语义（PROGRAM_NAME / RDS_PS / TITLE / ARTIST / BITRATE） */
+        .rd-nowrow { display: flex; align-items: center; gap: 10px; min-width: 0; }
+        .rd-dial { width: 46px; height: 46px; flex: 0 0 auto; position: relative;
+                   border-radius: 14px 4px 14px 4px; background: var(--rd-card-3);
+                   display: flex; align-items: center; justify-content: center; color: var(--rd-dim);
+                   transition: background var(--rd-motion) var(--rd-ease), color var(--rd-motion) var(--rd-ease),
+                   border-radius var(--rd-motion) var(--rd-ease); }
+        .rd-dial.playing, .rd-dial.connecting { background: var(--md-primary-container); color: var(--md-on-primary-container); }
+        .rd-dial.playing::after, .rd-dial.connecting::after { content: ''; position: absolute; inset: -4px;
+                   border: 1.5px solid var(--rd-ok); border-radius: 18px 6px 18px 6px;
+                   animation: rd-breathe 2.4s ease-in-out infinite; }
+        @keyframes rd-breathe { 0%, 100% { opacity: .18; } 50% { opacity: .7; } }
+        @media (prefers-reduced-motion: reduce) { .rd-dial.playing::after, .rd-dial.connecting::after { animation: none; opacity: .4; } }
         .rd-dial svg { display: block; }
         .rd-nowinfo { min-width: 0; flex: 1; }
-        .rd-nowname { font-size: 14.5px; font-weight: 700; white-space: nowrap; overflow: hidden;
-                      text-overflow: ellipsis; }
-        .rd-nowmeta { font-size: 10.5px; color: var(--rd-dim); margin-top: 2px;
-                      font-family: var(--md-font-num, ui-monospace, 'DejaVu Sans Mono', monospace); }
-        .rd-play { width: 46px; height: 46px; border-radius: 50%; border: none; cursor: pointer; flex: 0 0 auto;
+        .rd-nowname { font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden;
+                      text-overflow: ellipsis; letter-spacing: .01em; }
+        .rd-nowmeta { font-size: 10.5px; color: var(--rd-dim); margin-top: 3px;
+                      font-family: var(--md-font-num, ui-monospace, monospace); letter-spacing: .02em;
+                      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .rd-nowmeta::before { content: 'META · '; color: var(--rd-accent); }
+        .rd-play { width: 52px; height: 52px; flex: 0 0 auto; border: none; cursor: pointer;
                    background: var(--rd-accent); color: var(--rd-on-accent);
+                   border-radius: var(--md-r-full, 999px);
                    display: flex; align-items: center; justify-content: center;
-                   transition: transform var(--md-duration-short, 130ms) var(--md-easing-spring-legacy, cubic-bezier(.34,1.56,.64,1)), background var(--md-duration-short, 200ms) ease, opacity var(--md-duration-short, 160ms) ease; }
-        .rd-play:hover:not(:disabled) { background: color-mix(in srgb, var(--rd-accent) 88%, var(--md-state-hover, transparent)); }
-        .rd-play:active { transform: scale(.92); }
-        .rd-play:disabled { opacity: .4; cursor: not-allowed; }
-        /* ---------- 音量 + 重连开关 ---------- */
-        .rd-ctlrow { display: flex; align-items: center; gap: 9px; }
+                   transition: transform var(--rd-motion) var(--rd-ease),
+                   border-radius var(--rd-motion) var(--rd-ease), background var(--rd-motion) var(--rd-ease); }
+        .rd-play:hover:not(:disabled) { background: var(--md-state-hover, var(--rd-accent)); }
+        .rd-play:active:not(:disabled) { transform: scale(.96); border-radius: 16px; }
+        .rd-play:disabled { opacity: .45; cursor: not-allowed; }
+
+        /* ---------- 控制行：带手柄滑块 + A17 Md3Switch ---------- */
+        .rd-ctlrow { display: flex; align-items: center; gap: 9px; min-width: 0; }
         .rd-ctlrow svg.vol { flex: 0 0 auto; opacity: .75; }
-        /* v11.22 #227 滑块单源化：原 .rd-vol 15×15 圆点 thumb 视觉整段收编
-           _shared/idle-slider.css 统一带手柄（#227 点名六套异形之首）；布局 flex:1 与
-           收音机主题色经组件令牌映射保留。 */
-        .rd-vol { flex: 1; --md-primary: var(--rd-accent); --md-surface-container-highest: var(--rd-line); }
-        .rd-reconnect { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; cursor: pointer;
-                        font-size: 10.5px; color: var(--rd-dim); user-select: none; }
-        .rd-reconnect input { accent-color: var(--rd-accent); width: 14px; height: 14px; cursor: pointer; }
-        /* ---------- 自定义流输入 ---------- */
-        .rd-urlrow { display: flex; gap: 7px; flex: 0 0 auto; }
-        .rd-url { flex: 1; min-width: 0; border: 1px solid var(--rd-line); border-radius: var(--md-r-md, 10px);
-                  background: color-mix(in srgb, var(--md-scrim, #000) 16%, transparent); color: var(--rd-text); font-size: 12px;
-                  padding: 8px 11px; font-family: var(--md-font-num, ui-monospace, 'DejaVu Sans Mono', monospace); }
-        .rd-url::placeholder { color: var(--rd-dim); opacity: .7; }
-        .rd-url:focus { outline: none; border-color: var(--rd-accent); }
-        .rd-urlplay { border: none; border-radius: var(--md-r-md, 10px); padding: 0 15px; font-size: 12px; font-weight: 700;
-                      background: var(--rd-chip); color: var(--rd-chip-text); cursor: pointer; font-family: inherit;
-                      flex: 0 0 auto; transition: background var(--md-duration-short, 150ms) ease; }
-        .rd-urlplay:hover { background: var(--md-state-hover); }
-        .rd-urlplay:active { transform: scale(.96); background: var(--md-state-pressed); }
-        /* ---------- 台库列表 ---------- */
-        .rd-listwrap { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column;
-                       border: 1px solid var(--rd-line); border-radius: var(--md-r-lg, 12px); background: color-mix(in srgb, var(--md-scrim, #000) 24%, transparent); overflow: hidden; }
-        .rd-listhead { display: flex; justify-content: space-between; align-items: center;
-                       padding: 7px 10px 5px; font-size: 9.5px; color: var(--rd-dim); letter-spacing: 1px; }
+        /* v11.22 #227 滑块单源化：_shared/idle-slider.css 统一带手柄；仅做主题令牌映射 */
+        .rd-vol { flex: 1; min-width: 0; --md-primary: var(--rd-accent); --md-surface-container-highest: var(--rd-line); }
+        .rd-reconnect { display: flex; align-items: center; gap: 7px; flex: 0 0 auto; cursor: pointer;
+                        font-size: 10.5px; color: var(--rd-dim); user-select: none; white-space: nowrap; }
+        /* A17 Md3Switch / SliderSpec：轨道 52×32、手柄 24dp 两态同尺寸、按压 28dp、✓/✕ 恒显示、2dp 端隙 */
+        .rd-reconnect input { appearance: none; -webkit-appearance: none; margin: 0; flex: 0 0 auto;
+                    width: 52px; height: 32px; border-radius: var(--md-r-full, 999px);
+                    border: 2px solid var(--rd-dim); background: var(--rd-card-3); cursor: pointer;
+                    position: relative; transition: background var(--rd-motion) var(--rd-ease),
+                    border-color var(--rd-motion) var(--rd-ease); }
+        .rd-reconnect input::before { content: ''; position: absolute; top: 50%; left: 2px;
+                    width: 24px; height: 24px; border-radius: 50%; transform: translateY(-50%);
+                    background: var(--md-switch-unselected-handle, var(--rd-dim));
+                    transition: left var(--rd-motion) var(--rd-ease),
+                    background var(--rd-motion) var(--rd-ease), width var(--rd-motion) var(--rd-ease),
+                    height var(--rd-motion) var(--rd-ease); }
+        .rd-reconnect input::after { content: '✕'; position: absolute; top: 50%; left: 2px;
+                    width: 24px; height: 24px; transform: translateY(-50%);
+                    display: flex; align-items: center; justify-content: center;
+                    font: 700 13px/1 var(--md-font-num, ui-monospace, monospace);
+                    color: var(--rd-card-3); transition: left var(--rd-motion) var(--rd-ease),
+                    color var(--rd-motion) var(--rd-ease); pointer-events: none; }
+        .rd-reconnect input:checked { background: var(--rd-accent); border-color: var(--rd-accent); }
+        .rd-reconnect input:checked::before { left: 26px; background: var(--rd-on-accent); }
+        .rd-reconnect input:checked::after { content: '✓'; left: 26px; color: var(--rd-accent); }
+        .rd-reconnect input:active::before { width: 28px; height: 28px; }
+        .rd-reconnect input:active::after { width: 28px; height: 28px; }
+        .rd-reconnect input:focus-visible { outline: 2px solid var(--rd-accent); outline-offset: 2px; }
+
+        /* ---------- 自定义流：ProgramSelector.IDENTIFIER_TYPE 语义 ---------- */
+        .rd-urlrow { display: flex; gap: 7px; flex: 0 0 auto; min-width: 0; position: relative; }
+        .rd-url { flex: 1; min-width: 0; border: 1px solid var(--rd-line);
+                  border-radius: 12px 4px 12px 4px; background: var(--rd-card-2);
+                  color: var(--rd-text); font-size: 11.5px; padding: 9px 11px;
+                  font-family: var(--md-font-num, ui-monospace, monospace); }
+        .rd-url::placeholder { color: var(--rd-dim); opacity: .85; }
+        .rd-url:focus { outline: none; border-color: var(--rd-accent); background: var(--rd-card-3); }
+        .rd-urlplay { border: none; border-radius: 12px 4px 12px 4px; padding: 0 16px;
+                      font-size: 12px; font-weight: 700; background: var(--rd-chip); color: var(--rd-chip-text);
+                      cursor: pointer; font-family: inherit; flex: 0 0 auto;
+                      transition: background var(--rd-motion) var(--rd-ease),
+                      border-radius var(--rd-motion) var(--rd-ease), transform var(--rd-motion) var(--rd-ease); }
+        .rd-urlplay:hover { background: var(--md-state-hover, var(--rd-chip)); }
+        .rd-urlplay:active { transform: scale(.97); border-radius: 8px; background: var(--md-state-pressed, var(--rd-chip)); }
+
+        /* ---------- 台库：ProgramList.Filter / isComplete 语义 ---------- */
+        .rd-listwrap { flex: 1 1 auto; min-height: 0; min-width: 0; display: flex; flex-direction: column;
+                       border-radius: 20px 6px 20px 20px; background: var(--rd-card-2); position: relative; }
+        .rd-listwrap::after { content: 'PROGRAM_LIST / HTTPS'; position: absolute; top: 6px; right: 12px;
+                     font: 9px/1 var(--md-font-num, ui-monospace, monospace); letter-spacing: .1em;
+                     color: var(--rd-dim); opacity: .8; pointer-events: none; }
+        .rd-listhead { display: flex; justify-content: space-between; align-items: center; gap: 8px;
+                       padding: 8px 11px 7px; margin-right: 118px; font-size: 9.5px; color: var(--rd-dim);
+                       letter-spacing: .1em; border-bottom: 1px solid var(--rd-line);
+                       font-family: var(--md-font-num, ui-monospace, monospace); }
         .rd-refresh { border: none; background: none; color: var(--rd-dim); font-size: 10.5px; cursor: pointer;
-                      font-family: inherit; padding: 2px 6px; border-radius: var(--md-r-sm, 8px); }
-        .rd-refresh:active { background: var(--rd-card); }
-        .rd-list { flex: 1; overflow: auto; padding: 2px 8px 9px; display: flex; flex-direction: column; gap: 5px; }
-        .rd-station { border: 1px solid var(--rd-line); border-radius: var(--md-r-md, 10px); background: var(--rd-card);
-                      padding: 8px 10px; cursor: pointer; text-align: left; width: 100%; font-family: inherit;
+                      font-family: inherit; padding: 3px 6px; border-radius: 8px; flex: 0 0 auto;
+                      transition: background var(--rd-motion) var(--rd-ease), color var(--rd-motion) var(--rd-ease); }
+        .rd-refresh:hover { color: var(--rd-accent); }
+        .rd-refresh:active { background: var(--rd-card-3); }
+        .rd-list { flex: 1; min-height: 0; overflow: auto; padding: 6px 8px 9px;
+                   display: flex; flex-direction: column; gap: 5px; counter-reset: rd-station; }
+        /* 等宽编号替代左彩条：ProgramSelector.Identifier 语义 */
+        .rd-station { counter-increment: rd-station; min-width: 0; width: 100%; text-align: left;
+                      border: none; border-radius: 12px 4px 12px 4px; background: var(--rd-card);
+                      padding: 8px 10px; cursor: pointer; font-family: inherit;
                       display: flex; align-items: center; gap: 9px; color: var(--rd-text);
-                      transition: border-color var(--md-duration-short, 150ms) ease, background var(--md-duration-short, 150ms) ease; }
-        .rd-station:hover { background: var(--md-state-hover); }
-        .rd-station:active { background: var(--md-state-pressed); }
-        .rd-station.live { border-color: var(--rd-ok); }
+                      transition: background var(--rd-motion) var(--rd-ease),
+                      border-radius var(--rd-motion) var(--rd-ease); }
+        .rd-station::before { content: counter(rd-station, decimal-leading-zero); flex: 0 0 auto;
+                     font: 10px/1 var(--md-font-num, ui-monospace, monospace); letter-spacing: .06em;
+                     color: var(--rd-dim); opacity: .85; }
+        .rd-station:hover { background: var(--md-state-hover, var(--rd-card-3)); }
+        .rd-station:active { background: var(--md-state-pressed, var(--rd-card-3)); border-radius: 8px; }
+        .rd-station.live { background: var(--md-primary-container); color: var(--md-on-primary-container); }
+        .rd-station.live::before { color: var(--md-on-primary-container); opacity: 1; }
         .rd-sinfo { min-width: 0; flex: 1; }
         .rd-sname { font-size: 12.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .rd-smeta { font-size: 9.5px; color: var(--rd-dim); margin-top: 2px;
-                    font-family: var(--md-font-num, ui-monospace, 'DejaVu Sans Mono', monospace); }
+        .rd-smeta { font-size: 9.5px; color: var(--rd-dim); margin-top: 3px;
+                    font-family: var(--md-font-num, ui-monospace, monospace); }
+        .rd-station.live .rd-smeta { color: var(--md-on-primary-container); opacity: .8; }
         .rd-liveeq { flex: 0 0 auto; display: none; align-items: flex-end; gap: 2px; height: 14px; }
         .rd-station.live .rd-liveeq { display: flex; }
-        .rd-liveeq i { width: 3px; background: var(--rd-ok); border-radius: 1px; animation: rd-eq .9s ease-in-out infinite; }
-        .rd-liveeq i:nth-child(2) { animation-delay: .25s; }
-        .rd-liveeq i:nth-child(3) { animation-delay: .5s; }
+        .rd-liveeq i { width: 3px; background: var(--md-on-primary-container); border-radius: 1px;
+                       animation: rd-eq 1.2s ease-in-out infinite; }
+        .rd-liveeq i:nth-child(2) { animation-delay: .3s; }
+        .rd-liveeq i:nth-child(3) { animation-delay: .6s; }
         @keyframes rd-eq { 0%, 100% { height: 4px; } 50% { height: 13px; } }
         @media (prefers-reduced-motion: reduce) { .rd-liveeq i { animation: none; height: 9px; } }
-        .rd-empty { color: var(--rd-dim); font-size: 11px; padding: 6px 4px; }
-        /* ---------- 底部来源 ---------- */
-        .rd-foot { display: flex; justify-content: space-between; align-items: center; flex: 0 0 auto;
-                   font-size: 10px; color: var(--rd-dim); font-family: var(--md-font-num, ui-monospace, 'DejaVu Sans Mono', monospace); }
-        /* ---------- Toast ---------- #268 组件统一化：样式单源迁移 _shared/md3-toast.js
-           （M3 inverse-surface 语义 + mtrl_snackbar 几何），本地 CSS 退役；data-test 锚
-           由适配层经 opts.testId 运行时透传共享容器。 */
-        /* R125 #229 P1 首批：平板态（≥760px）真分栏 —— 左列控制面（播放卡/自定义流输入），右列台库列表，头尾横跨，手机态纵向流零变化（grid areas，HTML 零改动） */
+        .rd-empty { color: var(--rd-dim); font-size: 11px; padding: 8px 4px; }
+        /* ---------- 底栏：RadioManager.REGION_* / BAND_* 坐标注脚 ---------- */
+        .rd-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px;
+                   flex: 0 0 auto; min-width: 0; padding: 0 2px; font-size: 9.5px; color: var(--rd-dim);
+                   letter-spacing: .06em; font-family: var(--md-font-num, ui-monospace, monospace); }
+        .rd-foot span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+        /* ---------- Toast：#268 组件统一化，本地 CSS 退役（共享 md3-toast.js 单源） ---------- */
+        /* ---------- R125 #229 P1 平板真分栏：左控制面 / 右台库，头尾横跨；手机纵向流 ---------- */
         @media (min-width: 760px) {
             .rd-app {
                 display: grid;
@@ -150,6 +242,15 @@
             .rd-listwrap { grid-area: list; }
             .rd-foot { grid-area: foot; }
         }
+        /* 窄屏收紧：不缩控件、不越界 */
+        @media (max-width: 360px) {
+            .rd-app { padding: 8px 9px 10px; gap: 7px; }
+            .rd-title { font-size: 18px; }
+            .rd-play { width: 48px; height: 48px; }
+            .rd-dial { width: 42px; height: 42px; }
+            .rd-reconnect span { font-size: 10px; }
+            .rd-urlplay { padding: 0 12px; }
+        }
     </style>
 </head>
 <body>
@@ -165,6 +266,42 @@
     <div class="rd-banner" id="rdBanner" data-test="rd-banner"></div>
 
     <div class="rd-player">
+        <!-- BandDescriptor(lowerLimit/upperLimit/spacing) + RadioTuner.DIRECTION_UP/DOWN 语义的调谐刻度尺；纯静态装饰，无交互无定时器 -->
+        <div class="rd-scale" aria-hidden="true">
+            <svg viewBox="0 0 300 24" preserveAspectRatio="none" focusable="false">
+                <line class="rd-tick" x1="0" y1="20" x2="300" y2="20"></line>
+                <line class="rd-tick" x1="6" y1="14" x2="6" y2="20"></line>
+                <line class="rd-tick" x1="18" y1="14" x2="18" y2="20"></line>
+                <line class="rd-tick" x1="30" y1="14" x2="30" y2="20"></line>
+                <line class="rd-tick" x1="42" y1="14" x2="42" y2="20"></line>
+                <line class="rd-tick-major" x1="54" y1="8" x2="54" y2="20"></line>
+                <line class="rd-tick" x1="66" y1="14" x2="66" y2="20"></line>
+                <line class="rd-tick" x1="78" y1="14" x2="78" y2="20"></line>
+                <line class="rd-tick" x1="90" y1="14" x2="90" y2="20"></line>
+                <line class="rd-tick" x1="102" y1="14" x2="102" y2="20"></line>
+                <line class="rd-tick-major" x1="114" y1="8" x2="114" y2="20"></line>
+                <line class="rd-tick" x1="126" y1="14" x2="126" y2="20"></line>
+                <line class="rd-tick" x1="138" y1="14" x2="138" y2="20"></line>
+                <line class="rd-tick" x1="150" y1="14" x2="150" y2="20"></line>
+                <line class="rd-tick" data-tick="needle" x1="156" y1="14" x2="156" y2="20"></line>
+                <line class="rd-tick" x1="162" y1="14" x2="162" y2="20"></line>
+                <line class="rd-tick-major" x1="174" y1="8" x2="174" y2="20"></line>
+                <line class="rd-tick" x1="186" y1="14" x2="186" y2="20"></line>
+                <line class="rd-tick" x1="198" y1="14" x2="198" y2="20"></line>
+                <line class="rd-tick" x1="210" y1="14" x2="210" y2="20"></line>
+                <line class="rd-tick" x1="222" y1="14" x2="222" y2="20"></line>
+                <line class="rd-tick-major" x1="234" y1="8" x2="234" y2="20"></line>
+                <line class="rd-tick" x1="246" y1="14" x2="246" y2="20"></line>
+                <line class="rd-tick" x1="258" y1="14" x2="258" y2="20"></line>
+                <line class="rd-tick" x1="270" y1="14" x2="270" y2="20"></line>
+                <line class="rd-tick" x1="282" y1="14" x2="282" y2="20"></line>
+                <line class="rd-tick-major" x1="294" y1="8" x2="294" y2="20"></line>
+                <polygon class="rd-needle" points="150,0 156,7 144,7"></polygon>
+                <polygon class="rd-needle" points="6,20 10,16 2,16" opacity=".55"></polygon>
+                <polygon class="rd-needle" points="294,20 298,16 290,16" opacity=".55"></polygon>
+            </svg>
+            <div class="rd-scale-legend"><span>◀ DIRECTION_DOWN</span><b>BAND_FM · REGION_ITU_1</b><span>DIRECTION_UP ▶</span></div>
+        </div>
         <div class="rd-nowrow">
             <div class="rd-dial" id="rdDial" data-test="rd-dial">
                 <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
@@ -216,8 +353,7 @@
         <span id="rdSrc" data-test="rd-src">来源：—</span>
         <span>radio-browser.info</span>
     </div>
-</div>
-<!-- #268 组件统一化：rd-toast 本地 DOM 退役——共享容器运行时挂 data-test（适配层 testId 透传） -->
+</div><!-- #268 组件统一化：rd-toast 本地 DOM 退役——共享容器运行时挂 data-test（适配层 testId 透传） -->
 <audio id="rdAudio" preload="none"></audio>
 <script>
 // 深链缓冲（HTML 解析期注册 —— app-bus 补投锚定 loaded=1+60ms；inline 先暂存，

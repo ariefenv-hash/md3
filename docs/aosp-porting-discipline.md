@@ -235,3 +235,42 @@ hook `setInterval`）实测：稳定态注册 **5 个常驻 interval**（60s×2 
 `tests/video-wallpaper-resume-guard.test.js` ⑮–⑰、
 `tests/ripple-overlay.test.js` ⑱；针对性 **5 文件 98/98** 全绿
 （沙箱 happy-dom 引导需 `--hookTimeout=60000`，CI 默认配置不受影响）。
+
+### 7.5 收音机应用 UI 重构（2026-12-12 · 按 AOSP17 真值）
+
+用户指令「重构收音机应用UI」，全局铁律：参照基准必须是 AOSP 源码、版本锁
+`android-17.0.0_r1`（tag peeled `94b4c163`）、类原生可旁证、官方 Web 版属 C 层取舍。
+
+**A 层真值（本地 partial clone 逐字取）：**
+`platform/frameworks/base/core/java/android/hardware/radio/` 下
+`RadioManager.java`（BAND_* / REGION_* / STATUS_* / BandDescriptor）、
+`RadioTuner.java`（DIRECTION_UP=0 / DIRECTION_DOWN=1 / step / scan）、
+`ProgramSelector.java`（IDENTIFIER_TYPE_* / PROGRAM_TYPE_*）、
+`RadioMetadata.java`（METADATA_KEY_RDS_PS / PROGRAM_NAME / TITLE / ARTIST / GENRE / CLOCK）、
+`ProgramList.java`（Filter / areCategoriesIncluded / isComplete）、
+`Announcement.java`（TYPE_*）、`RadioAlert.java`（STATUS_* / URGENCY_*）、
+`flags.aconfig`（hd_radio_emergency_alert_system）。
+
+**重构范围：`aosp-desktop/apps/radio/index.html` 的 `<style>` 与 body 结构。**
+信息架构按上述真值重排：调谐刻度尺（BandDescriptor lower/upper/spacing +
+DIRECTION_UP/DOWN 方向标记）→ 当前节目（RadioMetadata 语义的 META 注脚）→
+A17 控件 → ProgramList 语义的台库（等宽编号 = Identifier）→ REGION/BAND 坐标注脚。
+视觉：M3E 扁平态（surface-container 分层、零渐变、零 box-shadow、零复古阴影边缘）、
+A17 Md3Switch（52×32 轨道 / 24dp 两态同尺寸 / 2dp 端隙 / ✓✕ 恒显示 / 28dp 按压，
+未选中手柄取真值令牌 `--md-switch-unselected-handle`）、形状幅度播放钮
+（按压 9999px→16px + scale(.96)，单调 decelerate 无过冲）、
+`--md-*` 令牌唯一色彩出口（动态取色/青蓝由全站派生，单页不自造色值）。
+排版语言换刻度冠线 + 右上切角铭牌 + 等宽编号 + 坐标注脚，
+**退役「左彩条 + 胶囊标签」式 AA 排版**。
+
+**不动清单（契约）：** `radio-core.js` 纯函数核、全部 id/class/data-test、
+JS 接线（缓存/镜像轮换/种子兜底、nextReconnect、APP_FREEZE/beforeunload/pagehide、
+deep-link 缓冲、autoplay 纪律、音量与自定义流校验）、零 innerHTML、
+平板 ≥760px 真分栏。**零新增脚本、零新增定时器**（延续 7.1–7.4 性能纪律）。
+
+**验证：** `tests/radio.test.js` 追加 5 条守护断言（真值锚 / 扁平态 / A17 几何 /
+刻度尺与形状幅度 / 响应式与零定时器），全文件 **47/47**；
+`tests/ci-teardown-timers.test.js` 不受影响；11 项静态门禁全绿；
+无头 Chromium 六档视口（320/360/390/412/768/1024）全部
+`scrollWidth===clientWidth`、越界 0、渐变/阴影 0、刻度尺在位、26 台、
+42 个 data-test、零 pageerror / 零 4xx；A17 开关两态 24/24、按压形状收敛实测通过。

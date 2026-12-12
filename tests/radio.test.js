@@ -365,3 +365,62 @@ describe('v8.54 #61 注册链（radio 系第 44 应用 · driving 后全库 45�
     expect(TPAGE_SRC.includes('usage: radio [https://…/stream.mp3]')).toBe(true);
   });
 });
+
+// ==================== 2026-12-12 收音机 UI · AOSP17 Broadcast Radio 语义重构 ====================
+// 真值：platform/frameworks/base @ android-17.0.0_r1 (94b4c163)
+// core/java/android/hardware/radio/{RadioManager,RadioTuner,ProgramSelector,RadioMetadata,
+//   ProgramList,Announcement,RadioAlert}.java
+// 本组只钉 UI 层：信息架构语义、A17 控件几何、扁平态纪律、排版语言；
+// 纯函数核 / JS 接线 / data-test 契约由上方既有断言守护，重构逐项不破。
+describe('2026-12-12 AOSP17 收音机 UI 重构（页面源码锚）', () => {
+  const css = PAGE_SRC.split('<style>')[1]?.split('</style>')[0] || '';
+
+  it('① 真值锚在册：RadioManager / RadioTuner / ProgramSelector / RadioMetadata / ProgramList / Announcement / RadioAlert', () => {
+    ['RadioManager.java', 'RadioTuner.java', 'ProgramSelector.java', 'RadioMetadata.java',
+     'ProgramList.java', 'Announcement.java', 'RadioAlert.java',
+     'android-17.0.0_r1', '94b4c163'].forEach((k) => expect(PAGE_SRC).toContain(k));
+    expect(PAGE_SRC).toContain('BAND_FM · REGION_ITU_1');
+    expect(PAGE_SRC).toContain('DIRECTION_UP');
+    expect(PAGE_SRC).toContain('DIRECTION_DOWN');
+    expect(PAGE_SRC).toContain('PROGRAM_LIST / HTTPS');
+    expect(PAGE_SRC).toContain('META · ');
+  });
+
+  it('② 扁平态：零渐变、零 box-shadow、零左彩条、零胶囊标签式排版', () => {
+    expect(css).not.toMatch(/linear-gradient\(|radial-gradient\(|conic-gradient\(/);
+    expect(css).not.toMatch(/box-shadow\s*:/);
+    expect(css).not.toMatch(/border-left\s*:\s*\d+px\s*solid/);
+    expect(css).toContain('--rd-card: var(--md-surface-container-low)');
+    expect(css).toContain('--rd-card-2: var(--md-surface-container)');
+    // surface-container 分层 + 切角铭牌 + 等宽编号，替代 AA 常用的「左彩条 + 胶囊标签」
+    expect(css).toContain('border-radius: 4px 14px 4px 4px');
+    expect(css).toContain('counter(rd-station, decimal-leading-zero)');
+  });
+
+  it('③ A17 Md3Switch 几何：52×32 轨道 / 24dp 两态同尺寸 / 2dp 端隙 / ✓✕ 恒显示 / 28dp 按压', () => {
+    expect(css).toMatch(/width: 52px; height: 32px/);
+    expect(css).toContain('--md-switch-unselected-handle');
+    expect(PAGE_SRC).toContain('content: \'✕\'');
+    expect(PAGE_SRC).toContain("content: '✓'");
+    expect(css).toMatch(/left: 26px/);
+    expect(css).toMatch(/:active::before \{ width: 28px; height: 28px/);
+    // 关闭态手柄不得缩小（用户实证：关闭态小球小了一圈属自造样式）
+    expect(css).not.toMatch(/input:not\(:checked\)::before[\s\S]{0,120}width: 16px/);
+  });
+
+  it('④ 调谐刻度尺与形状幅度按钮在册（BandDescriptor / M3E）', () => {
+    expect(PAGE_SRC).toContain('class="rd-scale"');
+    expect(PAGE_SRC).toContain('class="rd-needle"');
+    expect(css).toContain('rd-scale .rd-tick-major');
+    expect(css).toMatch(/\.rd-play:active:not\(:disabled\) \{ transform: scale\(\.96\); border-radius: 16px/);
+    expect(css).toContain('var(--md-easing-emphasized-decelerate');
+    expect(css).not.toContain('cubic-bezier(.34,1.56'); // 过冲弹簧已退役（平滑不突兀）
+  });
+
+  it('⑤ 响应式与降级：平板真分栏保留、窄屏收紧、零新增定时器', () => {
+    expect(css).toContain('@media (min-width: 760px)');
+    expect(css).toContain('@media (max-width: 360px)');
+    expect(PAGE_SRC).not.toContain('setInterval(');
+    expect(PAGE_SRC).toContain('prefers-reduced-motion');
+  });
+});
