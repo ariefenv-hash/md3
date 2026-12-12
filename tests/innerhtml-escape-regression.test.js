@@ -41,6 +41,13 @@ describe('#274 innerHTML 插值转义回归', () => {
 
   it('生成器分档守恒：B 档含本批 4 处（生成件头注可机读）', () => {
     const inv = readFileSync(join(process.cwd(), 'docs/innerhtml-inventory.md'), 'utf8');
-    expect(inv).toMatch(/总数 271 = A 136 \+ B 11 \+ C 124/);
+    // 2026-12-12：生成件随树再生后总数由 271 → 277（全库控件统一新增 innerHTML 语句）。
+    // 水位由 scripts/audit-innerhtml.mjs --check 与 tests/innerhtml-inventory.test.js 守护，
+    // 此处不再写死快照数字，只钉「A+B+C=总数」分档守恒 + B 档含本批 4 处。
+    const m = inv.match(/总数 (\d+) = A (\d+) \+ B (\d+) \+ C (\d+)/);
+    expect(m).toBeTruthy();
+    const [, total, a, b, c] = m.map(Number);
+    expect(a + b + c).toBe(total);
+    expect(b).toBeGreaterThanOrEqual(11);
   });
 });
