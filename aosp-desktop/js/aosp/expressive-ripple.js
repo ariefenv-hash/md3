@@ -138,7 +138,7 @@ class RippleAnimationSession {
                 // 的 expand animator —— exit startDelay 等待期内 enter 继续跑满 450ms
                 // （0→0.5，FOSI），到 exitStart 恰为 0.5 与 exit 起点连续，无跳变。
                 // 旧实现在此分支冻结 progress（exitStartValue 平滑接续，自创改良），
-                // 快速点击形成「小点 → 卡约 400ms → 再扩散」死区；与同仓
+                // 快速点击形成「小点 → 冻结等待 → 再扩散」死区；与同仓
                 // ripple-engine.js RippleSession（framework 模式）行为相反。
                 const t = Math.min(elapsed / ENTER_ANIM_DURATION, 1.0);
                 this.progress = 0.5 * FAST_OUT_SLOW_IN.getInterpolation(t);
