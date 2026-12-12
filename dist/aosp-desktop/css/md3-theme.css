@@ -335,7 +335,8 @@
  *   handleWidth 4 → pressed 2（L3460 即时生效，无宽度动画）；
  *   thumbTrackGapSize 6；stopIndicatorSize 4（inset = trackHeight*0.5 = 8）；
  *   active=primary · inactive=secondaryContainer；1:1 跟手零过渡；
- *   label in 83ms / out 117ms。GM 由 slider-geom.js M3_SLIDER_GAP=6 单一实现线给出。
+ *   label 进出场时长由统一层 --m3e-label-in-ms / --m3e-label-out-ms 给出。
+ * 间隙由 slider-geom.js M3_SLIDER_GAP 单一实现线给出。
  * 旧版 24px 厚轨道 / 6×60 竖柄 / 10px 间隙 / box-shadow / transition:transform
  * 整段退役；类名与 DOM 契约（.m3-slider-root / .m3-slider-stop-dot 等）保留供 JS 消费。
  */

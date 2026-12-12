@@ -378,6 +378,11 @@ function resetSceneMorphInline() {
 /** 同面展开逐帧应用（#83）：QQS 大磁贴位姿插值 + 折叠磁贴渐现 + 头部/通知退场 +
  *  QS 叠加层显现；p≥SWAP_ON 位姿重合帧节点交接（QQS 隐、网格显），回程反向交接。 */
 function applySceneMorph(progress) {
+  // A17 ShadeMode.Dual（OverlayShade 独立浮板 + InfiniteGridLayoutType）没有经典轨道的
+  // 「QQS→网格同面展开」变形；磁贴活节点被 dual-shade.js 迁入浮板后，本函数折叠态的
+  // 逐帧 inline opacity 会把它压成 0 且永无 p=1 落帧恢复 —— 控制中心图标全隐的根因。
+  // 经典轨道隐藏期（含 __sceneMorphResync 重渲染钩子）一律早退，交还 CSS 单源。
+  if (document.body.dataset.shadeMode === 'dual') return;
   const track = getTrack();
   const qsColumn = getQsColumn();
   if (!track || !qsColumn) return;

@@ -419,3 +419,52 @@ target 回 0，球「刚冒头就没了」。AOSP 的 ACTION_MOVE 序列不会�
 **验证**：针对性 6 文件 158/158；`check:comments` 三通道全绿（225 豁免 / 0 生效）；
 生成件按依赖顺序再生、14 个 `--check` 全 PASS。本地并行跑两条功能实跑断言时
 `vendor-ledger` 曾因 15s 子进程超时报红，单跑 13/13 全绿，属沙箱并行噪声非逻辑失败。
+
+### 7.9 快速切换去标签 · 双 Shade 图标复位（2026-12-13）
+
+用户实机对照：左右滑动切换应用时「中间台」应露出旁边应用的一小部分内容，真机
+切换过程**没有标签**；同时提示控制中心图标不显示。两处均按「真源语义 + 现成能力复用」
+收敛，不新造视觉体系。
+
+**① 快速切换：退役标签卡 → 邻应用 surface 跟手露出**（AOSP TaskSnapshot 语义的 Web 等价）
+`gestures.js` 的 `ensureQuickSwitchHint` 原为 v7.23 自创提示浮层：图标胶囊 +
+「上一应用 / 下一应用 / 最近应用」标签 + 应用名 + 边缘态箭头占位。真机
+Quickstep 快速切换（RecentsAnimationController 驱动 task surface）中无任何文字
+标签，只有下一任务的 surface 从侧缘跟着手滑入。改造：
+- 浮层改为全屏尺寸邻应用内容窗（`.qsh-neighbor`），内容取现成的
+  `recent-preview.js getAppPreviewContentHTML`（live iframe DOM srcdoc / 原生实例
+  剥脚本克隆 / 冷任务占位三级来源）——与多任务卡同一 TaskSnapshot 预览核，
+  不新开第二实例、不新增截图接口（Web 无 surface 截图 API，等价物明标）；
+- `applyQuickSwitchVisual` 逐帧把内容窗 translate 到 `±(W − |tx|)`，即与手势
+  同量只露出一小部分（实测 ax=134 → 露出 56.3px / 412px 屏宽）；左滑/右滑由
+  `qs.dir` 定侧；方向翻转才重解析目标并重建快照 HTML（沿用 v7.31 帧合并纪律）；
+- surface 恒显不渐显（旧提示卡的 opacity 渐现语义退役），已到列表边缘 = 无下一
+  task surface 可露 → 恒透明；提交切换时浮层即时摘除，与新应用 `openApp`
+  customRect 入场零重影（RecentsAnimation 的连续交接），回弹/取消仍走淡出。
+- 文字标签、图标胶囊、边缘箭头、`.qsh-label/.qsh-name/.qsh-icon` 与 16px 侧边
+  定位全部退役；`app-window.css` 冻结期补偿底色改主题面（不再染深卡片色）。
+
+**② 控制中心图标全隐：经典 morph 内联残留 + Dual 浮板接管**（协调缺陷，非图标缺失）
+实测 Dual QS 面板 19 枚磁贴 DOM/19 个 SVG 全在，但每个 `.qs-tile-pill` 带内联
+`opacity: 0`。根因在启动序列：`initPullDownGesture` 先于 `initDualShade`，
+`applySceneMorph(0)` 按经典轨道「QQS→网格同面展开」把 `#qsTilesContainer` 折叠态
+写成 opacity:0；随后 `dual-shade.js` 把这批活节点迁移进 Dual QS 浮板，而 Dual
+（OverlayShade 独立浮板 + InfiniteGridLayoutType）没有经典轨道的 p=1 落帧，
+`__sceneMorphResync` 重渲染钩子还会把折叠态再写一遍 —— 图标永久不可见。
+收敛两处：`pull-down-gesture.js` 的 `applySceneMorph` 在 `data-shade-mode="dual"`
+早退（经典轨道行为零改动）；`dual-shade.js` 迁移链尾部
+`clearClassicMorphResiduals()` 清磁贴内联 opacity/transform、qsColumn 内联与
+`scene-morphing` 类。顺带修切板模糊闪帧：`openDualPanel` 记录 `swapping &&
+frostReady`，`syncDualFrost(open, keepFrost)` 在该态只做 frost 归属转移，不再
+无条件 `stopDualFrost()` + 重播 340ms 落定计时。
+
+**不动清单**：QUICK_SWITCH 八项阈值/增益（32/1.45/62/520/0.42/160/0.16）、
+commit 的 `prevExitRect`/`entryRect` 几何、v7.47 浮层看门狗（2.2s/4 轮）、
+A17 ShadeMode / OverlayShade / GridLayoutTypeRepository 真值、经典轨道 scene
+morph 全链、涟漪 `1/n` 超越项与试验田封存项。
+
+**验证**：本地 dist 实跑探针 —— Dual QS 面板 19/19 磁贴与 SVG 可见、内联透明度
+零残留、切板 frost 连续、零 pageerror；桌面底部横滑中间帧浮层无标签节点、邻应用
+内容窗露出 56.3px、松手即时交接且窗口正常唤起。针对性 6 文件 120/120；
+`check:comments` 三通道全绿；hex 清单随退役边缘图标的 1 处兜底 hex 由
+1106/61 再生为 1105/60 并登记，14 个 `--check` 恢复全 PASS。

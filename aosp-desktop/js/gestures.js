@@ -23,8 +23,7 @@ import {
 } from './config.js';
 import { clamp, pbDecelerate } from './utils.js';
 import { initialApps } from './apps-data.js';
-import { getAppIconSVG } from './app-icons.js';
-import { createDynamicIconHTML } from './dynamic-icons.js';
+import { getAppPreviewContentHTML } from './recent-preview.js'; // A17 TaskSnapshot 语义的邻应用内容快照（三级来源，零脚本零第二实例）
 import { startLoop, openApp, closeApp, isParallelAnimationActive, retargetRadialField, scheduleGestureRender, flushGestureRender, clearPendingSwitchRebound } from './app-window.js';
 import { openRecentApps, getRecentAppsList } from './recent-apps.js';
 // #98 屏幕固定：pinned 态手势冻结判定（状态机单例，零环依赖）
@@ -226,6 +225,8 @@ const qs = {
   dir: 1,          // 1 = 右滑（上一应用，新应用自左侧入场）；-1 = 左滑
   startX: 0, startY: 0, lastX: 0, lastT: 0, vx: 0, lastTx: 0,
   hintEl: null,
+  // 2026-12-13：邻应用内容快照缓存（方向翻转才重解析；退役标签卡的图标/文案）
+  neighborAppId: '',
   // v7.31 流畅度：DOM 写入按帧合并（与 scheduleGestureRender 同纪律）。
   // 高频 pointermove 只更新状态与待落帧 pend；transform/浮层透明度每帧至多写一次。
   rafId: 0, pend: null, lastOpacity: -1,
@@ -303,27 +304,24 @@ function resolveQuickSwitchTarget(dir) {
   return { appId: targetId, idx, entryFromLeft: dir > 0 };
 }
 
-/** 边缘态图标（已到应用列表边缘时的占位矢量） */
-const QS_EDGE_ICON = `<svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" style="color:var(--md-on-surface-variant,#9a9b9e);"><path d="M14 8 30 24 14 40"/></svg>`;
-
-/** 懒建并复用横滑提示浮层 */
+/**
+ * 懒建并复用横滑「邻应用内容」浮层。
+ * 2026-12-13 去标签：真机 Quickstep 快速切换（RecentsAnimationController）过程中
+ * 只有下一任务的 task surface 从侧缘跟着手滑入，没有任何文字标签/图标胶囊。
+ * 本层承载 getAppPreviewContentHTML 的任务快照（live iframe DOM srcdoc / 原生实例
+ * 剥脚本克隆 / 冷任务占位三级来源），逐帧只露出一小部分——AOSP 真值语义的 Web
+ * 等价物（Web 无 surface 截图接口，用现成 TaskSnapshot 预览核，不新开第二实例）。
+ */
 function ensureQuickSwitchHint() {
   if (qs.hintEl && qs.hintEl.isConnected) return qs.hintEl;
   const el = document.createElement('div');
   el.id = 'quickSwitchHint';
   el.className = 'quick-switch-hint';
   el.setAttribute('aria-hidden', 'true');
-  el.innerHTML = `
-    <div class="qsh-card">
-      <div class="qsh-icon" data-app=""></div>
-      <div class="qsh-meta">
-        <div class="qsh-label"></div>
-        <div class="qsh-name"></div>
-      </div>
-    </div>
-  `;
+  el.innerHTML = '<div class="qsh-card qsh-neighbor"></div>';
   document.body.appendChild(el);
   qs.hintEl = el;
+  qs.neighborAppId = '';
   return el;
 }
 
@@ -349,9 +347,11 @@ function armHintWatchdog() {
   }, 2200);
 }
 
-/** 更新提示浮层（目标应用/边缘态；强度渐现在 rAF 落帧时写入）
+/** 更新邻应用内容快照（目标变化/方向翻转时；强度与位移在 rAF 落帧时写入）
  *  v7.31：目标解析仅在同一手势首次与方向翻转时执行（recent 列表手势期不变），
- *  每帧省去 getRecentAppsList + 双 findIndex；标签/图标 DOM 同步只在目标变化时发生 */
+ *  每帧省去 getRecentAppsList + 双 findIndex；快照 HTML 只在目标变化时重建。
+ *  2026-12-13：退役文字标签、图标胶囊、边缘态占位——真机切换过程无标签。
+ *  已到列表边缘 = 没有下一任务 surface，浮层保持空且 opacity 0（.edge 类）。 */
 function updateQuickSwitchHint() {
   if (qs.dir === qs.hintDir && qs.hintEl && qs.hintEl.isConnected) return;
   qs.hintDir = qs.dir;
@@ -361,24 +361,12 @@ function updateQuickSwitchHint() {
   el.classList.remove('leaving');
   el.classList.toggle('from-left', qs.dir > 0);
   el.classList.toggle('edge', !target);
-  const iconEl = el.querySelector('.qsh-icon');
-  const labelEl = el.querySelector('.qsh-label');
-  const nameEl = el.querySelector('.qsh-name');
-  if (target) {
-    const app = initialApps[target.idx];
-    if (iconEl.dataset.app !== target.appId) {
-      iconEl.innerHTML = app.type ? createDynamicIconHTML(app.type, false) : getAppIconSVG(target.appId);
-      iconEl.dataset.app = target.appId;
-    }
-    labelEl.textContent = qs.fromDesktop ? '最近应用' : (qs.dir > 0 ? '上一应用' : '下一应用');
-    nameEl.textContent = app ? app.name : target.appId;
-  } else {
-    if (iconEl.dataset.app !== '__edge__') {
-      iconEl.innerHTML = QS_EDGE_ICON;
-      iconEl.dataset.app = '__edge__';
-    }
-    labelEl.textContent = '';
-    nameEl.textContent = '已到应用列表边缘';
+  const card = el.querySelector('.qsh-neighbor');
+  const appId = target ? target.appId : '';
+  if (card && appId !== qs.neighborAppId) {
+    const app = target ? initialApps[target.idx] : null;
+    card.innerHTML = app ? getAppPreviewContentHTML(app, window.innerWidth, window.innerHeight) : '';
+    qs.neighborAppId = appId;
   }
 }
 
@@ -386,14 +374,18 @@ function updateQuickSwitchHint() {
  *  v7.31：过渡只挂在 .leaving 类上 —— 基态无 transition，跟手期的逐帧透明度
  *  写入不再每帧重启过渡（此前浮层永远处于过渡中段 + backdrop-filter 反复失效，
  *  是横滑拖拽期抖动的主源之一） */
-function hideQuickSwitchHint() {
+function hideQuickSwitchHint(immediate = false) {
   const el = qs.hintEl;
   qs.hintEl = null;
+  qs.neighborAppId = '';
   qs.hintDir = 0;      // 下次手势重新解析目标
   qs.lastOpacity = -1; // 透明度写入去重缓存复位
   if (qs.hintWatchdog) { clearTimeout(qs.hintWatchdog); qs.hintWatchdog = 0; } // v7.47：撤销布防
   qs.hintWatchdogArms = 0;
   if (!el) return;
+  // 提交切换 = RecentsAnimation 的 surface 连续交接：邻屏快照即帧摘除，
+  // 与新应用入场（openApp customRect）零重影；回弹/取消仍走 240ms 淡出。
+  if (immediate) { try { el.remove(); } catch (e) {} return; }
   el.classList.add('leaving');
   el.style.opacity = '0';
   setTimeout(() => { try { el.remove(); } catch (e) {} }, 240);
@@ -415,6 +407,15 @@ function applyQuickSwitchVisual() {
     if (op !== qs.lastOpacity) {
       qs.hintEl.style.opacity = op.toFixed(2);
       qs.lastOpacity = op;
+    }
+    // AOSP RecentsAnimation：下一任务的 surface 与手势位移同量滑入（此处以
+    // 现成 TaskSnapshot 预览核承载），窗口从对应侧缘露出一小部分；非卡片标签。
+    const card = qs.hintEl.querySelector('.qsh-neighbor');
+    if (card && qs.neighborAppId) {
+      const W = window.innerWidth;
+      const reveal = clamp(Math.abs(v.tx), 0, W);
+      const x = qs.dir > 0 ? reveal - W : W - reveal;
+      card.style.transform = `translate3d(${x.toFixed(1)}px, 0px, 0px)`;
     }
   }
 }
@@ -522,17 +523,19 @@ export function moveQuickSwitch(x, y) {
     scale = Math.max(0.05, scale + qs.grabOffsetScale * decay);
     qs.lastTx = tx;
   }
+  // 目标/方向先解析（缓存命中零成本），再组装待落帧 —— 首个跟手帧即有邻应用内容
+  updateQuickSwitchHint();
   // v7.31 流畅度：DOM 写入按帧合并 —— 状态即时更新，transform 与浮层透明度
   // 每帧至多写一次（永远取最新值；与 scheduleGestureRender 同一纪律）
-  const hintProg = clamp(ax / 130, 0, 1);
-  qs.pend = { tx, scale, prog, opacity: 0.25 + 0.75 * hintProg };
+  // 真机 Quickstep 的 task surface 是纯跟手滑入、无透明度渐显；仅边缘态
+  //（无下一任务 surface 可露）恒透明。hintProg 保留供调用方语义清晰，不参与合成。
+  qs.pend = { tx, scale, prog, opacity: qs.neighborAppId ? 1 : 0 };
   if (!qs.rafId) {
     qs.rafId = requestAnimationFrame(() => {
       qs.rafId = 0;
       applyQuickSwitchVisual();
     });
   }
-  updateQuickSwitchHint();
 }
 
 /**
@@ -544,12 +547,12 @@ export function endQuickSwitch() {
   clearTimeout(qs.armTimer);
   flushQuickSwitchVisual(); // v7.31：先落最后一帧，提交/回弹从真实视位接力零偏差
   if (dom.gestureBarContainer) dom.gestureBarContainer.classList.remove('switching');
-  hideQuickSwitchHint();
 
   const dx = qs.lastX - qs.startX;
   const dir = dx >= 0 ? 1 : -1;
   const committed = Math.abs(dx) > QUICK_SWITCH.COMMIT_PX || Math.abs(qs.vx) > QUICK_SWITCH.COMMIT_VEL;
   const target = resolveQuickSwitchTarget(dir);
+  hideQuickSwitchHint(!!(committed && target)); // 提交 = surface 即时交接；回弹 = 淡出
 
   // 点击穿透抑制：横滑释放不应被当作对桌面图标/应用内容的轻点
   state.lastGestureMoved = true;

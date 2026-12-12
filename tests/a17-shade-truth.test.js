@@ -84,8 +84,37 @@ describe('A17 浮板几何（OverlayShade.kt 逐值）', () => {
     expect(js).toContain('stopDualFrost()');
     expect(js).toContain("classList.add('frost-on')");
     expect(js).toContain("classList.remove('frost-on')");
-    expect(js).toContain('syncDualFrost(true)');
+    // 2026-12-13：切板保活语义（swapping && frostReady）——真值接线不变，新增第二参
+    expect(js).toContain('syncDualFrost(true, swapping && frostReady)');
     expect(js).toContain('syncDualFrost(false)');
+    expect(js).toContain('function syncDualFrost(open, keepFrost = false)');
+  });
+});
+
+// 2026-12-13：控制中心图标不显示（磁贴折叠态内联 opacity:0 被迁入 Dual 浮板后永不恢复）
+describe('2026-12-13 Dual 浮板接管活节点 · 经典 morph 残留清场', () => {
+  const JS = () => read('aosp-desktop/js/dual-shade.js');
+  const PULL = () => read('aosp-desktop/js/pull-down-gesture.js');
+
+  it('dual-shade.js：迁移后清磁贴折叠内联 + 切板 frost 连续', () => {
+    const js = JS();
+    expect(js).toContain('function clearClassicMorphResiduals()');
+    expect(js).toMatch(/clearClassicMorphResiduals\(\);/);
+    expect(js).toContain("p.style.opacity = '';");
+    expect(js).toContain("p.style.transform = '';");
+    expect(js).toContain('const swapping = isDualPanelOpen(');
+    expect(js).toContain('const frostReady = ');
+    expect(js).toContain('.dual-panel.frost-on:not(.open)');
+    expect(js).toContain('keepFrost && open');
+  });
+
+  it('pull-down-gesture.js：Dual 模式 scene morph 早退（含 __sceneMorphResync 重渲染钩子）', () => {
+    const p = PULL();
+    expect(p).toContain("if (document.body.dataset.shadeMode === 'dual') return;");
+    const at = p.indexOf('function applySceneMorph(');
+    expect(at).toBeGreaterThan(-1);
+    const fn = p.slice(at, at + 700);
+    expect(fn).toContain("document.body.dataset.shadeMode === 'dual'");
   });
 });
 

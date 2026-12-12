@@ -119,6 +119,43 @@ describe("issue #6 img5 — 快速切换提示浮层防残留看门狗", () => {
   });
 });
 
+// 2026-12-13：真机快速切换过程无标签 —— 邻应用 task surface 从侧缘跟手露出一小部分
+describe("2026-12-13 快速切换去标签 · 邻应用内容快照", () => {
+  const g = read("aosp-desktop/js/gestures.js");
+  const css = read("aosp-desktop/css/base.css");
+
+  it("接线：TaskSnapshot 预览核 + 逐帧邻屏位移（不新开第二实例）", () => {
+    expect(g).toContain("from './recent-preview.js'");
+    expect(g).toContain("getAppPreviewContentHTML(app, window.innerWidth, window.innerHeight)");
+    expect(g).toMatch(/card\.style\.transform = `translate3d\(\$\{x\.toFixed\(1\)\}px/);
+    expect(g).toContain("const x = qs.dir > 0 ? reveal - W : W - reveal;");
+    expect(g).toContain("const reveal = clamp(Math.abs(v.tx), 0, W);");
+  });
+
+  it("标签/图标胶囊/边缘占位全退役（真机切换过程无标签）", () => {
+    expect(g).not.toContain("qsh-label");
+    expect(g).not.toContain("qsh-name");
+    expect(g).not.toContain("qsh-icon");
+    expect(g).not.toContain("QS_EDGE_ICON");
+    expect(g).not.toContain("已到应用列表边缘");
+    expect(g).not.toContain("'上一应用'");
+    expect(g).toContain("el.innerHTML = '<div class=\"qsh-card qsh-neighbor\"></div>'");
+    // surface 纯跟手滑入（恒显不渐显）；边缘态无 surface 可露 → 恒透明
+    expect(g).toContain("opacity: qs.neighborAppId ? 1 : 0");
+    expect(g).toContain("hideQuickSwitchHint(!!(committed && target))");
+    expect(g).toContain("if (immediate) { try { el.remove(); } catch (e) {} return; }");
+  });
+
+  it("CSS：全屏邻应用内容窗（卡片背景/模糊/圆角/阴影/侧边 16px 退役）", () => {
+    expect(css).toMatch(/\.quick-switch-hint \{\s*position: fixed;\s*inset: 0;/);
+    expect(css).toContain(".quick-switch-hint .qsh-card {");
+    expect(css).toContain(".quick-switch-hint.edge .qsh-card { opacity: 0; }");
+    expect(css).not.toContain(".qsh-label");
+    expect(css).not.toContain(".qsh-name");
+    expect(css).not.toContain(".quick-switch-hint.from-left { left: 16px; }");
+  });
+});
+
 describe("issue #6 img9/img10 — 控制中心磁贴自愈", () => {
   const src = read("aosp-desktop/js/pull-down-gesture.js");
 

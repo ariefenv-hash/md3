@@ -42,7 +42,15 @@ function stopDualFrost() {
   }
 }
 
-function syncDualFrost(open) {
+function syncDualFrost(open, keepFrost = false) {
+  // 切板（sharing a space 收一块开一块）且 underlay 已落定：模糊层保持连续，
+  // 不摘 frost 也不重播 340ms 落定计时 —— 旧实现 stopDualFrost() 无条件摘掉
+  // 面板级 bf 再等计时器挂回，切板瞬间会闪一帧「面板失去材质」。
+  if (keepFrost && open) {
+    document.querySelectorAll('.dual-panel.frost-on:not(.open)').forEach((p) => p.classList.remove('frost-on'));
+    document.querySelectorAll('.dual-panel.open').forEach((p) => p.classList.add('frost-on'));
+    return;
+  }
   stopDualFrost();
   if (!open) { tweenPanelBlurProgress(0, 250); return; }
   tweenPanelBlurProgress(1, 300);
@@ -52,6 +60,29 @@ function syncDualFrost(open) {
     document.getElementById('ppBlurUnderlay')?.classList.add('on');
     document.querySelectorAll('.dual-panel.open').forEach((p) => p.classList.add('frost-on'));
   }, 340); // 与 openPullPanel 的 scheduleUnderlaySettle 同节拍（motion 落定）
+}
+
+/** 经典轨道 scene morph 折叠态内联残留清理（Dual 浮板接管活节点后无 p=1 落帧）。
+ *  启动序列 initPullDownGesture 先于 initDualShade，applySceneMorph(0) 已把
+ *  #qsTilesContainer 磁贴写成 opacity:0；迁入 Dual QS 面板后若不复位，
+ *  控制中心整片磁贴（含图标）永久不可见。只清本模块迁移链涉及的内联位，
+ *  不动主题/布局样式。 */
+function clearClassicMorphResiduals() {
+  ['qsTilesContainer', 'qqsTilesContainer'].forEach((id) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.querySelectorAll('.qs-tile-pill').forEach((p) => {
+      p.style.opacity = '';
+      p.style.transform = '';
+    });
+  });
+  const qsColumn = document.getElementById('qsColumn');
+  if (qsColumn) {
+    qsColumn.style.opacity = '';
+    qsColumn.style.visibility = '';
+    qsColumn.style.pointerEvents = '';
+  }
+  document.getElementById('pullPanelsTrack')?.classList.remove('scene-morphing');
 }
 
 /** 当前面板模式：'dual'（Separate 分家，A17 出厂默认）| 'classic'（Combined 经典单面板）
@@ -148,6 +179,7 @@ function _applyModeInner(mode, root) {
     moveInto(document.getElementById('qsPanelScroll'), qp);
     // 顶行插到滚动内容之前
     qp.insertBefore(top, qp.firstChild);
+    clearClassicMorphResiduals();
   } else {
     closePanel('notif', true);
     closePanel('qs', true);
@@ -164,13 +196,15 @@ function scrimEl(which) { return document.getElementById(which === 'notif' ? 'du
 export function openDualPanel(which) {
   // A17 ShadeMode.Dual 小屏「sharing a space」：两板共用同一顶部空间，
   // 呼起一块前先收起另一块（左右并列 = 已 @Deprecated 的 Split 形态）。
+  const swapping = isDualPanelOpen(which === 'notif' ? 'qs' : 'notif');
+  const frostReady = !!document.getElementById('ppBlurUnderlay')?.classList.contains('on');
   closePanel(which === 'notif' ? 'qs' : 'notif', false, true); // 切板不摘 frost，避免闪一帧
   const p = panelEl(which);
   if (!p) return;
   p.classList.add('open');           // CSS: translateY(-105%)→0 + 内容 squish 关键帧
   const s = scrimEl(which);
   if (s) { s.style.opacity = ''; s.classList.add('open'); } // #144：清跟手内联 α，交回 .open 类过渡
-  syncDualFrost(true);
+  syncDualFrost(true, swapping && frostReady);
 }
 
 export function closePanel(which, instant = false, skipFrost = false) {

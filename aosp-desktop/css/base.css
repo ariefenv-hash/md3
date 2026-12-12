@@ -99,69 +99,40 @@ img, svg {
   transform: scaleX(1.12);
 }
 
-/* ---------- v7.23 快速切换提示浮层 (Layer 700：应用窗口 540 之上、多任务 750 之下) ---------- */
+/* ---------- 快速切换邻应用内容窗 (Layer 700：应用窗口 540 之上、多任务 750 之下) ----------
+   2026-12-13 去标签：真机 Quickstep 快速切换过程中只有下一任务的 surface 从侧缘
+   跟着手滑入，无文字标签/图标胶囊。本层是 AOSP TaskSnapshot 语义的 Web 等价物：
+   全屏尺寸的邻应用内容快照，由 gestures.js 逐帧 translate3d 只露出一小部分。 */
 .quick-switch-hint {
   position: fixed;
-  top: 40%;
+  inset: 0;
   z-index: 700;
   pointer-events: none;
   opacity: 0;
-  will-change: transform, opacity;
-  transform: translate3d(0, -50%, 0);
+  will-change: opacity;
   /* v7.31：基态无 transition —— 跟手期逐帧透明度写入不再每帧重启过渡
      （配合 backdrop-filter 反复失效是拖拽期抖动主源）；退场淡出挂 .leaving */
   user-select: none;
   -webkit-user-select: none;
 }
 .quick-switch-hint.leaving { transition: opacity 0.18s ease; }
-.quick-switch-hint.from-left { left: 16px; }
-.quick-switch-hint:not(.from-left) { right: 16px; }
 .quick-switch-hint .qsh-card {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 12px 16px;
-  max-width: 224px;
-  background: rgba(18, 24, 30, 0.74);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 20px;
-  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45);
-}
-.quick-switch-hint .qsh-icon {
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
-  overflow: hidden;
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.quick-switch-hint .qsh-icon svg,
-.quick-switch-hint .qsh-icon img {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
   width: 100%;
-  height: 100%;
-  display: block;
-  border-radius: 12px;
-}
-.quick-switch-hint .qsh-label {
-  font-size: 10.5px;
-  letter-spacing: 0.6px;
-  font-weight: 700;
-  color: var(--md-primary, #7df8db);
-}
-.quick-switch-hint .qsh-name {
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--md-on-surface, #fff);
-  margin-top: 2px;
-  white-space: nowrap;
+  background: var(--md-surface, #121418);
   overflow: hidden;
-  text-overflow: ellipsis;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0;
+  will-change: transform;
 }
-.quick-switch-hint.edge .qsh-card { opacity: 0.7; }
+/* 任务快照核（recent-preview.js getAppPreviewContentHTML）自带 100%×100% 容器 */
+.quick-switch-hint .qsh-neighbor > div { width: 100%; height: 100%; }
+.quick-switch-hint.edge .qsh-card { opacity: 0; }
 
 /* 底部触发区域提示 (Layer 200) */
 .trigger-zone {
@@ -402,7 +373,7 @@ html[data-a11y-reduce-motion]:not(.no-anim-escape) *::after {
    .panel-scroll / .edit-tiles-view / .search-items-wrap / .search-quick-chips /
    .theme-body）此前 ① 全部无 overscroll 遏制（滚动链穿透至根，配合浏览器
    锁定策略即手势冲突根源之一）② 全部无滚动条样式（应用内均为 6px MD3 细条，
-   系统级却渲染浏览器默认粗滚动条 —— 桌面 Chrome 经典滚动条 15px 占位还会
+   系统级却渲染浏览器默认粗滚动条 —— 桌面 Chrome 经典滚动条的占位还会
    引起内容回流位移）。统一为：overscroll 遏制 + 6px 细滚动条（与 iframe 应用
    内 notes/messages/calendar 等的视觉语言一致）。 */
 .app-page,

@@ -356,5 +356,6 @@ html.aosp-anim-freeze .all-apps-overlay .aa-scrim {
 html.aosp-anim-freeze .quick-switch-hint .qsh-card {
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
-  background: rgba(18, 24, 30, 0.9);
+  /* 邻应用内容窗冻结期不再补偿卡片深底 —— 保持与快照壳同一主题面 */
+  background: var(--md-surface, #121418);
 }

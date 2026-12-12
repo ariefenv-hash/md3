@@ -52,7 +52,7 @@
 | piano | 电子琴 | iframe | piano | `pianoCore` | 1/1 | 3 | 20 | core-full |
 | bytebeat | ByteBeat | iframe | bytebeat | `bytebeatCore` | 1/1 | 4 | 18 | core-full |
 | python | Python | iframe | python | `pythonCore` | 1/1 | 2 | 14 | core-full |
-| ping | PING | iframe | ping | `pingCore` | 1/1 | 4 | 48 | core-full |
+| ping | PING | iframe | ping | `pingCore` | 1/1 | 4 | 49 | core-full |
 | codeEditor | 代码编辑器 | iframe | code-editor | `codeEditorCore` | 1/1 | 4 | 11 | core-full |
 | midiPlayer | MIDI 播放器 | iframe | midi-player | `midiPlayerCore` | 1/1 | 6 | 13 | core-full |
 | ocr | OCR 文字识别 | iframe | ocr | `ocrCore` | 1/1 | 5 | 24 | core-full |

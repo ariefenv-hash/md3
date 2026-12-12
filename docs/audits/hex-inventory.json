@@ -9,8 +9,8 @@
     "baselineTree": "v10.72 时点（信息位，不作断言）"
   },
   "privateFieldSuspects": 0,
-  "total": 1106,
-  "fileCount": 61,
+  "total": 1105,
+  "fileCount": 60,
   "canvasHintFiles": 8,
   "top20": [
     {
@@ -394,11 +394,6 @@
       "file": "aosp-desktop/js/dev-options.js",
       "count": 1,
       "canvasHint": true
-    },
-    {
-      "file": "aosp-desktop/js/gestures.js",
-      "count": 1,
-      "canvasHint": false
     },
     {
       "file": "aosp-desktop/js/installer-core.js",
