@@ -1452,6 +1452,8 @@ export function openApp(index, iconEl, customRect = null, opts = null) {
   // （__closeRecentApps / __splitGestures，先例：recent-apps 的 __splitInfo 桥），
   // 桥未注册时以动态 import 兜底（本文件 recordAppOpened 延迟记录已有动态 import 先例）。
   try {
+    // 2026-12-12：本次 openApp 之前是否已有活跃分屏会话（用于抑制下方组合恢复守卫）
+    let splitWasActive = false;
     if (!opts || !opts.skipCloseRecents) {
       const recentsOverlay = document.getElementById('recentAppsOverlay');
       if (recentsOverlay && recentsOverlay.classList.contains('active')) {
@@ -1476,6 +1478,7 @@ export function openApp(index, iconEl, customRect = null, opts = null) {
     }
     // 分屏会话在场（__splitInfo 桥仅在 split-screen.js 求值后存在；会话在场 ⇒ 模块必已加载）
     if (typeof window !== 'undefined' && window.__splitInfo && window.__splitInfo().active) {
+      splitWasActive = true;
       // v7.33：应用顶替分屏 → 静默组合保存（不播动画与新开窗动画抢主线程，配对不丢）
       const g = window.__splitGestures;
       if (g && typeof g.dismissSilently === 'function') {
@@ -1487,8 +1490,13 @@ export function openApp(index, iconEl, customRect = null, opts = null) {
       }
     }
     // v7.53（分屏修复②）：应用属于某保存组合/隐藏会话 → 点图标恢复分屏组合，
-    // 不再总是全屏打开（显式全屏入口如多任务单卡直开传 skipSplitRestore 跳过）
-    if (typeof window !== 'undefined' && window.__splitRestoreForApp && !(opts && opts.skipSplitRestore)) {
+    // 不再总是全屏打开（显式全屏入口如多任务单卡直开传 skipSplitRestore 跳过）。
+    // 2026-12-12 协调：活跃会话刚被上面的 dismissSilently 存为组合/parked，
+    // 若此处再走恢复守卫会「解散→立刻自恢复」——新应用打不开、右下角分屏
+    // 窗格被换回组合内容（实机反馈：点分类换分屏内容）。应用顶替分屏与
+    // 点图标恢复组合是两条互斥语义，活跃会话在场只走前者。
+    if (typeof window !== 'undefined' && window.__splitRestoreForApp
+        && !splitWasActive && !(opts && opts.skipSplitRestore)) {
       let restored = false;
       try { restored = !!window.__splitRestoreForApp(app.id, customRect); } catch (e) { restored = false; }
       if (restored) return;

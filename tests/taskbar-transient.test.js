@@ -463,6 +463,15 @@ describe('F. 接线锚与原值锚', () => {
     expect(th.TASKBAR_UNSTASH_INPUT_AREA_DP).toBe(316);
     expect(th.HOVER_TASKBAR_UNSTASH_TIMEOUT).toBe(500);
   });
+  test('2026-12-12 悬浮 dock 图标几何：中心距 = 视觉 57，圆角不被裁', () => {
+    const c = src('aosp-desktop/css/taskbar-transient.css');
+    // 触控 48 + 两侧 4.5 ⇒ 相邻中心距 57（= TRANSIENT_TASKBAR_ICON_SIZE），零重叠
+    expect(c).toMatch(/\.tbt-icon\s*\{[^}]*margin:\s*0 4\.5px/);
+    expect(c).toMatch(/\.tbt-apps\s*\{[^}]*overflow:\s*visible/);
+    expect(c).toMatch(/\.tbt-icon-img\s*\{[^}]*width:\s*57px/);
+    expect(c).toContain('.tbt-icon-img svg { width: 100%; height: 100%; border-radius: 13px; }');
+    expect(c).not.toMatch(/\.tbt-icon\s*\{[^}]*margin:\s*0 1px/);
+  });
   test('层级锚：847 高于常驻手柄 846/常驻栏 845/分屏 760/小窗 590，低于 All Apps 浮层 848/shade 850', () => {
     const c = src('aosp-desktop/css/taskbar-transient.css');
     expect(c).toContain('z-index: 847');

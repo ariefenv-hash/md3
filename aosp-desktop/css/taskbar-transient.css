@@ -56,13 +56,18 @@ body.light-theme .tbt-bar {
   display: flex;
   align-items: center;
   min-width: 0;
-  overflow: hidden;
+  /* 2026-12-12：视觉图标 57 > 触控格 48（transient_taskbar_icon_size 原值允许溢出），
+     旧 overflow:hidden 会把溢出部分的圆角切掉；收纳态靠 .tbt-icon-img opacity + 浮栏
+     整体 transform，无需裁切。 */
+  overflow: visible;
 }
 .tbt-icon {
   position: relative;
   width: 48px;  /* 触控下限（taskbar_icon_min_touch_size 同 #72） */
   height: 48px;
-  margin: 0 1px;
+  /* 相邻中心距 = 48 + 2×4.5 = 57 = 视觉图标尺寸：旧 1px 边距中心距仅 50，
+     两枚 57px 图标相互重叠且圆角被邻图/裁切吃掉，呈「没圆角切很近」。 */
+  margin: 0 4.5px;
   flex: 0 0 auto;
   border: 0;
   padding: 0;

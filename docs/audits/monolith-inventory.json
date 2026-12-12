@@ -288,7 +288,7 @@
     {
       "path": "aosp-desktop/js/app-window.js",
       "kind": "js",
-      "lines": 2265,
+      "lines": 2273,
       "threshold": 3000,
       "exceeds3000": false,
       "exempt": false,
@@ -315,7 +315,7 @@
           "text": "应用打开 / 关闭与并发流转"
         },
         {
-          "line": 2100,
+          "line": 2108,
           "text": "全局高优先级触控调度分发器 (Touch Priority Dispatcher)"
         }
       ],
@@ -451,7 +451,7 @@
           "name": "usedTodayMs"
         },
         {
-          "line": 2102,
+          "line": 2110,
           "kind": "let",
           "name": "isTouchPriorityInitialized"
         }
@@ -1010,7 +1010,7 @@
   ],
   "totals": {
     "files": 6,
-    "lines": 15032,
+    "lines": 15040,
     "over3000": 1,
     "violations": 0,
     "exemptHits": 1

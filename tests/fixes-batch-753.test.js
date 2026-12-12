@@ -316,6 +316,20 @@ describe('v7.53 — 分屏组合修复（⑤）', () => {
     const css = R('aosp-desktop/css/split-screen.css');
     expect(css).toMatch(/\.session-parked/);
   });
+  it('2026-12-12 相位协调：扩展投影仅稳态分屏在场（非 phase-open 一律撤）', () => {
+    const css = R('aosp-desktop/css/split-screen.css');
+    expect(css).toMatch(/#splitScreenOverlay:not\(\.phase-open\) \.split-pane \{\s*box-shadow: none;/);
+    // #324 收敛值本身不变（A1 锚不受影响）
+    expect(css).toMatch(/\.split-pane\s*\{[^}]*box-shadow:\s*0 2px 12px rgba\(0, 0, 0, 0\.45\);/);
+  });
+  it('2026-12-12 互斥语义：活跃分屏顶替后不再自恢复组合（消除「解散→立刻恢复」环路）', () => {
+    const aw = R('aosp-desktop/js/app-window.js');
+    expect(aw).toContain('let splitWasActive = false;');
+    expect(aw).toMatch(/window\.__splitInfo\(\)\.active\) \{\s*\n\s*splitWasActive = true;/);
+    expect(aw).toMatch(/window\.__splitRestoreForApp\s*\n\s*&& !splitWasActive && !\(opts && opts\.skipSplitRestore\)/);
+    // 既有 v7.53 恢复守卫仍在（仅加互斥条件，不删除）
+    expect(aw).toContain('window.__splitRestoreForApp');
+  });
 });
 
 describe('v7.53 — 设置页（③④⑥）', () => {

@@ -368,3 +368,54 @@ hit-test；`rippleSparkleAlphaScale` 的 1/n 超越项（已明标 Web 平台适
 **纪律**：搬运/移植组件必须连**状态机时序**一起对真源；「避免跳变」这类观感
 改良若与真值相反，须标注为偏离并交用户裁决，不得自称源码规则。测试锚若固化了
 自造改良，改真值时必须同步重锚，否则修复会被绿灯反噬。
+
+### 7.8 其余线上缺陷一并收敛（2026-12-12）
+
+对 `ea28a2c` 归档 + Pages 产物做文件级调查后，按「只改能实证的缺陷、真值不动、
+自创改良退役」一并修四条；全部结论只取线上联发信息，本地推测与假回复已剔除。
+
+**① 侧滑返回小球「刚显示就闪没」**（Web 平台适配，明确标注、不伪装源码规则）
+`gestures.js` 的 `EDGE_CONFIRM_SLOP` 门控把 pending 期间所有 move 丢弃，方向确认才
+`backPill.begin()`；`back-pill.js` 的 ENTRY 态从 `w:0` 起，只由弹簧 target 积分长出
+可见宽度需数十毫秒，此时若被 `pointercancel` / 下拉面板接管打断，`cancel()` 收
+target 回 0，球「刚冒头就没了」。AOSP 的 ACTION_MOVE 序列不会被浏览器滚动抢断，
+故为 Web 侧信息丢失：`back-pill.js` 新增 `entrySeeded`，方向确认后首个 `progress()`
+把已确认位移对应的形变一次落到 pos（补回被丢弃的输入序列）；六态 dimens、弹簧
+参数、450/375 时序、`begin()` 调用形态全不动。行为级实测：确认帧后首帧宽度
+≈45px（旧实现 ≈5px 近乎不可见）。
+
+**② 外部站点「连接失败」误判**（判定口径纠错，非视觉改良）
+实测本侧出口对 10/10 个 `*.github.io` 直载返 403，而带凭据的 GitHub API 端点
+12/12 仓库 200 —— 通道被挡 ≠ 站点失联。`pkg-catalog.js` 的 `classifyExternalHealth`
+旧规则 2 把 `reachable === false`（no-cors reject）当权威失联，立刻出占位。
+收敛为：404 与「看门狗超时且零 load」才是权威失联信号；`probeStatus 200` /
+`reachable true` / `loadFired` 压制弱信号；直连 reject 单独出现一律 `unknown` 等待，
+仅作占位文案佐证。`external-shell.js` 的 reason 文案同步改为「可能是本侧出口策略，
+非站点删除权威结论」，双通道 `Promise.allSettled` 互不早退的结构不变。
+
+**③ 文件点分类换分屏内容 / 阴影仍在**（相位协调）
+`app-window.js` 中活跃分屏会话先经 `dismissSilently()` 存为组合/parked，紧接着
+`__splitRestoreForApp` 守卫又查到该组合并恢复 —— 形成「解散→立刻自恢复」环路：
+新应用打不开、右下角窗格被换回组合内容。新增 `splitWasActive`，活跃会话在场时
+只走「应用顶替分屏」（v7.33），不再走「点图标恢复组合」（v7.53），两条互斥语义
+各守其位。`css/split-screen.css` 同步加
+`#splitScreenOverlay:not(.phase-open) .split-pane { box-shadow: none }`：#324 的
+12px 裙边是 md3 扩展（A17 真源分屏窗格零投影），只在稳态分屏承担浮窗隐喻与邻格
+内容保护，开合飞行 / closing / 挂起 / parked 一律撤掉 —— 内容已换或浮层已退场时
+不再留残影。#324 收敛值本身不变。
+
+**④ 平板悬浮 dock 图标没圆角、贴很近**（几何裁切纠错）
+`css/taskbar-transient.css`：视觉图标 57 > 触控格 48（`transient_taskbar_icon_size`
+原值允许溢出），但 `.tbt-icon` 旧 `margin: 0 1px` 使相邻中心距仅 50，两枚图标相互
+重叠，且 `.tbt-apps { overflow:hidden }` 把溢出部分的 13px 圆角切掉。改为
+`margin: 0 4.5px`（中心距 57 = 图标尺寸，零重叠）+ `overflow: visible`（收纳态靠
+`.tbt-icon-img` opacity 与浮栏整体 transform，无需裁切）。原值 57/24/12/150/81/847
+与层级锚全部不动。
+
+**不动清单**：涟漪 450/375/7000 与 `1/n` 超越项（已明标 Web 适配，待裁决）、
+试验田 26 个展示组件的封存、开关官方 Check/X path、时钟 9.3 已登记的六条 Web
+移植边界、字体接入。
+
+**验证**：针对性 6 文件 158/158；`check:comments` 三通道全绿（225 豁免 / 0 生效）；
+生成件按依赖顺序再生、14 个 `--check` 全 PASS。本地并行跑两条功能实跑断言时
+`vendor-ledger` 曾因 15s 子进程超时报红，单跑 13/13 全绿，属沙箱并行噪声非逻辑失败。

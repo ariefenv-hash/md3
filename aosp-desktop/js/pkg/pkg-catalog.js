@@ -352,8 +352,11 @@ export function compareVersions(a, b) {
 // 诚实边界（同源策略）：跨域 iframe 的 contentDocument 不可读（#172 opaque 约束），
 // 「页面内容是否可用」深度不可探测 —— 判定表只消费网络级信号：
 //   ① GitHub API 404 = 仓库或 Pages 已删除（权威信号，github.io 条目独享）；
-//   ② no-cors 直连被拒 = 网络级失联（DNS / 离线 / 连接被拒）；
-//   ③ 看门狗超时且 iframe load 从未发生 = 加载面失联；
+//   ② no-cors 直连被拒 = 探活通道弱信号，不单独触发降级（宿主出口策略 / 跨域
+//      no-cors 限制 / 限流都会让 fetch reject，而 iframe 本身仍可正常 load ——
+//      v11.50 实测：本侧出口对 10/10 个 *.github.io 直载返 403，带凭据的
+//      GitHub API 端点却 12/12 仓库 200，即「通道被挡 ≠ 站点失联」）；
+//   ③ 看门狗超时且 iframe load 从未发生 = 加载面失联（与 ② 合并才出占位）；
 //   ④ GitHub API 200 / 直连可达 / load 已发生 = 网络级可达（不承诺内容可用）。
 // 歧义态（如 api.github.com 整域被墙）一律回 'unknown' 不降级 —— 宁可白屏等待
 // 也不误伤慢网真站点；占位 UI 带「重试」，误判可恢复（#172 降级语义）。
@@ -422,22 +425,21 @@ export function appendRetryParam(url, n) {
  * 输入信号全部可选/可注入；输出 'ok' | 'unreachable' | 'unknown'。
  * 优先序（先到先判，权威信号压制弱信号）：
  *   1. probeStatus === 404                    → unreachable（GitHub API 权威：仓库/Pages 已删除；即使 load 了 404 页同判）
- *   2. reachable === false                    → unreachable（no-cors 直连网络级被拒）
- *   3. probeStatus === 200                    → ok（仓库在册；页面慢载不占位）
- *   4. reachable === true                     → ok（直连可达）
- *   5. loadTimedOut && !loadFired             → unreachable（看门狗超时且零 load 信号）
- *   6. loadFired                              → ok（网络级到达；深度可用性同源策略不可测，诚实边界）
- *   7. 其余（探活进行中 / API 整域歧义失败）   → unknown（不降级，等 load 或下轮信号）
+ *   2. probeStatus === 200                    → ok（仓库在册；页面慢载不占位）
+ *   3. reachable === true                     → ok（直连可达）
+ *   4. loadFired                              → ok（网络级到达；深度可用性同源策略不可测，诚实边界）
+ *   5. loadTimedOut && !loadFired             → unreachable（看门狗超时且零 load 信号；
+ *      reachable === false 仅作占位文案佐证，不单独触发降级）
+ *   6. 其余（探活进行中 / 直连通道被挡 / API 限流）→ unknown（不降级，等 load 或下轮信号）
  * @param {{probeStatus?: number|null, reachable?: boolean|null, loadFired?: boolean, loadTimedOut?: boolean}} sig
  * @returns {'ok'|'unreachable'|'unknown'}
  */
 export function classifyExternalHealth(sig) {
   const s = sig && typeof sig === 'object' ? sig : {};
   if (s.probeStatus === 404) return 'unreachable';
-  if (s.reachable === false) return 'unreachable';
   if (s.probeStatus === 200) return 'ok';
   if (s.reachable === true) return 'ok';
-  if (s.loadTimedOut === true && s.loadFired !== true) return 'unreachable';
   if (s.loadFired === true) return 'ok';
+  if (s.loadTimedOut === true && s.loadFired !== true) return 'unreachable';
   return 'unknown';
 }

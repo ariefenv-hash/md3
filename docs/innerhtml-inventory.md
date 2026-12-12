@@ -80,8 +80,8 @@
 | js/all-apps.js:352 | 用户输入 | content | .innerHTML = content; |
 | js/aod-ui.js:73 | 内部 | — | .innerHTML = buildFaceHTML(face, { date: d, size: 'small', aod: true, fontStack: getActiveClockF |
 | js/app-window.js:1256 | 内部 | — | .innerHTML = '<div class="launch-icon-container">${iconHTML}</div>'; |
-| js/app-window.js:1737 | 内部 | — | .innerHTML = createDynamicIconHTML(state.currentApp.type, true); |
-| js/app-window.js:1744 | 内部 | — | .innerHTML = '<div class="launch-icon">${getAppIconSVG(state.currentApp.id)}</div>'; |
+| js/app-window.js:1745 | 内部 | — | .innerHTML = createDynamicIconHTML(state.currentApp.type, true); |
+| js/app-window.js:1752 | 内部 | — | .innerHTML = '<div class="launch-icon">${getAppIconSVG(state.currentApp.id)}</div>'; |
 | js/apps/files.js:420 | 内部 | — | .innerHTML = '<div class="grab"></div>' + html; |
 | js/apps/files.js:644 | 内部 | — | .innerHTML = storageCardHtml() + '<div class="fj-sechead"><span class="h">分类</span></div>' + '<d |
 | js/apps/files.js:885 | 内部 | — | .innerHTML = html; |

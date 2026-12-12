@@ -52,7 +52,7 @@ function evaluate(g) {
 /** 失联原因文案（占位 UI 诚实标注判定依据） */
 function reasonOf(g) {
   if (g.probeStatus === 404) return '探活判定：GitHub 仓库或 Pages 已删除（API 404）';
-  if (g.reachable === false) return '探活判定：网络级直连失败（离线 / DNS / 连接被拒）';
+  if (g.reachable === false) return '探活判定：加载看门狗超时，且直连探活通道被拒（可能是本侧出口策略，非站点删除权威结论）';
   if (g.loadTimedOut) return '探活判定：加载看门狗超时（未收到任何载入信号）';
   return '探活判定：站点不可达';
 }
@@ -74,10 +74,13 @@ function showPlaceholder(g, on, reason) {
  * 探活执行（接线层；判定回纯核）—— 双通道并行，信号独立采集互不早退：
  *   ① github.io 条目 → GitHub REST 仓库端点（免认证 CORS；200 在册 / 404 删除权威；
  *     403 限流等非终态按歧义不产信号）；
- *   ② 全部条目 → no-cors 直连探活（resolve = 网络可达；reject = 网络级失联）。
+ *   ② 全部条目 → no-cors 直连探活（resolve = 网络可达；reject = 本侧通道受阻）。
  * v11.50 勘误（e2e T4 实证）：API 单通道早退会在限流等歧义态丢失直连信号 ——
- * Chromium 对 iframe 网络错误页同样 fire load（error page load），直连信号是
- * 网络级失联的第一探测位，不可被 API 通道挤占。两通道 Promise.allSettled 合并。
+ * Chromium 对 iframe 网络错误页同样 fire load（error page load），两通道
+ * Promise.allSettled 合并、互不早退。
+ * 2026-12-12 收敛：直连 reject 只是**探活通道弱信号**，不再单独判站点失联
+ * （宿主出口策略 / 跨域 no-cors 限制都能造成 reject，而 iframe 仍可正常 load）。
+ * 失联只由 API 404 或「看门狗超时且零 load」权威触发；弱信号仅用于占位文案佐证。
  * @param {string} url
  * @returns {Promise<{probeStatus: number|null, reachable: boolean|null}>}
  */
@@ -105,7 +108,7 @@ async function probeExternal(url) {
   return merged;
 }
 
-/** 看门狗到点：若 load 未发生且无更高优 ok 信号 → 失联占位（判定表规则 5） */
+/** 看门狗到点：若 load 未发生且无更高优 ok 信号 → 失联占位（判定表末条权威信号） */
 function onWatchdog(g) {
   g.timer = null;
   g.loadTimedOut = true;

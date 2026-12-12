@@ -77,6 +77,14 @@
   will-change: auto;
   contain: layout style paint;
 }
+/* 2026-12-12 相位协调：A17 真源分屏窗格零投影（#324 三重否定证据），
+   上面这条 12px 裙边是 md3 扩展，只应在「稳态分屏」（phase-open，两格均落定）
+   承担浮窗隐喻与邻格内容保护。开合飞行 / closing / 挂起 / parked / 顶替解散
+   等非分屏相位一律撤掉 —— 否则窗格内容已被换掉或浮层已退场，投影仍留在界面上
+   （实机反馈：文件点分类换分屏内容后阴影仍在）。 */
+#splitScreenOverlay:not(.phase-open) .split-pane {
+  box-shadow: none;
+}
 
 /* 窗格不再内置状态栏：主状态栏（battery-service 单一真源）常驻顶部，
    窗格从其下缘开始铺 —— 消除双层状态栏叠压与硬编码电量。 */

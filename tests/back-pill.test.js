@@ -2,7 +2,8 @@
  * v8.21 · #42 预测性返回 pill 重做 —— A17 BackPanel.kt / BackPanelController.kt /
  * EdgePanelParams.kt / res dimen 实值权威锚定（aosp-mirror main gestural/ 实拉取证）
  */
-import { describe, test, expect } from 'vitest';
+import { describe, test, expect, vi } from 'vitest';
+import { backPill } from '../aosp-desktop/js/back-pill.js';
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -152,5 +153,40 @@ describe('v8.21 · #42 pill：视图/挂钩/压制', () => {
   test('⑯ v7.49 自创语言退役防回潮：pill 态机无「边缘条缩放放大」旧式（scale 1.15 仅属旧 CSS）', () => {
     expect(gest).not.toMatch(/backPill[\s\S]{0,40}scale\(1\.15\)/);
     expect(src('aosp-desktop/js/back-pill.js')).not.toContain('backdrop-filter');
+  });
+
+  test('⑰ 方向确认帧补回 pending 丢弃位移（消除「刚显示就闪没」）：源码锚', () => {
+    const bp = src('aosp-desktop/js/back-pill.js');
+    expect(bp).toContain('let entrySeeded = false;');
+    expect(bp).toMatch(/entrySeeded = false;\s*\/\/ 新手势/);
+    expect(bp).toMatch(/if \(!entrySeeded\) \{[\s\S]{0,900}for \(const s of Object\.values\(S\)\) s\.snap\(s\.target\)/);
+    expect(bp).toContain('Web 平台适配（AOSP 无对应逻辑，不伪装源码规则）');
+    // begin 调用形态不变（⑭ 锚不破）
+    expect(gest).toMatch(/activateEdgeBackChannel\(\)[\s\S]*?backPill\.begin\(state\.gestureType, state\.drag\.startY\);/);
+  });
+
+  test('⑰ 行为级：确认帧 progress 后首帧即有可见宽度，无需等弹簧积分', () => {
+    const el = document.createElement('div'); el.id = 'backPill';
+    const ar = document.createElement('div'); ar.id = 'backPillArrow';
+    document.body.appendChild(el); document.body.appendChild(ar);
+    const rafs = [];
+    const nowSpy = vi.spyOn(performance, 'now').mockReturnValue(0);
+    vi.stubGlobal('requestAnimationFrame', (cb) => { rafs.push(cb); return rafs.length; });
+    vi.stubGlobal('cancelAnimationFrame', () => {});
+    try {
+      backPill.init();
+      backPill.begin('EDGE_LEFT', 300);
+      backPill.progress(10, 0);            // 方向确认位移（EDGE_CONFIRM_SLOP = 10）
+      const q = rafs.slice(); rafs.length = 0;
+      q.forEach((cb) => cb(16));           // 首帧
+      const w = parseFloat(el.style.width);
+      expect(w).toBeGreaterThan(30);       // 落位后首帧即 ≈45px；旧实现 ≈5px 近乎不可见
+      expect(el.style.visibility).toBe('visible');
+      expect(backPill.state).toBe('ENTRY');
+    } finally {
+      vi.unstubAllGlobals();
+      nowSpy.mockRestore();
+      el.remove(); ar.remove();
+    }
   });
 });

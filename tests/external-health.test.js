@@ -100,12 +100,17 @@ describe('v11.50 #172 classifyExternalHealth 判定表（全分支，权威信�
     expect(classifyExternalHealth({ probeStatus: 404 })).toBe('unreachable');
   });
 
-  it('规则 2：no-cors 直连网络级被拒 → 失联——即使 load 已发生', () => {
-    expect(classifyExternalHealth({ reachable: false, loadFired: true })).toBe('unreachable');
-    expect(classifyExternalHealth({ reachable: false })).toBe('unreachable');
+  it('规则 2（2026-12-12 收敛）：no-cors 直连被拒降为弱信号——通道被挡 ≠ 站点失联', () => {
+    // 实测：本侧出口对 10/10 个 *.github.io 直载返 403，带凭据 API 端点却 12/12 仓库 200。
+    // iframe 已 load 即按网络级到达处理；仅探活 reject 时保持 unknown 等 load，绝不误出占位。
+    expect(classifyExternalHealth({ reachable: false, loadFired: true })).toBe('ok');
+    expect(classifyExternalHealth({ reachable: false })).toBe('unknown');
+    expect(classifyExternalHealth({ reachable: false, probeStatus: 403 })).toBe('unknown');
+    // API 404 仍是权威，压制弱信号
+    expect(classifyExternalHealth({ reachable: false, probeStatus: 404, loadFired: true })).toBe('unreachable');
   });
 
-  it('规则 3/4：仓库在册（200）或直连可达 → ok——慢载不占位', () => {
+  it('规则 2/3：仓库在册（200）或直连可达 → ok——慢载不占位', () => {
     expect(classifyExternalHealth({ probeStatus: 200, loadTimedOut: true, loadFired: false })).toBe('ok');
     expect(classifyExternalHealth({ probeStatus: 200 })).toBe('ok');
     expect(classifyExternalHealth({ reachable: true, loadTimedOut: true, loadFired: false })).toBe('ok');
@@ -115,13 +120,15 @@ describe('v11.50 #172 classifyExternalHealth 判定表（全分支，权威信�
   it('规则 5：看门狗超时且零 load 信号 → 失联（探活歧义态不豁免看门狗）', () => {
     expect(classifyExternalHealth({ loadTimedOut: true, loadFired: false, probeStatus: null, reachable: null })).toBe('unreachable');
     expect(classifyExternalHealth({ loadTimedOut: true })).toBe('unreachable');
+    // 弱信号与看门狗权威信号并存：仍失联，但 reason 文案只作佐证
+    expect(classifyExternalHealth({ loadTimedOut: true, loadFired: false, reachable: false })).toBe('unreachable');
   });
 
-  it('规则 6：load 已发生（无更强信号）→ ok（网络级到达；深度可用性同源策略不可测）', () => {
+  it('规则 4：load 已发生（无更强信号）→ ok（网络级到达；深度可用性同源策略不可测）', () => {
     expect(classifyExternalHealth({ loadFired: true })).toBe('ok');
   });
 
-  it('规则 7：全歧义（探活进行中 / API 整域失败无直连结论）→ unknown 不降级', () => {
+  it('规则 6：全歧义（探活进行中 / 直连通道被挡 / API 限流）→ unknown 不降级', () => {
     expect(classifyExternalHealth({})).toBe('unknown');
     expect(classifyExternalHealth(null)).toBe('unknown');
     expect(classifyExternalHealth({ probeStatus: null, reachable: null })).toBe('unknown');

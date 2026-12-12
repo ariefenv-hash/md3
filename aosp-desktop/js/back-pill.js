@@ -157,6 +157,8 @@ class Spring {
 
 let el = null, arrow = null, side = 'left', state = 'GONE';
 let startY = 0, rafId = 0, lastT = 0;
+// 方向确认后首个 progress 是否已把形变落位（每次 begin 复位）——见 progress() 尾段
+let entrySeeded = false;
 // v9.22 #191：pill 本体速度采样（AOSP 喂 gestureProgress 全程；md3 以 ACTIVE 段
 // fullScreenProgress 同源喂入 —— ENTRY 段 staticThresholdProgress 与其不同基，不喂）
 const velocityTracker = new ProgressVelocityTracker();
@@ -278,6 +280,7 @@ export const backPill = {
     snapToDims(DIMS.entry);
     applyCornerSpring('entry');
     prevPreThresholdInterp = 'entryWidth'; // 新手势：插值器沿用态复位
+    entrySeeded = false;                   // 新手势：等待方向确认后的首个 progress 落位
     velocityTracker.resetTracking(); // #191：新手势速度采样复位（CrossActivityBackAnimation L359 同语义）
     startY = touchY;
     S.y.snap(baseY(touchY));
@@ -339,6 +342,18 @@ export const backPill = {
     const yp = Math.max(0, Math.min(1, Math.abs(dy) / (maxOff * RUBBERBAND)));
     const off = E.vertical(yp) * maxOff * Math.sign(dy || 0);
     S.y.target = baseY(startY) + off;
+    if (!entrySeeded) {
+      entrySeeded = true;
+      // Web 平台适配（AOSP 无对应逻辑，不伪装源码规则）：gestures.js 的
+      // EDGE_CONFIRM_SLOP 门控把 pending 期间所有 move 丢弃，方向确认时才
+      // begin() —— ENTRY 从 w=0 起步，仅靠弹簧 target 积分需数十毫秒才长出可见
+      // 宽度；此时若被 pointercancel / 下拉面板接管打断，cancel() 把 target
+      // 收 0，球「刚冒头就没了」（实机反馈：侧滑返回小球刚显示就莫名闪没）。
+      // AOSP 的 ACTION_MOVE 序列不会被浏览器滚动抢断，无需此补偿。这里把
+      // 「已确认的水平位移」对应的形变一次性落到 pos，等价于补回被丢弃的
+      // 那段输入序列；弹簧参数、六态 dimens、450/375 时序一律不动。
+      for (const s of Object.values(S)) s.snap(s.target);
+    }
     wake();
   },
   /**
