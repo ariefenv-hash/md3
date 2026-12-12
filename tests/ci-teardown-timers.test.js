@@ -79,12 +79,15 @@ describe('A. teardown 守卫源码锚（#232 typeof 守卫同族纪律）', () =
 
   test('lock-screen.js：10s 锁屏时钟守卫在位（v837 刷新链序不破）', () => {
     const s = src('aosp-desktop/js/lock-screen.js');
-    expect(s).toMatch(/setInterval\(\(\) => \{\s*\n\s*if \(typeof document === 'undefined'\) return;\s*\n\s*refreshClock\(\);\s*\n\s*\}, 10000\)/);
+    // 2026-12-06 重锚：teardown 守卫与 refreshClock 之间插入后台降载早退行，
+    // 刷新链序不破；显式钉住该行，不用宽松通配（防「守卫被删」漏检）。
+    expect(s).toMatch(/setInterval\(\(\) => \{\s*\n\s*if \(typeof document === 'undefined'\) return;\s*\n\s*if \(typeof document !== 'undefined' && document\.hidden\) return;[^\n]*\n\s*refreshClock\(\);\s*\n\s*\}, 10000\)/);
   });
 
   test('quick-settings.js：zen 60s 规则 tick 守卫在位', () => {
     const s = src('aosp-desktop/js/quick-settings.js');
-    expect(s).toMatch(/setInterval\(\(\) => \{\s*\n\s*if \(typeof document === 'undefined'\) return;\s*\n\s*zenEvalRulesTick\(\);\s*\n\s*\}, 60000\)/);
+    // 2026-12-06 重锚：同上，显式钉住后台降载早退行；60s 周期与 zen 调用链不变。
+    expect(s).toMatch(/setInterval\(\(\) => \{\s*\n\s*if \(typeof document === 'undefined'\) return;\s*\n\s*if \(typeof document !== 'undefined' && document\.hidden\) return;[^\n]*\n\s*zenEvalRulesTick\(\);\s*\n\s*\}, 60000\)/);
   });
 
   test('quick-settings.js：recordTimerInterval 1s 录屏计时守卫在位', () => {
