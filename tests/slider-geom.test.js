@@ -2,11 +2,11 @@
 //
 // 守护 v7.43「手柄移动时轨道两端圆角退化直至消失」修复：
 //   旧实现全宽基数 + scaleX 表达激活/未激活段，transform 横向缩放把 12px 半圆
-//   端帽压成椭圆（水平半径 = 12×scaleX），段越短越扁，行程端点处圆角完全消失。
+//   端帽压成椭圆（水平半径按 scaleX 收缩），段越短越扁，行程端点处圆角完全消失。
 //   新实现 clip-path: inset(round) 裁剪 —— 本文件锁定其几何不变量：
 //   · 可见段宽精确等于 x-gap / w-(x+gap)（间隙对称、无累积误差）
 //   · 端点退化：x=0 激活段完全隐藏、x=w 未激活段完全隐藏（inset 钳制到 w）
-//   · 圆角半径恒为 12px/6px 且与段长无关（防回归 scaleX 的核心断言）
+//   · 圆角半径 = 实验田 XS outer 8 / inner 2，与段长无关（防回归 scaleX 的核心断言）
 //   · 任意采样点无 NaN/Infinity，输出恒为合法 CSS inset(round) 形状
 
 import { describe, it, expect } from 'vitest';
@@ -16,12 +16,12 @@ const parseRightInset = (clip) => parseFloat(clip.match(/inset\(0 ([\d.]+)px 0 0
 const parseLeftInset = (clip) => parseFloat(clip.match(/inset\(0 0 0 ([\d.]+)px round/)[1]);
 
 describe('sliderClipPaths — 中段常规位置', () => {
-  it('w=600, x=300：两段裁剪边各留 10px 间隙，几何精确', () => {
+  it('w=600, x=300：两段裁剪边各留 6px 间隙（实验田 thumbTrackGapSize），几何精确', () => {
     const { fill, line } = sliderClipPaths(600, 300);
-    expect(parseRightInset(fill)).toBe(310); // 600-(300-10) → 激活段可见 [0,290]
-    expect(parseLeftInset(line)).toBe(310);  // 300+10 → 未激活段可见 [310,600]
-    expect(fill).toBe('inset(0 310.0px 0 0 round 12px 6px 6px 12px)');
-    expect(line).toBe('inset(0 0 0 310.0px round 6px 12px 12px 6px)');
+    expect(parseRightInset(fill)).toBe(306); // 600-(300-6) → 激活段可见 [0,294]
+    expect(parseLeftInset(line)).toBe(306);  // 300+6 → 未激活段可见 [306,600]
+    expect(fill).toBe('inset(0 306.0px 0 0 round 8px 2px 2px 8px)');
+    expect(line).toBe('inset(0 0 0 306.0px round 2px 8px 8px 2px)');
   });
 
   it('可见段宽 = x-gap 与 w-(x+gap)（间隙数学恒等式；渲染边容差 ≤0.1px 量化）', () => {
@@ -62,12 +62,12 @@ describe('sliderClipPaths — 行程端点退化', () => {
 });
 
 describe('sliderClipPaths — 圆角与段长无关（防 scaleX 回归核心断言）', () => {
-  it('任意位置两段都携带完整 round 12px/6px 半径（半圆端帽不随段长退化）', () => {
+  it('任意位置两段都携带完整 8px/2px 半径（半圆端帽不随段长退化）', () => {
     for (let i = 0; i <= 10; i++) {
       const x = (i / 10) * 480;
       const { fill, line } = sliderClipPaths(480, x);
-      expect(fill).toContain('round 12px 6px 6px 12px');
-      expect(line).toContain('round 6px 12px 12px 6px');
+      expect(fill).toContain('round 8px 2px 2px 8px');
+      expect(line).toContain('round 2px 8px 8px 2px');
     }
   });
 
@@ -85,9 +85,9 @@ describe('sliderClipPaths — 圆角与段长无关（防 scaleX 回归核心断
     expect(parseLeftInset(line)).toBe(320);
   });
 
-  it('半径常量与 v7.39 设计一致（外端 12px 半圆 / 近柄端 6px）', () => {
-    expect(FILL_RADII).toBe('12px 6px 6px 12px');
-    expect(LINE_RADII).toBe('6px 12px 12px 6px');
-    expect(M3_SLIDER_GAP).toBe(10);
+  it('半径常量与实验田 AOSP17 XS 一致（外端 8px 半圆 / 近柄端 2px）', () => {
+    expect(FILL_RADII).toBe('8px 2px 2px 8px');
+    expect(LINE_RADII).toBe('2px 8px 8px 2px');
+    expect(M3_SLIDER_GAP).toBe(6);
   });
 });

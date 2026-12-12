@@ -48,9 +48,11 @@ describe('v11.22 #181 typing：#179 六条准入整改', () => {
     // v11.22 #227 单源化：thumb 几何规范在 _shared/idle-slider.css，本地零伪元素
     expect(TYPING).toContain('../_shared/idle-slider.css');
     expect(TYPING).not.toMatch(/::-webkit-slider-thumb/);
-    const gsf = readFileSync(join(ROOT, 'aosp-desktop/apps/_shared/idle-slider.css'), 'utf-8'); // 组件单一真源（命名沿用本窗史实变量）
-    expect(gsf).toMatch(/width: 4px;\s*\n\s*height: 44px/);          // Handle 4×44
-    expect(gsf).toMatch(/width: 2px;\s*\n\s*border-radius: 1px/);  // Focus/Pressed 减半
+    const gsf = readFileSync(join(ROOT, 'aosp-desktop/apps/_shared/m3e-controls.css'), 'utf-8'); // 统一控件真值层（命名沿用本窗史实变量）
+    expect(gsf).toContain('--m3e-slider-handle-w: 4px');               // Handle 4×44（实验田 XS）
+    expect(gsf).toContain('--m3e-slider-handle-h: 44px');
+    expect(gsf).toContain('--m3e-slider-handle-pressed: 2px');        // Pressed 即时减半，零宽度动画
+    expect(gsf).toContain('transition: none');
     expect(TYPING).toMatch(/setProperty\('--p'/);
     expect(TYPING).toMatch(/typing\.fontsize\.v1/);
   });

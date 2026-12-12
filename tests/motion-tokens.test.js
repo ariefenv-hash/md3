@@ -14,7 +14,8 @@ import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const sharedDir = path.join(root, 'aosp-desktop', 'apps', '_shared');
 const tokens = readFileSync(path.join(sharedDir, 'md3-tokens.css'), 'utf-8');
-const slider = readFileSync(path.join(sharedDir, 'idle-slider.css'), 'utf-8');
+const slider = readFileSync(path.join(sharedDir, 'm3e-controls.css'), 'utf-8'); // 2026-12-12 全库去旧改新：统一控件真值层取代 idle-slider.css 成为 #227 单源组件
+const compat = readFileSync(path.join(sharedDir, 'idle-slider.css'), 'utf-8');
 
 describe('v239 · #239 运动语言令牌组（md3-tokens.css motion 组）', () => {
   test('A1 经典 emphasized 族曲线逐字锚（全库主流曲线用法的单一真源）', () => {
@@ -70,21 +71,22 @@ describe('v239 · #239 运动语言令牌组（md3-tokens.css motion 组）', ()
     }
   });
 
-  test('B2 共享层消费锚：idle-slider.css（#227 单源组件）曲线引用令牌且保留独立打开回退', () => {
+  test('B2 共享层消费锚：m3e-controls.css（统一真值层）曲线引用令牌且保留独立打开回退；零宽度过渡', () => {
+    expect(compat).toContain("@import url('./m3e-controls.css');"); // 兼容入口零旧几何
     expect(slider).toContain('var(--md-easing-standard, cubic-bezier(0.2, 0, 0, 1))');
-    // 两处过渡（WebKit / Firefox thumb）全部走令牌引用
-    const lines = slider.split('\n').filter((l) => l.includes('transition:') && l.includes('width'));
-    expect(lines.length).toBe(2);
-    for (const l of lines) expect(l).toContain('var(--md-easing-standard');
+    // 实验田 AospExpressiveSlider / BaseSlider.java：4→2dp 即时生效，源码无任何宽度过渡动画
+    expect(slider).toContain('transition: none');
+    const widthTransitions = slider.split('\n').filter((l) => l.includes('transition:') && l.includes('width'));
+    expect(widthTransitions).toEqual([]);
   });
 
   test('B3 负向锚：_shared/*.css 零新增裸曲线——令牌真源行之外不得再手写 cubic-bezier', () => {
     // 白名单（各有理由，删条目即漂移）：
     //   md3-tokens.css —— 令牌唯一真源，每个 cubic-bezier 必须挂在 --md-easing- 行上；
-    //   idle-slider.css —— var() 第二参回退缺省值（独立打开可用性）；
+    //   idle-slider.css / m3e-controls.css —— var() 第二参回退缺省值（独立打开可用性）；
     //   tw-utilities.css —— Tailwind v3.4.17 构建生成物（gen-tw-local.sh 产物，框架默认曲线），
     //     属上游出厂值，手改会被再生成覆盖——收敛归 #245 车道处理生成器侧。
-    const exempt = new Set(['md3-tokens.css', 'idle-slider.css', 'tw-utilities.css']);
+    const exempt = new Set(['md3-tokens.css', 'idle-slider.css', 'm3e-controls.css', 'tw-utilities.css']);
     const stray = [];
     for (const f of readdirSync(sharedDir)) {
       if (!f.endsWith('.css')) continue;
@@ -93,7 +95,9 @@ describe('v239 · #239 运动语言令牌组（md3-tokens.css motion 组）', ()
       if (!lines.length) continue;
       if (f === 'md3-tokens.css') {
         for (const l of lines) if (!l.trim().startsWith('--md-easing-')) stray.push(f + ' 真源外裸曲线');
-      } else if (f === 'idle-slider.css') {
+      } else if (f === 'idle-slider.css' || f === 'm3e-controls.css') {
+        // 统一真值层与兼容入口：cubic-bezier 只允许作 var() 第二参回退（独立打开可用性），
+        // 不得作为手写驱动曲线 —— 与 idle-slider.css 同款纪律
         for (const l of lines) if (!l.includes('var(--md-easing-standard,')) stray.push(f + ' 非令牌引用行');
       } else if (!exempt.has(f)) {
         stray.push(f + ' 裸曲线 x' + lines.length);

@@ -174,11 +174,11 @@ describe('v9.16 #165：Markdown 应用注册链与准入六条', () => {
   it('D5 准入⑤-1 带手柄滑条（v11.22 #227 单源化）：thumb 规范收编 _shared/idle-slider.css，本地零伪元素', () => {
     expect(APP_SRC).toContain('../_shared/idle-slider.css');
     expect(APP_SRC).not.toContain('mdslider::-webkit-slider-thumb');
-    const comp = readFileSync(join(ROOT, 'aosp-desktop/apps/_shared/idle-slider.css'), 'utf-8');
-    expect(comp).toContain('width: 4px;');    // HandleWidth 4dp（组件单一真源）
-    expect(comp).toContain('height: 44px;');  // HandleHeight 44dp
-    expect(comp).toContain('width: 2px;');    // Focus/PressedHandleWidth 2dp（交互减半变细）
-    expect(comp).toContain('cubic-bezier(0.2, 0, 0, 1)');
+    const comp = readFileSync(join(ROOT, 'aosp-desktop/apps/_shared/m3e-controls.css'), 'utf-8'); // 2026-12-12 统一真值层
+    expect(comp).toContain('--m3e-slider-handle-w: 4px');    // HandleWidth 4dp（实验田真值）
+    expect(comp).toContain('--m3e-slider-handle-h: 44px');  // HandleHeight 44dp
+    expect(comp).toContain('--m3e-slider-handle-pressed: 2px'); // Pressed 即时减半（BaseSlider L3460）
+    expect(comp).toContain('var(--md-easing-standard, cubic-bezier(0.2, 0, 0, 1))');
   });
 
   it('D6 准入⑤-3 工具栏整排按压联动：距离衰减 scale/圆角形变 + 让位（tile-bounce 数学同构）', () => {

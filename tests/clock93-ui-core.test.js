@@ -307,7 +307,8 @@ describe('9.3 主壳 · 规格逐字锚', () => {
     const css = read('aosp-desktop/css/md3-theme.css');
     expect(ctrl).toContain('const THUMB_REST = 24');
     expect(ctrl).toContain('const THUMB_PRESSED = 28');
-    expect(ctrl).toContain('M382,720L154,492L211,435L382,606L749,239L806,296L382,720Z');
+    expect(ctrl).toContain('m382-354 339-339'); // 实验田 Material Symbols Check 官方 pathData（2026-12-12 去旧改新）
+    expect(ctrl).toContain('M480-424 284-228');  // 官方 X pathData
     expect(css).toContain('.md3-switch input:checked + .slider .thumb');
     expect(css).toContain('.a17-thumb-icon');
   });
