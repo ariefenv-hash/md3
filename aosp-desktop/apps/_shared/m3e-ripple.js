@@ -6,7 +6,8 @@
  *
  * 忠实参数（与 aosp/expressive-ripple.js 一致，AOSP 原值）：
  *   · enter: progress 0→0.5，450ms，fast_out_slow_in(0.4,0,0.2,1)
- *   · exit : progress exitStart→1，375ms，LINEAR，delay 自按下起算（computeDelay 同式）
+ *   · exit : progress 0.5→1，375ms，LINEAR，delay 自按下起算（computeDelay 同式）；
+ *     startDelay 等待期 enter animator 继续跑满 450ms（AOSP17 RippleAnimationSession 真值）
  *   · noise : 7000ms 播完即停，MAX_NOISE_PHASE = 7000/214 ≈ 32.71
  *   · 波心迁移 center = mix(touch, origin, sat(progress×2))（触点 → 视图中心）
  *   · 主波 = 软边实心圆（softCircle blur=1.0，smoothstep 软边）
@@ -138,14 +139,12 @@
     this.noisePhase = now;
     this.exiting = false;
     this.exitRequestedAt = 0;
-    this.exitStartValue = 0;
     this.finished = false;
   }
   Session.prototype.requestExit = function (now) {
     if (!this.exiting) {
       this.exiting = true;
       this.exitRequestedAt = now;
-      this.exitStartValue = this.progress;
     }
   };
   Session.prototype.update = function (now) {
@@ -159,9 +158,16 @@
       var exitStart = this.exitRequestedAt + delay;
       var exitElapsed = now - exitStart;
       if (exitElapsed >= 0) {
+        // exitSoftware() 的 expand 固定从 0.5 起：0.5f→1f，375ms，LINEAR
         var t2 = Math.min(exitElapsed / EXIT_ANIM_DURATION, 1.0);
-        this.progress = this.exitStartValue + (1.0 - this.exitStartValue) * t2;
+        this.progress = 0.5 + 0.5 * t2;
         this.finished = exitElapsed >= EXIT_ANIM_DURATION;
+      } else {
+        // AOSP17 真值：exit() 不取消 enterSoftware() 的 expand animator。
+        // 等待 startDelay 期间 enter 继续跑满 450ms 至 0.5，与 exit 起点连续；
+        // 旧实现冻结 progress（exitStartValue 平滑接续，自创改良）造成快速点击死区。
+        var t3 = Math.min(elapsed / ENTER_ANIM_DURATION, 1.0);
+        this.progress = 0.5 * FAST_OUT_SLOW_IN(t3);
       }
     }
   };

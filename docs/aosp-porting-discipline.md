@@ -330,3 +330,41 @@ autoplay / 生命周期守卫、平板真分栏；本轮**零新增定时器、�
 `--m3e-slider-gap=6px` / `window.__idleSlider` 在位。
 > Chromium `getComputedStyle(el,'::-webkit-slider-thumb')` 返回父元素尺寸属已知限制，
 > 伪元素几何以 CSSOM 规则匹配为准，不以该 API 数字为据。
+
+### 7.7 涟漪会话时序收敛（2026-12-12 · 快速点击死区）
+
+用户实机反馈：「普通情况下点击扩散的涟漪有明显迟钝感，设置内点击后松手快接近
+1s 才由一个小点卡一下再扩散」。量化（对线上 `ea28a2c` 归档运行实测，非推测）：
+快速点击（按下 0 / 松手 50ms）下 `uProgress` 在 **50→460ms 恒 0.0164**（半径 1.6%），
+460ms 起才线性扩散，松手→完成 775ms。
+
+**根因**：`aosp/expressive-ripple.js` 的 `RippleAnimationSession.update()` 在
+`exiting && exitElapsed < 0` 分支**完全不更新 progress**，冻结在自造字段
+`exitStartValue`；`requestExit()` 注释甚至把「AOSP exitSoftware 固定从 0.5 起」
+当作待规避的缺陷。而 AOSP17 `RippleAnimationSession.java` 的 `exit()` **不取消**
+`enterSoftware()` 的 expand animator：startDelay 等待期内 enter 继续跑满 450ms
+（0→0.5，FOSI），到 `exitStart = max(450, exitAt)` 恰为 0.5，与 exit 起点连续。
+同仓 `aosp/ripple-engine.js` 的 `RippleSession`（framework 模式，开关状态层消费）
+本就是「继续 enter」的正确版 —— 两条实现线行为相反，全页点击委托用的是冻结版。
+
+**收敛（按真值，不缩短时长、不改 450/375/7000）**：
+- `RippleAnimationSession` / `Session` 退役 `exitStartValue`；
+- 等待期分支改为继续按 enter 曲线推进；exit 分支固定 `0.5 + 0.5×t`（LINEAR/375ms）；
+- `apps/_shared/m3e-ripple.js`（41/41 iframe 共享 Canvas2D 层）是同一自造改良的
+  镜像，**一并退役**，避免「只修宿主、iframe 内旧版卷土重来」；
+- `tests/ripple-session.test.js` / `tests/ripple-overlay.test.js` 中锚定
+  「平滑接续 / 不跳回 0.5」的 4 条过时断言重锚到真值（等待期单调递增、
+  t=450 恰 0.5、exit 首帧 0.50133、`exitStartValue` 应为 undefined）。
+
+修复后同条件实测：50ms→0.0164、150ms→0.2286、300ms→0.4604、450ms→0.5、
+451ms→0.50133、825ms→1；**410ms 死区消失，总时长仍 825ms**（AOSP 真值未动）。
+
+**不动清单**（按「不改良」纪律，均为真值或已登记适配）：enter 450ms FOSI /
+exit 375ms LINEAR / noise 7000ms；shader `fadeIn=subProgress(0,0.13,uProgress)`
+带来的前 100ms 低可见度；`_ensureSurface()` 惰性编译 + `_hostVisible()` 五点
+hit-test；`rippleSparkleAlphaScale` 的 1/n 超越项（已明标 Web 平台适配）；
+开关状态层的 `ripple-engine.js` 正确实现线（本就无此缺陷）。
+
+**纪律**：搬运/移植组件必须连**状态机时序**一起对真源；「避免跳变」这类观感
+改良若与真值相反，须标注为偏离并交用户裁决，不得自称源码规则。测试锚若固化了
+自造改良，改真值时必须同步重锚，否则修复会被绿灯反噬。

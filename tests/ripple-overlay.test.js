@@ -94,13 +94,18 @@ describe('v8.13 #38 多会话独立共存时序（RippleAnimationSession 行为�
     expect(b.finished).toBe(true);      // b 独立完成（1125 < 1130）
   });
 
-  it('exitStartValue 平滑接续语义（快速点击不跳 0.5）不被多会话破坏', () => {
+  it('退出等待期 enter 继续推进（AOSP17 真值），无冻结死区', () => {
     const t0 = 3000;
     const s = new RippleAnimationSession(50, 50, 50, 50, t0);
     s.update(t0 + 50);                  // enter 极早期
     const earlyProgress = s.progress;
     s.requestExit(t0 + 50);
-    expect(s.exitStartValue).toBeCloseTo(earlyProgress, 10);
+    s.update(t0 + 300);
+    expect(s.progress).toBeGreaterThan(earlyProgress);
+    s.update(t0 + 450);
+    expect(s.progress).toBeCloseTo(0.5, 5);   // enter 跑满，exit 从 0.5 连续接管
+    // 自创改良字段退役：等待期不再以 exitStartValue 冻结进度
+    expect(s.exitStartValue).toBeUndefined();
   });
 });
 

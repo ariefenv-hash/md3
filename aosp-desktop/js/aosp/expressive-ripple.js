@@ -109,10 +109,6 @@ class RippleAnimationSession {
         if (!this.exiting) {
             this.exiting = true;
             this.exitRequestedAt = now;
-            // 记录退出时的进度，exit 从该值平滑接续到 1（避免快速点击时
-            // progress 未走完 enter 就跳到 0.5 造成的视觉停顿；
-            // AOSP 的 exitSoftware 固定从 0.5 起，快速点击会先跳变到 0.5）
-            this.exitStartValue = this.progress;
         }
     }
     /** 每帧推进（对应软件路径的 ValueAnimator 更新回调） */
@@ -133,9 +129,19 @@ class RippleAnimationSession {
             const exitStart = this.exitRequestedAt + delay;   // = max(450, exitAt) 相对按下时刻
             const exitElapsed = now - exitStart;
             if (exitElapsed >= 0) {
+                // exitSoftware() 的 expand：0.5f→1f，375ms，LINEAR（固定从 0.5 起）
                 const t = Math.min(exitElapsed / EXIT_ANIM_DURATION, 1.0);
-                this.progress = this.exitStartValue + (1.0 - this.exitStartValue) * t;
+                this.progress = 0.5 + 0.5 * t;
                 this.finished = exitElapsed >= EXIT_ANIM_DURATION;
+            } else {
+                // AOSP17 真值（RippleAnimationSession.java）：exit() 不取消 enterSoftware()
+                // 的 expand animator —— exit startDelay 等待期内 enter 继续跑满 450ms
+                // （0→0.5，FOSI），到 exitStart 恰为 0.5 与 exit 起点连续，无跳变。
+                // 旧实现在此分支冻结 progress（exitStartValue 平滑接续，自创改良），
+                // 快速点击形成「小点 → 卡约 400ms → 再扩散」死区；与同仓
+                // ripple-engine.js RippleSession（framework 模式）行为相反。
+                const t = Math.min(elapsed / ENTER_ANIM_DURATION, 1.0);
+                this.progress = 0.5 * FAST_OUT_SLOW_IN.getInterpolation(t);
             }
         }
     }

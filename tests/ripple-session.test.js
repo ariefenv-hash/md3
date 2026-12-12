@@ -3,7 +3,8 @@
 // 覆盖（Issue #4 附件「M3E 点击涟漪」1:1 移植）：
 //   · enter：0→0.5（450ms，fast_out_slow_in）；225ms 恰为 0.25（对称贝塞尔中点）
 //   · exit 时序：delay 自按下时刻起算 → 提前松手 exit 在 max(450, exitAt) 准时开始
-//   · 快速点击：exit 从当前进度平滑接续（无 0→0.5 跳变停顿）
+//   · 快速点击：exit startDelay 期间 enter 继续跑满 450ms 至 0.5，exit 固定从 0.5 起
+//     （AOSP17 真值，无「小点→冻结→再扩散」死区）
 //   · finished = max(450, exitAt) + 375ms
 //   · noise：700ms 播完即停（AOSP onAnimationEnd 置 null 语义，不无限循环）
 //   · computeTurbulenceUniforms 确定性 + parseColorToVec4 各格式
@@ -64,16 +65,21 @@ describe('RippleAnimationSession 时序', () => {
     expect(s.progress).toBeCloseTo(1.0, 5);
   });
 
-  it('快速点击：exit 从当前进度平滑接续（不跳回 0.5 起点）', () => {
+  it('快速点击：exit startDelay 期间 enter 继续推进（无冻结死区，exit 从 0.5 起）', () => {
     const s = new RippleAnimationSession(100, 100, 50, 50, nowMs);
     const downAt = nowMs;
     s.update(downAt + 50);
     const atExit = s.progress;                // 远未到 0.5
     expect(atExit).toBeLessThan(0.5);
     s.requestExit(downAt + 50);
-    s.update(downAt + 451);                   // exit 起始帧
-    expect(s.progress).toBeGreaterThanOrEqual(atExit);   // 从当前值接续
-    expect(s.progress).toBeLessThan(0.5);     // 未跳变
+    s.update(downAt + 300);                   // 等待期内：enter 继续跑，不再冻结
+    expect(s.progress).toBeGreaterThan(atExit);
+    expect(s.progress).toBeLessThan(0.5);
+    s.update(downAt + 450);
+    expect(s.progress).toBeCloseTo(0.5, 5);  // enter 跑满，与 exit 起点连续（无跳变）
+    s.update(downAt + 451);                   // exit 首帧：0.5 + 0.5×1/375
+    expect(s.progress).toBeGreaterThanOrEqual(0.5);
+    expect(s.progress).toBeLessThan(0.51);
   });
 
   it('noise 700ms 播完即停（不无限循环）', () => {
