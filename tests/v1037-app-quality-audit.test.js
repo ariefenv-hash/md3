@@ -12,7 +12,7 @@
 //     任何阶段不豁免）
 //   · #228 要求⑤/#230 §三4：基线回退门禁（曾经达标项掉线 → 硬 fail，白名单门禁强度不变弱）
 //   · #230 验收用例 1-4 全覆盖（假应用 / 计数 / 空 760 媒体查询 / 双套 thumb）
-//   · #227 要求①②：_shared/idle-slider.css 组件单一真源 + 全库 15 个 range 应用接入 +
+//   · #227 要求①②：_shared/idle-slider.css 组件单一真源 + 全库 13 个 range 应用接入 +
 //     零本地滑块伪元素；#227 要求③：组件不含波形进度条（播放条归 #170 波浪形态，不混用）
 //   · 模板双件达标（#228 要求③）：app-template-multi app.mjs 真实 --md-* 引用 +
 //     app-template.html 补 760px 真分栏
@@ -185,8 +185,8 @@ describe('#227 滑块单源化 · 组件真源与全库接入', () => {
     expect(COMPONENT_JS).toContain('window.__idleSlider');
     expect(COMPONENT_JS).not.toMatch(/\bimport\b|\bexport\b/);
   });
-  it('全库 15 个 range 应用全部接入组件且零本地滑块伪元素（#227 要求②：六套异形清零）', () => {
-    const APPS = ['bytebeat', 'calculator', 'contacts', 'dice', 'flow11', 'gravity', 'markdown',
+  it('全库 13 个 range 应用全部接入组件且零本地滑块伪元素（#227 要求②：六套异形清零）', () => {
+    const APPS = ['calculator', 'contacts', 'dice', 'flow11', 'markdown',
       'music', 'ocr', 'pdf', 'photos', 'radio', 'threes', 'typing', 'weather'];
     for (const app of APPS) {
       const src = readFileSync(join(ROOT, `aosp-desktop/apps/${app}/index.html`), 'utf-8');
@@ -256,7 +256,7 @@ describe('#230 §四 分期 + 基线回退门禁（runQualityAudit 行为）', (
     const { runQualityAudit } = await import('../scripts/audit-app-quality.mjs');
     const log = () => {};
     const p1 = await runQualityAudit(ROOT, { phase: 1, log });
-    expect(p1.checked).toBe(41);
+    expect(p1.checked).toBe(36);
     expect(p1.hardFailures.length).toBe(0); // 本批单源化完成后阶段 1 零硬失败
     const p3 = await runQualityAudit(ROOT, { phase: 3, log });
     expect(p3.hardFailures.length).toBeGreaterThan(0); // 偏薄存量在阶段 3 会 fail（分期推进中）

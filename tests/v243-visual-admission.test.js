@@ -105,21 +105,21 @@ describe('#243 建议③ 新建即达标（脚手架联动结构 + 模板同审�
   });
 });
 
-describe('机器可读快照（40 应用逐项分档 + 分组横切，可公示数值）', () => {
-  it('D1 快照结构完整：40 应用 + 分组 20/20 + tally 自洽 + 里程碑字段', () => {
+describe('机器可读快照（35 应用逐项分档 + 分组横切，可公示数值）', () => {
+  it('D1 快照结构完整：35 应用 + 分组 20/20 + tally 自洽 + 里程碑字段', () => {
     const snap = SNAP();
-    expect(snap.apps).toHaveLength(40);
-    expect(snap.checked).toBe(40);
+    expect(snap.apps).toHaveLength(35);
+    expect(snap.checked).toBe(35);
     const g = snap.groups;
     expect(g.legacy_bulk_21.ids).toHaveLength(20);
-    expect(g.new_incremental_20.ids).toHaveLength(20);
+    expect(g.new_incremental_20.ids).toHaveLength(15);
     const t = snap.tally;
-    expect(t['达标'] + t['偏薄'] + t['严重']).toBe(40);
+    expect(t['达标'] + t['偏薄'] + t['严重']).toBe(35);
     expect(snap.headline.new_group_pass_rate_milestone).toContain('10%');
     expect(snap.headline.new_group_pass_rate_milestone).toContain('75%');
     // 分组内计数与 ids 长度自洽
     expect(g.legacy_bulk_21.standard + g.legacy_bulk_21.thin + g.legacy_bulk_21.severe).toBe(20);
-    expect(g.new_incremental_20.standard + g.new_incremental_20.thin + g.new_incremental_20.severe).toBe(20);
+    expect(g.new_incremental_20.standard + g.new_incremental_20.thin + g.new_incremental_20.severe).toBe(15);
   });
 
   it('D2 快照应用集与 audit 实跑对齐（ID 对齐；不锁死 tier 值——回退防护归 quality-baseline 门）', async () => {
@@ -141,7 +141,7 @@ describe('机器可读快照（40 应用逐项分档 + 分组横切，可公示�
     const newIds = new Set(snap.groups.new_incremental_20.ids);
     const std = snap.apps.filter((a) => newIds.has(a.id) && a.tier === '达标').length;
     expect(snap.groups.new_incremental_20.standard).toBe(std);
-    expect(snap.groups.new_incremental_20.pass_rate).toBeCloseTo(std / 20, 4);
+    expect(snap.groups.new_incremental_20.pass_rate).toBeCloseTo(std / snap.groups.new_incremental_20.ids.length, 4);
   });
 
   it('D4 负向锚：快照仅公示不设第二把分档硬门禁（回退门唯一真源 = scripts/quality-baseline.json）', () => {

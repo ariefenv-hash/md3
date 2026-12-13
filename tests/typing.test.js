@@ -7,7 +7,7 @@
 //   · 词采样确定性（零随机 stride）+ 英文句子题源 + 兜底词库
 //   · 二期（v9.07）：code-point 安全比对（astral 代理对不劈裂）
 //     + 中文短句/文章段落/符号混打/生僻字题源 + IME 组词保护接线
-//   · 注册链：apps-data 聚合 48 项 / 包装器 / 终端映射 / 图标在册 / 版本真源
+//   · 注册链：apps-data 聚合 44 项 / 包装器 / 终端映射 / 图标在册 / 版本真源
 
 import { describe, it, expect } from 'vitest';
 import { readFileSync, existsSync } from 'node:fs';
@@ -184,14 +184,14 @@ describe('v9.06 #122 UI 与注册链', () => {
     expect(UI_SRC).toContain('__wordCore');
     expect(UI_SRC).toContain('FALLBACK_WORDS');
   });
-  it('注册链：apps-data 聚合 48 项 + 包装器 + 终端映射 + 图标在册', () => {
+  it('注册链：apps-data 聚合 44 项 + 包装器 + 终端映射 + 图标在册', () => {
     // v123 同范式：apps-data 聚合断言走源码读取（裸动态 import 会踩
     // state.js↔apps-data.js 初始化环，见 v861「boot 先于模块 import」教训）
     const appsDataSrc = readFileSync(join(ROOT, 'aosp-desktop/js/apps-data.js'), 'utf-8');
     const importCount = (appsDataSrc.match(/from '\.\/apps\/[\w-]+\.js'/g) || []).length;
-    expect(importCount).toBe(52); // v11.50 #132：51 → 52（chess 上户）
+    expect(importCount).toBe(44); // v11.50 #132：51 → 52（chess 上户）
     expect(appsDataSrc).toContain("import typing from './apps/typing.js'");
-    expect(appsDataSrc).toContain('gravity, drawcircle, typing,');
+    expect(appsDataSrc).toContain('driving, typing, markdown, chess,');
 
     expect(existsSync(join(ROOT, 'aosp-desktop/apps/typing/index.html'))).toBe(true);
     expect(existsSync(join(ROOT, 'aosp-desktop/apps/typing/core.js'))).toBe(true);
