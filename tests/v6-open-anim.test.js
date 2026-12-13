@@ -67,7 +67,12 @@ describe('v270 · #308 V6 开屏动效 7 家（批 4）', () => {
     }
     const stocks = readApp('stocks');
     expect(stocks.indexOf('/* 开屏入场动效（#308 批 4')).toBeGreaterThan(0);
-    expect(stocks.match(/<\/style>/g).length, 'stocks </style> 唯一完整').toBe(1);
+    // 原意「原生 style 块唯一且完整闭合」；P2 内容层与 P4 适配层各自新增带 data 标记的
+    // 独立 style 块，不并入原块，故按标记区分后仍严格守恒（不按计数硬编码降级）。
+    const opens = stocks.match(/<style\b[^>]*>/g) || [];
+    const closes = stocks.match(/<\/style>/g) || [];
+    expect(closes.length, 'stocks 所有 style 块完整闭合').toBe(opens.length);
+    expect(opens.filter((t) => !/data-(cd|bridge)/.test(t)).length, 'stocks 原生 style 块唯一').toBe(1);
   });
 
   it('B2 · 零覆盖零触碰：施工面之外代表行原文不动（5 家代表行抽证）', () => {
