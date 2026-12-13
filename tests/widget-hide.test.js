@@ -9,7 +9,7 @@
 //   · 卡片长按菜单：隐藏/移除双通道并列 + Esc 收起
 //   · 接线锚点：__widgetBoard 钩子扩展 / CSS 类在册（--md-* 令牌）/ 超越项归属注记在源
 //
-// 布局注记（v11.50 实测三页 4×6）：页0/页1 各 24 图标全满，页2 仅 4 图标——
+// 布局注记（应用精简后两页 4×6）：页0/页1 各 24 图标全满（页1 末 4 格由造数补齐）——
 // 「全板无空位」用例须以合成图标填满全部页空槽（fillBoard 助手），不依赖布局假设。
 
 import { describe, test, expect, beforeAll } from 'vitest';
@@ -31,6 +31,10 @@ beforeAll(async () => {
   // boot 先于模块 import（state.js←main.js 启动链依赖完整引导序，v858 同纪律）
   W = await bootDesktop();
   W.__lockTest.instantUnlock();
+  // 应用精简后默认桌面为 24+20 两页，本卷场景造数前提是「页0/页1 各 24 图标全满」；
+  // 补齐页1 4 个占位图标恢复前提（fillBoard / 逐格 slot 断言零改写，语义零漂移）。
+  const pg = W.__state.pagesApps[1];
+  while (pg.length < 24) pg.push({ id: `wh-fixture-${pg.length}`, slot: pg.length });
   core = await import('../aosp-desktop/js/widget-core.js');
 });
 
