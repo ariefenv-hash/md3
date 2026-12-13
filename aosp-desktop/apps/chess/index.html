@@ -131,6 +131,27 @@
     .ch-promo-btn:hover { background: color-mix(in srgb, var(--md-state-hover) 100%, var(--md-surface-container)); }
     .ch-btn:active, .ch-promo-btn:active { background: color-mix(in srgb, var(--md-state-pressed) 100%, var(--md-surface-container)); }
   </style>
+
+<style data-cd="1">
+/* P1 内容资料层：同页次级内容面，扁平态 surface-container 分层，零渐变零阴影。
+   顶部为紧凑文字分段条，无大图标无大标题；应用打开即主内容，资料层按需展开。 */
+.cd-entry{position:fixed;right:14px;bottom:14px;z-index:60;min-height:44px;padding:0 18px;border:1px solid var(--md-outline-variant);border-radius:var(--md-r-full,999px);background:var(--md-secondary-container);color:var(--md-on-secondary-container);font:inherit;font-size:12px;cursor:pointer}
+.cd-layer{position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;gap:8px;padding:10px 12px 12px;overflow:auto;background:var(--md-surface-container-low);color:var(--md-on-surface);font-family:var(--md-font,var(--md-text-font,system-ui,sans-serif))}
+.cd-hide{display:none!important}
+.cd-nav{display:flex;gap:6px;flex:0 0 auto}
+.cd-tab{flex:1;min-height:44px;padding:0 10px;border:1px solid var(--md-outline-variant);border-radius:var(--md-r-full,999px);background:transparent;color:var(--md-on-surface-variant);font:inherit;font-size:12px;cursor:pointer}
+.cd-tab.on{background:var(--md-primary);color:var(--md-on-primary);border-color:transparent;font-weight:600}
+.cd-pane{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:8px}
+.cd-stat{flex:0 0 auto;padding:2px 2px 8px;border-bottom:1px solid var(--md-outline-variant);font-size:11px;color:var(--md-on-surface-variant);font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.cd-list{display:flex;flex-direction:column;gap:6px}
+.cd-item{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:var(--md-r-lg,14px);background:var(--md-surface-container);color:var(--md-on-surface);font-size:12px}
+.cd-item b{flex:0 0 auto;color:var(--md-primary);font-weight:600;font-family:var(--md-font-num,ui-monospace,monospace)}
+.cd-item span{color:var(--md-on-surface-variant);text-align:right}
+.cd-em{color:var(--md-on-surface);font-weight:500}
+.cd-detail{flex:0 0 auto;padding:8px 10px;border-radius:var(--md-r-md,12px);background:var(--md-surface-container-high);font-size:11px;color:var(--md-on-surface-variant);line-height:1.6}
+.cd-empty{padding:18px;text-align:center;font-size:12px;color:var(--md-on-surface-variant)}
+@media (min-width:760px){.cd-list{display:grid;grid-template-columns:1fr 1fr}}
+</style>
 </head>
 <body>
   <div class="ch-toolbar" id="chToolbar">
@@ -542,5 +563,68 @@
       render();
     })();
   </script>
+<button class="cd-entry" type="button" data-cd-open aria-label="展开内容资料">内容</button>
+<section class="cd-layer cd-hide" data-cd-layer aria-label="内容资料">
+<div class="cd-nav" data-cd-nav role="tablist">
+<button class="cd-tab on" type="button" data-cd-tab="A" role="tab">规则速查</button>
+<button class="cd-tab" type="button" data-cd-tab="B" role="tab">棋谱与 AI</button>
+<button class="cd-tab" type="button" data-cd-close aria-label="收起内容资料">收起</button>
+</div>
+<div class="cd-pane" data-cd-pane="A" role="tabpanel">
+<div class="cd-stat" data-cd-stat>完整规则 · SAN 棋谱 · MINIMAX α-β</div>
+<div class="cd-list" data-cd-list>
+<div class="cd-item" data-cd-entry><b>易位</b><span><span class="cd-em">王车易位</span> · 含路径与将格检查</span></div>
+<div class="cd-item" data-cd-entry><b>过路兵</b><span><span class="cd-em">en passant</span> · 紧接一步内可吃</span></div>
+<div class="cd-item" data-cd-entry><b>升变</b><span><span class="cd-em">兵到底线</span> · 四选一</span></div>
+<div class="cd-item" data-cd-entry><b>将死</b><span><span class="cd-em">终局</span> · 无合法解将</span></div>
+<div class="cd-item" data-cd-entry><b>逼和</b><span><span class="cd-em">和棋</span> · 无合法着但不被将</span></div>
+<div class="cd-item" data-cd-entry><b>三次重复</b><span><span class="cd-em">和棋</span> · 局面重复判定</span></div>
+<div class="cd-item" data-cd-entry><b>五十步</b><span><span class="cd-em">和棋</span> · 无吃子无兵进</span></div>
+<div class="cd-item" data-cd-entry><b>合法着</b><span><span class="cd-em">高亮</span> · 选中后显示可落点</span></div>
+</div>
+<div class="cd-empty empty-state cd-hide">暂无内容</div>
+<div class="cd-detail" data-cd-detail>规则与 AI 位于 chess-core 纯逻辑核，页面只做接线；SAN 记法与三次重复判定同核内实现。</div>
+</div>
+<div class="cd-pane cd-hide" data-cd-pane="B" role="tabpanel">
+<div class="cd-stat" data-cd-stat>完整规则 · SAN 棋谱 · MINIMAX α-β</div>
+<div class="cd-list" data-cd-list>
+<div class="cd-item" data-cd-entry><b>SAN</b><span><span class="cd-em">标准棋谱</span> · 每步生成代数记法</span></div>
+<div class="cd-item" data-cd-entry><b>棋谱列表</b><span><span class="cd-em">历史</span> · 可回看整局</span></div>
+<div class="cd-item" data-cd-entry><b>AI 档</b><span><span class="cd-em">三档</span> · 搜索深度分级</span></div>
+<div class="cd-item" data-cd-entry><b>minimax</b><span><span class="cd-em">搜索引擎</span> · α-β 剪枝</span></div>
+<div class="cd-item" data-cd-entry><b>评估</b><span><span class="cd-em">子力与位置</span> · 纯逻辑核</span></div>
+<div class="cd-item" data-cd-entry><b>悔棋</b><span><span class="cd-em">回退一步</span> · 棋谱同步裁剪</span></div>
+<div class="cd-item" data-cd-entry><b>空状态</b><span><span class="cd-em">暂无对局</span> · 新局即开局</span></div>
+<div class="cd-item" data-cd-entry><b>离线</b><span><span class="cd-em">零依赖</span> · 棋盘自绘</span></div>
+</div>
+<div class="cd-empty empty-state cd-hide">暂无内容</div>
+<div class="cd-detail" data-cd-detail>规则与 AI 位于 chess-core 纯逻辑核，页面只做接线；SAN 记法与三次重复判定同核内实现。</div>
+</div>
+</section>
+
+<script data-cd="1">
+(function () {
+  'use strict';
+  var layer = document.querySelector('[data-cd-layer]');
+  var open = document.querySelector('[data-cd-open]');
+  if (!layer || !open) return;
+  var tabs = [].slice.call(layer.querySelectorAll('[data-cd-tab]'));
+  var panes = [].slice.call(layer.querySelectorAll('[data-cd-pane]'));
+  function show(key) {
+    panes.forEach(function (p) { p.classList.toggle('cd-hide', p.getAttribute('data-cd-pane') !== key); });
+    tabs.forEach(function (t) { t.classList.toggle('on', t.getAttribute('data-cd-tab') === key); });
+  }
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () { show(t.getAttribute('data-cd-tab')); });
+  });
+  open.addEventListener('click', function () {
+    layer.classList.remove('cd-hide');
+    if (tabs.length) show(tabs[0].getAttribute('data-cd-tab'));
+  });
+  [].slice.call(layer.querySelectorAll('[data-cd-close]')).forEach(function (b) {
+    b.addEventListener('click', function () { layer.classList.add('cd-hide'); });
+  });
+})();
+</script>
 </body>
 </html>

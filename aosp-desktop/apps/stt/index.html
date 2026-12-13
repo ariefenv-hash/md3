@@ -142,6 +142,27 @@
                     max-width: 82%; text-align: center; }
         .st-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
     </style>
+
+<style data-cd="1">
+/* P1 内容资料层：同页次级内容面，扁平态 surface-container 分层，零渐变零阴影。
+   顶部为紧凑文字分段条，无大图标无大标题；应用打开即主内容，资料层按需展开。 */
+.cd-entry{position:fixed;right:14px;bottom:14px;z-index:60;min-height:44px;padding:0 18px;border:1px solid var(--md-outline-variant);border-radius:var(--md-r-full,999px);background:var(--md-secondary-container);color:var(--md-on-secondary-container);font:inherit;font-size:12px;cursor:pointer}
+.cd-layer{position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;gap:8px;padding:10px 12px 12px;overflow:auto;background:var(--md-surface-container-low);color:var(--md-on-surface);font-family:var(--md-font,var(--md-text-font,system-ui,sans-serif))}
+.cd-hide{display:none!important}
+.cd-nav{display:flex;gap:6px;flex:0 0 auto}
+.cd-tab{flex:1;min-height:44px;padding:0 10px;border:1px solid var(--md-outline-variant);border-radius:var(--md-r-full,999px);background:transparent;color:var(--md-on-surface-variant);font:inherit;font-size:12px;cursor:pointer}
+.cd-tab.on{background:var(--md-primary);color:var(--md-on-primary);border-color:transparent;font-weight:600}
+.cd-pane{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:8px}
+.cd-stat{flex:0 0 auto;padding:2px 2px 8px;border-bottom:1px solid var(--md-outline-variant);font-size:11px;color:var(--md-on-surface-variant);font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.cd-list{display:flex;flex-direction:column;gap:6px}
+.cd-item{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:var(--md-r-lg,14px);background:var(--md-surface-container);color:var(--md-on-surface);font-size:12px}
+.cd-item b{flex:0 0 auto;color:var(--md-primary);font-weight:600;font-family:var(--md-font-num,ui-monospace,monospace)}
+.cd-item span{color:var(--md-on-surface-variant);text-align:right}
+.cd-em{color:var(--md-on-surface);font-weight:500}
+.cd-detail{flex:0 0 auto;padding:8px 10px;border-radius:var(--md-r-md,12px);background:var(--md-surface-container-high);font-size:11px;color:var(--md-on-surface-variant);line-height:1.6}
+.cd-empty{padding:18px;text-align:center;font-size:12px;color:var(--md-on-surface-variant)}
+@media (min-width:760px){.cd-list{display:grid;grid-template-columns:1fr 1fr}}
+</style>
 </head>
 <body>
 <div class="st-app">
@@ -699,6 +720,69 @@ window.addEventListener('message', function (e) {
     });
 
     init();
+})();
+</script>
+<button class="cd-entry" type="button" data-cd-open aria-label="展开内容资料">内容</button>
+<section class="cd-layer cd-hide" data-cd-layer aria-label="内容资料">
+<div class="cd-nav" data-cd-nav role="tablist">
+<button class="cd-tab on" type="button" data-cd-tab="A" role="tab">听写设置</button>
+<button class="cd-tab" type="button" data-cd-tab="B" role="tab">分段与历史</button>
+<button class="cd-tab" type="button" data-cd-close aria-label="收起内容资料">收起</button>
+</div>
+<div class="cd-pane" data-cd-pane="A" role="tabpanel">
+<div class="cd-stat" data-cd-stat>WEB SPEECH · 本地标点 · 零外发</div>
+<div class="cd-list" data-cd-list>
+<div class="cd-item" data-cd-entry><b>语言</b><span><span class="cd-em">可切换</span> · 语言 chips 单选</span></div>
+<div class="cd-item" data-cd-entry><b>中间结果</b><span><span class="cd-em">即时上屏</span> · 不做节流压制</span></div>
+<div class="cd-item" data-cd-entry><b>本地标点</b><span><span class="cd-em">停顿时长</span> · 按停顿推断标点</span></div>
+<div class="cd-item" data-cd-entry><b>权限</b><span><span class="cd-em">前置申请</span> · 统一对话框体系</span></div>
+<div class="cd-item" data-cd-entry><b>断流</b><span><span class="cd-em">自动重启</span> · 识别意外中断后续接</span></div>
+<div class="cd-item" data-cd-entry><b>状态</b><span><span class="cd-em">徽标</span> · 待开始/听写中/错误</span></div>
+<div class="cd-item" data-cd-entry><b>时长</b><span><span class="cd-em">计时显示</span> · 本次会话累计</span></div>
+<div class="cd-item" data-cd-entry><b>零外发</b><span><span class="cd-em">不接第三方</span> · 无云端 AI 修正</span></div>
+</div>
+<div class="cd-empty empty-state cd-hide">暂无内容</div>
+<div class="cd-detail" data-cd-detail>所有动态输出走 textContent；历史记录最近若干条镜像到 VFS /documents/，用于跨设备找回。</div>
+</div>
+<div class="cd-pane cd-hide" data-cd-pane="B" role="tabpanel">
+<div class="cd-stat" data-cd-stat>WEB SPEECH · 本地标点 · 零外发</div>
+<div class="cd-list" data-cd-list>
+<div class="cd-item" data-cd-entry><b>分段卡</b><span><span class="cd-em">逐段上屏</span> · 每段可单独复制</span></div>
+<div class="cd-item" data-cd-entry><b>一键复制</b><span><span class="cd-em">复制全部</span> · 汇总所有分段</span></div>
+<div class="cd-item" data-cd-entry><b>清空</b><span><span class="cd-em">重置会话</span> · 不影响历史镜像</span></div>
+<div class="cd-item" data-cd-entry><b>字数</b><span><span class="cd-em">实时统计</span> · 底部计数</span></div>
+<div class="cd-item" data-cd-entry><b>历史</b><span><span class="cd-em">最近记录</span> · localStorage 与 VFS 双落盘</span></div>
+<div class="cd-item" data-cd-entry><b>回填</b><span><span class="cd-em">点击历史</span> · 写回结果区</span></div>
+<div class="cd-item" data-cd-entry><b>空状态</b><span><span class="cd-em">尚无内容</span> · 点按麦克风开始</span></div>
+<div class="cd-item" data-cd-entry><b>深链</b><span><span class="cd-em">stt 缓冲</span> · HTML 解析期先暂存</span></div>
+</div>
+<div class="cd-empty empty-state cd-hide">暂无内容</div>
+<div class="cd-detail" data-cd-detail>所有动态输出走 textContent；历史记录最近若干条镜像到 VFS /documents/，用于跨设备找回。</div>
+</div>
+</section>
+
+<script data-cd="1">
+(function () {
+  'use strict';
+  var layer = document.querySelector('[data-cd-layer]');
+  var open = document.querySelector('[data-cd-open]');
+  if (!layer || !open) return;
+  var tabs = [].slice.call(layer.querySelectorAll('[data-cd-tab]'));
+  var panes = [].slice.call(layer.querySelectorAll('[data-cd-pane]'));
+  function show(key) {
+    panes.forEach(function (p) { p.classList.toggle('cd-hide', p.getAttribute('data-cd-pane') !== key); });
+    tabs.forEach(function (t) { t.classList.toggle('on', t.getAttribute('data-cd-tab') === key); });
+  }
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () { show(t.getAttribute('data-cd-tab')); });
+  });
+  open.addEventListener('click', function () {
+    layer.classList.remove('cd-hide');
+    if (tabs.length) show(tabs[0].getAttribute('data-cd-tab'));
+  });
+  [].slice.call(layer.querySelectorAll('[data-cd-close]')).forEach(function (b) {
+    b.addEventListener('click', function () { layer.classList.add('cd-hide'); });
+  });
 })();
 </script>
 </body>

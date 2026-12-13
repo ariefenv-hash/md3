@@ -177,7 +177,7 @@
     },
     {
       "file": "aosp-desktop/apps/code-editor/index.html",
-      "line": 183,
+      "line": 204,
       "cls": "data-whitelist",
       "originCheck": false,
       "dataCheck": true,
@@ -186,7 +186,7 @@
     },
     {
       "file": "aosp-desktop/apps/driving/index.html",
-      "line": 857,
+      "line": 878,
       "cls": "data-whitelist",
       "originCheck": false,
       "dataCheck": true,
@@ -195,7 +195,7 @@
     },
     {
       "file": "aosp-desktop/apps/driving/index.html",
-      "line": 885,
+      "line": 906,
       "cls": "data-whitelist",
       "originCheck": false,
       "dataCheck": true,
@@ -303,7 +303,7 @@
     },
     {
       "file": "aosp-desktop/apps/midi-player/index.html",
-      "line": 198,
+      "line": 219,
       "cls": "data-whitelist",
       "originCheck": false,
       "dataCheck": true,
@@ -366,7 +366,7 @@
     },
     {
       "file": "aosp-desktop/apps/ocr/index.html",
-      "line": 255,
+      "line": 276,
       "cls": "data-whitelist",
       "originCheck": false,
       "dataCheck": true,
@@ -402,7 +402,7 @@
     },
     {
       "file": "aosp-desktop/apps/radio/index.html",
-      "line": 341,
+      "line": 362,
       "cls": "data-whitelist",
       "originCheck": false,
       "dataCheck": true,
@@ -411,7 +411,7 @@
     },
     {
       "file": "aosp-desktop/apps/radio/index.html",
-      "line": 712,
+      "line": 733,
       "cls": "data-whitelist",
       "originCheck": false,
       "dataCheck": true,
@@ -420,7 +420,7 @@
     },
     {
       "file": "aosp-desktop/apps/radio/index.html",
-      "line": 740,
+      "line": 761,
       "cls": "data-whitelist",
       "originCheck": false,
       "dataCheck": true,
@@ -474,7 +474,7 @@
     },
     {
       "file": "aosp-desktop/apps/stt/index.html",
-      "line": 205,
+      "line": 226,
       "cls": "data-whitelist",
       "originCheck": false,
       "dataCheck": true,
@@ -483,7 +483,7 @@
     },
     {
       "file": "aosp-desktop/apps/stt/index.html",
-      "line": 541,
+      "line": 562,
       "cls": "data-whitelist",
       "originCheck": false,
       "dataCheck": true,
@@ -492,7 +492,7 @@
     },
     {
       "file": "aosp-desktop/apps/stt/index.html",
-      "line": 567,
+      "line": 588,
       "cls": "data-whitelist",
       "originCheck": false,
       "dataCheck": true,
@@ -501,7 +501,7 @@
     },
     {
       "file": "aosp-desktop/apps/stt/index.html",
-      "line": 663,
+      "line": 684,
       "cls": "data-whitelist",
       "originCheck": false,
       "dataCheck": true,
@@ -510,7 +510,7 @@
     },
     {
       "file": "aosp-desktop/apps/terminal/index.html",
-      "line": 151,
+      "line": 172,
       "cls": "data-whitelist",
       "originCheck": false,
       "dataCheck": true,

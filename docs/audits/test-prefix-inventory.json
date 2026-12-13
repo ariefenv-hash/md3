@@ -8,8 +8,8 @@
     "retirable-candidate": "退役候选：仅由 review 复核产生（人工确认），机器永不全自动判退役"
   },
   "counts": {
-    "total": 332,
-    "evergreen": 306,
+    "total": 333,
+    "evergreen": 307,
     "snapshot": 26,
     "review": 0,
     "retirable-candidate": 0,
@@ -20,6 +20,7 @@
     "v1": 1,
     "v1037": 1,
     "v1153": 1,
+    "v1162": 1,
     "v150": 1,
     "v219": 1,
     "v223": 1,
@@ -5139,6 +5140,28 @@
         "missing": []
       },
       "note": "内容实引现存资产（aosp-desktop/js/aosp/ripple-engine.js 等14）→ 行为锚"
+    },
+    {
+      "file": "v1162-content-density.test.js",
+      "version": "v1162",
+      "stem": "content-density",
+      "tier": "evergreen",
+      "confidence": "high",
+      "evidence": {
+        "living_assets": [
+          "scripts/gen-content-density.mjs",
+          "docs/audits/content-density.json",
+          "docs/audits/content-density.md",
+          "scripts/content-density-baseline.json",
+          "docs/audits/content-density.json",
+          "scripts/content-density-baseline.json"
+        ],
+        "cores": [],
+        "missing": [
+          "docs/audits/content-density.json/.md"
+        ]
+      },
+      "note": "内容实引现存资产（scripts/gen-content-density.mjs 等7）→ 行为锚"
     },
     {
       "file": "v150-readme-version.test.js",

@@ -1,14 +1,14 @@
 {
   "schema": 1,
-  "generated": "2026-12-13T02:34:16.375Z",
+  "generated": "2026-12-13T03:21:36.759Z",
   "method": "三态分诊（#316·#291 余量批）：抽取逻辑镜像 gen-test-prefix-inventory.mjs v2 三族正则；五态=断言位/守卫位/评论位（主轴）+输入位/伪影位（如实登记扩展）；跨候选优先级 artifact>guard>assertion>input>comment；处置全量 keep（守锚/守卫/数据面/伪影/历史实证）——评论位规范化仅限文档卫生头注不改账面。",
   "stats": {
-    "files": 29,
-    "refs": 40,
+    "files": 30,
+    "refs": 41,
     "assertion": 24,
     "guard": 4,
     "input": 9,
-    "comment": 1,
+    "comment": 2,
     "artifact": 2
   },
   "perFile": [
@@ -115,6 +115,10 @@
     {
       "file": "two-pane-back-stack.test.js",
       "refs": 3
+    },
+    {
+      "file": "v1162-content-density.test.js",
+      "refs": 1
     },
     {
       "file": "v286-test-coverage-matrix.test.js",
@@ -751,6 +755,19 @@
           "lineNo": 269,
           "line": "    const aw = src('aosp-desktop/js/app-window.js');",
           "state": "input"
+        }
+      ]
+    },
+    {
+      "file": "v1162-content-density.test.js",
+      "ref": "docs/audits/content-density.json/.md",
+      "state": "comment",
+      "disposition": "keep（历史实证注释·规范化仅限文档卫生头注不改账面）",
+      "evidence": [
+        {
+          "lineNo": 5,
+          "line": "//   B 生成件对账：docs/audits/content-density.json/.md 存在且 --check 逐字节可重现",
+          "state": "comment"
         }
       ]
     },

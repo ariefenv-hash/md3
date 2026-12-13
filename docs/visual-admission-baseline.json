@@ -212,7 +212,7 @@
         "pass": true,
         "small": 0,
         "na": 4,
-        "total": 4
+        "total": 8
       }
     },
     {
@@ -227,7 +227,7 @@
         "pass": true,
         "small": 0,
         "na": 10,
-        "total": 10
+        "total": 14
       }
     },
     {
@@ -269,7 +269,7 @@
         "pass": true,
         "small": 0,
         "na": 13,
-        "total": 13
+        "total": 17
       }
     },
     {
@@ -312,7 +312,7 @@
         "pass": true,
         "small": 0,
         "na": 10,
-        "total": 25
+        "total": 29
       }
     },
     {
@@ -341,7 +341,7 @@
         "pass": true,
         "small": 0,
         "na": 5,
-        "total": 5
+        "total": 9
       }
     },
     {
@@ -384,7 +384,7 @@
         "pass": true,
         "small": 0,
         "na": 9,
-        "total": 10
+        "total": 14
       }
     },
     {
@@ -452,7 +452,7 @@
         "pass": true,
         "small": 0,
         "na": 5,
-        "total": 6
+        "total": 10
       }
     },
     {
@@ -464,7 +464,7 @@
         "pass": true,
         "small": 0,
         "na": 2,
-        "total": 2
+        "total": 6
       }
     },
     {
@@ -542,7 +542,7 @@
         "pass": true,
         "small": 0,
         "na": 2,
-        "total": 3
+        "total": 7
       }
     },
     {
@@ -556,7 +556,7 @@
         "pass": true,
         "small": 0,
         "na": 1,
-        "total": 1
+        "total": 5
       }
     },
     {
@@ -600,7 +600,7 @@
         "pass": true,
         "small": 0,
         "na": 15,
-        "total": 15
+        "total": 19
       }
     },
     {
@@ -627,7 +627,7 @@
         "pass": true,
         "small": 0,
         "na": 6,
-        "total": 10
+        "total": 14
       }
     }
   ],

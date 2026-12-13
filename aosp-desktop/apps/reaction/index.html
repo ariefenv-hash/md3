@@ -109,6 +109,27 @@
             .rx-cards, .rx-history { max-width: none; }
         }
 </style>
+
+<style data-cd="1">
+/* P1 内容资料层：同页次级内容面，扁平态 surface-container 分层，零渐变零阴影。
+   顶部为紧凑文字分段条，无大图标无大标题；应用打开即主内容，资料层按需展开。 */
+.cd-entry{position:fixed;right:14px;bottom:14px;z-index:60;min-height:44px;padding:0 18px;border:1px solid var(--md-outline-variant);border-radius:var(--md-r-full,999px);background:var(--md-secondary-container);color:var(--md-on-secondary-container);font:inherit;font-size:12px;cursor:pointer}
+.cd-layer{position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;gap:8px;padding:10px 12px 12px;overflow:auto;background:var(--md-surface-container-low);color:var(--md-on-surface);font-family:var(--md-font,var(--md-text-font,system-ui,sans-serif))}
+.cd-hide{display:none!important}
+.cd-nav{display:flex;gap:6px;flex:0 0 auto}
+.cd-tab{flex:1;min-height:44px;padding:0 10px;border:1px solid var(--md-outline-variant);border-radius:var(--md-r-full,999px);background:transparent;color:var(--md-on-surface-variant);font:inherit;font-size:12px;cursor:pointer}
+.cd-tab.on{background:var(--md-primary);color:var(--md-on-primary);border-color:transparent;font-weight:600}
+.cd-pane{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:8px}
+.cd-stat{flex:0 0 auto;padding:2px 2px 8px;border-bottom:1px solid var(--md-outline-variant);font-size:11px;color:var(--md-on-surface-variant);font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.cd-list{display:flex;flex-direction:column;gap:6px}
+.cd-item{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:var(--md-r-lg,14px);background:var(--md-surface-container);color:var(--md-on-surface);font-size:12px}
+.cd-item b{flex:0 0 auto;color:var(--md-primary);font-weight:600;font-family:var(--md-font-num,ui-monospace,monospace)}
+.cd-item span{color:var(--md-on-surface-variant);text-align:right}
+.cd-em{color:var(--md-on-surface);font-weight:500}
+.cd-detail{flex:0 0 auto;padding:8px 10px;border-radius:var(--md-r-md,12px);background:var(--md-surface-container-high);font-size:11px;color:var(--md-on-surface-variant);line-height:1.6}
+.cd-empty{padding:18px;text-align:center;font-size:12px;color:var(--md-on-surface-variant)}
+@media (min-width:760px){.cd-list{display:grid;grid-template-columns:1fr 1fr}}
+</style>
 </head>
 <body>
 <div class="rx-stage" id="stage" data-state="idle" role="button" tabindex="0" aria-label="反应力测试舞台"></div>
@@ -468,6 +489,69 @@
     window.__rx = machine;
 
     render(machine.snapshot());
+})();
+</script>
+<button class="cd-entry" type="button" data-cd-open aria-label="展开内容资料">内容</button>
+<section class="cd-layer cd-hide" data-cd-layer aria-label="内容资料">
+<div class="cd-nav" data-cd-nav role="tablist">
+<button class="cd-tab on" type="button" data-cd-tab="A" role="tab">分级口径</button>
+<button class="cd-tab" type="button" data-cd-tab="B" role="tab">练习要点</button>
+<button class="cd-tab" type="button" data-cd-close aria-label="收起内容资料">收起</button>
+</div>
+<div class="cd-pane" data-cd-pane="A" role="tabpanel">
+<div class="cd-stat" data-cd-stat>HUMAN BENCHMARK · 信号色恒定不随主题漂移</div>
+<div class="cd-list" data-cd-list>
+<div class="cd-item" data-cd-entry><b>&lt; 200</b><span><span class="cd-em">极快</span> · 快于绝大多数人</span></div>
+<div class="cd-item" data-cd-entry><b>200–300</b><span><span class="cd-em">快于多数人</span> · 人群中位之上</span></div>
+<div class="cd-item" data-cd-entry><b>300–400</b><span><span class="cd-em">平均水准</span> · 人群中位附近</span></div>
+<div class="cd-item" data-cd-entry><b>&gt; 400</b><span><span class="cd-em">偏慢</span> · 继续练习可再快</span></div>
+<div class="cd-item" data-cd-entry><b>bestSingle</b><span><span class="cd-em">单次最佳</span> · 取历史最小值</span></div>
+<div class="cd-item" data-cd-entry><b>bestAvg</b><span><span class="cd-em">五轮均值最佳</span> · 取五轮平均最小值</span></div>
+<div class="cd-item" data-cd-entry><b>attempts</b><span><span class="cd-em">最近尝试</span> · 仅保留最近若干轮</span></div>
+<div class="cd-item" data-cd-entry><b>误触</b><span><span class="cd-em">提前点击</span> · 就绪前点击计为无效轮</span></div>
+</div>
+<div class="cd-empty empty-state cd-hide">暂无内容</div>
+<div class="cd-detail" data-cd-detail>分级阈值与提示文案来自 Human Benchmark 口径；信号色为交通灯功能语义色，属功能位硬编码，不随动态取色漂移。</div>
+</div>
+<div class="cd-pane cd-hide" data-cd-pane="B" role="tabpanel">
+<div class="cd-stat" data-cd-stat>HUMAN BENCHMARK · 信号色恒定不随主题漂移</div>
+<div class="cd-list" data-cd-list>
+<div class="cd-item" data-cd-entry><b>等待</b><span><span class="cd-em">深红信号面</span> · 见到红色请保持按住不点</span></div>
+<div class="cd-item" data-cd-entry><b>就绪</b><span><span class="cd-em">深绿信号面</span> · 变色瞬间立即点击</span></div>
+<div class="cd-item" data-cd-entry><b>结果</b><span><span class="cd-em">显示毫秒</span> · 按阈值给出分级与提示</span></div>
+<div class="cd-item" data-cd-entry><b>汇总</b><span><span class="cd-em">五轮均值</span> · 多轮结束后给总体评级</span></div>
+<div class="cd-item" data-cd-entry><b>刷新</b><span><span class="cd-em">清空本轮</span> · 不影响已落盘的成绩</span></div>
+<div class="cd-item" data-cd-entry><b>数据</b><span><span class="cd-em">本地存储</span> · 成绩不出本机，断网可用</span></div>
+<div class="cd-item" data-cd-entry><b>色觉</b><span><span class="cd-em">亮度差</span> · 信号面同时带文案提示</span></div>
+<div class="cd-item" data-cd-entry><b>键盘</b><span><span class="cd-em">空格/回车</span> · 舞台可聚焦后按键作答</span></div>
+</div>
+<div class="cd-empty empty-state cd-hide">暂无内容</div>
+<div class="cd-detail" data-cd-detail>分级阈值与提示文案来自 Human Benchmark 口径；信号色为交通灯功能语义色，属功能位硬编码，不随动态取色漂移。</div>
+</div>
+</section>
+
+<script data-cd="1">
+(function () {
+  'use strict';
+  var layer = document.querySelector('[data-cd-layer]');
+  var open = document.querySelector('[data-cd-open]');
+  if (!layer || !open) return;
+  var tabs = [].slice.call(layer.querySelectorAll('[data-cd-tab]'));
+  var panes = [].slice.call(layer.querySelectorAll('[data-cd-pane]'));
+  function show(key) {
+    panes.forEach(function (p) { p.classList.toggle('cd-hide', p.getAttribute('data-cd-pane') !== key); });
+    tabs.forEach(function (t) { t.classList.toggle('on', t.getAttribute('data-cd-tab') === key); });
+  }
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () { show(t.getAttribute('data-cd-tab')); });
+  });
+  open.addEventListener('click', function () {
+    layer.classList.remove('cd-hide');
+    if (tabs.length) show(tabs[0].getAttribute('data-cd-tab'));
+  });
+  [].slice.call(layer.querySelectorAll('[data-cd-close]')).forEach(function (b) {
+    b.addEventListener('click', function () { layer.classList.add('cd-hide'); });
+  });
 })();
 </script>
 </body>

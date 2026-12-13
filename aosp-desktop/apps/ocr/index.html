@@ -177,6 +177,27 @@
           .oc-info { grid-column: 1; }
         }
 </style>
+
+<style data-cd="1">
+/* P1 内容资料层：同页次级内容面，扁平态 surface-container 分层，零渐变零阴影。
+   顶部为紧凑文字分段条，无大图标无大标题；应用打开即主内容，资料层按需展开。 */
+.cd-entry{position:fixed;right:14px;bottom:14px;z-index:60;min-height:44px;padding:0 18px;border:1px solid var(--md-outline-variant);border-radius:var(--md-r-full,999px);background:var(--md-secondary-container);color:var(--md-on-secondary-container);font:inherit;font-size:12px;cursor:pointer}
+.cd-layer{position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;gap:8px;padding:10px 12px 12px;overflow:auto;background:var(--md-surface-container-low);color:var(--md-on-surface);font-family:var(--md-font,var(--md-text-font,system-ui,sans-serif))}
+.cd-hide{display:none!important}
+.cd-nav{display:flex;gap:6px;flex:0 0 auto}
+.cd-tab{flex:1;min-height:44px;padding:0 10px;border:1px solid var(--md-outline-variant);border-radius:var(--md-r-full,999px);background:transparent;color:var(--md-on-surface-variant);font:inherit;font-size:12px;cursor:pointer}
+.cd-tab.on{background:var(--md-primary);color:var(--md-on-primary);border-color:transparent;font-weight:600}
+.cd-pane{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:8px}
+.cd-stat{flex:0 0 auto;padding:2px 2px 8px;border-bottom:1px solid var(--md-outline-variant);font-size:11px;color:var(--md-on-surface-variant);font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.cd-list{display:flex;flex-direction:column;gap:6px}
+.cd-item{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:var(--md-r-lg,14px);background:var(--md-surface-container);color:var(--md-on-surface);font-size:12px}
+.cd-item b{flex:0 0 auto;color:var(--md-primary);font-weight:600;font-family:var(--md-font-num,ui-monospace,monospace)}
+.cd-item span{color:var(--md-on-surface-variant);text-align:right}
+.cd-em{color:var(--md-on-surface);font-weight:500}
+.cd-detail{flex:0 0 auto;padding:8px 10px;border-radius:var(--md-r-md,12px);background:var(--md-surface-container-high);font-size:11px;color:var(--md-on-surface-variant);line-height:1.6}
+.cd-empty{padding:18px;text-align:center;font-size:12px;color:var(--md-on-surface-variant)}
+@media (min-width:760px){.cd-list{display:grid;grid-template-columns:1fr 1fr}}
+</style>
 </head>
 <body>
 <div class="oc-app">
@@ -262,5 +283,68 @@ window.addEventListener('message', function (e) {
 </script>
 <script type="module" src="./app.mjs"></script>
     <script src="../_shared/idle-slider.js"></script>
+<button class="cd-entry" type="button" data-cd-open aria-label="展开内容资料">内容</button>
+<section class="cd-layer cd-hide" data-cd-layer aria-label="内容资料">
+<div class="cd-nav" data-cd-nav role="tablist">
+<button class="cd-tab on" type="button" data-cd-tab="A" role="tab">识别流程</button>
+<button class="cd-tab" type="button" data-cd-tab="B" role="tab">输出与语言</button>
+<button class="cd-tab" type="button" data-cd-close aria-label="收起内容资料">收起</button>
+</div>
+<div class="cd-pane" data-cd-pane="A" role="tabpanel">
+<div class="cd-stat" data-cd-stat>TESSERACT.JS 离线内嵌 · 本地识别</div>
+<div class="cd-list" data-cd-list>
+<div class="cd-item" data-cd-entry><b>选图</b><span><span class="cd-em">本地文件</span> · 或 VFS 图片</span></div>
+<div class="cd-item" data-cd-entry><b>预处理</b><span><span class="cd-em">画布归一</span> · 缩放与灰度</span></div>
+<div class="cd-item" data-cd-entry><b>识别</b><span><span class="cd-em">本地引擎</span> · 不上传图片</span></div>
+<div class="cd-item" data-cd-entry><b>语言包</b><span><span class="cd-em">离线内嵌</span> · 按需加载</span></div>
+<div class="cd-item" data-cd-entry><b>进度</b><span><span class="cd-em">状态提示</span> · 分阶段反馈</span></div>
+<div class="cd-item" data-cd-entry><b>结果</b><span><span class="cd-em">文本框</span> · 可选可复制</span></div>
+<div class="cd-item" data-cd-entry><b>置信度</b><span><span class="cd-em">分段信息</span> · 低置信段标记</span></div>
+<div class="cd-item" data-cd-entry><b>深链</b><span><span class="cd-em">ocr 缓冲</span> · 防首帧丢失</span></div>
+</div>
+<div class="cd-empty empty-state cd-hide">暂无内容</div>
+<div class="cd-detail" data-cd-detail>识别引擎为离线内嵌的 Tesseract.js，语言包随包分发；所有输出走 textContent，无 innerHTML。</div>
+</div>
+<div class="cd-pane cd-hide" data-cd-pane="B" role="tabpanel">
+<div class="cd-stat" data-cd-stat>TESSERACT.JS 离线内嵌 · 本地识别</div>
+<div class="cd-list" data-cd-list>
+<div class="cd-item" data-cd-entry><b>复制</b><span><span class="cd-em">一键复制</span> · 全文或选中段</span></div>
+<div class="cd-item" data-cd-entry><b>导出</b><span><span class="cd-em">写入 VFS</span> · /documents/ 下留存</span></div>
+<div class="cd-item" data-cd-entry><b>历史</b><span><span class="cd-em">最近识别</span> · 回填结果区</span></div>
+<div class="cd-item" data-cd-entry><b>空状态</b><span><span class="cd-em">尚未识别</span> · 提示先选图</span></div>
+<div class="cd-item" data-cd-entry><b>多语言</b><span><span class="cd-em">语言选择</span> · 按已内嵌包列出</span></div>
+<div class="cd-item" data-cd-entry><b>错误</b><span><span class="cd-em">引擎失败</span> · 给可恢复提示</span></div>
+<div class="cd-item" data-cd-entry><b>零外发</b><span><span class="cd-em">无云端 API</span> · 图片不出本机</span></div>
+<div class="cd-item" data-cd-entry><b>字体</b><span><span class="cd-em">等宽结果</span> · 对齐原文行</span></div>
+</div>
+<div class="cd-empty empty-state cd-hide">暂无内容</div>
+<div class="cd-detail" data-cd-detail>识别引擎为离线内嵌的 Tesseract.js，语言包随包分发；所有输出走 textContent，无 innerHTML。</div>
+</div>
+</section>
+
+<script data-cd="1">
+(function () {
+  'use strict';
+  var layer = document.querySelector('[data-cd-layer]');
+  var open = document.querySelector('[data-cd-open]');
+  if (!layer || !open) return;
+  var tabs = [].slice.call(layer.querySelectorAll('[data-cd-tab]'));
+  var panes = [].slice.call(layer.querySelectorAll('[data-cd-pane]'));
+  function show(key) {
+    panes.forEach(function (p) { p.classList.toggle('cd-hide', p.getAttribute('data-cd-pane') !== key); });
+    tabs.forEach(function (t) { t.classList.toggle('on', t.getAttribute('data-cd-tab') === key); });
+  }
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () { show(t.getAttribute('data-cd-tab')); });
+  });
+  open.addEventListener('click', function () {
+    layer.classList.remove('cd-hide');
+    if (tabs.length) show(tabs[0].getAttribute('data-cd-tab'));
+  });
+  [].slice.call(layer.querySelectorAll('[data-cd-close]')).forEach(function (b) {
+    b.addEventListener('click', function () { layer.classList.add('cd-hide'); });
+  });
+})();
+</script>
 </body>
 </html>

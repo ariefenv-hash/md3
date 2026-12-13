@@ -1,0 +1,140 @@
+{
+  "note": "内容密度开卡水位：曾达标项掉线即硬失败",
+  "apps": {
+    "archive": [
+      "D4",
+      "D6"
+    ],
+    "books": [
+      "D4",
+      "D6"
+    ],
+    "calculator": [
+      "D4",
+      "D6"
+    ],
+    "calendar": [
+      "D4",
+      "D6"
+    ],
+    "camera": [
+      "D4",
+      "D6"
+    ],
+    "chess": [
+      "D4",
+      "D6"
+    ],
+    "clock-app": [
+      "D6"
+    ],
+    "code-editor": [
+      "D4",
+      "D6"
+    ],
+    "contacts": [
+      "D4",
+      "D6"
+    ],
+    "dice": [
+      "D4",
+      "D6"
+    ],
+    "driving": [
+      "D4",
+      "D6"
+    ],
+    "flow11": [
+      "D6"
+    ],
+    "game2048": [
+      "D6"
+    ],
+    "markdown": [
+      "D4",
+      "D6"
+    ],
+    "messages": [
+      "D4",
+      "D6"
+    ],
+    "midi-player": [
+      "D4",
+      "D6"
+    ],
+    "music": [
+      "D4",
+      "D6"
+    ],
+    "notes": [
+      "D4",
+      "D6"
+    ],
+    "ocr": [
+      "D4",
+      "D6"
+    ],
+    "pdf": [
+      "D4",
+      "D6"
+    ],
+    "phone": [
+      "D6"
+    ],
+    "photos": [
+      "D4",
+      "D6"
+    ],
+    "python": [
+      "D4",
+      "D6"
+    ],
+    "radio": [
+      "D4",
+      "D6"
+    ],
+    "reaction": [
+      "D4",
+      "D6"
+    ],
+    "reminders": [
+      "D4",
+      "D6"
+    ],
+    "safari": [
+      "D6"
+    ],
+    "shortcuts": [
+      "D6"
+    ],
+    "stocks": [
+      "D4",
+      "D6"
+    ],
+    "stt": [
+      "D4",
+      "D6"
+    ],
+    "terminal": [
+      "D6"
+    ],
+    "threes": [
+      "D4",
+      "D6"
+    ],
+    "translate": [
+      "D4",
+      "D6"
+    ],
+    "typing": [
+      "D6"
+    ],
+    "weather": [
+      "D4",
+      "D6"
+    ],
+    "word": [
+      "D6"
+    ]
+  }
+}

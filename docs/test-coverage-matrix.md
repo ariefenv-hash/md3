@@ -9,7 +9,7 @@
 - 应用定义：**44**（iframe 33 / native 11）
 - core 出口（`window.__*Core` 范式）：**40** 个，被 vitest 消费 **40** 个（覆盖率 100%）
 - 应用档位：core-full **35** / core-gap **0** / ref-only **9** / zero-touch **0**（其中高频 P0 **0**）
-- 测试文件：332 个（tests/*.test.js）
+- 测试文件：333 个（tests/*.test.js）
 
 ## 应用 × core × 测试触达矩阵
 
@@ -24,7 +24,7 @@
 | music | 音乐 | iframe | music | `lyricCore` | 1/1 | 10 | 39 | core-full |
 | calculator | 计算器 | iframe | calculator | `fxCore` | 1/1 | 5 | 18 | core-full |
 | camera | 相机 | iframe | camera | `cameraCore` | 1/1 | 8 | 34 | core-full |
-| map | 地图 | native | — | — | — | 0 | 128 | ref-only |
+| map | 地图 | native | — | — | — | 0 | 129 | ref-only |
 | notes | 备忘录 | iframe | notes | `notesCore` | 1/1 | 7 | 33 | core-full |
 | reminders | 提醒 | iframe | reminders | — | — | 6 | 16 | ref-only |
 | health | Fit | native | — | — | — | 0 | 7 | ref-only |
@@ -46,18 +46,18 @@
 | files | 文件 | native | — | `filesCore` | 1/1 | 0 | 53 | core-full |
 | recorder | 录音机 | native | — | `recorderCore` | 1/1 | 0 | 5 | core-full |
 | installer | 安装包 | native | — | `installerCore` | 1/1 | 0 | 10 | core-full |
-| reaction | 反应力测试 | iframe | reaction | `rxCore` | 1/1 | 1 | 12 | core-full |
-| word | 每日单词 | iframe | word | `wordCore` | 1/1 | 3 | 20 | core-full |
-| terminal | 终端 | iframe | terminal | `terminalCore` | 1/1 | 8 | 25 | core-full |
-| codeEditor | 代码编辑器 | iframe | code-editor | `codeEditorCore` | 1/1 | 4 | 8 | core-full |
-| midiPlayer | MIDI 播放器 | iframe | midi-player | `midiPlayerCore` | 1/1 | 6 | 10 | core-full |
-| ocr | OCR 文字识别 | iframe | ocr | `ocrCore` | 1/1 | 5 | 18 | core-full |
-| stt | 语音转文字 | iframe | stt | `sttCore` | 1/1 | 3 | 17 | core-full |
-| radio | 收音机 | iframe | radio | `radioCore` | 1/1 | 3 | 21 | core-full |
-| driving | 驾考题库 | iframe | driving | `drivingCore` | 1/1 | 3 | 18 | core-full |
-| typing | 打字练习 | iframe | typing | `typingCore`、`wordCore` | 2/2 | 5 | 20 | core-full |
-| markdown | Markdown | iframe | markdown | `markdownCore` | 1/1 | 4 | 16 | core-full |
-| chess | Chess | iframe | chess | `chessCore` | 1/1 | 7 | 27 | core-full |
+| reaction | 反应力测试 | iframe | reaction | `rxCore` | 1/1 | 1 | 13 | core-full |
+| word | 每日单词 | iframe | word | `wordCore` | 1/1 | 3 | 21 | core-full |
+| terminal | 终端 | iframe | terminal | `terminalCore` | 1/1 | 8 | 26 | core-full |
+| codeEditor | 代码编辑器 | iframe | code-editor | `codeEditorCore` | 1/1 | 4 | 9 | core-full |
+| midiPlayer | MIDI 播放器 | iframe | midi-player | `midiPlayerCore` | 1/1 | 6 | 11 | core-full |
+| ocr | OCR 文字识别 | iframe | ocr | `ocrCore` | 1/1 | 5 | 19 | core-full |
+| stt | 语音转文字 | iframe | stt | `sttCore` | 1/1 | 3 | 18 | core-full |
+| radio | 收音机 | iframe | radio | `radioCore` | 1/1 | 3 | 22 | core-full |
+| driving | 驾考题库 | iframe | driving | `drivingCore` | 1/1 | 3 | 19 | core-full |
+| typing | 打字练习 | iframe | typing | `typingCore`、`wordCore` | 2/2 | 5 | 21 | core-full |
+| markdown | Markdown | iframe | markdown | `markdownCore` | 1/1 | 4 | 17 | core-full |
+| chess | Chess | iframe | chess | `chessCore` | 1/1 | 7 | 28 | core-full |
 | clock93 | 时钟 9.3 | iframe | clock-app | — | — | 8 | 7 | ref-only |
 
 ## 共享层 core（零单应用归属，如实登记）
