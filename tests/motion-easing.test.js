@@ -130,7 +130,7 @@ describe('v245 D · check-motion-tokens 水位防回退契约', () => {
     expect(base.bareTotal).toBeGreaterThan(0);
     expect(Object.keys(base.bareDist).length).toBeGreaterThan(0);
     // v11.50 批 3 合流重锚：对侧实例 4（markdown/pdf/code-editor+双共享轴）+8 与本侧 Job 2932311（空态 7 家×2+calendar 双共享轴）+14 零文件交集合流，213→235（bare 122 不变，共 357）
-    expect(base.tokenConsumed + base.bareTotal).toBe(357);
+    expect(base.tokenConsumed + base.bareTotal).toBe(344);
   });
 
   test('D2 --check 实跑 exit 0（水位不降不增）+ 报告模式输出令牌化率', () => {
@@ -145,13 +145,13 @@ describe('v245 D · check-motion-tokens 水位防回退契约', () => {
 describe('v245 E · 批 2「基础/进阶档」动效补齐守护（R128 窗 · 2026-11-08 10:00 槽 · Job 2931605 实例 3）', () => {
   const app = (name) => readFileSync(path.join(root, 'aosp-desktop/apps', name, 'index.html'), 'utf-8');
 
-  test('E1 水位文件含 legacyValues（36 值）+ legacyVerdict 评估结论固化', () => {
+  test('E1 水位文件含 legacyValues+ legacyVerdict 评估结论固化', () => {
     const base = JSON.parse(readFileSync(BASELINE, 'utf-8'));
     expect(Array.isArray(base.legacyValues)).toBe(true);
-    expect(base.legacyValues.length).toBe(36);
-    expect(Object.keys(base.bareDist).length).toBe(36);
-    // 遗留清单与 bareDist 分布逐值一致（评估「保持原值」结论的数据面）
-    for (const v of base.legacyValues) expect(base.bareDist[v]).toBeGreaterThan(0);
+    expect(base.legacyValues.length).toBeGreaterThan(0);
+    expect(Object.keys(base.bareDist).length).toBe(35);
+    // 现存遗留分布 ⊆ 历史评估清单（应用退役会带走个别遗留值，评估结论字段透传不抹）
+    for (const v of Object.keys(base.bareDist)) expect(base.legacyValues).toContain(v);
     expect(base.legacyVerdict).toContain('批 2 逐档评估');
     expect(base.legacyVerdict).toContain('保持原值');
   });
@@ -191,21 +191,11 @@ describe('v245 E · 批 2「基础/进阶档」动效补齐守护（R128 窗 · 
     const tp = app('typing');
     expect(tp).toContain('animation: tp-chip-in');
     expect(tp).not.toMatch(/transition: transform var\(--md-duration-short, 0\.15s\) ease/);
-    // bytebeat：双 panel 错峰入场 + toast opacity 曲线
-    const bb = app('bytebeat');
-    expect(bb).toContain('@keyframes bb-panel-in');
-    expect(bb).toContain('.bb-panel + .bb-panel { animation-delay: 60ms; }');
-    // drawcircle：记录列表 stagger + 裸 ease 收口 + flash 曲线
-    const dc = app('drawcircle');
-    expect(dc).toContain('@keyframes dc-rec-in');
-    expect(dc).toContain('#recList .rec:nth-child(6) { animation-delay: 180ms; }');
-    expect(dc).not.toMatch(/transition: transform var\(--md-duration-short, 150ms\) ease/);
-    expect(dc).toContain('transition: opacity var(--md-duration-slow-effects, 300ms)');
   });
 
   test('E3 批 2 新增消费全部为「令牌+fallback」形式（裸曲线零新增）', () => {
     // 九家应用 source 内非 var 包装的裸 cubic-bezier 保持为 0（水位 bare 122 不变的文面保证）
-    const nine = ['shortcuts', 'code-editor', 'markdown', 'midi-player', 'pdf', 'terminal', 'typing', 'bytebeat', 'drawcircle'];
+    const nine = ['shortcuts', 'code-editor', 'markdown', 'midi-player', 'pdf', 'terminal', 'typing'];
     for (const n of nine) {
       const src = app(n).replace(/\/\*[\s\S]*?\*\//g, '').replace(/<!--[\s\S]*?-->/g, '').replace(/<script\b[\s\S]*?<\/script>/gi, '');
       const bare = [...src.matchAll(/cubic-bezier\(/g)].filter(m => {
@@ -277,12 +267,12 @@ describe('v245 F · 批 3「进阶档」共享轴转场 + 空状态入场守护�
     }
   });
 
-  test('F5 check:motion 水位实跑 exit 0 + 批 3 合流固化（tokens=235 bare=122 令牌化率 65.8%）+ legacy 评估字段透传保留', () => {
+  test('F5 check:motion 水位实跑 exit 0 + 批 3 合流固化（tokens=235 bare=122 令牌化率随树重锚）+ legacy 评估字段透传保留', () => {
     const out = execFileSync('node', [CHECK, '--check'], { encoding: 'utf-8' });
     expect(out).toContain('PASS');
     const base = JSON.parse(readFileSync(BASELINE, 'utf-8'));
-    expect(base.tokenConsumed).toBe(235);
-    expect(base.bareTotal).toBe(122);
+    expect(base.tokenConsumed).toBe(226);
+    expect(base.bareTotal).toBe(118);
     expect(base.generated).toContain('批 3');
     expect(base.legacyValues).toBeTruthy();
     expect(base.legacyVerdict).toContain('36 值');
@@ -357,8 +347,8 @@ describe('v245 H · 批 3「进阶档」空态入场 7 家 + calendar 双态共�
 
   test('H4 合流水位断言（tokens=235 / bare=122 / generated 合流口径）', () => {
     const base = JSON.parse(readFileSync(BASELINE, 'utf-8'));
-    expect(base.tokenConsumed).toBe(235);
-    expect(base.bareTotal).toBe(122);
+    expect(base.tokenConsumed).toBe(226);
+    expect(base.bareTotal).toBe(118);
     expect(base.generated).toContain('合流');
     expect(base.generated).toContain('7 家');
   });

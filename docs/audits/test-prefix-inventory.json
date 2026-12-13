@@ -8,15 +8,15 @@
     "retirable-candidate": "退役候选：仅由 review 复核产生（人工确认），机器永不全自动判退役"
   },
   "counts": {
-    "total": 333,
-    "evergreen": 305,
+    "total": 334,
+    "evergreen": 306,
     "snapshot": 28,
     "review": 0,
     "retirable-candidate": 0,
-    "unversioned": 299
+    "unversioned": 300
   },
   "version_prefix_distribution": {
-    "(none)": 299,
+    "(none)": 300,
     "v1": 1,
     "v1037": 1,
     "v1153": 1,
@@ -65,9 +65,7 @@
           "aosp-desktop/apps/shortcuts/index.html"
         ],
         "cores": [],
-        "missing": [
-          "aosp-desktop/apps/ping/index.html"
-        ]
+        "missing": []
       },
       "note": "非版本前缀，已合常青命名范式"
     },
@@ -170,8 +168,7 @@
           "scripts/app-template-multi/index.html",
           "scripts/app-template-multi/style.css",
           "scripts/app-template-multi/app.mjs",
-          "aosp-desktop/apps/_shared/m3e-controls.css",
-          "aosp-desktop/js/apps-data.js"
+          "aosp-desktop/apps/_shared/m3e-controls.css"
         ],
         "cores": [],
         "missing": []
@@ -2846,6 +2843,23 @@
           "aosp-desktop/js/quick-settings.js"
         ],
         "cores": [],
+        "missing": []
+      },
+      "note": "非版本前缀，已合常青命名范式"
+    },
+    {
+      "file": "merged-python-core.test.js",
+      "version": null,
+      "stem": "merged-python-core",
+      "tier": "evergreen",
+      "confidence": "high",
+      "evidence": {
+        "living_assets": [
+          "aosp-desktop/js/python-core.js"
+        ],
+        "cores": [
+          "__pythonCore"
+        ],
         "missing": []
       },
       "note": "非版本前缀，已合常青命名范式"
