@@ -94,7 +94,7 @@
       "note": "v8.22 消费语义：浮层实际收起时 stopImmediatePropagation 吞掉本次 Escape——阻断"
     },
     {
-      "site": "js/apps/recorder.js:263",
+      "site": "js/apps/recorder.js:264",
       "target": "element",
       "capture": false,
       "keys": [
@@ -263,7 +263,7 @@
       "note": "键盘导航"
     },
     {
-      "site": "js/share-sheet.js:261",
+      "site": "js/share-sheet.js:269",
       "target": "document",
       "capture": false,
       "keys": [
@@ -665,8 +665,8 @@
     {
       "key": "Enter",
       "op": "===",
-      "site": "js/apps/recorder.js:264",
-      "contextSite": "js/apps/recorder.js:263",
+      "site": "js/apps/recorder.js:265",
+      "contextSite": "js/apps/recorder.js:264",
       "contextTarget": "element",
       "contextCapture": false
     },
@@ -849,8 +849,8 @@
     {
       "key": "Escape",
       "op": "===",
-      "site": "js/share-sheet.js:262",
-      "contextSite": "js/share-sheet.js:261",
+      "site": "js/share-sheet.js:270",
+      "contextSite": "js/share-sheet.js:269",
       "contextTarget": "document",
       "contextCapture": false
     },
@@ -979,8 +979,8 @@
     {
       "key": "Escape",
       "op": "===",
-      "site": "js/share-sheet.js:262",
-      "contextSite": "js/share-sheet.js:261",
+      "site": "js/share-sheet.js:270",
+      "contextSite": "js/share-sheet.js:269",
       "contextTarget": "document",
       "contextCapture": false
     },
@@ -1081,8 +1081,8 @@
   },
   "boundary": {
     "scannedFiles": 274,
-    "appLayerFiles": 63,
+    "appLayerFiles": 62,
     "iframeDirs": 36,
-    "nativeApps": 63
+    "nativeApps": 62
   }
 }

@@ -343,9 +343,13 @@ describe('v8.53 #59 注册链（stt 系第 43 应用 · driving 后全库 45）'
     expect(SHELL_SRC.includes('iframeAppContent')).toBe(true);
     expect(SHELL_SRC.includes('apps/stt/index.html')).toBe(true);
   });
-  it('apps-data.js 导入 + 第 2 页数组末位（第 43 位）', () => {
-    expect(APPSDATA_SRC.includes("import stt from './apps/stt.js'")).toBe(true);
-    expect(APPSDATA_SRC.includes('midiPlayer, ocr, stt,')).toBe(true);
+  it('合并户口：stt 真身为 recorder 第二页，旧 id 由别名真源归一', () => {
+    expect(APPSDATA_SRC.includes("import stt from './apps/stt.js'")).toBe(false);
+    expect(APPSDATA_SRC.includes('midiPlayer, ocr, stt,')).toBe(false);
+    const REC = readFileSync(join(ROOT, 'aosp-desktop/js/apps/recorder.js'), 'utf-8');
+    expect(REC).toContain("iframeAppContent('apps/stt/index.html')");
+    const ALIAS = readFileSync(join(ROOT, 'aosp-desktop/js/app-host-alias.js'), 'utf-8');
+    expect(ALIAS).toContain("stt: { host: 'recorder', pageIdx: 1 }");
   });
   it('app-icons.js 「stt」图标在册（hsl 公式纪律）+ fixture 3 动态色声明', () => {
     expect(ICONS_SRC.includes("'stt': `<svg")).toBe(true);

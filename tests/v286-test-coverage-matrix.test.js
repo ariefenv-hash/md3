@@ -49,9 +49,9 @@ describe('v286 · C 汇总对账', () => {
 
   it('44 应用 = 33 iframe + 11 native（与 apps-data.js 定义数逐项吻合）', () => {
     const s = j().stats;
-    expect(s.appsTotal).toBe(44);
+    expect(s.appsTotal).toBe(43);
     expect(s.appsIframe).toBe(33);
-    expect(s.appsNative).toBe(11);
+    expect(s.appsNative).toBe(10);
   });
 
   it('issue 归属与统计字段齐备', () => {

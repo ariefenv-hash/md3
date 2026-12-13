@@ -1939,7 +1939,10 @@ body[data-shade-mode="dual"] .pull-panels-track {
      由 .frost-on 在开合落定后一次性挂载（与全屏 underlay 同节拍），
      隐藏面板与 motion 期不进 backdrop 合成路径，零常驻开销。 */
   box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45);
-  transform: translateY(-105%);
+  /* 收起态必须完全退出屏幕：面板 top = 状态栏高，旧 -105% 只在 h>600px 时
+     才够抵消 top（5%·h ≥ 30px），通知少时 h≈300~400 → 底边仍露 10~15px，
+     叠加 48px 投影即「收集态面板没退干净」。按 top + 投影余量显式外移。 */
+  transform: translateY(calc(-100% - var(--md-status-bar-height, 30px) - 56px));
   transition: transform 0.42s var(--md-easing-emphasized-decelerate, cubic-bezier(0.05, 0.7, 0.1, 1));
   will-change: transform;
   display: flex;
@@ -1966,6 +1969,9 @@ body[data-shade-mode="dual"] .pull-panels-track {
 .dual-panel.notif, .dual-panel.qs { left: 0; right: 0; margin-inline: auto; }
 
 .dual-panel.open { transform: translateY(0); }
+/* 隐藏相位不保留扩展投影：阴影本身是 md3 扩展项（A17 真源窗格无投影），
+   收起后随面板一并退役，避免屏幕顶部残留暗边。 */
+.dual-panel:not(.open) { box-shadow: none; }
 
 /* 展开内容纵向 squish（ShadeScene tileSquishiness / verticalSquish 同构，0.92→1） */
 @keyframes dual-content-squish {

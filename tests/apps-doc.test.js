@@ -61,9 +61,9 @@ describe('v285 · B 生成件对账', () => {
 describe('v285 · C 三源对账', () => {
   it('44 应用 = 33 iframe + 11 native（生成器 stats）', () => {
     const s = inv().stats;
-    expect(s.appsTotal).toBe(44);
+    expect(s.appsTotal).toBe(43);
     expect(s.appsIframe).toBe(33);
-    expect(s.appsNative).toBe(11);
+    expect(s.appsNative).toBe(10);
   });
 
   it('与 #267 真源计数交叉对账（countAppDefinitions / countIframeApps）', async () => {
@@ -76,8 +76,8 @@ describe('v285 · C 三源对账', () => {
   it('apps 数组 44 行与 md 表格 44 数据行一致', () => {
     const md = readFileSync(MD_PATH, 'utf8');
     const rows = md.split('\n').filter((l) => /^\| \d+ \|/.test(l));
-    expect(inv().apps.length).toBe(44);
-    expect(rows.length).toBeGreaterThanOrEqual(44); // 44 应用行 + 外部站点/演示包表行
+    expect(inv().apps.length).toBe(43);
+    expect(rows.length).toBeGreaterThanOrEqual(43); // 44 应用行 + 外部站点/演示包表行
   });
 });
 
@@ -90,7 +90,7 @@ describe('v285 · D 用途契约（#296 联动）', () => {
 
   it('51 条用途两两唯一（#296 两两唯一口径）', () => {
     const set = new Set(inv().apps.map((a) => a.purpose));
-    expect(set.size).toBe(44);
+    expect(set.size).toBe(43);
   });
 
   it('用途与 apps-data.js 行尾注逐条一致（同源消费切分点）', () => {

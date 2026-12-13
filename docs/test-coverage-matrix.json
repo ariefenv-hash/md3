@@ -3,13 +3,13 @@
   "issue": 286,
   "hot_set_rationale": "#286 原文点名 music/files/settings 子页优先 + messages（即时会话）；裁决变更走议题",
   "stats": {
-    "appsTotal": 44,
+    "appsTotal": 43,
     "appsIframe": 33,
-    "appsNative": 11,
+    "appsNative": 10,
     "coresTotal": 40,
     "coresConsumed": 40,
     "coresCoveragePct": 100,
-    "coreFull": 35,
+    "coreFull": 34,
     "coreGap": 0,
     "refOnly": 9,
     "zeroTouch": 0,
@@ -542,18 +542,20 @@
       "varName": "recorder",
       "id": "recorder",
       "name": "录音机",
-      "form": "native",
-      "dir": null,
+      "form": "iframe",
+      "dir": "stt",
       "purpose": "批次四：录音机（大功能）｜用途：录音录制与回放管理",
       "cores": [
-        "recorderCore"
+        "recorderCore",
+        "sttCore"
       ],
       "coreConsumed": [
-        "recorderCore"
+        "recorderCore",
+        "sttCore"
       ],
-      "coreRefFileCount": 1,
-      "dirRefFiles": 0,
-      "idRefFiles": 5,
+      "coreRefFileCount": 2,
+      "dirRefFiles": 3,
+      "idRefFiles": 6,
       "tier": "core-full"
     },
     {
@@ -687,25 +689,6 @@
       "coreRefFileCount": 1,
       "dirRefFiles": 5,
       "idRefFiles": 19,
-      "tier": "core-full"
-    },
-    {
-      "defFile": "js/apps/stt.js",
-      "varName": "stt",
-      "id": "stt",
-      "name": "语音转文字",
-      "form": "iframe",
-      "dir": "stt",
-      "purpose": "v8.53 #59：语音转文字（#12 P1·Web Speech 原生实时听写）｜用途：实时听写转写",
-      "cores": [
-        "sttCore"
-      ],
-      "coreConsumed": [
-        "sttCore"
-      ],
-      "coreRefFileCount": 1,
-      "dirRefFiles": 3,
-      "idRefFiles": 18,
       "tier": "core-full"
     },
     {

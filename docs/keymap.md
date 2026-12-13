@@ -26,7 +26,7 @@
 | js/apps/files.js:417 | element | false | （无键面比较——行为性监听） |  |
 | js/apps/installer.js:498 | element | false | （无键面比较——行为性监听） |  |
 | js/apps/music.js:28 | document | false | （无键面比较——行为性监听） | v8.22 消费语义：浮层实际收起时 stopImmediatePropagation 吞掉本次 Escape——阻断 |
-| js/apps/recorder.js:263 | element | false | Enter |  |
+| js/apps/recorder.js:264 | element | false | Enter |  |
 | js/apps/settings-pages/safety.js:141 | element | false | （无键面比较——行为性监听） |  |
 | js/apps/settings.js:1444 | element | false | Space | Enter |  |
 | js/bubbles.js:109 | element | false | Space | Enter |  |
@@ -43,7 +43,7 @@
 | js/quick-settings.js:776 | window | true | （无键面比较——行为性监听） |  |
 | js/screenshot-markup.js:306 | document | false | （无键面比较——行为性监听） |  |
 | js/search-service.js:366 | element | false | ArrowDown | ArrowUp | Enter | 键盘导航 |
-| js/share-sheet.js:261 | document | false | Escape |  |
+| js/share-sheet.js:269 | document | false | Escape |  |
 | js/sidebubble.js:571 | document | true | （无键面比较——行为性监听） |  |
 | js/sound-haptics.js:415 | document | false | （无键面比较——行为性监听） |  |
 | js/taskbar.js:394 | document | false | Escape |  |
@@ -97,7 +97,7 @@
 | Enter | !== | js/notifications.js:1268 | js/notifications.js:1267 | element | bubble |
 | Enter | === | js/all-apps.js:527 | js/all-apps.js:526 | element | bubble |
 | Enter | === | js/apps/files.js:417 | js/apps/files.js:417 | element | bubble |
-| Enter | === | js/apps/recorder.js:264 | js/apps/recorder.js:263 | element | bubble |
+| Enter | === | js/apps/recorder.js:265 | js/apps/recorder.js:264 | element | bubble |
 | Enter | === | js/apps/settings-pages/safety.js:141 | js/apps/settings-pages/safety.js:141 | element | bubble |
 | Enter | === | js/apps/settings.js:1445 | js/apps/settings.js:1444 | element | bubble |
 | Enter | === | js/bubbles.js:110 | js/bubbles.js:109 | element | bubble |
@@ -120,7 +120,7 @@
 | Escape | === | js/performance.js:28 | js/performance.js:18 | window | bubble |
 | Escape | === | js/quick-settings.js:770 | （移位/具名处理器） |  |  |
 | Escape | === | js/screenshot-markup.js:305 | （移位/具名处理器） |  |  |
-| Escape | === | js/share-sheet.js:262 | js/share-sheet.js:261 | document | bubble |
+| Escape | === | js/share-sheet.js:270 | js/share-sheet.js:269 | document | bubble |
 | Escape | === | js/taskbar.js:395 | js/taskbar.js:394 | document | bubble |
 | Escape | === | js/volume-dialog.js:580 | js/volume-dialog.js:579 | document | bubble |
 | Escape | === | js/volume-dialog.js:850 | （移位/具名处理器） |  |  |
@@ -143,7 +143,7 @@
 | 4 | js/folder.js:662 | bubble（js/folder.js:661） |
 | 5 | js/performance.js:21 | bubble（js/performance.js:18） |
 | 6 | js/performance.js:28 | bubble（js/performance.js:18） |
-| 7 | js/share-sheet.js:262 | bubble（js/share-sheet.js:261） |
+| 7 | js/share-sheet.js:270 | bubble（js/share-sheet.js:269） |
 | 8 | js/taskbar.js:395 | bubble（js/taskbar.js:394） |
 | 9 | js/volume-dialog.js:580 | bubble（js/volume-dialog.js:579） |
 | 10 | js/widget-board.js:753 | bubble（js/widget-board.js:752） |
@@ -166,7 +166,7 @@
 ## ⑥ 边界声明
 
 - 系统契约 v1 面 = aosp-desktop/js 全树 keydown 注册点（33 处，target=document/window/element）；
-- js/apps/ 应用层 63 个 .js 文件的 element 级焦点键（Enter 提交等）随窗口文档自治，不入系统契约 v1（应用清单口径见 docs/APPS.md，#285 车道）；
+- js/apps/ 应用层 62 个 .js 文件的 element 级焦点键（Enter 提交等）随窗口文档自治，不入系统契约 v1（应用清单口径见 docs/APPS.md，#285 车道）；
 - iframe 应用 36 家（#267 countIframeApps 口径）内部键面随各自 index.html 文档自治；
 - 锁屏解锁沿唯一性见 ④ D 键裁决（lock-screen.js 零 keydown 注册为本件扫描实证，回归即随树再生暴露）。
 

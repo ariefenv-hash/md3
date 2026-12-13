@@ -1,4 +1,4 @@
-import{ICONS as e}from"../icons.js";import"../app-icons.js";import{requestPermission as r}from"../permissions.js";import{getTileActive as a}from"../quick-settings.js";typeof window<"u"&&(window.__recorderPerm=function(){try{return Promise.resolve(r("microphone",{appId:"recorder",appName:"\u5F55\u97F3\u673A"})).then(function(t){return t===!0}).catch(function(){return!1})}catch{return Promise.resolve(!1)}},window.__recorderMicGate=function(){try{return a("mic_access")!==!1}catch{return!0}});import"../recorder-core.js";export default{id:"recorder",name:"\u5F55\u97F3\u673A",pages:[{title:"\u5F55\u97F3\u673A",content:`
+import{iframeAppContent as r}from"../iframe-app.js";import{ICONS as e}from"../icons.js";import"../app-icons.js";import{requestPermission as a}from"../permissions.js";import{getTileActive as i}from"../quick-settings.js";typeof window<"u"&&(window.__recorderPerm=function(){try{return Promise.resolve(a("microphone",{appId:"recorder",appName:"\u5F55\u97F3\u673A"})).then(function(t){return t===!0}).catch(function(){return!1})}catch{return Promise.resolve(!1)}},window.__recorderMicGate=function(){try{return i("mic_access")!==!1}catch{return!0}});import"../recorder-core.js";export default{id:"recorder",name:"\u5F55\u97F3\u673A",pages:[{title:"\u5F55\u97F3\u673A",content:`
         <div style="padding:16px 0 32px;position:relative;">
           <style>
             @keyframes recPulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.055); } }
@@ -703,4 +703,4 @@ import{ICONS as e}from"../icons.js";import"../app-icons.js";import{requestPermis
             })();
           <\/script>
         </div>
-      `}]};
+      `},{title:"\u8BED\u97F3\u8F6C\u6587\u5B57",content:r("apps/stt/index.html")}]};

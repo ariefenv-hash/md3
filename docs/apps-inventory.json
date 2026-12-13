@@ -2,9 +2,9 @@
   "issue": 285,
   "source": "aosp-desktop/js/apps-data.js",
   "stats": {
-    "appsTotal": 44,
+    "appsTotal": 43,
     "appsIframe": 33,
-    "appsNative": 11,
+    "appsNative": 10,
     "iframeDirs": 36,
     "externals": 10,
     "catalogApps": 1
@@ -276,9 +276,9 @@
       "id": "recorder",
       "name": "录音机",
       "purpose": "录音录制与回放管理",
-      "form": "native",
+      "form": "iframe",
       "defFile": "js/apps/recorder.js",
-      "entry": "js/apps/recorder.js"
+      "entry": "apps/stt/index.html"
     },
     {
       "varName": "installer",
@@ -342,15 +342,6 @@
       "form": "iframe",
       "defFile": "js/apps/ocr.js",
       "entry": "apps/ocr/index.html"
-    },
-    {
-      "varName": "stt",
-      "id": "stt",
-      "name": "语音转文字",
-      "purpose": "实时听写转写",
-      "form": "iframe",
-      "defFile": "js/apps/stt.js",
-      "entry": "apps/stt/index.html"
     },
     {
       "varName": "radio",

@@ -95,6 +95,15 @@ let edgeConfirmed = false;
 // v7.49 可拖拽交互控件选择器：按下命中其内时不激活手势 —— 控件自身的拖拽跟随
 // （开关球 1:1 跟手 / 滑杆）与边缘手势共存时互相抢 pointer 流，拖拽中断
 const INTERACTIVE_DRAG_SELECTOR = '.md3-switch, .m3-slider-root, .md-fs-thumb, input[type="range"]';
+// 热区 ∩ 控件让位（2026-12-13 全面审计）：底部触发带与左右边缘触发带为早期「打断更灵敏」
+// 放大过，落在其中的原生控件会被 window 级 pointer 流抢走拖拽/点击中间态。
+// 只在「命中放大热区 且 命中真实控件」时豁免，空白区灵敏度与 forcedType 手势条通道零改动。
+const INTERACTIVE_CONTROL_SELECTOR =
+  'button, input, select, textarea, a, [role="button"], [data-ripple], .md3-btn, .qs-tile-pill, .noti-card';
+function inEnlargedGestureZone(x, y) {
+  const w = window.innerWidth, h = window.innerHeight;
+  return y > h - BOTTOM_TRIGGER || x < EDGE_TRIGGER_WIDTH || x > w - EDGE_TRIGGER_WIDTH;
+}
 
 // #146 二期：ST1 dismissApp 容器变换 spec（BackAnimationSpecForSysUi.dismissAppForSysUi：
 // floating 8dp/8dp/minScale 0.8）。displayMetricsProvider 惰性取窗尺寸（每帧取新）；
@@ -652,6 +661,8 @@ export function onDown(x, y, forcedType = null, targetEl = null) {
   // v7.49：落在可拖拽交互控件上的按下不进入手势系统 —— 开关/滑杆拖拽跟随与
   // 边缘手势抢同一 pointer 流（如屏幕边缘附近的开关拖到最左被 EDGE_LEFT 抢断）
   if (!forcedType && targetEl && targetEl.closest && targetEl.closest(INTERACTIVE_DRAG_SELECTOR)) return;
+  if (!forcedType && targetEl && targetEl.closest &&
+      inEnlargedGestureZone(x, y) && targetEl.closest(INTERACTIVE_CONTROL_SELECTOR)) return;
   // 锁屏状态下屏蔽一切窗口手势（锁屏层有自己的上滑解锁手势）
   if (document.body.classList.contains('is-locked')) return;
   // #98 屏幕固定：pinned 态融合手势引擎整体冻结（裁决 aosp/screen-pinning.js 头注①：

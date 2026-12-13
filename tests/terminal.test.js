@@ -307,7 +307,7 @@ describe('v8.40 #25 注册链四件套', () => {
   it('apps-data.js：import terminal + initialApps 在册（v9.05 drawcircle 入列末位）', () => {
     const src = readFileSync(join(ROOT, 'aosp-desktop/js/apps-data.js'), 'utf8');
     expect(src).toContain("import terminal   from './apps/terminal.js'");
-    expect(src).toMatch(/reaction, word, terminal, codeEditor, midiPlayer, ocr, stt, radio, driving, typing, markdown, chess, \/\/ v9\.13 #180[^\n]*\n\];/);
+    expect(src).toMatch(/reaction, word, terminal, codeEditor, midiPlayer, ocr, radio, driving, typing, markdown, chess, \/\/ v9\.13 #180[^\n]*\n\];/);
   });
   it('apps/terminal.js 定义：id=terminal · name=终端 · iframeAppContent', () => {
     const src = readFileSync(join(ROOT, 'aosp-desktop/js/apps/terminal.js'), 'utf8');

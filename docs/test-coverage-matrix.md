@@ -6,9 +6,9 @@
 
 ## 汇总
 
-- 应用定义：**44**（iframe 33 / native 11）
+- 应用定义：**43**（iframe 33 / native 10）
 - core 出口（`window.__*Core` 范式）：**40** 个，被 vitest 消费 **40** 个（覆盖率 100%）
-- 应用档位：core-full **35** / core-gap **0** / ref-only **9** / zero-touch **0**（其中高频 P0 **0**）
+- 应用档位：core-full **34** / core-gap **0** / ref-only **9** / zero-touch **0**（其中高频 P0 **0**）
 - 测试文件：333 个（tests/*.test.js）
 
 ## 应用 × core × 测试触达矩阵
@@ -44,7 +44,7 @@
 | game2048 | 2048 接龙 | iframe | game2048 | `game2048Core` | 1/1 | 4 | 15 | core-full |
 | books | 图书 | iframe | books | — | — | 2 | 12 | ref-only |
 | files | 文件 | native | — | `filesCore` | 1/1 | 0 | 53 | core-full |
-| recorder | 录音机 | native | — | `recorderCore` | 1/1 | 0 | 5 | core-full |
+| recorder | 录音机 | iframe | stt | `recorderCore`、`sttCore` | 2/2 | 3 | 6 | core-full |
 | installer | 安装包 | native | — | `installerCore` | 1/1 | 0 | 10 | core-full |
 | reaction | 反应力测试 | iframe | reaction | `rxCore` | 1/1 | 1 | 13 | core-full |
 | word | 每日单词 | iframe | word | `wordCore` | 1/1 | 3 | 21 | core-full |
@@ -52,7 +52,6 @@
 | codeEditor | 代码编辑器 | iframe | code-editor | `codeEditorCore` | 1/1 | 4 | 9 | core-full |
 | midiPlayer | MIDI 播放器 | iframe | midi-player | `midiPlayerCore` | 1/1 | 6 | 11 | core-full |
 | ocr | OCR 文字识别 | iframe | ocr | `ocrCore` | 1/1 | 5 | 19 | core-full |
-| stt | 语音转文字 | iframe | stt | `sttCore` | 1/1 | 3 | 18 | core-full |
 | radio | 收音机 | iframe | radio | `radioCore` | 1/1 | 3 | 22 | core-full |
 | driving | 驾考题库 | iframe | driving | `drivingCore` | 1/1 | 3 | 19 | core-full |
 | typing | 打字练习 | iframe | typing | `typingCore`、`wordCore` | 2/2 | 5 | 21 | core-full |

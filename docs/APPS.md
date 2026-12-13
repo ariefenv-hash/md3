@@ -8,10 +8,10 @@
 
 ## 汇总对账
 
-- 应用定义（注册表口径）：**44**（apps-data.js `from './apps/'` import 行，#267 同口径）
-- 形态分布：iframe **33**（单文件自包含，`apps/<dir>/index.html`）+ native **11**（`js/apps/<file>.js` 定义）
-- 三源对账：import 行 44 = 定义解析 44 = 表格行 44；iframeAppContent 唯一引用路径 36 = apps/ 含 index.html 目录 36（#267 countIframeApps 口径）
-- 「用途：」尾注：44 条非空且两两唯一（#296 契约，生成时强检，缺失/重复即红）
+- 应用定义（注册表口径）：**43**（apps-data.js `from './apps/'` import 行，#267 同口径）
+- 形态分布：iframe **33**（单文件自包含，`apps/<dir>/index.html`）+ native **10**（`js/apps/<file>.js` 定义）
+- 三源对账：import 行 43 = 定义解析 43 = 表格行 43；iframeAppContent 唯一引用路径 36 = apps/ 含 index.html 目录 36（#267 countIframeApps 口径）
+- 「用途：」尾注：43 条非空且两两唯一（#296 契约，生成时强检，缺失/重复即红）
 - 安装面口径（catalog.json，两口径分开列不混计）：外部站点（externals）**10**（#172 轻量壳）+ 演示安装包（apps）**1**（.mdapp 全链）
 
 ## 44 个应用定义（apps-data.js 顺序）
@@ -47,7 +47,7 @@
 | 27 | game2048 | 2048 接龙 | 滑块拼图——同值合并冲高分 | iframe | apps/game2048/index.html |
 | 28 | books | 图书 | 图书与 PDF 双页阅读——书架、翻页缩放与全文搜索 | iframe | apps/books/index.html |
 | 29 | files | 文件 | VFS 目录浏览与文件操作 | native | js/apps/files.js |
-| 30 | recorder | 录音机 | 录音录制与回放管理 | native | js/apps/recorder.js |
+| 30 | recorder | 录音机 | 录音录制与回放管理 | iframe | apps/stt/index.html |
 | 31 | installer | 安装包 | 包导入安装与卸载托管 | native | js/apps/installer.js |
 | 32 | reaction | 反应力测试 | 响应时长测量与最佳成绩 | iframe | apps/reaction/index.html |
 | 33 | word | 每日单词 | 词库卡片翻转学习 | iframe | apps/word/index.html |
@@ -55,13 +55,12 @@
 | 35 | code-editor | 代码编辑器 | 代码编辑与浏览器内交互执行 | iframe | apps/code-editor/index.html |
 | 36 | midi-player | MIDI 播放器 | MIDI 播放与卷帘可视化 | iframe | apps/midi-player/index.html |
 | 37 | ocr | OCR 文字识别 | 离线图片文本提取 | iframe | apps/ocr/index.html |
-| 38 | stt | 语音转文字 | 实时听写转写 | iframe | apps/stt/index.html |
-| 39 | radio | 收音机 | 电台检索与直播播放 | iframe | apps/radio/index.html |
-| 40 | driving | 驾考题库 | 科目练习与刷题模式 | iframe | apps/driving/index.html |
-| 41 | typing | 打字练习 | 打字练习与逐字比对 | iframe | apps/typing/index.html |
-| 42 | markdown | Markdown | 编辑预览与文档互通 | iframe | apps/markdown/index.html |
-| 43 | chess | Chess | 规则对弈与 AI 对局 | iframe | apps/chess/index.html |
-| 44 | clock93 | 时钟 9.3 | 时钟 9.3 Gastown——五 tab 闹钟/世界时钟/计时器/秒表/就寝交互 | iframe | apps/clock-app/index.html |
+| 38 | radio | 收音机 | 电台检索与直播播放 | iframe | apps/radio/index.html |
+| 39 | driving | 驾考题库 | 科目练习与刷题模式 | iframe | apps/driving/index.html |
+| 40 | typing | 打字练习 | 打字练习与逐字比对 | iframe | apps/typing/index.html |
+| 41 | markdown | Markdown | 编辑预览与文档互通 | iframe | apps/markdown/index.html |
+| 42 | chess | Chess | 规则对弈与 AI 对局 | iframe | apps/chess/index.html |
+| 43 | clock93 | 时钟 9.3 | 时钟 9.3 Gastown——五 tab 闹钟/世界时钟/计时器/秒表/就寝交互 | iframe | apps/clock-app/index.html |
 
 ## 外部站点（catalog.json externals · #172 外部 Pages 项目轻量壳）
 

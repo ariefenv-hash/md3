@@ -189,7 +189,7 @@
     {
       "path": "aosp-desktop/css/pull-panels.css",
       "kind": "css",
-      "lines": 2673,
+      "lines": 2679,
       "threshold": 3000,
       "exceeds3000": false,
       "exempt": false,
@@ -264,19 +264,19 @@
           "text": "A17 OverlayShade.kt 真值（config_isFullWidthShade=true）"
         },
         {
-          "line": 2045,
+          "line": 2051,
           "text": "v7.85 Panels 面板模式弹层"
         },
         {
-          "line": 2146,
+          "line": 2152,
           "text": "v11.57 classic 统一 Shade 平板收敛（用户指令车道）"
         },
         {
-          "line": 2202,
+          "line": 2208,
           "text": "v7.88 音量对话框（res/layout/volume_dialog.xml 1:1）"
         },
         {
-          "line": 2555,
+          "line": 2561,
           "text": "v9.81 #203 PagedTileLayout 分页布局"
         }
       ],
@@ -1010,7 +1010,7 @@
   ],
   "totals": {
     "files": 6,
-    "lines": 15040,
+    "lines": 15046,
     "over3000": 1,
     "violations": 0,
     "exemptHits": 1

@@ -18,6 +18,8 @@
 
 import { emitToApp, inferSenderAppId } from './app-bus.js';
 import { openApp } from './app-window.js';
+import { resolveAppHost } from './app-host-alias.js';
+import { pushSubPage } from './page-stack.js';
 import { initialApps } from './apps-data.js';
 import { state } from './state.js';
 import { getAppIconSVG, hasAppIcon } from './app-icons.js';
@@ -56,7 +58,9 @@ function escapeHtml(s) {
 
 /** 应用深链：按 appId 打开应用；动画源优先取桌面图标 rect（与通知点击同款动画） */
 export function openAppById(appId, sourceRect) {
-  const idx = initialApps.findIndex((a) => a.id === appId);
+  const alias = resolveAppHost(appId);
+  const hostId = alias ? alias.host : appId;
+  const idx = initialApps.findIndex((a) => a.id === hostId);
   if (idx === -1) return false;
   let rect = sourceRect || null;
   if (!rect) {
@@ -69,6 +73,10 @@ export function openAppById(appId, sourceRect) {
     } catch (e) { /* 桌面未渲染时无动画源，退化为默认起点 */ }
   }
   openApp(idx, null, rect);
+  // 合并户口旧 id：打开宿主后直接切到真身所在页（pushSubPage 幂等，栈顶已是该页时零动画）
+  if (alias) {
+    try { pushSubPage(alias.pageIdx); } catch (e) { /* 宿主尚未挂载时由下次深链重试 */ }
+  }
   return true;
 }
 

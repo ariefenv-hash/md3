@@ -573,7 +573,7 @@
     },
     {
       "file": "aosp-desktop/js/app-bus.js",
-      "line": 213,
+      "line": 216,
       "cls": "data-whitelist",
       "originCheck": false,
       "dataCheck": true,
@@ -744,7 +744,7 @@
     },
     {
       "file": "aosp-desktop/js/share-sheet.js",
-      "line": 353,
+      "line": 361,
       "cls": "data-whitelist",
       "originCheck": false,
       "dataCheck": true,

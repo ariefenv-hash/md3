@@ -43,7 +43,7 @@ import terminal   from './apps/terminal.js'; // v8.40 #25：命令行终端 + �
 import codeEditor from './apps/code-editor.js'; // v8.50 #32：代码编辑器 + Python REPL 双页｜用途：代码编辑与浏览器内交互执行
 import midiPlayer from './apps/midi-player.js'; // v8.51 #56：MIDI 播放器（#12 P1·html-midi-player 钢琴卷帘）｜用途：MIDI 播放与卷帘可视化
 import ocr from './apps/ocr.js'; // v8.52 #58：OCR 文字识别（#12 P1·Tesseract.js 5 离线内嵌）｜用途：离线图片文本提取
-import stt from './apps/stt.js'; // v8.53 #59：语音转文字（#12 P1·Web Speech 原生实时听写）｜用途：实时听写转写
+// 语音转文字已并入 recorder 第二页（apps/stt 真身保留），旧 appId 由 app-host-alias 归一
 import radio from './apps/radio.js'; // v8.54 #61：收音机（#12 P1·radio-browser 电台目录 + https 直流）｜用途：电台检索与直播播放
 import driving from './apps/driving.js'; // v8.55 #62：驾考题库（#12 P2·本地题库 + 刷题模式）｜用途：科目练习与刷题模式
 import typing from './apps/typing.js'; // v9.06 #122：打字练习（#12 应用批·nightsky nstypepractise 一期：英文单词/句子/自由练习 + 逐字比对指示器）｜用途：打字练习与逐字比对
@@ -61,5 +61,5 @@ export const initialApps = [
   safari, phone, facetime, contacts,
   findmy, translate, game2048, books,
   // 第 2 页（新应用）
-  stocks, shortcuts, threes, dice, flow11, files, recorder, installer, reaction, word, terminal, codeEditor, midiPlayer, ocr, stt, radio, driving, typing, markdown, chess, // v9.13 #180：歌词制作（原 49 号）撤独立应用户口——并入 music 歌词制作二级界面，打轴核 apps/music/lyric-core.js；v9.16 #165：markdown 第 49 号；v9.94 #132：chess 为扩容位；（溢出格由 state.js 页容 24 严格分页自适应）
+  stocks, shortcuts, threes, dice, flow11, files, recorder, installer, reaction, word, terminal, codeEditor, midiPlayer, ocr, radio, driving, typing, markdown, chess, // v9.13 #180：歌词制作（原 49 号）撤独立应用户口——并入 music 歌词制作二级界面，打轴核 apps/music/lyric-core.js；v9.16 #165：markdown 第 49 号；v9.94 #132：chess 为扩容位；（溢出格由 state.js 页容 24 严格分页自适应）
 ];

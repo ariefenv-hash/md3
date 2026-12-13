@@ -367,6 +367,12 @@ class SharedRippleLayer {
         s.turbCache = computeTurbulenceUniforms(s.noisePhase);
       }
       const tu = s.turbCache;
+      // 逐会话注入 uOrigin（AOSP RippleAnimationSession 每会话 setOrigin(bounds 中心)）。
+      // 此前共享层只把视图中心算进 session.originX/Y，却从未写进 uniform —— shader 的
+      // center = mix(in_touch, in_origin, sat(progress*2)) 一直把 in_origin 停留在
+      // ExpressiveRippleSurface 初始化时的 canvas 中心 (w/2,h/2)，所有涟漪都朝屏幕中心
+      // 滑走：设置页行靠左/靠上时偏移最明显，即「点击涟漪错位」根因。
+      gl.uniform2f(U.uOrigin, s.originX, s.originY);
       gl.uniform2f(U.uTouch, s.touchX, s.touchY);
       gl.uniform1f(U.uProgress, s.progress);
       gl.uniform1f(U.uNoisePhase, s.noisePhase * 0.001);

@@ -202,3 +202,25 @@ describe('2026-12-06 涟漪后台清场', () => {
     expect(fx).toContain("removeEventListener('visibilitychange', this._onVisibilityHidden)");
   });
 });
+
+// ==================== 设置页涟漪错位根因守护（2026-12-13） ====================
+// AOSP RippleShader.java L107：center = mix(in_touch, in_origin, sat(in_progress*2))；
+// RippleDrawable.java L774 每会话 setOrigin(hotspotBounds 中心)。共享层此前把视图中心
+// 算进 session.originX/Y 却没写 uOrigin uniform，shader 一直拿 surface 初始化的
+// canvas 中心 → 涟漪朝屏幕中央滑走（设置页行靠左靠上时最明显）。
+describe('涟漪波心逐会话注入（点击涟漪错位根治）', () => {
+  it('_renderFrame 每会话 uniform2f(uOrigin, s.originX, s.originY)', () => {
+    expect(FX_SRC).toContain('gl.uniform2f(U.uOrigin, s.originX, s.originY);');
+    const i = FX_SRC.indexOf('gl.uniform2f(U.uOrigin, s.originX, s.originY);');
+    const draw = FX_SRC.indexOf('gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);');
+    expect(i).toBeGreaterThan(0);
+    expect(draw).toBeGreaterThan(i); // 注入必须先于本会话绘制
+  });
+  it('origin 与 touch 同源相对 canvas rect（设备像素域）', () => {
+    expect(FX_SRC).toContain('(rect.left + rect.width / 2 - crect.left) * dpr');
+    expect(FX_SRC).toContain('(e.clientX - crect.left) * dpr');
+  });
+  it('shader center 官方真值形态未被改写', () => {
+    expect(ENGINE_SRC).toContain('vec2 center = mix(uTouch, uOrigin, sat(uProgress * 2.0));');
+  });
+});

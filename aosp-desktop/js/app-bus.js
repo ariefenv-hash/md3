@@ -23,6 +23,7 @@
 // v11.61 假转发摘除：addSystemNotification/ICONS/getAppIconSVG/hasAppIcon 四 import
 // 随 deliveryNotification 一并退役（唯一消费点在案）。
 import { initialApps } from './apps-data.js';
+import { hostAppId } from './app-host-alias.js';
 
 const MAX_PENDING_PER_APP = 24; // 每应用排队上限，防止 dataURL 级大消息无限堆积
 
@@ -95,6 +96,8 @@ function queueFor(appId, entry) {
  */
 export function emitToApp(appId, event, payload, from) {
   if (!appId || !event) return;
+  // 合并户口旧 id 归一：投递与 pending 队列都按宿主 id 记账（stt/zip/python/pdf 深链）
+  appId = hostAppId(appId);
   // v7.6：相机拍照同步落入虚拟文件系统 /photos —— 此前照片只存在相机应用自己的
   // localStorage 相册里，「文件」管理器的 photos 目录永远看不到拍摄产物
   if (event === 'photo/captured' && from === 'camera') persistCapturedPhoto(payload);
