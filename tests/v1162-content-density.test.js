@@ -129,6 +129,7 @@ describe('v1162 · E P1 主战场', () => {
       expect(html, id).toContain('data-cd-layer');
       expect(html, id).toContain('data-cd-nav');
       expect(html, id).toContain('data-cd-open');
+      expect(html, id).toContain('data-cd-empty');
       expect((html.match(/data-cd-entry/g) || []).length, id).toBeGreaterThanOrEqual(6);
       expect((html.match(/data-cd-pane/g) || []).length, id).toBeGreaterThanOrEqual(2);
       expect(byId[id].detail.entries, id).toBeGreaterThanOrEqual(6);

@@ -182,7 +182,7 @@
 /* P1 内容资料层：同页次级内容面，扁平态 surface-container 分层，零渐变零阴影。
    顶部为紧凑文字分段条，无大图标无大标题；应用打开即主内容，资料层按需展开。 */
 .cd-entry{position:fixed;right:14px;bottom:14px;z-index:60;min-height:44px;padding:0 18px;border:1px solid var(--md-outline-variant);border-radius:var(--md-r-full,999px);background:var(--md-secondary-container);color:var(--md-on-secondary-container);font:inherit;font-size:12px;cursor:pointer}
-.cd-layer{position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;gap:8px;padding:10px 12px 12px;overflow:auto;background:var(--md-surface-container-low);color:var(--md-on-surface);font-family:var(--md-font,var(--md-text-font,system-ui,sans-serif))}
+.cd-layer{position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;gap:8px;padding:10px 12px 12px;overflow:auto;background:var(--md-surface-container-low);color:var(--md-on-surface);font-family:inherit}
 .cd-hide{display:none!important}
 .cd-nav{display:flex;gap:6px;flex:0 0 auto}
 .cd-tab{flex:1;min-height:44px;padding:0 10px;border:1px solid var(--md-outline-variant);border-radius:var(--md-r-full,999px);background:transparent;color:var(--md-on-surface-variant);font:inherit;font-size:12px;cursor:pointer}
@@ -302,7 +302,7 @@ window.addEventListener('message', function (e) {
 <div class="cd-item" data-cd-entry><b>置信度</b><span><span class="cd-em">分段信息</span> · 低置信段标记</span></div>
 <div class="cd-item" data-cd-entry><b>深链</b><span><span class="cd-em">ocr 缓冲</span> · 防首帧丢失</span></div>
 </div>
-<div class="cd-empty empty-state cd-hide">暂无内容</div>
+<div class="cd-empty cd-hide" data-cd-empty>当前未收录资料</div>
 <div class="cd-detail" data-cd-detail>识别引擎为离线内嵌的 Tesseract.js，语言包随包分发；所有输出走 textContent，无 innerHTML。</div>
 </div>
 <div class="cd-pane cd-hide" data-cd-pane="B" role="tabpanel">
@@ -311,13 +311,13 @@ window.addEventListener('message', function (e) {
 <div class="cd-item" data-cd-entry><b>复制</b><span><span class="cd-em">一键复制</span> · 全文或选中段</span></div>
 <div class="cd-item" data-cd-entry><b>导出</b><span><span class="cd-em">写入 VFS</span> · /documents/ 下留存</span></div>
 <div class="cd-item" data-cd-entry><b>历史</b><span><span class="cd-em">最近识别</span> · 回填结果区</span></div>
-<div class="cd-item" data-cd-entry><b>空状态</b><span><span class="cd-em">尚未识别</span> · 提示先选图</span></div>
+<div class="cd-item" data-cd-entry><b>初始态</b><span><span class="cd-em">尚未识别</span> · 提示先选图</span></div>
 <div class="cd-item" data-cd-entry><b>多语言</b><span><span class="cd-em">语言选择</span> · 按已内嵌包列出</span></div>
 <div class="cd-item" data-cd-entry><b>错误</b><span><span class="cd-em">引擎失败</span> · 给可恢复提示</span></div>
 <div class="cd-item" data-cd-entry><b>零外发</b><span><span class="cd-em">无云端 API</span> · 图片不出本机</span></div>
 <div class="cd-item" data-cd-entry><b>字体</b><span><span class="cd-em">等宽结果</span> · 对齐原文行</span></div>
 </div>
-<div class="cd-empty empty-state cd-hide">暂无内容</div>
+<div class="cd-empty cd-hide" data-cd-empty>当前未收录资料</div>
 <div class="cd-detail" data-cd-detail>识别引擎为离线内嵌的 Tesseract.js，语言包随包分发；所有输出走 textContent，无 innerHTML。</div>
 </div>
 </section>

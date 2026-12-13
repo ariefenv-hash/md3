@@ -114,7 +114,7 @@
 /* P1 内容资料层：同页次级内容面，扁平态 surface-container 分层，零渐变零阴影。
    顶部为紧凑文字分段条，无大图标无大标题；应用打开即主内容，资料层按需展开。 */
 .cd-entry{position:fixed;right:14px;bottom:14px;z-index:60;min-height:44px;padding:0 18px;border:1px solid var(--md-outline-variant);border-radius:var(--md-r-full,999px);background:var(--md-secondary-container);color:var(--md-on-secondary-container);font:inherit;font-size:12px;cursor:pointer}
-.cd-layer{position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;gap:8px;padding:10px 12px 12px;overflow:auto;background:var(--md-surface-container-low);color:var(--md-on-surface);font-family:var(--md-font,var(--md-text-font,system-ui,sans-serif))}
+.cd-layer{position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;gap:8px;padding:10px 12px 12px;overflow:auto;background:var(--md-surface-container-low);color:var(--md-on-surface);font-family:inherit}
 .cd-hide{display:none!important}
 .cd-nav{display:flex;gap:6px;flex:0 0 auto}
 .cd-tab{flex:1;min-height:44px;padding:0 10px;border:1px solid var(--md-outline-variant);border-radius:var(--md-r-full,999px);background:transparent;color:var(--md-on-surface-variant);font:inherit;font-size:12px;cursor:pointer}
@@ -510,7 +510,7 @@
 <div class="cd-item" data-cd-entry><b>attempts</b><span><span class="cd-em">最近尝试</span> · 仅保留最近若干轮</span></div>
 <div class="cd-item" data-cd-entry><b>误触</b><span><span class="cd-em">提前点击</span> · 就绪前点击计为无效轮</span></div>
 </div>
-<div class="cd-empty empty-state cd-hide">暂无内容</div>
+<div class="cd-empty cd-hide" data-cd-empty>当前未收录资料</div>
 <div class="cd-detail" data-cd-detail>分级阈值与提示文案来自 Human Benchmark 口径；信号色为交通灯功能语义色，属功能位硬编码，不随动态取色漂移。</div>
 </div>
 <div class="cd-pane cd-hide" data-cd-pane="B" role="tabpanel">
@@ -525,7 +525,7 @@
 <div class="cd-item" data-cd-entry><b>色觉</b><span><span class="cd-em">亮度差</span> · 信号面同时带文案提示</span></div>
 <div class="cd-item" data-cd-entry><b>键盘</b><span><span class="cd-em">空格/回车</span> · 舞台可聚焦后按键作答</span></div>
 </div>
-<div class="cd-empty empty-state cd-hide">暂无内容</div>
+<div class="cd-empty cd-hide" data-cd-empty>当前未收录资料</div>
 <div class="cd-detail" data-cd-detail>分级阈值与提示文案来自 Human Benchmark 口径；信号色为交通灯功能语义色，属功能位硬编码，不随动态取色漂移。</div>
 </div>
 </section>

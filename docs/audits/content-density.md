@@ -18,7 +18,7 @@
 | D1 | 次级内容面 | `data-cd-pane` ≥ 2 |
 | D2 | 内容切换导航 | `data-cd-nav` ≥ 1 且 `data-cd-tab` ≥ 2 |
 | D3 | 内容承载点 | `data-cd-list` / `data-cd-stat` / `data-cd-detail` 合计 ≥ 3 |
-| D4 | 空状态 | `empty-state` 或空状态文案 ≥ 1 |
+| D4 | 空状态 | `data-cd-empty` 或 `empty-state` / 空状态文案 ≥ 1 |
 | D5 | 静态内容条目 | `data-cd-entry` ≥ 6 |
 | D6 | 直接内容面 | 零启动壳标记，且内容面无初始 `hidden` |
 

@@ -80,7 +80,7 @@ export function densityOf(text) {
     D1: panes >= 2,
     D2: nav >= 1 && tabs >= 2,
     D3: carriers >= 3,
-    D4: EMPTY_WORDS.test(bare),
+    D4: /data-cd-empty\b/.test(bare) || EMPTY_WORDS.test(bare),
     D5: entries >= 6,
     D6: !LAUNCHER_RE.test(bare) && !/data-cd-pane[^>]*\bhidden\b/.test(bare),
   };
@@ -149,7 +149,7 @@ function renderMd(d) {
   L.push('| D1 | 次级内容面 | `data-cd-pane` ≥ 2 |');
   L.push('| D2 | 内容切换导航 | `data-cd-nav` ≥ 1 且 `data-cd-tab` ≥ 2 |');
   L.push('| D3 | 内容承载点 | `data-cd-list` / `data-cd-stat` / `data-cd-detail` 合计 ≥ 3 |');
-  L.push('| D4 | 空状态 | `empty-state` 或空状态文案 ≥ 1 |');
+  L.push('| D4 | 空状态 | `data-cd-empty` 或 `empty-state` / 空状态文案 ≥ 1 |');
   L.push('| D5 | 静态内容条目 | `data-cd-entry` ≥ 6 |');
   L.push('| D6 | 直接内容面 | 零启动壳标记，且内容面无初始 `hidden` |');
   L.push('');

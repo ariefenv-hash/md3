@@ -147,7 +147,7 @@
 /* P1 内容资料层：同页次级内容面，扁平态 surface-container 分层，零渐变零阴影。
    顶部为紧凑文字分段条，无大图标无大标题；应用打开即主内容，资料层按需展开。 */
 .cd-entry{position:fixed;right:14px;bottom:14px;z-index:60;min-height:44px;padding:0 18px;border:1px solid var(--md-outline-variant);border-radius:var(--md-r-full,999px);background:var(--md-secondary-container);color:var(--md-on-secondary-container);font:inherit;font-size:12px;cursor:pointer}
-.cd-layer{position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;gap:8px;padding:10px 12px 12px;overflow:auto;background:var(--md-surface-container-low);color:var(--md-on-surface);font-family:var(--md-font,var(--md-text-font,system-ui,sans-serif))}
+.cd-layer{position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;gap:8px;padding:10px 12px 12px;overflow:auto;background:var(--md-surface-container-low);color:var(--md-on-surface);font-family:inherit}
 .cd-hide{display:none!important}
 .cd-nav{display:flex;gap:6px;flex:0 0 auto}
 .cd-tab{flex:1;min-height:44px;padding:0 10px;border:1px solid var(--md-outline-variant);border-radius:var(--md-r-full,999px);background:transparent;color:var(--md-on-surface-variant);font:inherit;font-size:12px;cursor:pointer}
@@ -741,7 +741,7 @@ window.addEventListener('message', function (e) {
 <div class="cd-item" data-cd-entry><b>时长</b><span><span class="cd-em">计时显示</span> · 本次会话累计</span></div>
 <div class="cd-item" data-cd-entry><b>零外发</b><span><span class="cd-em">不接第三方</span> · 无云端 AI 修正</span></div>
 </div>
-<div class="cd-empty empty-state cd-hide">暂无内容</div>
+<div class="cd-empty cd-hide" data-cd-empty>当前未收录资料</div>
 <div class="cd-detail" data-cd-detail>所有动态输出走 textContent；历史记录最近若干条镜像到 VFS /documents/，用于跨设备找回。</div>
 </div>
 <div class="cd-pane cd-hide" data-cd-pane="B" role="tabpanel">
@@ -753,10 +753,10 @@ window.addEventListener('message', function (e) {
 <div class="cd-item" data-cd-entry><b>字数</b><span><span class="cd-em">实时统计</span> · 底部计数</span></div>
 <div class="cd-item" data-cd-entry><b>历史</b><span><span class="cd-em">最近记录</span> · localStorage 与 VFS 双落盘</span></div>
 <div class="cd-item" data-cd-entry><b>回填</b><span><span class="cd-em">点击历史</span> · 写回结果区</span></div>
-<div class="cd-item" data-cd-entry><b>空状态</b><span><span class="cd-em">尚无内容</span> · 点按麦克风开始</span></div>
+<div class="cd-item" data-cd-entry><b>初始态</b><span><span class="cd-em">尚未收录</span> · 点按麦克风开始</span></div>
 <div class="cd-item" data-cd-entry><b>深链</b><span><span class="cd-em">stt 缓冲</span> · HTML 解析期先暂存</span></div>
 </div>
-<div class="cd-empty empty-state cd-hide">暂无内容</div>
+<div class="cd-empty cd-hide" data-cd-empty>当前未收录资料</div>
 <div class="cd-detail" data-cd-detail>所有动态输出走 textContent；历史记录最近若干条镜像到 VFS /documents/，用于跨设备找回。</div>
 </div>
 </section>

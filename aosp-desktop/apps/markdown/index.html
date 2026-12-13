@@ -218,7 +218,7 @@
 /* P1 内容资料层：同页次级内容面，扁平态 surface-container 分层，零渐变零阴影。
    顶部为紧凑文字分段条，无大图标无大标题；应用打开即主内容，资料层按需展开。 */
 .cd-entry{position:fixed;right:14px;bottom:14px;z-index:60;min-height:44px;padding:0 18px;border:1px solid var(--md-outline-variant);border-radius:var(--md-r-full,999px);background:var(--md-secondary-container);color:var(--md-on-secondary-container);font:inherit;font-size:12px;cursor:pointer}
-.cd-layer{position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;gap:8px;padding:10px 12px 12px;overflow:auto;background:var(--md-surface-container-low);color:var(--md-on-surface);font-family:var(--md-font,var(--md-text-font,system-ui,sans-serif))}
+.cd-layer{position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;gap:8px;padding:10px 12px 12px;overflow:auto;background:var(--md-surface-container-low);color:var(--md-on-surface);font-family:inherit}
 .cd-hide{display:none!important}
 .cd-nav{display:flex;gap:6px;flex:0 0 auto}
 .cd-tab{flex:1;min-height:44px;padding:0 10px;border:1px solid var(--md-outline-variant);border-radius:var(--md-r-full,999px);background:transparent;color:var(--md-on-surface-variant);font:inherit;font-size:12px;cursor:pointer}
@@ -642,7 +642,7 @@
 <div class="cd-item" data-cd-entry><b>| 表格 |</b><span><span class="cd-em">表格</span> · GFM 语法</span></div>
 <div class="cd-item" data-cd-entry><b>---</b><span><span class="cd-em">分隔线</span> · 水平规则</span></div>
 </div>
-<div class="cd-empty empty-state cd-hide">暂无内容</div>
+<div class="cd-empty cd-hide" data-cd-empty>当前未收录资料</div>
 <div class="cd-detail" data-cd-detail>渲染链为 marked 解析 + sanitize 白名单闸；文档持久化走 __system.fs，不引入外部字体或脚本。</div>
 </div>
 <div class="cd-pane cd-hide" data-cd-pane="B" role="tabpanel">
@@ -653,11 +653,11 @@
 <div class="cd-item" data-cd-entry><b>文档库</b><span><span class="cd-em">VFS</span> · /documents/ 下读写</span></div>
 <div class="cd-item" data-cd-entry><b>文件名</b><span><span class="cd-em">保存</span> · 写入路径可指定</span></div>
 <div class="cd-item" data-cd-entry><b>字号</b><span><span class="cd-em">手柄滑条</span> · 统一滑块组件</span></div>
-<div class="cd-item" data-cd-entry><b>空状态</b><span><span class="cd-em">空文档</span> · 提示从模板开始</span></div>
+<div class="cd-item" data-cd-entry><b>初始态</b><span><span class="cd-em">空文档</span> · 提示从模板开始</span></div>
 <div class="cd-item" data-cd-entry><b>快捷键</b><span><span class="cd-em">常用操作</span> · 见键位映射</span></div>
 <div class="cd-item" data-cd-entry><b>离线</b><span><span class="cd-em">无 CDN</span> · marked 已 vendor</span></div>
 </div>
-<div class="cd-empty empty-state cd-hide">暂无内容</div>
+<div class="cd-empty cd-hide" data-cd-empty>当前未收录资料</div>
 <div class="cd-detail" data-cd-detail>渲染链为 marked 解析 + sanitize 白名单闸；文档持久化走 __system.fs，不引入外部字体或脚本。</div>
 </div>
 </section>

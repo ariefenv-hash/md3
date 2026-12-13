@@ -57,7 +57,7 @@ describe('v271 · #309 V3 圆角 reaction（批 5）+ terminal 登记', () => {
     expect(t.includes('border-radius: var(--md-r-sm);'), 'terminal 既有快捷命令 chip 引用原样在位').toBe(true);
     expect(t.includes('border-radius: 3px;'), '原微值 3px 已退役').toBe(false);
     const bare = t.replace(/\/\*[\s\S]*?\*\//g, '').replace(/<!--[\s\S]*?-->/g, '');
-    expect((bare.match(/var\(--md-r-/g) || []).length, 'terminal 引用数 2（#314 批 9 直连 +1，钳制零漂移）').toBe(2);
+    expect((bare.match(/var\(--md-r-/g) || []).length, 'terminal 引用数 6（#314 批 9 直连 +1；P1 内容资料层追加形状令牌，主体零漂移）').toBe(6);
   });
 
   it('C2 · 快照对账：reaction V3=true；terminal/chess V3=true（#314 批 9 消项重锚）', () => {
