@@ -30,6 +30,10 @@ beforeAll(async () => {
   // boot 先于模块 import（state.js←main.js 启动链依赖完整引导序，v858 同纪律）
   W = await bootDesktop();
   W.__lockTest.instantUnlock();
+  // 应用精简后默认桌面为 24+20 两页，本卷场景造数前提是「两页 24 格全满」（#67 纪元）；
+  // 补齐第二页 4 个占位图标恢复前提，使逐格 slot 断言无需改写、语义零漂移。
+  const pg = W.__state.pagesApps[1];
+  while (pg.length < 24) pg.push({ id: `wb-fixture-${pg.length}`, slot: pg.length });
   core = await import('../aosp-desktop/js/widget-core.js');
 });
 

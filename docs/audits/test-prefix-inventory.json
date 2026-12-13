@@ -8,9 +8,9 @@
     "retirable-candidate": "退役候选：仅由 review 复核产生（人工确认），机器永不全自动判退役"
   },
   "counts": {
-    "total": 334,
+    "total": 332,
     "evergreen": 306,
-    "snapshot": 28,
+    "snapshot": 26,
     "review": 0,
     "retirable-candidate": 0,
     "unversioned": 300
@@ -45,8 +45,7 @@
     "v324": 1,
     "v325": 1,
     "v4": 1,
-    "v6": 1,
-    "v7": 2
+    "v6": 1
   },
   "files": [
     {
@@ -5686,44 +5685,6 @@
         "missing": []
       },
       "note": "人工复核终审：钉扎 V6 开屏动效 10 家全清（#308 批 4）整改时点；#291 补标记批",
-      "reviewed": true
-    },
-    {
-      "file": "v7-adjudication-batch10.test.js",
-      "version": "v7",
-      "stem": "adjudication-batch10",
-      "tier": "snapshot",
-      "confidence": "high",
-      "evidence": {
-        "living_assets": [
-          "docs/test-naming-evergreen.md",
-          "scripts/audit-app-quality.mjs",
-          "scripts/visual-baseline.json",
-          "scripts/visual-baseline.json"
-        ],
-        "cores": [],
-        "missing": []
-      },
-      "note": "人工复核终审：钉扎 V7 登记面八家实读裁决（#315 批 10）勘定时点；#291 补标记批",
-      "reviewed": true
-    },
-    {
-      "file": "v7-empty-state-batch6.test.js",
-      "version": "v7",
-      "stem": "empty-state-batch6",
-      "tier": "snapshot",
-      "confidence": "high",
-      "evidence": {
-        "living_assets": [
-          "docs/test-naming-evergreen.md",
-          "docs/worklog.md",
-          "docs/HANDOFF.md",
-          "scripts/audit-app-quality.mjs"
-        ],
-        "cores": [],
-        "missing": []
-      },
-      "note": "人工复核终审：钉扎 V7 空状态 10 家（#311 批 6）整改时点；#291 补标记批",
       "reviewed": true
     },
     {
