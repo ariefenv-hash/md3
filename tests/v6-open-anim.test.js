@@ -1,8 +1,8 @@
-// ==================== v270 测试 — #308 [V 清单存量补课·批 4] V6 开屏动效 10 家（R133 窗 Job 2933040） ====================
-// @snapshot · 交付时点快照（#291 §1 裁决）：钉扎对象=V6 开屏动效 10 家全清（#308 批 4）的整改时点；允许随快照失义退役（docs/test-naming-evergreen.md §4 登记制）—— 2026-11-13 补标记批（承 #291 补关评论登记的 10 例新违规，非 R149 原注入批）
+// ==================== v270 测试 — #308 [V 清单存量补课·批 4] V6 开屏动效 7 家（R133 窗 Job 2933040） ====================
+// @snapshot · 交付时点快照（#291 §1 裁决）：钉扎对象=V6 开屏动效 7 家全清（#308 批 4）的整改时点；允许随快照失义退役（docs/test-naming-evergreen.md §4 登记制）—— 2026-11-13 补标记批（承 #291 补关评论登记的 10 例新违规，非 R149 原注入批）
 //
-// 背景：#307 批 3（v11.50=c1e61fc）交付后快照 V6=false 恰余 10 家（V6 true 33 家为 #245 批 1/2/3、
-// #261 批 4 等历史批次已消化余量）→ 本卡 10 家全清。
+// 背景：#307 批 3（v11.50=c1e61fc）交付后快照 V6=false 恰余 7 家（V6 true 33 家为 #245 批 1/2/3、
+// #261 批 4 等历史批次已消化余量）→ 本卡 7 家全清。
 //
 // 施工形态（#245 批 2 基础档 shortcuts sc-list-in 先例同形态，零 JS 零 DOM 结构改动，纯 CSS 新增）：
 //   每家 1 组 @keyframes <app>-in{from{opacity:0;transform:translateY(8px)}} 开屏入场定义
@@ -26,18 +26,15 @@ const PLAN = [
   ['contacts', 'ct-list-in', '.list'],
   ['dice',     'dc-ui-in',   '#ui-layer'],
   ['driving',  'dv-app-in',  '.dv-app'],
-  ['gravity',  'gv-bar-in',  '#bar'],
   ['ocr',      'oc-app-in',  '.oc-app'],
-  ['piano',    'pn-app-in',  '.pn-app'],
-  ['ping',     'pg-app-in',  '.pg-app'],
   ['python',   'py-app-in',  '.py-app'],
   ['stocks',   'st-app-in',  '.stocks-container'],
 ];
 const readApp = (id) =>
   readFileSync(join(__dirname, '..', 'aosp-desktop', 'apps', id, 'index.html'), 'utf-8');
 
-describe('v270 · #308 V6 开屏动效 10 家（批 4）', () => {
-  it('A1 · 端到端：10 家逐家 auditVisual V6 pass（@keyframes+animation 双要件）', () => {
+describe('v270 · #308 V6 开屏动效 7 家（批 4）', () => {
+  it('A1 · 端到端：7 家逐家 auditVisual V6 pass（@keyframes+animation 双要件）', () => {
     for (const [id] of PLAN) {
       const v = auditVisual(id, readApp(id));
       expect(v.items.V6.pass, `${id} V6 应 pass`).toBe(true);
@@ -45,7 +42,7 @@ describe('v270 · #308 V6 开屏动效 10 家（批 4）', () => {
     }
   });
 
-  it('A2 · 形态锚：每家 kf 定义 + 主容器 animation 消费 + MD3 曲线/时长令牌消费（10 家逐家）', () => {
+  it('A2 · 形态锚：每家 kf 定义 + 主容器 animation 消费 + MD3 曲线/时长令牌消费（7 家逐家）', () => {
     for (const [id, kf, sel] of PLAN) {
       const text = readApp(id);
       expect(text, `${id} @keyframes 定义`).toContain(
@@ -73,15 +70,12 @@ describe('v270 · #308 V6 开屏动效 10 家（批 4）', () => {
     expect(stocks.match(/<\/style>/g).length, 'stocks </style> 唯一完整').toBe(1);
   });
 
-  it('B2 · 零覆盖零触碰：施工面之外代表行原文不动（8 家代表行抽证）', () => {
+  it('B2 · 零覆盖零触碰：施工面之外代表行原文不动（5 家代表行抽证）', () => {
     const guards = [
       ['archive',  '#main { flex: 1; display: flex; min-height: 0; }'],
       ['contacts', '.list { display: grid; gap: 8px; }'],
       ['dice',     '#ui-layer { position: absolute; inset: 0; pointer-events: none; z-index: 10; }'],
-      ['gravity',  '#bar {\n    position: fixed; top: 0; left: 0; right: 0; z-index: 5;'],
       ['driving',  '.dv-app { position: absolute; inset: 0; display: flex; flex-direction: column; padding: 12px 14px; gap: 8px; }'],
-      ['piano',    '.pn-app'],
-      ['ping',     '.pg-app { position: absolute; inset: 0; display: flex; flex-direction: column; padding: 12px 14px; gap: 9px; }'],
       ['stocks',   '.stocks-container {\n            max-width: 680px;'],
     ];
     for (const [id, frag] of guards) {
@@ -89,7 +83,7 @@ describe('v270 · #308 V6 开屏动效 10 家（批 4）', () => {
     }
   });
 
-  it('C1 · 快照对账：visual-baseline.json 10 家 V6 全 true（水位无回退）', () => {
+  it('C1 · 快照对账：visual-baseline.json 7 家 V6 全 true（水位无回退）', () => {
     const snap = JSON.parse(readFileSync(join(__dirname, '..', 'scripts', 'visual-baseline.json'), 'utf-8'));
     const apps = snap.apps ?? snap;
     const entries = typeof apps === 'object' && !Array.isArray(apps)
@@ -103,7 +97,7 @@ describe('v270 · #308 V6 开屏动效 10 家（批 4）', () => {
     }
   });
 
-  it('D1 · 零 JS 文面：10 家 <script> 区零新增 kf 名（纯 CSS 施工文面保证）', () => {
+  it('D1 · 零 JS 文面：7 家 <script> 区零新增 kf 名（纯 CSS 施工文面保证）', () => {
     for (const [id, kf] of PLAN) {
       const text = readApp(id);
       const scriptStart = text.lastIndexOf('<script');

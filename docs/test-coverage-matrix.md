@@ -54,10 +54,10 @@
 | ocr | OCR 文字识别 | iframe | ocr | `ocrCore` | 1/1 | 5 | 18 | core-full |
 | stt | 语音转文字 | iframe | stt | `sttCore` | 1/1 | 3 | 18 | core-full |
 | radio | 收音机 | iframe | radio | `radioCore` | 1/1 | 3 | 22 | core-full |
-| driving | 驾考题库 | iframe | driving | `drivingCore` | 1/1 | 3 | 18 | core-full |
+| driving | 驾考题库 | iframe | driving | `drivingCore` | 1/1 | 3 | 19 | core-full |
 | typing | 打字练习 | iframe | typing | `typingCore`、`wordCore` | 2/2 | 5 | 22 | core-full |
-| markdown | Markdown | iframe | markdown | `markdownCore` | 1/1 | 4 | 15 | core-full |
-| chess | Chess | iframe | chess | `chessCore` | 1/1 | 7 | 29 | core-full |
+| markdown | Markdown | iframe | markdown | `markdownCore` | 1/1 | 4 | 16 | core-full |
+| chess | Chess | iframe | chess | `chessCore` | 1/1 | 7 | 28 | core-full |
 | clock93 | 时钟 9.3 | iframe | clock-app | — | — | 8 | 7 | ref-only |
 
 ## 共享层 core（零单应用归属，如实登记）

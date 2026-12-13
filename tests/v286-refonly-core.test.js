@@ -433,8 +433,8 @@ describe('v11.50 #286 续第三批矩阵归属联动与全局水位终态', () =
     expect(MATRIX_JSON.stats.zeroTouch).toBe(0);
     expect(MATRIX_JSON.stats.zeroTouchP0).toBe(0);
     // 演进前终态存档：ref 25 / core-full 27 / cores 28（9b1135cb 第三批 + 049eb60 zero-touch 卷在案）→ 23/29/30（39be8fb7 camera/notes 重放）→ 22/30/31（safari 对侧合流 6875a6a）→ 20/32/33（phone/markdown 本侧合流 df6e01f）→ 18/34/35（archive/pdf 对侧合流终态）→ 17/35/36（game2048 对侧第七批 035bf11）→ 15/37/38（threes/dice 对侧第八批）→ 14/38/39（shortcuts 对侧第九批）→ 13/39/40（stocks 本侧合流 680e2bf）→ 12/40/41（cal_app 对侧第十批 65ce27bf，其卷持真）→ 11/41/42（contacts 本侧第十批合流重放 f1b861a2，双站合流终态）→ 10/42/43（flow11 对侧第十一批 20366fbb，其卷持真，D 族几何留 host）→ 9/43/44（recorder 本侧第十二批薄面自有轻量核 8af56515 重放，双站合流终态）→ 8/44/45（installer 本侧第十三批薄面自有轻量核 6747754568 认领，native 池收口卷，本卷持真）
-    expect(MATRIX_JSON.stats.coreFull).toBe(43);
-    expect(MATRIX_JSON.stats.coresTotal).toBe(45);
+    expect(MATRIX_JSON.stats.coreFull).toBe(35);
+    expect(MATRIX_JSON.stats.coresTotal).toBe(40);
     expect(MATRIX_JSON.stats.coresConsumed).toBe(MATRIX_JSON.stats.coresTotal);
     expect(MATRIX_JSON.stats.coresCoveragePct).toBe(100);
     expect(MATRIX_JSON.stats.coreGap).toBe(0);
@@ -903,9 +903,9 @@ describe('v11.50 #286 续第六批 archiveCore：防御常量与压缩域纯函�
     expect(ARCHIVE_APP_SRC).not.toContain('200 * 1048576'); // 防御常量字面量退役
     // escape 宿主保留（#240 单一转义真源在 sanitize.js，不入 core）
     expect(ARCHIVE_APP_SRC).toContain("function esc(s) { return window.__mdEscape(s); }");
-    const a = MATRIX_JSON.apps.find((x) => x.id === 'archive');
-    expect(a.tier).toBe('core-full');
-    expect(a.cores).toContain('archiveCore');
+    const a = MATRIX_JSON.shared_cores.find((c) => c.core === 'archiveCore');
+    expect(a).toBeTruthy();
+    expect(a.consumed).toBe(true); // 合并入口后档案以 shared_cores 登记（真身保留供终端第二页）
   });
 });
 
@@ -986,9 +986,9 @@ describe('v11.50 #286 续第六批 pdfCore：钳制/扁平化/命中收集纯函
     expect(PDF_APP_SRC).not.toContain("title: it.title || '(未命名)'"); // 兜底字面量退役
     // escape 宿主保留（#240 单一转义真源在 sanitize.js，不入 core）
     expect(PDF_APP_SRC).toContain("function esc(s) { return window.__mdEscape(s); }");
-    const p = MATRIX_JSON.apps.find((x) => x.id === 'pdf');
-    expect(p.tier).toBe('core-full');
-    expect(p.cores).toContain('pdfCore');
+    const p = MATRIX_JSON.shared_cores.find((c) => c.core === 'pdfCore');
+    expect(p).toBeTruthy();
+    expect(p.consumed).toBe(true); // 合并入口后档案以 shared_cores 登记（真身保留供图书第二页）
   });
 });
 
