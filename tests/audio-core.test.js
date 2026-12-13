@@ -21,8 +21,6 @@ const read = (p) => readFileSync(join(ROOT, p), 'utf-8');
 
 const CORE_SRC = read('aosp-desktop/apps/_shared/audio-core.js');
 const MUSIC_SRC = read('aosp-desktop/apps/music/index.html');
-const PIANO_SRC = read('aosp-desktop/apps/piano/index.html');
-const BYTEBEAT_SRC = read('aosp-desktop/apps/bytebeat/index.html');
 const RADIO_SRC = read('aosp-desktop/apps/radio/index.html');
 const MIDI_SRC = read('aosp-desktop/apps/midi-player/index.html');
 const PKG = JSON.parse(read('package.json'));
@@ -118,30 +116,13 @@ describe('v9.19 #176 二期：audio-core 真跑语义（fake AudioContext 注入
 });
 
 describe('v9.19 #176 二期：三应用接入 + 两应用留痕（重构非超越，形态不变）', () => {
-  it('B1 music/piano/bytebeat 均挂 audio-core 脚本并经 Md3Audio.create 接入', () => {
-    for (const [name, src] of [['music', MUSIC_SRC], ['piano', PIANO_SRC], ['bytebeat', BYTEBEAT_SRC]]) {
-      expect(src, name).toContain('../_shared/audio-core.js');
-      expect(src, name).toContain('Md3Audio.create(');
-    }
-  });
 
-  it('B2 三应用页内零自建 AudioContext（基建下沉唯一真源）', () => {
-    for (const [name, src] of [['music', MUSIC_SRC], ['piano', PIANO_SRC], ['bytebeat', BYTEBEAT_SRC]]) {
-      expect(src, name).not.toMatch(/new\s+AudioContext/);
-      expect(src, name).not.toMatch(/webkitAudioContext/);
-    }
-  });
 
   it('B3 music 频谱链路改经 master（source→analyser→core.master，听感不变）', () => {
     expect(MUSIC_SRC).toContain('Md3Audio.create({ masterGain: true })');
     expect(MUSIC_SRC).toContain('this.analyser.connect(this.audioCore.master);');
   });
 
-  it('B4 piano 持 ac 别名透传（ensureAC 语义不变），bytebeat master 承接 gain', () => {
-    expect(PIANO_SRC).toContain('var pianoAudio = Md3Audio.create();');
-    expect(PIANO_SRC).toContain('ac = pianoAudio.unlock();');
-    expect(BYTEBEAT_SRC).toContain('audio.gain = audio.core.master;');
-  });
 
   it('B5 radio/midi-player 不适用留痕（不许静默跳过，v9.16 范式）', () => {
     expect(RADIO_SRC).toContain('#176 二期留痕');

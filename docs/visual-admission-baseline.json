@@ -162,18 +162,6 @@
       }
     },
     {
-      "id": "bytebeat",
-      "score": 9,
-      "tier": "达标",
-      "failed": [],
-      "touch": {
-        "pass": true,
-        "small": 0,
-        "na": 8,
-        "total": 9
-      }
-    },
-    {
       "id": "calculator",
       "score": 8,
       "tier": "达标",
@@ -278,18 +266,6 @@
       }
     },
     {
-      "id": "drawcircle",
-      "score": 9,
-      "tier": "达标",
-      "failed": [],
-      "touch": {
-        "pass": true,
-        "small": 0,
-        "na": 2,
-        "total": 2
-      }
-    },
-    {
       "id": "driving",
       "score": 9,
       "tier": "达标",
@@ -330,18 +306,6 @@
         "small": 0,
         "na": 10,
         "total": 16
-      }
-    },
-    {
-      "id": "gravity",
-      "score": 9,
-      "tier": "达标",
-      "failed": [],
-      "touch": {
-        "pass": true,
-        "small": 0,
-        "na": 10,
-        "total": 10
       }
     },
     {
@@ -470,30 +434,6 @@
         "small": 0,
         "na": 18,
         "total": 25
-      }
-    },
-    {
-      "id": "piano",
-      "score": 9,
-      "tier": "达标",
-      "failed": [],
-      "touch": {
-        "pass": true,
-        "small": 0,
-        "na": 5,
-        "total": 10
-      }
-    },
-    {
-      "id": "ping",
-      "score": 9,
-      "tier": "达标",
-      "failed": [],
-      "touch": {
-        "pass": true,
-        "small": 0,
-        "na": 2,
-        "total": 2
       }
     },
     {
@@ -698,9 +638,9 @@
   ],
   "touch_summary": {
     "min": 44,
-    "pass": 42,
+    "pass": 37,
     "gap": 1,
-    "na_total": 562,
+    "na_total": 535,
     "small_total": 8,
     "source": "node scripts/gen-touch-snapshot.mjs（audit-app-quality checkJ 实测 · 报告级非硬门禁 #243 先例）"
   }

@@ -297,7 +297,7 @@ describe('v8.50 #32 注册表锚（壳层/图标/应用表/终端联动）', () 
 
   it('apps-data 聚合注册：import + 第 2 页数组', () => {
     expect(APPSDATA_SRC).toContain("from './apps/code-editor.js'");
-    expect(APPSDATA_SRC).toMatch(/ping, codeEditor, midiPlayer, ocr, stt, radio, driving, gravity, drawcircle, typing, markdown, archive, pdf, chess, \/\/ v9\.13 #180[^\n]*\n\];/);
+    expect(APPSDATA_SRC).toMatch(/codeEditor, midiPlayer, ocr, stt, radio, driving, typing, markdown, chess,/);
   });
 
   it('图标注册：APP_ICONS["code-editor"] 矢量方圆基底', () => {
@@ -305,7 +305,7 @@ describe('v8.50 #32 注册表锚（壳层/图标/应用表/终端联动）', () 
   });
 
   it('终端 APPS 表：code-editor 应用 + 别名（code/编辑器/editor）', () => {
-    expect(TCORE_SRC).toContain("['code-editor', '代码编辑器', 'code', '编辑器', 'editor']");
+    expect(TCORE_SRC).toContain("['code-editor', '代码编辑器', 'code', '编辑器', 'editor', 'Python', 'python', 'py', 'repl']");
   });
 
   it('终端 COMMANDS 表 + case 路由：code <path> 深链转发', () => {

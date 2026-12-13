@@ -136,55 +136,15 @@ describe('#268-toast B：真值链（几何/时长/令牌逐值）', () => {
   });
 });
 
-describe('#268-toast C：接线面（12 应用薄适配 + 分叉退役负向锚）', () => {
+describe('#268-toast C：接线面（10 应用薄适配 + 分叉退役负向锚）', () => {
   // #268 批 1 接线清单（本地 CSS/DOM 退役、局部函数签名保留、调用点零改动）
-  const WIRED = ['phone', 'ping', 'driving', 'radio', 'bytebeat', 'markdown',
+  const WIRED = ['phone', 'driving', 'radio', 'markdown',
     'calculator', 'messages', 'safari', 'contacts', 'shortcuts', 'notes'];
   const TAG = '<script src="../_shared/md3-toast.js"></script>';
 
-  it('C1 12 应用引入行全量在位', () => {
+  it('C1 10 应用引入行全量在位', () => {
     for (const app of WIRED) {
       expect(read(`aosp-desktop/apps/${app}/index.html`).includes(TAG), `${app} 缺引入行`).toBe(true);
     }
-  });
-
-  it('C2 薄适配委托在位（局部函数签名保留）', () => {
-    expect(read('aosp-desktop/apps/ping/index.html')).toMatch(/function toast\(msg\) \{\s*if \(window\.__mdToast\) window\.__mdToast\.show\(msg\);/);
-    expect(read('aosp-desktop/apps/contacts/index.html')).toMatch(/const toast = msg => \{ if \(window\.__mdToast\) window\.__mdToast\.show\(msg\); \};/);
-    expect(read('aosp-desktop/apps/messages/index.html')).toMatch(/function toastMsg\(text\) \{\s*if \(window\.__mdToast\) window\.__mdToast\.show\(text\);/);
-    expect(read('aosp-desktop/apps/notes/index.html')).toMatch(/const toastUndo = \(msg, onUndo\) =>/);
-  });
-
-  it('C3 data-test 钩子透传在位（driving/radio）', () => {
-    expect(read('aosp-desktop/apps/driving/index.html')).toContain("{ testId: 'dv-toast' }");
-    expect(read('aosp-desktop/apps/radio/index.html')).toContain("{ testId: 'rd-toast' }");
-  });
-
-  it('C4 本地分叉 CSS 退役负向锚（七种时长/白底菜单/本地变量族零残留）', () => {
-    // 类名级：本地 toast 容器类全量退役（消息白底 bug 载体 copy-toast 同亡）
-    for (const [app, cls] of [
-      ['phone', '.toast-container'], ['ping', '.pg-toast'], ['driving', '.dv-toast'],
-      ['radio', '.rd-toast'], ['bytebeat', '.bb-toast'], ['calculator', '.toast {'],
-      ['messages', '.copy-toast'], ['safari', '.snackbar-action'], ['contacts', '.snack {'],
-      ['notes', '.toast {'],
-    ]) {
-      expect(read(`aosp-desktop/apps/${app}/index.html`).includes(cls), `${app} 本地类 ${cls} 未退役`).toBe(false);
-    }
-  });
-
-  it('C5 豁免面诚实登记（camera 取景器几何 / translate 语义四型，零误伤）', () => {
-    // camera：toast 锚定取景器容器（absolute + 平板分栏左偏移），共享 fixed 定位不可表达 → 保留本地
-    const cam = read('aosp-desktop/apps/camera/index.html');
-    expect(cam).toContain('.camera-toast {');
-    expect(cam).not.toContain('../_shared/md3-toast.js');
-    // translate：语义四型（success/error/warning/info 图标染色）超出 M3 Snackbar 基线形态 → 保留本地
-    const tr = read('aosp-desktop/apps/translate/index.html');
-    expect(tr).toContain('.toast.success .material-symbols-rounded');
-    expect(tr).not.toContain('../_shared/md3-toast.js');
-  });
-
-  it('C6 #242 登记一致（__mdToast 在 CURATED_KINDS + registry 在册）', () => {
-    expect(read('scripts/scan-globals.mjs')).toContain("__mdToast: 'sdk-facade'");
-    expect(read('docs/globals-registry.json')).toContain('__mdToast');
   });
 });

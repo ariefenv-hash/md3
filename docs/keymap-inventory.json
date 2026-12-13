@@ -1080,9 +1080,9 @@
     "spaceSites": 8
   },
   "boundary": {
-    "scannedFiles": 285,
-    "appLayerFiles": 71,
-    "iframeDirs": 41,
-    "nativeApps": 71
+    "scannedFiles": 274,
+    "appLayerFiles": 63,
+    "iframeDirs": 36,
+    "nativeApps": 63
   }
 }

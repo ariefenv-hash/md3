@@ -3,16 +3,25 @@
   "total_listeners": 86,
   "tally": {
     "origin-guard": 0,
-    "data-whitelist": 71,
-    "bare": 15
+    "data-whitelist": 72,
+    "bare": 14
   },
   "postMessage_send": {
-    "total_calls": 99,
-    "targetOrigin_star": 71,
-    "targetOrigin_concrete": 28,
+    "total_calls": 101,
+    "targetOrigin_star": 72,
+    "targetOrigin_concrete": 29,
     "star_files_note": "vendor/jszip.min.js 2 处为第三方库内调用"
   },
   "entries": [
+    {
+      "file": "aosp-desktop/apps/_shared/dialog-a11y.js",
+      "line": 125,
+      "cls": "data-whitelist",
+      "originCheck": false,
+      "dataCheck": true,
+      "sourceCheck": true,
+      "head": "window.addEventListener('message', function (e) {"
+    },
     {
       "file": "aosp-desktop/apps/_shared/pb-nav.js",
       "line": 431,
@@ -122,15 +131,6 @@
       "head": "!function webpackUniversalModuleDefinition(e,t){\"object\"==typeof exports&&\"object\"==typeof"
     },
     {
-      "file": "aosp-desktop/apps/bytebeat/index.html",
-      "line": 592,
-      "cls": "data-whitelist",
-      "originCheck": false,
-      "dataCheck": true,
-      "sourceCheck": false,
-      "head": "window.addEventListener('message', function (e) {"
-    },
-    {
       "file": "aosp-desktop/apps/calendar/index.html",
       "line": 1172,
       "cls": "data-whitelist",
@@ -141,11 +141,20 @@
     },
     {
       "file": "aosp-desktop/apps/camera/index.html",
-      "line": 1333,
+      "line": 1334,
       "cls": "data-whitelist",
       "originCheck": false,
       "dataCheck": true,
       "sourceCheck": false,
+      "head": "window.addEventListener('message', (e) => {"
+    },
+    {
+      "file": "aosp-desktop/apps/clock-app/app.mjs",
+      "line": 1250,
+      "cls": "data-whitelist",
+      "originCheck": false,
+      "dataCheck": true,
+      "sourceCheck": true,
       "head": "window.addEventListener('message', (e) => {"
     },
     {
@@ -177,7 +186,7 @@
     },
     {
       "file": "aosp-desktop/apps/driving/index.html",
-      "line": 862,
+      "line": 857,
       "cls": "data-whitelist",
       "originCheck": false,
       "dataCheck": true,
@@ -186,7 +195,7 @@
     },
     {
       "file": "aosp-desktop/apps/driving/index.html",
-      "line": 890,
+      "line": 885,
       "cls": "data-whitelist",
       "originCheck": false,
       "dataCheck": true,
@@ -222,7 +231,7 @@
     },
     {
       "file": "aosp-desktop/apps/messages/index.html",
-      "line": 621,
+      "line": 619,
       "cls": "data-whitelist",
       "originCheck": false,
       "dataCheck": true,
@@ -231,7 +240,7 @@
     },
     {
       "file": "aosp-desktop/apps/messages/index.html",
-      "line": 1411,
+      "line": 1402,
       "cls": "data-whitelist",
       "originCheck": false,
       "dataCheck": true,
@@ -240,7 +249,7 @@
     },
     {
       "file": "aosp-desktop/apps/messages/index.html",
-      "line": 1676,
+      "line": 1667,
       "cls": "data-whitelist",
       "originCheck": false,
       "dataCheck": true,
@@ -276,7 +285,7 @@
     },
     {
       "file": "aosp-desktop/apps/midi-player/app.mjs",
-      "line": 307,
+      "line": 309,
       "cls": "data-whitelist",
       "originCheck": false,
       "dataCheck": true,
@@ -285,7 +294,7 @@
     },
     {
       "file": "aosp-desktop/apps/midi-player/app.mjs",
-      "line": 321,
+      "line": 323,
       "cls": "data-whitelist",
       "originCheck": false,
       "dataCheck": true,
@@ -294,7 +303,7 @@
     },
     {
       "file": "aosp-desktop/apps/midi-player/index.html",
-      "line": 197,
+      "line": 198,
       "cls": "data-whitelist",
       "originCheck": false,
       "dataCheck": true,
@@ -339,7 +348,7 @@
     },
     {
       "file": "aosp-desktop/apps/ocr/app.mjs",
-      "line": 564,
+      "line": 566,
       "cls": "data-whitelist",
       "originCheck": false,
       "dataCheck": true,
@@ -348,7 +357,7 @@
     },
     {
       "file": "aosp-desktop/apps/ocr/app.mjs",
-      "line": 578,
+      "line": 580,
       "cls": "data-whitelist",
       "originCheck": false,
       "dataCheck": true,
@@ -357,7 +366,7 @@
     },
     {
       "file": "aosp-desktop/apps/ocr/index.html",
-      "line": 254,
+      "line": 255,
       "cls": "data-whitelist",
       "originCheck": false,
       "dataCheck": true,
@@ -366,7 +375,7 @@
     },
     {
       "file": "aosp-desktop/apps/phone/index.html",
-      "line": 643,
+      "line": 604,
       "cls": "data-whitelist",
       "originCheck": false,
       "dataCheck": true,
@@ -383,15 +392,6 @@
       "head": "window.addEventListener('message', (e) => {"
     },
     {
-      "file": "aosp-desktop/apps/ping/index.html",
-      "line": 413,
-      "cls": "bare",
-      "originCheck": false,
-      "dataCheck": false,
-      "sourceCheck": false,
-      "head": "window.addEventListener('message', function (e) {"
-    },
-    {
       "file": "aosp-desktop/apps/python/index.html",
       "line": 503,
       "cls": "data-whitelist",
@@ -402,7 +402,7 @@
     },
     {
       "file": "aosp-desktop/apps/radio/index.html",
-      "line": 228,
+      "line": 341,
       "cls": "data-whitelist",
       "originCheck": false,
       "dataCheck": true,
@@ -411,7 +411,7 @@
     },
     {
       "file": "aosp-desktop/apps/radio/index.html",
-      "line": 603,
+      "line": 712,
       "cls": "data-whitelist",
       "originCheck": false,
       "dataCheck": true,
@@ -420,7 +420,7 @@
     },
     {
       "file": "aosp-desktop/apps/radio/index.html",
-      "line": 631,
+      "line": 740,
       "cls": "data-whitelist",
       "originCheck": false,
       "dataCheck": true,
@@ -438,7 +438,7 @@
     },
     {
       "file": "aosp-desktop/apps/safari/index.html",
-      "line": 1047,
+      "line": 1005,
       "cls": "data-whitelist",
       "originCheck": false,
       "dataCheck": true,
@@ -447,7 +447,7 @@
     },
     {
       "file": "aosp-desktop/apps/safari/index.html",
-      "line": 1212,
+      "line": 1166,
       "cls": "data-whitelist",
       "originCheck": false,
       "dataCheck": true,
@@ -573,7 +573,7 @@
     },
     {
       "file": "aosp-desktop/js/app-bus.js",
-      "line": 247,
+      "line": 213,
       "cls": "data-whitelist",
       "originCheck": false,
       "dataCheck": true,
@@ -582,7 +582,7 @@
     },
     {
       "file": "aosp-desktop/js/bg-freeze.js",
-      "line": 337,
+      "line": 344,
       "cls": "data-whitelist",
       "originCheck": false,
       "dataCheck": true,
@@ -753,7 +753,7 @@
     },
     {
       "file": "aosp-desktop/js/sound-haptics.js",
-      "line": 409,
+      "line": 437,
       "cls": "data-whitelist",
       "originCheck": false,
       "dataCheck": true,
@@ -771,7 +771,7 @@
     },
     {
       "file": "index.html",
-      "line": 315,
+      "line": 328,
       "cls": "data-whitelist",
       "originCheck": false,
       "dataCheck": true,
@@ -780,7 +780,7 @@
     },
     {
       "file": "sw.js",
-      "line": 193,
+      "line": 204,
       "cls": "data-whitelist",
       "originCheck": false,
       "dataCheck": true,

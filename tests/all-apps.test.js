@@ -57,8 +57,8 @@ describe('B. bucketOf 混合脚本分桶（AlphabeticIndex 语义）', () => {
     expect(aa.bucketOf('Fit')).toBe('F');
     expect(aa.bucketOf('Google 钱包')).toBe('G');
     expect(aa.bucketOf('Flow 11')).toBe('F');
-    expect(aa.bucketOf('PING')).toBe('P');
-    expect(aa.bucketOf('Python')).toBe('P');
+    expect(aa.bucketOf('Phone')).toBe('P');
+    expect(aa.bucketOf('Photos')).toBe('P');
     expect(aa.bucketOf('MIDI 播放器')).toBe('M');
     expect(aa.bucketOf('OCR 文字识别')).toBe('O');
   });
@@ -111,11 +111,11 @@ describe('C. sectionizeApps 分节与节内排序', () => {
     const sorted = [...names].sort((a, b) => new Intl.Collator('zh-Hans-CN-u-co-pinyin').compare(a, b));
     expect(names).toEqual(sorted);
   });
-  test('B 节合并 ASCII 与汉字（ByteBeat + 备忘录 同节）', () => {
-    const b = aa.sectionizeApps(initialApps).find((s) => s.letter === 'B');
-    const ids = b.apps.map((a) => a.id);
-    expect(ids).toContain('bytebeat');
-    expect(ids).toContain('notes');
+  test('B 节汉字分节与全表守恒', () => {
+    const secs = aa.sectionizeApps(initialApps);
+    const b = secs.find((s) => s.letter === 'B');
+    expect(b.apps.map((a) => a.id)).toContain('notes');
+    expect(secs.reduce((n, s) => n + s.apps.length, 0)).toBe(initialApps.length);
   });
 });
 
@@ -125,7 +125,7 @@ describe('D. filterApps 搜索过滤', () => {
     expect(r.map((a) => a.id)).toContain('music');
   });
   test('英文 query 命中名称与 id 双通道', () => {
-    expect(aa.filterApps(initialApps, 'byte').map((a) => a.id)).toContain('bytebeat');
+    expect(aa.filterApps(initialApps, 'book').map((a) => a.id)).toContain('books');
     expect(aa.filterApps(initialApps, 'msg').map((a) => a.id)).toContain('msg');
   });
   test('空串/null → null（不过滤语义）', () => {

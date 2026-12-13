@@ -11,7 +11,7 @@
 - **test-hook**：测试钩子（*Test 命名或人工确认），仅供自动化锚定；
 - **implicit-coupling**：模块间隐式耦合——classic script 暴露、他处消费（#226 型加载顺序脆弱点所在），**整改方向 = 惰性访问器**（alarm instCore / v10.36 ensureSw 范式已在库，推广即可不新造轮子）。
 
-## 清单（共 253 个全局）
+## 清单（共 246 个全局）
 
 | 名字 | 类别 | 定义文件（window.__X =） | 消费文件数 | 消费文件 |
 |---|---|---|---|---|
@@ -58,7 +58,6 @@
 | __bindAppDocListener | implicit-coupling | `aosp-desktop/js/page-stack.js` | 17 | `aosp-desktop/js/apps/files.js` …等 17 处 |
 | __blurBakeTest | test-hook | `aosp-desktop/js/desktop-blur.js` | 2 | `aosp-desktop/js/desktop-blur.js`<br>`aosp-desktop/js/video-wallpaper.js` |
 | __bubblesDebug | implicit-coupling | `aosp-desktop/js/bubbles.js` | 1 | `aosp-desktop/js/bubbles.js` |
-| __bytebeatCore | implicit-coupling | `aosp-desktop/js/bytebeat-core.js` | 2 | `aosp-desktop/apps/bytebeat/index.html`<br>`aosp-desktop/js/bytebeat-core.js` |
 | __calendarCore | implicit-coupling | `aosp-desktop/apps/calendar/core.js` | 2 | `aosp-desktop/apps/calendar/core.js`<br>`aosp-desktop/apps/calendar/index.html` |
 | __cameraCore | implicit-coupling | `aosp-desktop/apps/camera/core.js` | 2 | `aosp-desktop/apps/camera/core.js`<br>`aosp-desktop/apps/camera/index.html` |
 | __ceDeepLink | implicit-coupling | `aosp-desktop/apps/code-editor/app.mjs`<br>`aosp-desktop/apps/code-editor/index.html` | 2 | `aosp-desktop/apps/code-editor/app.mjs`<br>`aosp-desktop/apps/code-editor/index.html` |
@@ -87,8 +86,6 @@
 | __dialer | implicit-coupling | `aosp-desktop/apps/phone/index.html` | 1 | `aosp-desktop/apps/phone/index.html` |
 | __diceCore | implicit-coupling | （无赋值形态·仅读取） | 2 | `aosp-desktop/apps/dice/core.js`<br>`aosp-desktop/apps/dice/index.html` |
 | __dockPrefs | implicit-coupling | `aosp-desktop/js/apps/settings.js` | 1 | `aosp-desktop/js/apps/settings.js` |
-| __drawCircleCore | implicit-coupling | `aosp-desktop/apps/drawcircle/core.js` | 2 | `aosp-desktop/apps/drawcircle/core.js`<br>`aosp-desktop/apps/drawcircle/index.html` |
-| __drawCircleUI | implicit-coupling | `aosp-desktop/apps/drawcircle/index.html` | 1 | `aosp-desktop/apps/drawcircle/index.html` |
 | __drivingCore | implicit-coupling | `aosp-desktop/js/driving-core.js` | 2 | `aosp-desktop/apps/driving/index.html`<br>`aosp-desktop/js/driving-core.js` |
 | __drivingDeepLink | implicit-coupling | `aosp-desktop/apps/driving/index.html` | 1 | `aosp-desktop/apps/driving/index.html` |
 | __drivingJump | implicit-coupling | `aosp-desktop/apps/driving/index.html` | 1 | `aosp-desktop/apps/driving/index.html` |
@@ -108,8 +105,6 @@
 | __getAppIconSVG | implicit-coupling | `aosp-desktop/js/apps/settings.js` | 2 | `aosp-desktop/js/apps/settings-pages/apps.js`<br>`aosp-desktop/js/apps/settings.js` |
 | __getUnlockAnimStyle | implicit-coupling | `aosp-desktop/js/main.js` | 2 | `aosp-desktop/js/apps/settings.js`<br>`aosp-desktop/js/main.js` |
 | __globalActions | implicit-coupling | `aosp-desktop/js/quick-settings.js` | 1 | `aosp-desktop/js/quick-settings.js` |
-| __gravityCore | implicit-coupling | `aosp-desktop/apps/gravity/core.js` | 2 | `aosp-desktop/apps/gravity/core.js`<br>`aosp-desktop/apps/gravity/index.html` |
-| __gravityUI | implicit-coupling | `aosp-desktop/apps/gravity/index.html` | 1 | `aosp-desktop/apps/gravity/index.html` |
 | __handleIframeGesture | implicit-coupling | `aosp-desktop/js/main.js` | 1 | `aosp-desktop/js/main.js` |
 | __headsUpDebug | implicit-coupling | `aosp-desktop/js/notifications.js` | 1 | `aosp-desktop/js/notifications.js` |
 | __idleSlider | implicit-coupling | `aosp-desktop/apps/_shared/idle-slider.js` | 4 | `aosp-desktop/apps/_shared/idle-slider.js` …等 4 处 |
@@ -145,7 +140,7 @@
 | __mdDialogA11y | implicit-coupling | `aosp-desktop/apps/_shared/dialog-a11y.js` | 21 | `aosp-desktop/apps/_shared/dialog-a11y.js` …等 21 处 |
 | __mdEscape | implicit-coupling | `aosp-desktop/apps/_shared/sanitize.js` | 37 | `aosp-desktop/apps/_shared/sanitize.js` …等 37 处 |
 | __mdSanitize | implicit-coupling | `aosp-desktop/apps/_shared/sanitize.js` | 3 | `aosp-desktop/apps/_shared/sanitize.js`<br>`aosp-desktop/apps/calendar/index.html`<br>`aosp-desktop/apps/markdown/index.html` |
-| __mdToast | sdk-facade | `aosp-desktop/apps/_shared/md3-toast.js` | 13 | `aosp-desktop/apps/_shared/md3-toast.js` …等 13 处 |
+| __mdToast | sdk-facade | `aosp-desktop/apps/_shared/md3-toast.js` | 11 | `aosp-desktop/apps/_shared/md3-toast.js` …等 11 处 |
 | __mediaGain | implicit-coupling | `aosp-desktop/js/media-service.js` | 1 | `aosp-desktop/js/media-service.js` |
 | __mediaKeys | implicit-coupling | `aosp-desktop/js/media-service.js` | 1 | `aosp-desktop/js/media-service.js` |
 | __mediaMeta | implicit-coupling | `aosp-desktop/apps/music/index.html` | 1 | `aosp-desktop/apps/music/index.html` |
@@ -177,8 +172,6 @@
 | __permissions | implicit-coupling | `aosp-desktop/js/permissions.js` | 4 | `aosp-desktop/js/apps/settings.js` …等 4 处 |
 | __phoneCore | implicit-coupling | `aosp-desktop/apps/phone/core.js` | 2 | `aosp-desktop/apps/phone/core.js`<br>`aosp-desktop/apps/phone/index.html` |
 | __photoCore | implicit-coupling | `aosp-desktop/apps/photos/core.js` | 2 | `aosp-desktop/apps/photos/core.js`<br>`aosp-desktop/apps/photos/index.html` |
-| __pianoCore | implicit-coupling | `aosp-desktop/js/piano-core.js` | 2 | `aosp-desktop/apps/piano/index.html`<br>`aosp-desktop/js/piano-core.js` |
-| __pingCore | implicit-coupling | `aosp-desktop/js/ping-core.js` | 2 | `aosp-desktop/apps/ping/index.html`<br>`aosp-desktop/js/ping-core.js` |
 | __pkgDesktopRoot | implicit-coupling | （无赋值形态·仅读取） | 1 | `aosp-desktop/js/apps/installer.js` |
 | __pkgIframeSelfHeal | implicit-coupling | `aosp-desktop/js/pkg/pkg-registry.js` | 1 | `aosp-desktop/js/pkg/pkg-registry.js` |
 | __pkgInstallerAPI | sdk-facade | `aosp-desktop/js/pkg/pkg-registry.js` | 5 | `aosp-desktop/js/apps/appstore.js` …等 5 处 |
@@ -243,7 +236,7 @@
 | __sttDeepLink | implicit-coupling | `aosp-desktop/apps/stt/index.html` | 1 | `aosp-desktop/apps/stt/index.html` |
 | __sttTest | test-hook | `aosp-desktop/apps/stt/index.html` | 1 | `aosp-desktop/apps/stt/index.html` |
 | __syncIframeApp | implicit-coupling | `aosp-desktop/js/iframe-app.js`<br>`aosp-desktop/js/main.js` | 4 | `aosp-desktop/js/iframe-app.js` …等 4 处 |
-| __system | sdk-facade | `aosp-desktop/js/main.js`<br>`aosp-desktop/js/pkg-sdk.js` | 41 | `aosp-desktop/apps/archive/index.html` …等 41 处 |
+| __system | sdk-facade | `aosp-desktop/js/main.js`<br>`aosp-desktop/js/pkg-sdk.js` | 36 | `aosp-desktop/apps/archive/index.html` …等 36 处 |
 | __tbTransientClaim | implicit-coupling | `aosp-desktop/js/gestures.js`<br>`aosp-desktop/js/taskbar-transient.js` | 2 | `aosp-desktop/js/gestures.js`<br>`aosp-desktop/js/taskbar-transient.js` |
 | __tbTransientThresholds | implicit-coupling | `aosp-desktop/js/taskbar-transient.js` | 2 | `aosp-desktop/js/gestures.js`<br>`aosp-desktop/js/taskbar-transient.js` |
 | __terminalCore | implicit-coupling | `aosp-desktop/js/terminal-core.js` | 2 | `aosp-desktop/apps/terminal/index.html`<br>`aosp-desktop/js/terminal-core.js` |

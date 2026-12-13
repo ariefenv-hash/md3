@@ -10,9 +10,9 @@
   "read_only_pledge": "本清单为只读盘点：对 230 家裸脚本（生成时点现值）零删除零改写零改名；既有三通道（npm e2e:dist / npm e2e:sweep / 直跑）零触碰",
   "counts": {
     "A": 5,
-    "B": 219,
+    "B": 214,
     "C": 0,
-    "total": 224
+    "total": 219
   },
   "scripts": [
     {
@@ -961,32 +961,6 @@
       "tierOverride": "",
       "vPrefix": true,
       "lines": 117,
-      "importsPlaywright": true,
-      "writesArtifacts": [],
-      "referencedByNpm": false,
-      "referencedByWorkflows": false,
-      "head": ""
-    },
-    {
-      "file": "scripts/e2e-v123-gravity-r38.mjs",
-      "basename": "e2e-v123-gravity-r38.mjs",
-      "tier": "B",
-      "tierOverride": "",
-      "vPrefix": true,
-      "lines": 102,
-      "importsPlaywright": true,
-      "writesArtifacts": [],
-      "referencedByNpm": false,
-      "referencedByWorkflows": false,
-      "head": ""
-    },
-    {
-      "file": "scripts/e2e-v124-drawcircle-r39.mjs",
-      "basename": "e2e-v124-drawcircle-r39.mjs",
-      "tier": "B",
-      "tierOverride": "",
-      "vPrefix": true,
-      "lines": 102,
       "importsPlaywright": true,
       "writesArtifacts": [],
       "referencedByNpm": false,
@@ -2595,32 +2569,6 @@
       "head": "e2e-v840-terminal.mjs — #25 终端无头回归"
     },
     {
-      "file": "scripts/e2e-v841-piano.mjs",
-      "basename": "e2e-v841-piano.mjs",
-      "tier": "B",
-      "tierOverride": "",
-      "vPrefix": true,
-      "lines": 300,
-      "importsPlaywright": true,
-      "writesArtifacts": [],
-      "referencedByNpm": false,
-      "referencedByWorkflows": false,
-      "head": "e2e-v841-piano.mjs — #57 电子琴无头回归"
-    },
-    {
-      "file": "scripts/e2e-v842-bytebeat.mjs",
-      "basename": "e2e-v842-bytebeat.mjs",
-      "tier": "B",
-      "tierOverride": "",
-      "vPrefix": true,
-      "lines": 350,
-      "importsPlaywright": true,
-      "writesArtifacts": [],
-      "referencedByNpm": false,
-      "referencedByWorkflows": false,
-      "head": "e2e-v842-bytebeat.mjs — #30 ByteBeat 无头回归"
-    },
-    {
       "file": "scripts/e2e-v843-python.mjs",
       "basename": "e2e-v843-python.mjs",
       "tier": "B",
@@ -2632,19 +2580,6 @@
       "referencedByNpm": false,
       "referencedByWorkflows": false,
       "head": "e2e-v843-python.mjs — #31 Python REPL 无头回归"
-    },
-    {
-      "file": "scripts/e2e-v844-ping.mjs",
-      "basename": "e2e-v844-ping.mjs",
-      "tier": "B",
-      "tierOverride": "",
-      "vPrefix": true,
-      "lines": 214,
-      "importsPlaywright": true,
-      "writesArtifacts": [],
-      "referencedByNpm": false,
-      "referencedByWorkflows": false,
-      "head": "e2e-v844-ping.mjs — #60 PING 无头回归"
     },
     {
       "file": "scripts/e2e-v850-code-editor.mjs",

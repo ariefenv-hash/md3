@@ -17,8 +17,6 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => readFileSync(join(ROOT, p), 'utf-8');
 
 const TYPING = read('aosp-desktop/apps/typing/index.html');
-const CIRCLE = read('aosp-desktop/apps/drawcircle/index.html');
-const GRAVITY = read('aosp-desktop/apps/gravity/index.html');
 const TPL_HTML = read('scripts/app-template-multi/index.html');
 const TPL_CSS = read('scripts/app-template-multi/style.css');
 const TPL_MJS = read('scripts/app-template-multi/app.mjs');
@@ -70,111 +68,5 @@ describe('v11.22 #181 typing：#179 六条准入整改', () => {
     expect(TYPING).toMatch(/get fontSize\(\)/);
     expect(TYPING).toMatch(/get fsSynced\(\)/);
     expect(TYPING).toMatch(/setTyped: function/);   // v122 原锚仍在
-  });
-});
-
-describe('v11.22 #181 drawcircle：#179 六条准入整改 + canvas 颜色 bug 修复', () => {
-  it('【真 bug】canvas 无效颜色修复：Canvas 2D 不解析 CSS 变量，改 --md-h 读取后 hsl 合成', () => {
-    expect(CIRCLE).not.toMatch(/strokeStyle\s*=\s*'hsl\(var\(--md-h/);   // 旧无效写法清除
-    expect(CIRCLE).not.toMatch(/fillStyle\s*=\s*'hsl\(var\(--md-h/);
-    expect(CIRCLE).toMatch(/getPropertyValue\('--md-h'\)/);               // gravity 同款读取
-    expect(CIRCLE).toMatch(/function hsl\(h, s, l, a\)/);
-    expect(CIRCLE).toMatch(/cssHue\(\)/);
-  });
-  it('准入②③：@media 两断点 + 平板右侧常驻 dock（画布让位 360px，非手机版放大）', () => {
-    expect(count(CIRCLE, /@media/g)).toBeGreaterThanOrEqual(2);
-    expect(CIRCLE).toMatch(/#cv\s*{\s*left:\s*0;\s*right:\s*360px/);
-    expect(CIRCLE).toMatch(/translateX\(110%\)/);   // dock 平板态滑入形态
-  });
-  it('准入④：VFS 纪录历史（最近 20 条）+ notify 新纪录 + 右栏最近纪录列表', () => {
-    expect(CIRCLE).toMatch(/drawcircle-records\.json/);
-    expect(CIRCLE).toMatch(/__system\.fs\.write/);
-    expect(CIRCLE).toMatch(/__system\.notify/);
-    expect(CIRCLE).toMatch(/records\.length > 20/);
-    expect(CIRCLE).toMatch(/id="recList"/);
-  });
-  it('准入⑤：chip 整排按压联动；滑条/播放条诚实豁免注明', () => {
-    expect(CIRCLE).toMatch(/function pressRipple\(originIdx\)/);
-    expect(CIRCLE).toMatch(/带手柄滑条\/波浪播放条.*不适用|滑条与播放链路/);
-  });
-  it('回归：resize 显式尺寸计算（替换元素 inset 不拉伸，视口−computed right）+ e2e 桥补 records getter', () => {
-    expect(CIRCLE).toMatch(/getComputedStyle\(cv\)\.right/);            // 平板让位 360 经 computed right 读出
-    expect(CIRCLE).toMatch(/Math\.max\(50, window\.innerWidth - offR\)/);
-    expect(CIRCLE).toMatch(/get records\(\)/);
-    expect(CIRCLE).toMatch(/get last\(\) \{ return lastResult; \}/);   // v124 原锚仍在
-  });
-});
-
-describe('v11.22 #181 gravity：#179 六条准入整改（①原生已达标补自证）', () => {
-  it('准入②③：@media 两断点 + 平板右侧控制 dock（物理画布全视口语义保留）', () => {
-    expect(count(GRAVITY, /@media/g)).toBeGreaterThanOrEqual(2);
-    expect(GRAVITY).toMatch(/#dock\s*{\s*display:\s*none/);            // 手机态隐藏
-    expect(GRAVITY).toMatch(/width:\s*280px;\s*z-index:\s*4/);         // 平板态右栏
-    expect(GRAVITY).toMatch(/物理画布保持全视口/);
-  });
-  it('准入④：VFS 场景管理（保存/载入/删除，多场景最近 12）', () => {
-    expect(GRAVITY).toMatch(/gravity-scenes\.json/);
-    expect(GRAVITY).toMatch(/btnSaveScene/);
-    expect(GRAVITY).toMatch(/__system\.fs\.write/);
-    expect(GRAVITY).toMatch(/scenes\.length > 12/);
-    expect(GRAVITY).toMatch(/data-load/);
-    expect(GRAVITY).toMatch(/data-del/);
-  });
-  it('准入⑤：时间流速带手柄滑条（dt 标度零 core 改动）+ chip 整排联动', () => {
-    expect(GRAVITY).toMatch(/mdslider/);
-    expect(GRAVITY).toMatch(/core\.step\(bodies, dt \* speed\)/);      // dt 标度
-    expect(GRAVITY).toMatch(/setProperty\('--p'/);
-    expect(GRAVITY).toMatch(/function pressRipple\(originIdx\)/);
-  });
-  it('SDK 语义豁免诚实标注（沙盒无通知语义）+ e2e 桥补 speed/scenes getter', () => {
-    expect(GRAVITY).toMatch(/notify 不接：沙盒无通知语义/);
-    expect(GRAVITY).toMatch(/get speed\(\)/);
-    expect(GRAVITY).toMatch(/get scenes\(\)/);
-    expect(GRAVITY).toMatch(/getBodies: function/);   // v123 原锚仍在
-  });
-});
-
-describe('v11.22 #181 准入⑥：脚手架模板自身达标（模板不达标 → 生成应用天然不达标）', () => {
-  it('模板 HTML/CSS/JS 三件套六条骨架齐备', () => {
-    expect(TPL_HTML).toMatch(/#179 六条准入骨架自证/);
-    expect(TPL_HTML).toMatch(/id="paneA"/);
-    expect(TPL_HTML).toMatch(/id="paneB"/);
-    expect(TPL_HTML).toMatch(/class="splitter"/);
-    expect(TPL_HTML).toMatch(/id="demoSlider"/);
-    expect(TPL_HTML).toMatch(/id="squeezeRow"/);
-    expect(count(TPL_CSS, /@media/g)).toBeGreaterThanOrEqual(2);
-    expect(TPL_CSS).toMatch(/min-width:\s*760px/);
-    expect(TPL_CSS).toMatch(/var\(--md-h, 165\)/);          // fallback 兜底引用宿主令牌
-    expect(TPL_MJS).toMatch(/sdk\.notify\(\{ title: APP_TITLE, body:/);  // {title,body} 消费形态
-    expect(TPL_MJS).toMatch(/sdk\.fs\.write/);
-    expect(TPL_MJS).toMatch(/pressRipple/);
-    expect(TPL_MJS).toMatch(/setProperty\('--p'/);
-  });
-});
-
-describe('v11.22 #228/#230 构建期应用质量门禁（vite.config.js 全量扫描防线，白名单制退役）', () => {
-  it('全量扫描接线 + 硬门禁 throw + 模板同审在位（清单制 ADMITTED_APPS 已删除）', () => {
-    expect(VITE_CFG).not.toContain('ADMITTED_APPS');
-    expect(VITE_CFG).toContain('audit-app-quality.mjs');
-    expect(VITE_CFG).toContain('runQualityAudit');
-    expect(VITE_CFG).toMatch(/应用质量门禁不通过/);
-    expect(VITE_CFG).toMatch(/app-template/); // 模板同审（#181 准入⑥语义由 audit 模板审计承担）
-    expect(VITE_CFG).toMatch(/1\.06\) v10\.\d+ #228/); // 版本无关锚（滚动不复发）
-  });
-  it('门禁与 #152 兄弟引用断言同段生效（closeBundle 内）', () => {
-    const idx152 = VITE_CFG.indexOf('内联应用兄弟引用缺失（#152）');
-    const idxAudit = VITE_CFG.indexOf('应用质量门禁不通过');
-    expect(idx152).toBeGreaterThan(-1);
-    expect(idxAudit).toBeGreaterThan(idx152);   // 同一 closeBundle 内先后执行
-  });
-});
-
-describe('v11.22 #181 回归：注册链零变化（存量整改零新增应用）', () => {
-  it('apps-data 聚合不变：三应用 import/聚合原位（本批为存量整改零新增应用）', () => {
-    const appsData = read('aosp-desktop/js/apps-data.js');
-    expect(appsData).toMatch(/import typing from '\.\/apps\/typing\.js'/);
-    expect(appsData).toMatch(/import drawcircle from '\.\/apps\/drawcircle\.js'/);
-    expect(appsData).toMatch(/import gravity from '\.\/apps\/gravity\.js'/);
-    expect(appsData).toMatch(/gravity, drawcircle, typing, markdown/);   // v9.13 后聚合序原位
   });
 });

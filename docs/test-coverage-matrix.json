@@ -3,13 +3,13 @@
   "issue": 286,
   "hot_set_rationale": "#286 原文点名 music/files/settings 子页优先 + messages（即时会话）；裁决变更走议题",
   "stats": {
-    "appsTotal": 52,
-    "appsIframe": 41,
+    "appsTotal": 44,
+    "appsIframe": 33,
     "appsNative": 11,
-    "coresTotal": 45,
-    "coresConsumed": 45,
+    "coresTotal": 40,
+    "coresConsumed": 40,
     "coresCoveragePct": 100,
-    "coreFull": 43,
+    "coreFull": 35,
     "coreGap": 0,
     "refOnly": 9,
     "zeroTouch": 0,
@@ -33,8 +33,8 @@
         "messagesRichCore"
       ],
       "coreRefFileCount": 3,
-      "dirRefFiles": 12,
-      "idRefFiles": 32,
+      "dirRefFiles": 11,
+      "idRefFiles": 30,
       "tier": "core-full"
     },
     {
@@ -144,7 +144,7 @@
       ],
       "coreRefFileCount": 4,
       "dirRefFiles": 10,
-      "idRefFiles": 40,
+      "idRefFiles": 39,
       "tier": "core-full"
     },
     {
@@ -181,7 +181,7 @@
         "cameraCore"
       ],
       "coreRefFileCount": 3,
-      "dirRefFiles": 9,
+      "dirRefFiles": 8,
       "idRefFiles": 35,
       "tier": "core-full"
     },
@@ -197,7 +197,7 @@
       "coreConsumed": [],
       "coreRefFileCount": 0,
       "dirRefFiles": 0,
-      "idRefFiles": 134,
+      "idRefFiles": 130,
       "tier": "ref-only"
     },
     {
@@ -215,7 +215,7 @@
         "notesCore"
       ],
       "coreRefFileCount": 1,
-      "dirRefFiles": 8,
+      "dirRefFiles": 7,
       "idRefFiles": 33,
       "tier": "core-full"
     },
@@ -446,7 +446,7 @@
         "contactsCore"
       ],
       "coreRefFileCount": 1,
-      "dirRefFiles": 6,
+      "dirRefFiles": 5,
       "idRefFiles": 17,
       "tier": "core-full"
     },
@@ -480,8 +480,8 @@
         "translateCore"
       ],
       "coreRefFileCount": 2,
-      "dirRefFiles": 11,
-      "idRefFiles": 66,
+      "dirRefFiles": 10,
+      "idRefFiles": 65,
       "tier": "core-full"
     },
     {
@@ -510,12 +510,12 @@
       "name": "图书",
       "form": "iframe",
       "dir": "books",
-      "purpose": "用途：图书——电子书阅读与书架",
+      "purpose": "用途：图书与 PDF 双页阅读——书架、翻页缩放与全文搜索",
       "cores": [],
       "coreConsumed": [],
       "coreRefFileCount": 0,
       "dirRefFiles": 2,
-      "idRefFiles": 14,
+      "idRefFiles": 13,
       "tier": "ref-only"
     },
     {
@@ -572,7 +572,7 @@
       ],
       "coreRefFileCount": 1,
       "dirRefFiles": 0,
-      "idRefFiles": 11,
+      "idRefFiles": 10,
       "tier": "core-full"
     },
     {
@@ -590,8 +590,8 @@
         "rxCore"
       ],
       "coreRefFileCount": 1,
-      "dirRefFiles": 2,
-      "idRefFiles": 18,
+      "dirRefFiles": 1,
+      "idRefFiles": 12,
       "tier": "core-full"
     },
     {
@@ -610,7 +610,7 @@
       ],
       "coreRefFileCount": 3,
       "dirRefFiles": 3,
-      "idRefFiles": 27,
+      "idRefFiles": 22,
       "tier": "core-full"
     },
     {
@@ -620,92 +620,16 @@
       "name": "终端",
       "form": "iframe",
       "dir": "terminal",
-      "purpose": "v8.40 #25：命令行终端（P0 首位）｜用途：命令行会话与虚拟文件系统操作",
+      "purpose": "v8.40 #25：命令行终端 + 压缩解压子页｜用途：命令行会话、VFS 与 zip 打包解档",
       "cores": [
         "terminalCore"
       ],
       "coreConsumed": [
         "terminalCore"
-      ],
-      "coreRefFileCount": 6,
-      "dirRefFiles": 9,
-      "idRefFiles": 36,
-      "tier": "core-full"
-    },
-    {
-      "defFile": "js/apps/piano.js",
-      "varName": "piano",
-      "id": "piano",
-      "name": "电子琴",
-      "form": "iframe",
-      "dir": "piano",
-      "purpose": "v8.41 #57：电子琴（#12 P1 批次）｜用途：键盘弹奏与录音回放",
-      "cores": [
-        "pianoCore"
-      ],
-      "coreConsumed": [
-        "pianoCore"
-      ],
-      "coreRefFileCount": 1,
-      "dirRefFiles": 3,
-      "idRefFiles": 20,
-      "tier": "core-full"
-    },
-    {
-      "defFile": "js/apps/bytebeat.js",
-      "varName": "bytebeat",
-      "id": "bytebeat",
-      "name": "ByteBeat",
-      "form": "iframe",
-      "dir": "bytebeat",
-      "purpose": "v8.42 #30：ByteBeat 音乐编程（#12 P2 首位）｜用途：表达式合成音频",
-      "cores": [
-        "bytebeatCore"
-      ],
-      "coreConsumed": [
-        "bytebeatCore"
-      ],
-      "coreRefFileCount": 1,
-      "dirRefFiles": 4,
-      "idRefFiles": 18,
-      "tier": "core-full"
-    },
-    {
-      "defFile": "js/apps/python.js",
-      "varName": "python",
-      "id": "python",
-      "name": "Python",
-      "form": "iframe",
-      "dir": "python",
-      "purpose": "v8.43 #31：Python REPL（#12 P2·Pyodide 懒加载）｜用途：浏览器内交互执行",
-      "cores": [
-        "pythonCore"
-      ],
-      "coreConsumed": [
-        "pythonCore"
-      ],
-      "coreRefFileCount": 1,
-      "dirRefFiles": 2,
-      "idRefFiles": 14,
-      "tier": "core-full"
-    },
-    {
-      "defFile": "js/apps/ping.js",
-      "varName": "ping",
-      "id": "ping",
-      "name": "PING",
-      "form": "iframe",
-      "dir": "ping",
-      "purpose": "v8.44 #60：PING 网络诊断（#12 P1·fetch 计时）｜用途：连通性探测与计时统计",
-      "cores": [
-        "pingCore"
-      ],
-      "coreConsumed": [
-        "pingCore"
       ],
       "coreRefFileCount": 2,
-      "dirRefFiles": 4,
-      "idRefFiles": 49,
+      "dirRefFiles": 8,
+      "idRefFiles": 27,
       "tier": "core-full"
     },
     {
@@ -715,7 +639,7 @@
       "name": "代码编辑器",
       "form": "iframe",
       "dir": "code-editor",
-      "purpose": "v8.50 #32：代码编辑器 CodeMirror 6（#12 P1 首位·终端/Python 联动）｜用途：代码编辑与联动运行",
+      "purpose": "v8.50 #32：代码编辑器 + Python REPL 双页｜用途：代码编辑与浏览器内交互执行",
       "cores": [
         "codeEditorCore"
       ],
@@ -724,7 +648,7 @@
       ],
       "coreRefFileCount": 1,
       "dirRefFiles": 4,
-      "idRefFiles": 11,
+      "idRefFiles": 8,
       "tier": "core-full"
     },
     {
@@ -743,7 +667,7 @@
       ],
       "coreRefFileCount": 1,
       "dirRefFiles": 6,
-      "idRefFiles": 13,
+      "idRefFiles": 11,
       "tier": "core-full"
     },
     {
@@ -762,7 +686,7 @@
       ],
       "coreRefFileCount": 1,
       "dirRefFiles": 5,
-      "idRefFiles": 24,
+      "idRefFiles": 18,
       "tier": "core-full"
     },
     {
@@ -781,7 +705,7 @@
       ],
       "coreRefFileCount": 1,
       "dirRefFiles": 3,
-      "idRefFiles": 23,
+      "idRefFiles": 18,
       "tier": "core-full"
     },
     {
@@ -799,8 +723,8 @@
         "radioCore"
       ],
       "coreRefFileCount": 1,
-      "dirRefFiles": 4,
-      "idRefFiles": 28,
+      "dirRefFiles": 3,
+      "idRefFiles": 22,
       "tier": "core-full"
     },
     {
@@ -818,46 +742,8 @@
         "drivingCore"
       ],
       "coreRefFileCount": 1,
-      "dirRefFiles": 4,
-      "idRefFiles": 24,
-      "tier": "core-full"
-    },
-    {
-      "defFile": "js/apps/gravity.js",
-      "varName": "gravity",
-      "id": "gravity",
-      "name": "重力沙盒",
-      "form": "iframe",
-      "dir": "gravity",
-      "purpose": "v9.03 #123：重力沙盒（#12 P1·N 体轨道演算）｜用途：天体轨道物理演算",
-      "cores": [
-        "gravityCore"
-      ],
-      "coreConsumed": [
-        "gravityCore"
-      ],
-      "coreRefFileCount": 1,
       "dirRefFiles": 3,
-      "idRefFiles": 24,
-      "tier": "core-full"
-    },
-    {
-      "defFile": "js/apps/drawcircle.js",
-      "varName": "drawcircle",
-      "id": "drawcircle",
-      "name": "画圆挑战",
-      "form": "iframe",
-      "dir": "drawcircle",
-      "purpose": "v9.05 #124：画圆挑战（#12 应用批·nightsky simul/drawcircle.html 对标超越，手绘圆精度评分）｜用途：手绘圆精度评分",
-      "cores": [
-        "drawCircleCore"
-      ],
-      "coreConsumed": [
-        "drawCircleCore"
-      ],
-      "coreRefFileCount": 1,
-      "dirRefFiles": 2,
-      "idRefFiles": 15,
+      "idRefFiles": 18,
       "tier": "core-full"
     },
     {
@@ -869,18 +755,16 @@
       "dir": "typing",
       "purpose": "v9.06 #122：打字练习（#12 应用批·nightsky nstypepractise 一期：英文单词/句子/自由练习 + 逐字比对指示器）｜用途：打字练习与逐字比对",
       "cores": [
-        "pingCore",
         "typingCore",
         "wordCore"
       ],
       "coreConsumed": [
-        "pingCore",
         "typingCore",
         "wordCore"
       ],
-      "coreRefFileCount": 4,
-      "dirRefFiles": 6,
-      "idRefFiles": 31,
+      "coreRefFileCount": 3,
+      "dirRefFiles": 5,
+      "idRefFiles": 22,
       "tier": "core-full"
     },
     {
@@ -899,45 +783,7 @@
       ],
       "coreRefFileCount": 3,
       "dirRefFiles": 4,
-      "idRefFiles": 24,
-      "tier": "core-full"
-    },
-    {
-      "defFile": "js/apps/archive.js",
-      "varName": "archive",
-      "id": "archive",
-      "name": "压缩解压",
-      "form": "iframe",
-      "dir": "archive",
-      "purpose": "v9.17 #166：压缩/解压（复用已 vendor JSZip，多选压缩/解压到 /archives/，只做 zip）｜用途：zip 打包与解档",
-      "cores": [
-        "archiveCore"
-      ],
-      "coreConsumed": [
-        "archiveCore"
-      ],
-      "coreRefFileCount": 2,
-      "dirRefFiles": 2,
-      "idRefFiles": 21,
-      "tier": "core-full"
-    },
-    {
-      "defFile": "js/apps/pdf.js",
-      "varName": "pdf",
-      "id": "pdf",
-      "name": "PDF 阅读",
-      "form": "iframe",
-      "dir": "pdf",
-      "purpose": "v9.18 #164：PDF 阅读（复用已 vendor pdf.js v3.11.174，零新增体积；翻页/缩放/目录/文本选择/全文搜索）｜用途：文档阅读与全文搜索",
-      "cores": [
-        "pdfCore"
-      ],
-      "coreConsumed": [
-        "pdfCore"
-      ],
-      "coreRefFileCount": 2,
-      "dirRefFiles": 2,
-      "idRefFiles": 18,
+      "idRefFiles": 15,
       "tier": "core-full"
     },
     {
@@ -956,7 +802,7 @@
       ],
       "coreRefFileCount": 3,
       "dirRefFiles": 7,
-      "idRefFiles": 35,
+      "idRefFiles": 29,
       "tier": "core-full"
     },
     {
@@ -977,10 +823,34 @@
   ],
   "shared_cores": [
     {
+      "core": "archiveCore",
+      "hosts": [
+        "aosp-desktop/apps/archive/core.js",
+        "aosp-desktop/apps/archive/index.html"
+      ],
+      "consumed": true
+    },
+    {
       "core": "clockCore",
       "hosts": [
         "aosp-desktop/js/clock-core.js",
         "aosp-desktop/js/clock-core.mjs"
+      ],
+      "consumed": true
+    },
+    {
+      "core": "pdfCore",
+      "hosts": [
+        "aosp-desktop/apps/pdf/core.js",
+        "aosp-desktop/apps/pdf/index.html"
+      ],
+      "consumed": true
+    },
+    {
+      "core": "pythonCore",
+      "hosts": [
+        "aosp-desktop/apps/python/index.html",
+        "aosp-desktop/js/python-core.js"
       ],
       "consumed": true
     }

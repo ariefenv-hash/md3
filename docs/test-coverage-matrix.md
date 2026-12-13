@@ -6,26 +6,26 @@
 
 ## 汇总
 
-- 应用定义：**52**（iframe 41 / native 11）
-- core 出口（`window.__*Core` 范式）：**45** 个，被 vitest 消费 **45** 个（覆盖率 100%）
-- 应用档位：core-full **43** / core-gap **0** / ref-only **9** / zero-touch **0**（其中高频 P0 **0**）
-- 测试文件：343 个（tests/*.test.js）
+- 应用定义：**44**（iframe 33 / native 11）
+- core 出口（`window.__*Core` 范式）：**40** 个，被 vitest 消费 **40** 个（覆盖率 100%）
+- 应用档位：core-full **35** / core-gap **0** / ref-only **9** / zero-touch **0**（其中高频 P0 **0**）
+- 测试文件：334 个（tests/*.test.js）
 
 ## 应用 × core × 测试触达矩阵
 
 | 应用 | name | 形态 | iframe 目录 | core 出口 | 被消费 | tests 目录引用 | tests id 引用 | 档位 |
 |---|---|---|---|---|---|---|---|---|
-| messages | 信息 | iframe | messages | `chatbotCore`、`messagesRichCore` | 2/2 | 12 | 32 | core-full |
+| messages | 信息 | iframe | messages | `chatbotCore`、`messagesRichCore` | 2/2 | 11 | 30 | core-full |
 | mail | 邮件 | native | — | — | — | 0 | 4 | ref-only |
 | photos | 相册 | iframe | photos | `photoCore` | 1/1 | 5 | 27 | core-full |
 | settings | 设置 | native | — | `settingsCore` | 1/1 | 0 | 130 | core-full |
 | calendar | 日历 | iframe | calendar | `calendarCore` | 1/1 | 7 | 4 | core-full |
 | weather | 天气 | iframe | weather | `weatherCore` | 1/1 | 8 | 25 | core-full |
-| music | 音乐 | iframe | music | `lyricCore` | 1/1 | 10 | 40 | core-full |
+| music | 音乐 | iframe | music | `lyricCore` | 1/1 | 10 | 39 | core-full |
 | calculator | 计算器 | iframe | calculator | `fxCore` | 1/1 | 5 | 19 | core-full |
-| camera | 相机 | iframe | camera | `cameraCore` | 1/1 | 9 | 35 | core-full |
-| map | 地图 | native | — | — | — | 0 | 134 | ref-only |
-| notes | 备忘录 | iframe | notes | `notesCore` | 1/1 | 8 | 33 | core-full |
+| camera | 相机 | iframe | camera | `cameraCore` | 1/1 | 8 | 35 | core-full |
+| map | 地图 | native | — | — | — | 0 | 130 | ref-only |
+| notes | 备忘录 | iframe | notes | `notesCore` | 1/1 | 7 | 33 | core-full |
 | reminders | 提醒 | iframe | reminders | — | — | 6 | 16 | ref-only |
 | health | Fit | native | — | — | — | 0 | 7 | ref-only |
 | wallet | Google 钱包 | native | — | — | — | 0 | 2 | ref-only |
@@ -38,41 +38,36 @@
 | safari | 浏览器 | iframe | safari | `safariCore` | 1/1 | 4 | 22 | core-full |
 | phone | 电话 | iframe | phone | `phoneCore` | 1/1 | 4 | 32 | core-full |
 | facetime | Meet | native | — | — | — | 0 | 2 | ref-only |
-| contacts | 通讯录 | iframe | contacts | `contactsCore` | 1/1 | 6 | 17 | core-full |
+| contacts | 通讯录 | iframe | contacts | `contactsCore` | 1/1 | 5 | 17 | core-full |
 | findmy | 查找我的设备 | native | — | — | — | 0 | 2 | ref-only |
-| translate | 翻译 | iframe | translate | `translateCore` | 1/1 | 11 | 66 | core-full |
+| translate | 翻译 | iframe | translate | `translateCore` | 1/1 | 10 | 65 | core-full |
 | game2048 | 2048 接龙 | iframe | game2048 | `game2048Core` | 1/1 | 4 | 17 | core-full |
-| books | 图书 | iframe | books | — | — | 2 | 14 | ref-only |
+| books | 图书 | iframe | books | — | — | 2 | 13 | ref-only |
 | files | 文件 | native | — | `filesCore` | 1/1 | 0 | 53 | core-full |
 | recorder | 录音机 | native | — | `recorderCore` | 1/1 | 0 | 5 | core-full |
-| installer | 安装包 | native | — | `installerCore` | 1/1 | 0 | 11 | core-full |
-| reaction | 反应力测试 | iframe | reaction | `rxCore` | 1/1 | 2 | 18 | core-full |
-| word | 每日单词 | iframe | word | `wordCore` | 1/1 | 3 | 27 | core-full |
-| terminal | 终端 | iframe | terminal | `terminalCore` | 1/1 | 9 | 36 | core-full |
-| piano | 电子琴 | iframe | piano | `pianoCore` | 1/1 | 3 | 20 | core-full |
-| bytebeat | ByteBeat | iframe | bytebeat | `bytebeatCore` | 1/1 | 4 | 18 | core-full |
-| python | Python | iframe | python | `pythonCore` | 1/1 | 2 | 14 | core-full |
-| ping | PING | iframe | ping | `pingCore` | 1/1 | 4 | 49 | core-full |
-| codeEditor | 代码编辑器 | iframe | code-editor | `codeEditorCore` | 1/1 | 4 | 11 | core-full |
-| midiPlayer | MIDI 播放器 | iframe | midi-player | `midiPlayerCore` | 1/1 | 6 | 13 | core-full |
-| ocr | OCR 文字识别 | iframe | ocr | `ocrCore` | 1/1 | 5 | 24 | core-full |
-| stt | 语音转文字 | iframe | stt | `sttCore` | 1/1 | 3 | 23 | core-full |
-| radio | 收音机 | iframe | radio | `radioCore` | 1/1 | 4 | 28 | core-full |
-| driving | 驾考题库 | iframe | driving | `drivingCore` | 1/1 | 4 | 24 | core-full |
-| gravity | 重力沙盒 | iframe | gravity | `gravityCore` | 1/1 | 3 | 24 | core-full |
-| drawcircle | 画圆挑战 | iframe | drawcircle | `drawCircleCore` | 1/1 | 2 | 15 | core-full |
-| typing | 打字练习 | iframe | typing | `pingCore`、`typingCore`、`wordCore` | 3/3 | 6 | 31 | core-full |
-| markdown | Markdown | iframe | markdown | `markdownCore` | 1/1 | 4 | 24 | core-full |
-| archive | 压缩解压 | iframe | archive | `archiveCore` | 1/1 | 2 | 21 | core-full |
-| pdf | PDF 阅读 | iframe | pdf | `pdfCore` | 1/1 | 2 | 18 | core-full |
-| chess | Chess | iframe | chess | `chessCore` | 1/1 | 7 | 35 | core-full |
+| installer | 安装包 | native | — | `installerCore` | 1/1 | 0 | 10 | core-full |
+| reaction | 反应力测试 | iframe | reaction | `rxCore` | 1/1 | 1 | 12 | core-full |
+| word | 每日单词 | iframe | word | `wordCore` | 1/1 | 3 | 22 | core-full |
+| terminal | 终端 | iframe | terminal | `terminalCore` | 1/1 | 8 | 27 | core-full |
+| codeEditor | 代码编辑器 | iframe | code-editor | `codeEditorCore` | 1/1 | 4 | 8 | core-full |
+| midiPlayer | MIDI 播放器 | iframe | midi-player | `midiPlayerCore` | 1/1 | 6 | 11 | core-full |
+| ocr | OCR 文字识别 | iframe | ocr | `ocrCore` | 1/1 | 5 | 18 | core-full |
+| stt | 语音转文字 | iframe | stt | `sttCore` | 1/1 | 3 | 18 | core-full |
+| radio | 收音机 | iframe | radio | `radioCore` | 1/1 | 3 | 22 | core-full |
+| driving | 驾考题库 | iframe | driving | `drivingCore` | 1/1 | 3 | 18 | core-full |
+| typing | 打字练习 | iframe | typing | `typingCore`、`wordCore` | 2/2 | 5 | 22 | core-full |
+| markdown | Markdown | iframe | markdown | `markdownCore` | 1/1 | 4 | 15 | core-full |
+| chess | Chess | iframe | chess | `chessCore` | 1/1 | 7 | 29 | core-full |
 | clock93 | 时钟 9.3 | iframe | clock-app | — | — | 8 | 7 | ref-only |
 
 ## 共享层 core（零单应用归属，如实登记）
 
 | core | 宿主文件 | 被 vitest 消费 |
 |---|---|---|
+| `archiveCore` | `aosp-desktop/apps/archive/core.js`、`aosp-desktop/apps/archive/index.html` | ✓ |
 | `clockCore` | `aosp-desktop/js/clock-core.js`、`aosp-desktop/js/clock-core.mjs` | ✓ |
+| `pdfCore` | `aosp-desktop/apps/pdf/core.js`、`aosp-desktop/apps/pdf/index.html` | ✓ |
+| `pythonCore` | `aosp-desktop/apps/python/index.html`、`aosp-desktop/js/python-core.js` | ✓ |
 
 ## 零触达应用风险序（zero-touch · 补 core 提取候补）
 
@@ -84,7 +79,6 @@
 |---|---|---|
 | `archiveCore` | `aosp-desktop/apps/archive/core.js`、`aosp-desktop/apps/archive/index.html` | ✓（tests 提及） |
 | `asCatalogCore` | `aosp-desktop/js/apps/appstore.js` | ✓（tests 提及） |
-| `bytebeatCore` | `aosp-desktop/apps/bytebeat/index.html`、`aosp-desktop/js/bytebeat-core.js` | ✓（tests 提及） |
 | `calendarCore` | `aosp-desktop/apps/calendar/core.js`、`aosp-desktop/apps/calendar/index.html` | ✓（tests 提及） |
 | `cameraCore` | `aosp-desktop/apps/camera/core.js`、`aosp-desktop/apps/camera/index.html` | ✓（tests 提及） |
 | `chatbotCore` | `aosp-desktop/apps/messages/index.html`、`aosp-desktop/js/chatbot-core.js` | ✓（tests 提及） |
@@ -93,13 +87,11 @@
 | `codeEditorCore` | `aosp-desktop/apps/code-editor/app.mjs`、`aosp-desktop/js/code-editor-core.js` | ✓（tests 提及） |
 | `contactsCore` | `aosp-desktop/apps/contacts/core.js`、`aosp-desktop/apps/contacts/index.html` | ✓（tests 提及） |
 | `diceCore` | `aosp-desktop/apps/dice/core.js`、`aosp-desktop/apps/dice/index.html` | ✓（tests 提及） |
-| `drawCircleCore` | `aosp-desktop/apps/drawcircle/core.js`、`aosp-desktop/apps/drawcircle/index.html` | ✓（tests 提及） |
 | `drivingCore` | `aosp-desktop/apps/driving/index.html`、`aosp-desktop/js/driving-core.js` | ✓（tests 提及） |
 | `filesCore` | `aosp-desktop/js/apps/files.js`、`aosp-desktop/js/files-core.js`、`aosp-desktop/js/installer-core.js`、`aosp-desktop/js/recorder-core.js` | ✓（tests 提及） |
 | `flow11Core` | `aosp-desktop/apps/flow11/core.js`、`aosp-desktop/apps/flow11/index.html` | ✓（tests 提及） |
 | `fxCore` | `aosp-desktop/apps/calculator/index.html`、`aosp-desktop/js/fx-core.js` | ✓（tests 提及） |
 | `game2048Core` | `aosp-desktop/apps/game2048/core.js`、`aosp-desktop/apps/game2048/index.html` | ✓（tests 提及） |
-| `gravityCore` | `aosp-desktop/apps/gravity/core.js`、`aosp-desktop/apps/gravity/index.html` | ✓（tests 提及） |
 | `installerCore` | `aosp-desktop/js/apps/installer.js`、`aosp-desktop/js/installer-core.js` | ✓（tests 提及） |
 | `lyricCore` | `aosp-desktop/apps/music/index.html`、`aosp-desktop/apps/music/lyric-core.js`、`aosp-desktop/apps/music/lyric-views.js` | ✓（tests 提及） |
 | `markdownCore` | `aosp-desktop/apps/markdown/core.js`、`aosp-desktop/apps/markdown/index.html` | ✓（tests 提及） |
@@ -110,8 +102,6 @@
 | `pdfCore` | `aosp-desktop/apps/pdf/core.js`、`aosp-desktop/apps/pdf/index.html` | ✓（tests 提及） |
 | `phoneCore` | `aosp-desktop/apps/phone/core.js`、`aosp-desktop/apps/phone/index.html` | ✓（tests 提及） |
 | `photoCore` | `aosp-desktop/apps/photos/core.js`、`aosp-desktop/apps/photos/index.html` | ✓（tests 提及） |
-| `pianoCore` | `aosp-desktop/apps/piano/index.html`、`aosp-desktop/js/piano-core.js` | ✓（tests 提及） |
-| `pingCore` | `aosp-desktop/apps/ping/index.html`、`aosp-desktop/js/ping-core.js` | ✓（tests 提及） |
 | `pythonCore` | `aosp-desktop/apps/python/index.html`、`aosp-desktop/js/python-core.js` | ✓（tests 提及） |
 | `radioCore` | `aosp-desktop/apps/radio/index.html`、`aosp-desktop/js/radio-core.js` | ✓（tests 提及） |
 | `recorderCore` | `aosp-desktop/js/apps/recorder.js`、`aosp-desktop/js/installer-core.js`、`aosp-desktop/js/recorder-core.js` | ✓（tests 提及） |

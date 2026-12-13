@@ -76,7 +76,7 @@ describe('v7.53 — desktop-prefs 偏好真源（③④）', () => {
     // 41 条按 16 容量重排 → 3 页（16+16+9）
     expect(state.pagesApps.length).toBe(3);
     const flat = state.pagesApps.flat();
-    expect(flat.length).toBe(41);
+    expect(flat.length).toBe(41); // 造数 6+6+3+16+10=41，与树水位无关
     // slot 连续性
     state.pagesApps.forEach((page) => {
       page.forEach((item, i) => expect(item.slot).toBe(i));

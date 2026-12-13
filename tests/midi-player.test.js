@@ -181,21 +181,21 @@ describe('v8.51 #56 core：深链 / 状态规范化', () => {
 });
 
 describe('v8.51 #56 注册链：五件套', () => {
-  it('apps-data.js：import midiPlayer + initialApps 末位（41 应用）', () => {
+  it('apps-data.js：import midiPlayer + initialApps 末位（36 应用）', () => {
     expect(APPSDATA_SRC).toContain("import midiPlayer from './apps/midi-player.js'");
-    expect(APPSDATA_SRC).toMatch(/reaction, word, terminal, piano, bytebeat, python, ping, codeEditor, midiPlayer, ocr, stt, radio, driving, gravity, drawcircle, typing, markdown, archive, pdf, chess, \/\/ v9\.13 #180[^\n]*\n\];/);
+    expect(APPSDATA_SRC).toMatch(/reaction, word, terminal, codeEditor, midiPlayer, ocr, stt, radio, driving, typing, markdown, chess, \/\/ v9\.13 #180[^\n]*\n\];/);
   });
   it('apps/midi-player.js：id=midi-player · name=MIDI 播放器 · iframeAppContent', () => {
     expect(SHELL_SRC).toContain("id: 'midi-player'");
     expect(SHELL_SRC).toContain("name: 'MIDI 播放器'");
     expect(SHELL_SRC).toContain("iframeAppContent('apps/midi-player/index.html')");
   });
-  it('terminal-core.js：APPS 表入列 midi-player（41 应用）+ resolveTarget 别名（midi/mid/卷帘）', () => {
+  it('terminal-core.js：APPS 表入列 midi-player（36 应用）+ resolveTarget 别名（midi/mid/卷帘）', () => {
     expect(TCORE_SRC).toContain("['midi-player', 'MIDI 播放器', 'midi', 'mid', '卷帘']");
     const c2 = { window: {} };
     new Function('window', TCORE_SRC)(c2.window);
     const tc = c2.window.__terminalCore;
-    expect(tc.APPS.length).toBe(52); // v11.50 #132 chess 上户
+    expect(tc.APPS.length).toBe(44); // v11.50 #132 chess 上户
     expect(tc.resolveTarget('midi')).toEqual({ id: 'midi-player', name: 'MIDI 播放器' });
     expect(tc.resolveTarget('MID')).toEqual({ id: 'midi-player', name: 'MIDI 播放器' });
     expect(tc.resolveTarget('卷帘')).toEqual({ id: 'midi-player', name: 'MIDI 播放器' });

@@ -9,15 +9,15 @@
 // 设计纪律（议题 #25 验收锚）：
 //  - 31 命令白名单注册表，全部显式分支调度 —— 禁止 eval / new Function 动态执行
 //  - 虚拟文件树经 FS 桥对接 VFS（与文件应用互通；core 只做路径/格式化纯函数）
-//  - open <应用> 深链映射覆盖全部 45 个内置应用（44 既有 + 终端自身；v8.94 #149 注释修正：旧注「35」滞后）
+//  - open <应用> 深链映射覆盖全部 44 个内置应用（含终端自身）
 //  - 输出内容一律不可信：esc 全链转义（文件名/文件内容经用户输入与 VFS 双重不可信面）
 
 (function () {
   'use strict';
 
-  // ---------- 45 应用映射（id / 中文名 / 英文与中文别名） ----------
+  // ---------- 44 应用映射（id / 中文名 / 英文与中文别名） ----------
   // 顺序即 apps/ 目录应用定义顺序（initialApps），末位 terminal 为 v8.40 自身。
-  // 验收锚：open 可启动全部 45 个内置应用 —— 测试从 aosp-desktop/js/apps/*.js
+  // 验收锚：open 可启动全部 44 个内置应用 —— 测试从 aosp-desktop/js/apps/*.js
   // 提取全部 id 对拍本表，缺一即红。
   var APPS = [
     ['msg', '信息', 'messages', 'sms', '短信', '简讯'],
@@ -47,29 +47,21 @@
     ['findmy', '查找我的设备', '查找', 'find', '定位', '查找我的'],
     ['translate', '翻译', 'translation', '翻译器'],
     ['game2048', '2048 接龙', '2048', '接龙'],
-    ['books', '图书', 'book', '阅读', '书架'],
+    ['books', '图书', 'book', '阅读', '书架', 'PDF 阅读', 'pdf', 'reader'],
     ['files', '文件', 'file', '文件管理', '文件管理器'],
     ['recorder', '录音机', 'record', '录音'],
     ['installer', '安装包', 'apk', '包管理', '安装器'],
     ['reaction', '反应力测试', '反应力', '反应'],
     ['word', '每日单词', '单词', '背单词', '词汇'],
-    ['terminal', '终端', 'terminal', 'shell', 'console', '控制台', '命令行'],
-    ['piano', '电子琴', 'piano', 'keyboard', '琴'],
-    ['bytebeat', 'ByteBeat', 'bytebeat', 'beat', '音乐编程', '音乐'],
-    ['python', 'Python', 'python', 'py', 'repl', '蛇'],
-    ['ping', 'PING', 'ping', '网络诊断', '网络'],
-    ['code-editor', '代码编辑器', 'code', '编辑器', 'editor'],
+    ['terminal', '终端', 'terminal', 'shell', 'console', '控制台', '命令行', '压缩解压', 'zip', 'unzip', '打包', '解压'],
+    ['code-editor', '代码编辑器', 'code', '编辑器', 'editor', 'Python', 'python', 'py', 'repl'],
     ['midi-player', 'MIDI 播放器', 'midi', 'mid', '卷帘'],
     ['ocr', 'OCR 文字识别', 'ocr', '识别', '文字识别'],
     ['stt', '语音转文字', 'stt', '听写', '语音'],
     ['radio', '收音机', 'radio', '电台', '广播'],
     ['driving', '驾考题库', 'driving', '驾考', '题库', '科目一'],
-    ['gravity', '重力沙盒', 'gravity', '引力', '轨道', '沙盒'],
-    ['drawcircle', '画圆挑战', 'drawcircle', '画圆', '圆规', '手绘'],
     ['typing', '打字练习', 'typing', '打字', '键入', 'wpm'],
     ['markdown', 'Markdown', 'markdown', 'md', '笔记', '文档', '编辑器'],
-    ['archive', '压缩解压', 'archive', 'zip', '压缩', '解压', '打包'],
-    ['pdf', 'PDF 阅读', 'pdf', 'pdf', '阅读', '文档', 'reader'],
     ['chess', '国际象棋', 'chess', '象棋', '对弈', '棋'],
     ['clock93', '时钟 9.3', 'clock93', '时钟', '闹钟', '9.3'],
   ];

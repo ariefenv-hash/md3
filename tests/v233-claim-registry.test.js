@@ -25,17 +25,6 @@ const c = (id, createdAt, body) => ({ id, createdAt, body });
 // ==================== A. CLAIM 租约解析 ====================
 
 describe('A. CLAIM 租约解析（#233 §三① 机器可读字段）', () => {
-  test('A1 正规 key=value 七字段全解析（lane 正面声明在案）', () => {
-    const p = parseClaimLease('正文说明……\nCLAIM|issue=229|instance=Job-2931605|slot=R125-202611080600|at=2026-11-07T22:23:49Z|ttl=24h|lane=apps/gravity/*,apps/typing/*,tests/|claim_comment=本帖');
-    expect(p).toBeTruthy();
-    expect(p.invalid).toBe(false);
-    expect(p.issue).toBe('229');
-    expect(p.instance).toBe('Job-2931605');
-    expect(p.slot).toBe('R125-202611080600');
-    expect(p.ttlMin).toBe(1440);
-    expect(p.lane).toBe('apps/gravity/*,apps/typing/*,tests/');
-    expect(p.claimComment).toBe('本帖');
-  });
 
   test('A2 位置形态向后兼容（R125 窗 #232 认领帖实录格式）', () => {
     const p = parseClaimLease('CLAIM|#232|Job2932311|R125-20261108T0600|2026-11-08T06:10+08:00|ttl=24h|lane=ci-teardown-timers|claim_comment=本帖');

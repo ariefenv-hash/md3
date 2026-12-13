@@ -4,9 +4,9 @@
 // 覆盖面：
 //   A 生成器结构锚：scripts/test-coverage-matrix.mjs 头注立契（#286 + 单真源禁手改 + *Core 范式口径）；
 //   B 生成件对账：docs/test-coverage-matrix.md/.json 存在且 --check 逐字节可重现（check:docs-index 同律）；
-//   C 汇总对账：51 应用 = 40 iframe + 11 native（与 apps-data.js 定义数逐项吻合）；
+//   C 汇总对账：44 应用 = 33 iframe + 11 native（与 apps-data.js 定义数逐项吻合）；
 //   D 治理水位：全部 *Core 出口被 vitest 消费（100%）——新增 core 必带测试的固化门；
-//   E #286 主诉面水位：41 iframe 零 zero-touch + 高频集合（music/files/settings/messages）零 zero-touch；
+//   E #286 主诉面水位：36 iframe 零 zero-touch + 高频集合（music/files/settings/messages）零 zero-touch；
 //   F 矩阵内容锚：高频 4 家口径行 + 四档口径段齐备；
 //   G audit H 项量化接线（#286 建议③）：三参 detail 增强且 pass 判据零变化；
 //   H 阴性回归：checkH 两参调用与旧版逐字节一致（向后兼容）；coreStatsOf 纯函数三态；
@@ -47,10 +47,10 @@ describe('v286 · B 生成件对账', () => {
 describe('v286 · C 汇总对账', () => {
   const j = () => JSON.parse(readFileSync(JSON_PATH, 'utf8'));
 
-  it('51 应用 = 40 iframe + 11 native（与 apps-data.js 定义数逐项吻合）', () => {
+  it('44 应用 = 33 iframe + 11 native（与 apps-data.js 定义数逐项吻合）', () => {
     const s = j().stats;
-    expect(s.appsTotal).toBe(52);
-    expect(s.appsIframe).toBe(41);
+    expect(s.appsTotal).toBe(44);
+    expect(s.appsIframe).toBe(33);
     expect(s.appsNative).toBe(11);
   });
 
@@ -83,7 +83,7 @@ describe('v286 · D 治理水位', () => {
 });
 
 describe('v286 · E #286 主诉面水位', () => {
-  it('41 iframe 应用零 zero-touch（core 提取或 tests 引用至少一项触达）', () => {
+  it('36 iframe 应用零 zero-touch（core 提取或 tests 引用至少一项触达）', () => {
     const x = JSON.parse(readFileSync(JSON_PATH, 'utf8'));
     const iframeZero = x.apps.filter((a) => a.form === 'iframe' && a.tier === 'zero-touch');
     expect(iframeZero).toHaveLength(0);

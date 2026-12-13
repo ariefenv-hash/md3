@@ -8,15 +8,15 @@
     "retirable-candidate": "退役候选：仅由 review 复核产生（人工确认），机器永不全自动判退役"
   },
   "counts": {
-    "total": 343,
-    "evergreen": 315,
+    "total": 333,
+    "evergreen": 305,
     "snapshot": 28,
     "review": 0,
     "retirable-candidate": 0,
-    "unversioned": 309
+    "unversioned": 299
   },
   "version_prefix_distribution": {
-    "(none)": 309,
+    "(none)": 299,
     "v1": 1,
     "v1037": 1,
     "v1153": 1,
@@ -65,7 +65,9 @@
           "aosp-desktop/apps/shortcuts/index.html"
         ],
         "cores": [],
-        "missing": []
+        "missing": [
+          "aosp-desktop/apps/ping/index.html"
+        ]
       },
       "note": "非版本前缀，已合常青命名范式"
     },
@@ -95,6 +97,7 @@
         "living_assets": [
           "aosp-desktop/css/pull-panels.css",
           "aosp-desktop/js/dual-shade.js",
+          "aosp-desktop/js/pull-down-gesture.js",
           "aosp-desktop/js/quick-settings.js"
         ],
         "cores": [],
@@ -164,11 +167,11 @@
       "evidence": {
         "living_assets": [
           "aosp-desktop/apps/typing/index.html",
-          "aosp-desktop/apps/drawcircle/index.html",
-          "aosp-desktop/apps/gravity/index.html",
           "scripts/app-template-multi/index.html",
           "scripts/app-template-multi/style.css",
-          "scripts/app-template-multi/app.mjs"
+          "scripts/app-template-multi/app.mjs",
+          "aosp-desktop/apps/_shared/m3e-controls.css",
+          "aosp-desktop/js/apps-data.js"
         ],
         "cores": [],
         "missing": []
@@ -594,30 +597,6 @@
       "note": "非版本前缀，已合常青命名范式"
     },
     {
-      "file": "archive.test.js",
-      "version": null,
-      "stem": "archive",
-      "tier": "evergreen",
-      "confidence": "high",
-      "evidence": {
-        "living_assets": [
-          "aosp-desktop/apps/archive/index.html",
-          "aosp-desktop/apps/archive/core.js",
-          "aosp-desktop/js/apps/archive.js",
-          "aosp-desktop/js/apps-data.js",
-          "aosp-desktop/js/terminal-core.js",
-          "aosp-desktop/js/app-icons.js"
-        ],
-        "cores": [
-          "__archiveCore"
-        ],
-        "missing": [
-          "aosp-desktop/apps/archive/jszip.min.js"
-        ]
-      },
-      "note": "非版本前缀，已合常青命名范式"
-    },
-    {
       "file": "audio-core.test.js",
       "version": null,
       "stem": "audio-core",
@@ -627,8 +606,6 @@
         "living_assets": [
           "aosp-desktop/apps/_shared/audio-core.js",
           "aosp-desktop/apps/music/index.html",
-          "aosp-desktop/apps/piano/index.html",
-          "aosp-desktop/apps/bytebeat/index.html",
           "aosp-desktop/apps/radio/index.html",
           "aosp-desktop/apps/midi-player/index.html"
         ],
@@ -661,7 +638,6 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "aosp-desktop/apps/bytebeat/index.html",
           "aosp-desktop/apps/radio/index.html",
           "aosp-desktop/apps/midi-player/app.mjs"
         ],
@@ -839,21 +815,6 @@
       "note": "非版本前缀，已合常青命名范式"
     },
     {
-      "file": "batch5.test.js",
-      "version": null,
-      "stem": "batch5",
-      "tier": "evergreen",
-      "confidence": "high",
-      "evidence": {
-        "living_assets": [
-          "aosp-desktop/apps/bytebeat/index.html"
-        ],
-        "cores": [],
-        "missing": []
-      },
-      "note": "非版本前缀，已合常青命名范式"
-    },
-    {
       "file": "batch6.test.js",
       "version": null,
       "stem": "batch6",
@@ -884,21 +845,6 @@
         "cores": [
           "__game2048Core"
         ],
-        "missing": []
-      },
-      "note": "非版本前缀，已合常青命名范式"
-    },
-    {
-      "file": "batch8.test.js",
-      "version": null,
-      "stem": "batch8",
-      "tier": "evergreen",
-      "confidence": "high",
-      "evidence": {
-        "living_assets": [
-          "aosp-desktop/apps/ping/index.html"
-        ],
-        "cores": [],
         "missing": []
       },
       "note": "非版本前缀，已合常青命名范式"
@@ -1005,29 +951,6 @@
           "aosp-desktop/css/desktop.css"
         ],
         "cores": [],
-        "missing": []
-      },
-      "note": "非版本前缀，已合常青命名范式"
-    },
-    {
-      "file": "bytebeat.test.js",
-      "version": null,
-      "stem": "bytebeat",
-      "tier": "evergreen",
-      "confidence": "high",
-      "evidence": {
-        "living_assets": [
-          "aosp-desktop/js/bytebeat-core.js",
-          "aosp-desktop/apps/bytebeat/index.html",
-          "aosp-desktop/js/apps-data.js",
-          "aosp-desktop/js/apps/bytebeat.js",
-          "aosp-desktop/js/app-icons.js",
-          "aosp-desktop/js/icons.js"
-        ],
-        "cores": [
-          "__bytebeatCore",
-          "__terminalCore"
-        ],
         "missing": []
       },
       "note": "非版本前缀，已合常青命名范式"
@@ -1665,28 +1588,6 @@
       "note": "非版本前缀，已合常青命名范式"
     },
     {
-      "file": "drawcircle.test.js",
-      "version": null,
-      "stem": "drawcircle",
-      "tier": "evergreen",
-      "confidence": "high",
-      "evidence": {
-        "living_assets": [
-          "aosp-desktop/apps/drawcircle/core.js",
-          "aosp-desktop/apps/drawcircle/index.html",
-          "aosp-desktop/js/apps-data.js",
-          "aosp-desktop/js/apps/drawcircle.js",
-          "aosp-desktop/js/terminal-core.js",
-          "aosp-desktop/js/app-icons.js"
-        ],
-        "cores": [
-          "__drawCircleCore"
-        ],
-        "missing": []
-      },
-      "note": "非版本前缀，已合常青命名范式"
-    },
-    {
       "file": "driving.test.js",
       "version": null,
       "stem": "driving",
@@ -2197,28 +2098,6 @@
           "aosp-desktop/js/status-bar.js"
         ],
         "cores": [],
-        "missing": []
-      },
-      "note": "非版本前缀，已合常青命名范式"
-    },
-    {
-      "file": "gravity.test.js",
-      "version": null,
-      "stem": "gravity",
-      "tier": "evergreen",
-      "confidence": "high",
-      "evidence": {
-        "living_assets": [
-          "aosp-desktop/apps/gravity/core.js",
-          "aosp-desktop/apps/gravity/index.html",
-          "aosp-desktop/js/apps-data.js",
-          "aosp-desktop/js/terminal-core.js",
-          "aosp-desktop/js/app-icons.js",
-          "aosp-desktop/js/apps/gravity.js"
-        ],
-        "cores": [
-          "__gravityCore"
-        ],
         "missing": []
       },
       "note": "非版本前缀，已合常青命名范式"
@@ -2817,9 +2696,7 @@
           "aosp-desktop/apps/_shared/md3-toast.js",
           "aosp-desktop/js/theme-engine.js",
           "aosp-desktop/apps/_shared/md3-tokens.css",
-          "aosp-desktop/css/theme-mode.css",
-          "aosp-desktop/apps/ping/index.html",
-          "aosp-desktop/apps/contacts/index.html"
+          "aosp-desktop/css/theme-mode.css"
         ],
         "cores": [],
         "missing": []
@@ -3542,31 +3419,6 @@
       "note": "非版本前缀，已合常青命名范式"
     },
     {
-      "file": "pdf.test.js",
-      "version": null,
-      "stem": "pdf",
-      "tier": "evergreen",
-      "confidence": "high",
-      "evidence": {
-        "living_assets": [
-          "aosp-desktop/apps/pdf/index.html",
-          "aosp-desktop/apps/pdf/core.js",
-          "aosp-desktop/js/apps/pdf.js",
-          "aosp-desktop/js/apps-data.js",
-          "aosp-desktop/js/terminal-core.js",
-          "aosp-desktop/js/app-icons.js"
-        ],
-        "cores": [
-          "__pdfCore"
-        ],
-        "missing": [
-          "aosp-desktop/apps/pdf/pdf.min.js",
-          "aosp-desktop/apps/pdf/pdf.worker.min.js"
-        ]
-      },
-      "note": "非版本前缀，已合常青命名范式"
-    },
-    {
       "file": "permission-refresh.test.js",
       "version": null,
       "stem": "permission-refresh",
@@ -3634,52 +3486,6 @@
       "note": "非版本前缀，已合常青命名范式"
     },
     {
-      "file": "piano.test.js",
-      "version": null,
-      "stem": "piano",
-      "tier": "evergreen",
-      "confidence": "high",
-      "evidence": {
-        "living_assets": [
-          "aosp-desktop/js/piano-core.js",
-          "aosp-desktop/apps/piano/index.html",
-          "aosp-desktop/js/apps-data.js",
-          "aosp-desktop/js/apps/piano.js",
-          "aosp-desktop/js/app-icons.js",
-          "aosp-desktop/js/icons.js"
-        ],
-        "cores": [
-          "__pianoCore",
-          "__terminalCore"
-        ],
-        "missing": []
-      },
-      "note": "非版本前缀，已合常青命名范式"
-    },
-    {
-      "file": "ping.test.js",
-      "version": null,
-      "stem": "ping",
-      "tier": "evergreen",
-      "confidence": "high",
-      "evidence": {
-        "living_assets": [
-          "aosp-desktop/js/ping-core.js",
-          "aosp-desktop/apps/ping/index.html",
-          "aosp-desktop/js/apps-data.js",
-          "aosp-desktop/js/apps/ping.js",
-          "aosp-desktop/js/app-icons.js",
-          "aosp-desktop/js/icons.js"
-        ],
-        "cores": [
-          "__pingCore",
-          "__terminalCore"
-        ],
-        "missing": []
-      },
-      "note": "非版本前缀，已合常青命名范式"
-    },
-    {
       "file": "pkg-reliability.test.js",
       "version": null,
       "stem": "pkg-reliability",
@@ -3713,29 +3519,6 @@
           "aosp-desktop/js/apps/files.js"
         ],
         "cores": [],
-        "missing": []
-      },
-      "note": "非版本前缀，已合常青命名范式"
-    },
-    {
-      "file": "python.test.js",
-      "version": null,
-      "stem": "python",
-      "tier": "evergreen",
-      "confidence": "high",
-      "evidence": {
-        "living_assets": [
-          "aosp-desktop/js/python-core.js",
-          "aosp-desktop/apps/python/index.html",
-          "aosp-desktop/js/apps-data.js",
-          "aosp-desktop/js/apps/python.js",
-          "aosp-desktop/js/app-icons.js",
-          "aosp-desktop/js/icons.js"
-        ],
-        "cores": [
-          "__pythonCore",
-          "__terminalCore"
-        ],
         "missing": []
       },
       "note": "非版本前缀，已合常青命名范式"
@@ -6283,9 +6066,7 @@
           "scripts/audit-app-quality.mjs",
           "aosp-desktop/apps/word/index.html",
           "aosp-desktop/apps/chess/index.html",
-          "aosp-desktop/apps/driving/index.html",
-          "aosp-desktop/apps/piano/index.html",
-          "aosp-desktop/apps/reaction/index.html"
+          "aosp-desktop/apps/driving/index.html"
         ],
         "cores": [],
         "missing": []

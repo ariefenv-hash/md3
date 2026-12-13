@@ -2,10 +2,10 @@
   "issue": 285,
   "source": "aosp-desktop/js/apps-data.js",
   "stats": {
-    "appsTotal": 52,
-    "appsIframe": 41,
+    "appsTotal": 44,
+    "appsIframe": 33,
     "appsNative": 11,
-    "iframeDirs": 41,
+    "iframeDirs": 36,
     "externals": 10,
     "catalogApps": 1
   },
@@ -257,7 +257,7 @@
       "varName": "books",
       "id": "books",
       "name": "图书",
-      "purpose": "图书——电子书阅读与书架",
+      "purpose": "图书与 PDF 双页阅读——书架、翻页缩放与全文搜索",
       "form": "iframe",
       "defFile": "js/apps/books.js",
       "entry": "apps/books/index.html"
@@ -311,52 +311,16 @@
       "varName": "terminal",
       "id": "terminal",
       "name": "终端",
-      "purpose": "命令行会话与虚拟文件系统操作",
+      "purpose": "命令行会话、VFS 与 zip 打包解档",
       "form": "iframe",
       "defFile": "js/apps/terminal.js",
       "entry": "apps/terminal/index.html"
     },
     {
-      "varName": "piano",
-      "id": "piano",
-      "name": "电子琴",
-      "purpose": "键盘弹奏与录音回放",
-      "form": "iframe",
-      "defFile": "js/apps/piano.js",
-      "entry": "apps/piano/index.html"
-    },
-    {
-      "varName": "bytebeat",
-      "id": "bytebeat",
-      "name": "ByteBeat",
-      "purpose": "表达式合成音频",
-      "form": "iframe",
-      "defFile": "js/apps/bytebeat.js",
-      "entry": "apps/bytebeat/index.html"
-    },
-    {
-      "varName": "python",
-      "id": "python",
-      "name": "Python",
-      "purpose": "浏览器内交互执行",
-      "form": "iframe",
-      "defFile": "js/apps/python.js",
-      "entry": "apps/python/index.html"
-    },
-    {
-      "varName": "ping",
-      "id": "ping",
-      "name": "PING",
-      "purpose": "连通性探测与计时统计",
-      "form": "iframe",
-      "defFile": "js/apps/ping.js",
-      "entry": "apps/ping/index.html"
-    },
-    {
       "varName": "codeEditor",
       "id": "code-editor",
       "name": "代码编辑器",
-      "purpose": "代码编辑与联动运行",
+      "purpose": "代码编辑与浏览器内交互执行",
       "form": "iframe",
       "defFile": "js/apps/code-editor.js",
       "entry": "apps/code-editor/index.html"
@@ -407,24 +371,6 @@
       "entry": "apps/driving/index.html"
     },
     {
-      "varName": "gravity",
-      "id": "gravity",
-      "name": "重力沙盒",
-      "purpose": "天体轨道物理演算",
-      "form": "iframe",
-      "defFile": "js/apps/gravity.js",
-      "entry": "apps/gravity/index.html"
-    },
-    {
-      "varName": "drawcircle",
-      "id": "drawcircle",
-      "name": "画圆挑战",
-      "purpose": "手绘圆精度评分",
-      "form": "iframe",
-      "defFile": "js/apps/drawcircle.js",
-      "entry": "apps/drawcircle/index.html"
-    },
-    {
       "varName": "typing",
       "id": "typing",
       "name": "打字练习",
@@ -441,24 +387,6 @@
       "form": "iframe",
       "defFile": "js/apps/markdown.js",
       "entry": "apps/markdown/index.html"
-    },
-    {
-      "varName": "archive",
-      "id": "archive",
-      "name": "压缩解压",
-      "purpose": "zip 打包与解档",
-      "form": "iframe",
-      "defFile": "js/apps/archive.js",
-      "entry": "apps/archive/index.html"
-    },
-    {
-      "varName": "pdf",
-      "id": "pdf",
-      "name": "PDF 阅读",
-      "purpose": "文档阅读与全文搜索",
-      "form": "iframe",
-      "defFile": "js/apps/pdf.js",
-      "entry": "apps/pdf/index.html"
     },
     {
       "varName": "chess",

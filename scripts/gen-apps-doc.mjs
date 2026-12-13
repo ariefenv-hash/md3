@@ -2,18 +2,18 @@
 // gen-apps-doc.mjs — #285 应用清单真源生成器（APPS.md 生成 + 对账闸落地）
 //
 // 职责（#285 处置建议 ①② 的生成面；建议③ README 数字对账已由 #267 车道 check-readme-counts.mjs 落地）：
-//   ① 解析 aosp-desktop/js/apps-data.js 52 个 import 行——「用途：」尾注为清单级用途契约
+//   ① 解析 aosp-desktop/js/apps-data.js 44 个 import 行——「用途：」尾注为清单级用途契约
 //      （#296 契约、check:comments 强检），本生成器是头注明示的「同源消费切分点」接线（生成车道 #285）；
 //   ② 逐定义文件提取 id / name / iframeAppContent 目录（v286 parseDefFile 同律）；
 //      形态：有 iframe 目录 = iframe（单文件自包含），否则 = native（js/apps/<file>.js 定义）；
 //   ③ 三源对账（#285 主诉「零真源」的核心闸）：
-//      apps-data.js import 行数 == 定义文件解析数 == 表格行数（52）；
-//      iframeAppContent 引用数 == aosp-desktop/apps/ 含 index.html 目录数（#267 countIframeApps 口径，41）；
+//      apps-data.js import 行数 == 定义文件解析数 == 表格行数（44）；
+//      iframeAppContent 引用数 == aosp-desktop/apps/ 含 index.html 目录数（#267 countIframeApps 口径，36）；
 //      任一失配 exit 1；
 //   ④ 生成 docs/APPS.md + docs/apps-inventory.json（生成件单真源禁手改，check:docs-index / check:version 同律；
 //      无时间戳，逐字节可重现，否则 --check 永红）；
 //   ⑤ 外部站点（catalog.json externals，#172 轻量壳）与演示安装包（catalog.json apps，.mdapp 全链）
-//      一并登记——52 定义是注册表口径，catalog 是安装面口径，两口径分开列不混计（#267 实证先例）。
+//      一并登记——44 定义是注册表口径，catalog 是安装面口径，两口径分开列不混计（#267 实证先例）。
 //
 // 阴性钩子（仅测试用，CI 不设）：MD3_APPSDATA_PATH 可指向临时副本（check-comment-claims 二期同律）——
 //   用途缺失 / 用途重复 → gate 即红（exit 1），守护「注释即契约」。
@@ -53,17 +53,19 @@ function parseDefFile(rel) {
   const text = readFileSync(join(SRC, rel), 'utf8');
   const id = (text.match(/^ {2}id:\s*'([^']+)'/m) || [])[1] || '';
   const name = (text.match(/^ {2}name:\s*'([^']+)'/m) || [])[1] || '';
-  const dir = (text.match(/iframeAppContent\('apps\/([^/]+)\/index\.html'\)/) || [])[1] || null;
-  return { id, name, dir };
+  // 合并入口后一个定义可含多个 page：收集全部 iframeAppContent 引用路径（唯一集合对拍目录数）
+  const dirs = [...text.matchAll(/iframeAppContent\('apps\/([^/]+)\/index\.html'\)/g)].map((m) => m[1]);
+  const dir = dirs[0] || null;
+  return { id, name, dir, dirs };
 }
 
 // ---------- ③ #267 口径：aosp-desktop/apps/ 含 index.html 的目录数 ----------
-function countIframeDirs() {
+function iframeDirNames() {
   const base = join(SRC, 'apps');
-  return readdirSync(base).filter((d) => {
+  return new Set(readdirSync(base).filter((d) => {
     const full = join(base, d);
     return statSync(full).isDirectory() && existsSync(join(full, 'index.html'));
-  }).length;
+  }));
 }
 
 // ---------- catalog.json（安装面口径） ----------
@@ -90,6 +92,7 @@ function build() {
   if (appsRaw.length === 0) fail('apps-data.js 零 import 行解析——正则或文件结构漂移');
 
   const rows = [];
+  const iframeRefs = new Set();
   const seenId = new Set();
   const seenPurpose = new Map();
   let iframeN = 0;
@@ -103,14 +106,18 @@ function build() {
     seenPurpose.set(a.purpose, a.varName);
     if (def.id && seenId.has(def.id)) fail(`定义文件 id 重复：${def.id}`);
     if (def.id) seenId.add(def.id);
-    if (form === 'iframe') iframeN++; else nativeN++;
+    if (form === 'iframe') { iframeN++; def.dirs.forEach((d) => iframeRefs.add(d)); } else nativeN++;
     rows.push({ varName: a.varName, id: def.id, name: def.name, purpose: a.purpose, form, defFile: a.defFile, entry });
   }
 
-  const iframeDirs = countIframeDirs();
-  if (iframeN !== iframeDirs) {
-    fail(`三源对账失配：iframeAppContent 引用 ${iframeN} ≠ apps/ 含 index.html 目录 ${iframeDirs}（#267 口径）`);
+  const iframeDirSet = iframeDirNames();
+  const iframeDirs = iframeDirSet.size;
+  const missDir = [...iframeDirSet].filter((d) => !iframeRefs.has(d));
+  const orphanRef = [...iframeRefs].filter((d) => !iframeDirSet.has(d));
+  if (missDir.length || orphanRef.length) {
+    fail(`三源对账失配：iframe 目录未被引用的 ${missDir.length} 项 ${missDir.join(',')} / 引用无目录 ${orphanRef.length} 项 ${orphanRef.join(',')}（合并入口后按唯一引用路径对拍）`);
   }
+  if (iframeRefs.size !== iframeDirSet.size) fail('内部对账失配：唯一引用路径数 ≠ iframe 目录数');
   if (rows.length !== appsRaw.length) fail('内部对账失配：rows ≠ import 行数');
 
   const catalog = parseCatalog();
@@ -120,7 +127,7 @@ function build() {
   mdLines.push('');
   mdLines.push('# 应用清单（APPS.md）');
   mdLines.push('');
-  mdLines.push('> 真源：`aosp-desktop/js/apps-data.js` 52 个 import 行尾注「用途：」（#296 清单级用途契约，`check:comments` 强检）——');
+  mdLines.push('> 真源：`aosp-desktop/js/apps-data.js` 44 个 import 行尾注「用途：」（#296 清单级用途契约，`check:comments` 强检）——');
   mdLines.push('> 本生成件为 #285「应用清单零真源」处置建议①的落地：应用名/一句话用途/形态/入口路径全量清单化。');
   mdLines.push('> 对账闸：`npm run check:apps-doc`（--check 逐字节，单真源禁手改）；README 数字对账属 #267 车道（`check-readme-counts.mjs`）。');
   mdLines.push('');
@@ -128,11 +135,11 @@ function build() {
   mdLines.push('');
   mdLines.push(`- 应用定义（注册表口径）：**${rows.length}**（apps-data.js \`from './apps/'\` import 行，#267 同口径）`);
   mdLines.push(`- 形态分布：iframe **${iframeN}**（单文件自包含，\`apps/<dir>/index.html\`）+ native **${nativeN}**（\`js/apps/<file>.js\` 定义）`);
-  mdLines.push(`- 三源对账：import 行 ${rows.length} = 定义解析 ${rows.length} = 表格行 ${rows.length}；iframeAppContent 引用 ${iframeN} = apps/ 含 index.html 目录 ${iframeDirs}（#267 countIframeApps 口径）`);
+  mdLines.push(`- 三源对账：import 行 ${rows.length} = 定义解析 ${rows.length} = 表格行 ${rows.length}；iframeAppContent 唯一引用路径 ${iframeRefs.size} = apps/ 含 index.html 目录 ${iframeDirs}（#267 countIframeApps 口径）`);
   mdLines.push(`- 「用途：」尾注：${rows.length} 条非空且两两唯一（#296 契约，生成时强检，缺失/重复即红）`);
   mdLines.push(`- 安装面口径（catalog.json，两口径分开列不混计）：外部站点（externals）**${catalog.externals.length}**（#172 轻量壳）+ 演示安装包（apps）**${catalog.apps.length}**（.mdapp 全链）`);
   mdLines.push('');
-  mdLines.push('## 52 个应用定义（apps-data.js 顺序）');
+  mdLines.push('## 44 个应用定义（apps-data.js 顺序）');
   mdLines.push('');
   mdLines.push('| # | id | 名称 | 用途（尾注） | 形态 | 入口 |');
   mdLines.push('|---|---|---|---|---|---|');

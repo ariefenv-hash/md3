@@ -83,10 +83,10 @@
 | v838 | 2 | 2 | scripts/e2e-v838-fx-convert.mjs |
 | v839 | 2 | 2 | scripts/e2e-v839-word-app.mjs |
 | v840 | 2 | 2 | scripts/e2e-v840-terminal.mjs |
-| v841 | 2 | 2 | scripts/e2e-v841-piano.mjs |
-| v842 | 3 | 3 | scripts/e2e-v842-bytebeat.mjs |
+| v841 | 2 | 2 | —（引用缺失，重编号裁决留 #223） |
+| v842 | 3 | 3 | —（引用缺失，重编号裁决留 #223） |
 | v843 | 3 | 3 | scripts/e2e-v843-python.mjs |
-| v844 | 3 | 3 | scripts/e2e-v844-ping.mjs |
+| v844 | 3 | 3 | —（引用缺失，重编号裁决留 #223） |
 | v849 | 3 | 3 | —（引用缺失，重编号裁决留 #223） |
 | v850 | 3 | 3 | scripts/e2e-v850-code-editor.mjs |
 | v851 | 3 | 3 | scripts/e2e-v851-midi-player.mjs |
@@ -104,9 +104,9 @@
 | v863 | 2 | 2 | scripts/e2e-v863-anim-native.mjs |
 | v897 | 42 | 42 | scripts/e2e-dist-smoke.mjs |
 | v901 | 1 | 1 | —（引用缺失，重编号裁决留 #223） |
-| v902 | 1 | 1 | scripts/e2e-v123-gravity-r38.mjs |
+| v902 | 1 | 1 | —（引用缺失，重编号裁决留 #223） |
 | v903 | 1 | 1 | —（引用缺失，重编号裁决留 #223） |
-| v905 | 1 | 1 | scripts/e2e-v124-drawcircle-r39.mjs |
+| v905 | 1 | 1 | —（引用缺失，重编号裁决留 #223） |
 | v906 | 1 | 1 | scripts/e2e-v122-typing-r40.mjs |
 | v910 | 2 | 2 | scripts/e2e-v163-allapps-sidepad-r41.mjs |
 | v913 | 1 | 1 | scripts/e2e-v180-lyric-merge-r42.mjs |

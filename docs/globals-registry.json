@@ -420,16 +420,6 @@
         "aosp-desktop/js/bubbles.js"
       ]
     },
-    "__bytebeatCore": {
-      "kind": "implicit-coupling",
-      "definers": [
-        "aosp-desktop/js/bytebeat-core.js"
-      ],
-      "consumers": [
-        "aosp-desktop/apps/bytebeat/index.html",
-        "aosp-desktop/js/bytebeat-core.js"
-      ]
-    },
     "__calendarCore": {
       "kind": "implicit-coupling",
       "definers": [
@@ -697,25 +687,6 @@
         "aosp-desktop/js/apps/settings.js"
       ]
     },
-    "__drawCircleCore": {
-      "kind": "implicit-coupling",
-      "definers": [
-        "aosp-desktop/apps/drawcircle/core.js"
-      ],
-      "consumers": [
-        "aosp-desktop/apps/drawcircle/core.js",
-        "aosp-desktop/apps/drawcircle/index.html"
-      ]
-    },
-    "__drawCircleUI": {
-      "kind": "implicit-coupling",
-      "definers": [
-        "aosp-desktop/apps/drawcircle/index.html"
-      ],
-      "consumers": [
-        "aosp-desktop/apps/drawcircle/index.html"
-      ]
-    },
     "__drivingCore": {
       "kind": "implicit-coupling",
       "definers": [
@@ -898,25 +869,6 @@
       ],
       "consumers": [
         "aosp-desktop/js/quick-settings.js"
-      ]
-    },
-    "__gravityCore": {
-      "kind": "implicit-coupling",
-      "definers": [
-        "aosp-desktop/apps/gravity/core.js"
-      ],
-      "consumers": [
-        "aosp-desktop/apps/gravity/core.js",
-        "aosp-desktop/apps/gravity/index.html"
-      ]
-    },
-    "__gravityUI": {
-      "kind": "implicit-coupling",
-      "definers": [
-        "aosp-desktop/apps/gravity/index.html"
-      ],
-      "consumers": [
-        "aosp-desktop/apps/gravity/index.html"
       ]
     },
     "__handleIframeGesture": {
@@ -1327,7 +1279,6 @@
       ],
       "consumers": [
         "aosp-desktop/apps/_shared/md3-toast.js",
-        "aosp-desktop/apps/bytebeat/index.html",
         "aosp-desktop/apps/calculator/index.html",
         "aosp-desktop/apps/contacts/index.html",
         "aosp-desktop/apps/driving/index.html",
@@ -1335,7 +1286,6 @@
         "aosp-desktop/apps/messages/index.html",
         "aosp-desktop/apps/notes/index.html",
         "aosp-desktop/apps/phone/index.html",
-        "aosp-desktop/apps/ping/index.html",
         "aosp-desktop/apps/radio/index.html",
         "aosp-desktop/apps/safari/index.html",
         "aosp-desktop/apps/shortcuts/index.html"
@@ -1640,26 +1590,6 @@
       "consumers": [
         "aosp-desktop/apps/photos/core.js",
         "aosp-desktop/apps/photos/index.html"
-      ]
-    },
-    "__pianoCore": {
-      "kind": "implicit-coupling",
-      "definers": [
-        "aosp-desktop/js/piano-core.js"
-      ],
-      "consumers": [
-        "aosp-desktop/apps/piano/index.html",
-        "aosp-desktop/js/piano-core.js"
-      ]
-    },
-    "__pingCore": {
-      "kind": "implicit-coupling",
-      "definers": [
-        "aosp-desktop/js/ping-core.js"
-      ],
-      "consumers": [
-        "aosp-desktop/apps/ping/index.html",
-        "aosp-desktop/js/ping-core.js"
       ]
     },
     "__pkgDesktopRoot": {
@@ -2334,17 +2264,14 @@
       "consumers": [
         "aosp-desktop/apps/archive/index.html",
         "aosp-desktop/apps/books/index.html",
-        "aosp-desktop/apps/bytebeat/index.html",
         "aosp-desktop/apps/calculator/index.html",
         "aosp-desktop/apps/camera/index.html",
         "aosp-desktop/apps/chess/index.html",
         "aosp-desktop/apps/contacts/index.html",
         "aosp-desktop/apps/dice/index.html",
-        "aosp-desktop/apps/drawcircle/index.html",
         "aosp-desktop/apps/driving/index.html",
         "aosp-desktop/apps/flow11/index.html",
         "aosp-desktop/apps/game2048/index.html",
-        "aosp-desktop/apps/gravity/index.html",
         "aosp-desktop/apps/markdown/index.html",
         "aosp-desktop/apps/midi-player/app.mjs",
         "aosp-desktop/apps/music/index.html",
@@ -2353,8 +2280,6 @@
         "aosp-desktop/apps/ocr/app.mjs",
         "aosp-desktop/apps/pdf/index.html",
         "aosp-desktop/apps/photos/index.html",
-        "aosp-desktop/apps/piano/index.html",
-        "aosp-desktop/apps/ping/index.html",
         "aosp-desktop/apps/python/index.html",
         "aosp-desktop/apps/radio/index.html",
         "aosp-desktop/apps/reaction/index.html",

@@ -4,17 +4,17 @@
 > **扫描面**：`aosp-desktop/js` + `aosp-desktop/apps`（除 vendor/）`.innerHTML =` 与 `.innerHTML +=` 赋值语句；语句级提取（括号/字符串/模板串平衡）。
 > **三档口径**：A 零插值静态（内部常量）· B 有插值/动态 RHS 且语句内含 escape 助手（`escapeHtml` / `__mdEscape` / `sanitizeHtml`）· C 有插值/动态 RHS 未见 escape（**待人工定性面，非确认漏洞**）。
 > **数据来源**：标识符启发词表（用户输入/网络/文件系统/内部），token 精确匹配，仅作二期排查引导；`内部` = 词表零命中。
-> **快照**：package.json 11.61.0 · 总数 277 = A 142 + B 11 + C 124（守恒由 tests/innerhtml-inventory.test.js 守护）。
+> **快照**：package.json 11.61.0 · 总数 276 = A 143 + B 11 + C 122（守恒由 tests/innerhtml-inventory.test.js 守护）。
 > **escape 上下文**：全扫描面 escape 助手调用共 69 处，多数在 builder 函数内预转义后返回成品片段——B 档只统计 innerHTML 语句内**直接可见**的 escape，故 B 计数 ≠ 「全库仅 B 处已转义」；C 档里的 builder 调用（`xxxHtml(...)` 形态）需进函数体定性，属二期逐条工作。
 
 ## 一、三档总览
 
 | 档 | 含义 | 处数 | 占比 |
 |---|---|---|---|
-| A | 零插值静态 | 142 | 51.3% |
+| A | 零插值静态 | 143 | 51.8% |
 | B | 插值含 escape | 11 | 4.0% |
-| C | 插值未见 escape（待人工定性） | 124 | 44.8% |
-| 合计 | | 277 | 100% |
+| C | 插值未见 escape（待人工定性） | 122 | 44.2% |
+| 合计 | | 276 | 100% |
 
 ## 二、按文件 × 档汇总
 
@@ -45,7 +45,7 @@
 | js/dock.js | 1 | 0 | 1 | 2 |
 | js/dual-shade.js | 1 | 0 | 0 | 1 |
 | js/folder.js | 3 | 1 | 2 | 6 |
-| js/gestures.js | 1 | 0 | 2 | 3 |
+| js/gestures.js | 2 | 0 | 0 | 2 |
 | js/lock-quotes.js | 0 | 0 | 1 | 1 |
 | js/lock-screen.js | 4 | 0 | 4 | 8 |
 | js/m3-controls.js | 0 | 0 | 1 | 1 |
@@ -72,7 +72,7 @@
 | js/volume-dialog.js | 4 | 0 | 4 | 8 |
 | js/widget-board.js | 2 | 0 | 12 | 14 |
 
-## 三、档 C 全量明细（124 处 · 二期清退输入：改 textContent / 补 escape / 显式豁免理由）
+## 三、档 C 全量明细（122 处 · 二期清退输入：改 textContent / 补 escape / 显式豁免理由）
 
 | 路径:行 | 数据来源 | 命中标识符 | 语句摘要 |
 |---|---|---|---|
@@ -112,8 +112,6 @@
 | js/dock.js:216 | 内部 | — | .innerHTML = html; |
 | js/folder.js:135 | 用户输入 | content name | .innerHTML = ' <div class="icon-box">${boxContent}</div> <span>${app.name}</span> '; |
 | js/folder.js:374 | 用户输入 | name | .innerHTML = '<div class="icon-box">${iconHTML}</div><span>${app.name}</span>'; |
-| js/gestures.js:370 | 内部 | — | .innerHTML = app.type ? createDynamicIconHTML(app.type, false) : getAppIconSVG(target.appId); |
-| js/gestures.js:377 | 内部 | — | .innerHTML = QS_EDGE_ICON; |
 | js/lock-quotes.js:305 | 用户输入 | text | .innerHTML = '<div class="lock-quote-text">${esc(q.t)}</div>' + '<div class="lock-quote-src">——$ |
 | js/lock-screen.js:313 | 内部 | — | .innerHTML = buildFaceHTML(face, { date: d, size: 'small', fontStack: stack, animate, customConf |
 | js/lock-screen.js:314 | 内部 | — | .innerHTML = buildFaceHTML(face, { date: d, size: 'large', fontStack: stack, animate, customConf |
@@ -217,7 +215,7 @@
 | js/search-service.js:460 | 用户输入 | .innerHTML = ' <div class="search-section-title">${headerText}</div> <div class="search-items-wr |
 | js/taskbar.js:127 | 用户输入 | .innerHTML = overflow.map((id) => { const app = appById(id); const name = app ? app.name : id; c |
 
-## 五、档 A 按文件行号聚合（142 处 · 零插值静态，低风险）
+## 五、档 A 按文件行号聚合（143 处 · 零插值静态，低风险）
 
 - apps/music/lyric-views.js（6）：60, 192, 288, 320, 330, 334
 - js/all-apps.js（1）：205
@@ -237,9 +235,9 @@
 - js/clipboard-overlay-ui.js（1）：42
 - js/desktop.js（2）：20, 21
 - js/dock.js（1）：473
-- js/dual-shade.js（1）：142
+- js/dual-shade.js（1）：173
 - js/folder.js（3）：119, 153, 356
-- js/gestures.js（1）：316
+- js/gestures.js（2）：321, 368
 - js/lock-screen.js（4）：310, 432, 436, 985
 - js/m3e.js（3）：508, 514, 545
 - js/nav-bar.js（1）：401

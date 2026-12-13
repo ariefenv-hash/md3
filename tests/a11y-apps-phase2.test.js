@@ -177,7 +177,6 @@ describe('#105 二期 · 批4 动态建面（部分落地）+ 静态余量', () 
     const mp = read('aosp-desktop/apps/midi-player/index.html');
     expect(mp).toContain('aria-label="MIDI 文件"');
     expect(mp).toContain('title="切换音色引擎" aria-label="音色引擎：切换"');
-    expect(read('aosp-desktop/apps/ping/index.html')).toContain('aria-label="Ping 目标地址"');
   });
 });
 
@@ -210,7 +209,6 @@ describe('#105 二期 · 普查口径复跑（静态 grep 三键计数锚）', (
     ['aosp-desktop/apps/stocks/index.html', 4],
     ['aosp-desktop/apps/code-editor/index.html', 2],
     ['aosp-desktop/apps/midi-player/index.html', 2],
-    ['aosp-desktop/apps/ping/index.html', 1],
     ['aosp-desktop/apps/calculator/index.html', 15],
   ];
   CASES.forEach(([p, n]) => {

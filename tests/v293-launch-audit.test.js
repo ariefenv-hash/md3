@@ -10,8 +10,8 @@
 //      无人发现）——badge 改 fetch('sw.js') 动态填充（settings.js fillSysVer 提取链
 //      同律；本文件在仓库根 → 源码态 serve 根 / dist 态 dist 根双态命中）；
 //      og:/description 爬虫态静态文案零版本语义（爬虫不执行 JS，不绑动态面）。
-//   ③ 应用数真源对齐：四处「31 个应用」→「41 个应用」（#267 README 真源口径：
-//      apps/ 含 index.html 的 iframe 子应用 41；52 应用定义为 js/apps/ import 面，
+//   ③ 应用数真源对齐：四处「31 个应用」→「36 个应用」（#267 README 真源口径：
+//      apps/ 含 index.html 的 iframe 子应用 41；44 应用定义为 js/apps/ import 面，
 //      分享文案取用户可见面口径）。
 //   ④ 冒烟接线维持：e2e:dist 关键资源清单 launch.html 首锚（#299）+ vite 构建
 //      拷贝压缩通道（dist 落地面）双在册。
@@ -83,7 +83,7 @@ describe('v11.50 #293 版本字样反漂移治本', () => {
 describe('v11.50 #293 应用数真源对齐（#267 README 口径）', () => {
   it('⑦ 四处应用数 = 41（meta description / og:description / tagline / 特色卡）且 31 零残留', () => {
     const s = launch();
-    expect((s.match(/41 个应用/g) || []).length).toBe(4);
+    expect((s.match(/36 个应用/g) || []).length).toBe(4);
     expect(s).not.toContain('31 个应用');
   });
 });
