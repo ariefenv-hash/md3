@@ -147,7 +147,8 @@
       {
         "name": "aosp-desktop:calnotes-v2",
         "forms": [
-          "constant"
+          "constant",
+          "direct"
         ],
         "files": [
           "aosp-desktop/apps/calendar/index.html"
@@ -423,7 +424,8 @@
       {
         "name": "aosp-desktop:messages-state-v1",
         "forms": [
-          "constant"
+          "constant",
+          "direct"
         ],
         "files": [
           "aosp-desktop/apps/messages/index.html"
@@ -608,7 +610,8 @@
       {
         "name": "aosp-desktop:reminders-tasks",
         "forms": [
-          "constant"
+          "constant",
+          "direct"
         ],
         "files": [
           "aosp-desktop/apps/reminders/index.html"
@@ -651,7 +654,8 @@
       {
         "name": "aosp-desktop:safari-session-v1",
         "forms": [
-          "constant"
+          "constant",
+          "direct"
         ],
         "files": [
           "aosp-desktop/apps/safari/index.html"
@@ -711,7 +715,8 @@
       {
         "name": "aosp-desktop:stocks-prefs-v1",
         "forms": [
-          "constant"
+          "constant",
+          "direct"
         ],
         "files": [
           "aosp-desktop/apps/stocks/index.html"

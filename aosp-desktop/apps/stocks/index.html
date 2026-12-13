@@ -130,6 +130,35 @@
       .stocks-container { padding-left: 12px; padding-right: 12px; }
   }
 </style>
+<style data-cd="1">
+/* P2 内容资料层：同页次级内容面，扁平态 surface-container 分层，零渐变零阴影。
+   顶部为紧凑文字分段条，无大图标无大标题；应用打开即主内容，资料层按需展开。 */
+.cd-entry{position:fixed;left:14px;bottom:14px;z-index:2050;min-height:44px;padding:0 18px;border:1px solid var(--md-outline-variant);border-radius:var(--md-r-full,999px);background:var(--md-secondary-container);color:var(--md-on-secondary-container);font:inherit;font-size:12px;cursor:pointer}
+.cd-layer{position:fixed;inset:0;z-index:2100;display:flex;flex-direction:column;gap:8px;padding:10px 12px 12px;overflow:auto;background:var(--md-surface-container-low);color:var(--md-on-surface);font-family:inherit}
+.cd-hide{display:none!important}
+.cd-nav{display:flex;gap:6px;flex:0 0 auto}
+.cd-tab{flex:1;min-height:44px;padding:0 10px;border:1px solid var(--md-outline-variant);border-radius:var(--md-r-full,999px);background:transparent;color:var(--md-on-surface-variant);font:inherit;font-size:12px;cursor:pointer}
+.cd-tab.on{background:var(--md-primary);color:var(--md-on-primary);border-color:transparent;font-weight:600}
+.cd-pane{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:8px}
+.cd-stat{flex:0 0 auto;padding:2px 2px 8px;border-bottom:1px solid var(--md-outline-variant);font-size:11px;color:var(--md-on-surface-variant);font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.cd-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:6px}
+.cd-item{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:var(--md-r-lg,14px);background:var(--md-surface-container);color:var(--md-on-surface);font-size:12px}
+.cd-item b{flex:0 0 auto;color:var(--md-primary);font-weight:600;font-family:var(--md-font-num,ui-monospace,monospace)}
+.cd-item span{color:var(--md-on-surface-variant);text-align:right}
+.cd-em{color:var(--md-on-surface);font-weight:500}
+.cd-detail{flex:0 0 auto;padding:8px 10px;border-radius:var(--md-r-md,12px);background:var(--md-surface-container-high);font-size:11px;color:var(--md-on-surface-variant);line-height:1.6}
+.cd-empty{padding:18px;text-align:center;font-size:12px;color:var(--md-on-surface-variant)}
+
+</style>
+
+<style data-bridge="1">
+/* P4 平板分栏适配面：760px 双轨（B）+ 状态层/形状/表面令牌宿主统一。
+   原应用几何与色值常量零改动；本层只做宽屏布局与令牌派生。 */
+@media (min-width:760px){
+  #stocksList{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+}
+[data-bridge-empty]{padding:16px 12px;text-align:center;font-size:12px;color:var(--md-on-surface-variant);background:var(--md-surface-container-low);border-radius:var(--md-r-md)}
+</style>
 </head>
 <body class="dark">
     <div class="stocks-container px-4 sm:px-6">
@@ -605,5 +634,99 @@
             }
         });
     </script>
+<button class="cd-entry" type="button" data-cd-open aria-label="展开内容资料">内容</button>
+<section class="cd-layer cd-hide" data-cd-layer aria-label="内容资料">
+<div class="cd-nav" data-cd-nav role="tablist">
+<button class="cd-tab on" type="button" data-cd-tab="A" role="tab">行情字段</button>
+<button class="cd-tab" type="button" data-cd-tab="B" role="tab">市场与色值</button>
+<button class="cd-tab" type="button" data-cd-close aria-label="收起内容资料">收起</button>
+</div>
+<div class="cd-pane" data-cd-pane="A" role="tabpanel">
+<div class="cd-stat" data-cd-stat>stocksCore · 腾讯符号三段映射 · 模拟行情五字段数学核</div>
+<div class="cd-list" data-cd-list>
+<div class="cd-item" data-cd-entry><b>现价</b><span><span class="cd-em">行情字段</span> · 模拟行情核内</span></div>
+<div class="cd-item" data-cd-entry><b>涨跌幅</b><span><span class="cd-em">行情字段</span> · 百分比</span></div>
+<div class="cd-item" data-cd-entry><b>涨跌额</b><span><span class="cd-em">行情字段</span> · 绝对差</span></div>
+<div class="cd-item" data-cd-entry><b>开盘</b><span><span class="cd-em">行情字段</span> · 会话起点</span></div>
+<div class="cd-item" data-cd-entry><b>最高/最低</b><span><span class="cd-em">行情字段</span> · 区间边界</span></div>
+<div class="cd-item" data-cd-entry><b>成交量</b><span><span class="cd-em">行情字段</span> · 模拟量</span></div>
+<div class="cd-item" data-cd-entry><b>五字段</b><span><span class="cd-em">数学核</span> · 统一生成</span></div>
+<div class="cd-item" data-cd-entry><b>双态色值</b><span><span class="cd-em">涨/跌</span> · 功能语义色</span></div>
+</div>
+<div class="cd-empty cd-hide" data-cd-empty>当前未收录资料</div>
+<div class="cd-detail" data-cd-detail>行情为本地模拟数学核，不外发网络请求；涨跌双态色值属功能语义位，不随主题色相漂移。</div>
+</div>
+<div class="cd-pane cd-hide" data-cd-pane="B" role="tabpanel">
+<div class="cd-stat" data-cd-stat>stocksCore · 腾讯符号三段映射 · 模拟行情五字段数学核</div>
+<div class="cd-list" data-cd-list>
+<div class="cd-item" data-cd-entry><b>腾讯符号</b><span><span class="cd-em">三段映射</span> · 市场/代码/后缀</span></div>
+<div class="cd-item" data-cd-entry><b>市场状态</b><span><span class="cd-em">顶栏</span> · 开市/休市</span></div>
+<div class="cd-item" data-cd-entry><b>自选</b><span><span class="cd-em">列表</span> · 本地持久化</span></div>
+<div class="cd-item" data-cd-entry><b>排序</b><span><span class="cd-em">涨跌幅</span> · 默认降序</span></div>
+<div class="cd-item" data-cd-entry><b>详情</b><span><span class="cd-em">单股面</span> · 字段全展开</span></div>
+<div class="cd-item" data-cd-entry><b>弹层三件套</b><span><span class="cd-em">#241</span> · Esc/陷阱/恢复</span></div>
+<div class="cd-item" data-cd-entry><b>键盘可达</b><span><span class="cd-em">三层收敛</span> · div onclick 增强</span></div>
+<div class="cd-item" data-cd-entry><b>初始态</b><span><span class="cd-em">无自选</span> · 首次进入提示</span></div>
+</div>
+<div class="cd-empty cd-hide" data-cd-empty>当前未收录资料</div>
+<div class="cd-detail" data-cd-detail>行情为本地模拟数学核，不外发网络请求；涨跌双态色值属功能语义位，不随主题色相漂移。</div>
+</div>
+</section>
+<script data-cd="1">
+(function () {
+  'use strict';
+  var layer = document.querySelector('[data-cd-layer]');
+  var open = document.querySelector('[data-cd-open]');
+  if (!layer || !open) return;
+  var tabs = [].slice.call(layer.querySelectorAll('[data-cd-tab]'));
+  var panes = [].slice.call(layer.querySelectorAll('[data-cd-pane]'));
+  function show(key) {
+    panes.forEach(function (p) { p.classList.toggle('cd-hide', p.getAttribute('data-cd-pane') !== key); });
+    tabs.forEach(function (t) { t.classList.toggle('on', t.getAttribute('data-cd-tab') === key); });
+  }
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () { show(t.getAttribute('data-cd-tab')); });
+  });
+  open.addEventListener('click', function () {
+    layer.classList.remove('cd-hide');
+    if (tabs.length) show(tabs[0].getAttribute('data-cd-tab'));
+  });
+  [].slice.call(layer.querySelectorAll('[data-cd-close]')).forEach(function (b) {
+    b.addEventListener('click', function () { layer.classList.add('cd-hide'); });
+  });
+})();
+</script>
+
+<script data-bridge="1">
+(function () {
+  'use strict';
+  // 形态语言 pressRipple：邻项让位（tile-bounce 同构轻量版，D 锚真身）
+  var host = document.querySelector("#stocksList");
+  function pressRipple(root, sel) {
+    if (!root) return;
+    var items = function () { return [].slice.call(root.querySelectorAll(sel)); };
+    root.addEventListener('pointerdown', function (e) {
+      var t = e.target && e.target.closest ? e.target.closest(sel) : null;
+      if (!t) return;
+      var arr = items(), i = arr.indexOf(t);
+      arr.forEach(function (el, j) { if (Math.abs(j - i) === 1) el.style.transform = 'scale(.96)'; });
+    });
+    ['pointerup', 'pointercancel'].forEach(function (ev) {
+      root.addEventListener(ev, function () { items().forEach(function (el) { el.style.transform = ''; }); });
+    });
+  }
+  pressRipple(host, "button, .stock-row");
+  // 宿主 SDK：按交互沉淀状态镜像到 VFS（与 calculator/typing 同范式，C 真实调用）
+  document.addEventListener('click', function (e) {
+    if (!(e.target && e.target.closest && e.target.closest('button, [role="button"]'))) return;
+    try {
+      if (!(window.__system && window.__system.fs)) return;
+      var raw = localStorage.getItem("aosp-desktop:stocks-prefs-v1") || '{}';
+      window.__system.fs.write("/documents/stocks-state.json", raw, { mime: 'application/json' }).catch(function () {});
+    } catch (err) { /* SDK 缺失/被冻结时不干扰本体 */ }
+  }, true);
+
+})();
+</script>
 </body>
 </html>

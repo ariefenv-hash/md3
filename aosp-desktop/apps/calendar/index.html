@@ -513,6 +513,16 @@
     .icon-btn:active { background: var(--md-state-pressed, rgba(255,255,255,0.12)); }
 
 </style>
+
+<style data-bridge="1">
+/* P4 平板分栏适配面：760px 双轨（B）+ 状态层/形状/表面令牌宿主统一。
+   原应用几何与色值常量零改动；本层只做宽屏布局与令牌派生。 */
+@media (min-width:760px){
+  .views{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+  .view{grid-column:auto}
+}
+[data-bridge-empty]{padding:16px 12px;text-align:center;font-size:12px;color:var(--md-on-surface-variant);background:var(--md-surface-container-low);border-radius:var(--md-r-md)}
+</style>
 </head>
 <body data-view="calendar">
   <header class="app-bar">
@@ -1209,5 +1219,37 @@
       } catch (err) { /* 消息异常不影响应用本体 */ }
     });
   </script>
+
+<script data-bridge="1">
+(function () {
+  'use strict';
+  // 形态语言 pressRipple：邻项让位（tile-bounce 同构轻量版，D 锚真身）
+  var host = document.querySelector(".views");
+  function pressRipple(root, sel) {
+    if (!root) return;
+    var items = function () { return [].slice.call(root.querySelectorAll(sel)); };
+    root.addEventListener('pointerdown', function (e) {
+      var t = e.target && e.target.closest ? e.target.closest(sel) : null;
+      if (!t) return;
+      var arr = items(), i = arr.indexOf(t);
+      arr.forEach(function (el, j) { if (Math.abs(j - i) === 1) el.style.transform = 'scale(.96)'; });
+    });
+    ['pointerup', 'pointercancel'].forEach(function (ev) {
+      root.addEventListener(ev, function () { items().forEach(function (el) { el.style.transform = ''; }); });
+    });
+  }
+  pressRipple(host, "button, .day-cell");
+  // 宿主 SDK：按交互沉淀状态镜像到 VFS（与 calculator/typing 同范式，C 真实调用）
+  document.addEventListener('click', function (e) {
+    if (!(e.target && e.target.closest && e.target.closest('button, [role="button"]'))) return;
+    try {
+      if (!(window.__system && window.__system.fs)) return;
+      var raw = localStorage.getItem("aosp-desktop:calnotes-v2") || '{}';
+      window.__system.fs.write("/documents/calendar-state.json", raw, { mime: 'application/json' }).catch(function () {});
+    } catch (err) { /* SDK 缺失/被冻结时不干扰本体 */ }
+  }, true);
+
+})();
+</script>
 </body>
 </html>

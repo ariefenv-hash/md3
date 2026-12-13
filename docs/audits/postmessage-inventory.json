@@ -132,7 +132,7 @@
     },
     {
       "file": "aosp-desktop/apps/calendar/index.html",
-      "line": 1172,
+      "line": 1182,
       "cls": "data-whitelist",
       "originCheck": false,
       "dataCheck": true,
@@ -204,7 +204,7 @@
     },
     {
       "file": "aosp-desktop/apps/flow11/index.html",
-      "line": 639,
+      "line": 643,
       "cls": "data-whitelist",
       "originCheck": false,
       "dataCheck": true,
@@ -222,7 +222,7 @@
     },
     {
       "file": "aosp-desktop/apps/game2048/index.html",
-      "line": 682,
+      "line": 686,
       "cls": "data-whitelist",
       "originCheck": false,
       "dataCheck": true,
@@ -231,7 +231,7 @@
     },
     {
       "file": "aosp-desktop/apps/messages/index.html",
-      "line": 619,
+      "line": 628,
       "cls": "data-whitelist",
       "originCheck": false,
       "dataCheck": true,
@@ -240,7 +240,7 @@
     },
     {
       "file": "aosp-desktop/apps/messages/index.html",
-      "line": 1402,
+      "line": 1411,
       "cls": "data-whitelist",
       "originCheck": false,
       "dataCheck": true,
@@ -249,7 +249,7 @@
     },
     {
       "file": "aosp-desktop/apps/messages/index.html",
-      "line": 1667,
+      "line": 1676,
       "cls": "data-whitelist",
       "originCheck": false,
       "dataCheck": true,
@@ -321,7 +321,7 @@
     },
     {
       "file": "aosp-desktop/apps/notes/index.html",
-      "line": 290,
+      "line": 310,
       "cls": "data-whitelist",
       "originCheck": false,
       "dataCheck": true,
@@ -330,7 +330,7 @@
     },
     {
       "file": "aosp-desktop/apps/notes/index.html",
-      "line": 306,
+      "line": 326,
       "cls": "data-whitelist",
       "originCheck": false,
       "dataCheck": true,
@@ -375,7 +375,7 @@
     },
     {
       "file": "aosp-desktop/apps/phone/index.html",
-      "line": 604,
+      "line": 634,
       "cls": "data-whitelist",
       "originCheck": false,
       "dataCheck": true,
@@ -429,7 +429,7 @@
     },
     {
       "file": "aosp-desktop/apps/reminders/index.html",
-      "line": 379,
+      "line": 409,
       "cls": "data-whitelist",
       "originCheck": false,
       "dataCheck": true,
@@ -438,7 +438,7 @@
     },
     {
       "file": "aosp-desktop/apps/safari/index.html",
-      "line": 1005,
+      "line": 1014,
       "cls": "data-whitelist",
       "originCheck": false,
       "dataCheck": true,
@@ -447,7 +447,7 @@
     },
     {
       "file": "aosp-desktop/apps/safari/index.html",
-      "line": 1166,
+      "line": 1175,
       "cls": "data-whitelist",
       "originCheck": false,
       "dataCheck": true,
@@ -456,7 +456,7 @@
     },
     {
       "file": "aosp-desktop/apps/stocks/index.html",
-      "line": 252,
+      "line": 281,
       "cls": "data-whitelist",
       "originCheck": false,
       "dataCheck": true,
@@ -465,7 +465,7 @@
     },
     {
       "file": "aosp-desktop/apps/stocks/index.html",
-      "line": 602,
+      "line": 631,
       "cls": "data-whitelist",
       "originCheck": false,
       "dataCheck": true,
@@ -510,7 +510,7 @@
     },
     {
       "file": "aosp-desktop/apps/terminal/index.html",
-      "line": 172,
+      "line": 177,
       "cls": "data-whitelist",
       "originCheck": false,
       "dataCheck": true,

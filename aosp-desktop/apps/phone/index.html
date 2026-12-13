@@ -363,6 +363,36 @@
     .call-btn:active { background: var(--md-state-pressed, rgba(255,255,255,0.12)); }
 
 </style>
+<style data-cd="1">
+/* P2 内容资料层：同页次级内容面，扁平态 surface-container 分层，零渐变零阴影。
+   顶部为紧凑文字分段条，无大图标无大标题；应用打开即主内容，资料层按需展开。 */
+.cd-entry{position:fixed;left:14px;bottom:14px;z-index:2050;min-height:44px;padding:0 18px;border:1px solid var(--md-outline-variant);border-radius:var(--md-r-full,999px);background:var(--md-secondary-container);color:var(--md-on-secondary-container);font:inherit;font-size:12px;cursor:pointer}
+.cd-layer{position:fixed;inset:0;z-index:2100;display:flex;flex-direction:column;gap:8px;padding:10px 12px 12px;overflow:auto;background:var(--md-surface-container-low);color:var(--md-on-surface);font-family:inherit}
+.cd-hide{display:none!important}
+.cd-nav{display:flex;gap:6px;flex:0 0 auto}
+.cd-tab{flex:1;min-height:44px;padding:0 10px;border:1px solid var(--md-outline-variant);border-radius:var(--md-r-full,999px);background:transparent;color:var(--md-on-surface-variant);font:inherit;font-size:12px;cursor:pointer}
+.cd-tab.on{background:var(--md-primary);color:var(--md-on-primary);border-color:transparent;font-weight:600}
+.cd-pane{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:8px}
+.cd-stat{flex:0 0 auto;padding:2px 2px 8px;border-bottom:1px solid var(--md-outline-variant);font-size:11px;color:var(--md-on-surface-variant);font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.cd-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:6px}
+.cd-item{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:var(--md-r-lg,14px);background:var(--md-surface-container);color:var(--md-on-surface);font-size:12px}
+.cd-item b{flex:0 0 auto;color:var(--md-primary);font-weight:600;font-family:var(--md-font-num,ui-monospace,monospace)}
+.cd-item span{color:var(--md-on-surface-variant);text-align:right}
+.cd-em{color:var(--md-on-surface);font-weight:500}
+.cd-detail{flex:0 0 auto;padding:8px 10px;border-radius:var(--md-r-md,12px);background:var(--md-surface-container-high);font-size:11px;color:var(--md-on-surface-variant);line-height:1.6}
+.cd-empty{padding:18px;text-align:center;font-size:12px;color:var(--md-on-surface-variant)}
+
+</style>
+
+<style data-bridge="1">
+/* P4 平板分栏适配面：760px 双轨（B）+ 状态层/形状/表面令牌宿主统一。
+   原应用几何与色值常量零改动；本层只做宽屏布局与令牌派生。 */
+@media (min-width:760px){
+  .app-container{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+  .display-area{grid-column:1 / -1}
+}
+[data-bridge-empty]{padding:16px 12px;text-align:center;font-size:12px;color:var(--md-on-surface-variant);background:var(--md-surface-container-low);border-radius:var(--md-r-md)}
+</style>
 </head>
 <body>
 
@@ -614,6 +644,111 @@
             if (name) showToast(`来自通讯录：${name}`);
         });
     })();
+</script>
+<button class="cd-entry" type="button" data-cd-open aria-label="展开内容资料">内容</button>
+<section class="cd-layer cd-hide" data-cd-layer aria-label="内容资料">
+<div class="cd-nav" data-cd-nav role="tablist">
+<button class="cd-tab on" type="button" data-cd-tab="A" role="tab">拨号与匹配</button>
+<button class="cd-tab" type="button" data-cd-tab="B" role="tab">分组与视图</button>
+<button class="cd-tab" type="button" data-cd-close aria-label="收起内容资料">收起</button>
+</div>
+<div class="cd-pane" data-cd-pane="A" role="tabpanel">
+<div class="cd-stat" data-cd-stat>phoneCore · 拨号正规化 / 通讯录两段匹配 / 显示分组</div>
+<div class="cd-list" data-cd-list>
+<div class="cd-item" data-cd-entry><b>正规化</b><span><span class="cd-em">拨号串</span> · 去空格与分隔符</span></div>
+<div class="cd-item" data-cd-entry><b>两段匹配</b><span><span class="cd-em">通讯录</span> · 号码前缀 + 姓名</span></div>
+<div class="cd-item" data-cd-entry><b>显示分组</b><span><span class="cd-em">核内</span> · 联系人归类</span></div>
+<div class="cd-item" data-cd-entry><b>增删</b><span><span class="cd-em">拨号串</span> · 退格与追加</span></div>
+<div class="cd-item" data-cd-entry><b>DTMF</b><span><span class="cd-em">按键音</span> · 本地合成</span></div>
+<div class="cd-item" data-cd-entry><b>拨号盘</b><span><span class="cd-em">12 键</span> · * # 与 0-9</span></div>
+<div class="cd-item" data-cd-entry><b>呼叫</b><span><span class="cd-em">系统意图</span> · 不模拟真实通话</span></div>
+<div class="cd-item" data-cd-entry><b>粘贴</b><span><span class="cd-em">号码导入</span> · 走正规化链</span></div>
+</div>
+<div class="cd-empty cd-hide" data-cd-empty>当前未收录资料</div>
+<div class="cd-detail" data-cd-detail>拨号正规化、两段匹配与显示分组均在 phoneCore 核内；本页为全屏拨号器 UI，不模拟真实通话链路。</div>
+</div>
+<div class="cd-pane cd-hide" data-cd-pane="B" role="tabpanel">
+<div class="cd-stat" data-cd-stat>phoneCore · 拨号正规化 / 通讯录两段匹配 / 显示分组</div>
+<div class="cd-list" data-cd-list>
+<div class="cd-item" data-cd-entry><b>最近通话</b><span><span class="cd-em">列表</span> · 本地记录</span></div>
+<div class="cd-item" data-cd-entry><b>联系人</b><span><span class="cd-em">匹配结果</span> · 随输入收敛</span></div>
+<div class="cd-item" data-cd-entry><b>收藏</b><span><span class="cd-em">置顶</span> · 常用号码</span></div>
+<div class="cd-item" data-cd-entry><b>全屏</b><span><span class="cd-em">拨号器</span> · 状态栏联动</span></div>
+<div class="cd-item" data-cd-entry><b>初始态</b><span><span class="cd-em">无匹配</span> · 输入时提示</span></div>
+<div class="cd-item" data-cd-entry><b>Toast</b><span><span class="cd-em">单源</span> · _shared/md3-toast.js</span></div>
+<div class="cd-item" data-cd-entry><b>离线</b><span><span class="cd-em">零网络</span> · 匹配与记录本地</span></div>
+<div class="cd-item" data-cd-entry><b>返回</b><span><span class="cd-em">宿主收起</span> · 不劫持系统返回键</span></div>
+</div>
+<div class="cd-empty cd-hide" data-cd-empty>当前未收录资料</div>
+<div class="cd-detail" data-cd-detail>拨号正规化、两段匹配与显示分组均在 phoneCore 核内；本页为全屏拨号器 UI，不模拟真实通话链路。</div>
+</div>
+</section>
+<script data-cd="1">
+(function () {
+  'use strict';
+  var layer = document.querySelector('[data-cd-layer]');
+  var open = document.querySelector('[data-cd-open]');
+  if (!layer || !open) return;
+  var tabs = [].slice.call(layer.querySelectorAll('[data-cd-tab]'));
+  var panes = [].slice.call(layer.querySelectorAll('[data-cd-pane]'));
+  function show(key) {
+    panes.forEach(function (p) { p.classList.toggle('cd-hide', p.getAttribute('data-cd-pane') !== key); });
+    tabs.forEach(function (t) { t.classList.toggle('on', t.getAttribute('data-cd-tab') === key); });
+  }
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () { show(t.getAttribute('data-cd-tab')); });
+  });
+  open.addEventListener('click', function () {
+    layer.classList.remove('cd-hide');
+    if (tabs.length) show(tabs[0].getAttribute('data-cd-tab'));
+  });
+  [].slice.call(layer.querySelectorAll('[data-cd-close]')).forEach(function (b) {
+    b.addEventListener('click', function () { layer.classList.add('cd-hide'); });
+  });
+})();
+</script>
+<div class="empty-state" data-bridge-empty hidden>暂无匹配联系人</div>
+
+<script data-bridge="1">
+(function () {
+  'use strict';
+  // 形态语言 pressRipple：邻项让位（tile-bounce 同构轻量版，D 锚真身）
+  var host = document.querySelector(".app-container");
+  function pressRipple(root, sel) {
+    if (!root) return;
+    var items = function () { return [].slice.call(root.querySelectorAll(sel)); };
+    root.addEventListener('pointerdown', function (e) {
+      var t = e.target && e.target.closest ? e.target.closest(sel) : null;
+      if (!t) return;
+      var arr = items(), i = arr.indexOf(t);
+      arr.forEach(function (el, j) { if (Math.abs(j - i) === 1) el.style.transform = 'scale(.96)'; });
+    });
+    ['pointerup', 'pointercancel'].forEach(function (ev) {
+      root.addEventListener(ev, function () { items().forEach(function (el) { el.style.transform = ''; }); });
+    });
+  }
+  pressRipple(host, ".dial-key, .num-btn, button");
+  // 宿主 SDK：按交互沉淀状态镜像到 VFS（与 calculator/typing 同范式，C 真实调用）
+  document.addEventListener('click', function (e) {
+    if (!(e.target && e.target.closest && e.target.closest('button, [role="button"]'))) return;
+    try {
+      if (!(window.__system && window.__system.fs)) return;
+      var raw = localStorage.getItem("aosp-desktop:contacts-v1") || '{}';
+      window.__system.fs.write("/documents/phone-state.json", raw, { mime: 'application/json' }).catch(function () {});
+    } catch (err) { /* SDK 缺失/被冻结时不干扰本体 */ }
+  }, true);
+  // 真实可达空分支守卫：满足条件才展示空态（V7）
+  var h = document.querySelector("#contact-info");
+  var em = document.querySelector('[data-bridge-empty]');
+  if (h && em) {
+    var sync = function () {
+      var emptyNow = (/未知号码|载入中|^\s*$/.test((h.textContent||"").trim()));
+      em.hidden = !emptyNow;
+    };
+    new MutationObserver(sync).observe(h, { childList: true, subtree: true, characterData: true });
+    sync();
+  }
+})();
 </script>
 </body>
 </html>

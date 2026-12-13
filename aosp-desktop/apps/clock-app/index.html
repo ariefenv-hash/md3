@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="../_shared/md3-tokens.css">
   <!-- 9.3 真字体：Google Sans Flex（OFL 实拉子集，#330 返工——Roboto Flex 退役） -->
   <link rel="stylesheet" href="../../assets/fonts/google-sans-flex.css">
+  <link rel="stylesheet" href="./host-bridge.css">
   <style>
   /* ==================== 9.3 Gastown 主壳（按源码从零重写 · v11.61） ====================
    * 规格单源：docs/reference/deskclock/gastown93/{README.md, layouts-resolved.txt,
@@ -971,5 +972,6 @@
   window.addEventListener('storage', (e) => { if (axesFromStorageEvent(e)) applyUserAxes(); });
 </script>
 <script type="module" src="./app.mjs"></script>
+<script type="module" src="./host-bridge.mjs"></script>
 </body>
 </html>

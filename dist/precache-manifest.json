@@ -40,6 +40,8 @@
     "aosp-desktop/apps/clock-app/avd/gastown93-assets.mjs",
     "aosp-desktop/apps/clock-app/clock93-core.mjs",
     "aosp-desktop/apps/clock-app/g93-motion.mjs",
+    "aosp-desktop/apps/clock-app/host-bridge.css",
+    "aosp-desktop/apps/clock-app/host-bridge.mjs",
     "aosp-desktop/apps/clock-app/index.html",
     "aosp-desktop/apps/code-editor/app.mjs",
     "aosp-desktop/apps/code-editor/index.html",

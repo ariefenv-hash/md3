@@ -259,6 +259,10 @@ describe('#230 §四 分期 + 基线回退门禁（runQualityAudit 行为）', (
     expect(p1.checked).toBe(36);
     expect(p1.hardFailures.length).toBe(0); // 本批单源化完成后阶段 1 零硬失败
     const p3 = await runQualityAudit(ROOT, { phase: 3, log });
-    expect(p3.hardFailures.length).toBeGreaterThan(0); // 偏薄存量在阶段 3 会 fail（分期推进中）
+    expect(p3.tally['达标']).toBe(36); // P4 收口后 36/36 全达标
+    expect(p3.hardFailures.length).toBe(0); // 阶段 3 全量检查亦零硬失败
+    // 门禁强度负向锚：偏薄/严重档在阶段 3 仍必须被拦截（不因水位清零而退化）
+    expect(AUDIT_SRC).toContain('if (phase >= 3)');
+    expect(AUDIT_SRC).toContain("[app-quality][阶段3]");
   }, 120_000);
 });

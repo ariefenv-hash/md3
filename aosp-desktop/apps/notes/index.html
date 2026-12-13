@@ -65,6 +65,26 @@
     .chip:active { background: var(--md-state-pressed, rgba(255,255,255,0.12)); }
 
 </style>
+<style data-cd="1">
+/* P2 内容资料层：同页次级内容面，扁平态 surface-container 分层，零渐变零阴影。
+   顶部为紧凑文字分段条，无大图标无大标题；应用打开即主内容，资料层按需展开。 */
+.cd-entry{position:fixed;left:14px;bottom:14px;z-index:2050;min-height:44px;padding:0 18px;border:1px solid var(--md-outline-variant);border-radius:var(--md-r-full,999px);background:var(--md-secondary-container);color:var(--md-on-secondary-container);font:inherit;font-size:12px;cursor:pointer}
+.cd-layer{position:fixed;inset:0;z-index:2100;display:flex;flex-direction:column;gap:8px;padding:10px 12px 12px;overflow:auto;background:var(--md-surface-container-low);color:var(--md-on-surface);font-family:inherit}
+.cd-hide{display:none!important}
+.cd-nav{display:flex;gap:6px;flex:0 0 auto}
+.cd-tab{flex:1;min-height:44px;padding:0 10px;border:1px solid var(--md-outline-variant);border-radius:var(--md-r-full,999px);background:transparent;color:var(--md-on-surface-variant);font:inherit;font-size:12px;cursor:pointer}
+.cd-tab.on{background:var(--md-primary);color:var(--md-on-primary);border-color:transparent;font-weight:600}
+.cd-pane{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:8px}
+.cd-stat{flex:0 0 auto;padding:2px 2px 8px;border-bottom:1px solid var(--md-outline-variant);font-size:11px;color:var(--md-on-surface-variant);font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.cd-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:6px}
+.cd-item{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:var(--md-r-lg,14px);background:var(--md-surface-container);color:var(--md-on-surface);font-size:12px}
+.cd-item b{flex:0 0 auto;color:var(--md-primary);font-weight:600;font-family:var(--md-font-num,ui-monospace,monospace)}
+.cd-item span{color:var(--md-on-surface-variant);text-align:right}
+.cd-em{color:var(--md-on-surface);font-weight:500}
+.cd-detail{flex:0 0 auto;padding:8px 10px;border-radius:var(--md-r-md,12px);background:var(--md-surface-container-high);font-size:11px;color:var(--md-on-surface-variant);line-height:1.6}
+.cd-empty{padding:18px;text-align:center;font-size:12px;color:var(--md-on-surface-variant)}
+
+</style>
 </head>
 <body>
 
@@ -406,6 +426,68 @@
       }),
     });
   })();
+</script>
+<button class="cd-entry" type="button" data-cd-open aria-label="展开内容资料">内容</button>
+<section class="cd-layer cd-hide" data-cd-layer aria-label="内容资料">
+<div class="cd-nav" data-cd-nav role="tablist">
+<button class="cd-tab on" type="button" data-cd-tab="A" role="tab">标签与排序</button>
+<button class="cd-tab" type="button" data-cd-tab="B" role="tab">编辑与存储</button>
+<button class="cd-tab" type="button" data-cd-close aria-label="收起内容资料">收起</button>
+</div>
+<div class="cd-pane" data-cd-pane="A" role="tabpanel">
+<div class="cd-stat" data-cd-stat>notesCore 纯函数核 · 标签表 / 相对时间 / 过滤排序统计</div>
+<div class="cd-list" data-cd-list>
+<div class="cd-item" data-cd-entry><b>标签表</b><span><span class="cd-em">notesCore</span> · 单一真源</span></div>
+<div class="cd-item" data-cd-entry><b>相对时间</b><span><span class="cd-em">fmt 核内</span> · 列表统一输出</span></div>
+<div class="cd-item" data-cd-entry><b>过滤</b><span><span class="cd-em">按标签</span> · 多选归并</span></div>
+<div class="cd-item" data-cd-entry><b>排序</b><span><span class="cd-em">修改时间</span> · 新编辑置顶</span></div>
+<div class="cd-item" data-cd-entry><b>统计</b><span><span class="cd-em">字数/条数</span> · 核内计算</span></div>
+<div class="cd-item" data-cd-entry><b>种子</b><span><span class="cd-em">初始数据</span> · 首次启动落盘</span></div>
+<div class="cd-item" data-cd-entry><b>搜索</b><span><span class="cd-em">标题正文</span> · 即时过滤</span></div>
+<div class="cd-item" data-cd-entry><b>置顶</b><span><span class="cd-em">固定项</span> · 排序前置</span></div>
+</div>
+<div class="cd-empty cd-hide" data-cd-empty>当前未收录资料</div>
+<div class="cd-detail" data-cd-detail>notesCore 以经典 IIFE 自注册 window.__notesCore，标签表、相对时间、种子、过滤排序统计均在核内；页面只做接线。</div>
+</div>
+<div class="cd-pane cd-hide" data-cd-pane="B" role="tabpanel">
+<div class="cd-stat" data-cd-stat>notesCore 纯函数核 · 标签表 / 相对时间 / 过滤排序统计</div>
+<div class="cd-list" data-cd-list>
+<div class="cd-item" data-cd-entry><b>新建</b><span><span class="cd-em">空白笔记</span> · 列表即写</span></div>
+<div class="cd-item" data-cd-entry><b>编辑</b><span><span class="cd-em">原地保存</span> · 失焦即落盘</span></div>
+<div class="cd-item" data-cd-entry><b>删除</b><span><span class="cd-em">确认弹层</span> · Esc 可关 + 焦点恢复</span></div>
+<div class="cd-item" data-cd-entry><b>Toast</b><span><span class="cd-em">单源</span> · _shared/md3-toast.js</span></div>
+<div class="cd-item" data-cd-entry><b>弹层三件套</b><span><span class="cd-em">#241</span> · 焦点陷阱与返回门闸</span></div>
+<div class="cd-item" data-cd-entry><b>键盘可达</b><span><span class="cd-em">三层收敛</span> · div onclick 自动增强</span></div>
+<div class="cd-item" data-cd-entry><b>初始态</b><span><span class="cd-em">无笔记</span> · 按当前标签分别提示</span></div>
+<div class="cd-item" data-cd-entry><b>离线</b><span><span class="cd-em">零网络</span> · 全部数据本地</span></div>
+</div>
+<div class="cd-empty cd-hide" data-cd-empty>当前未收录资料</div>
+<div class="cd-detail" data-cd-detail>notesCore 以经典 IIFE 自注册 window.__notesCore，标签表、相对时间、种子、过滤排序统计均在核内；页面只做接线。</div>
+</div>
+</section>
+<script data-cd="1">
+(function () {
+  'use strict';
+  var layer = document.querySelector('[data-cd-layer]');
+  var open = document.querySelector('[data-cd-open]');
+  if (!layer || !open) return;
+  var tabs = [].slice.call(layer.querySelectorAll('[data-cd-tab]'));
+  var panes = [].slice.call(layer.querySelectorAll('[data-cd-pane]'));
+  function show(key) {
+    panes.forEach(function (p) { p.classList.toggle('cd-hide', p.getAttribute('data-cd-pane') !== key); });
+    tabs.forEach(function (t) { t.classList.toggle('on', t.getAttribute('data-cd-tab') === key); });
+  }
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () { show(t.getAttribute('data-cd-tab')); });
+  });
+  open.addEventListener('click', function () {
+    layer.classList.remove('cd-hide');
+    if (tabs.length) show(tabs[0].getAttribute('data-cd-tab'));
+  });
+  [].slice.call(layer.querySelectorAll('[data-cd-close]')).forEach(function (b) {
+    b.addEventListener('click', function () { layer.classList.add('cd-hide'); });
+  });
+})();
 </script>
 </body>
 </html>

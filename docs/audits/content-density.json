@@ -23,9 +23,9 @@
   },
   "appsCount": 36,
   "tally": {
-    "达标": 12,
+    "达标": 18,
     "偏薄": 0,
-    "严重": 24
+    "严重": 18
   },
   "apps": [
     {
@@ -137,7 +137,7 @@
         "tabs": 0,
         "carriers": 0,
         "entries": 0,
-        "anchors": 21
+        "anchors": 22
       },
       "passed": [
         "D4",
@@ -277,33 +277,32 @@
     {
       "id": "contacts",
       "checks": {
-        "D1": false,
-        "D2": false,
-        "D3": false,
+        "D1": true,
+        "D2": true,
+        "D3": true,
         "D4": true,
-        "D5": false,
+        "D5": true,
         "D6": true
       },
       "detail": {
-        "panes": 0,
-        "nav": 0,
-        "tabs": 0,
-        "carriers": 0,
-        "entries": 0,
-        "anchors": 13
+        "panes": 4,
+        "nav": 1,
+        "tabs": 6,
+        "carriers": 6,
+        "entries": 16,
+        "anchors": 17
       },
       "passed": [
-        "D4",
-        "D6"
-      ],
-      "failed": [
         "D1",
         "D2",
         "D3",
-        "D5"
+        "D4",
+        "D5",
+        "D6"
       ],
-      "score": 2,
-      "tier": "严重"
+      "failed": [],
+      "score": 6,
+      "tier": "达标"
     },
     {
       "id": "dice",
@@ -372,7 +371,7 @@
         "D1": false,
         "D2": false,
         "D3": false,
-        "D4": false,
+        "D4": true,
         "D5": false,
         "D6": true
       },
@@ -385,16 +384,16 @@
         "anchors": 17
       },
       "passed": [
+        "D4",
         "D6"
       ],
       "failed": [
         "D1",
         "D2",
         "D3",
-        "D4",
         "D5"
       ],
-      "score": 1,
+      "score": 2,
       "tier": "严重"
     },
     {
@@ -403,7 +402,7 @@
         "D1": false,
         "D2": false,
         "D3": false,
-        "D4": false,
+        "D4": true,
         "D5": false,
         "D6": true
       },
@@ -416,16 +415,16 @@
         "anchors": 5
       },
       "passed": [
+        "D4",
         "D6"
       ],
       "failed": [
         "D1",
         "D2",
         "D3",
-        "D4",
         "D5"
       ],
-      "score": 1,
+      "score": 2,
       "tier": "严重"
     },
     {
@@ -474,7 +473,7 @@
         "tabs": 0,
         "carriers": 0,
         "entries": 0,
-        "anchors": 39
+        "anchors": 40
       },
       "passed": [
         "D4",
@@ -553,33 +552,32 @@
     {
       "id": "notes",
       "checks": {
-        "D1": false,
-        "D2": false,
-        "D3": false,
+        "D1": true,
+        "D2": true,
+        "D3": true,
         "D4": true,
-        "D5": false,
+        "D5": true,
         "D6": true
       },
       "detail": {
-        "panes": 0,
-        "nav": 0,
-        "tabs": 0,
-        "carriers": 0,
-        "entries": 0,
-        "anchors": 28
+        "panes": 4,
+        "nav": 1,
+        "tabs": 6,
+        "carriers": 6,
+        "entries": 16,
+        "anchors": 32
       },
       "passed": [
-        "D4",
-        "D6"
-      ],
-      "failed": [
         "D1",
         "D2",
         "D3",
-        "D5"
+        "D4",
+        "D5",
+        "D6"
       ],
-      "score": 2,
-      "tier": "严重"
+      "failed": [],
+      "score": 6,
+      "tier": "达标"
     },
     {
       "id": "ocr",
@@ -645,33 +643,32 @@
     {
       "id": "phone",
       "checks": {
-        "D1": false,
-        "D2": false,
-        "D3": false,
-        "D4": false,
-        "D5": false,
+        "D1": true,
+        "D2": true,
+        "D3": true,
+        "D4": true,
+        "D5": true,
         "D6": true
       },
       "detail": {
-        "panes": 0,
-        "nav": 0,
-        "tabs": 0,
-        "carriers": 0,
-        "entries": 0,
-        "anchors": 16
+        "panes": 4,
+        "nav": 1,
+        "tabs": 6,
+        "carriers": 6,
+        "entries": 16,
+        "anchors": 21
       },
       "passed": [
-        "D6"
-      ],
-      "failed": [
         "D1",
         "D2",
         "D3",
         "D4",
-        "D5"
+        "D5",
+        "D6"
       ],
-      "score": 1,
-      "tier": "严重"
+      "failed": [],
+      "score": 6,
+      "tier": "达标"
     },
     {
       "id": "photos",
@@ -798,33 +795,32 @@
     {
       "id": "reminders",
       "checks": {
-        "D1": false,
-        "D2": false,
-        "D3": false,
+        "D1": true,
+        "D2": true,
+        "D3": true,
         "D4": true,
-        "D5": false,
+        "D5": true,
         "D6": true
       },
       "detail": {
-        "panes": 0,
-        "nav": 0,
-        "tabs": 0,
-        "carriers": 0,
-        "entries": 0,
-        "anchors": 11
+        "panes": 4,
+        "nav": 1,
+        "tabs": 6,
+        "carriers": 6,
+        "entries": 16,
+        "anchors": 16
       },
       "passed": [
-        "D4",
-        "D6"
-      ],
-      "failed": [
         "D1",
         "D2",
         "D3",
-        "D5"
+        "D4",
+        "D5",
+        "D6"
       ],
-      "score": 2,
-      "tier": "严重"
+      "failed": [],
+      "score": 6,
+      "tier": "达标"
     },
     {
       "id": "safari",
@@ -832,68 +828,6 @@
         "D1": false,
         "D2": false,
         "D3": false,
-        "D4": false,
-        "D5": false,
-        "D6": true
-      },
-      "detail": {
-        "panes": 0,
-        "nav": 0,
-        "tabs": 0,
-        "carriers": 0,
-        "entries": 0,
-        "anchors": 42
-      },
-      "passed": [
-        "D6"
-      ],
-      "failed": [
-        "D1",
-        "D2",
-        "D3",
-        "D4",
-        "D5"
-      ],
-      "score": 1,
-      "tier": "严重"
-    },
-    {
-      "id": "shortcuts",
-      "checks": {
-        "D1": false,
-        "D2": false,
-        "D3": false,
-        "D4": false,
-        "D5": false,
-        "D6": true
-      },
-      "detail": {
-        "panes": 0,
-        "nav": 0,
-        "tabs": 0,
-        "carriers": 0,
-        "entries": 0,
-        "anchors": 20
-      },
-      "passed": [
-        "D6"
-      ],
-      "failed": [
-        "D1",
-        "D2",
-        "D3",
-        "D4",
-        "D5"
-      ],
-      "score": 1,
-      "tier": "严重"
-    },
-    {
-      "id": "stocks",
-      "checks": {
-        "D1": false,
-        "D2": false,
-        "D3": false,
         "D4": true,
         "D5": false,
         "D6": true
@@ -904,7 +838,7 @@
         "tabs": 0,
         "carriers": 0,
         "entries": 0,
-        "anchors": 12
+        "anchors": 43
       },
       "passed": [
         "D4",
@@ -918,6 +852,66 @@
       ],
       "score": 2,
       "tier": "严重"
+    },
+    {
+      "id": "shortcuts",
+      "checks": {
+        "D1": true,
+        "D2": true,
+        "D3": true,
+        "D4": true,
+        "D5": true,
+        "D6": true
+      },
+      "detail": {
+        "panes": 4,
+        "nav": 1,
+        "tabs": 6,
+        "carriers": 6,
+        "entries": 16,
+        "anchors": 24
+      },
+      "passed": [
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "D5",
+        "D6"
+      ],
+      "failed": [],
+      "score": 6,
+      "tier": "达标"
+    },
+    {
+      "id": "stocks",
+      "checks": {
+        "D1": true,
+        "D2": true,
+        "D3": true,
+        "D4": true,
+        "D5": true,
+        "D6": true
+      },
+      "detail": {
+        "panes": 4,
+        "nav": 1,
+        "tabs": 6,
+        "carriers": 6,
+        "entries": 16,
+        "anchors": 17
+      },
+      "passed": [
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "D5",
+        "D6"
+      ],
+      "failed": [],
+      "score": 6,
+      "tier": "达标"
     },
     {
       "id": "stt",

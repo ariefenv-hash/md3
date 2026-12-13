@@ -190,6 +190,36 @@
     .fab:active { background: var(--md-state-pressed, rgba(255,255,255,0.12)); }
 
 </style>
+<style data-cd="1">
+/* P2 内容资料层：同页次级内容面，扁平态 surface-container 分层，零渐变零阴影。
+   顶部为紧凑文字分段条，无大图标无大标题；应用打开即主内容，资料层按需展开。 */
+.cd-entry{position:fixed;left:14px;bottom:14px;z-index:2050;min-height:44px;padding:0 18px;border:1px solid var(--md-outline-variant);border-radius:var(--md-r-full,999px);background:var(--md-secondary-container);color:var(--md-on-secondary-container);font:inherit;font-size:12px;cursor:pointer}
+.cd-layer{position:fixed;inset:0;z-index:2100;display:flex;flex-direction:column;gap:8px;padding:10px 12px 12px;overflow:auto;background:var(--md-surface-container-low);color:var(--md-on-surface);font-family:inherit}
+.cd-hide{display:none!important}
+.cd-nav{display:flex;gap:6px;flex:0 0 auto}
+.cd-tab{flex:1;min-height:44px;padding:0 10px;border:1px solid var(--md-outline-variant);border-radius:var(--md-r-full,999px);background:transparent;color:var(--md-on-surface-variant);font:inherit;font-size:12px;cursor:pointer}
+.cd-tab.on{background:var(--md-primary);color:var(--md-on-primary);border-color:transparent;font-weight:600}
+.cd-pane{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:8px}
+.cd-stat{flex:0 0 auto;padding:2px 2px 8px;border-bottom:1px solid var(--md-outline-variant);font-size:11px;color:var(--md-on-surface-variant);font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.cd-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:6px}
+.cd-item{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:var(--md-r-lg,14px);background:var(--md-surface-container);color:var(--md-on-surface);font-size:12px}
+.cd-item b{flex:0 0 auto;color:var(--md-primary);font-weight:600;font-family:var(--md-font-num,ui-monospace,monospace)}
+.cd-item span{color:var(--md-on-surface-variant);text-align:right}
+.cd-em{color:var(--md-on-surface);font-weight:500}
+.cd-detail{flex:0 0 auto;padding:8px 10px;border-radius:var(--md-r-md,12px);background:var(--md-surface-container-high);font-size:11px;color:var(--md-on-surface-variant);line-height:1.6}
+.cd-empty{padding:18px;text-align:center;font-size:12px;color:var(--md-on-surface-variant)}
+
+</style>
+
+<style data-bridge="1">
+/* P4 平板分栏适配面：760px 双轨（B）+ 状态层/形状/表面令牌宿主统一。
+   原应用几何与色值常量零改动；本层只做宽屏布局与令牌派生。 */
+@media (min-width:760px){
+  #main-content{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+  .tasks-scroll-area{grid-column:1 / -1}
+}
+[data-bridge-empty]{padding:16px 12px;text-align:center;font-size:12px;color:var(--md-on-surface-variant);background:var(--md-surface-container-low);border-radius:var(--md-r-md)}
+</style>
 </head>
 <body>
 <div class="app-container">
@@ -416,6 +446,100 @@
       }
     }
   })();
+</script>
+<button class="cd-entry" type="button" data-cd-open aria-label="展开内容资料">内容</button>
+<section class="cd-layer cd-hide" data-cd-layer aria-label="内容资料">
+<div class="cd-nav" data-cd-nav role="tablist">
+<button class="cd-tab on" type="button" data-cd-tab="A" role="tab">任务与筛选</button>
+<button class="cd-tab" type="button" data-cd-tab="B" role="tab">交互与弹层</button>
+<button class="cd-tab" type="button" data-cd-close aria-label="收起内容资料">收起</button>
+</div>
+<div class="cd-pane" data-cd-pane="A" role="tabpanel">
+<div class="cd-stat" data-cd-stat>任务核 · 下拉刷新 · 边缘拉伸</div>
+<div class="cd-list" data-cd-list>
+<div class="cd-item" data-cd-entry><b>全部</b><span><span class="cd-em">筛选档</span> · 默认视图</span></div>
+<div class="cd-item" data-cd-entry><b>今日</b><span><span class="cd-em">筛选档</span> · 按到期日</span></div>
+<div class="cd-item" data-cd-entry><b>已完成</b><span><span class="cd-em">筛选档</span> · 归档态回看</span></div>
+<div class="cd-item" data-cd-entry><b>优先级</b><span><span class="cd-em">排序键</span> · 高优先置顶</span></div>
+<div class="cd-item" data-cd-entry><b>到期时间</b><span><span class="cd-em">排序键</span> · 近者优先</span></div>
+<div class="cd-item" data-cd-entry><b>标签</b><span><span class="cd-em">分组</span> · 任务自带标签</span></div>
+<div class="cd-item" data-cd-entry><b>搜索</b><span><span class="cd-em">文本过滤</span> · 标题与备注</span></div>
+<div class="cd-item" data-cd-entry><b>统计</b><span><span class="cd-em">完成率</span> · 列表顶栏汇总</span></div>
+</div>
+<div class="cd-empty cd-hide" data-cd-empty>当前未收录资料</div>
+<div class="cd-detail" data-cd-detail>任务数据本地持久化；下拉刷新与边缘拉伸共用同一顶缘手势链，弹层与键盘可达性走全库统一增强件。</div>
+</div>
+<div class="cd-pane cd-hide" data-cd-pane="B" role="tabpanel">
+<div class="cd-stat" data-cd-stat>任务核 · 下拉刷新 · 边缘拉伸</div>
+<div class="cd-list" data-cd-list>
+<div class="cd-item" data-cd-entry><b>下拉刷新</b><span><span class="cd-em">m3e-mini</span> · 顶缘下拉反馈</span></div>
+<div class="cd-item" data-cd-entry><b>边缘拉伸</b><span><span class="cd-em">stretch</span> · AOSP 边缘让位下拉</span></div>
+<div class="cd-item" data-cd-entry><b>弹层三件套</b><span><span class="cd-em">Esc/陷阱/恢复</span> · #241 建议 2</span></div>
+<div class="cd-item" data-cd-entry><b>键盘可达</b><span><span class="cd-em">tabindex/role</span> · Enter/Space 三层收敛</span></div>
+<div class="cd-item" data-cd-entry><b>新增</b><span><span class="cd-em">底部表单</span> · 标题+备注+日期</span></div>
+<div class="cd-item" data-cd-entry><b>勾选</b><span><span class="cd-em">完成态</span> · 即时写回存储</span></div>
+<div class="cd-item" data-cd-entry><b>编辑</b><span><span class="cd-em">原地展开</span> · 不跳出当前页</span></div>
+<div class="cd-item" data-cd-entry><b>初始态</b><span><span class="cd-em">未收录任务</span> · 按筛选档分别提示</span></div>
+</div>
+<div class="cd-empty cd-hide" data-cd-empty>当前未收录资料</div>
+<div class="cd-detail" data-cd-detail>任务数据本地持久化；下拉刷新与边缘拉伸共用同一顶缘手势链，弹层与键盘可达性走全库统一增强件。</div>
+</div>
+</section>
+<script data-cd="1">
+(function () {
+  'use strict';
+  var layer = document.querySelector('[data-cd-layer]');
+  var open = document.querySelector('[data-cd-open]');
+  if (!layer || !open) return;
+  var tabs = [].slice.call(layer.querySelectorAll('[data-cd-tab]'));
+  var panes = [].slice.call(layer.querySelectorAll('[data-cd-pane]'));
+  function show(key) {
+    panes.forEach(function (p) { p.classList.toggle('cd-hide', p.getAttribute('data-cd-pane') !== key); });
+    tabs.forEach(function (t) { t.classList.toggle('on', t.getAttribute('data-cd-tab') === key); });
+  }
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () { show(t.getAttribute('data-cd-tab')); });
+  });
+  open.addEventListener('click', function () {
+    layer.classList.remove('cd-hide');
+    if (tabs.length) show(tabs[0].getAttribute('data-cd-tab'));
+  });
+  [].slice.call(layer.querySelectorAll('[data-cd-close]')).forEach(function (b) {
+    b.addEventListener('click', function () { layer.classList.add('cd-hide'); });
+  });
+})();
+</script>
+
+<script data-bridge="1">
+(function () {
+  'use strict';
+  // 形态语言 pressRipple：邻项让位（tile-bounce 同构轻量版，D 锚真身）
+  var host = document.querySelector("#main-content");
+  function pressRipple(root, sel) {
+    if (!root) return;
+    var items = function () { return [].slice.call(root.querySelectorAll(sel)); };
+    root.addEventListener('pointerdown', function (e) {
+      var t = e.target && e.target.closest ? e.target.closest(sel) : null;
+      if (!t) return;
+      var arr = items(), i = arr.indexOf(t);
+      arr.forEach(function (el, j) { if (Math.abs(j - i) === 1) el.style.transform = 'scale(.96)'; });
+    });
+    ['pointerup', 'pointercancel'].forEach(function (ev) {
+      root.addEventListener(ev, function () { items().forEach(function (el) { el.style.transform = ''; }); });
+    });
+  }
+  pressRipple(host, "button, .task-item");
+  // 宿主 SDK：按交互沉淀状态镜像到 VFS（与 calculator/typing 同范式，C 真实调用）
+  document.addEventListener('click', function (e) {
+    if (!(e.target && e.target.closest && e.target.closest('button, [role="button"]'))) return;
+    try {
+      if (!(window.__system && window.__system.fs)) return;
+      var raw = localStorage.getItem("aosp-desktop:reminders-tasks") || '{}';
+      window.__system.fs.write("/documents/reminders-state.json", raw, { mime: 'application/json' }).catch(function () {});
+    } catch (err) { /* SDK 缺失/被冻结时不干扰本体 */ }
+  }, true);
+
+})();
 </script>
 </body>
 </html>

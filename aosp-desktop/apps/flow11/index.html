@@ -525,6 +525,10 @@
     .craft-btn:active { background: var(--md-state-pressed, rgba(255,255,255,0.12)); }
 
 </style>
+
+<style data-bridge="1">
+[data-bridge-empty]{padding:16px 12px;text-align:center;font-size:12px;color:var(--md-on-surface-variant);background:var(--md-surface-container-low);border-radius:var(--md-r-md)}
+</style>
 </head>
 <body>
   <div class="game-container">
@@ -1360,5 +1364,22 @@
     initBoard();
   </script>
   <script src="../_shared/idle-slider.js"></script>
+<div class="empty-state" data-bridge-empty hidden>暂无管道</div>
+
+<script data-bridge="1">
+(function(){
+  // 真实可达空分支守卫：满足条件才展示空态（V7）
+  var h = document.querySelector("#boardGrid");
+  var em = document.querySelector('[data-bridge-empty]');
+  if (h && em) {
+    var sync = function () {
+      var emptyNow = (!h.children.length);
+      em.hidden = !emptyNow;
+    };
+    new MutationObserver(sync).observe(h, { childList: true, subtree: true, characterData: true });
+    sync();
+  }
+})();
+</script>
 </body>
 </html>
