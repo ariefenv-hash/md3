@@ -34,8 +34,9 @@
   inset: 0;
   z-index: 849;
   pointer-events: none;
-  backdrop-filter: blur(20px) saturate(1.8); /* v7.32: 32→20px 全屏采样面积降 61% */
-  -webkit-backdrop-filter: blur(20px) saturate(1.8);
+  /* v7.22：全屏滤波面只在 .on 相位挂，收起态零滤波（与 .dual-scrim 同律） */
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
   opacity: 0;
   visibility: hidden;
   transition: opacity 0.18s ease, visibility 0.18s;
@@ -44,6 +45,8 @@
 .pp-blur-underlay.on {
   opacity: 1;
   visibility: visible;
+  backdrop-filter: blur(20px) saturate(1.8); /* v7.32: 32→20px 全屏采样面积降 61% */
+  -webkit-backdrop-filter: blur(20px) saturate(1.8);
 }
 
 /* prefers-reduced-motion：毛玻璃淡入淡出禁用（all-apps scrim 同纪律） */
@@ -1890,8 +1893,11 @@ body[data-shade-mode="dual"] .pull-panels-track {
   inset: 0;
   z-index: 1060;
   background: rgba(0, 0, 0, 0.45);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  /* v7.22 卡顿治理：全屏 1440×1500 blur 只在 open 相位挂，收起态 backdrop-filter:none。
+     原实现两层 dual-scrim 的 blur(14px) 常驻（opacity:0 仍建合成层），与 .pp-blur-underlay
+     叠加成 3 张常驻全屏滤波面，是运行期周期性长任务的合成侧根因。 */
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.32s var(--md-easing-emphasized, cubic-bezier(0.2, 0, 0, 1));
@@ -1900,6 +1906,8 @@ body[data-shade-mode="dual"] .pull-panels-track {
 .dual-scrim.open {
   opacity: 1;
   pointer-events: auto;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
 }
 
 /* #144 ShadeInterpolation 跟手期：JS 逐帧直写 α，过渡硬切；bf 同步硬切

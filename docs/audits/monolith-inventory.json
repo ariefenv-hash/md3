@@ -189,7 +189,7 @@
     {
       "path": "aosp-desktop/css/pull-panels.css",
       "kind": "css",
-      "lines": 2679,
+      "lines": 2687,
       "threshold": 3000,
       "exceeds3000": false,
       "exempt": false,
@@ -200,83 +200,83 @@
           "text": "pull-panels.css — Android 16 / Pixel 10 MD3 左右双分栏下拉系统"
         },
         {
-          "line": 57,
+          "line": 60,
           "text": "v7.84 统一 Shade（AOSP 17 ShadeScene 1:1）"
         },
         {
-          "line": 176,
+          "line": 179,
           "text": "CollapsedShadeHeader（ShadeHeader.kt 单行小头部）"
         },
         {
-          "line": 221,
+          "line": 224,
           "text": "QQS（QuickQuickSettings.kt）"
         },
         {
-          "line": 305,
+          "line": 308,
           "text": "v7.87 QS 滑条 AOSP 源码 1:1"
         },
         {
-          "line": 464,
+          "line": 467,
           "text": "快速设置磁贴网格 (Quick Settings Grid)"
         },
         {
-          "line": 568,
+          "line": 571,
           "text": "v9.64 #201/#202 QSTileViewImpl 禁用/受管通道"
         },
         {
-          "line": 596,
+          "line": 599,
           "text": "可调磁贴尺寸（Android 16 QPR1；v7.63 参考图校准）"
         },
         {
-          "line": 718,
+          "line": 721,
           "text": "v7.78 磁贴容器变换面板（替代旧底部上升菜单）"
         },
         {
-          "line": 1042,
+          "line": 1045,
           "text": "v7.79 QS 媒体卡（v2@53s 1080P 实锤）"
         },
         {
-          "line": 1170,
+          "line": 1173,
           "text": "通知中心 (Notification Shade)"
         },
         {
-          "line": 1454,
+          "line": 1457,
           "text": "磁贴编辑界面 (Edit Tiles Modal)"
         },
         {
-          "line": 1612,
+          "line": 1615,
           "text": "v9.92 电源菜单 GlobalActionsDialog A17 形态对齐（#113）"
         },
         {
-          "line": 1661,
+          "line": 1664,
           "text": "#327：运行时权限对话框 = 居中模态（GrantPermissionsActivity 形态）"
         },
         {
-          "line": 1822,
+          "line": 1825,
           "text": "v7.59 面板内容入场编排"
         },
         {
-          "line": 1867,
+          "line": 1870,
           "text": "A17 Dual Shade（ShadeMode.Dual / OverlayShade.kt 逐值）"
         },
         {
-          "line": 1915,
+          "line": 1923,
           "text": "A17 OverlayShade.kt 真值（config_isFullWidthShade=true）"
         },
         {
-          "line": 2051,
+          "line": 2059,
           "text": "v7.85 Panels 面板模式弹层"
         },
         {
-          "line": 2152,
+          "line": 2160,
           "text": "v11.57 classic 统一 Shade 平板收敛（用户指令车道）"
         },
         {
-          "line": 2208,
+          "line": 2216,
           "text": "v7.88 音量对话框（res/layout/volume_dialog.xml 1:1）"
         },
         {
-          "line": 2561,
+          "line": 2569,
           "text": "v9.81 #203 PagedTileLayout 分页布局"
         }
       ],
@@ -1010,7 +1010,7 @@
   ],
   "totals": {
     "files": 6,
-    "lines": 13813,
+    "lines": 13821,
     "over3000": 0,
     "violations": 0,
     "exemptHits": 0

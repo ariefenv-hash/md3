@@ -108,7 +108,7 @@
   .nav-item .p-sel { display: none; }
   .nav-item.active .p-sel { display: block; }
   .nav-item.active .p-un { display: none; }
-  .nav-item.active { color: var(--md-on-surface, #1C1B1F); }
+  .nav-item.active { color: var(--md-primary, #1C1B1F); } /* 与 host-bridge.css 统一层同值（内联层后加载，需同值不反覆盖） */
   .nav-item.active::before {
     content: ''; position: absolute; left: 50%; transform: translateX(-50%);
     width: 56px; height: 32px; border-radius: 16px; top: calc(50% - 30px);
@@ -314,7 +314,10 @@
   .g93-icon-btn {
     background: none; border: 0; cursor: pointer; color: var(--md-on-surface-variant, #49454F);
     width: 40px; height: 40px; border-radius: 50%; font-size: calc(16px * var(--g93-fs, 1));
+    display: flex; align-items: center; justify-content: center;
   }
+  /* 官方 Material Symbols edit 矢量（960 网格，与宿主 icons.js:97 同源）；字符 ✎ 退役 */
+  .g93-icon-btn svg { width: 20px; height: 20px; display: block; fill: currentColor; }
   .g93-icon-btn:hover { background: var(--md-surface-container-highest, #E6E0E9); }
   #sheetMask {
     position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 40;
@@ -589,7 +592,11 @@
       margin: 0; border-radius: 0; align-self: stretch;
     }
     .nav-item { flex: 0 0 auto; height: 64px; }
-    .nav-item.active::before { top: calc(50% - 16px); }
+    /* v7.22 竖 rail 高亮对齐：56×32 indicator 完整包住 24dp 图标（icon y=10..34），
+       不再下偏 10px 露半截图标、压半截 label —— 旧 top:calc(50% - 16px)=16px 只覆盖 16..48。
+       M3 NavigationRail 真值：indicator 仅包图标，label 在其下方独立染色，不进药丸。 */
+    .nav-item.active::before { top: 6px; }
+    .nav-item.active .g93-nav-label { color: var(--md-primary, #1C1B1F); font-weight: 600; }
     #g93Fab { bottom: 24px; right: 16px; }
   }
   </style>
@@ -847,7 +854,7 @@
           <div class="g93-bed-title">时间表</div>
           <div class="g93-bed-row">
             <div><div class="when">就寝</div><div id="bedTime" class="val g93-time is-city">22:30</div></div>
-            <button type="button" class="g93-icon-btn" id="bedEdit" aria-label="调整就寝时间">✎</button>
+            <button type="button" class="g93-icon-btn" id="bedEdit" aria-label="调整就寝时间"><svg viewBox="0 -960 960 960" aria-hidden="true"><path d="M150-120q-13 0-21.5-8.5T120-150v-73q0-12 5-23.5t13-19.5l557-556q8-8 19-12.5t23-4.5q11 0 22 4.5t20 12.5l44 44q9 9 13 20t4 22q0 11-4.5 22.5T823-694L266-138q-8 8-19.5 13t-23.5 5h-73Zm589-577 40-40-41-41-40 40 41 41Z"/></svg></button>
           </div>
           <div class="g93-bed-row">
             <div><div class="when">起床时间</div><div id="wakeTime" class="val g93-time is-city">07:00</div></div>

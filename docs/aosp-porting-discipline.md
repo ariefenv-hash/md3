@@ -745,3 +745,35 @@ S3 判据由「`<script` 标签数」精确化为「未单源化的内联脚本�
 **如实登记的边界**：`threes` 三张卡归一后同色，叠卡语义在 tint 态只能靠轮廓外沿辨识，无法呈现彩色态的三色层次（单色图标固有约束）；`game2048` tint 态是 2×2 空心框、几何「4」在单色下不显（彩色态显），未再改；`dice` / `calendar` / `flow11` 本轮之外无遗留待办。
 
 **不动项**：`scripts/gen-adaptive-icons.mjs` 挖空/坐标系规则、43 套以外的资产、4 张 PNG 主图标、06 点阵 launcher 样板、勾叉官方 path、试验田 26 组件 / 字体接入 / 涟漪 `1/n` 超越项 / `backup-*` 分支封存。
+
+### 7.22 实机反馈全面审计：预览图 / 顶栏空隙 / 字符图标 / 侧栏高亮 / 运行期卡顿（2026-12-20）
+
+**反馈面**（三张平板实机截图）：①「我预览图呢」②「上面还有状态栏造成的空隙」③「原生应用没有直接用铅笔字符当更改图标」④「对应高亮的侧边栏还在用旧版的，文字挤占图标导致高亮，覆盖不全」⑤「运行过程中动不动就大卡顿一下」。要求全面定位 + 深入调研。
+
+**调研方法（不靠缩略图肉眼）**：本地 dist 静态服务 + Playwright 1440×1500 平板视口复现；DOM `innerHTML` 逐字 dump、computed style / bounding rect 逐项量测、PerformanceObserver longtask、CDP `Profiler`（1ms 采样）、CDP `Tracing`（devtools.timeline）、A/B 对照（注入 CSS 撤掉全部 backdrop-filter/filter 后同脚本重跑）。
+
+#### 已定位并修复（4 项）
+
+**① 预览图消失 = HTML 字符串漏闭合引号，不是样式丢失**
+`settings-pages/animation.js` 的 `anim-preset-card` 与 `unlock-style-card` 两处模板在拼完 `border:1.5px solid …;` 后**没有闭合 `style` 属性的双引号**，浏览器把后续 `<div class="unlock-prev">` 与 42px emoji 块整段吞进 style 值，解析出 `&lt;div class=" unlock-prev"=""` 这类畸形属性。实测 DOM：`.unlock-prev` **0 个**、`i` **0 个**，卡片高度被压成 44px / 25px（正常应 ≥60px），预览动画自然无从谈起。这是 §P2′ 等价搬迁把原漏洞逐字搬过来（等价性不等于正确性）。修 `';'` → `'">'` 两处后实测：prev **2 个**、点阵 **18 个**、卡片 60/63px、prev 38×38（打开动画缩放态，稳态 46px）、零 pageerror。
+
+**③ 铅笔字符 = 两处 `✎`(U+270E) 靠字体渲染**
+`clock-app/app.mjs:172`（编辑闹钟）与 `clock-app/index.html:850`（bedEdit）用 Unicode 字符当图标，确实不是任何 AOSP/Material 官方矢量。退役为宿主 `icons.js:97` 同源的 **Material Symbols `edit` 官方 960 网格 path**（`M150-120q-13…`），`.g93-icon-btn` 加 flex 居中 + svg 规则（字符按钮 `⋮`/`←` 在 flex 下视觉等价）。实测 `✎` 查找结果归零。
+
+**④ 侧栏 high-light 覆盖不全 = indicator 位置偏 10px + 统一层被内联反覆盖**
+竖 rail 实测：item 80×64、icon y=10..34、label y=38..54，而 `.nav-item.active::before` 是 56×32 药丸 `top:calc(50% - 16px)=16px` → 只覆盖 16..48，**上半图标、下半文字都露在药丸外**。且 index.html 内联 `.nav-item.active{color:--md-on-surface}` 后加载，把 `host-bridge.css` 统一层的 `--md-primary` 反覆盖（实测 active 色 `rgb(24,29,37)` 即 on-surface）。修为 `top:6px`（药丸 6..38 完整包住 24dp 图标、label 独立在外，符合 M3 NavigationRail 真值）+ active/label 同值 `--md-primary` + label 600 字重。实测 before top=6px、icon/label 色 `rgb(21,84,172)`。
+
+**⑤ 卡顿的合成侧放大项 = 3 张常驻全屏滤波面**
+实测 `ppBlurUnderlay`(blur(20px) saturate(1.8))、`dualScrimNotif`/`dualScrimQs`(blur(14px)) 各 1440×1500 全屏，**收起态（opacity:0 / visibility:hidden）仍挂 backdrop-filter**；全库另有 81 个 will-change。按 §7.10「非 open 相位撤投影」同律，把 dual-scrim / pp-blur-underlay 的滤波面改挂 `.open` / `.on` 相位，收起态 `backdrop-filter:none`。
+
+#### 深入调研结论（2 项如实登记，未贸然改全库）
+
+**② 状态栏空隙 = 双层顶栏，属全局布局口径而非单点 bug**
+稳定态实测：`statusBar` 0..42；宿主 `.app-header` 38..90（52px，含返回键/居中 `#appTitle`(53..76)/收入小窗钮）；iframe 起点 **y=90**；clock-app 内 `.g93-topbar` 又是 56px AppBar。即状态栏下沿到应用真实内容有 **48px 宿主顶栏 + 56px iframe 顶栏 ≈ 104px** 的叠加带，观感就是「状态栏造成的空隙」。宿主 `.app-header` 是 §7.15「一条顶栏」纪律刻意保留的全库统一 Top App Bar，`.g93-topbar` 是 AOSP 9.3 AppBar 真值高度；改动会同时撞宿主/iframe 几何与大量测试锚，故本轮只量测定位、不出手，留作「宿主顶栏 vs 应用内 AppBar 谁承担标题」的专项裁决。
+
+**⑤ 卡顿主因 = 交互期 DOM 重建/脚本求值，滤波面只是放大项**
+CDP Profiler 3.5s 采样 **95.2% idle、4.5% (program)**，说明不是 JS 计算；Tracing 静止期 4.5s 无长任务，交互期（反复 openAppById 开合应用）4.2s 录得 **27 个长任务 / 3574ms / 峰值 645ms**，与「动不动大卡顿一下」吻合。A/B 撤掉全部 backdrop-filter/filter 后 **23 个 / 2820ms / 峰值 415ms**（总时长 −21%、峰值 −36%）→ 滤波面是部分贡献，主因是每次开合应用对 `page-stack` 的全量 `innerHTML` 重建 + 内联脚本求值（设置页单文件数千行模板）。这是架构级，牵动 P2′ 等价搬迁契约与数百条字符串锚，不在本批安全可改范围；已做的相位治理把放大项先卸掉。
+
+**验收**：定向 7 文件 **223/223**；全套生成件 `--check` 零漂移、八项 npm 门禁、`verify-dist` 五通道、`e2e-dist 38/38`；浏览器实跑 6 面量测 + 零 pageerror。
+
+**不动项**：`--g93-*` 几何常量与 style bag 逐字色值、宿主 `.app-header` 布局口径、P2′ 拼接面契约、43 套图标资产、勾叉官方 path、试验田 26 组件 / 字体接入 / 涟漪 `1/n` 超越项 / `backup-*` 分支封存。
