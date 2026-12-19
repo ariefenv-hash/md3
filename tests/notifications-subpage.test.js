@@ -10,6 +10,7 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { resolve, dirname } from 'node:path';
+import { readSettingsCluster } from './helpers/settings-cluster.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const R = (p) => readFileSync(resolve(__dirname, '..', p), 'utf-8');
@@ -28,7 +29,7 @@ describe('v8.01 #10 四期 — 一级菜单 notifications 行直通', () => {
 });
 
 describe('v8.01 #10 四期 — 通知子页（页 19）权威条目链', () => {
-  const s = R('aosp-desktop/js/apps/settings.js');
+  const s = readSettingsCluster();
 
   it('PreferenceScreen 标题 = configure_notification_settings「通知」', () => {
     expect(s).toContain("title: '通知',");
@@ -113,7 +114,7 @@ describe('v8.01 #10 四期 — 通知子页（页 19）权威条目链', () => {
 });
 
 describe('v8.01 #10 四期 — controller 门控语义注记（实证裁决链）', () => {
-  const s = R('aosp-desktop/js/apps/settings.js');
+  const s = readSettingsCluster();
 
   it('门控裁决权威注记：BasePreferenceController.isAvailable 白名单（CONDITIONALLY_UNAVAILABLE/UNSUPPORTED 不渲染）', () => {
     expect(s).toContain('BasePreferenceController.isAvailable');
@@ -167,7 +168,7 @@ describe('v8.01 #10 四期 — controller 门控语义注记（实证裁决链�
 });
 
 describe('v8.01 #10 四期 — 单一真源与交互接线', () => {
-  const s = R('aosp-desktop/js/apps/settings.js');
+  const s = readSettingsCluster();
 
   // #284 批 7：NOTIF_PAGE_SCRIPT 单源真身迁 settings-pages/notif.js（G2 单源桥接），簇体断言切读新文件
   const np = R('aosp-desktop/js/apps/settings-pages/notif.js');

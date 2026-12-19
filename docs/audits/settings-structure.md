@@ -5,18 +5,18 @@
 
 | 键 | 维度 | 方向 | 目标 | 当前 | 基线 | 状态 |
 |---|---|---|---|---|---|---|
-| S1 | 主文件行数 | 越小越好 | 3000 | 4137 | 4137 | 收敛中 |
-| S2 | 内联 style= 数 | 越小越好 | 0 | 1157 | 1157 | 收敛中 |
-| S3 | 内联 <script 数 | 越小越好 | 0 | 33 | 33 | 收敛中 |
-| S4 | 单源 PAGE_SCRIPT 常量数 | 越大越好 | 单调守护 | 14 | 14 | 单调守护 |
-| S5 | 设置簇独立文件数 | 越大越好 | 单调守护 | 20 | 20 | 单调守护 |
-| S6 | 自造样式残留数 | 越小越好 | 0 | 17 | 17 | 收敛中 |
+| S1 | 主文件行数 | 越小越好 | 3000 | 2904 | 2904 | 达标 |
+| S2 | 内联 style= 数 | 越小越好 | 0 | 1004 | 1004 | 收敛中 |
+| S3 | 未单源化内联脚本文本块数 | 越小越好 | 0 | 0 | 0 | 达标 |
+| S4 | 单源 PAGE_SCRIPT 常量数 | 越大越好 | 单调守护 | 29 | 29 | 单调守护 |
+| S5 | 设置簇独立文件数 | 越大越好 | 单调守护 | 35 | 35 | 单调守护 |
+| S6 | 自造样式残留数 | 越小越好 | 0 | 12 | 12 | 收敛中 |
 
-达标 0 / 6；其余由基线回退闸守护，只许朝目标收敛。
+达标 2 / 6；其余由基线回退闸守护，只许朝目标收敛。
 
 ## 自造样式残留拆解（S6）
 
-- 渐变 3 / 阴影 12 / 非真值贝塞尔 2
+- 渐变 2 / 阴影 8 / 非真值贝塞尔 2
 - `var(--md-*)` 的十六进制 fallback 不算自造色值；`cubic-bezier(0.05,0.7,0.1,1)` 为 AOSP17 emphasized decelerate 真值，不计残留。
 
 ## 已单源化 PAGE_SCRIPT 常量（S4）
@@ -24,17 +24,32 @@
 - `A11Y_PAGE_SCRIPT` ← `aosp-desktop/js/apps/settings-pages/a11y.js`
 - `ABOUT_PAGE_SCRIPT` ← `aosp-desktop/js/apps/settings-pages/about.js`
 - `ACCOUNTS_PAGE_SCRIPT` ← `aosp-desktop/js/apps/settings-pages/accounts.js`
+- `ANIMATION_PAGE_SCRIPT` ← `aosp-desktop/js/apps/settings-pages/animation.js`
+- `APPS_INSTALLED_PAGE_SCRIPT` ← `aosp-desktop/js/apps/settings-pages/apps-installed.js`
 - `APPS_PAGE_SCRIPT` ← `aosp-desktop/js/apps/settings-pages/apps.js`
+- `BACKGROUND_PAGE_SCRIPT` ← `aosp-desktop/js/apps/settings-pages/background.js`
 - `COLOR_MOTION_PAGE_SCRIPT` ← `aosp-desktop/js/apps/settings-pages/color-motion.js`
+- `CONNECTED_PAGE_SCRIPT` ← `aosp-desktop/js/apps/settings-pages/connected.js`
 - `DALTONIZER_PAGE_SCRIPT` ← `aosp-desktop/js/apps/settings-pages/daltonizer.js`
+- `DESKTOP_DOCK_PAGE_SCRIPT` ← `aosp-desktop/js/apps/settings-pages/desktop-dock.js`
+- `DEVELOPER_PAGE_SCRIPT` ← `aosp-desktop/js/apps/settings-pages/developer.js`
 - `DISPLAY_PAGE_SCRIPT` ← `aosp-desktop/js/apps/settings-pages/display.js`
+- `HOME_PAGE_SCRIPT` ← `aosp-desktop/js/apps/settings-pages/home.js`
 - `LOCATION_PAGE_SCRIPT` ← `aosp-desktop/js/apps/settings-pages/location.js`
 - `MODES_PAGE_SCRIPT` ← `aosp-desktop/js/apps/settings-pages/modes.js`
+- `NAVBAR_PAGE_SCRIPT` ← `aosp-desktop/js/apps/settings-pages/navbar.js`
+- `NETWORK_PAGE_SCRIPT` ← `aosp-desktop/js/apps/settings-pages/network.js`
 - `NOTIF_PAGE_SCRIPT` ← `aosp-desktop/js/apps/settings-pages/notif.js`
+- `PANELS_MODE_PAGE_SCRIPT` ← `aosp-desktop/js/apps/settings-pages/panels-mode.js`
+- `PERMISSIONS_PAGE_SCRIPT` ← `aosp-desktop/js/apps/settings-pages/permissions.js`
+- `PROFILES_PAGE_SCRIPT` ← `aosp-desktop/js/apps/settings-pages/profiles.js`
+- `REMOVED_APPS_PAGE_SCRIPT` ← `aosp-desktop/js/apps/settings-pages/removed-apps.js`
 - `SAFETY_PAGE_SCRIPT` ← `aosp-desktop/js/apps/settings-pages/safety.js`
 - `SOUND_PAGE_SCRIPT` ← `aosp-desktop/js/apps/settings-pages/sound.js`
 - `STATUSBAR_PAGE_SCRIPT` ← `aosp-desktop/js/apps/settings-pages/statusbar.js`
+- `STORAGE_PAGE_SCRIPT` ← `aosp-desktop/js/apps/settings-pages/storage.js`
 - `TEXT_READING_PAGE_SCRIPT` ← `aosp-desktop/js/apps/settings-pages/text-reading.js`
+- `WALLPAPER_SOURCE_PAGE_SCRIPT` ← `aosp-desktop/js/apps/settings-pages/wallpaper-source.js`
 
 ## 设置簇文件清单（S5）
 
@@ -43,17 +58,32 @@
 - `aosp-desktop/js/apps/settings-pages/a11y.js`
 - `aosp-desktop/js/apps/settings-pages/about.js`
 - `aosp-desktop/js/apps/settings-pages/accounts.js`
+- `aosp-desktop/js/apps/settings-pages/animation.js`
+- `aosp-desktop/js/apps/settings-pages/apps-installed.js`
 - `aosp-desktop/js/apps/settings-pages/apps.js`
+- `aosp-desktop/js/apps/settings-pages/background.js`
 - `aosp-desktop/js/apps/settings-pages/color-motion.js`
+- `aosp-desktop/js/apps/settings-pages/connected.js`
 - `aosp-desktop/js/apps/settings-pages/daltonizer.js`
+- `aosp-desktop/js/apps/settings-pages/desktop-dock.js`
+- `aosp-desktop/js/apps/settings-pages/developer.js`
 - `aosp-desktop/js/apps/settings-pages/display.js`
+- `aosp-desktop/js/apps/settings-pages/home.js`
 - `aosp-desktop/js/apps/settings-pages/location.js`
 - `aosp-desktop/js/apps/settings-pages/modes.js`
+- `aosp-desktop/js/apps/settings-pages/navbar.js`
+- `aosp-desktop/js/apps/settings-pages/network.js`
 - `aosp-desktop/js/apps/settings-pages/notif.js`
+- `aosp-desktop/js/apps/settings-pages/panels-mode.js`
+- `aosp-desktop/js/apps/settings-pages/permissions.js`
+- `aosp-desktop/js/apps/settings-pages/profiles.js`
+- `aosp-desktop/js/apps/settings-pages/removed-apps.js`
 - `aosp-desktop/js/apps/settings-pages/safety.js`
 - `aosp-desktop/js/apps/settings-pages/sound.js`
 - `aosp-desktop/js/apps/settings-pages/statusbar.js`
+- `aosp-desktop/js/apps/settings-pages/storage.js`
 - `aosp-desktop/js/apps/settings-pages/text-reading.js`
+- `aosp-desktop/js/apps/settings-pages/wallpaper-source.js`
 - `aosp-desktop/js/apps/settings-ripple.js`
 - `aosp-desktop/js/apps/settings-two-pane.js`
 - `aosp-desktop/js/apps/settings-wellbeing.js`

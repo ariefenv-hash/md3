@@ -29,11 +29,13 @@ import {
   resolveVolumePanelPlacement,
 } from '../aosp-desktop/js/aosp/volume-position.js';
 
+import { readSettingsCluster } from './helpers/settings-cluster.js';
+
 const R = (p) => join(dirname(fileURLToPath(import.meta.url)), '..', 'aosp-desktop', p);
 const REF = (p) => join(dirname(fileURLToPath(import.meta.url)), '..', 'docs', 'reference', p);
 const VD = readFileSync(R('js/volume-dialog.js'), 'utf8');
 const CSS = readFileSync(R('css/pull-panels.css'), 'utf8');
-const ST = readFileSync(R('js/apps/settings.js'), 'utf8');
+const ST = readSettingsCluster();
 /** 剥注释扫描（R77 同款：防注释字面误伤） */
 const stripComments = (src) => src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
 

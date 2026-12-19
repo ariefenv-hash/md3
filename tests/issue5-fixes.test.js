@@ -10,6 +10,7 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { readSettingsCluster } from './helpers/settings-cluster.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => readFileSync(join(root, p), 'utf-8');
@@ -60,7 +61,7 @@ describe('issue #5 → ③ sw.js 版本常量语义化 + 设置页锚定提取',
   });
 
   it('设置页版本行锚定 const VERSION 常量提取，不再取全文首个 geek-v 字样', () => {
-    const s = read('aosp-desktop/js/apps/settings.js');
+    const s = readSettingsCluster();
     expect(s).toContain("t.match(/const VERSION = '([^']+)'/)");
     expect(s).not.toContain("match(/geek-v");
     // 锚定后对注释干扰免疫：模拟 sw.js 首部出现历史字样，提取结果仍为常量值

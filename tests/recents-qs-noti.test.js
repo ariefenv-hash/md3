@@ -67,7 +67,7 @@ describe('v7.65 · 后台只模糊背景（recent-apps.js / app-window.js）', (
 
 describe('v7.65 · 后台样式偏好（desktop-prefs.js + settings.js）', () => {
   const prefs = src('aosp-desktop/js/desktop-prefs.js');
-  const settings = src('aosp-desktop/js/apps/settings.js');
+  const settings = readSettingsCluster();
 
   test('recentsStyle 档位：carousel/classic/tablet 白名单 + 默认 carousel + 持久化校验', () => {
     expect(prefs).toContain("export const RECENTS_STYLE_CHOICES = ['carousel', 'classic', 'tablet'];");
@@ -141,6 +141,7 @@ describe('v7.65 · 包应用通知图标（app-icons.js / notifications.js / pul
 // ---------- B. 场景运行时（真实引导） ----------
 // 求值顺序守卫：state.js 必须先于 apps-data/quick-settings 完成求值（依赖环）
 import '../aosp-desktop/js/state.js';
+import { readSettingsCluster } from './helpers/settings-cluster.js';
 
 describe('v7.65 · 运行时（bootDesktop）', () => {
   let sleep;

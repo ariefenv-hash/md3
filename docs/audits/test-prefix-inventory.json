@@ -558,9 +558,9 @@
         "living_assets": [
           "aosp-desktop/js/recent-apps.js",
           "aosp-desktop/js/apps/settings-two-pane.js",
-          "aosp-desktop/js/apps/settings.js",
           "aosp-desktop/js/apps/settings-pages/apps.js",
-          "aosp-desktop/js/icons-aosp.js"
+          "aosp-desktop/js/icons-aosp.js",
+          "aosp-desktop/js/apps/settings.js"
         ],
         "cores": [],
         "missing": [
@@ -1358,7 +1358,6 @@
       "evidence": {
         "living_assets": [
           "aosp-desktop/js/apps/settings-two-pane.js",
-          "aosp-desktop/js/apps/settings.js",
           "aosp-desktop/js/icons-aosp.js"
         ],
         "cores": [],
@@ -1508,7 +1507,6 @@
         "living_assets": [
           "aosp-desktop/js/dock.js",
           "aosp-desktop/js/desktop-prefs.js",
-          "aosp-desktop/js/apps/settings.js",
           "aosp-desktop/css/dock.css"
         ],
         "cores": [],
@@ -1881,8 +1879,8 @@
           "aosp-desktop/js/drag-reorder.js",
           "aosp-desktop/css/desktop.css",
           "aosp-desktop/js/apps/settings-two-pane.js",
-          "aosp-desktop/js/apps/settings.js",
-          "aosp-desktop/css/settings-two-pane.css"
+          "aosp-desktop/css/settings-two-pane.css",
+          "aosp-desktop/index.html"
         ],
         "cores": [],
         "missing": [
@@ -2194,8 +2192,7 @@
       "evidence": {
         "living_assets": [
           "aosp-desktop/js/dev-options.js",
-          "aosp-desktop/js/app-window-parallel.js",
-          "aosp-desktop/js/apps/settings.js"
+          "aosp-desktop/js/app-window-parallel.js"
         ],
         "cores": [],
         "missing": []
@@ -2318,7 +2315,6 @@
         "living_assets": [
           "aosp-desktop/apps/dice/index.html",
           "aosp-desktop/apps/flow11/index.html",
-          "aosp-desktop/js/apps/settings.js",
           "aosp-desktop/js/icons.js",
           "aosp-desktop/apps/translate/index.html",
           "aosp-desktop/js/apps/files.js"
@@ -2625,12 +2621,12 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "aosp-desktop/js/apps/settings.js",
           "aosp-desktop/js/apps/installer.js",
           "aosp-desktop/css/installer-app.css",
           "aosp-desktop/js/apps/recorder.js",
           "aosp-desktop/js/apps/mail.js",
-          "aosp-desktop/js/m3e.js"
+          "aosp-desktop/js/m3e.js",
+          "aosp-desktop/apps/_shared/m3e-mini.js"
         ],
         "cores": [],
         "missing": []
@@ -3181,7 +3177,6 @@
       "evidence": {
         "living_assets": [
           "aosp-desktop/js/apps/settings-two-pane.js",
-          "aosp-desktop/js/apps/settings.js",
           "aosp-desktop/js/apps/settings-battery.js",
           "aosp-desktop/js/quick-settings.js",
           "aosp-desktop/js/qs-tiles.js",
@@ -3233,9 +3228,9 @@
       "evidence": {
         "living_assets": [
           "aosp-desktop/js/apps/settings-two-pane.js",
-          "aosp-desktop/js/apps/settings.js",
           "aosp-desktop/js/apps/settings-pages/notif.js",
-          "aosp-desktop/js/settings-core.js"
+          "aosp-desktop/js/settings-core.js",
+          "aosp-desktop/js/apps/settings.js"
         ],
         "cores": [
           "__settingsCore"
@@ -3412,7 +3407,7 @@
       "evidence": {
         "living_assets": [
           "aosp-desktop/js/dual-shade.js",
-          "aosp-desktop/js/apps/settings.js",
+          "aosp-desktop/js/apps/settings-pages/panels-mode.js",
           "aosp-desktop/index.html"
         ],
         "cores": [],
@@ -3852,8 +3847,7 @@
       "evidence": {
         "living_assets": [
           "aosp-desktop/js/recent-apps.js",
-          "aosp-desktop/js/desktop-prefs.js",
-          "aosp-desktop/js/apps/settings.js"
+          "aosp-desktop/js/desktop-prefs.js"
         ],
         "cores": [],
         "missing": []
@@ -3872,8 +3866,8 @@
           "aosp-desktop/js/app-window.js",
           "aosp-desktop/js/app-window-physics.js",
           "aosp-desktop/js/desktop-prefs.js",
-          "aosp-desktop/js/apps/settings.js",
-          "aosp-desktop/css/pull-panels.css"
+          "aosp-desktop/css/pull-panels.css",
+          "aosp-desktop/js/quick-settings.js"
         ],
         "cores": [],
         "missing": []
@@ -4687,7 +4681,6 @@
       "confidence": "high",
       "evidence": {
         "living_assets": [
-          "aosp-desktop/js/apps/settings.js",
           "aosp-desktop/js/icons-aosp.js",
           "aosp-desktop/js/vfs.js"
         ],
@@ -5360,7 +5353,6 @@
       "evidence": {
         "living_assets": [
           "docs/test-naming-evergreen.md",
-          "aosp-desktop/js/apps/settings.js",
           "aosp-desktop/css/pixel-features.css",
           "aosp-desktop/apps/weather/index.html"
         ],

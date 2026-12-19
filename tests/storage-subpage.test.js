@@ -18,9 +18,10 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
+import { readSettingsCluster } from './helpers/settings-cluster.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const settings = readFileSync(join(root, 'aosp-desktop/js/apps/settings.js'), 'utf8');
+const settings = readSettingsCluster();
 const icons = readFileSync(join(root, 'aosp-desktop/js/icons-aosp.js'), 'utf8');
 const vfs = readFileSync(join(root, 'aosp-desktop/js/vfs.js'), 'utf8');
 

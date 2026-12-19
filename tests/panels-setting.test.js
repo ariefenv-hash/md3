@@ -17,12 +17,13 @@ import { describe, it, expect, beforeEach } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
+import { readSettingsCluster } from './helpers/settings-cluster.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const src = (p) => readFileSync(join(ROOT, p), 'utf8');
 
 const dualJs = src('aosp-desktop/js/dual-shade.js');
-const settingsJs = src('aosp-desktop/js/apps/settings.js');
+const settingsJs = readSettingsCluster();
 
 describe('v220 A 组：面板模式设置项源码静态锚', () => {
   it('dual-shade.js 暴露 window.__dualShade 桥（getShadeMode + setShadeMode 双入口）', () => {
@@ -153,7 +154,9 @@ describe('v220 B 组：dual-shade.js 真模块行为（happy-dom 实导入）', 
 describe('v220 C 组：单一真源不另起炉灶（#178 数据孤岛总纲）', () => {
   it('C1 设置页内联脚本零私写存储（唯一 localStorage 写通道 = dual-shade.js MODE_KEY）', () => {
     // 页 19 面板模式段不得出现 setItem（写值只经 setShadeMode；读兜底 getItem 允许）
-    const page19 = settingsJs.slice(settingsJs.indexOf('id="shadeModeList"'), settingsJs.indexOf('v8.02 #10 五期：无障碍功能子页'));
+    // P2′ 续批：页 19 面板模式内联脚本已单源搬迁至 settings-pages/panels-mode.js，
+    // 原「settings.js 内切片」改为直接读该真身文件（写通道裁决语义不变，零降级）。
+    const page19 = src('aosp-desktop/js/apps/settings-pages/panels-mode.js');
     expect(page19).not.toContain('setItem');
     expect(page19).toContain('getItem');
   });

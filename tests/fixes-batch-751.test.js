@@ -5,6 +5,7 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { resolve, dirname } from 'node:path';
+import { readSettingsCluster } from './helpers/settings-cluster.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const R = (p) => readFileSync(resolve(__dirname, '..', p), 'utf-8');
@@ -50,7 +51,7 @@ describe('v7.51 issue#7 — 旧版拟物 图标微动（⑧）', () => {
 
 describe('v7.51 issue#7 — 设置双栏分屏（①②③④⑤）', () => {
   const tp = R('aosp-desktop/js/apps/settings-two-pane.js');
-  const settings = R('aosp-desktop/js/apps/settings.js');
+  const settings = readSettingsCluster();
   const css = R('aosp-desktop/css/settings-two-pane.css');
 
   it('① 双栏模块存在并挂载到 settings 页面模板', () => {

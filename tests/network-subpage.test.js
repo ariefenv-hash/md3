@@ -6,6 +6,7 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { resolve, dirname } from 'node:path';
+import { readSettingsCluster } from './helpers/settings-cluster.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const R = (p) => readFileSync(resolve(__dirname, '..', p), 'utf-8');
@@ -29,7 +30,7 @@ describe('v7.99 #10 二期 — 一级菜单动态摘要纠偏', () => {
   });
 
   it('页 0 内联脚本按 storage_summary 格式刷新存储摘要（已使用 X% - 还剩 Y）', () => {
-    const s = R('aosp-desktop/js/apps/settings.js');
+    const s = readSettingsCluster();
     expect(s).toContain("settingsStorageSub");
     expect(s).toMatch(/'已使用 ' \+ Math\.round\(Math\.min\(100, pct\)\) \+ '% - 还剩 '/);
   });
@@ -41,7 +42,7 @@ describe('v7.99 #10 二期 — 一级菜单动态摘要纠偏', () => {
 });
 
 describe('v7.99 #10 二期 — 网络和互联网子页（页 17）', () => {
-  const s = R('aosp-desktop/js/apps/settings.js');
+  const s = readSettingsCluster();
 
   it('清单 = network_provider_internet.xml 权威 10 项按 order 排序', () => {
     const titles = ['互联网', '通话和短信', 'SIM 卡', '飞行模式', '热点和网络共享', '省流模式', 'VPN', '私人 DNS', '自适应连接', '移动网络安全'];

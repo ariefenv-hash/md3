@@ -7,6 +7,7 @@ import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { resolve, dirname } from 'node:path';
+import { readSettingsCluster } from './helpers/settings-cluster.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const R = (p) => readFileSync(resolve(__dirname, '..', p), 'utf-8');
@@ -353,7 +354,7 @@ describe('v7.56 — 源码锚定', () => {
     expect(src).toContain('data-name=');
   });
   it('settings.js：放大倍率滑杆（1.4–2.8，input 实时反馈）', () => {
-    const src = R('aosp-desktop/js/apps/settings.js');
+    const src = readSettingsCluster();
     expect(src).toContain('id="dpMagnify" min="1.4" max="2.8"');
     expect(src).toContain("P.set('dockMagnify', parseFloat(t.value))");
     expect(src).toContain("bindDoc('settings', 'input'");

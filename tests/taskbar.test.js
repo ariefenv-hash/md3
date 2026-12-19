@@ -16,6 +16,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { bootDesktop, setScreenSize } from './scenario-helpers.js';
+import { readSettingsCluster } from './helpers/settings-cluster.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const src = (p) => readFileSync(join(ROOT, p), 'utf8');
@@ -312,7 +313,7 @@ describe('C. 接线锚与原值锚', () => {
     expect(p).toContain('taskbarEnabled: true');
   });
   test('settings.js：dpTaskbarEnabled 开关 + 渲染同步 + change 绑定', () => {
-    const s = src('aosp-desktop/js/apps/settings.js');
+    const s = readSettingsCluster();
     expect(s).toContain('id="dpTaskbarEnabled"');
     expect(s).toContain("if (swT)");
     expect(s).toContain("P.set('taskbarEnabled', !!t.checked)");

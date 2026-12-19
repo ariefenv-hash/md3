@@ -624,6 +624,7 @@
           "direct"
         ],
         "files": [
+          "aosp-desktop/js/apps/settings-pages/removed-apps.js",
           "aosp-desktop/js/apps/settings.js",
           "aosp-desktop/js/dev-options.js",
           "aosp-desktop/js/drag-reorder.js",
@@ -838,7 +839,7 @@
           "direct"
         ],
         "files": [
-          "aosp-desktop/js/apps/settings.js",
+          "aosp-desktop/js/apps/settings-pages/animation.js",
           "aosp-desktop/js/lock-screen.js"
         ]
       },
@@ -857,7 +858,7 @@
           "direct"
         ],
         "files": [
-          "aosp-desktop/js/apps/settings.js"
+          "aosp-desktop/js/apps/settings-pages/navbar.js"
         ]
       },
       {
@@ -969,7 +970,7 @@
           "direct"
         ],
         "files": [
-          "aosp-desktop/js/apps/settings.js",
+          "aosp-desktop/js/apps/settings-pages/panels-mode.js",
           "aosp-desktop/js/dual-shade.js"
         ]
       }

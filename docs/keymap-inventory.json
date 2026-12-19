@@ -112,7 +112,7 @@
       "note": ""
     },
     {
-      "site": "js/apps/settings.js:1444",
+      "site": "js/apps/settings-pages/storage.js:89",
       "target": "element",
       "capture": false,
       "keys": [
@@ -377,7 +377,7 @@
     {
       "key": " ",
       "op": "!==",
-      "site": "js/apps/settings.js:1998",
+      "site": "js/apps/settings-pages/animation.js:116",
       "contextSite": null,
       "contextTarget": null,
       "contextCapture": null
@@ -385,7 +385,7 @@
     {
       "key": " ",
       "op": "!==",
-      "site": "js/apps/settings.js:2078",
+      "site": "js/apps/settings-pages/background.js:52",
       "contextSite": null,
       "contextTarget": null,
       "contextCapture": null
@@ -393,7 +393,7 @@
     {
       "key": " ",
       "op": "!==",
-      "site": "js/apps/settings.js:2276",
+      "site": "js/apps/settings-pages/navbar.js:145",
       "contextSite": null,
       "contextTarget": null,
       "contextCapture": null
@@ -401,7 +401,7 @@
     {
       "key": " ",
       "op": "!==",
-      "site": "js/apps/settings.js:3143",
+      "site": "js/apps/settings-pages/panels-mode.js:45",
       "contextSite": null,
       "contextTarget": null,
       "contextCapture": null
@@ -433,8 +433,8 @@
     {
       "key": " ",
       "op": "===",
-      "site": "js/apps/settings.js:1445",
-      "contextSite": "js/apps/settings.js:1444",
+      "site": "js/apps/settings-pages/storage.js:90",
+      "contextSite": "js/apps/settings-pages/storage.js:89",
       "contextTarget": "element",
       "contextCapture": false
     },
@@ -601,7 +601,7 @@
     {
       "key": "Enter",
       "op": "!==",
-      "site": "js/apps/settings.js:1998",
+      "site": "js/apps/settings-pages/animation.js:116",
       "contextSite": null,
       "contextTarget": null,
       "contextCapture": null
@@ -609,7 +609,7 @@
     {
       "key": "Enter",
       "op": "!==",
-      "site": "js/apps/settings.js:2078",
+      "site": "js/apps/settings-pages/background.js:52",
       "contextSite": null,
       "contextTarget": null,
       "contextCapture": null
@@ -617,7 +617,7 @@
     {
       "key": "Enter",
       "op": "!==",
-      "site": "js/apps/settings.js:2276",
+      "site": "js/apps/settings-pages/navbar.js:145",
       "contextSite": null,
       "contextTarget": null,
       "contextCapture": null
@@ -625,7 +625,7 @@
     {
       "key": "Enter",
       "op": "!==",
-      "site": "js/apps/settings.js:3143",
+      "site": "js/apps/settings-pages/panels-mode.js:45",
       "contextSite": null,
       "contextTarget": null,
       "contextCapture": null
@@ -681,8 +681,8 @@
     {
       "key": "Enter",
       "op": "===",
-      "site": "js/apps/settings.js:1445",
-      "contextSite": "js/apps/settings.js:1444",
+      "site": "js/apps/settings-pages/storage.js:90",
+      "contextSite": "js/apps/settings-pages/storage.js:89",
       "contextTarget": "element",
       "contextCapture": false
     },
@@ -1080,9 +1080,9 @@
     "spaceSites": 8
   },
   "boundary": {
-    "scannedFiles": 275,
-    "appLayerFiles": 63,
+    "scannedFiles": 290,
+    "appLayerFiles": 78,
     "iframeDirs": 36,
-    "nativeApps": 63
+    "nativeApps": 78
   }
 }

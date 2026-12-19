@@ -22,11 +22,13 @@ import {
   resolveVolumeKeysVisible,
 } from '../aosp-desktop/js/aosp/navbar-volume-keys.js';
 
+import { readSettingsCluster } from './helpers/settings-cluster.js';
+
 const R = (p) => join(dirname(fileURLToPath(import.meta.url)), '..', 'aosp-desktop', p);
 const NV = readFileSync(R('js/aosp/navbar-volume-keys.js'), 'utf8');
 const NB = readFileSync(R('js/nav-bar.js'), 'utf8');
 const VD = readFileSync(R('js/volume-dialog.js'), 'utf8');
-const ST = readFileSync(R('js/apps/settings.js'), 'utf8');
+const ST = readSettingsCluster();
 const CSS = readFileSync(R('css/nav-bar.css'), 'utf8');
 /** 剥注释扫描（R77 同款：防注释字面误伤） */
 const stripComments = (src) => src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');

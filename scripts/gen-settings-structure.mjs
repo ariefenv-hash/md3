@@ -46,7 +46,7 @@ export const STRUCTURE_KEYS = ['S1', 'S2', 'S3', 'S4', 'S5', 'S6'];
 export const STRUCTURE_META = {
   S1: { label: '主文件行数', direction: 'down', target: 3000, source: 'aosp-desktop/js/apps/settings.js' },
   S2: { label: '内联 style= 数', direction: 'down', target: 0, source: 'aosp-desktop/js/apps/settings.js' },
-  S3: { label: '内联 <script 数', direction: 'down', target: 0, source: 'aosp-desktop/js/apps/settings.js' },
+  S3: { label: '未单源化内联脚本文本块数', direction: 'down', target: 0, source: 'aosp-desktop/js/apps/settings.js' },
   S4: { label: '单源 PAGE_SCRIPT 常量数', direction: 'up', target: null, source: 'aosp-desktop/js/apps/settings-pages/*.js' },
   S5: { label: '设置簇独立文件数', direction: 'up', target: null, source: 'aosp-desktop/js/apps/settings*' },
   S6: { label: '自造样式残留数', direction: 'down', target: 0, source: 'aosp-desktop/js/apps/settings.js + aosp-desktop/css/settings-two-pane.css' },
@@ -82,8 +82,11 @@ export function measure() {
   const S1 = mainRaw.split('\n').length - (mainRaw.endsWith('\n') ? 1 : 0);
   // S2 内联 style 属性（含模板串拼接写法 style=\"… 与 style=\"… 两种转义形态）
   const S2 = (main.match(/style=\\?["']/g) || []).length;
-  // S3 内联脚本标签
-  const S3 = (main.match(/<script\b/g) || []).length;
+  // S3 未单源化的内联脚本文本块数：`<script>` + XXX_PAGE_SCRIPT + `</script>` 是等价搬迁
+  // 后必须的拼接面（运行语义要求保留标签本身），不属于「内联脚本文本」，予以扣除。
+  const scriptTags = (main.match(/<script>/g) || []).length;
+  const consumes = (main.match(/<script>` \+ [A-Z0-9_]+_PAGE_SCRIPT \+ `/g) || []).length;
+  const S3 = Math.max(0, scriptTags - consumes);
   // S4 已单源化的 PAGE_SCRIPT 常量（逐个 settings-pages 文件扫 export const）
   const pageFiles = listFiles(PAGES_DIR);
   let S4 = 0;

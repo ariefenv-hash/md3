@@ -10,12 +10,12 @@
   },
   "privateFieldSuspects": 0,
   "total": 1105,
-  "fileCount": 60,
+  "fileCount": 71,
   "canvasHintFiles": 8,
   "top20": [
     {
       "file": "aosp-desktop/js/apps/settings.js",
-      "count": 478,
+      "count": 406,
       "canvasHint": false
     },
     {
@@ -41,6 +41,11 @@
     {
       "file": "aosp-desktop/js/apps/settings-two-pane.js",
       "count": 33,
+      "canvasHint": false
+    },
+    {
+      "file": "aosp-desktop/js/apps/settings-pages/storage.js",
+      "count": 31,
       "canvasHint": false
     },
     {
@@ -94,6 +99,11 @@
       "canvasHint": false
     },
     {
+      "file": "aosp-desktop/js/apps/settings-pages/navbar.js",
+      "count": 8,
+      "canvasHint": false
+    },
+    {
       "file": "aosp-desktop/js/recent-preview.js",
       "count": 8,
       "canvasHint": true
@@ -101,23 +111,13 @@
     {
       "file": "aosp-desktop/js/share-sheet.js",
       "count": 8,
-      "canvasHint": false
-    },
-    {
-      "file": "aosp-desktop/js/apps/settings-pages/notif.js",
-      "count": 7,
-      "canvasHint": false
-    },
-    {
-      "file": "aosp-desktop/js/apps/wallet.js",
-      "count": 7,
       "canvasHint": false
     }
   ],
   "files": [
     {
       "file": "aosp-desktop/js/apps/settings.js",
-      "count": 478,
+      "count": 406,
       "canvasHint": false
     },
     {
@@ -143,6 +143,11 @@
     {
       "file": "aosp-desktop/js/apps/settings-two-pane.js",
       "count": 33,
+      "canvasHint": false
+    },
+    {
+      "file": "aosp-desktop/js/apps/settings-pages/storage.js",
+      "count": 31,
       "canvasHint": false
     },
     {
@@ -196,6 +201,11 @@
       "canvasHint": false
     },
     {
+      "file": "aosp-desktop/js/apps/settings-pages/navbar.js",
+      "count": 8,
+      "canvasHint": false
+    },
+    {
       "file": "aosp-desktop/js/recent-preview.js",
       "count": 8,
       "canvasHint": true
@@ -203,6 +213,11 @@
     {
       "file": "aosp-desktop/js/share-sheet.js",
       "count": 8,
+      "canvasHint": false
+    },
+    {
+      "file": "aosp-desktop/js/apps/settings-pages/apps-installed.js",
+      "count": 7,
       "canvasHint": false
     },
     {
@@ -222,6 +237,11 @@
     },
     {
       "file": "aosp-desktop/js/apps/installer.js",
+      "count": 6,
+      "canvasHint": false
+    },
+    {
+      "file": "aosp-desktop/js/apps/settings-pages/permissions.js",
       "count": 6,
       "canvasHint": false
     },
@@ -291,9 +311,39 @@
       "canvasHint": false
     },
     {
+      "file": "aosp-desktop/js/apps/settings-pages/profiles.js",
+      "count": 4,
+      "canvasHint": false
+    },
+    {
       "file": "aosp-desktop/js/m3e.js",
       "count": 4,
       "canvasHint": true
+    },
+    {
+      "file": "aosp-desktop/js/apps/settings-pages/animation.js",
+      "count": 3,
+      "canvasHint": false
+    },
+    {
+      "file": "aosp-desktop/js/apps/settings-pages/background.js",
+      "count": 3,
+      "canvasHint": false
+    },
+    {
+      "file": "aosp-desktop/js/apps/settings-pages/desktop-dock.js",
+      "count": 3,
+      "canvasHint": false
+    },
+    {
+      "file": "aosp-desktop/js/apps/settings-pages/developer.js",
+      "count": 3,
+      "canvasHint": false
+    },
+    {
+      "file": "aosp-desktop/js/apps/settings-pages/panels-mode.js",
+      "count": 3,
+      "canvasHint": false
     },
     {
       "file": "aosp-desktop/js/apps/settings-pages/safety.js",
@@ -372,6 +422,11 @@
     },
     {
       "file": "aosp-desktop/js/apps/settings-pages/display.js",
+      "count": 1,
+      "canvasHint": false
+    },
+    {
+      "file": "aosp-desktop/js/apps/settings-pages/removed-apps.js",
       "count": 1,
       "canvasHint": false
     },

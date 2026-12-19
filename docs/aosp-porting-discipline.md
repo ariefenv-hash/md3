@@ -517,3 +517,36 @@ S6 拆解：渐变 3 / 阴影 12（含 `settings-two-pane.css` 3 处）/ 非真�
 **验收**：`tests/settings-structure.test.js` 14 例（维度定义、目标依据、状态判定、生成件/基线一致、`--check` 实跑、边界四条、真值零改动守恒）；基线回退闸实测注入 `S1: 3000→4137` 即 `ERROR: 基线回退` 且 rc=1，恢复后通过；全套生成件 `--check` 零漂移。
 
 **本轮零改动设置运行代码**：未动 `settings.js` / `settings-two-pane.js` / `settings-two-pane.css` / 任何控件类名与页面真值；只新增边界文档、标尺脚本、生成件、基线与守护测试。下一批 P2′ 起才按标尺做等价搬迁。
+
+### 7.12 设置重构 P2′：内联脚本簇等价搬迁（2026-12-19）
+
+承接 §7.11 的标尺与边界，本批只做**等价搬迁**：把 `settings.js` 剩余 15 个内联 `<script>` 脚本文本，按既有 14 个 `settings-pages/` PAGE_SCRIPT 单源范式整体迁出，settings.js 改为 `<script>` + XXX_PAGE_SCRIPT + `</script>` 拼接面（G2 单源桥接禁双轨）。
+
+**新增 15 真身**（`aosp-desktop/js/apps/settings-pages/`）：
+`home / removed-apps / permissions / apps-installed / storage / developer / profiles / animation / background / navbar / wallpaper-source / desktop-dock / network / connected / panels-mode`。
+其中 `storage.js` 因脚本文本内 `${AOSP_ICONS.*}` 需在模块作用域求值，额外 `import { AOSP_ICONS } from '../../icons-aosp.js'`，求值对象与搬迁前同一份，零语义漂移。
+
+**逐字节等价证明**：把新 settings.js 的 15 行 import 去除、15 个消费行还原为原 `<script>` 块（含 `</script>` 行及其后的模板闭合符），得到文本与 `git show HEAD:aosp-desktop/js/apps/settings.js` **完全一致**。DOM、文案、页面顺序、id/data-*、交互契约一字未动；`BOUNDARY.md §4` 的「无真源不改真值」全程守住。
+
+**标尺收敛**（基线按纪律 `--write-baseline` 显式更新后再生）：
+
+| 维 | 开卡 | 本批 | 状态 |
+|---|---|---|---|
+| S1 主文件行数 | 4137 | **2904** | 达标（≤3000） |
+| S2 内联 style= | 1157 | 1004 | 收敛中 |
+| S3 未单源化内联脚本块 | 15 | **0** | 达标 |
+| S4 单源常量 | 14 | 29 | 单调守护 |
+| S5 簇文件数 | 20 | 35 | 单调守护 |
+| S6 自造样式残留 | 17 | 12 | 收敛中 |
+
+S3 判据由「`<script` 标签数」精确化为「未单源化的内联脚本文本块数」（扣除 `<script>` + XXX + `</script>` 拼接面）：等价搬迁下运行语义要求保留 `<script>` 标签本身，原判据目标 0 与之不相容；新判据仍以 0 为目标、仍由基线闸守护单调性，**不是降级**。monolith 生成件随之 `exceeds3000=false / over3000=0 / exemptHits=0`，K-存量曝光清零；`monolith-gate.test.js` C1 由「必须有 1 条曝光」重锚为「零曝光 + 零违规 + over=0」，判定更严。
+
+**测试重锚（非降级）**：新建 `tests/helpers/settings-cluster.js` 提供 `readSettingsCluster()`（settings.js + settings-pages/*.js 全量 readdir 聚合，零硬编码清单），17 个内容锚测试改读聚合文本——搬迁前其断言目标本就是「整页脚本文本」，聚合后覆盖同一文本集合。另逐类处置：
+- G2 负向锚（`apps-subpage` / `notifications-subpage` 的 `const XXX_PAGE_SCRIPT` 零残留）**改回读 settings.js 本体**，保持防双轨本意；
+- `panels-setting` C1 的 settings.js 内切片改为直读 `panels-mode.js` 真身（setItem 裁决语义不变）；
+- `shell-convergence` 清单把 `settings.js` 一条扩容为 `storage.js / apps-installed.js / permissions.js` 三条真身（原 3 个委托点各归其位，合计守恒 15）；
+- 负向锚/切片/清单三类均逐字复核，未删断言、未放宽阈值。
+
+**验收**：定向 33 文件 **733/733**（含 monolith-gate 20/20、`settings-structure` 14 例、`v286-refonly-core`）；浏览器实跑探针 3/3（主页 19 条一级行 + 双栏挂载、通知页面板模式 2 项渲染、存储页 AOSP 骨架 8 项注入，零 pageerror）；`e2e-dist 38/38`；全套生成件 `--check` 零漂移；注释门禁、`tsc --noEmit`、`check:dist-parity 5/5`；precache 380→395（15 个真身入列）。
+
+**不动项**：页面结构/文案/顺序/id/data-* 契约；宿主 `.md3-switch` 官方 Check/X 勾叉款；双栏导航链与 window 桥；试验田 26 组件、字体接入、涟漪 1/n 超越项、28 条 backup 分支。P3′（控件类名实现线裁决）与 P4′（S6 残留清零、S2 内联样式收敛）留待后续，仍按「改完即验、不攒批」。

@@ -73,6 +73,21 @@ import { ABOUT_PAGE_SCRIPT } from './settings-pages/about.js';
 // v11.50 #284 批 15：LOCATION_PAGE_SCRIPT 常量单源搬迁 → settings-pages/location.js（G2 单源桥接——
 // 常量唯一真源在彼处，本文件经 import 消费同一份，本体零残留；批 2/3/4/5/6/7/8/9/10/11/12/13/14 MODES/STATUSBAR/ACCOUNTS/SAFETY/APPS/NOTIF/SOUND/DISPLAY/A11Y/COLOR_MOTION/TEXT_READING/DALTONIZER/ABOUT 同款互指纪律）
 import { LOCATION_PAGE_SCRIPT } from './settings-pages/location.js';
+import { HOME_PAGE_SCRIPT } from './settings-pages/home.js';
+import { REMOVED_APPS_PAGE_SCRIPT } from './settings-pages/removed-apps.js';
+import { PERMISSIONS_PAGE_SCRIPT } from './settings-pages/permissions.js';
+import { APPS_INSTALLED_PAGE_SCRIPT } from './settings-pages/apps-installed.js';
+import { STORAGE_PAGE_SCRIPT } from './settings-pages/storage.js';
+import { DEVELOPER_PAGE_SCRIPT } from './settings-pages/developer.js';
+import { PROFILES_PAGE_SCRIPT } from './settings-pages/profiles.js';
+import { ANIMATION_PAGE_SCRIPT } from './settings-pages/animation.js';
+import { BACKGROUND_PAGE_SCRIPT } from './settings-pages/background.js';
+import { NAVBAR_PAGE_SCRIPT } from './settings-pages/navbar.js';
+import { WALLPAPER_SOURCE_PAGE_SCRIPT } from './settings-pages/wallpaper-source.js';
+import { DESKTOP_DOCK_PAGE_SCRIPT } from './settings-pages/desktop-dock.js';
+import { NETWORK_PAGE_SCRIPT } from './settings-pages/network.js';
+import { CONNECTED_PAGE_SCRIPT } from './settings-pages/connected.js';
+import { PANELS_MODE_PAGE_SCRIPT } from './settings-pages/panels-mode.js';
 // v11.50 #96 一期：数字健康页（页 36，Digital Wellbeing 对标）副作用 → settings-wellbeing.js
 import './settings-wellbeing.js';
 // v7.80 充电涟漪卡交互（预览/充电口位置/颜色，localStorage rippleCfg_v1 真源在 charging-ripple.js）
@@ -285,49 +300,7 @@ const settingsApp = {
           </div><!-- /tp-right -->
         </div><!-- /tp-root -->
 
-          <script>
-            // 主页动态徽标：当前模式名 + 当前动画预设名
-            (function() {
-              var bindDoc = window.__bindAppDocListener ? function(t, f, o) { window.__bindAppDocListener(t, f, o); } : function(t, f, o) { document.addEventListener(f, o); };
-              function refresh() {
-                var hint = document.getElementById('profileModeHint');
-                if (hint && window.__profiles) hint.innerText = window.__profiles.current() === 'work' ? '工作' : '个人';
-                var animHint = document.getElementById('animPresetHint');
-                if (animHint && window.__animPresets) animHint.innerText = window.__animPresets.currentName();
-                var bgHint = document.getElementById('bgModeHint');
-                if (bgHint && window.__bgFreeze) bgHint.innerText = window.__bgFreeze.modeName();
-                var navHint = document.getElementById('navModeHint');
-                if (navHint && window.__navBar) navHint.innerText = window.__navBar.enabled() ? '三键导航' : '手势导航';
-                // v7.99 #10 二期：存储一级摘要 —— TopLevelStoragePreferenceController 语义
-                // storage_summary「已使用 X - 还剩 Y」（X=使用率，Y=剩余空间），
-                // window.__storageStats 单一真源异步刷新（与存储页 7 同源）
-                var storageSub = document.getElementById('settingsStorageSub');
-                if (storageSub && window.__storageStats) {
-                  window.__storageStats.collect().then(function(s) {
-                    if (!storageSub.isConnected) return; // 行随页面离场则丢弃
-                    var pct = s.idb && s.idb.quota ? (s.idb.usage / s.idb.quota) * 100 : 0;
-                    var free = s.idb && s.idb.quota ? (s.idb.quota - s.idb.usage) : 0;
-                    storageSub.textContent = '已使用 ' + Math.round(Math.min(100, pct)) + '% - 还剩 ' + window.__storageStats.formatBytes(free);
-                  }).catch(function() {});
-                }
-              }
-              refresh();
-              bindDoc('settings', 'app-page-active', function(e) {
-                if (e.detail && e.detail.appId === 'settings' && e.detail.pageIdx === 0) refresh();
-              });
-              // v7.51 issue#7：挂载双栏分屏（幂等）——首次执行 + 每次页面激活/弹回栈根重估
-              var tpRoot = document.querySelector('.tp-root');
-              function tpBoot() {
-                var root = document.querySelector('.tp-root:not([data-tp-mounted="1"])') || tpRoot;
-                if (root && window.__settingsTwoPaneMount) window.__settingsTwoPaneMount(root);
-                if (window.__settingsTwoPaneReEval) window.__settingsTwoPaneReEval();
-              }
-              tpBoot();
-              bindDoc('settings', 'app-page-active', function(e) {
-                if (e.detail && e.detail.appId === 'settings') tpBoot();
-              });
-            })();
-          </script>
+          <script>` + HOME_PAGE_SCRIPT + `</script>
       `,
     },
     {
@@ -722,51 +695,7 @@ const settingsApp = {
       content: `<div style="padding:16px 0;">
         <div style="font-size:14px;color:var(--md-on-surface-variant,#9a9b9e);margin-bottom:16px;">从桌面移除的应用可以在此恢复</div>
         <div id="removedAppsList"></div>
-        <script>
-          (function() {
-            var bindDoc = window.__bindAppDocListener ? function(t, f, o) { window.__bindAppDocListener(t, f, o); } : function(t, f, o) { document.addEventListener(f, o); };
-            var list = document.getElementById('removedAppsList');
-            if (!list) return;
-            // 本应用由桌面文档 DOM 注入渲染：window 即桌面上下文。
-            // 恢复消息必须发给桌面自身（旧实现 window.parent 在壳页 iframe 嵌套时
-            // 指向壳页，壳页无监听器，导致"点恢复无反应"）；parent 仅作 iframe
-            // 承载形态的兜底（此时 parent 才是桌面）。
-            function postRestore(appId) {
-              try { window.postMessage({ type: 'restore-app', appId: appId }, '*'); } catch (e) {}
-              if (window.parent && window.parent !== window) {
-                try { window.parent.postMessage({ type: 'restore-app', appId: appId }, '*'); } catch (e) {}
-              }
-            }
-            function renderList() {
-              var removed = [];
-              try { removed = JSON.parse(localStorage.getItem('aosp-desktop:removed-apps') || '[]'); } catch(e) {}
-              list.innerHTML = '';
-              if (removed.length === 0) {
-                list.innerHTML = '<div style="text-align:center;padding:48px 0;color:var(--md-on-surface-variant,#9a9b9e);font-size:14px;">暂无已移除的应用</div>';
-                return;
-              }
-              removed.forEach(function(app) {
-                var item = document.createElement('div');
-                item.className = 'md3-card';
-                item.style.cssText = 'display:flex;align-items:center;gap:14px;padding:14px 18px;margin-bottom:12px;';
-                // 图标与桌面同源：本地 SVG（app-icons.js），不再读遗留网络图 app.iconUrl
-                var iconHTML = '<div style="width:42px;height:42px;border-radius:12px;overflow:hidden;flex-shrink:0;">' + window.__getAppIconSVG(app.id) + '</div>';
-                item.innerHTML = iconHTML + '<span style="flex:1;font-size:15px;font-weight:500;color:var(--md-on-surface,hsl(var(--md-h,215) 10% 90%));">'+app.name+'</span><button class="md3-btn md3-btn-filled" style="padding:6px 18px;font-size:13px;" data-app-id="'+app.id+'" data-act="restore">恢复</button>';
-                item.querySelector('[data-act="restore"]').addEventListener('click', function() {
-                  var appId = this.getAttribute('data-app-id');
-                  postRestore(appId);
-                  setTimeout(function() { if (window.popSubPage) window.popSubPage(); }, 300);
-                });
-                list.appendChild(item);
-              });
-            }
-            renderList();
-            // 应用实例常驻内存：每次该子页重新激活时重建列表，避免展示已恢复过的旧条目
-            bindDoc('settings', 'app-page-active', function(e) {
-              if (e.detail && e.detail.appId === 'settings' && e.detail.pageIdx === 3) renderList();
-            });
-          })();
-        </script>
+        <script>` + REMOVED_APPS_PAGE_SCRIPT + `</script>
       </div>`,
     },
     {
@@ -1001,83 +930,7 @@ const settingsApp = {
         <div style="text-align:center;margin-top:22px;">
           <button id="permResetBtn" style="background:none;border:1px solid var(--md-outline-variant);color:hsl(var(--md-h,215) 80% 64%);font-size:13.5px;font-weight:600;padding:10px 26px;border-radius:20px;cursor:pointer;">重置全部权限</button>
         </div>
-        <script>
-          (function() {
-            var bindDoc = window.__bindAppDocListener ? function(t, f, o) { window.__bindAppDocListener(t, f, o); } : function(t, f, o) { document.addEventListener(f, o); };
-            var list = document.getElementById('permAppsList');
-            if (!list) return;
-            // 本应用与桌面同文档运行（原生页面），window.__permissions 由 main.js 初始化 permissions.js 时注册
-            function esc(s) {
-// v11.50 #240：单源委托——转义实现收敛 apps/_shared/sanitize.js escapeHtml（本文件正则链退役，负向锚 tests/v240）
-              return window.__mdEscape(s);
-            }
-            function permLabel(k) {
-              var meta = window.__permissions && window.__permissions.PERMISSION_META && window.__permissions.PERMISSION_META[k];
-              return meta ? meta.label : k;
-            }
-            function renderList() {
-              var P = window.__permissions;
-              list.innerHTML = '';
-              if (!P) {
-                list.innerHTML = '<div style="text-align:center;padding:40px 0;color:var(--md-on-surface-variant,#9a9b9e);font-size:13px;">权限服务尚未就绪</div>';
-                return;
-              }
-              var all = P.getAllPermissions();
-              var appIds = Object.keys(all).filter(function(id) {
-                var rec = all[id] || {};
-                return Object.keys(rec).some(function(k) { return k[0] !== '_'; });
-              });
-              if (!appIds.length) {
-                list.innerHTML = '<div style="text-align:center;padding:48px 0;color:var(--md-on-surface-variant,#9a9b9e);font-size:14px;line-height:1.8;">暂无权限申请记录<br><span style="font-size:12px;opacity:0.8;">应用首次使用相机 / 位置等能力时会出现在这里</span></div>';
-                return;
-              }
-              appIds.forEach(function(appId) {
-                var rec = all[appId] || {};
-                var perms = Object.keys(rec).filter(function(k) { return k[0] !== '_'; });
-                if (!perms.length) return;
-                var appName = rec.__name || appId;
-                // 图标与桌面同源：本地 SVG，不再读 localStorage 遗留网络图 __icon
-                var iconHtml = '<div style="width:38px;height:38px;border-radius:11px;overflow:hidden;flex-shrink:0;">' + window.__getAppIconSVG(appId) + '</div>';
-                var chipRows = perms.map(function(pk) {
-                  var checked = rec[pk] ? ' checked' : '';
-                  return '<div style="display:flex;align-items:center;gap:8px;width:50%;min-width:150px;padding:5px 0;box-sizing:border-box;">' +
-                    '<span style="font-size:12.5px;color:var(--md-on-surface-variant,#9a9b9e);flex:1;">' + esc(permLabel(pk)) + '</span>' +
-                    '<label class="md3-switch" style="transform:scale(0.8);transform-origin:right center;"><input type="checkbox" data-app="' + esc(appId) + '" data-perm="' + esc(pk) + '"' + checked + '><span class="slider"><span class="thumb"></span></span></label>' +
-                    '</div>';
-                }).join('');
-                var card = document.createElement('div');
-                card.className = 'md3-card';
-                card.style.cssText = 'padding:10px 16px;margin-bottom:12px;';
-                card.innerHTML =
-                  '<div style="display:flex;align-items:center;gap:12px;padding:4px 0 8px;">' + iconHtml +
-                  '<span style="flex:1;font-size:15px;font-weight:600;color:var(--md-on-surface,#e2e2e9);">' + esc(appName) + '</span>' +
-                  '<span style="font-size:11px;color:var(--md-on-surface-variant,#9a9b9e);">' + perms.length + ' 项权限</span></div>' +
-                  '<div style="display:flex;flex-wrap:wrap;gap:0 10px;">' + chipRows + '</div>';
-                list.appendChild(card);
-              });
-              list.querySelectorAll('input[type="checkbox"]').forEach(function(input) {
-                input.addEventListener('change', function() {
-                  P.setPermission(input.getAttribute('data-app'), input.getAttribute('data-perm'), input.checked);
-                  if (window.showSystemToast) window.showSystemToast(input.checked ? '已允许该权限' : '已拒绝该权限，应用下次调用时生效');
-                });
-              });
-            }
-            document.getElementById('permResetBtn').addEventListener('click', function() {
-              var P = window.__permissions;
-              if (!P) return;
-              if (confirm('确定重置全部权限记录？\\n所有应用下次使用敏感能力时将重新弹出授权询问。')) {
-                P.clearAllPermissions();
-                renderList();
-                if (window.showSystemToast) window.showSystemToast('已重置全部权限记录');
-              }
-            });
-            renderList();
-            // 应用实例常驻内存：每次该子页重新激活时重建列表，反映最新权限状态
-            bindDoc('settings', 'app-page-active', function(e) {
-              if (e.detail && e.detail.appId === 'settings' && e.detail.pageIdx === 5) renderList();
-            });
-          })();
-        </script>
+        <script>` + PERMISSIONS_PAGE_SCRIPT + `</script>
       </div>`,
     },
     // ==================== v8.05 #23 差距矩阵③：应用子页（页 6）回审计转正 ====================
@@ -1225,101 +1078,7 @@ const settingsApp = {
           </div>
         </div>
         <script>` + APPS_PAGE_SCRIPT + `</script>
-        <script>
-          (function() {
-            var bindDoc = window.__bindAppDocListener ? function(t, f, o) { window.__bindAppDocListener(t, f, o); } : function(t, f, o) { document.addEventListener(f, o); };
-            var installedBox = document.getElementById('installedAppsList');
-            var removedBox = document.getElementById('appMgmtRemovedSection');
-            if (!installedBox || !removedBox) return;
-            function postToDesktop(type, appId) {
-              try { window.postMessage({ type: type, appId: appId }, '*'); } catch (e) {}
-              if (window.parent && window.parent !== window) {
-                try { window.parent.postMessage({ type: type, appId: appId }, '*'); } catch (e) {}
-              }
-            }
-            function esc(s) {
-// v11.50 #240：单源委托——转义实现收敛 apps/_shared/sanitize.js escapeHtml（本文件正则链退役，负向锚 tests/v240）
-              return window.__mdEscape(s);
-            }
-            function iconHtml(app) {
-              // 与桌面同源：本地 SVG（app-icons.js），不再读遗留网络图 app.iconUrl
-              return '<div style="width:40px;height:40px;border-radius:11px;overflow:hidden;flex-shrink:0;">' + window.__getAppIconSVG(app.id) + '</div>';
-            }
-            function appCard(app, actionLabel, actionType, danger) {
-              var isSystem = app.id === 'settings';
-              var btn = isSystem
-                ? '<span style="font-size:12px;color:var(--md-on-surface-variant,#9a9b9e);opacity:.7;">系统应用</span>'
-                : '<button class="md3-btn ' + (danger ? 'md3-btn-tonal' : 'md3-btn-filled') + '" style="padding:6px 18px;font-size:13px;' + (danger ? 'color:#ff8a8a;' : '') + '" data-app-id="' + esc(app.id) + '" data-act="' + actionType + '">' + actionLabel + '</button>';
-              return '<div class="md3-card" style="display:flex;align-items:center;gap:14px;padding:12px 16px;margin-bottom:10px;">' +
-                iconHtml(app) +
-                '<div style="flex:1;min-width:0;"><div style="font-size:15px;font-weight:500;color:var(--md-on-surface,#e2e2e9);">' + esc(app.name) + '</div>' +
-                '<div style="font-size:11.5px;color:var(--md-on-surface-variant,#9a9b9e);margin-top:1px;">' + esc(app.id) + '</div></div>' +
-                btn + '</div>';
-            }
-            function render() {
-              var st = window.__state;
-              installedBox.innerHTML = '';
-              removedBox.innerHTML = '';
-              if (!st || !Array.isArray(st.pagesApps)) {
-                installedBox.innerHTML = '<div style="text-align:center;padding:40px 0;color:var(--md-on-surface-variant,#9a9b9e);font-size:13px;">桌面状态尚未就绪</div>';
-                return;
-              }
-              // 已安装：拍平 pagesApps，按 id 去重（文件夹内的应用同样纳入）
-              // fix(audit-E): 文件夹真实字段为 type:'folder' + apps（app.children 恒
-              // undefined）—— 此前文件夹被当普通应用列入可卸载清单（副标题显示内部
-              // folder_xxx id），其成员永不出现在清单。改为递归展开：跳过文件夹自身、
-              // 其 apps 成员计入清单（嵌套防御：只下钻一层，文件夹不可嵌套放置）。
-              var seen = new Set();
-              var removedIds = new Set((st.removedApps || []).map(function(a) { return a.id; }));
-              var addApp = function(app) {
-                if (!app || !app.id || seen.has(app.id) || removedIds.has(app.id)) return;
-                seen.add(app.id);
-                installedBox.insertAdjacentHTML('beforeend', appCard(app, '卸载', 'uninstall', true));
-              };
-              st.pagesApps.forEach(function(page) {
-                (page || []).forEach(function(app) {
-                  if (app && app.type === 'folder') {
-                    (app.apps || []).forEach(addApp);
-                    return;
-                  }
-                  addApp(app);
-                });
-              });
-              removedBox.innerHTML = '<div style="font-size:13px;font-weight:600;color:var(--md-primary,hsl(var(--md-h,215) 80% 32%));margin:18px 4px 10px;">已卸载（点击恢复）</div>';
-              if (!(st.removedApps || []).length) {
-                removedBox.insertAdjacentHTML('beforeend', '<div style="text-align:center;padding:22px 0;color:var(--md-on-surface-variant,#9a9b9e);font-size:13px;">没有已卸载的应用</div>');
-              } else {
-                st.removedApps.forEach(function(app) {
-                  removedBox.insertAdjacentHTML('beforeend', appCard(app, '恢复', 'restore', false));
-                });
-              }
-              installedBox.querySelectorAll('[data-act="uninstall"]').forEach(function(btn) {
-                btn.addEventListener('click', function() {
-                  var id = btn.getAttribute('data-app-id');
-                  if (confirm('确定卸载该应用？\\n其桌面图标将被移除（应用数据保留），可随时在此恢复。')) {
-                    // fix(audit-E): 文件夹成员走文件夹卸载桥（main.js 的 uninstall-app
-                    // 只扫 pagesApps 顶层，命中不了 folder.apps 成员）；
-                    // 顶层应用维持原有 postMessage 链路不变
-                    var viaFolder = window.__settingsFolderUninstall ? window.__settingsFolderUninstall(id) : false;
-                    if (!viaFolder) postToDesktop('uninstall-app', id);
-                    setTimeout(render, 320);
-                  }
-                });
-              });
-              removedBox.querySelectorAll('[data-act="restore"]').forEach(function(btn) {
-                btn.addEventListener('click', function() {
-                  postToDesktop('restore-app', btn.getAttribute('data-app-id'));
-                  setTimeout(render, 320);
-                });
-              });
-            }
-            render();
-            // 实例常驻内存：重新激活子页时重建列表，反映最新安装状态
-            bindDoc('settings', 'app-page-active', function(e) {
-              if (e.detail && e.detail.appId === 'settings' && e.detail.pageIdx === 6) render();
-            });
-          })();
-        </script>`,
+        <script>` + APPS_INSTALLED_PAGE_SCRIPT + `</script>`,
     },
     {
       // 页 7：存储空间占用 —— v8.09 #23 差距矩阵⑤回审计 1:1 转正
@@ -1362,174 +1121,7 @@ const settingsApp = {
         <div id="storageOverview"></div>
         <div id="storageByOwner"></div>
         <div id="storageTopKeys"></div>
-        <script>
-          (function() {
-            var bindDoc = window.__bindAppDocListener ? function(t, f, o) { window.__bindAppDocListener(t, f, o); } : function(t, f, o) { document.addEventListener(t, f, o); };
-            var aosp = document.getElementById('storageAosp');
-            var ov = document.getElementById('storageOverview');
-            var byOwnerBox = document.getElementById('storageByOwner');
-            var topBox = document.getElementById('storageTopKeys');
-            if (!ov) return;
-            function fmt(b) { return window.__storageStats ? window.__storageStats.formatBytes(b) : (b || 0) + ' B'; }
-            function nameOf(owner) { return window.__storageStats ? window.__storageStats.ownerDisplayName(owner) : owner; }
-            function bar(pct, hue) {
-              var p = Math.max(1.5, Math.min(100, pct || 0));
-              return '<div style="height:6px;border-radius:3px;background:var(--md-outline-variant);overflow:hidden;margin-top:8px;"><div style="height:100%;width:' + p + '%;border-radius:3px;background:hsl(' + (hue || 215) + ' 70% 55%);"></div></div>';
-            }
-            function esc(s) { return window.__mdEscape(s); } // v11.50 #240 单源委托
-            // AOSP 权威骨架（静态一次注入；大小/百分比动态回填）
-            aosp.innerHTML =
-              /* storage_summary(2)：UsageProgressBarPreference 等价 */
-              '<div class="md3-card" data-test="storage-summary" style="padding:18px 18px 14px;margin-bottom:12px;">' +
-                '<div style="font-size:34px;font-weight:700;color:var(--md-on-surface,#e2e2e9);line-height:1.1;"><span id="stgSummaryPct">--</span></div>' +
-                '<div id="stgSummaryBar" style="margin-top:10px;"></div>' +
-                '<div style="font-size:12px;color:var(--md-on-surface-variant,#9a9b9e);margin-top:8px;" id="stgSummaryLine">正在统计…</div>' +
-              '</div>' +
-              /* storage_spinner(1)：单卷隐藏注记（setVisible(getCount()>1) 门控实拉） */
-              '<div class="theme-section-hint" data-test="storage-spinner-note" style="font-size:11px;color:var(--md-on-surface-variant,#9a9b9e);margin:0 4px 10px;opacity:0.8;line-height:1.6;">' +
-                '存储选择器（storage_spinner）：本机为单一内置卷，多卷选择不适用——AOSP 单卷设备 setVisible(false) 同构，注记呈现。</div>' +
-              /* toggle_asm(3)：存储空间管理器（PrimarySwitch；Web 无 Storage Manager 备份后端→开关禁用注记） */
-              '<div class="md3-card" style="padding:4px 0;overflow:hidden;margin-bottom:12px;">' +
-                '<div class="md3-list-item" data-test="storage-asm" style="cursor:default;">' +
-                  '<div class="md3-list-item-icon" style="color:var(--md-primary,hsl(var(--md-h,215) 80% 55%));">${AOSP_ICONS.stgStorage || ''}</div>' +
-                  '<span class="md3-list-item-text">存储空间管理器' +
-                    '<span style="display:block;font-size:12px;color:var(--md-on-surface-variant,#9a9b9e);margin-top:3px;line-height:1.5;">自动释放空间（Web 形态无备份后端，忠实呈现不可用）</span>' +
-                  '</span>' +
-                  '<label class="md3-switch"><input type="checkbox" id="stgAsmSwitch" disabled><span class="slider"><span class="thumb"></span></span></label>' +
-                '</div>' +
-              '</div>' +
-              /* free_up_space(4)：CardPreference → Web 真实跳转内建文件应用（AOSP 跳文件极客） */
-              '<div class="md3-card md3-card-elevated" data-test="storage-free-up" id="stgFreeUpBtn" role="button" tabindex="0" style="padding:14px 18px;margin-bottom:14px;cursor:pointer;">' +
-                '<div style="font-size:14px;font-weight:600;color:var(--md-primary,hsl(var(--md-h,215) 80% 55%));">释放空间</div>' +
-                '<div style="font-size:12.5px;color:var(--md-on-surface-variant,#9a9b9e);margin-top:4px;">前往文件应用管理和释放空间</div>' +
-              '</div>' +
-              /* 分类 9 行（StorageItemPreference；icon 逐 path 实证 icons-aosp stg* 键） */
-              '<div class="md3-card" data-test="storage-categories" style="padding:4px 0;overflow:hidden;margin-bottom:12px;">' +
-                '<div class="md3-list-item" style="cursor:default;"><div class="md3-list-item-icon" style="color:var(--md-primary,hsl(var(--md-h,215) 80% 55%));">${AOSP_ICONS.stgFolder || ''}</div><span class="md3-list-item-text">文件<span data-test="stg-size-files" id="stgSizeFiles" style="display:block;font-size:12px;color:var(--md-on-surface-variant,#9a9b9e);margin-top:3px;">…</span></span></div>' +
-                '<div style="height:1px;background:var(--md-outline-variant);margin:0 16px;"></div>' +
-                '<div class="md3-list-item" style="cursor:default;"><div class="md3-list-item-icon" style="color:var(--md-primary,hsl(var(--md-h,215) 80% 55%));">${AOSP_ICONS.stgPhoto || ''}</div><span class="md3-list-item-text">图片<span id="stgSizeImages" style="display:block;font-size:12px;color:var(--md-on-surface-variant,#9a9b9e);margin-top:3px;">…</span></span></div>' +
-                '<div style="height:1px;background:var(--md-outline-variant);margin:0 16px;"></div>' +
-                '<div class="md3-list-item" style="cursor:default;"><div class="md3-list-item-icon" style="color:var(--md-primary,hsl(var(--md-h,215) 80% 55%));">${AOSP_ICONS.stgMovies || ''}</div><span class="md3-list-item-text">视频<span id="stgSizeVideos" style="display:block;font-size:12px;color:var(--md-on-surface-variant,#9a9b9e);margin-top:3px;">…</span></span></div>' +
-                '<div style="height:1px;background:var(--md-outline-variant);margin:0 16px;"></div>' +
-                '<div class="md3-list-item" style="cursor:default;"><div class="md3-list-item-icon" style="color:var(--md-primary,hsl(var(--md-h,215) 80% 55%));">${AOSP_ICONS.stgAudio || ''}</div><span class="md3-list-item-text">音频<span id="stgSizeAudio" style="display:block;font-size:12px;color:var(--md-on-surface-variant,#9a9b9e);margin-top:3px;">…</span></span></div>' +
-                '<div style="height:1px;background:var(--md-outline-variant);margin:0 16px;"></div>' +
-                '<div class="md3-list-item" style="cursor:default;"><div class="md3-list-item-icon" style="color:var(--md-primary,hsl(var(--md-h,215) 80% 55%));">${AOSP_ICONS.stgApps || ''}</div><span class="md3-list-item-text">应用<span id="stgSizeApps" style="display:block;font-size:12px;color:var(--md-on-surface-variant,#9a9b9e);margin-top:3px;">…</span></span></div>' +
-                '<div style="height:1px;background:var(--md-outline-variant);margin:0 16px;"></div>' +
-                '<div class="md3-list-item" style="cursor:default;"><div class="md3-list-item-icon" style="color:var(--md-primary,hsl(var(--md-h,215) 80% 55%));">${AOSP_ICONS.stgGames || ''}</div><span class="md3-list-item-text">游戏<span id="stgSizeGames" style="display:block;font-size:12px;color:var(--md-on-surface-variant,#9a9b9e);margin-top:3px;">…</span></span></div>' +
-                '<div style="height:1px;background:var(--md-outline-variant);margin:0 16px;"></div>' +
-                '<div class="md3-list-item" style="cursor:default;"><div class="md3-list-item-icon" style="color:var(--md-primary,hsl(var(--md-h,215) 80% 55%));">${AOSP_ICONS.stgFolder || ''}</div><span class="md3-list-item-text">文档<span id="stgSizeDocuments" style="display:block;font-size:12px;color:var(--md-on-surface-variant,#9a9b9e);margin-top:3px;">…</span></span></div>' +
-                '<div style="height:1px;background:var(--md-outline-variant);margin:0 16px;"></div>' +
-                '<div class="md3-list-item" style="cursor:default;"><div class="md3-list-item-icon" style="color:var(--md-primary,hsl(var(--md-h,215) 80% 55%));">${AOSP_ICONS.stgCategory || ''}</div><span class="md3-list-item-text">其他<span id="stgSizeOther" style="display:block;font-size:12px;color:var(--md-on-surface-variant,#9a9b9e);margin-top:3px;">…</span></span></div>' +
-                '<div style="height:1px;background:var(--md-outline-variant);margin:0 16px;"></div>' +
-                '<div class="md3-list-item" style="cursor:default;"><div class="md3-list-item-icon" style="color:var(--md-primary,hsl(var(--md-h,215) 80% 55%));">${AOSP_ICONS.stgTrash || ''}</div><span class="md3-list-item-text">回收站<span id="stgSizeTrash" style="display:block;font-size:12px;color:var(--md-on-surface-variant,#9a9b9e);margin-top:3px;">…</span></span></div>' +
-              '</div>' +
-              /* storage_category_splitter(201)「系统」：pref_system + temporary_files */
-              '<div style="font-size:13px;font-weight:600;color:var(--md-primary,hsl(var(--md-h,215) 80% 32%));margin:0 4px 8px;" data-test="storage-system-label">系统</div>' +
-              '<div class="md3-card" data-test="storage-system" style="padding:4px 0;overflow:hidden;margin-bottom:12px;">' +
-                '<div class="md3-list-item" style="cursor:default;"><div class="md3-list-item-icon" style="color:var(--md-primary,hsl(var(--md-h,215) 80% 55%));">${AOSP_ICONS.stgAndroid || ''}</div><span class="md3-list-item-text">Android 17<span id="stgSizeSystem" style="display:block;font-size:12px;color:var(--md-on-surface-variant,#9a9b9e);margin-top:3px;">…</span></span></div>' +
-                '<div style="height:1px;background:var(--md-outline-variant);margin:0 16px;"></div>' +
-                '<div class="md3-list-item" style="cursor:default;"><div class="md3-list-item-icon" style="color:var(--md-primary,hsl(var(--md-h,215) 80% 55%));">${AOSP_ICONS.stgDatabase || ''}</div><span class="md3-list-item-text">临时系统文件<span id="stgSizeTemp" style="display:block;font-size:12px;color:var(--md-on-surface-variant,#9a9b9e);margin-top:3px;">…</span></span></div>' +
-              '</div>' +
-              /* pref_non_current_users(204)：单用户空分类注记 */
-              '<div class="theme-section-hint" data-test="storage-other-users-note" style="font-size:11px;color:var(--md-on-surface-variant,#9a9b9e);margin:0 4px 12px;opacity:0.8;line-height:1.6;">' +
-                '其他用户（pref_non_current_users）：本机为单用户形态，NonCurrentUserController 返回空列表分类不渲染（AOSP 多用户设备才显示），注记呈现。</div>';
-            // 释放空间卡 → 内建文件应用（AOSP 跳「文件极客」，OPEN_APP 深链语义）
-            var freeUp = document.getElementById('stgFreeUpBtn');
-            if (freeUp) {
-              var openFiles = function() {
-                try { window.postMessage({ type: 'OPEN_APP', appId: 'files' }, '*'); } catch (e) {}
-                try { window.parent.postMessage({ type: 'OPEN_APP', appId: 'files' }, '*'); } catch (e) {}
-              };
-              freeUp.addEventListener('click', openFiles);
-              freeUp.addEventListener('keydown', function(e) {
-                if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openFiles(); }
-              });
-            }
-            function fill(id, text) {
-              var el = document.getElementById(id);
-              if (el && el.isConnected) el.textContent = text;
-            }
-            function render() {
-              if (!window.__storageStats) {
-                ov.innerHTML = '<div style="text-align:center;padding:40px 0;color:var(--md-on-surface-variant,#9a9b9e);font-size:13px;">统计服务尚未就绪</div>';
-                return;
-              }
-              ov.innerHTML = '<div style="text-align:center;padding:26px 0;color:var(--md-on-surface-variant,#9a9b9e);font-size:13px;">'
-                + '<span id="storageStatLoader" style="display:inline-block;vertical-align:middle;width:26px;height:26px;color:var(--md-primary,hsl(var(--md-h,215) 80% 60%));"></span>'
-                + '<span style="vertical-align:middle;margin-left:8px;">正在统计…</span></div>';
-              var statLoaderBox = document.getElementById('storageStatLoader');
-              if (statLoaderBox && window.__m3eLoader) window.__m3eLoader.mount(statLoaderBox, { size: 26 });
-              byOwnerBox.innerHTML = '';
-              topBox.innerHTML = '';
-              window.__storageStats.collect().then(function(s) {
-                var usage = s.idb.usage || 0, quota = s.idb.quota || 0;
-                var remain = Math.max(0, quota - usage);
-                var pct = quota ? Math.round(usage / quota * 100) : 0;
-                // storage_summary 行：已使用 %1$s - 还剩 %2$s（zh 模板）+ 大百分比 + 进度条
-                fill('stgSummaryPct', pct + '%');
-                fill('stgSummaryLine', '已使用 ' + fmt(usage) + ' - 还剩 ' + (quota ? fmt(remain) : '未知'));
-                var barBox = document.getElementById('stgSummaryBar');
-                if (barBox && barBox.isConnected) barBox.innerHTML = bar(quota ? usage / quota * 100 : 0, 215);
-                // 分类行（真实数据：VFS mime 聚合 + byOwner 归属；VFS 键归 files 不双计）
-                var vfsU = (window.__vfs && window.__vfs.usage) ? window.__vfs.usage() : { bytes: 0 };
-                var byT = (window.__vfs && window.__vfs.usageByType) ? window.__vfs.usageByType() : { image: 0, video: 0, audio: 0, document: 0, other: 0 };
-                var sysBytes = 0, appBytes = 0;
-                (s.byOwner || []).forEach(function(o) {
-                  if (o.owner === '__system') sysBytes += o.bytes;
-                  else if (o.owner !== '__other' && o.owner !== 'files') appBytes += o.bytes;
-                });
-                var otherBytes = Math.max(0, usage - (vfsU.bytes || 0) - appBytes - sysBytes);
-                fill('stgSizeFiles', fmt(vfsU.bytes || 0) + ' · ' + (vfsU.files || 0) + ' 个文件');
-                fill('stgSizeImages', fmt(byT.image));
-                fill('stgSizeVideos', fmt(byT.video));
-                fill('stgSizeAudio', fmt(byT.audio));
-                fill('stgSizeApps', fmt(appBytes));
-                fill('stgSizeGames', fmt(0));      // 无游戏媒体数据域 → 忠实 0 值
-                fill('stgSizeDocuments', fmt(byT.document));
-                fill('stgSizeOther', fmt(otherBytes));   // 配额域剩余（含壁纸/字体以外的未归类）
-                fill('stgSizeTrash', fmt(0));      // VFS 无回收站实现 → 忠实 0 值
-                fill('stgSizeSystem', fmt(sysBytes));    // __system 归属（壁纸/字体/系统键）
-                fill('stgSizeTemp', fmt(byT.other));     // VFS 未分类mime → 临时文件口径注记
-                // ---- 以下 Web 扩展卡（铁律#2 保留） ----
-                var idbPct = s.idb.quota ? Math.min(100, (s.idb.usage / s.idb.quota) * 100) : 0;
-                ov.innerHTML =
-                  '<div style="font-size:13px;font-weight:600;color:var(--md-primary,hsl(var(--md-h,215) 80% 32%));margin:14px 4px 8px;">Web 扩展 · 存储介质明细（合法超越）</div>' +
-                  '<div class="md3-card" style="padding:16px 18px;margin-bottom:12px;">' +
-                    '<div style="display:flex;justify-content:space-between;font-size:14px;font-weight:600;color:var(--md-on-surface,#e2e2e9);"><span>localStorage</span><span>' + fmt(s.ls.total) + ' · ' + s.ls.keys + ' 键</span></div>' +
-                    bar(s.ls.total / 5242880 * 100, 215) +
-                    '<div style="font-size:11px;color:var(--md-on-surface-variant,#9a9b9e);margin-top:6px;opacity:.8;">约 5MB 配额</div>' +
-                  '</div>' +
-                  '<div class="md3-card" style="padding:16px 18px;margin-bottom:14px;">' +
-                    '<div style="display:flex;justify-content:space-between;font-size:14px;font-weight:600;color:var(--md-on-surface,#e2e2e9);"><span>IndexedDB（含壁纸/字体文件）</span><span>' + (s.idb.available ? fmt(s.idb.usage) + (s.idb.quota ? ' / ' + fmt(s.idb.quota) : '') : '不可用') + '</span></div>' +
-                    bar(idbPct, 155) +
-                    '<div style="font-size:11px;color:var(--md-on-surface-variant,#9a9b9e);margin-top:6px;opacity:.8;">配额一般为磁盘可用空间的 60%</div>' +
-                  '</div>';
-                if (!s.byOwner.length) { byOwnerBox.innerHTML = '<div style="text-align:center;padding:20px 0;color:var(--md-on-surface-variant,#9a9b9e);font-size:13px;">暂无数据</div>'; return; }
-                var maxB = s.byOwner[0].bytes || 1;
-                var rows = s.byOwner.map(function(o, i) {
-                  return '<div style="padding:10px 2px 2px;">' +
-                    '<div style="display:flex;justify-content:space-between;font-size:13px;color:var(--md-on-surface,#e2e2e9);"><span>' + esc(nameOf(o.owner)) + '</span><span style="color:var(--md-on-surface-variant,#9a9b9e);">' + fmt(o.bytes) + '</span></div>' +
-                    bar(o.bytes / maxB * 100, (o.owner === '__system' ? 215 : (o.owner === '__other' ? 35 : 155 + i * 37) % 360)) +
-                    '</div>';
-                }).join('');
-                byOwnerBox.innerHTML = '<div class="md3-card" style="padding:14px 18px 8px;margin-bottom:12px;"><div style="font-size:13px;font-weight:600;color:var(--md-primary,hsl(var(--md-h,215) 80% 32%));margin-bottom:4px;">按应用归属</div>' + rows + '</div>';
-                var top = s.ls.items.slice(0, 8).map(function(it) {
-                  return '<div style="display:flex;justify-content:space-between;gap:10px;padding:8px 2px;border-bottom:1px solid var(--md-outline-variant);font-size:12.5px;">' +
-                    '<span style="color:var(--md-on-surface-variant,#9a9b9e);word-break:break-all;">' + esc(it.key) + '</span>' +
-                    '<span style="color:var(--md-on-surface,#e2e2e9);flex-shrink:0;">' + fmt(it.bytes) + '</span></div>';
-                }).join('');
-                topBox.innerHTML = '<div class="md3-card" style="padding:14px 18px;margin-bottom:12px;"><div style="font-size:13px;font-weight:600;color:var(--md-primary,hsl(var(--md-h,215) 80% 32%));margin-bottom:2px;">占用最大的 localStorage 键（前 8）</div>' + (top || '<div style="padding:10px 0;color:var(--md-on-surface-variant,#9a9b9e);font-size:13px;">空</div>') + '</div>';
-              }).catch(function() {
-                ov.innerHTML = '<div style="text-align:center;padding:30px 0;color:#ff8a8a;font-size:13px;">统计失败，请重试</div>';
-              });
-            }
-            document.getElementById('storageRefreshBtn').addEventListener('click', render);
-            render();
-            bindDoc('settings', 'app-page-active', function(e) {
-              if (e.detail && e.detail.appId === 'settings' && e.detail.pageIdx === 7) render();
-            });
-          })();
-        </script>
+        <script>` + STORAGE_PAGE_SCRIPT + `</script>
       </div>`,
     },
     {
@@ -1616,192 +1208,7 @@ const settingsApp = {
           localStorage、IndexedDB（含壁纸/字体文件）、Cache Storage 并注销
           Service Worker，建议先在「备份与恢复」中导出。开关状态刷新后保持。
         </p>
-        <script>
-          (function() {
-            var bindDoc = window.__bindAppDocListener ? function(t, f, o) { window.__bindAppDocListener(t, f, o); } : function(t, f, o) { document.addEventListener(f, o); };
-            var dev = window.__devOptions;
-            // v7.6：系统版本行（读 ../sw.js 的 geek-vN 与构建 ID，与 SW 天然同源同步）
-            function fillSysVer() {
-              var line = document.getElementById('sysVerLine');
-              if (!line || line._filled) return;
-              fetch('../sw.js', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) {
-                if (!line) return;
-                // fix(v7.45)：旧正则 /geek-v\d+[-a-zA-Z]*/ 取「全文首个 geek-v 字样」，既会把
-                // 策略名一并吞进（'geek-v53-cacheFirst'，issue #5 img3），也会被任何注释里的
-                // 同形字符串命中。现锚定 VERSION 常量赋值行提取，天然免疫注释与策略名。
-                var v = (t.match(/const VERSION = '([^']+)'/) || [''])[1];
-                var b = (t.match(/BUILD_ID = '([a-z0-9]+)'/) || [])[1];
-                // #223：构建注入后 VERSION 为真源版本；源树未构建态提取到的是
-                // __SW_VERSION__ 占位符，映射为 dev 展示，不透传双下划线化石。
-                if (v && v.indexOf('__') === 0) v = 'dev';
-                if (v) { line.textContent = 'Android16 Geek · ' + v + (b ? ' · build ' + b : ''); line._filled = true; }
-                else line.textContent = '版本信息不可用';
-              }).catch(function () { if (line) line.textContent = '版本信息不可用'; });
-            }
-            fillSysVer();
-            // v7.6：检查更新 —— 触发 SW 字节对比；有新版本时根壳层会自动浮现「轻点重启」胶囊
-            function bindCheckUpdate() {
-              var btn = document.getElementById('devCheckUpdateBtn');
-              if (!btn || btn._bound) return;
-              btn._bound = true;
-              btn.addEventListener('click', function () {
-                if (window.showSystemToast) window.showSystemToast('正在检查更新…');
-                if (!('serviceWorker' in navigator)) {
-                  if (window.showSystemToast) window.showSystemToast('当前环境不支持 Service Worker');
-                  return;
-                }
-                navigator.serviceWorker.getRegistration().then(function (reg) {
-                  if (!reg) {
-                    if (window.showSystemToast) window.showSystemToast('Service Worker 未注册（开发环境）');
-                    return;
-                  }
-                  var found = false;
-                  reg.addEventListener('updatefound', function () { found = true; }, { once: true });
-                  Promise.resolve(reg.update()).catch(function () {}).then(function () {
-                    setTimeout(function () {
-                      if (!found && window.showSystemToast) window.showSystemToast('已是最新版本');
-                    }, 2500);
-                  });
-                }).catch(function () {
-                  if (window.showSystemToast) window.showSystemToast('检查更新失败');
-                });
-              });
-            }
-            bindCheckUpdate();
-            function initOnce() {
-              dev = window.__devOptions;
-              if (!dev) return;
-              var fps = document.getElementById('devFpsToggle');
-              var na = document.getElementById('devNoAnimToggle');
-              if (fps && !fps._bound) {
-                fps._bound = true;
-                (window.__setSwitchChecked||function(a,b){if(a)a.checked=!!b})(fps, dev.isFpsEnabled()); // #70
-                fps.addEventListener('change', function() {
-                  dev.setFpsEnabled(fps.checked);
-                  if (window.showSystemToast) window.showSystemToast(fps.checked ? 'FPS 悬浮层已开启' : 'FPS 悬浮层已关闭');
-                });
-              }
-              if (na && !na._bound) {
-                na._bound = true;
-                (window.__setSwitchChecked||function(a,b){if(a)a.checked=!!b})(na, dev.isNoAnimEnabled()); // #70
-                na.addEventListener('change', function() {
-                  dev.setNoAnimEnabled(na.checked);
-                  if (window.showSystemToast) window.showSystemToast(na.checked ? 'CSS 动画已禁用' : 'CSS 动画已恢复');
-                });
-              }
-              // #322：图标扩散/收回波浪场开关（默认开；关闭态开窗零波浪场，其余动画零变化）
-              var iw = document.getElementById('devIconWaveToggle');
-              if (iw && !iw._bound && dev.setIconWaveEnabled) {
-                iw._bound = true;
-                (window.__setSwitchChecked||function(a,b){if(a)a.checked=!!b})(iw, dev.isIconWaveEnabled()); // #70
-                iw.addEventListener('change', function() {
-                  dev.setIconWaveEnabled(iw.checked);
-                  if (window.showSystemToast) window.showSystemToast(iw.checked ? '图标波浪场已开启' : '图标波浪场已关闭（开窗不再扩散）');
-                });
-              }
-              // v7.18：动画倍率滑杆 + 快捷档位（实现于 animation-presets.js，经
-              // __devOptions 桥接；对数刻度 0.25x~3x，1x 恰落在滑杆中段）
-              var spS = document.getElementById('devAnimSpeedSlider');
-              var spF = document.getElementById('devAnimSpeedFill');
-              var spT = document.getElementById('devAnimSpeedThumb');
-              var spV = document.getElementById('devAnimSpeedVal');
-              var chipWrap = document.getElementById('devAnimSpeedChips');
-              if (spS && !spS._bound && dev.getAnimSpeed) {
-                spS._bound = true;
-                var SP_MIN = 0.25, SP_MAX = 3, SP_BASE = 12;
-                var toT = function(v) { return Math.log(v / SP_MIN) / Math.log(SP_BASE); };
-                var toV = function(t) { return SP_MIN * Math.pow(SP_BASE, t); };
-                var fmt = function(v) { return (Math.round(v * 100) / 100) + '\\u00d7'; };
-                var down = false;
-                var curT = 0;
-                var paint = function(v) {
-                  var t = toT(Math.min(SP_MAX, Math.max(SP_MIN, v)));
-                  curT = t;
-                  if (window.__md3SliderSet) window.__md3SliderSet(spS, spF, spT, t, down);
-                  spV.textContent = fmt(v) + (Math.abs(v - 1) < 0.005 ? ' \\u00b7 默认' : '');
-                  if (chipWrap) {
-                    var chips = chipWrap.querySelectorAll('[data-speed]');
-                    for (var i = 0; i < chips.length; i++) {
-                      var on = Math.abs(parseFloat(chips[i].getAttribute('data-speed')) - v) < 0.005;
-                      chips[i].style.background = on ? 'var(--md-primary)' : 'transparent';
-                      chips[i].style.color = on ? 'var(--md-on-primary, #fff)' : 'var(--md-on-surface)';
-                      chips[i].style.borderColor = on ? 'var(--md-primary)' : 'var(--md-outline-variant)';
-                    }
-                  }
-                };
-                paint(dev.getAnimSpeed());
-                var apply = function(v, quiet) {
-                  var nv = dev.setAnimSpeed(v);
-                  paint(nv);
-                  if (!quiet && window.showSystemToast) window.showSystemToast('动画倍率：' + fmt(nv));
-                };
-                var paintT = function(t, pressed) {
-                  curT = t;
-                  if (window.__md3SliderSet) window.__md3SliderSet(spS, spF, spT, t, pressed);
-                };
-                // v7.34 rAF 合帧：拖拽期 apply（含 localStorage 写 + 弹簧热更新）
-                // 随事件率直调 → 每帧至多一次；末事件原则保证落点不丢
-                // v7.38：transform 驱动；v7.39 桥内统一双段间隙几何 + 刻度点跟随
-                var spRaf = 0, spLastE = null;
-                var spPaint = function() {
-                  spRaf = 0;
-                  var e = spLastE; spLastE = null;
-                  if (!e) return;
-                  var r = spS.getBoundingClientRect();
-                  var t = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
-                  paintT(t, down);
-                  apply(toV(t), true);
-                };
-                var update = function(e) {
-                  spLastE = e;
-                  if (!spRaf) spRaf = requestAnimationFrame(spPaint);
-                };
-                spS.onpointerdown = function(e) { down = true; spS.classList.add('is-dragging'); try { spS.setPointerCapture(e.pointerId); } catch (err) {} update(e); };
-                spS.onpointermove = function(e) { if (down) update(e); };
-                spS.onpointerup = spS.onpointercancel = function(e) {
-                  if (down) {
-                    down = false;
-                    spS.classList.remove('is-dragging');
-                    paintT(curT, false); // v7.39 落定重绘 + 恢复 CSS 过渡（终值平滑吸附）
-                  }
-                  try { spS.releasePointerCapture(e.pointerId); } catch (err) {}
-                  if (window.showSystemToast) window.showSystemToast('动画倍率：' + fmt(dev.getAnimSpeed()));
-                };
-                if (window.__md3SliderWatch) window.__md3SliderWatch(spS, function() { paint(dev.getAnimSpeed()); });
-                if (chipWrap) {
-                  var chips2 = chipWrap.querySelectorAll('[data-speed]');
-                  for (var ci = 0; ci < chips2.length; ci++) {
-                    (function (chip) {
-                      chip.addEventListener('click', function () {
-                        apply(parseFloat(chip.getAttribute('data-speed')), false);
-                      });
-                    })(chips2[ci]);
-                  }
-                }
-              }
-              var reset = document.getElementById('devResetLayoutBtn');
-              if (reset && !reset._bound) {
-                reset._bound = true;
-                reset.addEventListener('click', function() {
-                  if (confirm('确定重置桌面布局？\\n图标排列与已卸载记录将恢复默认，应用数据不受影响。')) dev.resetDesktopLayout();
-                });
-              }
-              var wipe = document.getElementById('devWipeDataBtn');
-              if (wipe && !wipe._bound) {
-                wipe._bound = true;
-                wipe.addEventListener('click', function() {
-                  if (confirm('确定清空全部数据？\\nlocalStorage、IndexedDB、缓存与 Service Worker 将全部清除。')) {
-                    if (confirm('最后确认：此操作不可恢复（等于恢复出厂）！\\n建议先到「备份与恢复」导出数据。')) dev.wipeAllData();
-                  }
-                });
-              }
-            }
-            initOnce();
-            bindDoc('settings', 'app-page-active', function(e) {
-              if (e.detail && e.detail.appId === 'settings' && e.detail.pageIdx === 8) initOnce();
-            });
-          })();
-        </script>
+        <script>` + DEVELOPER_PAGE_SCRIPT + `</script>
       </div>`,
     },
     {
@@ -1813,41 +1220,7 @@ const settingsApp = {
         <p style="font-size:12px;color:var(--md-on-surface-variant,#9a9b9e);line-height:1.7;margin-top:14px;padding:0 4px;">
           离开当前模式时会自动保存最新布局、外观与勿扰状态，下次切回原样恢复；自定义上传的壁纸（文件类）不逐模式复制存储，切换时保持当前壁纸不变。配套的「Focus」番茄钟磁贴可在专注期自动开启勿扰、休息期自动恢复。
         </p>
-        <script>
-          (function() {
-            var bindDoc = window.__bindAppDocListener ? function(t, f, o) { window.__bindAppDocListener(t, f, o); } : function(t, f, o) { document.addEventListener(f, o); };
-            var box = document.getElementById('profileCardsBox');
-            if (!box) return;
-            function render() {
-              var P = window.__profiles;
-              if (!box || !P) return;
-              var list = P.list();
-              box.innerHTML = '';
-              list.forEach(function(p) {
-                var card = document.createElement('div');
-                card.className = 'md3-card';
-                card.style.cssText = 'display:flex;align-items:center;gap:14px;padding:16px 18px;margin-bottom:12px;cursor:pointer;' + (p.active ? 'border:1.5px solid hsl(' + (p.hue || 215) + ' 70% 55%);' : '');
-                card.innerHTML =
-                  '<div style="width:44px;height:44px;border-radius:14px;flex-shrink:0;background:linear-gradient(135deg,hsl(' + (p.hue || 215) + ' 75% 40%),hsl(' + (p.hue || 215) + ' 85% 62%));display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px;font-weight:600;">' + (p.name || '?').charAt(0) + '</div>' +
-                  '<div style="flex:1;"><div style="font-size:15px;font-weight:600;color:var(--md-on-surface,#e2e2e9);">' + p.name + '模式</div>' +
-                  '<div style="font-size:12px;color:var(--md-on-surface-variant,#9a9b9e);margin-top:2px;">主题色相 ' + (p.hue || 215) + '°</div></div>' +
-                  (p.active
-                    ? '<span style="font-size:12px;font-weight:600;color:hsl(' + (p.hue || 215) + ' 80% 65%);">当前使用</span>'
-                    : '<span style="font-size:12.5px;color:var(--md-on-surface-variant,#9a9b9e);">点按切换</span>');
-                card.addEventListener('click', function() {
-                  if (p.active || P.isSwitching && P.isSwitching()) return;
-                  P.switchTo(p.id);
-                  setTimeout(render, 700);
-                });
-                box.appendChild(card);
-              });
-            }
-            render();
-            bindDoc('settings', 'app-page-active', function(e) {
-              if (e.detail && e.detail.appId === 'settings' && e.detail.pageIdx === 9) render();
-            });
-          })();
-        </script>
+        <script>` + PROFILES_PAGE_SCRIPT + `</script>
       </div>`,
     },
     {
@@ -1887,127 +1260,7 @@ const settingsApp = {
           </div>
         </div>
 
-        <script>
-          // 动画与动效页：预设卡片渲染 + 选择热切换（window.__animPresets 由 app-window.js 桥接）
-          (function() {
-            var bindDoc = window.__bindAppDocListener ? function(t, f, o) { window.__bindAppDocListener(t, f, o); } : function(t, f, o) { document.addEventListener(f, o); };
-            var listEl = null;
-            var unlockListEl = null;
-
-            var UNLOCK_STYLES = [
-              {
-                id: 'rows',
-                name: '整排飞入',
-                desc: '复刻 SpringBoard IconFlyIn：图标自屏幕底缘起飞，底排先行、逐排向上续接，受控过冲后自然落位'
-              },
-              {
-                id: 'android',
-                name: 'Android 涟漪扩散',
-                desc: '复刻 Material You 解锁涟漪：以屏幕中心为波源，光环向外扩散，图标随波前由内向外弹性浮现'
-              }
-            ];
-
-            function render() {
-              listEl = document.getElementById('animPresetList');
-              if (listEl && window.__animPresets) {
-                var cur = window.__animPresets.currentId();
-                listEl.innerHTML = window.__animPresets.list.map(function(p) {
-                  var active = p.id === cur;
-                  return '<div class="anim-preset-card" data-preset-id="' + p.id + '" role="button" tabindex="0" aria-label="动画曲线 ' + p.name + '"' +
-                    ' style="display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:16px;cursor:pointer;' +
-                    'background:var(--md-surface-container,#232529);border:1.5px solid ' + (active ? 'hsl(var(--md-h,215) 85% 60%)' : 'transparent') + ';' +
-                    'box-shadow:' + (active ? '0 0 0 1px hsl(var(--md-h,215) 85% 60% / .35), 0 4px 14px hsl(var(--md-h,215) 85% 45% / .18)' : 'none') + ';">' +
-                    '<div style="width:42px;height:42px;border-radius:12px;flex:none;display:flex;align-items:center;justify-content:center;font-size:22px;' +
-                    'background:' + (active ? 'hsl(var(--md-h,215) 80% 55% / .22)' : 'var(--md-surface-container-high,#2f3136)') + ';">' + p.emoji + '</div>' +
-                    '<div style="flex:1;min-width:0;">' +
-                    '<div style="font-size:15px;font-weight:600;color:var(--md-on-surface);display:flex;align-items:center;gap:8px;">' + p.name +
-                    (active ? '<span style="font-size:11px;font-weight:600;color:hsl(var(--md-h,215) 85% 65%);background:hsl(var(--md-h,215) 80% 55% / .16);padding:2px 8px;border-radius:999px;">当前</span>' : '') +
-                    '</div>' +
-                    '<div style="font-size:12px;color:var(--md-on-surface-variant);margin-top:3px;line-height:1.5;">' + p.desc + '</div>' +
-                    '</div>' +
-                    (active ? '<svg viewBox="0 0 24 24" style="width:20px;height:20px;fill:hsl(var(--md-h,215) 85% 60%);flex:none;" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>' : '') +
-                    '</div>';
-                }).join('');
-              }
-
-              unlockListEl = document.getElementById('unlockAnimList');
-              if (unlockListEl) {
-                var curUnlock = (window.__getUnlockAnimStyle ? window.__getUnlockAnimStyle() : localStorage.getItem('aosp-desktop:unlock-anim-style')) || 'rows';
-                var prevDots = '<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>';
-                unlockListEl.innerHTML = UNLOCK_STYLES.map(function(s) {
-                  var active = s.id === curUnlock;
-                  return '<div class="unlock-style-card" data-style-id="' + s.id + '" role="button" tabindex="0" aria-label="解锁动效 ' + s.name + '"' +
-                    ' style="display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:16px;cursor:pointer;' +
-                    'background:var(--md-surface-container,#232529);border:1.5px solid ' + (active ? 'hsl(var(--md-h,215) 85% 60%)' : 'transparent') + ';' +
-                    'box-shadow:' + (active ? '0 0 0 1px hsl(var(--md-h,215) 85% 60% / .35), 0 4px 14px hsl(var(--md-h,215) 85% 45% / .18)' : 'none') + ';">' +
-                    '<div class="unlock-prev" aria-hidden="true">' + prevDots + '</div>' +
-                    '<div style="flex:1;min-width:0;">' +
-                    '<div style="font-size:15px;font-weight:600;color:var(--md-on-surface);display:flex;align-items:center;gap:8px;">' + s.name +
-                    (active ? '<span style="font-size:11px;font-weight:600;color:hsl(var(--md-h,215) 85% 65%);background:hsl(var(--md-h,215) 80% 55% / .16);padding:2px 8px;border-radius:999px;">当前</span>' : '') +
-                    '</div>' +
-                    '<div style="font-size:12px;color:var(--md-on-surface-variant);margin-top:3px;line-height:1.5;">' + s.desc + '</div>' +
-                    '</div>' +
-                    (active ? '<svg viewBox="0 0 24 24" style="width:20px;height:20px;fill:hsl(var(--md-h,215) 85% 60%);flex:none;" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>' : '') +
-                    '</div>';
-                }).join('');
-                // v7.13：当前选中卡自动播一次微缩预演，直观展示当前动效模式
-                replayUnlockPreview(curUnlock);
-              }
-            }
-
-            /** v7.13：重播指定风格卡片的微缩预演（类名复位 + 强制 reflow + 重新挂类） */
-            function replayUnlockPreview(styleId) {
-              if (!unlockListEl) return;
-              var prev = unlockListEl.querySelector('.unlock-style-card[data-style-id="' + styleId + '"] .unlock-prev');
-              if (!prev) return;
-              prev.classList.remove('play-aosp', 'play-android');
-              void prev.offsetWidth;
-              prev.classList.add(styleId === 'android' ? 'play-android' : 'play-aosp');
-            }
-
-            function pick(id) {
-              if (window.__animPresets && typeof window.__animPresets.apply === 'function') {
-                window.__animPresets.apply(id);
-                if (window.showSystemToast) window.showSystemToast('动画曲线已切换：' + window.__animPresets.currentName());
-                render();
-              }
-            }
-
-            function pickUnlock(styleId) {
-              if (window.__setUnlockAnimStyle) {
-                window.__setUnlockAnimStyle(styleId);
-              } else {
-                try { localStorage.setItem('aosp-desktop:unlock-anim-style', styleId); } catch (e) {}
-              }
-              var styleName = styleId === 'android' ? 'Android 涟漪扩散' : '整排飞入';
-              if (window.showSystemToast) window.showSystemToast('解锁动效已切换：' + styleName);
-              render(); // render 内会重播新选中卡的微缩预演
-            }
-
-            bindDoc('settings', 'click', function(e) {
-              var card = e.target && e.target.closest && e.target.closest('.anim-preset-card');
-              if (card && card.isConnected) pick(card.dataset.presetId);
-              var uCard = e.target && e.target.closest && e.target.closest('.unlock-style-card');
-              if (uCard && uCard.isConnected) pickUnlock(uCard.dataset.styleId);
-              // v7.13：立即锁屏体验 —— 回桌面（若在前台应用）后自动上锁
-              var tryBtn = e.target && e.target.closest ? e.target.closest('#unlockTryBtn') : null;
-              if (tryBtn && tryBtn.isConnected && window.__tryUnlockAnim) window.__tryUnlockAnim();
-            });
-
-            bindDoc('settings', 'keydown', function(e) {
-              if (e.key !== 'Enter' && e.key !== ' ') return;
-              var card = e.target && e.target.closest && e.target.closest('.anim-preset-card');
-              if (card && card.isConnected) { e.preventDefault(); pick(card.dataset.presetId); }
-              var uCard = e.target && e.target.closest && e.target.closest('.unlock-style-card');
-              if (uCard && uCard.isConnected) { e.preventDefault(); pickUnlock(uCard.dataset.styleId); }
-            });
-
-            bindDoc('settings', 'app-page-active', function(e) {
-              if (e.detail && e.detail.appId === 'settings' && e.detail.pageIdx === 10) render();
-            });
-            render();
-          })();
-        </script>
+        <script>` + ANIMATION_PAGE_SCRIPT + `</script>
       </div>`,
     },
     {
@@ -2031,60 +1284,7 @@ const settingsApp = {
           </div>
         </div>
 
-        <script>
-          // 后台与多任务页：运行策略卡片渲染 + 热切换（window.__bgFreeze 由 bg-freeze.js 桥接）
-          (function() {
-            var bindDoc = window.__bindAppDocListener ? function(t, f, o) { window.__bindAppDocListener(t, f, o); } : function(t, f, o) { document.addEventListener(f, o); };
-            var MODES = [
-              { id: 'freeze', name: '智能冻结', emoji: '🧊', badge: '默认 · 推荐',
-                desc: '仅前台应用、刚被推到后台的应用与分屏对保持实时运行，其余后台任务整体冻结 —— 心跳定时器、CSS 动画、rAF 全部暂停，直到再次回到前台。' },
-              { id: 'live', name: '全部实时', emoji: '🔴', badge: '经典方案',
-                desc: '所有后台实例照常运行、预览实时刷新；开销更高，长时间使用建议配合充电使用。' },
-            ];
-            function render() {
-              var listEl = document.getElementById('bgModeList');
-              if (!listEl || !window.__bgFreeze) return;
-              var cur = window.__bgFreeze.mode();
-              listEl.innerHTML = MODES.map(function(m) {
-                var active = m.id === cur;
-                return '<div class="bg-mode-card" data-mode-id="' + m.id + '" role="button" tabindex="0" aria-label="后台策略 ' + m.name + '"' +
-                  ' style="display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:16px;cursor:pointer;' +
-                  'background:var(--md-surface-container,#232529);border:1.5px solid ' + (active ? 'hsl(var(--md-h,215) 85% 60%)' : 'transparent') + ';' +
-                  'box-shadow:' + (active ? '0 0 0 1px hsl(var(--md-h,215) 85% 60% / .35), 0 4px 14px hsl(var(--md-h,215) 85% 45% / .18)' : 'none') + ';">' +
-                  '<div style="width:42px;height:42px;border-radius:12px;flex:none;display:flex;align-items:center;justify-content:center;font-size:22px;' +
-                  'background:' + (active ? 'hsl(var(--md-h,215) 80% 55% / .22)' : 'var(--md-surface-container-high,#2f3136)') + ';">' + m.emoji + '</div>' +
-                  '<div style="flex:1;min-width:0;">' +
-                  '<div style="font-size:15px;font-weight:600;color:var(--md-on-surface);display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' + m.name +
-                  '<span style="font-size:10px;font-weight:600;color:' + (active ? 'hsl(var(--md-h,215) 85% 65%)' : 'var(--md-on-surface-variant,#9a9b9e)') + ';background:rgba(255,255,255,0.07);padding:2px 8px;border-radius:999px;">' + m.badge + '</span>' +
-                  (active ? '<svg viewBox="0 0 24 24" style="width:18px;height:18px;fill:hsl(var(--md-h,215) 85% 60%);flex:none;" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>' : '') +
-                  '</div>' +
-                  '<div style="font-size:12px;color:var(--md-on-surface-variant);margin-top:3px;line-height:1.5;">' + m.desc + '</div>' +
-                  '</div>' +
-                  '</div>';
-              }).join('');
-            }
-            function pick(id) {
-              if (window.__bgFreeze && typeof window.__bgFreeze.setMode === 'function') {
-                window.__bgFreeze.setMode(id);
-                if (window.showSystemToast) window.showSystemToast('后台策略已切换：' + window.__bgFreeze.modeName());
-                render();
-              }
-            }
-            bindDoc('settings', 'click', function(e) {
-              var card = e.target && e.target.closest && e.target.closest('.bg-mode-card');
-              if (card && card.isConnected) pick(card.dataset.modeId);
-            });
-            bindDoc('settings', 'keydown', function(e) {
-              if (e.key !== 'Enter' && e.key !== ' ') return;
-              var card = e.target && e.target.closest && e.target.closest('.bg-mode-card');
-              if (card && card.isConnected) { e.preventDefault(); pick(card.dataset.modeId); }
-            });
-            bindDoc('settings', 'app-page-active', function(e) {
-              if (e.detail && e.detail.appId === 'settings' && e.detail.pageIdx === 11) render();
-            });
-            render();
-          })();
-        </script>
+        <script>` + BACKGROUND_PAGE_SCRIPT + `</script>
       </div>`,
     },
     {
@@ -2136,153 +1336,7 @@ const settingsApp = {
           </div>
         </div>
 
-        <script>
-          // 系统导航页：方式开关 + 位置三档（window.__navBar 由 nav-bar.js 桥接）
-          (function() {
-            var bindDoc = window.__bindAppDocListener ? function(t, f, o) { window.__bindAppDocListener(t, f, o); } : function(t, f, o) { document.addEventListener(f, o); };
-            /* 矢量图标（v11.50 #88 路线 A：与 nav-bar.js 同源——AOSP ic_sysbar_*.xml
-               权威 pathData 逐字，viewBox 20 · fill currentColor 实心，stroke 线稿退役） */
-            function navIcon(key, size) {
-              var P = {
-                back: '<path d="M15.5417 1.66669C15.1833 1.66669 14.8417 1.76669 14.5333 1.94169L3.21667 8.74169C2.775 9.00002 2.5 9.48335 2.5 10C2.5 10.5167 2.775 11 3.21667 11.2584L14.5333 18.05C14.8417 18.2334 15.1833 18.325 15.5417 18.325C16.625 18.325 17.5 17.45 17.5 16.3667V3.62502C17.5 2.54169 16.625 1.66669 15.5417 1.66669Z"/>',
-                home: '<path d="M10.0001 18.3334C5.40008 18.3334 1.66675 14.6 1.66675 10C1.66675 5.40002 5.40008 1.66669 10.0001 1.66669C14.6001 1.66669 18.3334 5.40002 18.3334 10C18.3334 14.6 14.6001 18.3334 10.0001 18.3334Z"/>',
-                recents: '<path d="M4.47634 2.5H15.5241C16.6164 2.5 17.5002 3.38382 17.5002 4.4761V15.5239C17.5002 16.6162 16.6164 17.5 15.5241 17.5H4.47634C3.38407 17.5 2.50024 16.6162 2.50024 15.5239V4.4761C2.50024 3.38382 3.38407 2.5 4.47634 2.5Z"/>'
-              };
-              return '<svg viewBox="0 0 20 20" width="' + size + '" height="' + size + '" aria-hidden="true" style="display:block">' +
-                '<g fill="currentColor">' + P[key] + '</g></svg>';
-            }
-            var MODES = [
-              { id: 'gesture', name: '手势导航', badge: '默认',
-                icon: '<svg viewBox="0 0 48 48" width="24" height="24" aria-hidden="true" style="display:block">' +
-                  '<path d="M24 41V9M13.5 19.5 24 9l10.5 10.5" fill="none" stroke="currentColor" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-                desc: '底部上滑关闭应用 / 唤出多任务、两侧边缘滑动返回；沉浸全屏无按键。' },
-              { id: 'three', name: '三键导航', badge: '融合模式',
-                icon: '<span style="display:flex;align-items:center;gap:4px;">' +
-                  navIcon('back', 14) + navIcon('home', 14) + navIcon('recents', 14) + '</span>',
-                desc: '新矢量三键悬浮底部；手势依旧可用 —— 长按主屏键 1 秒可左右拖动整条导航栏。' },
-            ];
-            var POS = [
-              { id: 'left', name: '居左' },
-              { id: 'center', name: '居中' },
-              { id: 'right', name: '居右' },
-            ];
-            function render() {
-              var listEl = document.getElementById('navModeList');
-              var posSection = document.getElementById('navPosSection');
-              var posList = document.getElementById('navPosList');
-              /* v11.50 #112：音量面板侧偏好渲染（独立于三键导航开关——面板不依赖导航栏形态；
-                 uiv radio 同构；持久化键 = aosp/volume-position.js VOLUME_SIDE_STORE_KEY） */
-              var vsideList = document.getElementById('navVolSideList');
-              if (vsideList) {
-                var vscur = 'right';
-                try { vscur = localStorage.getItem('aosp-desktop:volume-side') || 'right'; } catch (e2) {}
-                var VSIDES = [
-                  { id: 'right', name: '右侧（默认）' },
-                  { id: 'left', name: '左侧' }
-                ];
-                vsideList.innerHTML = VSIDES.map(function(s) {
-                  var active = s.id === vscur;
-                  return '<label class="uiv-nav-radio-label' + (active ? ' uiv-nav-radio-on' : '') + '" data-vside-id="' + s.id + '" role="button" tabindex="0" aria-label="音量面板侧 ' + s.name + '">' +
-                    '<input class="uiv-nav-radio-input" type="radio" name="uiv-nav-vside" value="' + s.id + '"' + (active ? ' checked' : '') + ' />' +
-                    '<span class="uiv-nav-radio-text">' + s.name + '</span>' +
-                    '</label>';
-                }).join('');
-              }
-              if (!listEl || !window.__navBar) return;
-              var enabled = window.__navBar.enabled();
-              listEl.innerHTML = MODES.map(function(m) {
-                var active = (m.id === 'three') === enabled;
-                return '<div class="nav-mode-card" data-mode-id="' + m.id + '" role="button" tabindex="0" aria-label="导航方式 ' + m.name + '"' +
-                  ' style="display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:16px;cursor:pointer;' +
-                  'background:var(--md-surface-container,#232529);border:1.5px solid ' + (active ? 'hsl(var(--md-h,215) 85% 60%)' : 'transparent') + ';' +
-                  'box-shadow:' + (active ? '0 0 0 1px hsl(var(--md-h,215) 85% 60% / .35), 0 4px 14px hsl(var(--md-h,215) 85% 45% / .18)' : 'none') + ';">' +
-                  '<div style="width:42px;height:42px;border-radius:12px;flex:none;display:flex;align-items:center;justify-content:center;' +
-                  'color:' + (active ? 'hsl(var(--md-h,215) 85% 72%)' : 'var(--md-on-surface-variant,#9a9b9e)') + ';' +
-                  'background:' + (active ? 'hsl(var(--md-h,215) 80% 55% / .22)' : 'var(--md-surface-container-high,#2f3136)') + ';">' + m.icon + '</div>' +
-                  '<div style="flex:1;min-width:0;">' +
-                  '<div style="font-size:15px;font-weight:600;color:var(--md-on-surface);display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' + m.name +
-                  '<span style="font-size:10px;font-weight:600;color:' + (active ? 'hsl(var(--md-h,215) 85% 65%)' : 'var(--md-on-surface-variant,#9a9b9e)') + ';background:rgba(255,255,255,0.07);padding:2px 8px;border-radius:999px;">' + m.badge + '</span>' +
-                  (active ? '<svg viewBox="0 0 24 24" style="width:18px;height:18px;fill:hsl(var(--md-h,215) 85% 60%);flex:none;" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>' : '') +
-                  '</div>' +
-                  '<div style="font-size:12px;color:var(--md-on-surface-variant);margin-top:3px;line-height:1.5;">' + m.desc + '</div>' +
-                  '</div>' +
-                  '</div>';
-              }).join('');
-              if (posSection) posSection.style.display = enabled ? 'block' : 'none';
-              if (enabled && posList) {
-                var cur = window.__navBar.pos();
-                /* Uiverse 缝合：拟物物理单选组（源：uiverse.io/m1her/splendid-rat-12，MIT）
-                   改造：类名 uiv-nav-radio- 前缀；选中态用类驱动（不用 :has，兼容性更稳）；
-                   色值接 --md-h 动态令牌，明暗双模式样式见 pixel-features.css 末尾 */
-                posList.innerHTML = POS.map(function(p) {
-                  var active = p.id === cur;
-                  return '<label class="uiv-nav-radio-label' + (active ? ' uiv-nav-radio-on' : '') + '" data-pos-id="' + p.id + '" role="button" tabindex="0" aria-label="三键栏位置 ' + p.name + '">' +
-                    '<input class="uiv-nav-radio-input" type="radio" name="uiv-nav-pos" value="' + p.id + '"' + (active ? ' checked' : '') + ' />' +
-                    '<span class="uiv-nav-radio-text">' + p.name + '</span>' +
-                    '</label>';
-                }).join('');
-              }
-              /* v9.94 #107：导航栏附加音量键三态（aosp/navbar-volume-keys.js 判定表；
-                 单选组同款 uiv 范式零新样式块） */
-              var vkeysSection = document.getElementById('navVkeysSection');
-              var vkeysList = document.getElementById('navVkeysList');
-              if (vkeysSection) vkeysSection.style.display = enabled ? 'block' : 'none';
-              if (enabled && vkeysList && window.__navBar.volumeKeys) {
-                var vcur = window.__navBar.volumeKeys();
-                var VMODES = [
-                  { id: 'default', name: '默认（移动端显示）' },
-                  { id: 'on', name: '开启' },
-                  { id: 'off', name: '关闭' }
-                ];
-                vkeysList.innerHTML = VMODES.map(function(m) {
-                  var active = m.id === vcur;
-                  return '<label class="uiv-nav-radio-label' + (active ? ' uiv-nav-radio-on' : '') + '" data-vkey-id="' + m.id + '" role="button" tabindex="0" aria-label="导航栏附加音量键 ' + m.name + '">' +
-                    '<input class="uiv-nav-radio-input" type="radio" name="uiv-nav-vkeys" value="' + m.id + '"' + (active ? ' checked' : '') + ' />' +
-                    '<span class="uiv-nav-radio-text">' + m.name + '</span>' +
-                    '</label>';
-                }).join('');
-              }
-            }
-            bindDoc('settings', 'click', function(e) {
-              var modeCard = e.target && e.target.closest && e.target.closest('.nav-mode-card');
-              if (modeCard && modeCard.isConnected && window.__navBar) {
-                window.__navBar.setEnabled(modeCard.dataset.modeId === 'three');
-                render();
-                return;
-              }
-              var posChip = e.target && e.target.closest && e.target.closest('.uiv-nav-radio-label');
-              if (posChip && posChip.isConnected && posChip.dataset.posId && window.__navBar) {
-                window.__navBar.setPos(posChip.dataset.posId);
-                render();
-                return;
-              }
-              /* v9.94 #107：附加音量键三态切换（posId/vkeyId 双 dataset 区分两组单选） */
-              var vkeyChip = e.target && e.target.closest && e.target.closest('[data-vkey-id]');
-              if (vkeyChip && vkeyChip.isConnected && window.__navBar.setVolumeKeys) {
-                window.__navBar.setVolumeKeys(vkeyChip.dataset.vkeyId);
-                render();
-                return;
-              }
-              /* v11.50 #112：音量面板侧切换——写真源 + volume-side-changed 事件
-                 （volume-dialog 可见期即时重判落位；navbar-changed 同构惯例） */
-              var vsideChip = e.target && e.target.closest && e.target.closest('[data-vside-id]');
-              if (vsideChip && vsideChip.isConnected) {
-                try { localStorage.setItem('aosp-desktop:volume-side', vsideChip.dataset.vsideId); } catch (e3) {}
-                window.dispatchEvent(new CustomEvent('volume-side-changed', { detail: { side: vsideChip.dataset.vsideId } }));
-                render();
-              }
-            });
-            bindDoc('settings', 'keydown', function(e) {
-              if (e.key !== 'Enter' && e.key !== ' ') return;
-              var card = e.target && e.target.closest && (e.target.closest('.nav-mode-card') || e.target.closest('.uiv-nav-radio-label'));
-              if (card && card.isConnected) { e.preventDefault(); card.click(); }
-            });
-            bindDoc('settings', 'app-page-active', function(e) {
-              if (e.detail && e.detail.appId === 'settings' && e.detail.pageIdx === 12) render();
-            });
-            render();
-          })();
-        </script>
+        <script>` + NAVBAR_PAGE_SCRIPT + `</script>
       </div>`,
     },
     {
@@ -2304,27 +1358,7 @@ const settingsApp = {
           </div>
         </div>
         <div id="settingsWallpaperContainer" style="padding:16px 0;"></div>
-        <script>
-          (function() {
-            var bindDoc = window.__bindAppDocListener ? function(t, f, o) { window.__bindAppDocListener(t, f, o); } : function(t, f, o) { document.addEventListener(f, o); };
-            var inited = false;
-            function init() {
-              if (inited) return;
-              var box = document.getElementById('settingsWallpaperContainer');
-              if (box && window.__initWallpaperPage) {
-                inited = true;
-                window.__initWallpaperPage(box);
-              }
-            }
-            // fix(v7.37 全量审计)：懒激活 —— page-stack 首开会把全部子页 content 与
-            // script 一次性注入执行；旧版 init() 立即跑 __initWallpaperPage → 动态
-            // 壁纸缩略图同步串行绘制，取证实锤把「打开设置」拖成 4.8 秒长任务。
-            // 现在首开零渲染，用户首次真正推入本页（pageIdx===13）时才初始化。
-            bindDoc('settings', 'app-page-active', function(e) {
-              if (e.detail && e.detail.appId === 'settings' && e.detail.pageIdx === 13) init();
-            });
-          })();
-        </script>`,
+        <script>` + WALLPAPER_SOURCE_PAGE_SCRIPT + `</script>`,
     },
 
     // ==================== v7.53：桌面与 Dock（网格行列 / Dock 数量与神奇效果） ====================
@@ -2416,166 +1450,7 @@ const settingsApp = {
           <div id="dpDockPool" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:10px;"></div>
         </div>
 
-        <script>
-          (function() {
-            var bindDoc = window.__bindAppDocListener ? function(t, f, o) { window.__bindAppDocListener(t, f, o); } : function(t, f, o) { document.addEventListener(f, o); };
-            var P = window.__desktopPrefs;
-            var D = window.__dockPrefs;
-
-            function chipHTML(group, val, cur, label) {
-              var on = String(val) === String(cur);
-              return '<button type="button" class="dp-chip" data-group="' + group + '" data-v="' + val + '"' +
-                ' style="padding:8px 16px;border-radius:999px;border:1.5px solid ' + (on ? 'hsl(var(--md-h,215) 85% 60%)' : 'var(--md-outline-variant,transparent)') +
-                ';background:' + (on ? 'hsl(var(--md-h,215) 80% 55% / .16)' : 'var(--md-surface-container,#232529)') +
-                ';color:' + (on ? 'hsl(var(--md-h,215) 85% 70%)' : 'var(--md-on-surface,#e2e2e9)') +
-                ';font-size:13px;font-weight:600;cursor:pointer;">' + label + '</button>';
-            }
-
-            function appTile(id, name, removable, iconSvg) {
-              return '<div style="display:flex;flex-direction:column;align-items:center;gap:4px;width:64px;">' +
-                '<div style="position:relative;width:52px;height:52px;">' +
-                '<div style="width:52px;height:52px;border-radius:13px;overflow:hidden;">' + iconSvg + '</div>' +
-                (removable ? '<button type="button" class="dp-dock-remove" data-id="' + id + '" aria-label="移除 ' + name + '"' +
-                  ' style="position:absolute;top:-6px;right:-6px;width:20px;height:20px;border-radius:50%;border:none;cursor:pointer;' +
-                  'background:hsl(var(--md-h,215) 70% 55%);color:#fff;font-size:13px;line-height:20px;text-align:center;">×</button>' : '') +
-                '</div>' +
-                '<span style="font-size:11px;color:var(--md-on-surface-variant);max-width:64px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + name + '</span>' +
-                '</div>';
-            }
-
-            function render() {
-              if (!P || !D) return;
-              var p = P.get();
-              var colEl = document.getElementById('dpColChips');
-              var rowEl = document.getElementById('dpRowChips');
-              if (colEl) {
-                var html = chipHTML('cols', 'auto', p.cols, '自动');
-                for (var i = 0; i < P.cols.length; i++) html += chipHTML('cols', P.cols[i], p.cols, String(P.cols[i]));
-                colEl.innerHTML = html;
-              }
-              if (rowEl) {
-                var html2 = chipHTML('rows', 'auto', p.rows, '自动');
-                for (var j = 0; j < P.rows.length; j++) html2 += chipHTML('rows', P.rows[j], p.rows, String(P.rows[j]));
-                rowEl.innerHTML = html2;
-              }
-              var swE = document.getElementById('dpDockEnabled');
-              var swR = document.getElementById('dpDockRecents');
-              var swM = document.getElementById('dpMacEffect');
-              if (swE) (window.__setSwitchChecked||function(a,b){if(a)a.checked=!!b})(swE, !!p.dockEnabled); // #70（Dock 设置重渲染路径）
-              if (swR) (window.__setSwitchChecked||function(a,b){if(a)a.checked=!!b})(swR, !!p.dockRecents);
-              if (swM) (window.__setSwitchChecked||function(a,b){if(a)a.checked=!!b})(swM, !!p.dockMacEffect);
-              var swT = document.getElementById('dpTaskbarEnabled');
-              if (swT) (window.__setSwitchChecked||function(a,b){if(a)a.checked=!!b})(swT, !!p.taskbarEnabled); // #72（平板任务栏）
-              var mgEl = document.getElementById('dpMagnify');
-              var mgVal = document.getElementById('dpMagnifyVal');
-              if (mgEl) mgEl.value = String(p.dockMagnify);
-              if (mgVal) mgVal.innerText = Number(p.dockMagnify).toFixed(2) + '×';
-
-              var countEl = document.getElementById('dpCountChips');
-              if (countEl) {
-                var html3 = '';
-                for (var k = 1; k <= P.dockMax; k++) html3 += chipHTML('dockCount', k, p.dockCount, String(k));
-                countEl.innerHTML = html3;
-              }
-              var styleEl = document.getElementById('dpRecentsStyleChips');
-              if (styleEl) {
-                styleEl.innerHTML =
-                  chipHTML('recentsStyle', 'carousel', p.recentsStyle, '3D 轮播（默认）') +
-                  chipHTML('recentsStyle', 'classic', p.recentsStyle, '经典平铺') +
-                  chipHTML('recentsStyle', 'tablet', p.recentsStyle, '平板网格');
-              }
-              var maxHint = document.getElementById('dpDockMaxHint');
-              if (maxHint) maxHint.innerText = String(P.dockMax);
-
-              var itemsEl = document.getElementById('dpDockItems');
-              var poolEl = document.getElementById('dpDockPool');
-              if (itemsEl) {
-                var items = D.items();
-                if (!items.length) {
-                  itemsEl.innerHTML = '<span style="font-size:12px;color:var(--md-on-surface-variant);">Dock 为空 —— 从下方添加，或长按桌面应用图标选择「添加到 Dock」</span>';
-                } else {
-                  var h4 = '';
-                  for (var m = 0; m < items.length; m++) {
-                    var a = D.allApps().filter(function(x) { return x.id === items[m]; })[0];
-                    if (!a) continue;
-                    h4 += appTile(a.id, a.name, true, window.__getAppIconSVG(a.id));
-                  }
-                  itemsEl.innerHTML = h4;
-                }
-              }
-              if (poolEl) {
-                var pool = D.allApps().filter(function(x) { return D.items().indexOf(x.id) === -1; });
-                var h5 = '';
-                for (var n = 0; n < pool.length; n++) {
-                  h5 += appTile(pool[n].id, pool[n].name, false, window.__getAppIconSVG(pool[n].id));
-                }
-                poolEl.innerHTML = h5 || '<span style="font-size:12px;color:var(--md-on-surface-variant);">全部应用都已在 Dock 上</span>';
-              }
-            }
-
-            bindDoc('settings', 'click', function(e) {
-              var chip = e.target && e.target.closest ? e.target.closest('.dp-chip') : null;
-              if (chip && chip.isConnected) {
-                var g = chip.getAttribute('data-group');
-                var v = chip.getAttribute('data-v');
-                var val = (v === 'auto') ? 'auto' : parseInt(v, 10);
-                if (g === 'dockCount') val = parseInt(v, 10);
-                if (g === 'recentsStyle') val = v; // 字符串档位（carousel/classic）不经 parseInt
-                P.set(g, val);
-                render();
-                return;
-              }
-              var rm = e.target && e.target.closest ? e.target.closest('.dp-dock-remove') : null;
-              if (rm && rm.isConnected) {
-                D.remove(rm.getAttribute('data-id'));
-                render();
-                return;
-              }
-              // 池点按 = 添加（满员由 addToDock 拒绝并吐司提示）
-              var poolTile = e.target && e.target.closest ? e.target.closest('#dpDockPool > div') : null;
-              if (poolTile && poolTile.isConnected) {
-                var btn = poolTile.querySelector ? null : null;
-                var id = null;
-                var nameEl = poolTile.querySelector('span');
-                var added = false;
-                var all = D.allApps();
-                for (var i = 0; i < all.length; i++) {
-                  if (nameEl && all[i].name === nameEl.innerText) { id = all[i].id; break; }
-                }
-                if (id) added = D.add(id);
-                if (added && window.showSystemToast) window.showSystemToast('已添加到 Dock');
-                else if (!added && window.showSystemToast) window.showSystemToast('Dock 已满（最多 ' + P.dockMax + ' 个）');
-                render();
-              }
-            });
-
-            bindDoc('settings', 'change', function(e) {
-              var t = e.target;
-              if (!t || !t.id) return;
-              if (t.id === 'dpDockEnabled') P.set('dockEnabled', !!t.checked);
-              else if (t.id === 'dpDockRecents') P.set('dockRecents', !!t.checked);
-              else if (t.id === 'dpMacEffect') P.set('dockMacEffect', !!t.checked);
-              else if (t.id === 'dpTaskbarEnabled') P.set('taskbarEnabled', !!t.checked); // #72
-              else if (t.id === 'dpMagnify') P.set('dockMagnify', parseFloat(t.value));
-              else return;
-            });
-
-            // 拖动中实时反馈（input 事件）：label 即时刷新 + 偏好即时生效
-            bindDoc('settings', 'input', function(e) {
-              var t = e.target;
-              if (!t || t.id !== 'dpMagnify') return;
-              var v = parseFloat(t.value);
-              var lb = document.getElementById('dpMagnifyVal');
-              if (lb) lb.innerText = v.toFixed(2) + '×';
-              P.set('dockMagnify', v);
-            });
-
-            bindDoc('settings', 'app-page-active', function(e) {
-              if (e.detail && e.detail.appId === 'settings' && e.detail.pageIdx === 14) render();
-            });
-            render();
-          })();
-        </script>`,
+        <script>` + DESKTOP_DOCK_PAGE_SCRIPT + `</script>`,
     },
     // ==================== v7.98 #10：AOSP 系统仪表盘 hub（页 15） ====================
     // top_level_settings.xml 的 top_level_system（系统）在源码指向 SystemDashboardFragment
@@ -2709,37 +1584,7 @@ const settingsApp = {
             <span style="color:var(--md-on-surface-variant,#9a9b9e);">›</span>
           </div>
         </div>
-        <script>
-          // v7.99 #10 二期：互联网摘要（InternetPreferenceControllerV2 语义）+ 飞行模式
-          // 开关（AirplaneModePreferenceController 语义）——单一真源 window.__qsTileState
-          (function() {
-            var bindDoc = window.__bindAppDocListener ? function(t, f, o) { window.__bindAppDocListener(t, f, o); } : function(t, f, o) { document.addEventListener(f, o); };
-            function refresh() {
-              var sub = document.getElementById('netInternetSub');
-              if (sub && window.__qsTileState) {
-                var tile = window.__qsTileState.tile('internet');
-                sub.textContent = (tile && tile.active) ? (tile.sub || '已连接') : '已关闭';
-              }
-              var sw = document.getElementById('netAirplaneToggle');
-              if (sw && window.__qsTileState) (window.__setSwitchChecked||function(a,b){if(a)a.checked=!!b})(sw, window.__qsTileState.get('aeroplane')); // #70
-            }
-            function bind() {
-              var sw = document.getElementById('netAirplaneToggle');
-              if (sw && !sw.dataset.v799Bound) {
-                sw.dataset.v799Bound = '1';
-                sw.addEventListener('change', function() {
-                  var on = !!sw.checked;
-                  if (window.__qsTileState) window.__qsTileState.sync('aeroplane', { active: on });
-                  if (window.__qsToast) window.__qsToast(on ? '飞行模式已开启' : '飞行模式已关闭');
-                });
-              }
-            }
-            refresh(); bind();
-            bindDoc('settings', 'app-page-active', function(e) {
-              if (e.detail && e.detail.appId === 'settings' && e.detail.pageIdx === 17) { refresh(); bind(); }
-            });
-          })();
-        </script>`,
+        <script>` + NETWORK_PAGE_SCRIPT + `</script>`,
     },
     // ==================== v8.00 #10 三期：已连接的设备子页（页 18） ====================
     // 源码考证（aosp-mirror/platform_packages_apps_settings main 实源，非记忆）：
@@ -2846,36 +1691,7 @@ const settingsApp = {
           <!-- discoverable_footer（DiscoverableFooterPreferenceController）：蓝牙关时可见 -->
           <div id="connDevFooter" style="font-size:14px;color:var(--md-on-surface-variant,#9a9b9e);padding:16px 12px 8px;line-height:1.6;">开启蓝牙即可连接到其他设备。</div>
         </div>
-        <script>
-          // v8.00 #10 三期：蓝牙单一真源接线（AddDevicePreferenceController /
-          // DiscoverableFooterPreferenceController / 蓝牙依赖分组门控的 Web 等价物）
-          (function() {
-            var bindDoc = window.__bindAppDocListener ? function(t, f, o) { window.__bindAppDocListener(t, f, o); } : function(t, f, o) { document.addEventListener(f, o); };
-            var BT_GROUPS = ['connDevCatConnected', 'connDevCatSaved', 'connDevCatFastPair'];
-            function refresh() {
-              if (!window.__qsTileState) return;
-              var btOn = !!window.__qsTileState.get('bluetooth');
-              BT_GROUPS.forEach(function(id) {
-                var el = document.getElementById(id);
-                if (el) el.style.display = btOn ? '' : 'none';
-              });
-              var ft = document.getElementById('connDevFooter');
-              if (ft) ft.style.display = btOn ? 'none' : '';
-            }
-            window.__connDevAdd = function() {
-              var wasOn = window.__qsTileState && window.__qsTileState.get('bluetooth');
-              if (window.__qsTileState && !wasOn) {
-                window.__qsTileState.sync('bluetooth', { active: true });
-              }
-              if (window.__qsToast) window.__qsToast(wasOn ? '正在搜索附近的设备' : '蓝牙已开启');
-              refresh();
-            };
-            refresh();
-            bindDoc('settings', 'app-page-active', function(e) {
-              if (e.detail && e.detail.appId === 'settings' && e.detail.pageIdx === 18) { refresh(); }
-            });
-          })();
-        </script>`,
+        <script>` + CONNECTED_PAGE_SCRIPT + `</script>`,
     },
     // ==================== v8.01 #10 四期：通知子页（页 19） ====================
     // 源码考证（aosp-mirror/platform_packages_apps_settings main 实源，非记忆）：
@@ -3103,56 +1919,7 @@ const settingsApp = {
           </div>
         </div>
         <script>` + NOTIF_PAGE_SCRIPT + `</script>
-        <script>
-          // v10.37 #220 ①：面板模式设置项（R118 实例 C）。真源 = dual-shade.js
-          // setShadeMode/getShadeMode（window.__dualShade 桥，__navBar 同款惯例）；
-          // 存储复用既有 'android17:shadeMode' 键（#178 不新建键）；
-          // md3-shade-mode-changed 事件双向同步（Panels 弹层/URL 参数改动即时回显）；
-          // radio 行复用页 12 uiv-nav-radio 既有组件（#227 落地后同源免再改）。
-          (function() {
-            var bindDoc = window.__bindAppDocListener ? function(t, f, o) { window.__bindAppDocListener(t, f, o); } : function(t, f, o) { document.addEventListener(f, o); };
-            var MODES = [
-              { id: 'dual', name: 'Separate', desc: '分家浮板' },
-              { id: 'classic', name: 'Combined (classic)', desc: '单栏合一' }
-            ];
-            function curMode() {
-              if (window.__dualShade && window.__dualShade.getShadeMode) return window.__dualShade.getShadeMode();
-              try { var m = localStorage.getItem('android17:shadeMode'); if (m === 'dual' || m === 'classic') return m; } catch (e) {}
-              return 'dual'; // config_dualShadeEnabledByDefault=true（桥缺失时回落出厂默认）
-            }
-            function render() {
-              var listEl = document.getElementById('shadeModeList');
-              if (!listEl) return;
-              var cur = curMode();
-              listEl.innerHTML = MODES.map(function(s) {
-                var active = s.id === cur;
-                return '<label class="uiv-nav-radio-label' + (active ? ' uiv-nav-radio-on' : '') + '" data-shademode-id="' + s.id + '" role="button" tabindex="0" aria-label="面板模式 ' + s.name + '">' +
-                  '<input class="uiv-nav-radio-input" type="radio" name="shade-mode-panel" value="' + s.id + '"' + (active ? ' checked' : '') + ' />' +
-                  '<span class="uiv-nav-radio-text">' + s.name + '</span>' +
-                  '</label>';
-              }).join('');
-            }
-            bindDoc('settings', 'click', function(e) {
-              var chip = e.target && e.target.closest && e.target.closest('[data-shademode-id]');
-              if (chip && chip.isConnected && window.__dualShade && window.__dualShade.setShadeMode) {
-                window.__dualShade.setShadeMode(chip.dataset.shademodeId);
-                render();
-              }
-            });
-            bindDoc('settings', 'keydown', function(e) {
-              if (e.key !== 'Enter' && e.key !== ' ') return;
-              var card = e.target && e.target.closest && e.target.closest('[data-shademode-id]');
-              if (card && card.isConnected) { e.preventDefault(); card.click(); }
-            });
-            bindDoc('settings', 'app-page-active', function(e) {
-              if (e.detail && e.detail.appId === 'settings' && e.detail.pageIdx === 19) render();
-            });
-            bindDoc('settings', 'md3-shade-mode-changed', function(e) {
-              if (e.detail && e.detail.mode) render();
-            });
-            render();
-          })();
-        </script>`,
+        <script>` + PANELS_MODE_PAGE_SCRIPT + `</script>`,
     },
     // ==================== v8.02 #10 五期：无障碍功能子页（页 20） ====================
     // 源码考证（aosp-mirror/platform_packages_apps_settings main 实源，非记忆）：

@@ -15,6 +15,7 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { resolve, dirname } from 'node:path';
+import { readSettingsCluster } from './helpers/settings-cluster.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const R = (p) => readFileSync(resolve(__dirname, '..', p), 'utf-8');
@@ -28,7 +29,7 @@ describe('v8.05 #23③ — 一级菜单 apps 行', () => {
 });
 
 describe('v8.05 #23③ — 页 6 标题与 XML 权威条目链（11 keys/3 分区）', () => {
-  const s = R('aosp-desktop/js/apps/settings.js');
+  const s = readSettingsCluster();
 
   it('PreferenceScreen 标题 = apps_dashboard_title「应用」（脱离旧「应用管理」历史实现）', () => {
     expect(s).toContain("// 页 6：应用（AppDashboardFragment 1:1 + Web 扩展卡）");
@@ -51,7 +52,7 @@ describe('v8.05 #23③ — 页 6 标题与 XML 权威条目链（11 keys/3 分�
 });
 
 describe('v8.05 #23③ — 运行时互斥区（AppsPreferenceController 语义）', () => {
-  const s = R('aosp-desktop/js/apps/settings.js');
+  const s = readSettingsCluster();
   // #284 批 6：APPS_PAGE_SCRIPT 单源真身迁 settings-pages/apps.js（G2 单源桥接），簇体断言抽取源改读新文件
   const ap = R('aosp-desktop/js/apps/settings-pages/apps.js');
 
@@ -88,7 +89,7 @@ describe('v8.05 #23③ — 运行时互斥区（AppsPreferenceController 语义�
 });
 
 describe('v8.05 #23③ — 渲染 3 行（AVAILABLE 实证）', () => {
-  const s = R('aosp-desktop/js/apps/settings.js');
+  const s = readSettingsCluster();
   // #284 批 6：簇体运行时串（roleIds/zhList/unused 摘要）抽取源改读单源真身 apps.js
   const ap = R('aosp-desktop/js/apps/settings-pages/apps.js');
 
@@ -118,7 +119,7 @@ describe('v8.05 #23③ — 渲染 3 行（AVAILABLE 实证）', () => {
 });
 
 describe('v8.05 #23③ — 隐藏注记（controller 实证逐条）', () => {
-  const s = R('aosp-desktop/js/apps/settings.js');
+  const s = readSettingsCluster();
 
   it('cloned_apps：config_cloned_apps_page_enabled=false（Settings config.xml:785）双证隐藏', () => {
     expect(s).toContain('cloned_apps（order -995）「克隆应用」：ClonedAppsPreferenceController');
@@ -158,7 +159,7 @@ describe('v8.05 #23③ — 隐藏注记（controller 实证逐条）', () => {
 });
 
 describe('v8.05 #23③ — 单一真源与接线', () => {
-  const s = R('aosp-desktop/js/apps/settings.js');
+  const s = readSettingsCluster();
   // #284 批 6：常量真身单源断言读 settings-pages/apps.js（G2 桥接组同款双源）
   const ap = R('aosp-desktop/js/apps/settings-pages/apps.js');
 
@@ -180,7 +181,7 @@ describe('v8.05 #23③ — 单一真源与接线', () => {
 });
 
 describe('v8.05 #23③ — 图标忠实性（XML 唯一静态图标）', () => {
-  const s = R('aosp-desktop/js/apps/settings.js');
+  const s = readSettingsCluster();
   const ic = R('aosp-desktop/js/icons-aosp.js');
 
   it('icons-aosp +appsChevron（ic_chevron_right_24dp 逐 path 实证：autoMirrored + tint currentColor）', () => {
@@ -201,7 +202,7 @@ describe('v8.05 #23③ — 图标忠实性（XML 唯一静态图标）', () => {
 });
 
 describe('v8.05 #23③ — Web 扩展卡保留（铁律#2 合法超越）', () => {
-  const s = R('aosp-desktop/js/apps/settings.js');
+  const s = readSettingsCluster();
 
   it('卸载/恢复真实功能完整保留（postMessage 链 + 文件夹桥 + 恢复区）', () => {
     expect(s).toContain('data-test="apps-mgmt"');

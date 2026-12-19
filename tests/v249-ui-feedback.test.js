@@ -16,11 +16,12 @@ import { describe, test, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
+import { readSettingsCluster } from './helpers/settings-cluster.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const src = (p) => readFileSync(join(ROOT, p), 'utf-8');
 
-const settingsJs = src('aosp-desktop/js/apps/settings.js');
+const settingsJs = readSettingsCluster();
 const pixelCss = src('aosp-desktop/css/pixel-features.css');
 const weatherHtml = src('aosp-desktop/apps/weather/index.html');
 

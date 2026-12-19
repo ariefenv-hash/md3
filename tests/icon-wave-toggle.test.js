@@ -5,6 +5,7 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { readSettingsCluster } from './helpers/settings-cluster.js';
 
 const ROOT = process.cwd();
 const read = (f) => readFileSync(join(ROOT, f), 'utf8');
@@ -37,7 +38,7 @@ describe('#322 图标波浪场设置开关（radialField）', () => {
   });
 
   it('settings.js：开发者选项页开关行在位（md3 扩展标注 + #70 接线范式 + toast）', () => {
-    const s = read('aosp-desktop/js/apps/settings.js');
+    const s = readSettingsCluster();
     expect(s).toContain('id="devIconWaveToggle"');
     expect(s).toContain('图标扩散/收回波浪场');
     expect(s).toContain('md3 扩展效果（无 AOSP 对应实现）');

@@ -17,6 +17,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { bootDesktop, sleep, SCREEN_W, SCREEN_H } from './scenario-helpers.js';
+import { readSettingsCluster } from './helpers/settings-cluster.js';
 
 const TESTS_DIR = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(TESTS_DIR, '..');
@@ -94,7 +95,7 @@ describe('v7.67 · 源码锚定', () => {
   test('偏好白名单三档 + 设置页三 chips + deck-tablet 类', () => {
     const prefsSrc = src('aosp-desktop/js/desktop-prefs.js');
     expect(prefsSrc).toContain("export const RECENTS_STYLE_CHOICES = ['carousel', 'classic', 'tablet'];");
-    const settings = src('aosp-desktop/js/apps/settings.js');
+    const settings = readSettingsCluster();
     expect(settings).toContain("chipHTML('recentsStyle', 'tablet', p.recentsStyle, '平板网格');");
     expect(js).toContain("deck.classList.toggle('deck-tablet', isTabletRecents());");
   });

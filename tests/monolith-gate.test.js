@@ -177,9 +177,12 @@ describe('monolith-gate · C runQualityAudit 接线行为（真源端到端）',
   it('C1 真根接线：monolithK.available=true + 生成件数据端到端透传', () => {
     expect(real.monolithK.available).toBe(true);
     expect(real.monolithK.threshold).toBe(3000);
-    expect(real.monolithK.exemptHits).toBe(1);
+    // P2′ 续批等价搬迁后 settings.js 降至阈值下：K-存量曝光清零（只出不进的豁免项退场），
+    // 由「必须有 1 条曝光」重锚为「零曝光 + 零违规」，判定更严而非降级。
+    expect(real.monolithK.exemptHits).toBe(0);
     expect(real.monolithK.violations).toBe(0);
-    expect(real.monolithK.exposure[0]).toContain('settings.js');
+    expect(real.monolithK.exposure).toEqual([]);
+    expect(real.monolithK.over).toBe(0);
   });
 
   it('C2 盘面干净时零 K 拦截：hardFailures 零 K 消息（存量曝光不入判）', () => {

@@ -49,7 +49,13 @@ const SHELL_FILES = [
   'aosp-desktop/js/terminal-core.js',
   'aosp-desktop/js/apps/files.js',
   'aosp-desktop/js/apps/recorder.js',
-  'aosp-desktop/js/apps/settings.js',
+  // P2′ 续批等价搬迁：设置主页/存储等内联脚本单源化后，壳层委托点真身迁往
+  // settings-pages/storage.js（window.__mdEscape 调用点逐字保留），清单随之重锚；
+  // 与 A3 注释里 #284 批 6/批 7 簇迁出同款处置：原 settings.js 三个委托点分别落在
+  // 这三个真身文件，委托点合计守恒（清单随簇搬迁扩容，非零散新增）。
+  'aosp-desktop/js/apps/settings-pages/storage.js',
+  'aosp-desktop/js/apps/settings-pages/apps-installed.js',
+  'aosp-desktop/js/apps/settings-pages/permissions.js',
   'aosp-desktop/js/apps/settings-appnotif.js',
   'aosp-desktop/js/apps/settings-wellbeing.js',
 ];

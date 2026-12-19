@@ -7,11 +7,11 @@
     {
       "path": "aosp-desktop/js/apps/settings.js",
       "kind": "js",
-      "lines": 4137,
+      "lines": 2904,
       "threshold": 3000,
-      "exceeds3000": true,
+      "exceeds3000": false,
       "exempt": true,
-      "status": "K-存量曝光",
+      "status": "ok",
       "banners": [
         {
           "line": 1,
@@ -20,7 +20,7 @@
       ],
       "topLevel": [
         {
-          "line": 243,
+          "line": 258,
           "kind": "const",
           "name": "settingsApp"
         }
@@ -1010,9 +1010,9 @@
   ],
   "totals": {
     "files": 6,
-    "lines": 15046,
-    "over3000": 1,
+    "lines": 13813,
+    "over3000": 0,
     "violations": 0,
-    "exemptHits": 1
+    "exemptHits": 0
   }
 }

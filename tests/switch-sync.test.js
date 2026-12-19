@@ -20,6 +20,7 @@ import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join, dirname } from 'node:path';
+import { readSettingsCluster } from './helpers/settings-cluster.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const engine = readFileSync(join(root, 'aosp-desktop/js/m3-controls.js'), 'utf8');
@@ -204,7 +205,7 @@ describe('v8.11 #70 源码锚定（DoD：grep 无裸赋值 + 双通道在场）'
 
   it('子页内联脚本桥接（主文档全局作用域执行非 ESM）：window.__setSwitchChecked 暴露 + 模板内防御式调用', () => {
     // PAGE_SCRIPT 字符串无法访问 ESM 作用域 —— 与 __bindAppDocListener/__md3SliderSet 同款桥惯例
-    const settings = R('aosp-desktop/js/apps/settings.js');
+    const settings = readSettingsCluster();
     expect(settings).toContain('window.__setSwitchChecked = setSwitchChecked;');
     expect(settings).toContain("(window.__setSwitchChecked||function(a,b){if(a)a.checked=!!b})");
     // 模板内直调已清零（它们在运行时会 ReferenceError）
