@@ -108,8 +108,8 @@ describe('v9.16 #165：Markdown 应用注册链与准入六条', () => {
     expect(ICONS).toContain('markdown: `<svg viewBox="0 0 100 100"');
   });
 
-  it('A5 README 计数滚动：44 应用 / 36 iframe / 版本块随 pkg 展示版（版本无关化——R60 坑①，硬编码版本号每轮 roll 失配）', () => {
-    expect(README).toContain('44 个内置应用');
+  it('A5 README 计数滚动：43 应用 / 36 iframe / 版本块随 pkg 展示版（版本无关化——R60 坑①，硬编码版本号每轮 roll 失配）', () => {
+    expect(README).toContain('43 个内置应用');
     expect(README).toContain('36 个 iframe 子应用');
     const displayVer = 'v' + PKG.version.split('.').slice(0, 2)
       .map((n, i) => (i === 1 ? String(n).padStart(2, '0') : n)).join('.');

@@ -186,7 +186,7 @@ describe('v9.13 #180 挂载位：music 二级界面（AOSP 语义：歌词从属
     const pkg = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf-8'));
     expect(pkg.version).toBe('11.61.0'); // v9.19 #176 二期（版本链滚动）
     const readme = readFileSync(join(ROOT, 'README.md'), 'utf-8');
-    expect(readme).toContain('44 个内置应用');
+    expect(readme).toContain('43 个内置应用');
     expect(readme).toContain('36 个 iframe 子应用');
     expect(readme).toContain('v11.61');
   });

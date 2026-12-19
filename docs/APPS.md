@@ -2,7 +2,7 @@
 
 # 应用清单（APPS.md）
 
-> 真源：`aosp-desktop/js/apps-data.js` 44 个 import 行尾注「用途：」（#296 清单级用途契约，`check:comments` 强检）——
+> 真源：`aosp-desktop/js/apps-data.js` 43 个 import 行尾注「用途：」（#296 清单级用途契约，`check:comments` 强检）——
 > 本生成件为 #285「应用清单零真源」处置建议①的落地：应用名/一句话用途/形态/入口路径全量清单化。
 > 对账闸：`npm run check:apps-doc`（--check 逐字节，单真源禁手改）；README 数字对账属 #267 车道（`check-readme-counts.mjs`）。
 
@@ -14,7 +14,7 @@
 - 「用途：」尾注：43 条非空且两两唯一（#296 契约，生成时强检，缺失/重复即红）
 - 安装面口径（catalog.json，两口径分开列不混计）：外部站点（externals）**10**（#172 轻量壳）+ 演示安装包（apps）**1**（.mdapp 全链）
 
-## 44 个应用定义（apps-data.js 顺序）
+## 43 个应用定义（apps-data.js 顺序）
 
 | # | id | 名称 | 用途（尾注） | 形态 | 入口 |
 |---|---|---|---|---|---|

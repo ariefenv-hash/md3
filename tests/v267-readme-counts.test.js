@@ -17,7 +17,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 describe('v267-A 真源计数', () => {
   it('A1 应用定义真源 = apps-data.js import 行数 = 51（chess 第 51 号注释锚）', () => {
     const n = countAppDefinitions(ROOT);
-    expect(n).toBe(44);
+    expect(n).toBe(43);
     const src = fs.readFileSync(path.join(ROOT, 'aosp-desktop', 'js', 'apps-data.js'), 'utf-8');
     expect(src).toMatch(/chess 为扩容位/);
   });
@@ -61,7 +61,7 @@ describe('v267-C README 真源对账（仓库实文件）', () => {
   it('C2 历史 50/21 错值不再出现', () => {
     const readme = fs.readFileSync(path.join(ROOT, 'README.md'), 'utf-8');
     expect(readme).not.toMatch(/50 个应用定义/);
-    expect(readme).toMatch(/44 个应用定义/);
+    expect(readme).toMatch(/43 个应用定义/);
     expect(readme).toMatch(/36 个，单文件自包含/);
   });
 });

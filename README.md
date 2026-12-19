@@ -1,7 +1,7 @@
 # 安卓16极客 · md3
 
 > **网页版安卓 16 / Pixel 桌面模拟器** —— 纯前端 PWA，免安装、打开即玩。
-> 44 个内置应用、锁屏、动态壁纸、Material Design 3 动态取色、弹簧物理动画、最近任务、
+> 43 个内置应用、锁屏、动态壁纸、Material Design 3 动态取色、弹簧物理动画、最近任务、
 > 下拉通知/控制中心（A17 dual shade 分家模式可切换）、预测性返回、Dock 栏、真小窗、分屏……
 <!-- md3:version:start -->
 > **当前版本 v11.61** · 单一真源 `package.json`（version 字段）→ `scripts/sync-readme-version.mjs` 写入本块，
@@ -93,7 +93,7 @@ npm install
 
 | 想改什么 | 去哪 |
 |---|---|
-| 桌面布局 / 图标 / 页面 | `aosp-desktop/js/desktop.js` + `aosp-desktop/js/apps/*.js`（44 个应用定义） |
+| 桌面布局 / 图标 / 页面 | `aosp-desktop/js/desktop.js` + `aosp-desktop/js/apps/*.js`（43 个应用定义） |
 | 应用窗口 / 弹簧动画 | `aosp-desktop/js/app-window.js` + `js/spring.js` + `js/config.js` |
 | 主题色 / 取色引擎 | `aosp-desktop/js/theme-engine.js`（MD3 令牌生成） |
 | 多任务（最近任务卡片） | `aosp-desktop/js/recent-apps.js` |
@@ -286,7 +286,7 @@ push 到 main 分支
        ├── recent-apps.js      多任务（卡片 / 连续缩放 / 快速切换）
        ├── theme-engine.js     MD3 动态取色
        ├── battery-service.js  电量单一真源（实测速率估算剩余/充满时长）
-       └── apps/*.js           44 个应用定义（图标 / 名称 / 页面）
+       └── apps/*.js           43 个应用定义（图标 / 名称 / 页面）
 
 第4层  aosp-desktop/apps/*/     36 个 iframe 子应用（单文件自包含 HTML+CSS+JS）
                                books camera messages music phone photos

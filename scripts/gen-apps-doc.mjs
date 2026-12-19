@@ -2,18 +2,18 @@
 // gen-apps-doc.mjs — #285 应用清单真源生成器（APPS.md 生成 + 对账闸落地）
 //
 // 职责（#285 处置建议 ①② 的生成面；建议③ README 数字对账已由 #267 车道 check-readme-counts.mjs 落地）：
-//   ① 解析 aosp-desktop/js/apps-data.js 44 个 import 行——「用途：」尾注为清单级用途契约
+//   ① 解析 aosp-desktop/js/apps-data.js 43 个 import 行——「用途：」尾注为清单级用途契约
 //      （#296 契约、check:comments 强检），本生成器是头注明示的「同源消费切分点」接线（生成车道 #285）；
 //   ② 逐定义文件提取 id / name / iframeAppContent 目录（v286 parseDefFile 同律）；
 //      形态：有 iframe 目录 = iframe（单文件自包含），否则 = native（js/apps/<file>.js 定义）；
 //   ③ 三源对账（#285 主诉「零真源」的核心闸）：
-//      apps-data.js import 行数 == 定义文件解析数 == 表格行数（44）；
+//      apps-data.js import 行数 == 定义文件解析数 == 表格行数（43）；
 //      iframeAppContent 引用数 == aosp-desktop/apps/ 含 index.html 目录数（#267 countIframeApps 口径，36）；
 //      任一失配 exit 1；
 //   ④ 生成 docs/APPS.md + docs/apps-inventory.json（生成件单真源禁手改，check:docs-index / check:version 同律；
 //      无时间戳，逐字节可重现，否则 --check 永红）；
 //   ⑤ 外部站点（catalog.json externals，#172 轻量壳）与演示安装包（catalog.json apps，.mdapp 全链）
-//      一并登记——44 定义是注册表口径，catalog 是安装面口径，两口径分开列不混计（#267 实证先例）。
+//      一并登记——43 定义是注册表口径，catalog 是安装面口径，两口径分开列不混计（#267 实证先例）。
 //
 // 阴性钩子（仅测试用，CI 不设）：MD3_APPSDATA_PATH 可指向临时副本（check-comment-claims 二期同律）——
 //   用途缺失 / 用途重复 → gate 即红（exit 1），守护「注释即契约」。
@@ -127,7 +127,7 @@ function build() {
   mdLines.push('');
   mdLines.push('# 应用清单（APPS.md）');
   mdLines.push('');
-  mdLines.push('> 真源：`aosp-desktop/js/apps-data.js` 44 个 import 行尾注「用途：」（#296 清单级用途契约，`check:comments` 强检）——');
+  mdLines.push(`> 真源：\`aosp-desktop/js/apps-data.js\` ${rows.length} 个 import 行尾注「用途：」（#296 清单级用途契约，\`check:comments\` 强检）——`);
   mdLines.push('> 本生成件为 #285「应用清单零真源」处置建议①的落地：应用名/一句话用途/形态/入口路径全量清单化。');
   mdLines.push('> 对账闸：`npm run check:apps-doc`（--check 逐字节，单真源禁手改）；README 数字对账属 #267 车道（`check-readme-counts.mjs`）。');
   mdLines.push('');
@@ -139,7 +139,7 @@ function build() {
   mdLines.push(`- 「用途：」尾注：${rows.length} 条非空且两两唯一（#296 契约，生成时强检，缺失/重复即红）`);
   mdLines.push(`- 安装面口径（catalog.json，两口径分开列不混计）：外部站点（externals）**${catalog.externals.length}**（#172 轻量壳）+ 演示安装包（apps）**${catalog.apps.length}**（.mdapp 全链）`);
   mdLines.push('');
-  mdLines.push('## 44 个应用定义（apps-data.js 顺序）');
+  mdLines.push(`## ${rows.length} 个应用定义（apps-data.js 顺序）`);
   mdLines.push('');
   mdLines.push('| # | id | 名称 | 用途（尾注） | 形态 | 入口 |');
   mdLines.push('|---|---|---|---|---|---|');
