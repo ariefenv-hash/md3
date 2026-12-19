@@ -8,15 +8,15 @@
     "retirable-candidate": "退役候选：仅由 review 复核产生（人工确认），机器永不全自动判退役"
   },
   "counts": {
-    "total": 334,
-    "evergreen": 308,
+    "total": 335,
+    "evergreen": 309,
     "snapshot": 26,
     "review": 0,
     "retirable-candidate": 0,
-    "unversioned": 301
+    "unversioned": 302
   },
   "version_prefix_distribution": {
-    "(none)": 301,
+    "(none)": 302,
     "v1": 1,
     "v1037": 1,
     "v1153": 1,
@@ -4245,6 +4245,26 @@
         "living_assets": [
           "aosp-desktop/js/apps/settings-two-pane.js",
           "aosp-desktop/js/apps/settings.js"
+        ],
+        "cores": [],
+        "missing": []
+      },
+      "note": "非版本前缀，已合常青命名范式"
+    },
+    {
+      "file": "settings-structure.test.js",
+      "version": null,
+      "stem": "settings-structure",
+      "tier": "evergreen",
+      "confidence": "high",
+      "evidence": {
+        "living_assets": [
+          "scripts/gen-settings-structure.mjs",
+          "docs/reference/packages-apps-settings/BOUNDARY.md",
+          "aosp-desktop/js/apps/settings.js",
+          "docs/audits/settings-structure.json",
+          "scripts/settings-structure-baseline.json",
+          "docs/audits/settings-structure.md"
         ],
         "cores": [],
         "missing": []

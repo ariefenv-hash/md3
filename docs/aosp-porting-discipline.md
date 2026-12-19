@@ -487,3 +487,33 @@ morph 全链、涟漪 `1/n` 超越项与试验田封存项。
 **验收**：新增 `tests/dual-shade-swipe-dismiss.test.js` 13 例（纯判定与 classic 阈值逐字同值 + 五处接线锚 + 交还父级锚 + 令牌锚）；浏览器实跑 4/4（令牌对齐 top=状态栏底、跟手内联 −113.4px、提交后面板/scrim/underlay 全退役、小幅上划回弹保持 open）；定向 5 文件 88/88；14+ 生成件 `--check` 零漂移；`e2e-dist 38/38`。
 
 **不动项**：450/375 涟漪真值、0.42s decelerate 开合过渡、46/36dp 圆角、28 条 backup 分支、设置重构车道、外链跨域边界、试验田 26 组件封存。
+
+### 7.11 设置重构 P0′ / P1′：真源边界 + 结构收敛标尺（2026-12-19）
+
+承接 §7.10 后对设置簇的结构审查：`settings.js` 4137 行单体、37 页模板、1157 处内联 `style=`、35 个内联脚本（去注释后 33），簇内已拆 36 文件（14 个 `settings-pages/` PAGE_SCRIPT 单源 + 5 副作用模块 + two-pane JS/CSS + core）。53 个测试文件读它作常量、约 2647 条字符串锚，4 个生成脚本扫它 —— 必须先立口径再动工（§7.6 内容密度 P0 同款教训）。
+
+**P0′ 真源边界（`docs/reference/packages-apps-settings/BOUNDARY.md`）**
+- 只读通道实证：BFSU / TUNA 的 `platform/packages/apps/Settings.git` 均有 `android-17.0.0_r1`（annotated `98d97c43…` / peeled `213829fb…`）与 `_r2`（`4fb53f23…` / `b4105a76…`）；commit object 可取，tree 与 blob 逐字取回不可达。
+- 通道失败实录：`--filter=blob:none` clone 与 `tree:0` 后的按需 `ls-tree` 均报 `cannot pread pack file: Input/output error`；残留 `419369 B`（1530 objects，`early EOF`）与 `180292181 B`（`PACK v2 / 1008275 objects`，trailer `d7bc65…` ≠ `sha1(pack[:-20]) = c52bd6…`）。**是 pack 阶段截断/I/O，不是源端没同步**；USTC 本侧 403 同属通道。
+- 已入库真源仍只有 4 个无障碍色彩 XML，不足以支撑 37 页结构真值判定。
+- 硬约束四条：只允许等价搬迁（DOM/文案/顺序/id/data-* 逐字等价）；无真源不改真值（头部既有 `apps.xml 1:1` 等声称既不复核也不翻新）；勾叉保持（宿主 `.md3-switch` 官方 Check/X path）；字体/26 组件封存不变。待通道打通按 r1 逐字导出 XML 后才解禁页面结构对齐。
+
+**P1′ 结构收敛标尺（`gen-settings-structure.mjs`）**
+与 A–I / V / D / K 并行独立、不改任何既有阈值；`docs/audits/settings-structure.json/.md` 单真源禁手改，`--check` 逐字节对账 + 基线回退闸（只许朝目标收敛）。6 维开卡值：
+
+| 键 | 维度 | 方向 / 目标 | 开卡 |
+|---|---|---|---|
+| S1 | 主文件行数 | ↓ 3000（monolith 既有阈值） | 4137 |
+| S2 | 内联 `style=` | ↓ 0 | 1157 |
+| S3 | 内联 `<script` | ↓ 0 | 33 |
+| S4 | 单源 PAGE_SCRIPT 常量 | ↑ 单调守护 | 14 |
+| S5 | 设置簇独立文件数 | ↑ 单调守护 | 20 |
+| S6 | 自造样式残留 | ↓ 0 | 17 |
+
+S6 拆解：渐变 3 / 阴影 12（含 `settings-two-pane.css` 3 处）/ 非真值贝塞尔 2。`var(--md-*)` 的十六进制 fallback（`#9a9b9e` 276 处、`#0b57d0` 38 处）与 AOSP17 `cubic-bezier(0.05,0.7,0.1,1)` 明确不算自造，避免误伤。
+
+**一处审查更正**：上轮把「45 `md3-switch` / 33 `md3-slider`，0 `m3e-*`」记为待统一的旧类名，实则 `.md3-switch` 是宿主 `md3-theme.css` 里一整套 AOSP17 官方 Check/X 勾叉款开关（`m3-controls.js` 绑定拖拽），与统一层 `.m3e-switch` 是两条并存实现线。按「勾叉保持」与等价搬迁约束，P1′ 不把类名替换立成目标，登记为 P3′ 前置裁决项。
+
+**验收**：`tests/settings-structure.test.js` 14 例（维度定义、目标依据、状态判定、生成件/基线一致、`--check` 实跑、边界四条、真值零改动守恒）；基线回退闸实测注入 `S1: 3000→4137` 即 `ERROR: 基线回退` 且 rc=1，恢复后通过；全套生成件 `--check` 零漂移。
+
+**本轮零改动设置运行代码**：未动 `settings.js` / `settings-two-pane.js` / `settings-two-pane.css` / 任何控件类名与页面真值；只新增边界文档、标尺脚本、生成件、基线与守护测试。下一批 P2′ 起才按标尺做等价搬迁。

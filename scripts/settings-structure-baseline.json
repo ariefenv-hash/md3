@@ -1,0 +1,20 @@
+{
+  "note": "设置结构收敛开卡/更新基线；仅由 --write-baseline 显式写入，禁止手改",
+  "values": {
+    "S1": 4137,
+    "S2": 1157,
+    "S3": 33,
+    "S4": 14,
+    "S5": 20,
+    "S6": 17
+  },
+  "dimensions": {
+    "S1": "down",
+    "S2": "down",
+    "S3": "down",
+    "S4": "up",
+    "S5": "up",
+    "S6": "down"
+  },
+  "boundary": "docs/reference/packages-apps-settings/BOUNDARY.md"
+}

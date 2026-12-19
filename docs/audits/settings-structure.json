@@ -1,0 +1,157 @@
+{
+  "generator": "scripts/gen-settings-structure.mjs",
+  "note": "设置结构收敛标尺（P1′）；与 A–I / V / D / K 各段并行独立，不改既有阈值。真源边界见 docs/reference/packages-apps-settings/BOUNDARY.md",
+  "discipline": "单真源禁手改；--check 逐字节对账；基线回退闸只许朝目标收敛",
+  "dimensions": [
+    {
+      "key": "S1",
+      "label": "主文件行数",
+      "direction": "down",
+      "target": 3000,
+      "source": "aosp-desktop/js/apps/settings.js",
+      "value": 4137,
+      "status": "收敛中",
+      "baseline": 4137
+    },
+    {
+      "key": "S2",
+      "label": "内联 style= 数",
+      "direction": "down",
+      "target": 0,
+      "source": "aosp-desktop/js/apps/settings.js",
+      "value": 1157,
+      "status": "收敛中",
+      "baseline": 1157
+    },
+    {
+      "key": "S3",
+      "label": "内联 <script 数",
+      "direction": "down",
+      "target": 0,
+      "source": "aosp-desktop/js/apps/settings.js",
+      "value": 33,
+      "status": "收敛中",
+      "baseline": 33
+    },
+    {
+      "key": "S4",
+      "label": "单源 PAGE_SCRIPT 常量数",
+      "direction": "up",
+      "target": null,
+      "source": "aosp-desktop/js/apps/settings-pages/*.js",
+      "value": 14,
+      "status": "单调守护",
+      "baseline": 14
+    },
+    {
+      "key": "S5",
+      "label": "设置簇独立文件数",
+      "direction": "up",
+      "target": null,
+      "source": "aosp-desktop/js/apps/settings*",
+      "value": 20,
+      "status": "单调守护",
+      "baseline": 20
+    },
+    {
+      "key": "S6",
+      "label": "自造样式残留数",
+      "direction": "down",
+      "target": 0,
+      "source": "aosp-desktop/js/apps/settings.js + aosp-desktop/css/settings-two-pane.css",
+      "value": 17,
+      "status": "收敛中",
+      "baseline": 17
+    }
+  ],
+  "breakdown": {
+    "gradients": 3,
+    "shadows": 12,
+    "strayBeziers": 2,
+    "pageFiles": 14,
+    "pageConsts": [
+      {
+        "file": "aosp-desktop/js/apps/settings-pages/a11y.js",
+        "name": "A11Y_PAGE_SCRIPT"
+      },
+      {
+        "file": "aosp-desktop/js/apps/settings-pages/about.js",
+        "name": "ABOUT_PAGE_SCRIPT"
+      },
+      {
+        "file": "aosp-desktop/js/apps/settings-pages/accounts.js",
+        "name": "ACCOUNTS_PAGE_SCRIPT"
+      },
+      {
+        "file": "aosp-desktop/js/apps/settings-pages/apps.js",
+        "name": "APPS_PAGE_SCRIPT"
+      },
+      {
+        "file": "aosp-desktop/js/apps/settings-pages/color-motion.js",
+        "name": "COLOR_MOTION_PAGE_SCRIPT"
+      },
+      {
+        "file": "aosp-desktop/js/apps/settings-pages/daltonizer.js",
+        "name": "DALTONIZER_PAGE_SCRIPT"
+      },
+      {
+        "file": "aosp-desktop/js/apps/settings-pages/display.js",
+        "name": "DISPLAY_PAGE_SCRIPT"
+      },
+      {
+        "file": "aosp-desktop/js/apps/settings-pages/location.js",
+        "name": "LOCATION_PAGE_SCRIPT"
+      },
+      {
+        "file": "aosp-desktop/js/apps/settings-pages/modes.js",
+        "name": "MODES_PAGE_SCRIPT"
+      },
+      {
+        "file": "aosp-desktop/js/apps/settings-pages/notif.js",
+        "name": "NOTIF_PAGE_SCRIPT"
+      },
+      {
+        "file": "aosp-desktop/js/apps/settings-pages/safety.js",
+        "name": "SAFETY_PAGE_SCRIPT"
+      },
+      {
+        "file": "aosp-desktop/js/apps/settings-pages/sound.js",
+        "name": "SOUND_PAGE_SCRIPT"
+      },
+      {
+        "file": "aosp-desktop/js/apps/settings-pages/statusbar.js",
+        "name": "STATUSBAR_PAGE_SCRIPT"
+      },
+      {
+        "file": "aosp-desktop/js/apps/settings-pages/text-reading.js",
+        "name": "TEXT_READING_PAGE_SCRIPT"
+      }
+    ],
+    "clusterFiles": [
+      "aosp-desktop/js/apps/settings-appnotif.js",
+      "aosp-desktop/js/apps/settings-battery.js",
+      "aosp-desktop/js/apps/settings-pages/a11y.js",
+      "aosp-desktop/js/apps/settings-pages/about.js",
+      "aosp-desktop/js/apps/settings-pages/accounts.js",
+      "aosp-desktop/js/apps/settings-pages/apps.js",
+      "aosp-desktop/js/apps/settings-pages/color-motion.js",
+      "aosp-desktop/js/apps/settings-pages/daltonizer.js",
+      "aosp-desktop/js/apps/settings-pages/display.js",
+      "aosp-desktop/js/apps/settings-pages/location.js",
+      "aosp-desktop/js/apps/settings-pages/modes.js",
+      "aosp-desktop/js/apps/settings-pages/notif.js",
+      "aosp-desktop/js/apps/settings-pages/safety.js",
+      "aosp-desktop/js/apps/settings-pages/sound.js",
+      "aosp-desktop/js/apps/settings-pages/statusbar.js",
+      "aosp-desktop/js/apps/settings-pages/text-reading.js",
+      "aosp-desktop/js/apps/settings-ripple.js",
+      "aosp-desktop/js/apps/settings-two-pane.js",
+      "aosp-desktop/js/apps/settings-wellbeing.js",
+      "aosp-desktop/js/apps/settings.js"
+    ]
+  },
+  "totals": {
+    "dimensions": 6,
+    "reached": 0
+  }
+}
