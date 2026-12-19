@@ -8,15 +8,15 @@
     "retirable-candidate": "退役候选：仅由 review 复核产生（人工确认），机器永不全自动判退役"
   },
   "counts": {
-    "total": 336,
-    "evergreen": 310,
+    "total": 337,
+    "evergreen": 311,
     "snapshot": 26,
     "review": 0,
     "retirable-candidate": 0,
-    "unversioned": 303
+    "unversioned": 304
   },
   "version_prefix_distribution": {
-    "(none)": 303,
+    "(none)": 304,
     "v1": 1,
     "v1037": 1,
     "v1153": 1,
@@ -2609,6 +2609,21 @@
         "cores": [
           "__lyricCore"
         ],
+        "missing": []
+      },
+      "note": "非版本前缀，已合常青命名范式"
+    },
+    {
+      "file": "m3e-controls-aosp-verdict.test.js",
+      "version": null,
+      "stem": "m3e-controls-aosp-verdict",
+      "tier": "evergreen",
+      "confidence": "high",
+      "evidence": {
+        "living_assets": [
+          "aosp-desktop/apps/_shared/m3e-controls.css"
+        ],
+        "cores": [],
         "missing": []
       },
       "note": "非版本前缀，已合常青命名范式"

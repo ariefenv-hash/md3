@@ -78,7 +78,8 @@ input[type="checkbox"].m3e-switch,
     border-color var(--m3e-switch-press-ms) var(--md-easing-standard, cubic-bezier(0.2, 0, 0, 1));
 }
 
-/* 球：24dp 两态同尺寸；left 2 → 26（端隙 4px/4px 对称，中心 16/36） */
+/* 球：24dp 两态同尺寸；绝对定位 left 相对 padding box（border 内缘），
+ * 故 unchecked left 2 → 球心 16，checked left 22 → 球心 36，端隙对称。 */
 input[type="checkbox"].m3e-switch::before,
 .m3e-switch::before {
   content: '';
@@ -123,25 +124,35 @@ input[type="checkbox"].m3e-switch:checked,
 }
 input[type="checkbox"].m3e-switch:checked::before,
 .m3e-switch:checked::before {
-  left: 26px;
+  left: 22px; /* 2px border + 22px，球心严格 36px，右端隙 4px */
   background: var(--md-on-primary, #ffffff);
 }
 input[type="checkbox"].m3e-switch:checked::after,
 .m3e-switch:checked::after {
-  left: 30px; /* 球 left 26 + 4 */
+  left: 26px; /* 球 left 22 + 4，16dp 图标圆心严格 36px */
   background-color: var(--md-primary);
   -webkit-mask: var(--m3e-icon-check) center / var(--m3e-switch-icon) var(--m3e-switch-icon) no-repeat;
   mask: var(--m3e-icon-check) center / var(--m3e-switch-icon) var(--m3e-switch-icon) no-repeat;
 }
 
-/* 40dp 圆形状态层：hover 8% / pressed 12%（球 24 + 两侧各 8 = 40） */
-input[type="checkbox"].m3e-switch:hover:not(:disabled),
-.m3e-switch:hover:not(:disabled) {
+/* 40dp 圆形状态层：hover 8% / pressed 12%（球 24 + 两侧各 8 = 40）。
+ * 投影画在球体伪元素上而非整条轨道：圆形轮廓随 left 平移，圆心恒 16 / 36，
+ * 退役旧版给 52×32 轨道加 box-shadow 形成的整条胶囊光晕。 */
+input[type="checkbox"].m3e-switch:hover:not(:disabled)::before,
+.m3e-switch:hover:not(:disabled)::before {
   box-shadow: 0 0 0 8px color-mix(in srgb, var(--md-on-surface) calc(var(--m3e-switch-halo-hover) * 100%), transparent);
 }
-input[type="checkbox"].m3e-switch:active:not(:disabled),
-.m3e-switch:active:not(:disabled) {
-  box-shadow: 0 0 0 8px color-mix(in srgb, var(--md-on-surface) calc(var(--m3e-switch-halo-pressed) * 100%), transparent);
+input[type="checkbox"].m3e-switch:checked:hover:not(:disabled)::before,
+.m3e-switch:checked:hover:not(:disabled)::before {
+  box-shadow: 0 0 0 8px color-mix(in srgb, var(--md-primary) calc(var(--m3e-switch-halo-hover) * 100%), transparent);
+}
+input[type="checkbox"].m3e-switch:active:not(:disabled)::before,
+.m3e-switch:active:not(:disabled)::before {
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--md-on-surface) calc(var(--m3e-switch-halo-pressed) * 100%), transparent);
+}
+input[type="checkbox"].m3e-switch:checked:active:not(:disabled)::before,
+.m3e-switch:checked:active:not(:disabled)::before {
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--md-primary) calc(var(--m3e-switch-halo-pressed) * 100%), transparent);
 }
 /* 按压 28dp：纯居中膨胀，不改球心（left −2 / 尺寸 +4 互相抵消） */
 input[type="checkbox"].m3e-switch:active:not(:disabled)::before,
@@ -152,7 +163,7 @@ input[type="checkbox"].m3e-switch:active:not(:disabled)::before,
 }
 input[type="checkbox"].m3e-switch:checked:active:not(:disabled)::before,
 .m3e-switch:checked:active:not(:disabled)::before {
-  left: 24px;
+  left: 20px; /* 2px border + 20px，28dp 球居中膨胀，球心恒 36px */
 }
 input[type="checkbox"].m3e-switch:active:not(:disabled)::after,
 .m3e-switch:active:not(:disabled)::after {
@@ -160,7 +171,7 @@ input[type="checkbox"].m3e-switch:active:not(:disabled)::after,
 }
 input[type="checkbox"].m3e-switch:checked:active:not(:disabled)::after,
 .m3e-switch:checked:active:not(:disabled)::after {
-  left: 30px;
+  left: 26px;
 }
 
 input[type="checkbox"].m3e-switch:focus-visible,
@@ -206,13 +217,14 @@ input[type="checkbox"].m3e-switch:disabled,
   height: var(--m3e-track-h);
   border-radius: calc(var(--m3e-track-h) / 2);
   background:
-    radial-gradient(circle closest-side at calc(100% - var(--m3e-track-h) / 2) 50%,
-      var(--md-primary) 0 99%, transparent 100%) 0 0 / var(--m3e-slider-stop) var(--m3e-slider-stop) no-repeat,
+    radial-gradient(circle closest-side at 50% 50%,
+      var(--md-primary) 0 99%, transparent 100%)
+      calc(100% - var(--m3e-track-h) / 2 + var(--m3e-slider-stop) / 2) 50%
+      / var(--m3e-slider-stop) var(--m3e-slider-stop) no-repeat,
     linear-gradient(to right,
       var(--md-primary) 0 calc(var(--p, 0%) - var(--m3e-half-gap)),
       transparent calc(var(--p, 0%) - var(--m3e-half-gap)) calc(var(--p, 0%) + var(--m3e-half-gap)),
       var(--md-secondary-container) calc(var(--p, 0%) + var(--m3e-half-gap)) 100%);
-  background-position: calc(100% - var(--m3e-track-h) / 2 - var(--m3e-slider-stop) / 2) 50%, 0 0;
 }
 /* HandleWidth 4dp → 2dp：BaseSlider 即时生效，源码无任何宽度过渡动画 */
 .mdslider::-webkit-slider-thumb {
@@ -226,6 +238,10 @@ input[type="checkbox"].m3e-switch:disabled,
   background: var(--md-primary);
   box-shadow: none;
   transition: none;
+}
+.mdslider:active,
+.mdslider:focus-visible {
+  --m3e-half-gap: calc(var(--m3e-slider-handle-pressed) / 2 + var(--m3e-slider-gap)); /* 1+6，随交互手柄同步收紧 */
 }
 .mdslider:focus-visible::-webkit-slider-thumb,
 .mdslider:active::-webkit-slider-thumb { width: var(--m3e-slider-handle-pressed); }
@@ -252,9 +268,24 @@ input[type="checkbox"].m3e-switch:disabled,
 .mdslider:focus-visible::-moz-range-thumb,
 .mdslider:active::-moz-range-thumb { width: var(--m3e-slider-handle-pressed); }
 
-.mdslider:disabled { opacity: 0.38; cursor: default; }
+.mdslider:disabled { cursor: default; }
+/* SliderTokens.kt：DisabledActiveTrackOpacity 0.38 / DisabledInactiveTrackOpacity 0.12，
+ * 退役整元素 opacity 近似（旧法让非活跃轨被一并压到 0.38）。 */
+.mdslider:disabled::-webkit-slider-runnable-track {
+  background:
+    radial-gradient(circle closest-side at 50% 50%,
+      color-mix(in srgb, var(--md-on-surface) 38%, transparent) 0 99%, transparent 100%)
+      calc(100% - var(--m3e-track-h) / 2 + var(--m3e-slider-stop) / 2) 50%
+      / var(--m3e-slider-stop) var(--m3e-slider-stop) no-repeat,
+    linear-gradient(to right,
+      color-mix(in srgb, var(--md-on-surface) 38%, transparent) 0 calc(var(--p, 0%) - var(--m3e-half-gap)),
+      transparent calc(var(--p, 0%) - var(--m3e-half-gap)) calc(var(--p, 0%) + var(--m3e-half-gap)),
+      color-mix(in srgb, var(--md-on-surface) 12%, transparent) calc(var(--p, 0%) + var(--m3e-half-gap)) 100%);
+}
 .mdslider:disabled::-webkit-slider-thumb,
-.mdslider:disabled::-moz-range-thumb { background: var(--md-on-surface); }
+.mdslider:disabled::-moz-range-thumb {
+  background: color-mix(in srgb, var(--md-on-surface) 38%, transparent);
+}
 
 /* 尺寸变体（实验田 XS / M / L） */
 .mdslider.m3e-slider-m { --m3e-track-h: var(--m3e-slider-track-m); }
@@ -264,8 +295,10 @@ input[type="checkbox"].m3e-switch:disabled,
 [dir='rtl'] .mdslider::-webkit-slider-runnable-track,
 .mdslider[dir='rtl']::-webkit-slider-runnable-track {
   background:
-    radial-gradient(circle closest-side at calc(0% + var(--m3e-track-h) / 2) 50%,
-      var(--md-primary) 0 99%, transparent 100%) 0 0 / var(--m3e-slider-stop) var(--m3e-slider-stop) no-repeat,
+    radial-gradient(circle closest-side at 50% 50%,
+      var(--md-primary) 0 99%, transparent 100%)
+      calc(var(--m3e-track-h) / 2 - var(--m3e-slider-stop) / 2) 50%
+      / var(--m3e-slider-stop) var(--m3e-slider-stop) no-repeat,
     linear-gradient(to left,
       var(--md-primary) 0 calc(var(--p, 0%) - var(--m3e-half-gap)),
       transparent calc(var(--p, 0%) - var(--m3e-half-gap)) calc(var(--p, 0%) + var(--m3e-half-gap)),

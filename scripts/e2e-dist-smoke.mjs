@@ -190,6 +190,10 @@ async function gotoShellWithHeal() {
 async function clockFunctionalProbe(frame) {
   return frame.evaluate(async () => {
     const sleepMs = (ms) => new Promise((r) => setTimeout(r, ms));
+    // 沙箱高负载下 module 图就绪晚于固定 sleep：加载慢 ≠ #260 模块链断。
+    // 等 __clock93 观测面出现再点；真断链时轮询超时后仍走原判据并 fail，断言零降级。
+    const deadline = Date.now() + 5000;
+    while (typeof window.__clock93 !== 'object' && Date.now() < deadline) await sleepMs(100);
     const tabs = [...document.querySelectorAll('button, [role="tab"], .tab, [class*="tab"]')];
     // ① 秒表：切 tab → 点主按钮 → 文字「开始/启动」→「停止/暂停」且不再复原
     let stopwatchMoved = false, swDetail = '按钮未找到';

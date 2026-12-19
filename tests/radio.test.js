@@ -453,8 +453,18 @@ describe('2026-12-12 全库统一控件真值层（m3e-controls.css）', () => {
      '--m3e-switch-press-ms: 100ms', '--m3e-switch-halo-hover: 0.08',
      '--m3e-switch-halo-pressed: 0.12'].forEach((k) => expect(layer).toContain(k));
     expect(layer).toContain('input[type="checkbox"].m3e-switch');
-    expect(layer).toContain('left: 26px');   // 端隙 4/4 对称
-    expect(layer).toContain('left: 30px');   // 图标恒居球心
+    // 几何守恒：绝对定位 left 相对 padding box（border 内缘），
+    // 球心 = border + left + thumb/2，须命中 travel-min/max 且端隙 4/4 对称。
+    const px = (k) => Number(layer.match(new RegExp(`${k}: (\\d+)px`))[1]);
+    const border = px('--m3e-switch-border'), thumb = px('--m3e-switch-thumb'), icon = px('--m3e-switch-icon');
+    const leftOf = (sel) => Number(layerRules.match(new RegExp(`${sel}\\s*\\{[^}]*left:\\s*(\\d+)px`))[1]);
+    const offBall = leftOf('\\.m3e-switch::before'), onBall = leftOf('\\.m3e-switch:checked::before');
+    const offIcon = leftOf('\\.m3e-switch::after'), onIcon = leftOf('\\.m3e-switch:checked::after');
+    expect(border + offBall + thumb / 2).toBe(px('--m3e-switch-travel-min'));
+    expect(border + onBall + thumb / 2).toBe(px('--m3e-switch-travel-max'));
+    expect(52 - (border + onBall + thumb)).toBe(border + offBall);
+    expect(onIcon - onBall).toBe((thumb - icon) / 2);   // 图标恒居球心
+    expect(offIcon - offBall).toBe((thumb - icon) / 2);
   });
 
   it('③ 官方 Material Symbols SVG path：check/close 原样内联，零字符勾', () => {

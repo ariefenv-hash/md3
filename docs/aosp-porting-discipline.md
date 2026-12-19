@@ -575,3 +575,24 @@ S3 判据由「`<script` 标签数」精确化为「未单源化的内联脚本�
 **如实交代**：定向集合末次跑出现 1 条 `[vitest-worker] Timeout calling "onTaskUpdate"` 未处理错误（630s 长跑负载通信噪声，787 例全绿、零断言失败），与既有 `localhost:3000` 字体 fetch 噪声同属沙箱侧，以 CI 全量 vitest 为准。
 
 **剩余封存口径未动**：试验田 26 组件、字体接入、涟漪 `1/n` 超越项、28 条 `backup-*` 分支、外链跨域边界、全局 28 种组件级 `cubic-bezier` 与无令牌几何圆角（§6 显式豁免，属组件专属契约，不参与全局样式派生）。设置重构 P0′→P4′ 至此收口。
+
+### 7.14 统一控件层真值收敛：审核补丁四项采纳（2026-12-19）
+
+**来源与裁决**：另一侧实例提交 `md3-aosp-fixes-cded353.patch` + `md3-aosp-audit-bundle.zip`，基准同为 `v11.61 / cded353`。包内 `02-verified-repo-files` 51 份与 `03-audit-scripts` 9 份与本仓逐字节全同，`04-aosp-reference-for-future-porting` 的 186 份是 `docs/reference` 逐字节子集、A17 r1 四份官方原文与 shade 快照 24 份可复核；无演示用 React 件混入。八项 FIX 按本仓口径逐条裁决：**采纳 01 / 03 / 04，02 换修法，05 / 07 / 08 不合，06 待接消费方**。
+
+- **05 不贴切**：`aosp-desktop/index.html` 已加载 `_shared/md3-tokens.css`，实测 `--md-easing-*` / `--md-duration-*` / `--md-sys-color-*` / `--md-scrim` 运行时全可用；再往 `md3-theme.css :root` 复制 58 项等于立第二份定义，与该文件「唯一真源，禁止单改」头注冲突。
+- **07 不贴切**：撞 §6 显式豁免（组件级专属曲线不批量收编），批量替换会改视觉并撞精确测试锚；`check-motion-tokens.mjs` 当前 rc=0 是登记口径而非漏检。
+- **08 不贴切**：门禁实测 11/11 vendor 来源头、违约 0，补丁文本写的是已被建议书 §29 自行更正的稀疏检出误报；且与包内同号的 `theme-mode` 三项令牌补丁撞号。
+- **06 半贴切**：`spring.js` 确无 `EXPRESSIVE_SPRINGS` 六组导出，但只导出不消费等于预留死代码；`m3-controls.js` 的 `k800 / ζ0.6` 已是 fastSpatial 语义，改成消费统一常量才是真收敛，本轮不动。
+
+**FIX-01（开关两态球心分裂）**：绝对定位 `left` 相对 padding box（border 内缘），旧 `checked::before { left: 26px }` 叠加 2px 描边后球右缘贴 52px 轨道边、球心 40px 而右端隙 0；宿主 `m3-controls.js` 与 `--m3e-switch-travel-*` 登记的是 16 / 36。四处 left 收敛为 `22 / 26 / 20 / 26`，图标与按压态同步，令牌与 AOSP17 真值一个没动。
+
+**FIX-02（换修法）**：诊断属实——旧法给 52×32 轨道整条加 `box-shadow: 0 0 0 8px` 得到 68×48 胶囊光晕。补丁给的 `.m3e-switch-wrap` + `:has()` 方案要新 DOM 包装，违反 §4 等价搬迁边界与 41 个 iframe 的单元素 `<input class="m3e-switch">` 契约。改为**把投影画在球体 `::before` 上**：圆形轮廓随 left 平移，圆心恒 16 / 36；静息 24dp 球加两侧 8px 扩散、按压 28dp 球加 6px 扩散，两态均得 40dp 状态层；hover 8% / pressed 12% 取 `--m3e-switch-halo-*` 令牌，checked 态取 primary 色。DOM、类名、绑定链零改动。
+
+**FIX-03（末端停止圆点隐身）**：4×4 背景层内把渐变圆心写成 `at calc(100% - trackH/2)`，在 XS / M / L 下分别落到 −4 / −16 / −24px，全被裁出画布。按 CSS Backgrounds 定位律改为 `at 50% 50%` 配 `calc(100% - trackH/2 + stop/2) 50%`（RTL 同律反向），退役旧 `background-position` 叠加。像素实测：修复前末端蓝色段缺失；修复后 300×16 轨道上蓝色段 `[290,293]`、y `6..9`，圆心恰为 `W − trackH/2 = 292`，直径 4px 居中。
+
+**FIX-04（间隙与禁用态）**：手柄由 4dp 收紧到 2dp 时 `--m3e-half-gap` 仍锁 8px，改为交互态按 `handle-pressed/2 + gap` 同步收紧到 7px；禁用态由整元素 `opacity:.38` 改为按 `SliderTokens.kt` 分离活跃轨 38% 与非活跃轨 12%（`color-mix` 消费 `--md-on-surface`），末端停止点与双段间隙同律保留。
+
+**验收**：浏览器实跑五态（unchecked 球心 16 / checked 球心 36 与右端隙 4 / hover `::before` 8px 圆晕且轨道零投影 / active 28dp 球 6px 圆晕球心不变 / 滑条按压 half-gap 7px、disabled 整元素 opacity 1），零 pageerror；`e2e-dist` 时钟秒表探针在高负载下曾两次把「module 图就绪晚于固定 sleep」误判成断链（相关文件逐字节未变、零同源加载失败），给探针加 `__clock93` 就绪轮询（真断链超时后仍走原判据，断言零降级），复跑两次 38/38；像素前后对比确认末端圆点由缺失到出现；新建 `tests/m3e-controls-aosp-verdict.test.js` 8 例几何与透明度守恒守护；`tests/radio.test.js` ② 两条旧值锚重锚为可计算的球心/端隙/图标守恒断言（更严，非降级）。
+
+**不动项**：450 / 375 涟漪真值、勾叉官方 path、宿主 `.md3-switch` 复合 DOM 通道、41 个 iframe 的 DOM 契约、字体在线外链（封存）、试验田 26 组件、涟漪 `1/n` 超越项、28 条 `backup-*` 分支。
