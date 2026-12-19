@@ -9,7 +9,7 @@
 - 应用定义：**43**（iframe 33 / native 10）
 - core 出口（`window.__*Core` 范式）：**40** 个，被 vitest 消费 **40** 个（覆盖率 100%）
 - 应用档位：core-full **34** / core-gap **0** / ref-only **9** / zero-touch **0**（其中高频 P0 **0**）
-- 测试文件：333 个（tests/*.test.js）
+- 测试文件：334 个（tests/*.test.js）
 
 ## 应用 × core × 测试触达矩阵
 
@@ -40,7 +40,7 @@
 | facetime | Meet | native | — | — | — | 0 | 2 | ref-only |
 | contacts | 通讯录 | iframe | contacts | `contactsCore` | 1/1 | 5 | 17 | core-full |
 | findmy | 查找我的设备 | native | — | — | — | 0 | 2 | ref-only |
-| translate | 翻译 | iframe | translate | `translateCore` | 1/1 | 10 | 65 | core-full |
+| translate | 翻译 | iframe | translate | `translateCore` | 1/1 | 10 | 66 | core-full |
 | game2048 | 2048 接龙 | iframe | game2048 | `game2048Core` | 1/1 | 4 | 15 | core-full |
 | books | 图书 | iframe | books | — | — | 2 | 12 | ref-only |
 | files | 文件 | native | — | `filesCore` | 1/1 | 0 | 53 | core-full |

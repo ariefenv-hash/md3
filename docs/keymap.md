@@ -37,7 +37,7 @@
 | js/folder.js:383 | element | false | Space | Enter |  |
 | js/folder.js:661 | document | false | Escape |  |
 | js/keyboard-activate.js:40 | element | false | （无键面比较——行为性监听） |  |
-| js/notifications.js:1267 | element | false | （无键面比较——行为性监听） | a11y 基线：键盘激活同点击路由（Enter/Space） |
+| js/notifications.js:1272 | element | false | （无键面比较——行为性监听） | a11y 基线：键盘激活同点击路由（Enter/Space） |
 | js/performance.js:18 | window | false | / | Escape | 2. 键盘全局快捷键 |
 | js/qs-pages.js:60 | element | false | ArrowLeft | PageScrollActionListener L298-304：键盘 LEFT/RIGHT 方向翻页（无障碍通道） |
 | js/quick-settings.js:776 | window | true | （无键面比较——行为性监听） |  |
@@ -66,7 +66,7 @@
 | Space | !== | js/apps/settings.js:2276 | （移位/具名处理器） |  |  |
 | Space | !== | js/apps/settings.js:3143 | （移位/具名处理器） |  |  |
 | Space | !== | js/keyboard-activate.js:30 | （移位/具名处理器） |  |  |
-| Space | !== | js/notifications.js:1268 | js/notifications.js:1267 | element | bubble |
+| Space | !== | js/notifications.js:1273 | js/notifications.js:1272 | element | bubble |
 | Space | === | js/all-apps.js:527 | js/all-apps.js:526 | element | bubble |
 | Space | === | js/apps/settings.js:1445 | js/apps/settings.js:1444 | element | bubble |
 | Space | === | js/bubbles.js:110 | js/bubbles.js:109 | element | bubble |
@@ -94,7 +94,7 @@
 | Enter | !== | js/apps/settings.js:2276 | （移位/具名处理器） |  |  |
 | Enter | !== | js/apps/settings.js:3143 | （移位/具名处理器） |  |  |
 | Enter | !== | js/keyboard-activate.js:30 | （移位/具名处理器） |  |  |
-| Enter | !== | js/notifications.js:1268 | js/notifications.js:1267 | element | bubble |
+| Enter | !== | js/notifications.js:1273 | js/notifications.js:1272 | element | bubble |
 | Enter | === | js/all-apps.js:527 | js/all-apps.js:526 | element | bubble |
 | Enter | === | js/apps/files.js:417 | js/apps/files.js:417 | element | bubble |
 | Enter | === | js/apps/recorder.js:266 | js/apps/recorder.js:265 | element | bubble |

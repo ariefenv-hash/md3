@@ -8,15 +8,15 @@
     "retirable-candidate": "退役候选：仅由 review 复核产生（人工确认），机器永不全自动判退役"
   },
   "counts": {
-    "total": 333,
-    "evergreen": 307,
+    "total": 334,
+    "evergreen": 308,
     "snapshot": 26,
     "review": 0,
     "retirable-candidate": 0,
-    "unversioned": 300
+    "unversioned": 301
   },
   "version_prefix_distribution": {
-    "(none)": 300,
+    "(none)": 301,
     "v1": 1,
     "v1037": 1,
     "v1153": 1,
@@ -1620,6 +1620,24 @@
           "aosp-desktop/index.html",
           "aosp-desktop/css/pull-panels.css",
           "aosp-desktop/js/dual-shade.js"
+        ],
+        "cores": [],
+        "missing": []
+      },
+      "note": "非版本前缀，已合常青命名范式"
+    },
+    {
+      "file": "dual-shade-swipe-dismiss.test.js",
+      "version": null,
+      "stem": "dual-shade-swipe-dismiss",
+      "tier": "evergreen",
+      "confidence": "high",
+      "evidence": {
+        "living_assets": [
+          "aosp-desktop/js/dual-shade.js",
+          "aosp-desktop/js/pull-down-gesture.js",
+          "aosp-desktop/js/notifications.js",
+          "aosp-desktop/css/pull-panels.css"
         ],
         "cores": [],
         "missing": []

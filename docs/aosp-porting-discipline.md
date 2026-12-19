@@ -468,3 +468,22 @@ morph 全链、涟漪 `1/n` 超越项与试验田封存项。
 内容窗露出 56.3px、松手即时交接且窗口正常唤起。针对性 6 文件 120/120；
 `check:comments` 三通道全绿；hex 清单随退役边缘图标的 1 处兜底 hex 由
 1106/61 再生为 1105/60 并登记，14 个 `--check` 恢复全 PASS。
+
+### 7.10 Dual Shade 上划收起与状态栏令牌对齐（2026-12-13 · 全局瘦身审计续）
+
+问题面（用户实测）：A17 出厂默认 `dual`，通知/控制中心展开后**面板内上划无效**，只能点 scrim 空白收起；退出后状态栏与面板顶缘疑似重叠。
+
+**根因链（逐层实证，非单点）**
+1. 经典轨道 `pull-down-gesture.js` 本有完整「Shade 场景向上 → 收起面板」链：方向门控 `dy<-5 且 |dy|>|dx|*0.4`、滚区在顶判定、`1.08` 倍率跟手、提交律 `dy<-60 || upwardSpeed>0.35 || (dy<-30 && upwardSpeed>0.18)`、尾随 click 吞噬、cancel 回弹。但 Dual 下经典轨道整体隐藏，链不可达。
+2. `dual-shade.js` 的 `bindHit` 只绑状态栏 30px 命中区且 `dy` 仅取向下；scrim 点击是唯一关闭通道。
+3. 通知卡 `notifications.js` 横滑删除在垂直意图时 `stopPropagation + setPointerCapture`，并**补发虚拟 pointerdown 到经典 `#pullPanelsOverlay`**（v7.86「事件返还父级」）。Dual 下通知活节点已迁入 `.dual-panel`，派发目标仍是已隐藏的经典根 → Dual 侧即便有状态机也拿不到这条手势链。
+4. 状态栏令牌：`--md-status-bar-height` 全库只在 `pull-panels.css` 以 `30px` fallback 消费，而真实 `.status-bar` 高为 `42px`；`syncZoneH` 只写 zone 内联高。面板 `top=30px` 压住状态栏下沿，展开/退出相位观感即「状态栏重叠」。
+
+**落地（按 AOSP17 语义，不新造阈值）**
+- `dual-shade.js` 新增 `bindPanelDismiss()`：复用 classic 全部结算律，抽 `shouldDismissDualPanel(dy, upwardSpeed)` 纯函数供双侧锚定；`dragging` 类 + frost↔motion 互斥 + scrim α / blur 逐帧跟手 + 提交/回弹/cancel 三路径 + 一次性尾随 click 抑制。
+- `notifications.js` 补发目标改为「当前真实父级面板根」：dual 下取 `.dual-panel.open`，classic 保持原 overlay；垂直意图判据 `|dy|>8 && |dy|>1.2|dx|` 一字未动。
+- `syncZoneH` 同步写 `--md-status-bar-height = sb.offsetHeight`，面板 top / max-height / 收起外移量全部随令牌对齐；收起态仍完全出屏（实测 bottom −56px）。
+
+**验收**：新增 `tests/dual-shade-swipe-dismiss.test.js` 13 例（纯判定与 classic 阈值逐字同值 + 五处接线锚 + 交还父级锚 + 令牌锚）；浏览器实跑 4/4（令牌对齐 top=状态栏底、跟手内联 −113.4px、提交后面板/scrim/underlay 全退役、小幅上划回弹保持 open）；定向 5 文件 88/88；14+ 生成件 `--check` 零漂移；`e2e-dist 38/38`。
+
+**不动项**：450/375 涟漪真值、0.42s decelerate 开合过渡、46/36dp 圆角、28 条 backup 分支、设置重构车道、外链跨域边界、试验田 26 组件封存。

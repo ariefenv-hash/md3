@@ -690,7 +690,7 @@
     },
     {
       "file": "aosp-desktop/js/notifications.js",
-      "line": 699,
+      "line": 704,
       "cls": "data-whitelist",
       "originCheck": false,
       "dataCheck": true,

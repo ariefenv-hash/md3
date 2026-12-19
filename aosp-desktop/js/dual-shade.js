@@ -311,6 +311,110 @@ function bindHit(hit, which) {
   });
 }
 
+/* ---------------- Dual 面板内上划收起（与经典轨道同结算律） ---------------- */
+// A17 OverlayShade 的展开/收起由同一竖向手势轨驱动；经典轨道在 pull-down-gesture.js
+// 已有「Shade 场景向上 → 收起面板」全链（方向门控 / 滚动顶判定 / 跟手 / 速度结算 /
+// 尾随 click 抑制），但 Dual 出厂默认模式下经典轨道整体隐藏，此前面板内上划完全无接管，
+// 只能点 scrim 空白关闭。这里按同一结算律补上 Dual 侧通道，不新造阈值、不改开合动画。
+// 注：判定式与 pull-down-gesture.js L924 逐字同值，抽成纯函数供双侧锚定与测试。
+
+/** @returns {boolean} 是否提交收起（dy 为负的上滑位移，upwardSpeed 单位 px/ms） */
+export function shouldDismissDualPanel(dy, upwardSpeed) {
+  return dy < -60 || upwardSpeed > 0.35 || (dy < -30 && upwardSpeed > 0.18);
+}
+
+let dualClickSwallowUntil = 0;
+function suppressDualTrailingClick() { dualClickSwallowUntil = performance.now() + 400; }
+
+/** 提交/回弹后吞掉落点通知卡的尾随 click（v7.86 classic 同款，一次性） */
+function initDualClickSwallow() {
+  document.addEventListener('click', (e) => {
+    if (performance.now() > dualClickSwallowUntil) return;
+    dualClickSwallowUntil = 0;
+    e.stopPropagation();
+    e.preventDefault();
+  }, true);
+}
+
+const DISMISS_SCROLL_SELECTOR = '#notiPanelScroll, #qsPanelScroll, #qsInnerScroll';
+const DISMISS_CONTROL_SELECTOR =
+  'input, textarea, select, [role="slider"], .md3-slider, .slider-seek, .m3-slider-root, .md3-switch, .qs-brightness, .media-progress-track';
+
+function bindPanelDismiss() {
+  const root = document.getElementById('dualShadeRoot');
+  if (!root) return;
+  let pid = null, startY = 0, startX = 0, downTs = 0, active = false, which = null;
+
+  const openPanel = () => {
+    const p = root.querySelector('.dual-panel.notif.open') || root.querySelector('.dual-panel.qs.open');
+    return p ? { p, which: p.classList.contains('notif') ? 'notif' : 'qs' } : null;
+  };
+
+  document.addEventListener('pointerdown', (e) => {
+    if (document.body.dataset.shadeMode !== 'dual') return;
+    const o = openPanel();
+    if (!o || !o.p.contains(e.target)) return;
+    if (e.target.closest && e.target.closest(DISMISS_CONTROL_SELECTOR)) return;
+    pid = e.pointerId; startY = e.clientY; startX = e.clientX;
+    downTs = performance.now(); active = false; which = o.which;
+  }, { passive: true });
+
+  document.addEventListener('pointermove', (e) => {
+    if (pid !== e.pointerId || !which) return;
+    const o = openPanel();
+    if (!o || o.which !== which) return;
+    const dy = e.clientY - startY, dx = e.clientX - startX;
+    // 方向门控（classic L799 同值）：上滑且纵向主导才接管
+    if (!active) {
+      if (!(dy < -5 && Math.abs(dy) > Math.abs(dx) * 0.4)) return;
+      // 滚动容器必须已在顶（classic L781/L792 同义）；不在滚区内（头部/顶行）直接放行
+      const sc = e.target.closest && e.target.closest(DISMISS_SCROLL_SELECTOR);
+      if (sc && sc.scrollTop > 0) return;
+      active = true;
+      const p = o.p;
+      p.classList.add('dragging');
+      scrimEl(which)?.classList.add('dragging');
+      stopDualFrost(); // frost↔motion 互斥律（与 bindHit 下拉通道同款）
+    }
+    const p = o.p;
+    const h = p.offsetHeight || 400;
+    const offset = Math.max(dy * 1.08, -h); // 跟手位移，最多整板高（classic 同倍率）
+    p.style.transform = `translateY(${offset.toFixed(1)}px)`;
+    const s = scrimEl(which);
+    if (s) s.style.opacity = getNotificationScrimAlpha(Math.max(0, 1 + dy / h)).toFixed(3);
+    setPanelBlurProgress(Math.max(0, Math.min(1, 1 + dy / h)));
+  }, { passive: true });
+
+  const resetInline = (o) => {
+    o.p.classList.remove('dragging');
+    const s = scrimEl(o.which);
+    if (s) { s.classList.remove('dragging'); s.style.opacity = ''; }
+    o.p.style.transform = '';
+    stopDualFrost();
+  };
+
+  const settle = (e, cancelled) => {
+    if (pid !== e.pointerId || !which) return;
+    const o = openPanel();
+    const wasActive = active;
+    pid = null; active = false;
+    if (!o || o.which !== which) { if (o) resetInline(o); which = null; return; }
+    which = null;
+    if (!wasActive) return;
+    const dy = e.clientY - startY;
+    const upwardSpeed = -dy / Math.max(1, performance.now() - downTs);
+    resetInline(o);
+    // 同帧摘内联后交回 CSS 过渡：提交走 closePanel 的 0.42s decelerate，回弹由 .open 保持
+    suppressDualTrailingClick(); // 提交与回弹都吞尾随 click（classic 同律）
+    if (!cancelled && shouldDismissDualPanel(dy, upwardSpeed)) closePanel(o.which);
+    else syncDualFrost(true); // 回弹后重新落定静态毛玻璃（340ms 计时与 openDualPanel 同节拍）
+  };
+
+  window.addEventListener('pointerup', (e) => settle(e, false), { passive: true });
+  // pointercancel = 浏览器判给原生滚动/系统打断：绝不提交，只回弹（classic v7.38 同律）
+  window.addEventListener('pointercancel', (e) => settle(e, true), { passive: true });
+}
+
 /* ---------------- Panels 模式弹层（长按 QS 齿轮呼出） ---------------- */
 
 export function openPanelsPopover() {
@@ -387,9 +491,19 @@ export function initDualShade() {
   bindHit(document.getElementById('dualHitQs'), 'qs');
   const zone = document.getElementById('dualInvocationZone');
   const sb = document.getElementById('statusBar');
-  const syncZoneH = () => { if (zone && sb) zone.style.height = `${sb.offsetHeight || 30}px`; };
+  // 状态栏实测高同时写入 --md-status-bar-height：pull-panels.css 的 dual-panel top /
+  // max-height / 收起外移量全靠该令牌，旧实现只写 zone 内联高、令牌仍走 30px fallback，
+  // 而真实状态栏高于该 fallback → 面板顶缘压住状态栏下沿（退出相位观感即「状态栏重叠」）。
+  const syncZoneH = () => {
+    if (!zone || !sb) return;
+    const h = sb.offsetHeight || 30;
+    zone.style.height = `${h}px`;
+    document.documentElement.style.setProperty('--md-status-bar-height', `${h}px`);
+  };
   syncZoneH();
   window.addEventListener('resize', syncZoneH);
+  bindPanelDismiss();
+  initDualClickSwallow();
 
   // scrim 点击关闭
   ['dualScrimNotif', 'dualScrimQs'].forEach((id) => {

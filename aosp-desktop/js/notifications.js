@@ -435,14 +435,19 @@ export function renderNotificationsList() {
             releaseCardControl(me.pointerId);
             card.style.transform = '';
             card.style.opacity = '';
-            // 补发虚拟 pointerdown：面板手势状态机（window 级）从当前位置接管，
-            // 后续真实 pointermove/pointerup 自然冒泡到 window 驱动跟手与结算；
+            // 补发虚拟 pointerdown：面板手势状态机从当前位置接管，
+            // 后续真实 pointermove/pointerup 自然冒泡驱动跟手与结算；
             // 提交时面板自有的尾随 click 吞噬（v7.86）会拦下浏览器合成的本次 click。
-            // 派发目标用 overlay（面板根，必有且无自身 pointerdown 监听）——
+            // 派发目标 = 当前真实父级面板根（必有且无自身 pointerdown 监听）——
             // 派发到 window 会让 e.target 变成 window，面板处理器里 closest() 直接抛错；
             // 派发到卡片自身会再次命中本监听器造成递归截停。
+            // A17 出厂默认 Dual：通知活节点已迁入 .dual-panel，父级不再是经典
+            // #pullPanelsOverlay；派发目标须随模式取 open 的 dual 面板，让
+            // dual-shade.js 的「返还父级 → 上划收起」通道拿到同一条手势链。
             try {
-              const panelRoot = document.getElementById('pullPanelsOverlay') || me.target;
+              const panelRoot = (document.body.dataset.shadeMode === 'dual'
+                ? (document.querySelector('.dual-panel.notif.open') || document.querySelector('.dual-panel.open'))
+                : null) || document.getElementById('pullPanelsOverlay') || me.target;
               panelRoot.dispatchEvent(new PointerEvent('pointerdown', {
                 bubbles: true, cancelable: true, composed: true,
                 clientX: me.clientX, clientY: me.clientY,
