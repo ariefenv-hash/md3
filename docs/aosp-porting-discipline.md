@@ -618,3 +618,26 @@ S3 判据由「`<script` 标签数」精确化为「未单源化的内联脚本�
 **不动项**：全屏单栏 v7.70 左缘海拔与 73 条精确字符串锚、#324 窗格 12px 收敛值与相位协调、DocumentsUI #215 功能面与 VFS/OPFS 双引擎、宿主 `.md3-switch` 勾叉通道、试验田 26 组件 / 字体接入 / 涟漪 `1/n` 超越项 / `backup-*` 分支封存。
 
 **排版纪律沉淀**：导航归 rail、操作归顶栏右侧、内容直接铺满、瞬时反馈只盖主区；应用内不再放大标题与图标启动面；系统分屏与应用内分栏不叠加。后续应用重构沿用同一边界口径，不再逐组件补阴影退役规则。
+
+### 7.16 自适应图标矢量层：06 点阵 · grid 三层分离（2026-12-20）
+
+**背景**：APK 打包与混合开发插件提上日程，插件两项职责是常用权限调用与主题色跟随；为给系统动态取色层留空间，图标需从位图主入口之外补一套可分层、可 tint 的矢量资产。先出 6 套图案候选（续构气泡 / 同心弧 / 四瓣 M3 形状 / 星斑 / 折带 / 点阵）供裁决，最终选定 **06 点阵 · grid**。
+
+**落地（纯增量，不改现有任何图标视觉）**：新增 `scripts/gen-adaptive-icons.mjs` 作单一真源，从一份 `DOTS` 坐标表同源产出四件 SVG，带 `--check` 逐字节对账：
+
+- `icons/adaptive/ic-launcher-background.svg`：108dp viewport / rx26 纯色 squircle，`hsl(var(--md-h, 215) 78% 42%)`。宿主与 41 个 iframe 注入 `--md-h` 时自动跟随；独立图片文档回退 215，与 #292「manifest 固化静态默认、Monet 运行时覆盖」同律，**不是第二套色板**。
+- `icons/adaptive/ic-launcher-foreground.svg`：8 个白圆、透明底；中心方孔不画（由底板透过自然形成），与候选图视觉等价。
+- `icons/adaptive/ic-launcher-monochrome.svg`：同 8 圆，单色 `#000` 透明底，供 Android Themed Icons 按壁纸取色 tint。
+- `icons/icon-monochrome-512.svg`：同几何以 512×512 声明位供 `manifest.webmanifest` 引用（viewBox 仍 108，矢量无损）。
+
+四层几何落在中心 72dp 安全区内（最大半径 28 ≤ 36），零渐变、零阴影、零自造曲线；foreground / monochrome / PWA monochrome 的 8 组 `(cx,cy,r)` 逐值守恒。
+
+**门禁重锚（非降级）**：`manifest.icons` 3→4 项，补 `purpose:"monochrome"` / `type:"image/svg+xml"`；`scripts/audit-manifest-icons.mjs` 新增零依赖 `svgSize()`（`<svg>` 开标签 width/height，回退 viewBox）并按扩展名分派尺寸与 type 对账，新增「monochrome 形态在册」断言。`tests/v292-manifest-icons.test.js` 作为 #292 交付时点快照按新清单重锚（4 项、purposes 含 monochrome、逐项分派 PNG/SVG），门禁断言同步补 `svgSize` 与 monochrome 逻辑。新建 `tests/adaptive-icon-layers.test.js` 11 例守护生成器单一真源、三层同源、安全区、透明底、零渐变阴影、manifest 接线与复制链。
+
+**部署链**：`vite.config.js` 的 `copyDir(icons/)` 整目录复制覆盖 `adaptive/` 子目录，precache 由 dist 全量扫描自动纳入四件（395→**399**），`assets/manifest-*.webmanifest` 的子路径修正链对 `./icons/` 同样生效。生成件按依赖顺序再生（`gen-test-prefix-inventory` 339 → `test-coverage-matrix`），全套支持 `--check` 的脚本零漂移。
+
+**验收**：定向 7 文件 **80/80**（含新守护 11 例、v292 8 例）；`check:manifest 27/27`、注释/工作流/版本/dist-parity/docs-index/apps-doc/keymap 全绿；浏览器实跑 **17/17**——四件矢量与 manifest 逐项 HTTP 200 非空、四件均在 precache、manifest monochrome 声明正确、从 dist 同源加载三层内联合成后 `--md-h` 三态计算 fill 实测 `rgb(24,93,191)` / `rgb(191,93,24)` / `rgb(24,191,93)` 各不相同（**动态取色接缝实证生效**）、8 圆全在安全区、零 pageerror；`verify-dist` 五通道、`e2e-dist 38/38`。
+
+**不动项**：现有 4 张 PNG 主图标、`app-icons.js` 46 个应用图标、动态时钟 `ClockDrawableWrapper` 真值链、`--md-h` 注入链、勾叉官方 path、试验田 26 组件 / 字体接入 / 涟漪 `1/n` 超越项 / `backup-*` 分支封存。
+
+**后续决策位**：本轮只落一份可验证的三层样板与 PWA monochrome 入口。是否把 46 个应用图标按此结构全量切层、以及插件侧把系统 Monet 取色写进 `--md-h` 上游、权限结果回灌 `PERMISSION_RESULT`，均属后续独立批次，不攒批。

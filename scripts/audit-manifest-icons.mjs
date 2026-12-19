@@ -43,6 +43,19 @@ const pngSize = (p) => {
     return { w: d.readUInt32BE(16), h: d.readUInt32BE(20) };
   } catch { return null; }
 };
+/** SVG 实测尺寸（零依赖：<svg> 开标签 width/height，回退 viewBox 第 3/4 位） */
+const svgSize = (p) => {
+  try {
+    const s = readFileSync(p, 'utf8');
+    const tag = s.match(/<svg\b[^>]*>/i);
+    if (!tag) return null;
+    const num = (k) => { const m = tag[0].match(new RegExp(`\\b${k}\\s*=\\s*["']([\\d.]+)`)); return m ? Number(m[1]) : null; };
+    const w = num('width'), h = num('height');
+    if (w && h) return { w, h };
+    const vb = tag[0].match(/\bviewBox\s*=\s*["']\s*[\d.-]+\s+[\d.-]+\s+([\d.]+)\s+([\d.]+)/i);
+    return vb ? { w: Number(vb[1]), h: Number(vb[2]) } : null;
+  } catch { return null; }
+};
 const VALID_PURPOSE = new Set(['any', 'maskable', 'monochrome']);
 
 // ---------- ①② icons 声明 ↔ 实物对账 ----------
@@ -62,17 +75,20 @@ for (const ic of icons) {
   const exists = existsSync(fp);
   A(`实物在场 ${src}`, exists);
   if (!exists) continue;
-  const sz = pngSize(fp);
+  const ext = path.extname(fp).toLowerCase();
+  const sz = ext === '.svg' ? svgSize(fp) : pngSize(fp);
   const declared = String(ic.sizes || '').split('x').map(Number);
   const okSize = sz && sz.w === declared[0] && sz.h === declared[1];
-  A(`尺寸对账 ${src}`, okSize, okSize ? `IHDR ${sz.w}x${sz.h} = 声明 ${ic.sizes}` : `IHDR ${sz ? sz.w + 'x' + sz.h : '非PNG'} vs 声明 ${ic.sizes}`);
-  const ext = path.extname(fp).toLowerCase();
-  const okType = (ic.type === 'image/png' && ext === '.png');
+  A(`尺寸对账 ${src}`, okSize, okSize ? `${ext === '.svg' ? 'SVG' : 'IHDR'} ${sz.w}x${sz.h} = 声明 ${ic.sizes}` : `${sz ? sz.w + 'x' + sz.h : '不可读'} vs 声明 ${ic.sizes}`);
+  const okType = (ic.type === 'image/png' && ext === '.png') ||
+    (ic.type === 'image/svg+xml' && ext === '.svg');
   A(`type 对账 ${src}`, okType, ic.type);
   A(`purpose 合法 ${src}`, VALID_PURPOSE.has(ic.purpose), ic.purpose);
 }
 const hasMaskable = icons.some((ic) => ic.purpose === 'maskable');
 A('maskable 形态在册（缺位即启动器白边/被拒）', hasMaskable);
+const hasMono = icons.some((ic) => ic.purpose === 'monochrome');
+A('monochrome 形态在册（Themed Icons 动态取色层）', hasMono);
 
 // ---------- ③ theme_color 三方对账 ----------
 const tc = manifest.theme_color;

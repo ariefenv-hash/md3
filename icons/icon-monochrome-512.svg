@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 108 108">
+  <!-- manifest purpose=monochrome · 06 点阵 · 与 adaptive/monochrome 同源 / 512x512 声明位 / 零渐变零阴影 -->
+  <g fill="#000000">
+    <circle cx="34" cy="34" r="6"/>
+    <circle cx="54" cy="34" r="8"/>
+    <circle cx="74" cy="34" r="6"/>
+    <circle cx="34" cy="54" r="8"/>
+    <circle cx="74" cy="54" r="8"/>
+    <circle cx="34" cy="74" r="6"/>
+    <circle cx="54" cy="74" r="8"/>
+    <circle cx="74" cy="74" r="6"/>
+  </g>
+</svg>
