@@ -3146,7 +3146,7 @@
         "living_assets": [
           "aosp-desktop/js/nav-bar.js",
           "aosp-desktop/css/nav-bar.css",
-          "aosp-desktop/js/apps/settings.js"
+          "aosp-desktop/js/apps/settings-pages/navbar.js"
         ],
         "cores": [],
         "missing": []
@@ -5965,7 +5965,8 @@
         "living_assets": [
           "aosp-desktop/js/apps/settings.js",
           "aosp-desktop/js/apps/settings-two-pane.js",
-          "aosp-desktop/js/theme-engine.js"
+          "aosp-desktop/js/theme-engine.js",
+          "aosp-desktop/js/apps/settings-pages/wallpaper-source.js"
         ],
         "cores": [],
         "missing": []

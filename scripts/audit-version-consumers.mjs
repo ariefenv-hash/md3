@@ -22,7 +22,7 @@
  *   node scripts/audit-version-consumers.mjs --root <dir>   # 指定根（漂移行为测试用）
  * 退出码：0 全过；1 任一 FAIL（登记表逐项标注）。
  */
-import { readFileSync } from 'node:fs';
+import { readFileSync , readdirSync } from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
@@ -85,16 +85,23 @@ if (display) {
       wired ? (sourced ? 'replaceAll 接线 + 真源读取 ✓' : '缺 package.json 真源读取') : '缺 __SW_VERSION__ 替换接线');
   }
 
-  // S3 settings.js —— 设置页「系统版本」提取链
-  const st = read(path.join('aosp-desktop', 'js', 'apps', 'settings.js'));
-  if (st === null) {
-    check('S3', false, 'settings.js 存在', '文件不可读');
-  } else {
-    const extract = st.includes("const VERSION = '([^']+)'");
-    const fallback = st.includes("indexOf('__') === 0");
-    check('S3', extract && fallback, '设置页提取链（锚定 const VERSION 赋值行 + 占位符 dev 回退）',
-      extract ? (fallback ? '提取正则 + dev 回退 ✓' : '缺 __SW_VERSION__ → dev 回退') : '提取正则与 sw.js 失联');
-  }
+  // S3 设置页「系统版本」提取链 —— P2′ 后内联脚本单源迁往 settings-pages/，
+  // 判据改为全量 readdir 聚合「设置簇文本」（settings.js + settings-pages/*.js），
+  // 零硬编码真身文件名；提取正则与 dev 回退裁决语义不变。
+  const clusterDir = path.join('aosp-desktop', 'js', 'apps', 'settings-pages');
+  let cluster = read(path.join('aosp-desktop', 'js', 'apps', 'settings.js')) || '';
+  let clusterFiles = 0;
+  try {
+    for (const f of readdirSync(path.join(root, clusterDir))) {
+      if (!f.endsWith('.js')) continue;
+      const s = read(path.join(clusterDir, f));
+      if (s !== null) { cluster += '\n' + s; clusterFiles++; }
+    }
+  } catch (e) { /* 目录缺失由下方 extract=false 兜底判红 */ }
+  const extract = cluster.includes("const VERSION = '([^']+)'");
+  const fallback = cluster.includes("indexOf('__') === 0");
+  check('S3', extract && fallback, '设置页提取链（锚定 const VERSION 赋值行 + 占位符 dev 回退）',
+    extract ? (fallback ? `提取正则 + dev 回退 ✓（簇 ${clusterFiles} 真身）` : '缺 __SW_VERSION__ → dev 回退') : '提取正则与 sw.js 失联');
 
   // S4 README 版本块 == 展示形
   const rd = read('README.md');

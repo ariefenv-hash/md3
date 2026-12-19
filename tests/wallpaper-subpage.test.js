@@ -95,7 +95,10 @@ describe('v8.08 #23 矩阵⑥ wallpaper 标注轮（AOSP 空壳 + 动态来源�
   });
 
   it('懒激活保留（pageIdx 13 首推才初始化，v7.37 性能修复不回退）', () => {
-    expect(settings).toMatch(/app-page-active[\s\S]{0,200}pageIdx === 13[\s\S]{0,60}init\(\)/);
+    // P2′ 续批：页 13 懒激活内联脚本单源迁往 settings-pages/wallpaper-source.js，
+    // 原「settings.js 全文窗口匹配」改直读真身，窗口与判据一字不变（非降级）。
+    const lazy = readFileSync(join(root, 'aosp-desktop/js/apps/settings-pages/wallpaper-source.js'), 'utf8');
+    expect(lazy).toMatch(/app-page-active[\s\S]{0,200}pageIdx === 13[\s\S]{0,60}init\(\)/);
   });
 
   it('AOSP 语义对齐：来源区置于容器顶部（当前壁纸行之前）', () => {

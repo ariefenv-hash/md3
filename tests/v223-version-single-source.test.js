@@ -26,7 +26,7 @@ function runNode(script, args) {
 describe('v223 · A 组 · 消费面静态锚', () => {
   const sw = readFileSync(path.join(repoRoot, 'sw.js'), 'utf-8');
   const vc = readFileSync(path.join(repoRoot, 'vite.config.js'), 'utf-8');
-  const st = readFileSync(path.join(repoRoot, 'aosp-desktop', 'js', 'apps', 'settings.js'), 'utf-8');
+  const st = readFileSync(path.join(repoRoot, 'aosp-desktop', 'js', 'apps', 'settings-pages', 'developer.js'), 'utf-8');
   const rd = readFileSync(path.join(repoRoot, 'README.md'), 'utf-8');
   const pkg = JSON.parse(readFileSync(path.join(repoRoot, 'package.json'), 'utf-8'));
 
@@ -40,7 +40,7 @@ describe('v223 · A 组 · 消费面静态锚', () => {
     expect(vc).toContain("'package.json'");
   });
 
-  test('A3 设置页提取链：锚定 const VERSION 赋值行 + 占位符 dev 回退', () => {
+  test('A3 设置页提取链（P2′ 真身 developer.js）：锚定 const VERSION 赋值行 + 占位符 dev 回退', () => {
     expect(st).toContain("const VERSION = '([^']+)'");
     expect(st).toContain("indexOf('__') === 0");
   });

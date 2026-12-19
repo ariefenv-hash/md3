@@ -88,7 +88,7 @@ describe('v10.48 #242 登记表↔源树一致性（CI 双闸之一，vite 构�
     expect(NAMES['__clockCore'].consumers.some((p) => p.includes('clock-app'))).toBe(false);
     expect(NAMES['__system'].kind).toBe('sdk-facade');
     const consCount = Object.values(NAMES).map((v) => v.consumers.length);
-    expect(NAMES['__mdEscape'].consumers.length).toBe(Math.max(...consCount)); // 应用精简后 __mdEscape 37 > __system 36，最大消费面易主
+    expect(NAMES['__system'].consumers.length).toBe(Math.max(...consCount)); // P2′ 设置簇扩容后最大消费面回归 __system（43 > __mdEscape 39），相对判定不变
     expect(NAMES['__system'].consumers.length).toBeGreaterThanOrEqual(30);
   });
   it('vendor 豁免语义：three.module.js 的 __THREE__ 在录（vendor 非 min 豁免面如实登记）', () => {

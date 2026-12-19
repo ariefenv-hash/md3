@@ -172,7 +172,7 @@ describe('monolith-gate · C runQualityAudit 接线行为（真源端到端）',
   let real;
   beforeAll(async () => {
     real = await runQualityAudit(ROOT, { phase: 1, log: () => {} });
-  });
+  }, 30000); // P2′ 设置簇 29 真身后全量质量审计约 3.3s，留负载余量防偶发 hook 超时
 
   it('C1 真根接线：monolithK.available=true + 生成件数据端到端透传', () => {
     expect(real.monolithK.available).toBe(true);

@@ -19,7 +19,7 @@ const R = (p) => readFileSync(join(ROOT, p), 'utf-8');
 
 const NB = R('aosp-desktop/js/nav-bar.js');
 const CSS = R('aosp-desktop/css/nav-bar.css');
-const ST = R('aosp-desktop/js/apps/settings.js');
+const ST = R('aosp-desktop/js/apps/settings-pages/navbar.js'); // P2′ 续批：navIcon 预览面真身
 
 // ---------- AOSP 权威真源：从入库 XML 逐字提取（非手抄） ----------
 const REF = 'docs/reference/frameworks-base/systemui/navbar-icons';
@@ -159,7 +159,7 @@ describe('v11.50 #88 — E. AOSP 源文件入库体检（真源完整性）', ()
   });
 });
 
-describe('v11.50 #88 — F. settings.js 预览面对齐', () => {
+describe('v11.50 #88 — F. 设置页 navIcon 预览面对齐（P2′ 真身 navbar.js）', () => {
   it('F1 navIcon 预览 SVG 改 fill currentColor 且退役 stroke 线稿参数', () => {
     expect(ST).toMatch(/fill="currentColor"\>' \+ P\[key\]/);
     expect(ST).toContain("viewBox=\"0 0 20 20\" width=\"' + size");

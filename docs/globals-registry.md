@@ -27,7 +27,7 @@
 | __allApps | implicit-coupling | `aosp-desktop/js/all-apps.js` | 2 | `aosp-desktop/js/all-apps.js`<br>`aosp-desktop/js/quick-settings.js` |
 | __allAppsActive | implicit-coupling | `aosp-desktop/js/all-apps.js` | 1 | `aosp-desktop/js/all-apps.js` |
 | __allAppsDebug | implicit-coupling | `aosp-desktop/js/all-apps.js` | 1 | `aosp-desktop/js/all-apps.js` |
-| __animPresets | implicit-coupling | `aosp-desktop/js/animation-presets.js` | 3 | `aosp-desktop/js/animation-presets.js`<br>`aosp-desktop/js/app-window.js`<br>`aosp-desktop/js/apps/settings.js` |
+| __animPresets | implicit-coupling | `aosp-desktop/js/animation-presets.js` | 4 | `aosp-desktop/js/animation-presets.js` …等 4 处 |
 | __aodTest | test-hook | `aosp-desktop/js/aod-ui.js` | 1 | `aosp-desktop/js/aod-ui.js` |
 | __appBus | implicit-coupling | `aosp-desktop/js/app-bus.js` | 1 | `aosp-desktop/js/app-bus.js` |
 | __appDataRegistry | implicit-coupling | `aosp-desktop/js/app-data-registry.js` | 3 | `aosp-desktop/js/app-data-registry.js`<br>`aosp-desktop/js/apps/settings-pages/apps.js`<br>`aosp-desktop/js/apps/settings.js` |
@@ -54,8 +54,8 @@
 | __backPillDebug | implicit-coupling | `aosp-desktop/js/back-pill.js` | 1 | `aosp-desktop/js/back-pill.js` |
 | __batteryGetState | implicit-coupling | `aosp-desktop/js/battery-service.js` | 2 | `aosp-desktop/js/apps/settings-pages/about.js`<br>`aosp-desktop/js/battery-service.js` |
 | __batterySim | implicit-coupling | `aosp-desktop/js/battery-service.js` | 1 | `aosp-desktop/js/battery-service.js` |
-| __bgFreeze | implicit-coupling | `aosp-desktop/js/bg-freeze.js` | 2 | `aosp-desktop/js/apps/settings.js`<br>`aosp-desktop/js/bg-freeze.js` |
-| __bindAppDocListener | implicit-coupling | `aosp-desktop/js/page-stack.js` | 17 | `aosp-desktop/js/apps/files.js` …等 17 处 |
+| __bgFreeze | implicit-coupling | `aosp-desktop/js/bg-freeze.js` | 3 | `aosp-desktop/js/apps/settings-pages/background.js`<br>`aosp-desktop/js/apps/settings-pages/home.js`<br>`aosp-desktop/js/bg-freeze.js` |
+| __bindAppDocListener | implicit-coupling | `aosp-desktop/js/page-stack.js` | 31 | `aosp-desktop/js/apps/files.js` …等 31 处 |
 | __blurBakeTest | test-hook | `aosp-desktop/js/desktop-blur.js` | 2 | `aosp-desktop/js/desktop-blur.js`<br>`aosp-desktop/js/video-wallpaper.js` |
 | __bubblesDebug | implicit-coupling | `aosp-desktop/js/bubbles.js` | 1 | `aosp-desktop/js/bubbles.js` |
 | __calendarCore | implicit-coupling | `aosp-desktop/apps/calendar/core.js` | 2 | `aosp-desktop/apps/calendar/core.js`<br>`aosp-desktop/apps/calendar/index.html` |
@@ -73,23 +73,23 @@
 | __closeThemePicker | implicit-coupling | `aosp-desktop/js/theme-engine.js` | 2 | `aosp-desktop/js/app-window.js`<br>`aosp-desktop/js/theme-engine.js` |
 | __closeThemePickerAnimated | implicit-coupling | `aosp-desktop/js/theme-engine.js` | 2 | `aosp-desktop/js/performance.js`<br>`aosp-desktop/js/theme-engine.js` |
 | __codeEditorCore | implicit-coupling | `aosp-desktop/js/code-editor-core.js` | 2 | `aosp-desktop/apps/code-editor/app.mjs`<br>`aosp-desktop/js/code-editor-core.js` |
-| __connDevAdd | implicit-coupling | `aosp-desktop/js/apps/settings.js` | 1 | `aosp-desktop/js/apps/settings.js` |
+| __connDevAdd | implicit-coupling | `aosp-desktop/js/apps/settings-pages/connected.js` | 1 | `aosp-desktop/js/apps/settings-pages/connected.js` |
 | __contactsCore | implicit-coupling | （无赋值形态·仅读取） | 2 | `aosp-desktop/apps/contacts/core.js`<br>`aosp-desktop/apps/contacts/index.html` |
 | __cwApp | implicit-coupling | `aosp-desktop/apps/music/index.html` | 1 | `aosp-desktop/apps/music/index.html` |
 | __dataBackup | implicit-coupling | `aosp-desktop/js/data-backup.js` | 2 | `aosp-desktop/js/apps/settings.js`<br>`aosp-desktop/js/data-backup.js` |
 | __dbg3 | implicit-coupling | `aosp-desktop/js/pull-down-gesture.js` | 1 | `aosp-desktop/js/pull-down-gesture.js` |
 | __dbg4 | implicit-coupling | `aosp-desktop/js/notifications.js` | 1 | `aosp-desktop/js/notifications.js` |
 | __demoAction | implicit-coupling | `aosp-desktop/js/main.js` | 2 | `aosp-desktop/js/apps/mail.js`<br>`aosp-desktop/js/main.js` |
-| __desktopPrefs | implicit-coupling | `aosp-desktop/js/apps/settings.js` | 1 | `aosp-desktop/js/apps/settings.js` |
+| __desktopPrefs | implicit-coupling | `aosp-desktop/js/apps/settings.js` | 2 | `aosp-desktop/js/apps/settings-pages/desktop-dock.js`<br>`aosp-desktop/js/apps/settings.js` |
 | __desktopPrefsInternal | implicit-coupling | `aosp-desktop/js/desktop-prefs.js` | 1 | `aosp-desktop/js/desktop-prefs.js` |
-| __devOptions | implicit-coupling | `aosp-desktop/js/dev-options.js` | 2 | `aosp-desktop/js/apps/settings.js`<br>`aosp-desktop/js/dev-options.js` |
+| __devOptions | implicit-coupling | `aosp-desktop/js/dev-options.js` | 2 | `aosp-desktop/js/apps/settings-pages/developer.js`<br>`aosp-desktop/js/dev-options.js` |
 | __dialer | implicit-coupling | `aosp-desktop/apps/phone/index.html` | 1 | `aosp-desktop/apps/phone/index.html` |
 | __diceCore | implicit-coupling | （无赋值形态·仅读取） | 2 | `aosp-desktop/apps/dice/core.js`<br>`aosp-desktop/apps/dice/index.html` |
-| __dockPrefs | implicit-coupling | `aosp-desktop/js/apps/settings.js` | 1 | `aosp-desktop/js/apps/settings.js` |
+| __dockPrefs | implicit-coupling | `aosp-desktop/js/apps/settings.js` | 2 | `aosp-desktop/js/apps/settings-pages/desktop-dock.js`<br>`aosp-desktop/js/apps/settings.js` |
 | __drivingCore | implicit-coupling | `aosp-desktop/js/driving-core.js` | 2 | `aosp-desktop/apps/driving/index.html`<br>`aosp-desktop/js/driving-core.js` |
 | __drivingDeepLink | implicit-coupling | `aosp-desktop/apps/driving/index.html` | 1 | `aosp-desktop/apps/driving/index.html` |
 | __drivingJump | implicit-coupling | `aosp-desktop/apps/driving/index.html` | 1 | `aosp-desktop/apps/driving/index.html` |
-| __dualShade | implicit-coupling | `aosp-desktop/js/dual-shade.js` | 2 | `aosp-desktop/js/apps/settings.js`<br>`aosp-desktop/js/dual-shade.js` |
+| __dualShade | implicit-coupling | `aosp-desktop/js/dual-shade.js` | 2 | `aosp-desktop/js/apps/settings-pages/panels-mode.js`<br>`aosp-desktop/js/dual-shade.js` |
 | __extShellLoad | implicit-coupling | `aosp-desktop/js/external-shell.js` | 2 | `aosp-desktop/js/external-shell.js`<br>`aosp-desktop/js/iframe-app.js` |
 | __filesCore | implicit-coupling | `aosp-desktop/js/files-core.js` | 4 | `aosp-desktop/js/apps/files.js` …等 4 处 |
 | __filesPB | implicit-coupling | `aosp-desktop/js/apps/files.js` | 2 | `aosp-desktop/js/apps/files.js`<br>`aosp-desktop/js/main.js` |
@@ -102,14 +102,14 @@
 | __fxCore | implicit-coupling | `aosp-desktop/js/fx-core.js` | 2 | `aosp-desktop/apps/calculator/index.html`<br>`aosp-desktop/js/fx-core.js` |
 | __g2048 | implicit-coupling | `aosp-desktop/apps/game2048/index.html` | 1 | `aosp-desktop/apps/game2048/index.html` |
 | __game2048Core | implicit-coupling | `aosp-desktop/apps/game2048/core.js` | 2 | `aosp-desktop/apps/game2048/core.js`<br>`aosp-desktop/apps/game2048/index.html` |
-| __getAppIconSVG | implicit-coupling | `aosp-desktop/js/apps/settings.js` | 2 | `aosp-desktop/js/apps/settings-pages/apps.js`<br>`aosp-desktop/js/apps/settings.js` |
-| __getUnlockAnimStyle | implicit-coupling | `aosp-desktop/js/main.js` | 2 | `aosp-desktop/js/apps/settings.js`<br>`aosp-desktop/js/main.js` |
+| __getAppIconSVG | implicit-coupling | `aosp-desktop/js/apps/settings.js` | 6 | `aosp-desktop/js/apps/settings-pages/apps-installed.js` …等 6 处 |
+| __getUnlockAnimStyle | implicit-coupling | `aosp-desktop/js/main.js` | 2 | `aosp-desktop/js/apps/settings-pages/animation.js`<br>`aosp-desktop/js/main.js` |
 | __globalActions | implicit-coupling | `aosp-desktop/js/quick-settings.js` | 1 | `aosp-desktop/js/quick-settings.js` |
 | __handleIframeGesture | implicit-coupling | `aosp-desktop/js/main.js` | 1 | `aosp-desktop/js/main.js` |
 | __headsUpDebug | implicit-coupling | `aosp-desktop/js/notifications.js` | 1 | `aosp-desktop/js/notifications.js` |
 | __idleSlider | implicit-coupling | `aosp-desktop/apps/_shared/idle-slider.js` | 4 | `aosp-desktop/apps/_shared/idle-slider.js` …等 4 处 |
 | __initM3Controls | implicit-coupling | `aosp-desktop/js/m3-controls.js` | 1 | `aosp-desktop/js/m3-controls.js` |
-| __initWallpaperPage | implicit-coupling | `aosp-desktop/js/theme-engine.js` | 2 | `aosp-desktop/js/apps/settings.js`<br>`aosp-desktop/js/theme-engine.js` |
+| __initWallpaperPage | implicit-coupling | `aosp-desktop/js/theme-engine.js` | 2 | `aosp-desktop/js/apps/settings-pages/wallpaper-source.js`<br>`aosp-desktop/js/theme-engine.js` |
 | __initialAppsRef | implicit-coupling | `aosp-desktop/js/storage-stats.js` | 1 | `aosp-desktop/js/storage-stats.js` |
 | __installerCore | implicit-coupling | `aosp-desktop/js/installer-core.js` | 2 | `aosp-desktop/js/apps/installer.js`<br>`aosp-desktop/js/installer-core.js` |
 | __lastOpenSource | implicit-coupling | `aosp-desktop/js/app-window.js` | 1 | `aosp-desktop/js/app-window.js` |
@@ -134,11 +134,11 @@
 | __markupTest | test-hook | `aosp-desktop/js/screenshot-markup.js` | 1 | `aosp-desktop/js/screenshot-markup.js` |
 | __md3ErrForwardHooked | implicit-coupling | `aosp-desktop/js/main.js` | 1 | `aosp-desktop/js/main.js` |
 | __md3ErrorHub | sdk-facade | `aosp-desktop/js/error-hub.js` | 1 | `aosp-desktop/js/error-hub.js` |
-| __md3SliderSet | implicit-coupling | `aosp-desktop/js/apps/settings.js` | 3 | `aosp-desktop/js/apps/settings-pages/display.js`<br>`aosp-desktop/js/apps/settings-pages/sound.js`<br>`aosp-desktop/js/apps/settings.js` |
-| __md3SliderWatch | implicit-coupling | `aosp-desktop/js/apps/settings.js` | 3 | `aosp-desktop/js/apps/settings-pages/display.js`<br>`aosp-desktop/js/apps/settings-pages/sound.js`<br>`aosp-desktop/js/apps/settings.js` |
+| __md3SliderSet | implicit-coupling | `aosp-desktop/js/apps/settings.js` | 4 | `aosp-desktop/js/apps/settings-pages/developer.js` …等 4 处 |
+| __md3SliderWatch | implicit-coupling | `aosp-desktop/js/apps/settings.js` | 4 | `aosp-desktop/js/apps/settings-pages/developer.js` …等 4 处 |
 | __mdA11y | implicit-coupling | `aosp-desktop/apps/_shared/a11y.js` | 1 | `aosp-desktop/apps/_shared/a11y.js` |
 | __mdDialogA11y | implicit-coupling | `aosp-desktop/apps/_shared/dialog-a11y.js` | 21 | `aosp-desktop/apps/_shared/dialog-a11y.js` …等 21 处 |
-| __mdEscape | implicit-coupling | `aosp-desktop/apps/_shared/sanitize.js` | 37 | `aosp-desktop/apps/_shared/sanitize.js` …等 37 处 |
+| __mdEscape | implicit-coupling | `aosp-desktop/apps/_shared/sanitize.js` | 39 | `aosp-desktop/apps/_shared/sanitize.js` …等 39 处 |
 | __mdSanitize | implicit-coupling | `aosp-desktop/apps/_shared/sanitize.js` | 3 | `aosp-desktop/apps/_shared/sanitize.js`<br>`aosp-desktop/apps/calendar/index.html`<br>`aosp-desktop/apps/markdown/index.html` |
 | __mdToast | sdk-facade | `aosp-desktop/apps/_shared/md3-toast.js` | 11 | `aosp-desktop/apps/_shared/md3-toast.js` …等 11 处 |
 | __mediaGain | implicit-coupling | `aosp-desktop/js/media-service.js` | 1 | `aosp-desktop/js/media-service.js` |
@@ -153,7 +153,7 @@
 | __monetReroll | implicit-coupling | `aosp-desktop/js/theme-engine.js` | 2 | `aosp-desktop/js/theme-engine.js`<br>`aosp-desktop/js/theme-mode.js` |
 | __monetTest | test-hook | `aosp-desktop/js/theme-engine.js` | 1 | `aosp-desktop/js/theme-engine.js` |
 | __mpDeepLink | implicit-coupling | `aosp-desktop/apps/midi-player/index.html` | 2 | `aosp-desktop/apps/midi-player/app.mjs`<br>`aosp-desktop/apps/midi-player/index.html` |
-| __navBar | implicit-coupling | `aosp-desktop/js/nav-bar.js` | 2 | `aosp-desktop/js/apps/settings.js`<br>`aosp-desktop/js/nav-bar.js` |
+| __navBar | implicit-coupling | `aosp-desktop/js/nav-bar.js` | 3 | `aosp-desktop/js/apps/settings-pages/home.js`<br>`aosp-desktop/js/apps/settings-pages/navbar.js`<br>`aosp-desktop/js/nav-bar.js` |
 | __notesCore | implicit-coupling | `aosp-desktop/apps/notes/core.js` | 2 | `aosp-desktop/apps/notes/core.js`<br>`aosp-desktop/apps/notes/index.html` |
 | __notiCalSyncBound | implicit-coupling | `aosp-desktop/js/notifications.js` | 1 | `aosp-desktop/js/notifications.js` |
 | __notifHistoryToggle | implicit-coupling | `aosp-desktop/js/apps/settings-pages/notif.js` | 1 | `aosp-desktop/js/apps/settings-pages/notif.js` |
@@ -169,21 +169,21 @@
 | __openWallpaperSubView | implicit-coupling | `aosp-desktop/js/theme-engine.js` | 1 | `aosp-desktop/js/theme-engine.js` |
 | __parallelDebug | implicit-coupling | `aosp-desktop/js/app-window.js` | 1 | `aosp-desktop/js/app-window.js` |
 | __pdfCore | implicit-coupling | `aosp-desktop/apps/pdf/core.js` | 2 | `aosp-desktop/apps/pdf/core.js`<br>`aosp-desktop/apps/pdf/index.html` |
-| __permissions | implicit-coupling | `aosp-desktop/js/permissions.js` | 4 | `aosp-desktop/js/apps/settings.js` …等 4 处 |
+| __permissions | implicit-coupling | `aosp-desktop/js/permissions.js` | 4 | `aosp-desktop/js/apps/settings-pages/permissions.js` …等 4 处 |
 | __phoneCore | implicit-coupling | `aosp-desktop/apps/phone/core.js` | 2 | `aosp-desktop/apps/phone/core.js`<br>`aosp-desktop/apps/phone/index.html` |
 | __photoCore | implicit-coupling | `aosp-desktop/apps/photos/core.js` | 2 | `aosp-desktop/apps/photos/core.js`<br>`aosp-desktop/apps/photos/index.html` |
 | __pkgDesktopRoot | implicit-coupling | （无赋值形态·仅读取） | 1 | `aosp-desktop/js/apps/installer.js` |
 | __pkgIframeSelfHeal | implicit-coupling | `aosp-desktop/js/pkg/pkg-registry.js` | 1 | `aosp-desktop/js/pkg/pkg-registry.js` |
 | __pkgInstallerAPI | sdk-facade | `aosp-desktop/js/pkg/pkg-registry.js` | 5 | `aosp-desktop/js/apps/appstore.js` …等 5 处 |
 | __pkgSdkInstalled | implicit-coupling | `aosp-desktop/js/pkg-sdk.js` | 2 | `aosp-desktop/js/main.js`<br>`aosp-desktop/js/pkg-sdk.js` |
-| __profiles | implicit-coupling | `aosp-desktop/js/profiles.js` | 3 | `aosp-desktop/js/apps/settings.js`<br>`aosp-desktop/js/profiles.js`<br>`aosp-desktop/js/quick-settings.js` |
+| __profiles | implicit-coupling | `aosp-desktop/js/profiles.js` | 4 | `aosp-desktop/js/apps/settings-pages/home.js` …等 4 处 |
 | __pythonCore | implicit-coupling | `aosp-desktop/js/python-core.js` | 2 | `aosp-desktop/apps/python/index.html`<br>`aosp-desktop/js/python-core.js` |
 | __qsBrightness | implicit-coupling | `aosp-desktop/js/quick-settings.js` | 3 | `aosp-desktop/js/apps/settings-pages/display.js`<br>`aosp-desktop/js/apps/settings.js`<br>`aosp-desktop/js/quick-settings.js` |
 | __qsDebug | implicit-coupling | `aosp-desktop/js/gestures.js` | 2 | `aosp-desktop/js/back-pill.js`<br>`aosp-desktop/js/gestures.js` |
 | __qsNetworkSheet | implicit-coupling | `aosp-desktop/js/quick-settings.js` | 1 | `aosp-desktop/js/quick-settings.js` |
 | __qsPageState | implicit-coupling | `aosp-desktop/js/qs-pages.js` | 1 | `aosp-desktop/js/qs-pages.js` |
-| __qsTileState | implicit-coupling | `aosp-desktop/js/quick-settings.js` | 5 | `aosp-desktop/js/apps/settings-pages/display.js` …等 5 处 |
-| __qsToast | implicit-coupling | `aosp-desktop/js/quick-settings.js` | 2 | `aosp-desktop/js/apps/settings.js`<br>`aosp-desktop/js/quick-settings.js` |
+| __qsTileState | implicit-coupling | `aosp-desktop/js/quick-settings.js` | 7 | `aosp-desktop/js/apps/settings-pages/connected.js` …等 7 处 |
+| __qsToast | implicit-coupling | `aosp-desktop/js/quick-settings.js` | 3 | `aosp-desktop/js/apps/settings-pages/connected.js`<br>`aosp-desktop/js/apps/settings-pages/network.js`<br>`aosp-desktop/js/quick-settings.js` |
 | __radioCore | implicit-coupling | `aosp-desktop/js/radio-core.js` | 2 | `aosp-desktop/apps/radio/index.html`<br>`aosp-desktop/js/radio-core.js` |
 | __radioDeepLink | implicit-coupling | `aosp-desktop/apps/radio/index.html` | 1 | `aosp-desktop/apps/radio/index.html` |
 | __recorderCore | implicit-coupling | `aosp-desktop/js/recorder-core.js` | 3 | `aosp-desktop/js/apps/recorder.js`<br>`aosp-desktop/js/installer-core.js`<br>`aosp-desktop/js/recorder-core.js` |
@@ -197,14 +197,14 @@
 | __sceneMorphResync | implicit-coupling | `aosp-desktop/js/pull-down-gesture.js` | 2 | `aosp-desktop/js/pull-down-gesture.js`<br>`aosp-desktop/js/quick-settings.js` |
 | __screenRecord | implicit-coupling | `aosp-desktop/js/recent-apps.js` | 2 | `aosp-desktop/js/aosp/screen-record-dialog.js`<br>`aosp-desktop/js/recent-apps.js` |
 | __screenshot | implicit-coupling | `aosp-desktop/js/recent-apps.js` | 3 | `aosp-desktop/js/quick-settings.js`<br>`aosp-desktop/js/recent-apps.js`<br>`aosp-desktop/js/volume-dialog.js` |
-| __setSwitchChecked | implicit-coupling | `aosp-desktop/js/apps/settings.js` | 10 | `aosp-desktop/js/apps/settings-pages/a11y.js` …等 10 处 |
-| __setUnlockAnimStyle | implicit-coupling | `aosp-desktop/js/main.js` | 2 | `aosp-desktop/js/apps/settings.js`<br>`aosp-desktop/js/main.js` |
+| __setSwitchChecked | implicit-coupling | `aosp-desktop/js/apps/settings.js` | 13 | `aosp-desktop/js/apps/settings-pages/a11y.js` …等 13 处 |
+| __setUnlockAnimStyle | implicit-coupling | `aosp-desktop/js/main.js` | 2 | `aosp-desktop/js/apps/settings-pages/animation.js`<br>`aosp-desktop/js/main.js` |
 | __settingsA11yStore | implicit-coupling | `aosp-desktop/js/apps/settings-pages/a11y.js`<br>`aosp-desktop/js/apps/settings-pages/color-motion.js`<br>`aosp-desktop/js/apps/settings-pages/daltonizer.js`<br>`aosp-desktop/js/apps/settings-pages/text-reading.js` | 5 | `aosp-desktop/js/apps/settings-pages/a11y.js` …等 5 处 |
 | __settingsAccountsV833 | implicit-coupling | `aosp-desktop/js/apps/settings-pages/accounts.js` | 2 | `aosp-desktop/js/apps/settings-pages/accounts.js`<br>`aosp-desktop/js/apps/settings.js` |
 | __settingsAppsBridge | implicit-coupling | `aosp-desktop/js/apps/settings.js` | 2 | `aosp-desktop/js/apps/settings-pages/apps.js`<br>`aosp-desktop/js/apps/settings.js` |
 | __settingsCore | implicit-coupling | `aosp-desktop/js/settings-core.js` | 11 | `aosp-desktop/js/apps/settings-pages/a11y.js` …等 11 处 |
 | __settingsDisplayStore | implicit-coupling | `aosp-desktop/js/apps/settings-pages/display.js` | 1 | `aosp-desktop/js/apps/settings-pages/display.js` |
-| __settingsFolderUninstall | implicit-coupling | `aosp-desktop/js/apps/settings.js` | 1 | `aosp-desktop/js/apps/settings.js` |
+| __settingsFolderUninstall | implicit-coupling | `aosp-desktop/js/apps/settings.js` | 2 | `aosp-desktop/js/apps/settings-pages/apps-installed.js`<br>`aosp-desktop/js/apps/settings.js` |
 | __settingsLocationV829 | implicit-coupling | `aosp-desktop/js/apps/settings-pages/location.js` | 1 | `aosp-desktop/js/apps/settings-pages/location.js` |
 | __settingsMedia | implicit-coupling | `aosp-desktop/js/apps/settings.js` | 2 | `aosp-desktop/js/apps/settings-pages/sound.js`<br>`aosp-desktop/js/apps/settings.js` |
 | __settingsModesV830 | implicit-coupling | `aosp-desktop/js/apps/settings-pages/modes.js` | 2 | `aosp-desktop/js/apps/settings-pages/modes.js`<br>`aosp-desktop/js/apps/settings.js` |
@@ -212,8 +212,8 @@
 | __settingsSafetyV831 | implicit-coupling | `aosp-desktop/js/apps/settings-pages/safety.js` | 2 | `aosp-desktop/js/apps/settings-pages/safety.js`<br>`aosp-desktop/js/apps/settings.js` |
 | __settingsSoundStore | implicit-coupling | `aosp-desktop/js/apps/settings-pages/sound.js` | 2 | `aosp-desktop/js/apps/settings-pages/sound.js`<br>`aosp-desktop/js/apps/settings.js` |
 | __settingsTheme | implicit-coupling | `aosp-desktop/js/apps/settings.js` | 2 | `aosp-desktop/js/apps/settings-pages/display.js`<br>`aosp-desktop/js/apps/settings.js` |
-| __settingsTwoPaneMount | implicit-coupling | `aosp-desktop/js/apps/settings-two-pane.js` | 2 | `aosp-desktop/js/apps/settings-two-pane.js`<br>`aosp-desktop/js/apps/settings.js` |
-| __settingsTwoPaneReEval | implicit-coupling | `aosp-desktop/js/apps/settings-two-pane.js` | 2 | `aosp-desktop/js/apps/settings-two-pane.js`<br>`aosp-desktop/js/apps/settings.js` |
+| __settingsTwoPaneMount | implicit-coupling | `aosp-desktop/js/apps/settings-two-pane.js` | 2 | `aosp-desktop/js/apps/settings-pages/home.js`<br>`aosp-desktop/js/apps/settings-two-pane.js` |
+| __settingsTwoPaneReEval | implicit-coupling | `aosp-desktop/js/apps/settings-two-pane.js` | 2 | `aosp-desktop/js/apps/settings-pages/home.js`<br>`aosp-desktop/js/apps/settings-two-pane.js` |
 | __settingsTwoPaneSync | implicit-coupling | `aosp-desktop/js/apps/settings-two-pane.js` | 2 | `aosp-desktop/js/apps/settings-two-pane.js`<br>`aosp-desktop/js/page-stack.js` |
 | __sfx | implicit-coupling | `aosp-desktop/js/sound-haptics.js` | 2 | `aosp-desktop/js/apps/settings-pages/sound.js`<br>`aosp-desktop/js/sound-haptics.js` |
 | __shareSheet | implicit-coupling | `aosp-desktop/js/share-sheet.js` | 6 | `aosp-desktop/js/all-apps.js` …等 6 处 |
@@ -229,14 +229,14 @@
 | __splitRestoreForApp | implicit-coupling | `aosp-desktop/js/split-screen.js` | 2 | `aosp-desktop/js/app-window.js`<br>`aosp-desktop/js/split-screen.js` |
 | __splitResume | implicit-coupling | `aosp-desktop/js/split-screen.js` | 2 | `aosp-desktop/js/recent-apps.js`<br>`aosp-desktop/js/split-screen.js` |
 | __splitSuspend | implicit-coupling | `aosp-desktop/js/split-screen.js` | 2 | `aosp-desktop/js/recent-apps.js`<br>`aosp-desktop/js/split-screen.js` |
-| __state | implicit-coupling | （无赋值形态·仅读取） | 2 | `aosp-desktop/js/apps/settings-pages/apps.js`<br>`aosp-desktop/js/apps/settings.js` |
+| __state | implicit-coupling | （无赋值形态·仅读取） | 3 | `aosp-desktop/js/apps/settings-pages/apps-installed.js`<br>`aosp-desktop/js/apps/settings-pages/apps.js`<br>`aosp-desktop/js/apps/settings.js` |
 | __stocksCore | implicit-coupling | `aosp-desktop/apps/stocks/core.js` | 2 | `aosp-desktop/apps/stocks/core.js`<br>`aosp-desktop/apps/stocks/index.html` |
-| __storageStats | implicit-coupling | `aosp-desktop/js/storage-stats.js` | 4 | `aosp-desktop/js/apps/settings-two-pane.js` …等 4 处 |
+| __storageStats | implicit-coupling | `aosp-desktop/js/storage-stats.js` | 6 | `aosp-desktop/js/apps/settings-pages/home.js` …等 6 处 |
 | __sttCore | implicit-coupling | `aosp-desktop/js/stt-core.js` | 2 | `aosp-desktop/apps/stt/index.html`<br>`aosp-desktop/js/stt-core.js` |
 | __sttDeepLink | implicit-coupling | `aosp-desktop/apps/stt/index.html` | 1 | `aosp-desktop/apps/stt/index.html` |
 | __sttTest | test-hook | `aosp-desktop/apps/stt/index.html` | 1 | `aosp-desktop/apps/stt/index.html` |
 | __syncIframeApp | implicit-coupling | `aosp-desktop/js/iframe-app.js`<br>`aosp-desktop/js/main.js` | 4 | `aosp-desktop/js/iframe-app.js` …等 4 处 |
-| __system | sdk-facade | `aosp-desktop/js/main.js`<br>`aosp-desktop/js/pkg-sdk.js` | 36 | `aosp-desktop/apps/archive/index.html` …等 36 处 |
+| __system | sdk-facade | `aosp-desktop/js/main.js`<br>`aosp-desktop/js/pkg-sdk.js` | 43 | `aosp-desktop/apps/archive/index.html` …等 43 处 |
 | __tbTransientClaim | implicit-coupling | `aosp-desktop/js/gestures.js`<br>`aosp-desktop/js/taskbar-transient.js` | 2 | `aosp-desktop/js/gestures.js`<br>`aosp-desktop/js/taskbar-transient.js` |
 | __tbTransientThresholds | implicit-coupling | `aosp-desktop/js/taskbar-transient.js` | 2 | `aosp-desktop/js/gestures.js`<br>`aosp-desktop/js/taskbar-transient.js` |
 | __terminalCore | implicit-coupling | `aosp-desktop/js/terminal-core.js` | 2 | `aosp-desktop/apps/terminal/index.html`<br>`aosp-desktop/js/terminal-core.js` |
@@ -249,11 +249,11 @@
 | __tpSwipeBackActive | implicit-coupling | （无赋值形态·仅读取） | 1 | `aosp-desktop/js/apps/settings-two-pane.js` |
 | __tpVisualPrevIdx | implicit-coupling | `aosp-desktop/js/apps/settings-two-pane.js` | 2 | `aosp-desktop/js/app-window.js`<br>`aosp-desktop/js/apps/settings-two-pane.js` |
 | __translateCore | implicit-coupling | `aosp-desktop/apps/translate/core.js` | 2 | `aosp-desktop/apps/translate/core.js`<br>`aosp-desktop/apps/translate/index.html` |
-| __tryUnlockAnim | implicit-coupling | `aosp-desktop/js/main.js` | 2 | `aosp-desktop/js/apps/settings.js`<br>`aosp-desktop/js/main.js` |
+| __tryUnlockAnim | implicit-coupling | `aosp-desktop/js/main.js` | 2 | `aosp-desktop/js/apps/settings-pages/animation.js`<br>`aosp-desktop/js/main.js` |
 | __typingCore | implicit-coupling | `aosp-desktop/apps/typing/core.js` | 2 | `aosp-desktop/apps/typing/core.js`<br>`aosp-desktop/apps/typing/index.html` |
 | __typingUI | implicit-coupling | `aosp-desktop/apps/typing/index.html` | 1 | `aosp-desktop/apps/typing/index.html` |
 | __usageStore | implicit-coupling | `aosp-desktop/js/app-window.js` | 1 | `aosp-desktop/js/app-window.js` |
-| __vfs | implicit-coupling | `aosp-desktop/js/vfs.js` | 10 | `aosp-desktop/apps/music/index.html` …等 10 处 |
+| __vfs | implicit-coupling | `aosp-desktop/js/vfs.js` | 11 | `aosp-desktop/apps/music/index.html` …等 11 处 |
 | __videoWallpaper | implicit-coupling | `aosp-desktop/js/video-wallpaper.js` | 3 | `aosp-desktop/js/desktop-blur.js`<br>`aosp-desktop/js/theme-engine.js`<br>`aosp-desktop/js/video-wallpaper.js` |
 | __videoWallpaperApply | implicit-coupling | `aosp-desktop/js/video-wallpaper.js` | 1 | `aosp-desktop/js/video-wallpaper.js` |
 | __weatherCore | implicit-coupling | `aosp-desktop/apps/weather/core.js` | 2 | `aosp-desktop/apps/weather/core.js`<br>`aosp-desktop/apps/weather/index.html` |

@@ -550,3 +550,5 @@ S3 判据由「`<script` 标签数」精确化为「未单源化的内联脚本�
 **验收**：定向 33 文件 **733/733**（含 monolith-gate 20/20、`settings-structure` 14 例、`v286-refonly-core`）；浏览器实跑探针 3/3（主页 19 条一级行 + 双栏挂载、通知页面板模式 2 项渲染、存储页 AOSP 骨架 8 项注入，零 pageerror）；`e2e-dist 38/38`；全套生成件 `--check` 零漂移；注释门禁、`tsc --noEmit`、`check:dist-parity 5/5`；precache 380→395（15 个真身入列）。
 
 **不动项**：页面结构/文案/顺序/id/data-* 契约；宿主 `.md3-switch` 官方 Check/X 勾叉款；双栏导航链与 window 桥；试验田 26 组件、字体接入、涟漪 1/n 超越项、28 条 backup 分支。P3′（控件类名实现线裁决）与 P4′（S6 残留清零、S2 内联样式收敛）留待后续，仍按「改完即验、不攒批」。
+
+**CI 首推红灯续记（1aaac92 → 修复笔）**：定向集合只覆盖「块内专属断言」文件，CI 全量 vitest 另暴露 5 处旧水位——`audit-version-consumers` S3 与 `v223` A3 的版本提取链、`wallpaper-subpage` 页 13 懒激活窗口、`navbar-icons` navIcon 预览面均随对应内联脚本迁出 settings.js，改为按簇/直读真身重锚（S3 改全量 readdir 聚合，零硬编码文件名）；`globals-registry` 生成件按 `scan-globals --write` 再生（`__connDevAdd` definer 从 settings.js → connected.js，名字集合零增删），`v242` 最大消费面相对判定随簇扩容易主回 `__system`（43 > `__mdEscape` 39）重锚；`monolith-gate` C 组 `beforeAll` 加 30s 余量防全量审计（实测 3.3s）偶发 hook 超时。全部为口径随搬迁重锚，无断言删除、无阈值放宽。
