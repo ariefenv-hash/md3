@@ -342,7 +342,7 @@ describe('v8.54 #61 注册链（radio 系第 44 应用 · driving 后全库 45�
   });
   it('apps-data.js 导入 + 第 2 页数组（radio 系第 44 位 · v8.55 driving 末位）', () => {
     expect(APPSDATA_SRC.includes("import radio from './apps/radio.js'")).toBe(true);
-    expect(APPSDATA_SRC.includes('midiPlayer, ocr, stt, radio, driving,')).toBe(true);
+    expect(APPSDATA_SRC.includes('midiPlayer, ocr, radio, driving,')).toBe(true);
   });
   it('app-icons.js 「radio」图标在册（hsl 公式纪律）+ fixture 5 动态色声明', () => {
     expect(ICONS_SRC.includes("'radio': `<svg")).toBe(true);

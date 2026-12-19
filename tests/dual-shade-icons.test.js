@@ -142,8 +142,9 @@ describe('v7.85 Dual Shade 面板几何（OverlayShade.kt 同构）', () => {
     expect(css).not.toMatch(/\.dual-panel\.qs \{ right: 16px; \}/);
   });
 
-  it('关闭态 translateY(-105%) + 展开内容纵向 squish 0.92→1', () => {
-    expect(css).toMatch(/\.dual-panel \{[^}]*transform: translateY\(-105%\);/s);
+  it('关闭态完全退出屏幕（top + 投影余量）+ 展开内容纵向 squish 0.92→1', () => {
+    expect(css).toMatch(/\.dual-panel \{[^}]*transform: translateY\(calc\(-100% - var\(--md-status-bar-height, 30px\) - 56px\)\);/s);
+    expect(css).toContain('.dual-panel:not(.open) { box-shadow: none; }');
     expect(css).toMatch(/@keyframes dual-content-squish \{\s*0% \{ transform: scaleY\(0\.92\); \}/);
   });
 

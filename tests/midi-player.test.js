@@ -183,7 +183,7 @@ describe('v8.51 #56 core：深链 / 状态规范化', () => {
 describe('v8.51 #56 注册链：五件套', () => {
   it('apps-data.js：import midiPlayer + initialApps 末位（36 应用）', () => {
     expect(APPSDATA_SRC).toContain("import midiPlayer from './apps/midi-player.js'");
-    expect(APPSDATA_SRC).toMatch(/reaction, word, terminal, codeEditor, midiPlayer, ocr, stt, radio, driving, typing, markdown, chess, \/\/ v9\.13 #180[^\n]*\n\];/);
+    expect(APPSDATA_SRC).toMatch(/reaction, word, terminal, codeEditor, midiPlayer, ocr, radio, driving, typing, markdown, chess, \/\/ v9\.13 #180[^\n]*\n\];/);
   });
   it('apps/midi-player.js：id=midi-player · name=MIDI 播放器 · iframeAppContent', () => {
     expect(SHELL_SRC).toContain("id: 'midi-player'");

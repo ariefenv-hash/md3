@@ -17,6 +17,7 @@
 // 离开页面录音继续、回到页面由 app-page-active 触发列表刷新。电平条用 AnalyserNode 驱动。
 
 import { iframeAppContent } from '../iframe-app.js';
+import { sttPage } from './stt.js';
 import { ICONS } from '../icons.js';
 import { getAppIconSVG } from '../app-icons.js';
 import { requestPermission } from '../permissions.js';
@@ -757,6 +758,6 @@ export default {
     },
     // 用户实测收敛：语音转文字并入录音机户口，真身 apps/stt/ 保留被第二页引用；
     // 听写核 js/stt-core.js、历史双落盘、stt/start 深链零删减。
-    { title: '语音转文字', content: iframeAppContent('apps/stt/index.html') },
+    { title: sttPage.title, content: iframeAppContent('apps/stt/index.html') },
   ],
 };

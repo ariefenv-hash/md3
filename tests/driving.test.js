@@ -451,7 +451,7 @@ describe('v8.55 #62 注册链（第 45 应用）', () => {
   });
   it('apps-data.js 导入 + 第 2 页数组末位（第 45 位）', () => {
     expect(APPSDATA_SRC.includes("import driving from './apps/driving.js'")).toBe(true);
-    expect(APPSDATA_SRC.includes('midiPlayer, ocr, stt, radio, driving,')).toBe(true);
+    expect(APPSDATA_SRC.includes('midiPlayer, ocr, radio, driving,')).toBe(true);
   });
   it('app-icons.js 「driving」图标在册（hsl 公式纪律）+ fixture 5 动态色声明', () => {
     expect(ICONS_SRC.includes("'driving': `<svg")).toBe(true);

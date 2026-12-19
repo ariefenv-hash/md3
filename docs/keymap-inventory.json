@@ -94,7 +94,7 @@
       "note": "v8.22 消费语义：浮层实际收起时 stopImmediatePropagation 吞掉本次 Escape——阻断"
     },
     {
-      "site": "js/apps/recorder.js:264",
+      "site": "js/apps/recorder.js:265",
       "target": "element",
       "capture": false,
       "keys": [
@@ -665,8 +665,8 @@
     {
       "key": "Enter",
       "op": "===",
-      "site": "js/apps/recorder.js:265",
-      "contextSite": "js/apps/recorder.js:264",
+      "site": "js/apps/recorder.js:266",
+      "contextSite": "js/apps/recorder.js:265",
       "contextTarget": "element",
       "contextCapture": false
     },
@@ -1080,9 +1080,9 @@
     "spaceSites": 8
   },
   "boundary": {
-    "scannedFiles": 274,
-    "appLayerFiles": 62,
+    "scannedFiles": 275,
+    "appLayerFiles": 63,
     "iframeDirs": 36,
-    "nativeApps": 62
+    "nativeApps": 63
   }
 }

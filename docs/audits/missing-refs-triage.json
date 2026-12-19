@@ -1,13 +1,13 @@
 {
   "schema": 1,
-  "generated": "2026-12-13T09:03:39.159Z",
+  "generated": "2026-12-13T09:32:57.559Z",
   "method": "三态分诊（#316·#291 余量批）：抽取逻辑镜像 gen-test-prefix-inventory.mjs v2 三族正则；五态=断言位/守卫位/评论位（主轴）+输入位/伪影位（如实登记扩展）；跨候选优先级 artifact>guard>assertion>input>comment；处置全量 keep（守锚/守卫/数据面/伪影/历史实证）——评论位规范化仅限文档卫生头注不改账面。",
   "stats": {
-    "files": 31,
-    "refs": 42,
+    "files": 30,
+    "refs": 41,
     "assertion": 24,
     "guard": 4,
-    "input": 10,
+    "input": 9,
     "comment": 2,
     "artifact": 2
   },
@@ -110,10 +110,6 @@
     },
     {
       "file": "settings-expressive-plates.test.js",
-      "refs": 1
-    },
-    {
-      "file": "stt.test.js",
       "refs": 1
     },
     {
@@ -705,19 +701,6 @@
           "lineNo": 120,
           "line": "    expect(tp).toContain(\"from '../icons-aosp.js'\");",
           "state": "assertion"
-        }
-      ]
-    },
-    {
-      "file": "stt.test.js",
-      "ref": "aosp-desktop/js/apps/stt.js",
-      "state": "input",
-      "disposition": "keep（字符串字面量锚/VFS fixture/图遍历入参·数据面非路径面）",
-      "evidence": [
-        {
-          "lineNo": 14,
-          "line": "const SHELL_SRC = readFileSync(join(ROOT, 'aosp-desktop/js/apps/stt.js'), 'utf8');",
-          "state": "input"
         }
       ]
     },
