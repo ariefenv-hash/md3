@@ -1,11 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="108" height="108" viewBox="0 0 108 108">
-  <!-- monochrome 层 · msg · foreground 着色归一 #000000 / 空填充描边语义保留 / 系统 tint -->
-  <g transform="translate(4,4)">
-    <!-- 主体圆形对话气泡 -->
+  <!-- monochrome 层 · msg · 着色归一 #000000 / 小元素挖空为反白标识位 3 处 / 系统按 alpha tint -->
+  <defs><mask id="knockout-msg" maskUnits="userSpaceOnUse" x="0" y="0" width="108" height="108">
+    <rect width="108" height="108" fill="#ffffff"/>
+    <g transform="translate(4,4)">
+      <circle cx="36" cy="48" r="5" fill="#000000"/>
+      <circle cx="50" cy="48" r="5" fill="#000000"/>
+      <circle cx="64" cy="48" r="5" fill="#000000"/>
+    </g>
+  </mask></defs>
+  <g mask="url(#knockout-msg)" transform="translate(4,4)">
     <path d="M 50 18 C 32 18 18 31 18 47 C 18 56 23 64 30 69 L 26 82 L 40 76 C 43 77 47 78 50 78 C 68 78 82 65 82 47 C 82 31 68 18 50 18 Z" fill="#000000"/>
-    <!-- 3 颗内部纯色几何实心圆 -->
-    <circle cx="36" cy="48" r="5" fill="#000000"/>
-    <circle cx="50" cy="48" r="5" fill="#000000"/>
-    <circle cx="64" cy="48" r="5" fill="#000000"/>
   </g>
 </svg>

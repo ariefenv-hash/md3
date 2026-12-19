@@ -1,15 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="108" height="108" viewBox="0 0 108 108">
-  <!-- monochrome 层 · music · foreground 着色归一 #000000 / 空填充描边语义保留 / 系统 tint -->
-  <g transform="translate(4,4)">
-    <!-- 纯白黑胶圆形大底 -->
+  <!-- monochrome 层 · music · 着色归一 #000000 / 小元素挖空为反白标识位 5 处 / 系统按 alpha tint -->
+  <defs><mask id="knockout-music" maskUnits="userSpaceOnUse" x="0" y="0" width="108" height="108">
+    <rect width="108" height="108" fill="#ffffff"/>
+    <g transform="translate(4,4)">
+      <circle cx="40" cy="60" r="7" fill="#000000"/>
+      <circle cx="60" cy="52" r="7" fill="#000000"/>
+      <rect x="44" y="34" width="4" height="26" fill="#000000"/>
+      <rect x="64" y="26" width="4" height="26" fill="#000000"/>
+      <rect x="73" y="73" width="13" height="13" rx="3" fill="#000000"/>
+    </g>
+  </mask></defs>
+  <g mask="url(#knockout-music)" transform="translate(4,4)">
     <circle cx="50" cy="50" r="34" fill="#000000"/>
-    <!-- 内部深青双音符 (双实心圆 + 矩形连接梁) -->
-    <circle cx="40" cy="60" r="7" fill="#000000"/>
-    <circle cx="60" cy="52" r="7" fill="#000000"/>
-    <rect x="44" y="34" width="4" height="26" fill="#000000"/>
-    <rect x="64" y="26" width="4" height="26" fill="#000000"/>
     <polygon points="44,34 68,26 68,34 44,42" fill="#000000"/>
-    <!-- CyanWave 品牌青绿角标（brand-logo ::after 同源） -->
-    <rect x="73" y="73" width="13" height="13" rx="3" fill="#000000"/>
   </g>
 </svg>

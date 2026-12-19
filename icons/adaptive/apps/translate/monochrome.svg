@@ -1,11 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="108" height="108" viewBox="0 0 108 108">
-  <!-- monochrome 层 · translate · foreground 着色归一 #000000 / 空填充描边语义保留 / 系统 tint -->
+  <!-- monochrome 层 · translate · 着色归一 #000000 / 小元素挖空为反白标识位 0 处 / 系统按 alpha tint -->
   <g transform="translate(4,4)">
-    <!-- 左上白色对话方块 (带英文 A) -->
     <rect x="18" y="20" width="40" height="40" rx="10" fill="#000000"/>
-    <text x="38" y="48" font-size="24" font-family="-apple-system, sans-serif" font-weight="900" text-anchor="middle" fill="#000000">A</text>
-    <!-- 右下深蓝对话方块 (带汉字 文) -->
     <rect x="42" y="40" width="40" height="40" rx="10" fill="#000000"/>
-    <text x="62" y="68" font-size="22" font-family="-apple-system, sans-serif" font-weight="900" text-anchor="middle" fill="#000000">文</text>
   </g>
 </svg>

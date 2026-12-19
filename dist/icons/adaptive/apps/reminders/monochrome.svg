@@ -1,15 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="108" height="108" viewBox="0 0 108 108">
-  <!-- monochrome 层 · reminders · foreground 着色归一 #000000 / 空填充描边语义保留 / 系统 tint -->
-  <g transform="translate(4,4)">
+  <!-- monochrome 层 · reminders · 着色归一 #000000 / 小元素挖空为反白标识位 3 处 / 系统按 alpha tint -->
+  <defs><mask id="knockout-reminders" maskUnits="userSpaceOnUse" x="0" y="0" width="108" height="108">
+    <rect width="108" height="108" fill="#ffffff"/>
+    <g transform="translate(4,4)">
+      <circle cx="28" cy="30" r="8" fill="#000000"/>
+      <circle cx="28" cy="50" r="8" fill="#000000"/>
+      <circle cx="28" cy="70" r="8" fill="#000000"/>
+    </g>
+  </mask></defs>
+  <g mask="url(#knockout-reminders)" transform="translate(4,4)">
     <rect width="98" height="98" x="1" y="1" rx="23" fill="none" stroke="#000000" stroke-width="2"/>
-    <!-- 第 1 条 (蓝色圆) -->
-    <circle cx="28" cy="30" r="8" fill="#000000"/>
     <rect x="42" y="26" width="38" height="8" rx="4" fill="#000000"/>
-    <!-- 第 2 条 (红色圆) -->
-    <circle cx="28" cy="50" r="8" fill="#000000"/>
     <rect x="42" y="46" width="44" height="8" rx="4" fill="#000000"/>
-    <!-- 第 3 条 (琥珀圆) -->
-    <circle cx="28" cy="70" r="8" fill="#000000"/>
     <rect x="42" y="66" width="30" height="8" rx="4" fill="#000000"/>
   </g>
 </svg>

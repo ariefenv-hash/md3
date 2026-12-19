@@ -1,13 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="108" height="108" viewBox="0 0 108 108">
-  <!-- monochrome 层 · word · foreground 着色归一 #000000 / 空填充描边语义保留 / 系统 tint -->
-  <g transform="translate(4,4)">
-    <!-- 单词卡主体 -->
+  <!-- monochrome 层 · word · 着色归一 #000000 / 小元素挖空为反白标识位 4 处 / 系统按 alpha tint -->
+  <defs><mask id="knockout-word" maskUnits="userSpaceOnUse" x="0" y="0" width="108" height="108">
+    <rect width="108" height="108" fill="#ffffff"/>
+    <g transform="translate(4,4)">
+      <rect x="20" y="36" width="22" height="5" rx="2.5" fill="#000000"/>
+      <rect x="20" y="46" width="30" height="5" rx="2.5" fill="#000000"/>
+      <rect x="20" y="64" width="14" height="8" rx="4" fill="#000000"/>
+      <circle cx="70" cy="53" r="5" fill="#000000"/>
+    </g>
+  </mask></defs>
+  <g mask="url(#knockout-word)" transform="translate(4,4)">
     <rect x="14" y="26" width="44" height="54" rx="8" fill="#000000"/>
-    <rect x="20" y="36" width="22" height="5" rx="2.5" fill="#000000"/>
-    <rect x="20" y="46" width="30" height="5" rx="2.5" fill="#000000"/>
-    <rect x="20" y="64" width="14" height="8" rx="4" fill="#000000"/>
-    <!-- 发音声波（Web Speech 双声的隐喻） -->
-    <circle cx="70" cy="53" r="5" fill="#000000"/>
     <path d="M 79 45 a 11 11 0 0 1 0 16" stroke="#000000" stroke-width="4" fill="none" stroke-linecap="round"/>
     <path d="M 86 39 a 19.5 19.5 0 0 1 0 28" stroke="#000000" stroke-width="4" fill="none" stroke-linecap="round"/>
   </g>

@@ -3,8 +3,10 @@
 // 契约：aosp-desktop/js/app-icons.js 的 46 个模板由 gen-adaptive-icons.mjs 单一真源切出
 // background / foreground / monochrome 三层，零手工重画、零第二份几何。
 // 每套：108dp viewport、rx26 全出血底板、前景 translate(4,4) 居中、色值表达式沿用
-// 原模板（hsl(calc(var(--md-h,215) …)) 族随动态取色）；monochrome 为 foreground 着色
-// 归一 #000000 的产物，几何坐标逐值守恒、fill="none" 描边语义保留。
+// 原模板（hsl(calc(var(--md-h,215) …)) 族随动态取色）。
+// monochrome = 单色 + alpha：着色归一 #000000，面积 < 最大填充元素 0.35 的 circle/rect
+// 类元素经 <mask> 挖成透明洞作「反白标识位」（tint 后露底板，不再只剩一个影），
+// path/polygon 恒保留；knockout 索引由 index.json 单一真源登记。
 // 现有运行时渲染（APP_ICONS 模板串）零改动，纯增量资产。
 
 import { describe, it, expect } from 'vitest';
@@ -23,22 +25,23 @@ const index = JSON.parse(src('icons/adaptive/apps/index.json'));
 const blocks = [...appSrc.matchAll(/^  (\w+): `([\s\S]*?)`,/gm)].map((m) => ({ key: m[1], body: m[2] }));
 const keys = blocks.map((b) => b.key);
 const layer = (k, n) => `icons/adaptive/apps/${k}/${n}.svg`;
+const ELEMENT_RE = /<(?:path|circle|rect|g|ellipse|line|polygon|polyline)\b[^>]*>/g;
 
-/** 抽出 SVG 元素的几何属性序列（去着色，供 fg/mono 逐值比对） */
-const geometry = (s) => {
-  const tags = [...s.matchAll(/<(path|circle|rect|g|ellipse|line|polygon|polyline)\b([^>]*)>/g)];
-  return tags.map((m) => {
-    const attrs = [...m[2].matchAll(/([\w-]+)="([^"]*)"/g)]
-      .filter(([, k]) => !['fill', 'stroke', 'style'].includes(k))
-      .map(([a, k, v]) => `${k}=${v}`).join('|');
-    return `${m[1]}:${attrs}`;
-  });
+/** 几何签名：剔除着色与明度属性后的元素属性序列（供 fg/mono 逐值比对） */
+const sig = (t) => {
+  const m = t.match(/^<(\w+)\b([^>]*)>/);
+  if (!m) return t;
+  const attrs = [...m[2].matchAll(/([\w-]+)="([^"]*)"/g)]
+    .filter(([, k]) => !['fill', 'stroke', 'style', 'opacity', 'mask'].includes(k))
+    .map(([a, k, v]) => `${k}=${v}`).join('|');
+  return `${m[1]}:${attrs}${/fill="none"/.test(m[2]) ? ':none' : ''}`;
 };
-/** 归一后的几何序列（含 fill="none" 语义标记） */
-const shapeSig = (s) => [...s.matchAll(/<(path|circle|rect|g|ellipse|line|polygon|polyline)\b([^>]*)>/g)]
-  .map((m) => `${m[1]}:${[...m[2].matchAll(/([\w-]+)="([^"]*)"/g)]
-    .filter(([, k]) => !['fill', 'stroke', 'style'].includes(k))
-    .map(([a, k, v]) => `${k}=${v}`).join('|')}${/fill="none"/.test(m[2]) ? ':none' : ''}`);
+const elements = (s) => [...s.matchAll(ELEMENT_RE)].map((m) => m[0]);
+/** monochrome 里的两组元素：mask 挖空组 + 主剪影组 */
+const monoGroups = (s) => ({
+  knock: elements((s.match(/<mask\b[\s\S]*?<\/mask>/) || [''])[0]),
+  main: (() => { const gs = [...s.matchAll(/<g\b[^>]*>[\s\S]*?<\/g>/g)]; return gs.length ? elements(gs[gs.length - 1][0]) : []; })(),
+});
 
 describe('生成器与单一真源', () => {
   it('app-icons.js 恰 46 个模板，生成器按同源正则切全量', () => {
@@ -49,9 +52,10 @@ describe('生成器与单一真源', () => {
     expect(gen).toContain('逐字节一致');
   });
 
-  it('生成器同时保有 06 点阵 launcher 样板与索引生成件', () => {
+  it('生成器保有 06 点阵样板、挖空规则与索引生成件', () => {
     expect(gen).toContain('06 点阵 · grid');
-    expect(gen).toContain("join(ADAPTIVE, 'ic-launcher-background.svg')");
+    expect(gen).toContain('const KNOCKOUT_RATIO = 0.35');
+    expect(gen).toContain('const buildMonochrome = (key, elements)');
     expect(gen).toContain("join(APPS_DIR, 'index.json')");
   });
 });
@@ -74,9 +78,8 @@ describe('46 套三层全量在位与结构', () => {
       for (const s of [b, f, m]) expect(s, k).toContain('viewBox="0 0 108 108"');
       expect(b, k).toContain('<rect width="108" height="108" rx="26"');
       expect(f, k).toContain('<g transform="translate(4,4)">');
-      expect(m, k).toContain('<g transform="translate(4,4)">');
+      expect(m, k).toContain('transform="translate(4,4)"');
       expect(f, k).not.toContain('<rect width="108"');
-      expect(m, k).not.toContain('<rect width="108"');
     }
   });
 
@@ -96,25 +99,60 @@ describe('46 套三层全量在位与结构', () => {
     for (const { key, body } of blocks) {
       const inner = body.match(/<svg[^>]*>([\s\S]*?)<\/svg>/)[1];
       const baseM = inner.match(/<rect width="100" height="100" rx="24"[^>]*\/>/);
-      const rest = (inner.slice(0, baseM.index) + inner.slice(baseM.index + baseM[0].length));
+      const rest = inner.slice(0, baseM.index) + inner.slice(baseM.index + baseM[0].length);
       const fg = src(layer(key, 'foreground'));
-      for (const tag of [...rest.matchAll(/<(?:path|circle|rect|g|ellipse|line|polygon|polyline)\b[^>]*>/g)]) {
+      for (const tag of [...rest.matchAll(ELEMENT_RE)]) {
         expect(fg, key + ' ' + tag[0].slice(0, 50)).toContain(tag[0]);
       }
     }
   });
 });
 
-describe('monochrome 归一纪律', () => {
-  it('46 套 fg/mono 几何序列逐值守恒（含 fill="none" 语义）', () => {
+describe('monochrome 单色 + alpha 与反白标识位', () => {
+  it('46 套 fg/mono 几何逐值守恒：主剪影组 ∪ 挖空组按索引还原 = foreground 全序列', () => {
     for (const k of keys) {
-      expect(shapeSig(src(layer(k, 'monochrome'))), k).toEqual(shapeSig(src(layer(k, 'foreground'))));
+      const fg = elements(src(layer(k, 'foreground'))).slice(1); // 去掉外层 <g>
+      const mono = src(layer(k, 'monochrome'));
+      const g = monoGroups(mono);
+      const knockIdx = index.apps.find((r) => r.key === k).knockout;
+      // 按登记索引从 fg 取挖空元素，其余为主剪影
+      const wantKnock = knockIdx.map((i) => fg[i]);
+      const wantMain = fg.filter((_, i) => !knockIdx.includes(i));
+      expect(g.knock.slice(2).map(sig), k + ' knock').toEqual(wantKnock.map(sig)); // 去 mask 亮度底 rect + 外层 <g>
+      expect(g.main.slice(1).map(sig), k + ' main').toEqual(wantMain.map(sig));   // 去外层 <g>
+      expect(knockIdx.length + wantMain.length, k).toBe(fg.length);
     }
   });
 
-  it('monochrome 零 hsl / 零白 / 零渐变阴影，着色仅 #000000', () => {
+  it('36 套有反白标识位、共 121 处，mask id 逐套唯一', () => {
+    const withKnock = index.apps.filter((r) => r.knockout.length > 0);
+    expect(withKnock).toHaveLength(36);
+    expect(index.knockout_count).toBe(121);
+    expect(index.knockout_ratio).toBe(0.35);
+    const ids = [];
     for (const k of keys) {
       const s = src(layer(k, 'monochrome'));
+      const m = s.match(/<mask id="([^"]+)"/);
+      if (m) ids.push(m[1]);
+      expect((s.match(/<mask\b/g) || []).length, k).toBe(index.apps.find((r) => r.key === k).knockout.length ? 1 : 0);
+    }
+    expect(new Set(ids).size).toBe(ids.length);
+    expect(ids).toContain('knockout-msg');
+  });
+
+  it('mask 亮度底为白、挖空组着色为 #000000；tint 后形成反白洞', () => {
+    for (const r of index.apps.filter((a) => a.knockout.length)) {
+      const s = src(r.monochrome);
+      expect(s, r.key).toContain('<rect width="108" height="108" fill="#ffffff"/>');
+      const mask = s.match(/<mask\b[\s\S]*?<\/mask>/)[0];
+      const colors = [...mask.matchAll(/(?:fill|stroke)="(#[0-9a-fA-F]{3,8})"/g)].map((m) => m[1].toUpperCase());
+      expect(new Set(colors), r.key).toEqual(new Set(['#FFFFFF', '#000000']));
+    }
+  });
+
+  it('除 mask 亮度底外，monochrome 零 hsl / 零白 / 零渐变阴影，着色仅 #000000', () => {
+    for (const k of keys) {
+      const s = src(layer(k, 'monochrome')).replace(/<defs>[\s\S]*?<\/defs>/, '');
       expect(s, k).not.toMatch(/hsl\(|#FFFFFF|linear-gradient|radial-gradient|box-shadow|cubic-bezier/);
       const colors = [...s.matchAll(/(?:fill|stroke)="(#[0-9a-fA-F]{3,8})"/g)].map((m) => m[1].toUpperCase());
       expect(new Set(colors).size, k).toBeLessThanOrEqual(1);
@@ -124,7 +162,7 @@ describe('monochrome 归一纪律', () => {
 
   it('fill="none" 描边框数量 fg/mono 一致（不因归一被误填实）', () => {
     let n = 0;
-    const strip = (s) => s.replace(/<!--[\s\S]*?-->/g, ''); // 注释文本不参与属性计数
+    const strip = (s) => s.replace(/<!--[\s\S]*?-->/g, '');
     for (const k of keys) {
       const f = (strip(src(layer(k, 'foreground'))).match(/fill="none"/g) || []).length;
       const m = (strip(src(layer(k, 'monochrome'))).match(/fill="none"/g) || []).length;
@@ -134,7 +172,7 @@ describe('monochrome 归一纪律', () => {
     expect(n).toBeGreaterThan(0);
   });
 
-  it('143 件生成件零渐变零阴影（launcher 样板 + 138 应用层 + 索引）', () => {
+  it('143 件生成件零渐变零阴影', () => {
     const all = [];
     for (const k of keys) for (const l of ['background', 'foreground', 'monochrome']) all.push(src(layer(k, l)));
     for (const p of ['icons/adaptive/ic-launcher-background.svg', 'icons/adaptive/ic-launcher-foreground.svg',
@@ -161,12 +199,15 @@ describe('索引生成件与部署链', () => {
       }
       const attrs = src(r.background).match(/<rect[^>]*rx="26"([^>]*)\/>/)[1];
       expect(r.dynamic).toBe(attrs.includes('var(--md-h'));
+      expect(Array.isArray(r.knockout)).toBe(true);
     }
   });
 
-  it('索引如实登记 72dp 安全区口径，不虚报逐元素合规', () => {
+  it('索引如实登记挖空口径与 72dp 安全区边界，不虚报逐元素合规', () => {
     expect(index.safe_zone).toBe(72);
     expect(index.note).toContain('72dp 安全区由系统遮罩裁切保证');
+    expect(index.note).toContain('反白标识位');
+    expect(index.note).toContain('单色 + alpha');
   });
 
   it('icons/ 整目录复制链覆盖 adaptive/apps（原样复制，不枚举具体文件）', () => {

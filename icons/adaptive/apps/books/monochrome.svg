@@ -1,12 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="108" height="108" viewBox="0 0 108 108">
-  <!-- monochrome 层 · books · foreground 着色归一 #000000 / 空填充描边语义保留 / 系统 tint -->
-  <g transform="translate(4,4)">
-    <!-- 白色双翼展开书页 (方圆结合) -->
+  <!-- monochrome 层 · books · 着色归一 #000000 / 小元素挖空为反白标识位 1 处 / 系统按 alpha tint -->
+  <defs><mask id="knockout-books" maskUnits="userSpaceOnUse" x="0" y="0" width="108" height="108">
+    <rect width="108" height="108" fill="#ffffff"/>
+    <g transform="translate(4,4)">
+      <circle cx="50" cy="24" r="6" fill="#000000"/>
+    </g>
+  </mask></defs>
+  <g mask="url(#knockout-books)" transform="translate(4,4)">
     <path d="M 20 34 C 20 34 32 30 50 36 L 50 76 C 32 70 20 74 20 74 Z" fill="#000000"/>
     <path d="M 80 34 C 80 34 68 30 50 36 L 50 76 C 68 70 80 74 80 74 Z" fill="#000000"/>
-    <!-- 书脊中心分隔 -->
     <line x1="50" y1="36" x2="50" y2="76" stroke="#000000" stroke-width="2"/>
-    <!-- 顶部金黄阅读圆章 -->
-    <circle cx="50" cy="24" r="6" fill="#000000"/>
   </g>
 </svg>

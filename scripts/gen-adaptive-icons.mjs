@@ -85,6 +85,48 @@ const toMonochrome = (s) => s
   .replace(/fill="#[0-9a-fA-F]{3,8}"/g, 'fill="#000000"')
   .replace(/stroke="#[0-9a-fA-F]{3,8}"/g, 'stroke="#000000"');
 
+// ---- 标识位判定：大元素保留作主剪影，小元素挖成透明洞（tint 后反白标识） ----
+// 面积仅用于分主次，不参与几何输出：circle 取 r²、rect 取 w×h、polygon/path 取坐标包围盒。
+// path / polygon 恒保留（主形状通常为此两类，避免 dice 六边形、四瓣轮廓被误挖）。
+const ELEMENT_RE = /<(?:path|circle|rect|g|ellipse|line|polygon|polyline)\b[^>]*>/g;
+const isFill = (t) => /\bfill="(?!none)/.test(t) || /style="fill:hsl/.test(t);
+const knockable = (t) => /^<(?:circle|rect|ellipse|line)\b/.test(t);
+const elementArea = (t) => {
+  const r = t.match(/\br="([\d.]+)"/);
+  if (r) return Number(r[1]) ** 2;
+  const wh = t.match(/\bwidth="([\d.]+)"[^>]*\bheight="([\d.]+)"/);
+  if (wh) return Number(wh[1]) * Number(wh[2]);
+  const nums = (m) => m ? [...m[1].matchAll(/-?\d+(?:\.\d+)?/g)].map((x) => Number(x[0])) : null;
+  const pts = nums(t.match(/\bpoints="([^"]+)"/));
+  const d = nums(t.match(/\bd="([^"]+)"/));
+  const a = pts || d;
+  if (a && a.length >= 4) {
+    const xs = a.filter((_, i) => i % 2 === 0), ys = a.filter((_, i) => i % 2 === 1);
+    return (Math.max(...xs) - Math.min(...xs)) * (Math.max(...ys) - Math.min(...ys));
+  }
+  return 0;
+};
+const KNOCKOUT_RATIO = 0.35; // 面积 < 最大填充元素 × 0.35 且为 circle/rect 类 → 标识位
+
+/** 由 foreground 元素序列构造单色 + alpha 的 monochrome 层内部 */
+const buildMonochrome = (key, elements) => {
+  const fills = elements.map((t, i) => (isFill(t) ? i : -1)).filter((i) => i >= 0);
+  const sizes = new Map(fills.map((i) => [i, elementArea(elements[i])]));
+  const max = fills.length ? Math.max(...sizes.values()) : 0;
+  const knock = fills.filter((i) => knockable(elements[i]) && sizes.get(i) < max * KNOCKOUT_RATIO);
+  const main = elements.filter((_, i) => !knock.includes(i)).map(toMonochrome);
+  const masked = knock.map((i) => toMonochrome(elements[i]));
+  const defs = masked.length
+    ? `  <defs><mask id="knockout-${key}" maskUnits="userSpaceOnUse" x="0" y="0" width="${VIEW}" height="${VIEW}">\n`
+      + `    <rect width="${VIEW}" height="${VIEW}" fill="#ffffff"/>\n`
+      + `    <g transform="translate(${OFFSET},${OFFSET})">\n`
+      + masked.map((t) => '      ' + t).join('\n') + '\n    </g>\n  </mask></defs>\n'
+    : '';
+  const body = `  <g${masked.length ? ` mask="url(#knockout-${key})"` : ''} transform="translate(${OFFSET},${OFFSET})">\n`
+    + main.map((t) => '    ' + t).join('\n') + '\n  </g>\n';
+  return { inner: defs + body, knock };
+};
+
 const indexRows = [];
 for (const { key, body } of blocks) {
   const innerM = body.match(/<svg[^>]*>([\s\S]*?)<\/svg>/);
@@ -95,10 +137,12 @@ for (const { key, body } of blocks) {
   const baseAttrs = baseM[1].trim();
   const restRaw = inner.slice(0, baseM.index) + inner.slice(baseM.index + baseM[0].length);
   if (inner.slice(0, baseM.index).trim()) throw new Error(`[adaptive-icons] ${key}: 底板非首个元素`);
-  // 仅规整空白与缩进；注释文本、坐标、色值表达式逐字保留
+  // foreground：仅规整空白与缩进；注释文本、坐标、色值表达式逐字保留
   const indent = (s) => s.trim().split('\n').map((l) => '    ' + l.trimStart()).join('\n');
   const fgInner = `  <g transform="translate(${OFFSET},${OFFSET})">\n${indent(restRaw)}\n  </g>\n`;
-  const monoInner = `  <g transform="translate(${OFFSET},${OFFSET})">\n${indent(toMonochrome(restRaw))}\n  </g>\n`;
+  // monochrome：程序化归一 + 标识位挖空；几何坐标逐值守恒，装饰性注释不参与
+  const elements = [...restRaw.matchAll(ELEMENT_RE)].map((m) => m[0]);
+  const mono = buildMonochrome(key, elements);
   const dynamic = baseAttrs.includes('var(--md-h');
   const dir = join(APPS_DIR, key);
   const rel = (name) => `icons/adaptive/apps/${key}/${name}.svg`;
@@ -112,8 +156,8 @@ for (const { key, body } of blocks) {
       `foreground 层 · ${key} · 100dp 原设计平移 ${OFFSET} 居中 / 透明底 / 坐标与色值一字未改`, fgInner));
   put(join(dir, 'monochrome.svg'),
     svgDoc(VIEW, VIEW,
-      `monochrome 层 · ${key} · foreground 着色归一 #000000 / 空填充描边语义保留 / 系统 tint`,
-      monoInner));
+      `monochrome 层 · ${key} · 着色归一 #000000 / 小元素挖空为反白标识位 ${mono.knock.length} 处 / 系统按 alpha tint`,
+      mono.inner));
 
   indexRows.push({
     key,
@@ -121,6 +165,7 @@ for (const { key, body } of blocks) {
     foreground: rel('foreground'),
     monochrome: rel('monochrome'),
     dynamic,
+    knockout: mono.knock,
   });
 }
 
@@ -133,9 +178,11 @@ const index = {
   foreground_offset: OFFSET,
   safe_zone: 72,
   layers: ['background', 'foreground', 'monochrome'],
-  note: 'foreground 沿用 app-icons 100dp 设计平移 4 居中；72dp 安全区由系统遮罩裁切保证，不虚报逐元素合规。background 的 hsl(calc(var(--md-h,215) …)) 族随宿主动态取色，独立文档回退 215。',
+  note: 'foreground 沿用 app-icons 100dp 设计平移 4 居中；72dp 安全区由系统遮罩裁切保证，不虚报逐元素合规。background 的 hsl(calc(var(--md-h,215) …)) 族随宿主动态取色，独立文档回退 215。monochrome 为单色 + alpha：面积 < 最大填充元素 0.35 的 circle/rect 类元素挖成透明洞作反白标识位（tint 后露底板），path/polygon 恒保留；knockout 登记的是 foreground 元素序列 0-based 索引。',
+  knockout_ratio: KNOCKOUT_RATIO,
   count: indexRows.length,
   dynamic_count: indexRows.filter((r) => r.dynamic).length,
+  knockout_count: indexRows.reduce((n, r) => n + r.knockout.length, 0),
   apps: indexRows,
 };
 put(join(APPS_DIR, 'index.json'), JSON.stringify(index, null, 2) + '\n');

@@ -1,14 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="108" height="108" viewBox="0 0 108 108">
-  <!-- monochrome 层 · camera · foreground 着色归一 #000000 / 空填充描边语义保留 / 系统 tint -->
-  <g transform="translate(4,4)">
-    <!-- 顶部闪光灯与快门方形 -->
-    <rect x="28" y="18" width="18" height="8" rx="3" fill="#000000"/>
-    <circle cx="72" cy="28" r="5" fill="#000000"/>
-    <!-- 镜头外圈 (中性灰圆) -->
+  <!-- monochrome 层 · camera · 着色归一 #000000 / 小元素挖空为反白标识位 3 处 / 系统按 alpha tint -->
+  <defs><mask id="knockout-camera" maskUnits="userSpaceOnUse" x="0" y="0" width="108" height="108">
+    <rect width="108" height="108" fill="#ffffff"/>
+    <g transform="translate(4,4)">
+      <rect x="28" y="18" width="18" height="8" rx="3" fill="#000000"/>
+      <circle cx="72" cy="28" r="5" fill="#000000"/>
+      <circle cx="50" cy="54" r="12" fill="#000000"/>
+    </g>
+  </mask></defs>
+  <g mask="url(#knockout-camera)" transform="translate(4,4)">
     <circle cx="50" cy="54" r="28" fill="#000000"/>
-    <!-- 镜头中圈 (皇家蓝纯圆) -->
     <circle cx="50" cy="54" r="20" fill="#000000"/>
-    <!-- 镜头瞳孔 (黑曜深蓝圆) -->
-    <circle cx="50" cy="54" r="12" fill="#000000"/>
   </g>
 </svg>

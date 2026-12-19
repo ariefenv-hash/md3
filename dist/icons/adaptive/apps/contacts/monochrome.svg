@@ -1,12 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="108" height="108" viewBox="0 0 108 108">
-  <!-- monochrome 层 · contacts · foreground 着色归一 #000000 / 空填充描边语义保留 / 系统 tint -->
-  <g transform="translate(4,4)">
-    <!-- 右侧 3 个纯色索引方块 -->
-    <rect x="80" y="24" width="8" height="12" rx="3" fill="#000000"/>
-    <rect x="80" y="44" width="8" height="12" rx="3" fill="#000000"/>
-    <rect x="80" y="64" width="8" height="12" rx="3" fill="#000000"/>
-    <!-- 纯白人物头像 (实心圆 + 弧形半身) -->
-    <circle cx="46" cy="38" r="14" fill="#000000"/>
+  <!-- monochrome 层 · contacts · 着色归一 #000000 / 小元素挖空为反白标识位 4 处 / 系统按 alpha tint -->
+  <defs><mask id="knockout-contacts" maskUnits="userSpaceOnUse" x="0" y="0" width="108" height="108">
+    <rect width="108" height="108" fill="#ffffff"/>
+    <g transform="translate(4,4)">
+      <rect x="80" y="24" width="8" height="12" rx="3" fill="#000000"/>
+      <rect x="80" y="44" width="8" height="12" rx="3" fill="#000000"/>
+      <rect x="80" y="64" width="8" height="12" rx="3" fill="#000000"/>
+      <circle cx="46" cy="38" r="14" fill="#000000"/>
+    </g>
+  </mask></defs>
+  <g mask="url(#knockout-contacts)" transform="translate(4,4)">
     <path d="M 22 74 C 22 58 70 58 70 74 Z" fill="#000000"/>
   </g>
 </svg>

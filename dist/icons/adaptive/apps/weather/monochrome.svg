@@ -1,12 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="108" height="108" viewBox="0 0 108 108">
-  <!-- monochrome 层 · weather · foreground 着色归一 #000000 / 空填充描边语义保留 / 系统 tint -->
-  <g transform="translate(4,4)">
-    <!-- 金黄太阳实心圆 -->
+  <!-- monochrome 层 · weather · 着色归一 #000000 / 小元素挖空为反白标识位 2 处 / 系统按 alpha tint -->
+  <defs><mask id="knockout-weather" maskUnits="userSpaceOnUse" x="0" y="0" width="108" height="108">
+    <rect width="108" height="108" fill="#ffffff"/>
+    <g transform="translate(4,4)">
+      <circle cx="34" cy="62" r="14" fill="#000000"/>
+      <circle cx="70" cy="62" r="12" fill="#000000"/>
+    </g>
+  </mask></defs>
+  <g mask="url(#knockout-weather)" transform="translate(4,4)">
     <circle cx="64" cy="38" r="18" fill="#000000"/>
-    <!-- 纯白几何云朵 (由三个实心圆与底座圆角矩形组合) -->
-    <circle cx="34" cy="62" r="14" fill="#000000"/>
     <circle cx="52" cy="52" r="18" fill="#000000"/>
-    <circle cx="70" cy="62" r="12" fill="#000000"/>
     <rect x="34" y="60" width="36" height="16" fill="#000000"/>
   </g>
 </svg>
