@@ -223,7 +223,7 @@ describe('v8.51 #56 注册链：五件套', () => {
     expect(FIXTURE.icons['midi-player'].dynamic).toBe(5);
     expect(FIXTURE.icons['midi-player'].colors).toHaveLength(5);
     const total = Object.values(FIXTURE.icons).reduce((s, v) => s + (v.colors || []).length, 0);
-    expect(total).toBe(282); // v11.50 #250：ping 重绘 fixture 7→8（chess 后 281 → 282）
+    expect(total).toBe(226); // 退役 9 枚图标随户口一并移除：282 → 226（动态公式集合守恒）
   });
 });
 

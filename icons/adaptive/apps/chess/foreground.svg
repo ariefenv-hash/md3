@@ -1,7 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="108" height="108" viewBox="0 0 108 108">
   <!-- foreground 层 · chess · 100dp 原设计平移 4 居中 / 透明底 / 坐标与色值一字未改 -->
   <g transform="translate(4,4)">
-    <path d="M 22 30 L 46 30 L 46 54 L 22 54 Z M 54 30 L 78 30 L 78 54 L 54 54 Z M 22 62 L 46 62 L 46 86 L 22 86 Z M 54 62 L 78 62 L 78 86 L 54 86 Z" fill="none" stroke-width="3" stroke-linejoin="round" opacity="0.55" style="stroke:hsl(var(--md-h,215) 30% 60%)"/>
-    <path d="M 40 78 C 38 62 46 50 58 44 L 54 38 L 62 34 L 66 40 C 72 42 76 50 74 60 L 62 60 C 62 54 58 52 54 54 C 48 58 48 68 52 78 Z" fill="none" stroke-width="4" stroke-linejoin="round" style="stroke:hsl(calc(var(--md-h,215) - 55) 75% 68%)"/>
+    <path d="M 18 20 L 46 20 L 46 48 L 18 48 Z M 54 20 L 82 20 L 82 48 L 54 48 Z M 18 56 L 46 56 L 46 84 L 18 84 Z M 54 56 L 82 56 L 82 84 L 54 84 Z" fill="none" stroke-width="2.5" stroke-linejoin="round" opacity="0.42" style="stroke:hsl(var(--md-h,215) 30% 60%)"/>
+    <path d="M 28 76 L 28 64 C 28 55 34 47 43 43 L 39 30 L 47 25 L 54 33 L 61 31 C 70 35 76 44 76 54 L 76 60 L 64 60 C 62 54 58 52 54 54 C 48 58 45 66 45 76 Z" fill="#FFFFFF"/>
+    <circle cx="49" cy="45" r="2.6" fill="#18181B"/>
+    <path d="M 32 80 L 68 80" fill="none" stroke-width="4" stroke-linecap="round" style="stroke:hsl(calc(var(--md-h,215) - 55) 75% 68%)"/>
   </g>
 </svg>

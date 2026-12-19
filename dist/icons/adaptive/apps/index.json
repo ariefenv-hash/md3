@@ -1,6 +1,6 @@
 {
   "generator": "scripts/gen-adaptive-icons.mjs",
-  "source": "aosp-desktop/js/app-icons.js（46 个模板）",
+  "source": "aosp-desktop/js/app-icons.js（APP_ICONS 本体模板，含连字符引号 key）",
   "viewport": 108,
   "base_rx": 26,
   "foreground_offset": 4,
@@ -12,9 +12,9 @@
   ],
   "note": "foreground 沿用 app-icons 100dp 设计平移 4 居中；72dp 安全区由系统遮罩裁切保证，不虚报逐元素合规。background 的 hsl(calc(var(--md-h,215) …)) 族随宿主动态取色，独立文档回退 215。monochrome 为单色 + alpha：面积 < 最大填充元素 0.35、非白色、circle/rect 类元素挖成透明洞作反白标识位（tint 后露底板）；白色是主体/高光一律保留，path/polygon 恒保留；knockout 登记的是 foreground 元素序列 0-based 索引。mask 挂在无 transform 的根 g 上，挖空组与主剪影组显式同构平移，杜绝跨渲染管线的 4dp 偏位错位。",
   "knockout_ratio": 0.35,
-  "count": 46,
-  "dynamic_count": 36,
-  "knockout_count": 87,
+  "count": 43,
+  "dynamic_count": 34,
+  "knockout_count": 76,
   "apps": [
     {
       "key": "msg",
@@ -249,7 +249,11 @@
       "monochrome": "icons/adaptive/apps/game2048/monochrome.svg",
       "dynamic": true,
       "knockout": [
-        5
+        1,
+        2,
+        3,
+        4,
+        6
       ]
     },
     {
@@ -288,10 +292,8 @@
       "background": "icons/adaptive/apps/threes/background.svg",
       "foreground": "icons/adaptive/apps/threes/foreground.svg",
       "monochrome": "icons/adaptive/apps/threes/monochrome.svg",
-      "dynamic": false,
+      "dynamic": true,
       "knockout": [
-        0,
-        1,
         4,
         5,
         6,
@@ -312,18 +314,6 @@
         8,
         9,
         10
-      ]
-    },
-    {
-      "key": "gravity",
-      "background": "icons/adaptive/apps/gravity/background.svg",
-      "foreground": "icons/adaptive/apps/gravity/foreground.svg",
-      "monochrome": "icons/adaptive/apps/gravity/monochrome.svg",
-      "dynamic": true,
-      "knockout": [
-        3,
-        4,
-        5
       ]
     },
     {
@@ -403,60 +393,48 @@
       ]
     },
     {
-      "key": "piano",
-      "background": "icons/adaptive/apps/piano/background.svg",
-      "foreground": "icons/adaptive/apps/piano/foreground.svg",
-      "monochrome": "icons/adaptive/apps/piano/monochrome.svg",
-      "dynamic": true,
-      "knockout": [
-        1,
-        10,
-        11,
-        12,
-        13,
-        14,
-        15
-      ]
-    },
-    {
-      "key": "bytebeat",
-      "background": "icons/adaptive/apps/bytebeat/background.svg",
-      "foreground": "icons/adaptive/apps/bytebeat/foreground.svg",
-      "monochrome": "icons/adaptive/apps/bytebeat/monochrome.svg",
-      "dynamic": true,
-      "knockout": [
-        1,
-        8
-      ]
-    },
-    {
-      "key": "python",
-      "background": "icons/adaptive/apps/python/background.svg",
-      "foreground": "icons/adaptive/apps/python/foreground.svg",
-      "monochrome": "icons/adaptive/apps/python/monochrome.svg",
-      "dynamic": true,
-      "knockout": [
-        1,
-        3,
-        5,
-        7
-      ]
-    },
-    {
-      "key": "ping",
-      "background": "icons/adaptive/apps/ping/background.svg",
-      "foreground": "icons/adaptive/apps/ping/foreground.svg",
-      "monochrome": "icons/adaptive/apps/ping/monochrome.svg",
+      "key": "code-editor",
+      "background": "icons/adaptive/apps/code-editor/background.svg",
+      "foreground": "icons/adaptive/apps/code-editor/foreground.svg",
+      "monochrome": "icons/adaptive/apps/code-editor/monochrome.svg",
       "dynamic": true,
       "knockout": []
     },
     {
-      "key": "drawcircle",
-      "background": "icons/adaptive/apps/drawcircle/background.svg",
-      "foreground": "icons/adaptive/apps/drawcircle/foreground.svg",
-      "monochrome": "icons/adaptive/apps/drawcircle/monochrome.svg",
+      "key": "midi-player",
+      "background": "icons/adaptive/apps/midi-player/background.svg",
+      "foreground": "icons/adaptive/apps/midi-player/foreground.svg",
+      "monochrome": "icons/adaptive/apps/midi-player/monochrome.svg",
+      "dynamic": true,
+      "knockout": [
+        5
+      ]
+    },
+    {
+      "key": "ocr",
+      "background": "icons/adaptive/apps/ocr/background.svg",
+      "foreground": "icons/adaptive/apps/ocr/foreground.svg",
+      "monochrome": "icons/adaptive/apps/ocr/monochrome.svg",
       "dynamic": true,
       "knockout": []
+    },
+    {
+      "key": "radio",
+      "background": "icons/adaptive/apps/radio/background.svg",
+      "foreground": "icons/adaptive/apps/radio/foreground.svg",
+      "monochrome": "icons/adaptive/apps/radio/monochrome.svg",
+      "dynamic": true,
+      "knockout": []
+    },
+    {
+      "key": "driving",
+      "background": "icons/adaptive/apps/driving/background.svg",
+      "foreground": "icons/adaptive/apps/driving/foreground.svg",
+      "monochrome": "icons/adaptive/apps/driving/monochrome.svg",
+      "dynamic": true,
+      "knockout": [
+        5
+      ]
     },
     {
       "key": "typing",
@@ -478,28 +456,14 @@
       "knockout": []
     },
     {
-      "key": "archive",
-      "background": "icons/adaptive/apps/archive/background.svg",
-      "foreground": "icons/adaptive/apps/archive/foreground.svg",
-      "monochrome": "icons/adaptive/apps/archive/monochrome.svg",
-      "dynamic": true,
-      "knockout": []
-    },
-    {
-      "key": "pdf",
-      "background": "icons/adaptive/apps/pdf/background.svg",
-      "foreground": "icons/adaptive/apps/pdf/foreground.svg",
-      "monochrome": "icons/adaptive/apps/pdf/monochrome.svg",
-      "dynamic": true,
-      "knockout": []
-    },
-    {
       "key": "chess",
       "background": "icons/adaptive/apps/chess/background.svg",
       "foreground": "icons/adaptive/apps/chess/foreground.svg",
       "monochrome": "icons/adaptive/apps/chess/monochrome.svg",
       "dynamic": true,
-      "knockout": []
+      "knockout": [
+        2
+      ]
     }
   ]
 }

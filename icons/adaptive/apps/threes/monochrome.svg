@@ -1,29 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="108" height="108" viewBox="0 0 108 108">
-  <!-- monochrome 层 · threes · 着色归一 #000000 / 小元素挖空为反白标识位 6 处 / 系统按 alpha tint -->
+  <!-- monochrome 层 · threes · 着色归一 #000000 / 小元素挖空为反白标识位 4 处 / 系统按 alpha tint -->
   <defs><mask id="knockout-threes" maskUnits="userSpaceOnUse" x="0" y="0" width="108" height="108">
     <rect width="108" height="108" fill="#ffffff"/>
     <g transform="translate(4,4)">
-      <rect x="12" y="24" width="22" height="36" rx="6" fill="#000000"/>
-      <rect x="66" y="24" width="22" height="36" rx="6" fill="#000000"/>
-      <circle cx="43" cy="46.5" r="2.2" fill="#000000"/>
-      <circle cx="57" cy="46.5" r="2.2" fill="#000000"/>
-      <circle cx="37.5" cy="49" r="1.5" fill="#000000" opacity="0.85"/>
-      <circle cx="62.5" cy="49" r="1.5" fill="#000000" opacity="0.85"/>
+      <circle cx="24" cy="82" r="3.5" fill="#000000"/>
+      <circle cx="76" cy="82" r="3.5" fill="#000000"/>
+      <rect x="34" y="85" width="32" height="3" rx="1.5" fill="#000000"/>
+      <rect x="46" y="90" width="8" height="3" rx="1.5" fill="#000000"/>
     </g>
   </mask></defs>
   <g mask="url(#knockout-threes)">
     <g transform="translate(4,4)">
-      <!-- 左侧蓝色卡牌 1 -->
-      <text x="23" y="49" font-size="18" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-weight="900" text-anchor="middle" fill="#000000">1</text>
-      <!-- 右侧红色卡牌 2 -->
-      <text x="77" y="49" font-size="18" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-weight="900" text-anchor="middle" fill="#000000">2</text>
-      <!-- 中间主角卡牌 3 (白底纯净卡牌，清晰上下二段式结构：上方颜文字表情，下方数字3) -->
-      <rect x="27" y="32" width="46" height="56" rx="10" fill="#000000"/>
-      <rect x="27" y="32" width="46" height="56" rx="10" fill="none" stroke="#000000" stroke-width="2"/>
-      <!-- 上方：颜文字表情 (Kaomoji) -->
-      <path d="M 46.5 51 Q 50 54.5 53.5 51" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round"/>
-      <!-- 下方：数字 3 (明显分离，间距通透不拥挤) -->
-      <text x="50" y="78" font-size="24" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-weight="900" text-anchor="middle" fill="#000000">3</text>
+      <rect x="18" y="26" width="42" height="54" rx="8" transform="rotate(-9 39 53)" fill="#000000"/>
+      <rect x="42" y="22" width="42" height="58" rx="8" transform="rotate(8 63 51)" fill="#000000"/>
+      <rect x="30" y="20" width="40" height="60" rx="9" fill="#000000" stroke="#000000" stroke-width="2.5"/>
+      <path d="M 40 36 C 48 30 58 32 58 40 C 58 47 50 49 50 50 C 60 51 62 60 54 66 C 48 70 40 67 38 63" fill="none" stroke-width="6" stroke-linecap="round" stroke="#000000"/>
     </g>
   </g>
 </svg>

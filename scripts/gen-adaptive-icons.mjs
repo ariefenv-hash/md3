@@ -2,7 +2,7 @@
 // ==================== gen-adaptive-icons.mjs — Adaptive/Themed Icon 矢量层生成器 ====================
 //
 // 单一真源：① 选定图案「06 点阵 · grid」的 DOTS 几何（launcher 三件 + PWA monochrome）；
-//           ② aosp-desktop/js/app-icons.js 的 46 个应用图标模板（全量三层切分）。
+//           ② aosp-desktop/js/app-icons.js 的 APP_ICONS 本体模板（全量三层切分，含连字符引号 key）。
 // 不产生第二套图标库：应用图标的 background/foreground/monochrome 全部由既有 SVG 模板
 // 同源切出，坐标、色值表达式、注释一字不改；Web/PWA 侧仍走 background+foreground 合成，
 // APK 侧由系统 tint monochrome 层，两侧共用同一组几何。
@@ -72,11 +72,15 @@ put(join(ROOT, 'icons', 'icon-monochrome-512.svg'),
     'manifest purpose=monochrome · 06 点阵 · 与 adaptive/monochrome 同源 / 512x512 声明位 / 零渐变零阴影',
     '  ' + dots('#000000') + '\n'));
 
-// ==================== ② 46 个应用图标全量切层 ====================
+// ==================== ② APP_ICONS 本体全量切层 ====================
 const appSrc = readFileSync(APP_ICONS_SRC, 'utf8');
-const blocks = [...appSrc.matchAll(/^  (\w+): `([\s\S]*?)`,/gm)]
-  .map((m) => ({ key: m[1], body: m[2] }));
-if (blocks.length !== 46) throw new Error(`[adaptive-icons] app-icons.js 模板数异常：${blocks.length}`);
+// 与 APP_ICONS 本体同源：同时接受裸 key 与带连字符的引号 key（'code-editor' 等 5 个）；
+// 别名赋值（APP_ICONS['x'] = ...）不是模板块，不参与切层。
+const blocks = [...appSrc.matchAll(/^  (?:'([\w-]+)'|(\w+)): `([\s\S]*?)`,/gm)]
+  .map((m) => ({ key: m[1] || m[2], body: m[3] }));
+if (blocks.length < 30) throw new Error(`[adaptive-icons] app-icons.js 模板数异常：${blocks.length}`);
+const blockKeys = new Set(blocks.map((b) => b.key));
+if (blockKeys.size !== blocks.length) throw new Error('[adaptive-icons] 模板 key 重复');
 
 /** 着色归一：所有 fill/stroke 着色 → #000000；fill="none" 与几何/透明度属性原样保留 */
 const toMonochrome = (s) => s
@@ -188,7 +192,7 @@ for (const { key, body } of blocks) {
 // 索引生成件：插件/APK 打包侧读取的唯一清单（无时间戳，逐字节可重现）
 const index = {
   generator: 'scripts/gen-adaptive-icons.mjs',
-  source: 'aosp-desktop/js/app-icons.js（46 个模板）',
+  source: 'aosp-desktop/js/app-icons.js（APP_ICONS 本体模板，含连字符引号 key）',
   viewport: VIEW,
   base_rx: RX,
   foreground_offset: OFFSET,

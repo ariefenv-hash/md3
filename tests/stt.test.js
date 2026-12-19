@@ -351,15 +351,13 @@ describe('v8.53 #59 注册链（stt 系第 43 应用 · driving 后全库 45）'
     const ALIAS = readFileSync(join(ROOT, 'aosp-desktop/js/app-host-alias.js'), 'utf-8');
     expect(ALIAS).toContain("stt: { host: 'recorder', pageIdx: 1 }");
   });
-  it('app-icons.js 「stt」图标在册（hsl 公式纪律）+ fixture 3 动态色声明', () => {
-    expect(ICONS_SRC.includes("'stt': `<svg")).toBe(true);
-    const sttIcon = ICONS_SRC.split("'stt': `<svg")[1]?.split('</svg>`')[0] || '';
-    expect(sttIcon).not.toContain('style="stroke:#');   // style 内只许 hsl 公式（v8.50 纪律）
-    expect(sttIcon).not.toContain('style="fill:#');
-    expect(sttIcon.match(/(?:fill|stroke):hsl\(/g) || []).toHaveLength(3);
-    expect(FIXTURE.icons['stt']).toBeDefined();
-    expect(FIXTURE.icons['stt'].dynamic).toBe(3);
-    expect(FIXTURE.icons['stt'].colors).toHaveLength(3);
+  it('退役户口的 stt 图标从 app-icons.js 与 fixture 一并移除（零残留）', () => {
+    expect(ICONS_SRC.includes("'stt': `<svg")).toBe(false);
+    expect(FIXTURE.icons['stt']).toBeUndefined();
+    // 同一批退役的 9 枚图标在动态取色 fixture 中零残留
+    for (const k of ['gravity', 'piano', 'bytebeat', 'ping', 'drawcircle', 'python', 'archive', 'pdf', 'stt']) {
+      expect(FIXTURE.icons[k], k).toBeUndefined();
+    }
   });
   it('terminal-core：APPS 行 + COMMANDS 注册（34 命令）', () => {
     expect(TCORE_SRC.includes("['stt', '语音转文字', 'stt', '听写', '语音']")).toBe(true);

@@ -322,23 +322,14 @@ export const APP_ICONS = {
 
   // 23. 2048 接龙 (2048 Solitaire) — 莫奈青蓝方圆基底 + 浅青/中青双翼卡牌 + 纯白主卡「2048」+ 极光青星徽
   game2048: `<svg viewBox="0 0 100 100" width="100%" height="100%">
-    <rect width="100" height="100" rx="24" style="fill:hsl(calc(var(--md-h,215) - 19.66) 100% 34.51%)"/>
-    <!-- 左侧浅青翼卡牌 2（-12° 倾斜） -->
-    <g transform="rotate(-12 27 45)">
-      <rect x="12" y="24" width="30" height="42" rx="7" style="fill:hsl(calc(var(--md-h,215) - 22.37) 64.04% 82.55%)"/>
-      <text x="27" y="51" font-size="16" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-weight="900" text-anchor="middle" style="fill:hsl(calc(var(--md-h,215) - 14.23) 59.09% 17.25%)">2</text>
-    </g>
-    <!-- 右侧中青翼卡牌 4（+12° 倾斜） -->
-    <g transform="rotate(12 73 45)">
-      <rect x="58" y="24" width="30" height="42" rx="7" style="fill:hsl(calc(var(--md-h,215) - 21.89) 61.13% 51.57%)"/>
-      <text x="73" y="51" font-size="16" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-weight="900" text-anchor="middle" fill="#FFFFFF">4</text>
-    </g>
-    <!-- 前中纯白主卡牌 2048 -->
-    <rect x="29" y="30" width="42" height="52" rx="9" fill="#FFFFFF"/>
-    <text x="50" y="61" font-size="14" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-weight="900" text-anchor="middle" style="fill:hsl(calc(var(--md-h,215) - 16.54) 78.79% 12.94%)">2048</text>
-    <!-- 顶部极光青万能星徽章（游戏万能牌图腾） -->
-    <circle cx="68" cy="27" r="9" style="fill:hsl(calc(var(--md-h,215) - 28.88) 100% 50%)"/>
-    <polygon points="68,22 69.55,25.13 73,26.64 70.5,29.07 71.09,32.51 68,32.89 64.91,32.51 65.5,29.07 63,26.64 66.46,25.13" style="fill:hsl(calc(var(--md-h,215) - 16.54) 78.79% 12.94%)"/>
+    <rect width="100" height="100" rx="24" style="fill:hsl(calc(var(--md-h,215) - 16.54) 78.79% 12.94%)"/>
+    <rect x="16" y="16" width="68" height="68" rx="10" style="fill:hsl(calc(var(--md-h,215) - 14.23) 59.09% 17.25%)"/>
+    <rect x="20" y="20" width="28" height="28" rx="6" style="fill:hsl(calc(var(--md-h,215) - 22.37) 64.04% 82.55%)"/>
+    <rect x="52" y="20" width="28" height="28" rx="6" style="fill:hsl(calc(var(--md-h,215) - 16.54) 78.79% 12.94%)"/>
+    <rect x="20" y="52" width="28" height="28" rx="6" style="fill:hsl(calc(var(--md-h,215) - 21.89) 61.13% 51.57%)"/>
+    <rect x="52" y="52" width="28" height="28" rx="6" style="fill:hsl(calc(var(--md-h,215) - 28.88) 100% 50%)"/>
+    <path d="M 60 60 L 60 72 L 72 72 M 60 66 L 68 66" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="20" y="92" width="60" height="3" rx="1.5" style="fill:hsl(calc(var(--md-h,215) - 19.66) 100% 34.51%)"/>
   </svg>`,
 
   // 24. 图书 (Books) — 焦糖红橙方圆基底 + 纯白对称书页 + 金黄书签圆
@@ -381,24 +372,15 @@ export const APP_ICONS = {
 
   // 27. 小三传奇 (Threes! Pro) — 纯几何三色卡牌叠加 (蓝 1 + 红 2 + 白 3 上下结构面部表情与大数字)
   threes: `<svg viewBox="0 0 100 100" width="100%" height="100%">
-    <rect width="100" height="100" rx="24" fill="#1C1B1F"/>
-    <!-- 左侧蓝色卡牌 1 -->
-    <rect x="12" y="24" width="22" height="36" rx="6" style="fill:hsl(calc(var(--md-h,215) + 2.22) 91.22% 59.8%)"/>
-    <text x="23" y="49" font-size="18" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-weight="900" text-anchor="middle" fill="#FFFFFF">1</text>
-    <!-- 右侧红色卡牌 2 -->
-    <rect x="66" y="24" width="22" height="36" rx="6" style="fill:hsl(calc(var(--md-h,215) - 215) 84.24% 60.2%)"/>
-    <text x="77" y="49" font-size="18" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-weight="900" text-anchor="middle" fill="#FFFFFF">2</text>
-    <!-- 中间主角卡牌 3 (白底纯净卡牌，清晰上下二段式结构：上方颜文字表情，下方数字3) -->
-    <rect x="27" y="32" width="46" height="56" rx="10" fill="#FFFFFF"/>
-    <rect x="27" y="32" width="46" height="56" rx="10" fill="none" style="stroke:hsl(calc(var(--md-h,215) - 0.71) 31.82% 91.37%)" stroke-width="2"/>
-    <!-- 上方：颜文字表情 (Kaomoji) -->
-    <circle cx="43" cy="46.5" r="2.2" style="fill:hsl(calc(var(--md-h,215) + 2.24) 32.58% 17.45%)"/>
-    <circle cx="57" cy="46.5" r="2.2" style="fill:hsl(calc(var(--md-h,215) + 2.24) 32.58% 17.45%)"/>
-    <circle cx="37.5" cy="49" r="1.5" style="fill:hsl(calc(var(--md-h,215) + 137.58) 95.7% 81.76%)" opacity="0.85"/>
-    <circle cx="62.5" cy="49" r="1.5" style="fill:hsl(calc(var(--md-h,215) + 137.58) 95.7% 81.76%)" opacity="0.85"/>
-    <path d="M 46.5 51 Q 50 54.5 53.5 51" fill="none" style="stroke:hsl(calc(var(--md-h,215) + 2.24) 32.58% 17.45%)" stroke-width="2" stroke-linecap="round"/>
-    <!-- 下方：数字 3 (明显分离，间距通透不拥挤) -->
-    <text x="50" y="78" font-size="24" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-weight="900" text-anchor="middle" style="fill:hsl(calc(var(--md-h,215) + 2.24) 32.58% 17.45%)">3</text>
+    <rect width="100" height="100" rx="24" style="fill:hsl(calc(var(--md-h,215) + 2.24) 32.58% 17.45%)"/>
+    <rect x="18" y="26" width="42" height="54" rx="8" transform="rotate(-9 39 53)" style="fill:hsl(calc(var(--md-h,215) + 2.22) 91.22% 59.8%)"/>
+    <rect x="42" y="22" width="42" height="58" rx="8" transform="rotate(8 63 51)" style="fill:hsl(calc(var(--md-h,215) - 215) 84.24% 60.2%)"/>
+    <rect x="30" y="20" width="40" height="60" rx="9" fill="#FFFFFF" style="stroke:hsl(calc(var(--md-h,215) - 0.71) 31.82% 91.37%)" stroke-width="2.5"/>
+    <path d="M 40 36 C 48 30 58 32 58 40 C 58 47 50 49 50 50 C 60 51 62 60 54 66 C 48 70 40 67 38 63" fill="none" stroke-width="6" stroke-linecap="round" style="stroke:hsl(calc(var(--md-h,215) + 2.24) 32.58% 17.45%)"/>
+    <circle cx="24" cy="82" r="3.5" style="fill:hsl(calc(var(--md-h,215) + 137.58) 95.7% 81.76%)"/>
+    <circle cx="76" cy="82" r="3.5" style="fill:hsl(calc(var(--md-h,215) + 137.58) 95.7% 81.76%)"/>
+    <rect x="34" y="85" width="32" height="3" rx="1.5" style="fill:hsl(calc(var(--md-h,215) + 2.24) 32.58% 17.45%)"/>
+    <rect x="46" y="90" width="8" height="3" rx="1.5" style="fill:hsl(calc(var(--md-h,215) + 2.24) 32.58% 17.45%)"/>
   </svg>`,
 
   // 28. 掷骰子 (Dice Lab) — 翡翠墨绿方圆基底 + 黄金等角六面骰与点数
@@ -422,19 +404,7 @@ export const APP_ICONS = {
     <circle cx="78" cy="22" r="3" style="fill:hsl(calc(var(--md-h,215) - 166.67) 75% 81.18%)"/>
   </svg>`,
 
-  // 46. 重力沙盒 (Gravity) — 深空靛蓝方圆基底 + 椭圆轨道双星系统与轨道环
-  gravity: `<svg viewBox="0 0 100 100" width="100%" height="100%">
-    <rect width="100" height="100" rx="24" style="fill:hsl(calc(var(--md-h,215) + 12.5) 42.9% 12.2%)"/>
-    <!-- 轨道环（双椭圆；fill:none 走字面属性，style 仅承载动态 stroke 公式） -->
-    <ellipse cx="50" cy="50" rx="34" ry="14" fill="none" style="stroke:hsl(calc(var(--md-h,215) + 15) 60% 62%)" stroke-width="2.5" transform="rotate(-18 50 50)"/>
-    <ellipse cx="50" cy="50" rx="24" ry="30" fill="none" style="stroke:hsl(calc(var(--md-h,215) + 15) 45% 45%)" stroke-width="1.8" transform="rotate(-18 50 50)" opacity="0.7"/>
-    <!-- 主星与伴星 -->
-    <circle cx="50" cy="50" r="11" style="fill:hsl(calc(var(--md-h,215) + 40) 85% 62%)"/>
-    <circle cx="76" cy="38" r="5.5" style="fill:hsl(calc(var(--md-h,215) - 60) 80% 66%)"/>
-    <!-- 轨迹小星点 -->
-    <circle cx="30" cy="66" r="2.6" style="fill:hsl(calc(var(--md-h,215) + 15) 60% 78%)"/>
-    <circle cx="63" cy="76" r="2" style="fill:hsl(calc(var(--md-h,215) + 15) 50% 62%)" opacity="0.8"/>
-  </svg>`,
+
 
   // 29. Flow 11 (晶石流光 / 莫奈莫兰迪) — 翡翠陶土方圆基底 + 纯几何交织流光圆环 + 纯白双立柱 11
   flow11: `<svg viewBox="0 0 100 100" width="100%" height="100%">
@@ -537,83 +507,12 @@ export const APP_ICONS = {
     <path d="M 40 58 L 56 58" style="stroke:hsl(calc(var(--md-h,215) - 105) 74.72% 73.33%)" stroke-width="4.5" stroke-linecap="round"/>
   </svg>`,
 
-  // 32. 电子琴 (Piano) — v8.41 #57：真钢琴键盘 + 木质琴体 + 高亮按下键（Web Audio 自研）
-  piano: `<svg viewBox="0 0 100 100" width="100%" height="100%">
-    <rect width="100" height="100" rx="24" style="fill:hsl(calc(var(--md-h,215) - 188) 19.61% 20%)"/>
-    <!-- 木质琴体顶盖（红木色带） -->
-    <rect x="0" y="0" width="100" height="22" rx="24" style="fill:hsl(calc(var(--md-h,215) - 184.5) 27.85% 42.94%)"/>
-    <rect x="0" y="16" width="100" height="6" style="fill:hsl(calc(var(--md-h,215) - 184.5) 27.85% 42.94%)"/>
-    <!-- 键盘框体 -->
-    <rect x="10" y="26" width="80" height="52" rx="6" style="fill:hsl(calc(var(--md-h,215) - 191) 21.74% 13.53%)"/>
-    <!-- 白键 7 条（中性色豁免） -->
-    <rect x="14" y="30" width="9.7" height="44" rx="1.5" fill="#FFFFFF"/>
-    <rect x="24.7" y="30" width="9.7" height="44" rx="1.5" fill="#FFFFFF"/>
-    <rect x="35.4" y="30" width="9.7" height="44" rx="1.5" fill="#FFFFFF"/>
-    <rect x="46.1" y="30" width="9.7" height="44" rx="1.5" fill="#FFFFFF"/>
-    <rect x="56.8" y="30" width="9.7" height="44" rx="1.5" fill="#FFFFFF"/>
-    <rect x="67.5" y="30" width="9.7" height="44" rx="1.5" fill="#FFFFFF"/>
-    <rect x="78.2" y="30" width="9.7" height="44" rx="1.5" fill="#FFFFFF"/>
-    <!-- 黑键 5 条（中性深色豁免） -->
-    <rect x="21.5" y="30" width="6" height="26" rx="1" fill="#1A1A1A"/>
-    <rect x="32.2" y="30" width="6" height="26" rx="1" fill="#1A1A1A"/>
-    <rect x="53.6" y="30" width="6" height="26" rx="1" fill="#1A1A1A"/>
-    <rect x="64.3" y="30" width="6" height="26" rx="1" fill="#1A1A1A"/>
-    <rect x="75" y="30" width="6" height="26" rx="1" fill="#1A1A1A"/>
-    <!-- 高亮按下键（琥珀 · Web Audio 声波的暖色隐喻） -->
-    <rect x="46.1" y="30" width="9.7" height="44" rx="1.5" style="fill:hsl(calc(var(--md-h,215) - 175.9) 73.87% 56.47%)"/>
-    <!-- 声波弧线（发声中的电子琴） -->
-    <path d="M 88 40 a 10 10 0 0 1 0 24" style="stroke:hsl(calc(var(--md-h,215) + 0.2) 63.06% 69.22%)" stroke-width="4" fill="none" stroke-linecap="round"/>
-  </svg>`,
-  // v8.42 #30 ByteBeat：深夜紫底 + 终端提示符 >_ + 方波柱状波形（bytebeat 方波隐喻）+ 音符光点
-  bytebeat: `<svg viewBox="0 0 100 100" width="100%" height="100%">
-    <rect width="100" height="100" rx="24" style="fill:hsl(calc(var(--md-h,215) + 42.1) 25.93% 15.88%)"/>
-    <!-- 终端提示符 >_ （公式即代码） -->
-    <path d="M 14 20 L 27 30 L 14 40" style="stroke:hsl(calc(var(--md-h,215) + 33.3) 51.48% 66.86%)" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-    <rect x="33" y="37" width="15" height="6" rx="3" style="fill:hsl(calc(var(--md-h,215) + 33.3) 51.48% 66.86%)"/>
-    <!-- 方波柱状波形（六根渐高渐浅 · ByteBeat 方波美学） -->
-    <rect x="14" y="66" width="8" height="18" rx="2" style="fill:hsl(calc(var(--md-h,215) + 31.9) 74.33% 63.33%)"/>
-    <rect x="26" y="58" width="8" height="26" rx="2" style="fill:hsl(calc(var(--md-h,215) + 31.9) 72.46% 67.25%)"/>
-    <rect x="38" y="48" width="8" height="36" rx="2" style="fill:hsl(calc(var(--md-h,215) + 31.9) 73.43% 71.96%)"/>
-    <rect x="50" y="54" width="8" height="30" rx="2" style="fill:hsl(calc(var(--md-h,215) + 29.2) 74.14% 77.25%)"/>
-    <rect x="62" y="60" width="8" height="24" rx="2" style="fill:hsl(calc(var(--md-h,215) + 26.8) 75.56% 82.35%)"/>
-    <rect x="74" y="68" width="8" height="16" rx="2" style="fill:hsl(calc(var(--md-h,215) + 22.7) 78.79% 87.06%)"/>
-    <!-- 音符光点（声音在发生） -->
-    <circle cx="86" cy="26" r="5" style="fill:hsl(calc(var(--md-h,215) - 174.9) 100% 71.57%)"/>
-  </svg>`,
 
-  // v8.43 #31 Python REPL：深海蓝底 + 双蛇互扣（Python 官方蓝/黄隐喻）+ 双眼
-  python: `<svg viewBox="0 0 100 100" width="100%" height="100%">
-    <rect width="100" height="100" rx="24" style="fill:hsl(calc(var(--md-h,215) + 5.9) 46.53% 19.8%)"/>
-    <!-- 蓝蛇上半（top snake） -->
-    <path d="M 50 14 C 37 14 30 19 30 29 L 30 38 L 50 38 L 50 43 L 22 43 C 14 43 10 49 10 57 C 10 65 14 71 22 71 L 30 71 L 30 60 C 30 51 37 45 46 45 L 63 45 C 69 45 73 41 73 35 L 73 29 C 73 19 63 14 50 14 Z" style="fill:hsl(calc(var(--md-h,215) - 5.9) 52.03% 48.24%)"/>
-    <rect x="34" y="20" width="26" height="4" rx="2" style="fill:hsl(calc(var(--md-h,215) - 6) 61.76% 60%)"/>
-    <!-- 黄蛇下半（bottom snake · 互扣） -->
-    <path d="M 50 86 C 63 86 70 81 70 71 L 70 62 L 50 62 L 50 57 L 78 57 C 86 57 90 51 90 43 C 90 35 86 29 78 29 L 70 29 L 70 40 C 70 49 63 55 54 55 L 37 55 C 31 55 27 59 27 65 L 27 71 C 27 81 37 86 50 86 Z" style="fill:hsl(calc(var(--md-h,215) - 168.2) 100% 61.57%)"/>
-    <rect x="52" y="76" width="14" height="4" rx="2" style="fill:hsl(calc(var(--md-h,215) - 164.9) 100% 72.55%)"/>
-    <!-- 双眼（中性白 + 深瞳） -->
-    <circle cx="40" cy="27" r="4.5" fill="#FFFFFF"/>
-    <circle cx="41.5" cy="27" r="2" style="fill:hsl(calc(var(--md-h,215) + 5.9) 55% 15.69%)"/>
-    <circle cx="60" cy="73" r="4.5" fill="#FFFFFF"/>
-    <circle cx="61.5" cy="73" r="2" style="fill:hsl(calc(var(--md-h,215) + 5.9) 55% 15.69%)"/>
-  </svg>`,
 
-  // v11.50 #250 PING 网络诊断图标重绘（用户实测「？这不对吧」）：
-  // 旧版深空蓝底 + 雷达双弧 + TTFB 心电波形折线 + 补色青中心测点 —— 两大病灶：
-  // ① 波形折线读感即心电图（heartbeat 语义，非 ping）；② 全部子元素依赖 --md-h 动态
-  // 色相且大量使用补色（hue-168/hue-171），壁纸色相偏移后底色变墨绿、补色点变粉色
-  // 三角观感（真机截图 docs/reports-r120/IMG_20261107_210705.jpg 实证）。
-  // 新版：纯雷达扫描语义（外弧+内弧同族主色 / 扫描半径线 / 末端回波光点 / 中心测点 /
-  // 双底部刻度保留），零补色零波形 —— 任意主题色相下语义与配色结构恒稳定。
-  ping: `<svg viewBox="0 0 100 100" width="100%" height="100%">
-    <rect width="100" height="100" rx="24" style="fill:hsl(calc(var(--md-h,215) + 4.2) 52.4% 20.4%)"/>
-    <path d="M 22 62 A 34 34 0 0 1 78 62" style="stroke:hsl(calc(var(--md-h,215) - 4.6) 66.8% 61.2%)" stroke-width="6" fill="none" stroke-linecap="round"/>
-    <path d="M 34 62 A 22 22 0 0 1 66 62" style="stroke:hsl(calc(var(--md-h,215) - 4.6) 66.8% 61.2%)" stroke-width="6" fill="none" stroke-linecap="round" opacity="0.5"/>
-    <path d="M 50 62 L 74 41" style="stroke:hsl(calc(var(--md-h,215) - 4.2) 74.5% 73.9%)" stroke-width="5" fill="none" stroke-linecap="round"/>
-    <circle cx="74" cy="41" r="6.5" style="fill:hsl(calc(var(--md-h,215) - 4.2) 74.5% 73.9%)"/>
-    <circle cx="50" cy="62" r="6" style="fill:hsl(calc(var(--md-h,215) - 4.6) 66.8% 61.2%)"/>
-    <rect x="14" y="84" width="10" height="4" rx="2" style="fill:hsl(calc(var(--md-h,215) - 3.8) 41.3% 54.9%)"/>
-    <rect x="76" y="84" width="10" height="4" rx="2" style="fill:hsl(calc(var(--md-h,215) - 3.8) 41.3% 54.9%)"/>
-  </svg>`,
+
+
+
+
 
   // v8.50 #32 代码编辑器：石墨绿底 + 白色 </> 代码括号对 + 左侧行号双杠 + 底部光标横线
   'code-editor': `<svg viewBox="0 0 100 100" width="100%" height="100%">
@@ -650,17 +549,7 @@ export const APP_ICONS = {
     <rect x="26" y="49" width="48" height="4.5" rx="2.25" style="fill:hsl(calc(var(--md-h,215) - 25.9) 73.2% 54.7%)"/>
   </svg>`,
 
-  // v8.53 #59 语音转文字：深靛蓝底 + 白色麦克风胶囊/弧托/竖杆 + 左青右珊瑚声波短杆
-  // 动态色 3 处（scripts/gen-fixture-stt.py 逐字节量化：bg/波左/波右；麦克风白系中性色静态豁免）
-  'stt': `<svg viewBox="0 0 100 100" width="100%" height="100%">
-    <rect width="100" height="100" rx="24" style="fill:hsl(calc(var(--md-h,215) - 346.3) 34.4% 25.7%)"/>
-    <rect x="42" y="20" width="16" height="32" rx="8" fill="#FFFFFF"/>
-    <path d="M 30 46 a 20 20 0 0 0 40 0" stroke="#FFFFFF" stroke-width="6" fill="none" stroke-linecap="round"/>
-    <path d="M 50 66 L 50 76" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
-    <rect x="30" y="80" width="8" height="12" rx="3" style="fill:hsl(calc(var(--md-h,215) - 48.9) 69.2% 58.0%)"/>
-    <rect x="46" y="84" width="8" height="8" rx="3" fill="#FFFFFF"/>
-    <rect x="62" y="80" width="8" height="12" rx="3" style="fill:hsl(calc(var(--md-h,215) - 226.0) 100.0% 78.0%)"/>
-  </svg>`,
+
 
   // v8.54 #61 收音机：琥珀深棕底 + 白色斜天线/机身描边/旋钮环/支脚 + 三档金色喇叭格栅横杠 + 珊瑚橙调谐指针
   // 动态色 5 处（scripts/gen-fixture-radio.py 逐字节量化：bg/格栅×3/指针；天线描边白系中性色静态豁免）
@@ -690,15 +579,7 @@ export const APP_ICONS = {
     <circle cx="50" cy="50" r="5.5" style="fill:hsl(calc(var(--md-h,215) - 179.4) 100.0% 65.1%)"/>
   </svg>`,
 
-  // v9.05 #124 画圆挑战：深靛蓝底 + 目标虚线圆 + 手绘开口弧（圆头）+ 双色起止点圆点
-  // 动态色 5 处（锚定 215 反推量化：bg/虚线圆/弧/起止点；fill:none 走字面属性，style 仅承载动态公式）
-  drawcircle: `<svg viewBox="0 0 100 100" width="100%" height="100%">
-    <rect width="100" height="100" rx="24" style="fill:hsl(calc(var(--md-h,215) + 25) 40% 13%)"/>
-    <circle cx="50" cy="50" r="30" fill="none" stroke-dasharray="4 5" style="stroke:hsl(calc(var(--md-h,215) + 15) 30% 60%)" stroke-width="2" opacity="0.55"/>
-    <path d="M 68 34 A 26 26 0 1 0 74 56" fill="none" stroke-linecap="round" style="stroke:hsl(calc(var(--md-h,215) + 40) 80% 66%)" stroke-width="6"/>
-    <circle cx="68" cy="34" r="3.4" style="fill:hsl(calc(var(--md-h,215) - 55) 75% 68%)"/>
-    <circle cx="74" cy="56" r="3.4" style="fill:hsl(calc(var(--md-h,215) + 15) 60% 78%)"/>
-  </svg>`,
+
 
   // v9.06 #122 打字练习：深靛蓝底 + 键盘底盘（字面 fill:none）+ 键帽行（高亮击键键）+ 空格键 + 速度划线 + 打字光标
   // 动态色 10 处（bg/底盘描边/键帽×4/空格/划线×2/光标；fill:none 走字面属性，style 仅承载动态公式）
@@ -724,29 +605,17 @@ export const APP_ICONS = {
     <path d="M 55 51 L 62 61 L 69 51" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="5" style="stroke:hsl(calc(var(--md-h,215) + 15) 60% 78%)"/>
   </svg>`,
 
-  // v9.17 #166：压缩/解压图标（拉链纸盒，动态取色同范式）
-  archive: `<svg viewBox="0 0 100 100" width="100%" height="100%">
-    <rect width="100" height="100" rx="24" style="fill:hsl(calc(var(--md-h,215) + 25) 40% 13%)"/>
-    <path d="M 24 34 L 50 24 L 76 34 L 76 68 L 50 78 L 24 68 Z" fill="none" stroke-width="3.5" stroke-linejoin="round" opacity="0.75" style="stroke:hsl(var(--md-h,215) 30% 60%)"/>
-    <path d="M 44 26 L 44 40 M 44 44 L 44 50 M 44 54 L 44 62 M 44 66 L 44 74" stroke-linecap="round" stroke-width="4.5" fill="none" style="stroke:hsl(calc(var(--md-h,215) - 55) 75% 68%)"/>
-    <path d="M 40 30 L 48 34 M 40 46 L 48 50 M 40 62 L 48 66" stroke-linecap="round" stroke-width="3" fill="none" opacity="0.85" style="stroke:hsl(calc(var(--md-h,215) + 15) 60% 78%)"/>
-  </svg>`,
 
-  // v9.18 #164：PDF 阅读图标（文档+折角+文本行+放大镜，动态取色同范式）
-  pdf: `<svg viewBox="0 0 100 100" width="100%" height="100%">
-    <rect width="100" height="100" rx="24" style="fill:hsl(calc(var(--md-h,215) + 25) 40% 13%)"/>
-    <path d="M 30 22 L 58 22 L 72 36 L 72 78 L 30 78 Z" fill="none" stroke-width="3.5" stroke-linejoin="round" opacity="0.8" style="stroke:hsl(var(--md-h,215) 30% 60%)"/>
-    <path d="M 58 22 L 58 36 L 72 36" fill="none" stroke-width="3" stroke-linejoin="round" opacity="0.6" style="stroke:hsl(var(--md-h,215) 30% 60%)"/>
-    <path d="M 38 50 L 64 50 M 38 58 L 64 58 M 38 66 L 54 66" stroke-linecap="round" stroke-width="4" fill="none" style="stroke:hsl(calc(var(--md-h,215) - 55) 75% 68%)"/>
-    <circle cx="62" cy="64" r="9" fill="none" stroke-width="3.5" style="stroke:hsl(calc(var(--md-h,215) + 15) 60% 78%)"/>
-    <path d="M 69 71 L 74 76" stroke-linecap="round" stroke-width="3.5" fill="none" style="stroke:hsl(calc(var(--md-h,215) + 15) 60% 78%)"/>
-  </svg>`,
+
+
 
   // v9.94 #132：国际象棋图标（棋盘格 + 马首轮廓，动态取色同范式）
   chess: `<svg viewBox="0 0 100 100" width="100%" height="100%">
     <rect width="100" height="100" rx="24" style="fill:hsl(calc(var(--md-h,215) + 25) 40% 13%)"/>
-    <path d="M 22 30 L 46 30 L 46 54 L 22 54 Z M 54 30 L 78 30 L 78 54 L 54 54 Z M 22 62 L 46 62 L 46 86 L 22 86 Z M 54 62 L 78 62 L 78 86 L 54 86 Z" fill="none" stroke-width="3" stroke-linejoin="round" opacity="0.55" style="stroke:hsl(var(--md-h,215) 30% 60%)"/>
-    <path d="M 40 78 C 38 62 46 50 58 44 L 54 38 L 62 34 L 66 40 C 72 42 76 50 74 60 L 62 60 C 62 54 58 52 54 54 C 48 58 48 68 52 78 Z" fill="none" stroke-width="4" stroke-linejoin="round" style="stroke:hsl(calc(var(--md-h,215) - 55) 75% 68%)"/>
+    <path d="M 18 20 L 46 20 L 46 48 L 18 48 Z M 54 20 L 82 20 L 82 48 L 54 48 Z M 18 56 L 46 56 L 46 84 L 18 84 Z M 54 56 L 82 56 L 82 84 L 54 84 Z" fill="none" stroke-width="2.5" stroke-linejoin="round" opacity="0.42" style="stroke:hsl(var(--md-h,215) 30% 60%)"/>
+    <path d="M 28 76 L 28 64 C 28 55 34 47 43 43 L 39 30 L 47 25 L 54 33 L 61 31 C 70 35 76 44 76 54 L 76 60 L 64 60 C 62 54 58 52 54 54 C 48 58 45 66 45 76 Z" fill="#FFFFFF"/>
+    <circle cx="49" cy="45" r="2.6" fill="#18181B"/>
+    <path d="M 32 80 L 68 80" fill="none" stroke-width="4" stroke-linecap="round" style="stroke:hsl(calc(var(--md-h,215) - 55) 75% 68%)"/>
   </svg>`,
 };
 
@@ -755,6 +624,9 @@ APP_ICONS['messages'] = APP_ICONS['msg'];
 APP_ICONS['calculator'] = APP_ICONS['calc'];
 APP_ICONS['cal_app'] = APP_ICONS['calendar'];
 APP_ICONS['photo'] = APP_ICONS['photos'];
+// 应用 id 与图标 key 形态归一（camelCase 定义 ↔ 连字符图标真身，零第二份 SVG）
+APP_ICONS['codeEditor'] = APP_ICONS['code-editor'];
+APP_ICONS['midiPlayer'] = APP_ICONS['midi-player'];
 // clock93：9.3 Gastown 闹钟选中态矢量（tab-icons.txt alarm_sel，960 viewport 等比缩放）
 APP_ICONS['clock93'] = `<svg viewBox="0 0 100 100" width="100%" height="100%">
   <rect width="100" height="100" rx="24" fill="#49454F"/>

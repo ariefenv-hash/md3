@@ -650,7 +650,7 @@
       ],
       "coreRefFileCount": 1,
       "dirRefFiles": 4,
-      "idRefFiles": 9,
+      "idRefFiles": 10,
       "tier": "core-full"
     },
     {
@@ -669,7 +669,7 @@
       ],
       "coreRefFileCount": 1,
       "dirRefFiles": 6,
-      "idRefFiles": 11,
+      "idRefFiles": 12,
       "tier": "core-full"
     },
     {

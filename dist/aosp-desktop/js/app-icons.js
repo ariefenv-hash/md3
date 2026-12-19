@@ -246,23 +246,14 @@ export const APP_ICONS={msg:`<svg viewBox="0 0 100 100" width="100%" height="100
     <rect x="42" y="40" width="40" height="40" rx="10" style="fill:hsl(calc(var(--md-h,215) + 9.44) 64.29% 32.94%)"/>
     <text x="62" y="68" font-size="22" font-family="-apple-system, sans-serif" font-weight="900" text-anchor="middle" fill="#FFFFFF">\u6587</text>
   </svg>`,game2048:`<svg viewBox="0 0 100 100" width="100%" height="100%">
-    <rect width="100" height="100" rx="24" style="fill:hsl(calc(var(--md-h,215) - 19.66) 100% 34.51%)"/>
-    <!-- \u5DE6\u4FA7\u6D45\u9752\u7FFC\u5361\u724C 2\uFF08-12\xB0 \u503E\u659C\uFF09 -->
-    <g transform="rotate(-12 27 45)">
-      <rect x="12" y="24" width="30" height="42" rx="7" style="fill:hsl(calc(var(--md-h,215) - 22.37) 64.04% 82.55%)"/>
-      <text x="27" y="51" font-size="16" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-weight="900" text-anchor="middle" style="fill:hsl(calc(var(--md-h,215) - 14.23) 59.09% 17.25%)">2</text>
-    </g>
-    <!-- \u53F3\u4FA7\u4E2D\u9752\u7FFC\u5361\u724C 4\uFF08+12\xB0 \u503E\u659C\uFF09 -->
-    <g transform="rotate(12 73 45)">
-      <rect x="58" y="24" width="30" height="42" rx="7" style="fill:hsl(calc(var(--md-h,215) - 21.89) 61.13% 51.57%)"/>
-      <text x="73" y="51" font-size="16" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-weight="900" text-anchor="middle" fill="#FFFFFF">4</text>
-    </g>
-    <!-- \u524D\u4E2D\u7EAF\u767D\u4E3B\u5361\u724C 2048 -->
-    <rect x="29" y="30" width="42" height="52" rx="9" fill="#FFFFFF"/>
-    <text x="50" y="61" font-size="14" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-weight="900" text-anchor="middle" style="fill:hsl(calc(var(--md-h,215) - 16.54) 78.79% 12.94%)">2048</text>
-    <!-- \u9876\u90E8\u6781\u5149\u9752\u4E07\u80FD\u661F\u5FBD\u7AE0\uFF08\u6E38\u620F\u4E07\u80FD\u724C\u56FE\u817E\uFF09 -->
-    <circle cx="68" cy="27" r="9" style="fill:hsl(calc(var(--md-h,215) - 28.88) 100% 50%)"/>
-    <polygon points="68,22 69.55,25.13 73,26.64 70.5,29.07 71.09,32.51 68,32.89 64.91,32.51 65.5,29.07 63,26.64 66.46,25.13" style="fill:hsl(calc(var(--md-h,215) - 16.54) 78.79% 12.94%)"/>
+    <rect width="100" height="100" rx="24" style="fill:hsl(calc(var(--md-h,215) - 16.54) 78.79% 12.94%)"/>
+    <rect x="16" y="16" width="68" height="68" rx="10" style="fill:hsl(calc(var(--md-h,215) - 14.23) 59.09% 17.25%)"/>
+    <rect x="20" y="20" width="28" height="28" rx="6" style="fill:hsl(calc(var(--md-h,215) - 22.37) 64.04% 82.55%)"/>
+    <rect x="52" y="20" width="28" height="28" rx="6" style="fill:hsl(calc(var(--md-h,215) - 16.54) 78.79% 12.94%)"/>
+    <rect x="20" y="52" width="28" height="28" rx="6" style="fill:hsl(calc(var(--md-h,215) - 21.89) 61.13% 51.57%)"/>
+    <rect x="52" y="52" width="28" height="28" rx="6" style="fill:hsl(calc(var(--md-h,215) - 28.88) 100% 50%)"/>
+    <path d="M 60 60 L 60 72 L 72 72 M 60 66 L 68 66" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="20" y="92" width="60" height="3" rx="1.5" style="fill:hsl(calc(var(--md-h,215) - 19.66) 100% 34.51%)"/>
   </svg>`,books:`<svg viewBox="0 0 100 100" width="100%" height="100%">
     <rect width="100" height="100" rx="24" style="fill:hsl(calc(var(--md-h,215) - 194.46) 90.24% 48.24%)"/>
     <!-- \u767D\u8272\u53CC\u7FFC\u5C55\u5F00\u4E66\u9875 (\u65B9\u5706\u7ED3\u5408) -->
@@ -293,24 +284,15 @@ export const APP_ICONS={msg:`<svg viewBox="0 0 100 100" width="100%" height="100
     <!-- \u4E2D\u95F4\u4EA4\u53E0\u7EAF\u8272\u5706 -->
     <circle cx="50" cy="50" r="7" fill="#FFFFFF"/>
   </svg>`,threes:`<svg viewBox="0 0 100 100" width="100%" height="100%">
-    <rect width="100" height="100" rx="24" fill="#1C1B1F"/>
-    <!-- \u5DE6\u4FA7\u84DD\u8272\u5361\u724C 1 -->
-    <rect x="12" y="24" width="22" height="36" rx="6" style="fill:hsl(calc(var(--md-h,215) + 2.22) 91.22% 59.8%)"/>
-    <text x="23" y="49" font-size="18" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-weight="900" text-anchor="middle" fill="#FFFFFF">1</text>
-    <!-- \u53F3\u4FA7\u7EA2\u8272\u5361\u724C 2 -->
-    <rect x="66" y="24" width="22" height="36" rx="6" style="fill:hsl(calc(var(--md-h,215) - 215) 84.24% 60.2%)"/>
-    <text x="77" y="49" font-size="18" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-weight="900" text-anchor="middle" fill="#FFFFFF">2</text>
-    <!-- \u4E2D\u95F4\u4E3B\u89D2\u5361\u724C 3 (\u767D\u5E95\u7EAF\u51C0\u5361\u724C\uFF0C\u6E05\u6670\u4E0A\u4E0B\u4E8C\u6BB5\u5F0F\u7ED3\u6784\uFF1A\u4E0A\u65B9\u989C\u6587\u5B57\u8868\u60C5\uFF0C\u4E0B\u65B9\u6570\u5B573) -->
-    <rect x="27" y="32" width="46" height="56" rx="10" fill="#FFFFFF"/>
-    <rect x="27" y="32" width="46" height="56" rx="10" fill="none" style="stroke:hsl(calc(var(--md-h,215) - 0.71) 31.82% 91.37%)" stroke-width="2"/>
-    <!-- \u4E0A\u65B9\uFF1A\u989C\u6587\u5B57\u8868\u60C5 (Kaomoji) -->
-    <circle cx="43" cy="46.5" r="2.2" style="fill:hsl(calc(var(--md-h,215) + 2.24) 32.58% 17.45%)"/>
-    <circle cx="57" cy="46.5" r="2.2" style="fill:hsl(calc(var(--md-h,215) + 2.24) 32.58% 17.45%)"/>
-    <circle cx="37.5" cy="49" r="1.5" style="fill:hsl(calc(var(--md-h,215) + 137.58) 95.7% 81.76%)" opacity="0.85"/>
-    <circle cx="62.5" cy="49" r="1.5" style="fill:hsl(calc(var(--md-h,215) + 137.58) 95.7% 81.76%)" opacity="0.85"/>
-    <path d="M 46.5 51 Q 50 54.5 53.5 51" fill="none" style="stroke:hsl(calc(var(--md-h,215) + 2.24) 32.58% 17.45%)" stroke-width="2" stroke-linecap="round"/>
-    <!-- \u4E0B\u65B9\uFF1A\u6570\u5B57 3 (\u660E\u663E\u5206\u79BB\uFF0C\u95F4\u8DDD\u901A\u900F\u4E0D\u62E5\u6324) -->
-    <text x="50" y="78" font-size="24" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-weight="900" text-anchor="middle" style="fill:hsl(calc(var(--md-h,215) + 2.24) 32.58% 17.45%)">3</text>
+    <rect width="100" height="100" rx="24" style="fill:hsl(calc(var(--md-h,215) + 2.24) 32.58% 17.45%)"/>
+    <rect x="18" y="26" width="42" height="54" rx="8" transform="rotate(-9 39 53)" style="fill:hsl(calc(var(--md-h,215) + 2.22) 91.22% 59.8%)"/>
+    <rect x="42" y="22" width="42" height="58" rx="8" transform="rotate(8 63 51)" style="fill:hsl(calc(var(--md-h,215) - 215) 84.24% 60.2%)"/>
+    <rect x="30" y="20" width="40" height="60" rx="9" fill="#FFFFFF" style="stroke:hsl(calc(var(--md-h,215) - 0.71) 31.82% 91.37%)" stroke-width="2.5"/>
+    <path d="M 40 36 C 48 30 58 32 58 40 C 58 47 50 49 50 50 C 60 51 62 60 54 66 C 48 70 40 67 38 63" fill="none" stroke-width="6" stroke-linecap="round" style="stroke:hsl(calc(var(--md-h,215) + 2.24) 32.58% 17.45%)"/>
+    <circle cx="24" cy="82" r="3.5" style="fill:hsl(calc(var(--md-h,215) + 137.58) 95.7% 81.76%)"/>
+    <circle cx="76" cy="82" r="3.5" style="fill:hsl(calc(var(--md-h,215) + 137.58) 95.7% 81.76%)"/>
+    <rect x="34" y="85" width="32" height="3" rx="1.5" style="fill:hsl(calc(var(--md-h,215) + 2.24) 32.58% 17.45%)"/>
+    <rect x="46" y="90" width="8" height="3" rx="1.5" style="fill:hsl(calc(var(--md-h,215) + 2.24) 32.58% 17.45%)"/>
   </svg>`,dice:`<svg viewBox="0 0 100 100" width="100%" height="100%">
     <rect width="100" height="100" rx="24" style="fill:hsl(calc(var(--md-h,215) - 48.33) 64.29% 10.98%)"/>
     <!-- \u9AB0\u5B50\u4E3B\u4F53\u5916\u6846 (\u91D1\u5149\u516D\u8FB9\u5F62\u900F\u89C6) -->
@@ -329,17 +311,6 @@ export const APP_ICONS={msg:`<svg viewBox="0 0 100 100" width="100%" height="100
     <circle cx="65" cy="59" r="3.5" style="fill:hsl(calc(var(--md-h,215) - 204.67) 60.64% 48.82%)"/>
     <!-- \u95EA\u8000\u91D1\u661F\u70B9\u7F00 -->
     <circle cx="78" cy="22" r="3" style="fill:hsl(calc(var(--md-h,215) - 166.67) 75% 81.18%)"/>
-  </svg>`,gravity:`<svg viewBox="0 0 100 100" width="100%" height="100%">
-    <rect width="100" height="100" rx="24" style="fill:hsl(calc(var(--md-h,215) + 12.5) 42.9% 12.2%)"/>
-    <!-- \u8F68\u9053\u73AF\uFF08\u53CC\u692D\u5706\uFF1Bfill:none \u8D70\u5B57\u9762\u5C5E\u6027\uFF0Cstyle \u4EC5\u627F\u8F7D\u52A8\u6001 stroke \u516C\u5F0F\uFF09 -->
-    <ellipse cx="50" cy="50" rx="34" ry="14" fill="none" style="stroke:hsl(calc(var(--md-h,215) + 15) 60% 62%)" stroke-width="2.5" transform="rotate(-18 50 50)"/>
-    <ellipse cx="50" cy="50" rx="24" ry="30" fill="none" style="stroke:hsl(calc(var(--md-h,215) + 15) 45% 45%)" stroke-width="1.8" transform="rotate(-18 50 50)" opacity="0.7"/>
-    <!-- \u4E3B\u661F\u4E0E\u4F34\u661F -->
-    <circle cx="50" cy="50" r="11" style="fill:hsl(calc(var(--md-h,215) + 40) 85% 62%)"/>
-    <circle cx="76" cy="38" r="5.5" style="fill:hsl(calc(var(--md-h,215) - 60) 80% 66%)"/>
-    <!-- \u8F68\u8FF9\u5C0F\u661F\u70B9 -->
-    <circle cx="30" cy="66" r="2.6" style="fill:hsl(calc(var(--md-h,215) + 15) 60% 78%)"/>
-    <circle cx="63" cy="76" r="2" style="fill:hsl(calc(var(--md-h,215) + 15) 50% 62%)" opacity="0.8"/>
   </svg>`,flow11:`<svg viewBox="0 0 100 100" width="100%" height="100%">
     <rect width="100" height="100" rx="24" style="fill:hsl(calc(var(--md-h,215) - 10.29) 15.6% 21.37%)"/>
     <!-- \u7EAF\u8272\u51E0\u4F55\u4EA4\u53C9\u6D41\u5149\u5706\u73AF\u4E0E\u8272\u5757 -->
@@ -420,67 +391,6 @@ export const APP_ICONS={msg:`<svg viewBox="0 0 100 100" width="100%" height="100
     <!-- >_ \u63D0\u793A\u7B26 -->
     <path d="M 26 44 L 34 51 L 26 58" style="stroke:hsl(calc(var(--md-h,215) - 105) 70% 60%)" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
     <path d="M 40 58 L 56 58" style="stroke:hsl(calc(var(--md-h,215) - 105) 74.72% 73.33%)" stroke-width="4.5" stroke-linecap="round"/>
-  </svg>`,piano:`<svg viewBox="0 0 100 100" width="100%" height="100%">
-    <rect width="100" height="100" rx="24" style="fill:hsl(calc(var(--md-h,215) - 188) 19.61% 20%)"/>
-    <!-- \u6728\u8D28\u7434\u4F53\u9876\u76D6\uFF08\u7EA2\u6728\u8272\u5E26\uFF09 -->
-    <rect x="0" y="0" width="100" height="22" rx="24" style="fill:hsl(calc(var(--md-h,215) - 184.5) 27.85% 42.94%)"/>
-    <rect x="0" y="16" width="100" height="6" style="fill:hsl(calc(var(--md-h,215) - 184.5) 27.85% 42.94%)"/>
-    <!-- \u952E\u76D8\u6846\u4F53 -->
-    <rect x="10" y="26" width="80" height="52" rx="6" style="fill:hsl(calc(var(--md-h,215) - 191) 21.74% 13.53%)"/>
-    <!-- \u767D\u952E 7 \u6761\uFF08\u4E2D\u6027\u8272\u8C41\u514D\uFF09 -->
-    <rect x="14" y="30" width="9.7" height="44" rx="1.5" fill="#FFFFFF"/>
-    <rect x="24.7" y="30" width="9.7" height="44" rx="1.5" fill="#FFFFFF"/>
-    <rect x="35.4" y="30" width="9.7" height="44" rx="1.5" fill="#FFFFFF"/>
-    <rect x="46.1" y="30" width="9.7" height="44" rx="1.5" fill="#FFFFFF"/>
-    <rect x="56.8" y="30" width="9.7" height="44" rx="1.5" fill="#FFFFFF"/>
-    <rect x="67.5" y="30" width="9.7" height="44" rx="1.5" fill="#FFFFFF"/>
-    <rect x="78.2" y="30" width="9.7" height="44" rx="1.5" fill="#FFFFFF"/>
-    <!-- \u9ED1\u952E 5 \u6761\uFF08\u4E2D\u6027\u6DF1\u8272\u8C41\u514D\uFF09 -->
-    <rect x="21.5" y="30" width="6" height="26" rx="1" fill="#1A1A1A"/>
-    <rect x="32.2" y="30" width="6" height="26" rx="1" fill="#1A1A1A"/>
-    <rect x="53.6" y="30" width="6" height="26" rx="1" fill="#1A1A1A"/>
-    <rect x="64.3" y="30" width="6" height="26" rx="1" fill="#1A1A1A"/>
-    <rect x="75" y="30" width="6" height="26" rx="1" fill="#1A1A1A"/>
-    <!-- \u9AD8\u4EAE\u6309\u4E0B\u952E\uFF08\u7425\u73C0 \xB7 Web Audio \u58F0\u6CE2\u7684\u6696\u8272\u9690\u55BB\uFF09 -->
-    <rect x="46.1" y="30" width="9.7" height="44" rx="1.5" style="fill:hsl(calc(var(--md-h,215) - 175.9) 73.87% 56.47%)"/>
-    <!-- \u58F0\u6CE2\u5F27\u7EBF\uFF08\u53D1\u58F0\u4E2D\u7684\u7535\u5B50\u7434\uFF09 -->
-    <path d="M 88 40 a 10 10 0 0 1 0 24" style="stroke:hsl(calc(var(--md-h,215) + 0.2) 63.06% 69.22%)" stroke-width="4" fill="none" stroke-linecap="round"/>
-  </svg>`,bytebeat:`<svg viewBox="0 0 100 100" width="100%" height="100%">
-    <rect width="100" height="100" rx="24" style="fill:hsl(calc(var(--md-h,215) + 42.1) 25.93% 15.88%)"/>
-    <!-- \u7EC8\u7AEF\u63D0\u793A\u7B26 >_ \uFF08\u516C\u5F0F\u5373\u4EE3\u7801\uFF09 -->
-    <path d="M 14 20 L 27 30 L 14 40" style="stroke:hsl(calc(var(--md-h,215) + 33.3) 51.48% 66.86%)" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-    <rect x="33" y="37" width="15" height="6" rx="3" style="fill:hsl(calc(var(--md-h,215) + 33.3) 51.48% 66.86%)"/>
-    <!-- \u65B9\u6CE2\u67F1\u72B6\u6CE2\u5F62\uFF08\u516D\u6839\u6E10\u9AD8\u6E10\u6D45 \xB7 ByteBeat \u65B9\u6CE2\u7F8E\u5B66\uFF09 -->
-    <rect x="14" y="66" width="8" height="18" rx="2" style="fill:hsl(calc(var(--md-h,215) + 31.9) 74.33% 63.33%)"/>
-    <rect x="26" y="58" width="8" height="26" rx="2" style="fill:hsl(calc(var(--md-h,215) + 31.9) 72.46% 67.25%)"/>
-    <rect x="38" y="48" width="8" height="36" rx="2" style="fill:hsl(calc(var(--md-h,215) + 31.9) 73.43% 71.96%)"/>
-    <rect x="50" y="54" width="8" height="30" rx="2" style="fill:hsl(calc(var(--md-h,215) + 29.2) 74.14% 77.25%)"/>
-    <rect x="62" y="60" width="8" height="24" rx="2" style="fill:hsl(calc(var(--md-h,215) + 26.8) 75.56% 82.35%)"/>
-    <rect x="74" y="68" width="8" height="16" rx="2" style="fill:hsl(calc(var(--md-h,215) + 22.7) 78.79% 87.06%)"/>
-    <!-- \u97F3\u7B26\u5149\u70B9\uFF08\u58F0\u97F3\u5728\u53D1\u751F\uFF09 -->
-    <circle cx="86" cy="26" r="5" style="fill:hsl(calc(var(--md-h,215) - 174.9) 100% 71.57%)"/>
-  </svg>`,python:`<svg viewBox="0 0 100 100" width="100%" height="100%">
-    <rect width="100" height="100" rx="24" style="fill:hsl(calc(var(--md-h,215) + 5.9) 46.53% 19.8%)"/>
-    <!-- \u84DD\u86C7\u4E0A\u534A\uFF08top snake\uFF09 -->
-    <path d="M 50 14 C 37 14 30 19 30 29 L 30 38 L 50 38 L 50 43 L 22 43 C 14 43 10 49 10 57 C 10 65 14 71 22 71 L 30 71 L 30 60 C 30 51 37 45 46 45 L 63 45 C 69 45 73 41 73 35 L 73 29 C 73 19 63 14 50 14 Z" style="fill:hsl(calc(var(--md-h,215) - 5.9) 52.03% 48.24%)"/>
-    <rect x="34" y="20" width="26" height="4" rx="2" style="fill:hsl(calc(var(--md-h,215) - 6) 61.76% 60%)"/>
-    <!-- \u9EC4\u86C7\u4E0B\u534A\uFF08bottom snake \xB7 \u4E92\u6263\uFF09 -->
-    <path d="M 50 86 C 63 86 70 81 70 71 L 70 62 L 50 62 L 50 57 L 78 57 C 86 57 90 51 90 43 C 90 35 86 29 78 29 L 70 29 L 70 40 C 70 49 63 55 54 55 L 37 55 C 31 55 27 59 27 65 L 27 71 C 27 81 37 86 50 86 Z" style="fill:hsl(calc(var(--md-h,215) - 168.2) 100% 61.57%)"/>
-    <rect x="52" y="76" width="14" height="4" rx="2" style="fill:hsl(calc(var(--md-h,215) - 164.9) 100% 72.55%)"/>
-    <!-- \u53CC\u773C\uFF08\u4E2D\u6027\u767D + \u6DF1\u77B3\uFF09 -->
-    <circle cx="40" cy="27" r="4.5" fill="#FFFFFF"/>
-    <circle cx="41.5" cy="27" r="2" style="fill:hsl(calc(var(--md-h,215) + 5.9) 55% 15.69%)"/>
-    <circle cx="60" cy="73" r="4.5" fill="#FFFFFF"/>
-    <circle cx="61.5" cy="73" r="2" style="fill:hsl(calc(var(--md-h,215) + 5.9) 55% 15.69%)"/>
-  </svg>`,ping:`<svg viewBox="0 0 100 100" width="100%" height="100%">
-    <rect width="100" height="100" rx="24" style="fill:hsl(calc(var(--md-h,215) + 4.2) 52.4% 20.4%)"/>
-    <path d="M 22 62 A 34 34 0 0 1 78 62" style="stroke:hsl(calc(var(--md-h,215) - 4.6) 66.8% 61.2%)" stroke-width="6" fill="none" stroke-linecap="round"/>
-    <path d="M 34 62 A 22 22 0 0 1 66 62" style="stroke:hsl(calc(var(--md-h,215) - 4.6) 66.8% 61.2%)" stroke-width="6" fill="none" stroke-linecap="round" opacity="0.5"/>
-    <path d="M 50 62 L 74 41" style="stroke:hsl(calc(var(--md-h,215) - 4.2) 74.5% 73.9%)" stroke-width="5" fill="none" stroke-linecap="round"/>
-    <circle cx="74" cy="41" r="6.5" style="fill:hsl(calc(var(--md-h,215) - 4.2) 74.5% 73.9%)"/>
-    <circle cx="50" cy="62" r="6" style="fill:hsl(calc(var(--md-h,215) - 4.6) 66.8% 61.2%)"/>
-    <rect x="14" y="84" width="10" height="4" rx="2" style="fill:hsl(calc(var(--md-h,215) - 3.8) 41.3% 54.9%)"/>
-    <rect x="76" y="84" width="10" height="4" rx="2" style="fill:hsl(calc(var(--md-h,215) - 3.8) 41.3% 54.9%)"/>
   </svg>`,"code-editor":`<svg viewBox="0 0 100 100" width="100%" height="100%">
     <rect width="100" height="100" rx="24" style="fill:hsl(calc(var(--md-h,215) + 68.2) 24.6% 22.9%)"/>
     <rect x="20" y="28" width="4" height="44" rx="2" style="fill:hsl(calc(var(--md-h,215) + 70.4) 38.7% 44.9%)"/>
@@ -506,14 +416,6 @@ export const APP_ICONS={msg:`<svg viewBox="0 0 100 100" width="100%" height="100
     <text x="38" y="56" font-size="26" font-weight="700" fill="#FFFFFF" font-family="sans-serif">A</text>
     <text x="54" y="56" font-size="24" font-weight="600" style="fill:hsl(calc(var(--md-h,215) - 51.8) 50.0% 56.1%)" font-family="sans-serif">\u6587</text>
     <rect x="26" y="49" width="48" height="4.5" rx="2.25" style="fill:hsl(calc(var(--md-h,215) - 25.9) 73.2% 54.7%)"/>
-  </svg>`,stt:`<svg viewBox="0 0 100 100" width="100%" height="100%">
-    <rect width="100" height="100" rx="24" style="fill:hsl(calc(var(--md-h,215) - 346.3) 34.4% 25.7%)"/>
-    <rect x="42" y="20" width="16" height="32" rx="8" fill="#FFFFFF"/>
-    <path d="M 30 46 a 20 20 0 0 0 40 0" stroke="#FFFFFF" stroke-width="6" fill="none" stroke-linecap="round"/>
-    <path d="M 50 66 L 50 76" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
-    <rect x="30" y="80" width="8" height="12" rx="3" style="fill:hsl(calc(var(--md-h,215) - 48.9) 69.2% 58.0%)"/>
-    <rect x="46" y="84" width="8" height="8" rx="3" fill="#FFFFFF"/>
-    <rect x="62" y="80" width="8" height="12" rx="3" style="fill:hsl(calc(var(--md-h,215) - 226.0) 100.0% 78.0%)"/>
   </svg>`,radio:`<svg viewBox="0 0 100 100" width="100%" height="100%">
     <rect width="100" height="100" rx="24" style="fill:hsl(calc(var(--md-h,215) - 180.2) 48.3% 23.5%)"/>
     <path d="M 66 15 L 46 37" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
@@ -534,12 +436,6 @@ export const APP_ICONS={msg:`<svg viewBox="0 0 100 100" width="100%" height="100
     <circle cx="50" cy="50" r="34" stroke="#FFFFFF" stroke-width="7" fill="none"/>
     <circle cx="50" cy="50" r="12" fill="#FFFFFF"/>
     <circle cx="50" cy="50" r="5.5" style="fill:hsl(calc(var(--md-h,215) - 179.4) 100.0% 65.1%)"/>
-  </svg>`,drawcircle:`<svg viewBox="0 0 100 100" width="100%" height="100%">
-    <rect width="100" height="100" rx="24" style="fill:hsl(calc(var(--md-h,215) + 25) 40% 13%)"/>
-    <circle cx="50" cy="50" r="30" fill="none" stroke-dasharray="4 5" style="stroke:hsl(calc(var(--md-h,215) + 15) 30% 60%)" stroke-width="2" opacity="0.55"/>
-    <path d="M 68 34 A 26 26 0 1 0 74 56" fill="none" stroke-linecap="round" style="stroke:hsl(calc(var(--md-h,215) + 40) 80% 66%)" stroke-width="6"/>
-    <circle cx="68" cy="34" r="3.4" style="fill:hsl(calc(var(--md-h,215) - 55) 75% 68%)"/>
-    <circle cx="74" cy="56" r="3.4" style="fill:hsl(calc(var(--md-h,215) + 15) 60% 78%)"/>
   </svg>`,typing:`<svg viewBox="0 0 100 100" width="100%" height="100%">
     <rect width="100" height="100" rx="24" style="fill:hsl(calc(var(--md-h,215) + 25) 40% 13%)"/>
     <rect x="14" y="34" width="72" height="38" rx="9" fill="none" stroke-width="3" opacity="0.6" style="stroke:hsl(var(--md-h,215) 30% 60%)"/>
@@ -557,23 +453,13 @@ export const APP_ICONS={msg:`<svg viewBox="0 0 100 100" width="100%" height="100
     <path d="M 22 62 L 22 38 L 32 50 L 42 38 L 42 62" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="5" style="stroke:hsl(calc(var(--md-h,215) - 55) 75% 68%)"/>
     <path d="M 62 38 L 62 58" fill="none" stroke-linecap="round" stroke-width="5" style="stroke:hsl(calc(var(--md-h,215) + 15) 60% 78%)"/>
     <path d="M 55 51 L 62 61 L 69 51" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="5" style="stroke:hsl(calc(var(--md-h,215) + 15) 60% 78%)"/>
-  </svg>`,archive:`<svg viewBox="0 0 100 100" width="100%" height="100%">
-    <rect width="100" height="100" rx="24" style="fill:hsl(calc(var(--md-h,215) + 25) 40% 13%)"/>
-    <path d="M 24 34 L 50 24 L 76 34 L 76 68 L 50 78 L 24 68 Z" fill="none" stroke-width="3.5" stroke-linejoin="round" opacity="0.75" style="stroke:hsl(var(--md-h,215) 30% 60%)"/>
-    <path d="M 44 26 L 44 40 M 44 44 L 44 50 M 44 54 L 44 62 M 44 66 L 44 74" stroke-linecap="round" stroke-width="4.5" fill="none" style="stroke:hsl(calc(var(--md-h,215) - 55) 75% 68%)"/>
-    <path d="M 40 30 L 48 34 M 40 46 L 48 50 M 40 62 L 48 66" stroke-linecap="round" stroke-width="3" fill="none" opacity="0.85" style="stroke:hsl(calc(var(--md-h,215) + 15) 60% 78%)"/>
-  </svg>`,pdf:`<svg viewBox="0 0 100 100" width="100%" height="100%">
-    <rect width="100" height="100" rx="24" style="fill:hsl(calc(var(--md-h,215) + 25) 40% 13%)"/>
-    <path d="M 30 22 L 58 22 L 72 36 L 72 78 L 30 78 Z" fill="none" stroke-width="3.5" stroke-linejoin="round" opacity="0.8" style="stroke:hsl(var(--md-h,215) 30% 60%)"/>
-    <path d="M 58 22 L 58 36 L 72 36" fill="none" stroke-width="3" stroke-linejoin="round" opacity="0.6" style="stroke:hsl(var(--md-h,215) 30% 60%)"/>
-    <path d="M 38 50 L 64 50 M 38 58 L 64 58 M 38 66 L 54 66" stroke-linecap="round" stroke-width="4" fill="none" style="stroke:hsl(calc(var(--md-h,215) - 55) 75% 68%)"/>
-    <circle cx="62" cy="64" r="9" fill="none" stroke-width="3.5" style="stroke:hsl(calc(var(--md-h,215) + 15) 60% 78%)"/>
-    <path d="M 69 71 L 74 76" stroke-linecap="round" stroke-width="3.5" fill="none" style="stroke:hsl(calc(var(--md-h,215) + 15) 60% 78%)"/>
   </svg>`,chess:`<svg viewBox="0 0 100 100" width="100%" height="100%">
     <rect width="100" height="100" rx="24" style="fill:hsl(calc(var(--md-h,215) + 25) 40% 13%)"/>
-    <path d="M 22 30 L 46 30 L 46 54 L 22 54 Z M 54 30 L 78 30 L 78 54 L 54 54 Z M 22 62 L 46 62 L 46 86 L 22 86 Z M 54 62 L 78 62 L 78 86 L 54 86 Z" fill="none" stroke-width="3" stroke-linejoin="round" opacity="0.55" style="stroke:hsl(var(--md-h,215) 30% 60%)"/>
-    <path d="M 40 78 C 38 62 46 50 58 44 L 54 38 L 62 34 L 66 40 C 72 42 76 50 74 60 L 62 60 C 62 54 58 52 54 54 C 48 58 48 68 52 78 Z" fill="none" stroke-width="4" stroke-linejoin="round" style="stroke:hsl(calc(var(--md-h,215) - 55) 75% 68%)"/>
-  </svg>`};APP_ICONS.messages=APP_ICONS.msg,APP_ICONS.calculator=APP_ICONS.calc,APP_ICONS.cal_app=APP_ICONS.calendar,APP_ICONS.photo=APP_ICONS.photos,APP_ICONS.clock93=`<svg viewBox="0 0 100 100" width="100%" height="100%">
+    <path d="M 18 20 L 46 20 L 46 48 L 18 48 Z M 54 20 L 82 20 L 82 48 L 54 48 Z M 18 56 L 46 56 L 46 84 L 18 84 Z M 54 56 L 82 56 L 82 84 L 54 84 Z" fill="none" stroke-width="2.5" stroke-linejoin="round" opacity="0.42" style="stroke:hsl(var(--md-h,215) 30% 60%)"/>
+    <path d="M 28 76 L 28 64 C 28 55 34 47 43 43 L 39 30 L 47 25 L 54 33 L 61 31 C 70 35 76 44 76 54 L 76 60 L 64 60 C 62 54 58 52 54 54 C 48 58 45 66 45 76 Z" fill="#FFFFFF"/>
+    <circle cx="49" cy="45" r="2.6" fill="#18181B"/>
+    <path d="M 32 80 L 68 80" fill="none" stroke-width="4" stroke-linecap="round" style="stroke:hsl(calc(var(--md-h,215) - 55) 75% 68%)"/>
+  </svg>`};APP_ICONS.messages=APP_ICONS.msg,APP_ICONS.calculator=APP_ICONS.calc,APP_ICONS.cal_app=APP_ICONS.calendar,APP_ICONS.photo=APP_ICONS.photos,APP_ICONS.codeEditor=APP_ICONS["code-editor"],APP_ICONS.midiPlayer=APP_ICONS["midi-player"],APP_ICONS.clock93=`<svg viewBox="0 0 100 100" width="100%" height="100%">
   <rect width="100" height="100" rx="24" fill="#49454F"/>
   <g transform="translate(10 10) scale(0.083333)" fill="#FFFFFF">
     <path d="M339.5,851.5q-65.5-28.5-114-77t-77-114T120,520t28.5-140.5t77-114t114-77T480,160t140.5,28.5t114,77t77,114T840,520T811.5,660.5t-77,114t-114,77T480,880T339.5,851.5ZM592,688l56-56L520,504V320H440V536L592,688ZM224,94l56,56L110,320L54,264L224,94Zm512,0L906,264l-56,56L680,150l56-56Z"/>
