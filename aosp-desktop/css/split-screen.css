@@ -86,6 +86,13 @@
   box-shadow: none;
 }
 
+/* 窗格已由分栏带表达边界：文件应用子页/预览的左缘海拔在此退役，
+   避免扩展投影与组件投影叠成双层暗带（#324 投影不越分栏线口径）。 */
+#splitScreenOverlay .fj-sub,
+#splitScreenOverlay .fj-preview {
+  box-shadow: none;
+}
+
 /* 窗格不再内置状态栏：主状态栏（battery-service 单一真源）常驻顶部，
    窗格从其下缘开始铺 —— 消除双层状态栏叠压与硬编码电量。 */
 

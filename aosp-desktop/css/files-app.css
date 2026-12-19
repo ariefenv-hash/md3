@@ -8,6 +8,8 @@
  */
 
 .fj-app {
+  /* 分栏边界单一真源：rail 宽度、浮层归位偏移共用，避免多处硬编码漂移 */
+  --fj-rail-w: 216px;
   position: absolute;
   inset: 0;
   display: flex;
@@ -24,7 +26,7 @@
 /* ---------- 平板模式：左侧导航栏 ---------- */
 .fj-rail {
   display: none;
-  width: 216px;
+  width: var(--fj-rail-w);
   flex: none;
   flex-direction: column;
   padding: 14px 12px;
@@ -53,10 +55,12 @@
   font-size: 19px;
   font-weight: 500;
 }
+/* 图标牌改 M3 容器角色面：亮/暗同构，退役自造渐变与裸白 */
 .fj-rail .fj-rail-logo .lg {
   width: 38px; height: 38px; border-radius: 12px;
-  background: linear-gradient(135deg, hsl(var(--md-h, 215) 70% 62%), hsl(var(--md-h, 215) 80% 45%));
-  display: grid; place-items: center; color: #fff; flex: none;
+  background: var(--md-primary-container, hsl(var(--md-h, 215) 85% 22%));
+  display: grid; place-items: center;
+  color: var(--md-on-primary-container, hsl(var(--md-h, 215) 92% 92%)); flex: none;
 }
 .fj-rail .fj-rail-logo .lg svg { width: 20px; height: 20px; }
 .fj-ritem {
@@ -542,3 +546,30 @@
 [data-a11y-reduce-motion] .fj-sub.anim-out,
 [data-a11y-reduce-motion] .fj-preview.on,
 [data-a11y-reduce-motion] .fj-preview.anim-out { animation: none; }
+
+/* ==================== 分栏边界与组件归位（平板 / 系统分屏） ====================
+ * 导航归 rail、操作归顶栏右侧、内容直接铺满、瞬时反馈只盖主区。
+ * 宿主窗口栏已标识应用，导航栏/rail 已标识当前位置，应用内不再放大标题。
+ * 子页卡片的左缘海拔属全屏单栏横滑语义；分栏态由边界线表达层级，投影不再越界。
+ * 系统分屏与应用内 rail 二者只留其一，避免双重分栏挤压内容。 */
+
+/* 顶栏只留操作，取消应用内大标题 */
+.fj-top .fj-title { display: none; }
+.fj-top { justify-content: flex-end; min-height: 48px; padding: 4px 12px 4px 16px; }
+
+/* 子页在场时顶栏让位，由 .fj-subtop 承担唯一内容顶栏 */
+.fj-app.fj-submode .fj-top { display: none; }
+
+/* 内容滚区裁切：子页/预览的转场与投影不得压 rail 右缘与顶栏下缘 */
+.fj-app.fj-wide .fj-screens { overflow: hidden; }
+.fj-app.fj-wide .fj-sub,
+.fj-app.fj-wide .fj-preview { box-shadow: none; }
+
+/* 瞬时反馈归主区，rail 保持可见可操作；模态对话框仍按全应用居中 */
+.fj-app.fj-wide .fj-sheetwrap,
+.fj-app.fj-wide .fj-preview { left: var(--fj-rail-w); }
+.fj-app.fj-wide .fj-snack { left: calc(var(--fj-rail-w) + 16px); }
+
+/* 宽屏内容居中，不左贴分栏边界 */
+.fj-app.fj-wide .fj-vlist { margin-inline: auto; }
+.fj-app.fj-wide .fj-gwrap { margin-inline: auto; }

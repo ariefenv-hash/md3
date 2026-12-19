@@ -955,6 +955,7 @@ export default {
             var subSeq = 0;
             function openSub(spec) {
               S.sub = spec;
+              app.classList.add('fj-submode'); // 顶栏让位给 .fj-subtop，避免双层操作栏
               subSeq++; // 作废待触发的关闭清理
               underAnimate([activeScreenEl()], false); // v7.70 前进：底层页左移压暗
               subEl.classList.remove('anim-out');
@@ -973,6 +974,7 @@ export default {
               setTimeout(function() {
                 if (seq !== subSeq) return; // 已被重开作废
                 subEl.classList.remove('on', 'anim-out');
+                app.classList.remove('fj-submode'); // 退场动画收尾再恢复顶栏，避免闪帧
               }, 290);
             }
             function openCat(key) { openSub({ kind: 'cat', cat: key }); }
@@ -1655,6 +1657,8 @@ export default {
             if (window.ResizeObserver) {
               var ro = new ResizeObserver(function() {
                 app.classList.toggle('fj-wide', app.clientWidth >= 620);
+                // 系统分屏优先：窗格内不再叠一层应用内 rail，避免双重分栏挤压内容
+                if (app.closest && app.closest('#splitScreenOverlay')) app.classList.remove('fj-wide');
                 renderTabs();
               });
               ro.observe(app);

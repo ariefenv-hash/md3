@@ -8,15 +8,15 @@
     "retirable-candidate": "退役候选：仅由 review 复核产生（人工确认），机器永不全自动判退役"
   },
   "counts": {
-    "total": 337,
-    "evergreen": 311,
+    "total": 338,
+    "evergreen": 312,
     "snapshot": 26,
     "review": 0,
     "retirable-candidate": 0,
-    "unversioned": 304
+    "unversioned": 305
   },
   "version_prefix_distribution": {
-    "(none)": 304,
+    "(none)": 305,
     "v1": 1,
     "v1037": 1,
     "v1153": 1,
@@ -1819,6 +1819,23 @@
         "living_assets": [
           "aosp-desktop/js/apps/files.js",
           "aosp-desktop/css/files-app.css"
+        ],
+        "cores": [],
+        "missing": []
+      },
+      "note": "非版本前缀，已合常青命名范式"
+    },
+    {
+      "file": "files-wide-layout.test.js",
+      "version": null,
+      "stem": "files-wide-layout",
+      "tier": "evergreen",
+      "confidence": "high",
+      "evidence": {
+        "living_assets": [
+          "aosp-desktop/css/files-app.css",
+          "aosp-desktop/css/split-screen.css",
+          "aosp-desktop/js/apps/files.js"
         ],
         "cores": [],
         "missing": []

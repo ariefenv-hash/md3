@@ -598,3 +598,23 @@ S3 判据由「`<script` 标签数」精确化为「未单源化的内联脚本�
 **不动项**：450 / 375 涟漪真值、勾叉官方 path、宿主 `.md3-switch` 复合 DOM 通道、41 个 iframe 的 DOM 契约、字体在线外链（封存）、试验田 26 组件、涟漪 `1/n` 超越项、28 条 `backup-*` 分支。
 
 **上线红灯续记（3a3697a → 5040451）**：本地定向集合与 12 个 `gen-*` 生成件 `--check` 全绿，CI 全量 vitest 仍挂 `v286-test-coverage-matrix` / `v286-refonly-core` 两条——`scripts/test-coverage-matrix.mjs` 不带 `gen-` 前缀，漏出本轮自检清单；新增 `tests/m3e-controls-aosp-verdict.test.js` 使 `idRefFiles` 由 131 变 132，而 `docs/test-coverage-matrix.json/.md` 未随脚本再生。按既有「生成件只由脚本 `--write` 再生、禁止手改」纪律重跑生成器，两件各 1 行数值/标注变化后 `--check` PASS，单笔 `5040451` 补推；CI `test ✅ / build-and-deploy ✅`，Pages `built@29d7db0`。自检清单教训：`--check` 覆盖须按「脚本支持 `--check` 的全集」取，不能按 `gen-*` 文件名前缀取。
+
+### 7.15 文件应用分栏边界与组件归位（2026-12-19）
+
+**问题实证（先诊断再动手）**：亮色平板三档比例下打开目录子页，`.fj-sub` 的 `-12px 0 32px` 左缘海拔阴影在**无裁切**环境下向各向扩散，压在浅色 rail 右缘与顶栏下缘。A/B 逐像素量化：rail 右缘平均 −41.5/255、顶栏下缘 −18.1/255、峰值 −81/255，约 5.1 万像素被压暗；**子页内部差异为 0** —— 分栏态下这道阴影一点层级都没表达，纯属越界污染。系统分屏窗格里因 `.split-pane.settled` 的 `contain:paint` 被裁在窗格内，只余很轻的窗格内缘暗带（峰值 −6.7/255），属同一处口径失配的两种表现。深色模式几乎不可见，亮色被高对比度放大，与实机反馈一致。
+
+**根因**：v7.70 给「全屏单栏横滑卡片」设计的左缘海拔，被原样带进平板 `fj-wide` 分栏与系统分屏两种**已有边界线表达层级**的环境；同时系统分屏窗格宽度达 620px 时又触发应用内 rail，形成「系统分屏 + 应用内 rail」双重分栏，主区被挤到 420px，再叠三层标题与两个排序钮。
+
+**一次性落地五项（结构性边界替代逐条撤阴影）**：
+
+1. **边界单一真源**：`.fj-app` 提 `--fj-rail-w`，rail 宽度与浮层归位偏移共同消费；`.fj-app.fj-wide .fj-screens { overflow:hidden }` 结构性裁切，`.fj-wide` 与 `#splitScreenOverlay` 两处上下文分别退役 `.fj-sub` / `.fj-preview` 投影。全屏单栏态的 v7.70 基础规则行一字不动，`files-backparallax` 精确锚零冲突。
+2. **一条顶栏**：`.fj-top .fj-title` 退役（宿主窗口栏已标识应用、navbar/rail 已标识位置），顶栏收为右对齐操作栏；`openSub`/`closeSub` 给 `.fj-app` toggle `fj-submode`，子页在场时顶栏让位给 `.fj-subtop`，恢复放在退场动画收尾的 `setTimeout` 内避免闪帧。零 DOM 改动、零新增定时器（复用既有 `subSeq` 清理链）。
+3. **瞬时反馈归位**：`.fj-sheetwrap` / `.fj-preview` 的 `left` 与 `.fj-snack` 的 `left` 在分栏态改取边界变量，抽屉、预览、Snackbar 只盖主区，rail 保持可见可操作；模态对话框按既有口径仍全应用居中。
+4. **禁止双重分栏**：`ResizeObserver` 在原有断点判定后追加一条「窗格内移除 `fj-wide`」，保留 `app.classList.toggle('fj-wide', app.clientWidth >= 620)` 原串不降级；系统分屏与应用内 rail 二者只留其一。
+5. **优雅细节**：rail 图标牌的自造渐变与裸白改 `--md-primary-container` / `--md-on-primary-container` 令牌面；宽屏 `.fj-vlist` / `.fj-gwrap` 加 `margin-inline:auto` 居中，不左贴分栏边界。
+
+**验收**：定向 9 文件 **153/153**；新建 `tests/files-wide-layout.test.js` 9 例守护（边界变量、上下文退役、顶栏归位、双分栏禁止、单栏真值保留）；生成件按依赖顺序再生（`gen-test-prefix-inventory` → `test-coverage-matrix`，三件变化），全套支持 `--check` 的脚本零漂移；`check:comments` / `check:workflows` / `check:version` / `check:dist-parity` / `check:docs-index` / `check:apps-doc` / `check:keymap` / `check:manifest` 全绿，`tsc --noEmit` rc=0；`verify-dist` 五通道 + `e2e-dist 38/38`、precache 395；浏览器综合实跑 **104/104**（亮/暗 × 三档平板 + 手机 × 非分屏/系统分屏 × 首页/目录/⋮菜单），零 pageerror、零横向溢出；A/B「撤全部阴影」像素对比在四个分栏态**全图差异 0**，手机单栏态有差异（v7.70 海拔按口径保留）。
+
+**不动项**：全屏单栏 v7.70 左缘海拔与 73 条精确字符串锚、#324 窗格 12px 收敛值与相位协调、DocumentsUI #215 功能面与 VFS/OPFS 双引擎、宿主 `.md3-switch` 勾叉通道、试验田 26 组件 / 字体接入 / 涟漪 `1/n` 超越项 / `backup-*` 分支封存。
+
+**排版纪律沉淀**：导航归 rail、操作归顶栏右侧、内容直接铺满、瞬时反馈只盖主区；应用内不再放大标题与图标启动面；系统分屏与应用内分栏不叠加。后续应用重构沿用同一边界口径，不再逐组件补阴影退役规则。
