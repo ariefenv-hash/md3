@@ -373,13 +373,17 @@ export const APP_ICONS = {
   // 27. 小三传奇 (Threes! Pro) — 纯几何三色卡牌叠加 (蓝 1 + 红 2 + 白 3 上下结构面部表情与大数字)
   threes: `<svg viewBox="0 0 100 100" width="100%" height="100%">
     <rect width="100" height="100" rx="24" style="fill:hsl(calc(var(--md-h,215) + 2.24) 32.58% 17.45%)"/>
-    <rect x="18" y="26" width="42" height="54" rx="8" transform="rotate(-9 39 53)" style="fill:hsl(calc(var(--md-h,215) + 2.22) 91.22% 59.8%)"/>
-    <rect x="42" y="22" width="42" height="58" rx="8" transform="rotate(8 63 51)" style="fill:hsl(calc(var(--md-h,215) - 215) 84.24% 60.2%)"/>
-    <rect x="30" y="20" width="40" height="60" rx="9" fill="#FFFFFF" style="stroke:hsl(calc(var(--md-h,215) - 0.71) 31.82% 91.37%)" stroke-width="2.5"/>
-    <path d="M 40 36 C 48 30 58 32 58 40 C 58 47 50 49 50 50 C 60 51 62 60 54 66 C 48 70 40 67 38 63" fill="none" stroke-width="6" stroke-linecap="round" style="stroke:hsl(calc(var(--md-h,215) + 2.24) 32.58% 17.45%)"/>
+    <rect x="22" y="28" width="30" height="46" rx="7" transform="rotate(-14 37 51)" style="fill:hsl(calc(var(--md-h,215) + 2.22) 91.22% 59.8%)"/>
+    <rect x="48" y="28" width="30" height="46" rx="7" transform="rotate(14 63 51)" style="fill:hsl(calc(var(--md-h,215) - 215) 84.24% 60.2%)"/>
+    <rect x="34" y="24" width="32" height="50" rx="8" fill="#FFFFFF" style="stroke:hsl(calc(var(--md-h,215) - 0.71) 31.82% 91.37%)" stroke-width="2.5"/>
+    <rect x="40" y="32" width="20" height="6" rx="3" fill="#18181B"/>
+    <rect x="40" y="46" width="20" height="6" rx="3" fill="#18181B"/>
+    <rect x="40" y="60" width="20" height="6" rx="3" fill="#18181B"/>
+    <rect x="54" y="32" width="6" height="34" rx="3" fill="#18181B"/>
+    <path d="M 37 70 L 63 70" fill="none" stroke-width="3" stroke-linecap="round" style="stroke:hsl(calc(var(--md-h,215) + 2.24) 32.58% 17.45%)"/>
     <circle cx="24" cy="82" r="3.5" style="fill:hsl(calc(var(--md-h,215) + 137.58) 95.7% 81.76%)"/>
     <circle cx="76" cy="82" r="3.5" style="fill:hsl(calc(var(--md-h,215) + 137.58) 95.7% 81.76%)"/>
-    <rect x="34" y="85" width="32" height="3" rx="1.5" style="fill:hsl(calc(var(--md-h,215) + 2.24) 32.58% 17.45%)"/>
+    <rect x="38" y="85" width="24" height="3" rx="1.5" style="fill:hsl(calc(var(--md-h,215) + 2.24) 32.58% 17.45%)"/>
     <rect x="46" y="90" width="8" height="3" rx="1.5" style="fill:hsl(calc(var(--md-h,215) + 2.24) 32.58% 17.45%)"/>
   </svg>`,
 
@@ -409,16 +413,14 @@ export const APP_ICONS = {
   // 29. Flow 11 (晶石流光 / 莫奈莫兰迪) — 翡翠陶土方圆基底 + 纯几何交织流光圆环 + 纯白双立柱 11
   flow11: `<svg viewBox="0 0 100 100" width="100%" height="100%">
     <rect width="100" height="100" rx="24" style="fill:hsl(calc(var(--md-h,215) - 10.29) 15.6% 21.37%)"/>
-    <!-- 纯色几何交叉流光圆环与色块 -->
-    <circle cx="36" cy="40" r="24" style="fill:hsl(calc(var(--md-h,215) - 52.37) 16.52% 54.9%)"/>
-    <circle cx="64" cy="60" r="22" style="fill:hsl(calc(var(--md-h,215) - 215) 53.37% 68.04%)"/>
-    <circle cx="62" cy="36" r="15" style="fill:hsl(calc(var(--md-h,215) - 176.18) 76.58% 56.47%)"/>
-    <circle cx="38" cy="64" r="14" style="fill:hsl(calc(var(--md-h,215) + 2.22) 91.22% 59.8%)"/>
-    <!-- 中心纯白双立柱 11 符号与切角光斑 -->
-    <rect x="38" y="28" width="8" height="44" rx="4" fill="#FFFFFF"/>
-    <rect x="54" y="28" width="8" height="44" rx="4" fill="#FFFFFF"/>
-    <circle cx="42" cy="22" r="3.5" style="fill:hsl(calc(var(--md-h,215) - 164.56) 97.85% 63.53%)"/>
-    <circle cx="58" cy="22" r="3.5" style="fill:hsl(calc(var(--md-h,215) - 164.56) 97.85% 63.53%)"/>
+    <rect x="16" y="24" width="32" height="28" rx="9" style="fill:hsl(calc(var(--md-h,215) - 52.37) 16.52% 54.9%)"/>
+    <rect x="52" y="24" width="32" height="28" rx="9" style="fill:hsl(calc(var(--md-h,215) - 215) 53.37% 68.04%)"/>
+    <rect x="16" y="54" width="32" height="28" rx="9" style="fill:hsl(calc(var(--md-h,215) - 176.18) 76.58% 56.47%)"/>
+    <rect x="52" y="54" width="32" height="28" rx="9" style="fill:hsl(calc(var(--md-h,215) + 2.22) 91.22% 59.8%)"/>
+    <rect x="38" y="28" width="7" height="48" rx="3.5" fill="#18181B"/>
+    <rect x="55" y="28" width="7" height="48" rx="3.5" fill="#18181B"/>
+    <circle cx="41" cy="18" r="3.5" style="fill:hsl(calc(var(--md-h,215) - 164.56) 97.85% 63.53%)"/>
+    <circle cx="59" cy="18" r="3.5" style="fill:hsl(calc(var(--md-h,215) - 164.56) 97.85% 63.53%)"/>
   </svg>`,
 
   // 30. 文件 (Files / 批次三·数据层) — 天蓝方圆基底 + 纯白文件夹 + 纯色蓝内页层次

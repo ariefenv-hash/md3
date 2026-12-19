@@ -9,7 +9,7 @@
     "baselineTree": "v10.72 时点（信息位，不作断言）"
   },
   "privateFieldSuspects": 0,
-  "total": 1085,
+  "total": 1089,
   "fileCount": 71,
   "canvasHintFiles": 8,
   "top20": [
@@ -20,7 +20,7 @@
     },
     {
       "file": "aosp-desktop/js/app-icons.js",
-      "count": 91,
+      "count": 95,
       "canvasHint": false
     },
     {
@@ -122,7 +122,7 @@
     },
     {
       "file": "aosp-desktop/js/app-icons.js",
-      "count": 91,
+      "count": 95,
       "canvasHint": false
     },
     {

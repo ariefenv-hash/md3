@@ -14,7 +14,7 @@
   "knockout_ratio": 0.35,
   "count": 43,
   "dynamic_count": 34,
-  "knockout_count": 76,
+  "knockout_count": 79,
   "apps": [
     {
       "key": "msg",
@@ -294,10 +294,14 @@
       "monochrome": "icons/adaptive/apps/threes/monochrome.svg",
       "dynamic": true,
       "knockout": [
+        3,
         4,
         5,
         6,
-        7
+        8,
+        9,
+        10,
+        11
       ]
     },
     {
@@ -323,7 +327,6 @@
       "monochrome": "icons/adaptive/apps/flow11/monochrome.svg",
       "dynamic": true,
       "knockout": [
-        3,
         6,
         7
       ]
