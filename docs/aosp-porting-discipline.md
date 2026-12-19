@@ -596,3 +596,5 @@ S3 判据由「`<script` 标签数」精确化为「未单源化的内联脚本�
 **验收**：浏览器实跑五态（unchecked 球心 16 / checked 球心 36 与右端隙 4 / hover `::before` 8px 圆晕且轨道零投影 / active 28dp 球 6px 圆晕球心不变 / 滑条按压 half-gap 7px、disabled 整元素 opacity 1），零 pageerror；`e2e-dist` 时钟秒表探针在高负载下曾两次把「module 图就绪晚于固定 sleep」误判成断链（相关文件逐字节未变、零同源加载失败），给探针加 `__clock93` 就绪轮询（真断链超时后仍走原判据，断言零降级），复跑两次 38/38；像素前后对比确认末端圆点由缺失到出现；新建 `tests/m3e-controls-aosp-verdict.test.js` 8 例几何与透明度守恒守护；`tests/radio.test.js` ② 两条旧值锚重锚为可计算的球心/端隙/图标守恒断言（更严，非降级）。
 
 **不动项**：450 / 375 涟漪真值、勾叉官方 path、宿主 `.md3-switch` 复合 DOM 通道、41 个 iframe 的 DOM 契约、字体在线外链（封存）、试验田 26 组件、涟漪 `1/n` 超越项、28 条 `backup-*` 分支。
+
+**上线红灯续记（3a3697a → 5040451）**：本地定向集合与 12 个 `gen-*` 生成件 `--check` 全绿，CI 全量 vitest 仍挂 `v286-test-coverage-matrix` / `v286-refonly-core` 两条——`scripts/test-coverage-matrix.mjs` 不带 `gen-` 前缀，漏出本轮自检清单；新增 `tests/m3e-controls-aosp-verdict.test.js` 使 `idRefFiles` 由 131 变 132，而 `docs/test-coverage-matrix.json/.md` 未随脚本再生。按既有「生成件只由脚本 `--write` 再生、禁止手改」纪律重跑生成器，两件各 1 行数值/标注变化后 `--check` PASS，单笔 `5040451` 补推；CI `test ✅ / build-and-deploy ✅`，Pages `built@29d7db0`。自检清单教训：`--check` 覆盖须按「脚本支持 `--check` 的全集」取，不能按 `gen-*` 文件名前缀取。
