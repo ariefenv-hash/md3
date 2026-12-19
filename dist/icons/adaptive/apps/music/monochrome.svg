@@ -10,8 +10,13 @@
       <rect x="73" y="73" width="13" height="13" rx="3" fill="#000000"/>
     </g>
   </mask></defs>
-  <g mask="url(#knockout-music)" transform="translate(4,4)">
-    <circle cx="50" cy="50" r="34" fill="#000000"/>
-    <polygon points="44,34 68,26 68,34 44,42" fill="#000000"/>
+  <g mask="url(#knockout-music)">
+    <g transform="translate(4,4)">
+      <!-- 纯白黑胶圆形大底 -->
+      <circle cx="50" cy="50" r="34" fill="#000000"/>
+      <!-- 内部深青双音符 (双实心圆 + 矩形连接梁) -->
+      <polygon points="44,34 68,26 68,34 44,42" fill="#000000"/>
+      <!-- CyanWave 品牌青绿角标（brand-logo ::after 同源） -->
+    </g>
   </g>
 </svg>

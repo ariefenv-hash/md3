@@ -1,8 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="108" height="108" viewBox="0 0 108 108">
   <!-- monochrome 层 · archive · 着色归一 #000000 / 小元素挖空为反白标识位 0 处 / 系统按 alpha tint -->
-  <g transform="translate(4,4)">
-    <path d="M 24 34 L 50 24 L 76 34 L 76 68 L 50 78 L 24 68 Z" fill="none" stroke-width="3.5" stroke-linejoin="round" opacity="0.75" stroke="#000000"/>
-    <path d="M 44 26 L 44 40 M 44 44 L 44 50 M 44 54 L 44 62 M 44 66 L 44 74" stroke-linecap="round" stroke-width="4.5" fill="none" stroke="#000000"/>
-    <path d="M 40 30 L 48 34 M 40 46 L 48 50 M 40 62 L 48 66" stroke-linecap="round" stroke-width="3" fill="none" opacity="0.85" stroke="#000000"/>
+  <g>
+    <g transform="translate(4,4)">
+      <path d="M 24 34 L 50 24 L 76 34 L 76 68 L 50 78 L 24 68 Z" fill="none" stroke-width="3.5" stroke-linejoin="round" opacity="0.75" stroke="#000000"/>
+      <path d="M 44 26 L 44 40 M 44 44 L 44 50 M 44 54 L 44 62 M 44 66 L 44 74" stroke-linecap="round" stroke-width="4.5" fill="none" stroke="#000000"/>
+      <path d="M 40 30 L 48 34 M 40 46 L 48 50 M 40 62 L 48 66" stroke-linecap="round" stroke-width="3" fill="none" opacity="0.85" stroke="#000000"/>
+    </g>
   </g>
 </svg>

@@ -90,6 +90,7 @@ const toMonochrome = (s) => s
 // path / polygon 恒保留（主形状通常为此两类，避免 dice 六边形、四瓣轮廓被误挖）。
 const ELEMENT_RE = /<(?:path|circle|rect|g|ellipse|line|polygon|polyline)\b[^>]*>/g;
 const isFill = (t) => /\bfill="(?!none)/.test(t) || /style="fill:hsl/.test(t);
+const isWhite = (t) => /fill="#FFFFFF"/i.test(t); // 白色是主体/高光，一律不作为标识位挖空
 const knockable = (t) => /^<(?:circle|rect|ellipse|line)\b/.test(t);
 const elementArea = (t) => {
   const r = t.match(/\br="([\d.]+)"/);
@@ -106,24 +107,34 @@ const elementArea = (t) => {
   }
   return 0;
 };
-const KNOCKOUT_RATIO = 0.35; // 面积 < 最大填充元素 × 0.35 且为 circle/rect 类 → 标识位
+const KNOCKOUT_RATIO = 0.35; // 面积 < 最大填充元素 × 0.35、非白、circle/rect 类 → 标识位
 
-/** 由 foreground 元素序列构造单色 + alpha 的 monochrome 层内部 */
-const buildMonochrome = (key, elements) => {
+/** 由 foreground 原文构造单色 + alpha 的 monochrome 层内部。
+ * #7.19 偏位错位根治，两条结构性纪律：
+ *  ① 保结构：直接在 foreground 的缩进文本上按行摘除标识位，<g>…</g> 开闭合原样保留
+ *     （早期按开标签序列重建会丢 </g>，phone / game2048 等含 rotate 嵌套 g 的图标
+ *      成为非法 SVG，浏览器容错解析出偏位、残缺、空白）；
+ *  ② 坐标系同构：mask 挂在无 transform 的根 <g> 上，mask 内挖空组与主剪影组
+ *     各带同一个 translate(OFFSET,OFFSET)，两组都落在根 viewport 空间。 */
+const buildMonochrome = (key, lines, tagLines) => {
+  const elements = tagLines.map((x) => x.tag);
   const fills = elements.map((t, i) => (isFill(t) ? i : -1)).filter((i) => i >= 0);
   const sizes = new Map(fills.map((i) => [i, elementArea(elements[i])]));
   const max = fills.length ? Math.max(...sizes.values()) : 0;
-  const knock = fills.filter((i) => knockable(elements[i]) && sizes.get(i) < max * KNOCKOUT_RATIO);
-  const main = elements.filter((_, i) => !knock.includes(i)).map(toMonochrome);
-  const masked = knock.map((i) => toMonochrome(elements[i]));
+  const knock = fills.filter((i) => !isWhite(elements[i]) && knockable(elements[i]) && sizes.get(i) < max * KNOCKOUT_RATIO);
+  const knockLines = new Set(knock.map((i) => tagLines[i].li));
+  const mainText = lines.filter((_, li) => !knockLines.has(li)).map(toMonochrome).join('\n');
+  const masked = knock.map((i) => toMonochrome(tagLines[i].tag));
+  const g = 'translate(' + OFFSET + ',' + OFFSET + ')';
   const defs = masked.length
     ? `  <defs><mask id="knockout-${key}" maskUnits="userSpaceOnUse" x="0" y="0" width="${VIEW}" height="${VIEW}">\n`
       + `    <rect width="${VIEW}" height="${VIEW}" fill="#ffffff"/>\n`
-      + `    <g transform="translate(${OFFSET},${OFFSET})">\n`
+      + `    <g transform="${g}">\n`
       + masked.map((t) => '      ' + t).join('\n') + '\n    </g>\n  </mask></defs>\n'
     : '';
-  const body = `  <g${masked.length ? ` mask="url(#knockout-${key})"` : ''} transform="translate(${OFFSET},${OFFSET})">\n`
-    + main.map((t) => '    ' + t).join('\n') + '\n  </g>\n';
+  const body = `  <g${masked.length ? ` mask="url(#knockout-${key})"` : ''}>\n`
+    + `    <g transform="${g}">\n`
+    + mainText.split('\n').map((l) => '  ' + l).join('\n') + '\n    </g>\n  </g>\n';
   return { inner: defs + body, knock };
 };
 
@@ -140,9 +151,14 @@ for (const { key, body } of blocks) {
   // foreground：仅规整空白与缩进；注释文本、坐标、色值表达式逐字保留
   const indent = (s) => s.trim().split('\n').map((l) => '    ' + l.trimStart()).join('\n');
   const fgInner = `  <g transform="translate(${OFFSET},${OFFSET})">\n${indent(restRaw)}\n  </g>\n`;
-  // monochrome：程序化归一 + 标识位挖空；几何坐标逐值守恒，装饰性注释不参与
-  const elements = [...restRaw.matchAll(ELEMENT_RE)].map((m) => m[0]);
-  const mono = buildMonochrome(key, elements);
+  // monochrome：程序化归一 + 按行摘除标识位；闭合并注释文本一并保留，结构合法
+  const lines = indent(restRaw).split('\n');
+  const tagLines = [];
+  lines.forEach((l, li) => {
+    const m = l.trim().match(ELEMENT_RE);
+    if (m && l.trim().startsWith('<') && !l.trim().startsWith('</')) tagLines.push({ li, tag: m[0] });
+  });
+  const mono = buildMonochrome(key, lines, tagLines);
   const dynamic = baseAttrs.includes('var(--md-h');
   const dir = join(APPS_DIR, key);
   const rel = (name) => `icons/adaptive/apps/${key}/${name}.svg`;
@@ -178,7 +194,7 @@ const index = {
   foreground_offset: OFFSET,
   safe_zone: 72,
   layers: ['background', 'foreground', 'monochrome'],
-  note: 'foreground 沿用 app-icons 100dp 设计平移 4 居中；72dp 安全区由系统遮罩裁切保证，不虚报逐元素合规。background 的 hsl(calc(var(--md-h,215) …)) 族随宿主动态取色，独立文档回退 215。monochrome 为单色 + alpha：面积 < 最大填充元素 0.35 的 circle/rect 类元素挖成透明洞作反白标识位（tint 后露底板），path/polygon 恒保留；knockout 登记的是 foreground 元素序列 0-based 索引。',
+  note: 'foreground 沿用 app-icons 100dp 设计平移 4 居中；72dp 安全区由系统遮罩裁切保证，不虚报逐元素合规。background 的 hsl(calc(var(--md-h,215) …)) 族随宿主动态取色，独立文档回退 215。monochrome 为单色 + alpha：面积 < 最大填充元素 0.35、非白色、circle/rect 类元素挖成透明洞作反白标识位（tint 后露底板）；白色是主体/高光一律保留，path/polygon 恒保留；knockout 登记的是 foreground 元素序列 0-based 索引。mask 挂在无 transform 的根 g 上，挖空组与主剪影组显式同构平移，杜绝跨渲染管线的 4dp 偏位错位。',
   knockout_ratio: KNOCKOUT_RATIO,
   count: indexRows.length,
   dynamic_count: indexRows.filter((r) => r.dynamic).length,

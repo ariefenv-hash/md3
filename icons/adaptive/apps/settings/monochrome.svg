@@ -7,11 +7,17 @@
       <circle cx="50" cy="50" r="9" fill="#000000"/>
     </g>
   </mask></defs>
-  <g mask="url(#knockout-settings)" transform="translate(4,4)">
-    <rect x="42" y="16" width="16" height="68" rx="5" fill="#000000"/>
-    <rect x="16" y="42" width="68" height="16" rx="5" fill="#000000"/>
-    <rect x="42" y="16" width="16" height="68" rx="5" fill="#000000" transform="rotate(45 50 50)"/>
-    <rect x="16" y="42" width="68" height="16" rx="5" fill="#000000" transform="rotate(45 50 50)"/>
-    <circle cx="50" cy="50" r="26" fill="#000000"/>
+  <g mask="url(#knockout-settings)">
+    <g transform="translate(4,4)">
+      <!-- 8 方位几何十字齿轮 (方圆组合) -->
+      <rect x="42" y="16" width="16" height="68" rx="5" fill="#000000"/>
+      <rect x="16" y="42" width="68" height="16" rx="5" fill="#000000"/>
+      <rect x="42" y="16" width="16" height="68" rx="5" fill="#000000" transform="rotate(45 50 50)"/>
+      <rect x="16" y="42" width="68" height="16" rx="5" fill="#000000" transform="rotate(45 50 50)"/>
+      <!-- 外部白色主圆 -->
+      <circle cx="50" cy="50" r="26" fill="#000000"/>
+      <!-- 中间纯色深灰圆环 -->
+      <!-- 核心翡翠绿圆形指示点 -->
+    </g>
   </g>
 </svg>

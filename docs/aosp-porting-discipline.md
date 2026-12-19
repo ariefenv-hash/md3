@@ -685,3 +685,21 @@ S3 判据由「`<script` 标签数」精确化为「未单源化的内联脚本�
 **如实交代**：像素采样判据（标识位亮度 >150）在 36 套里 25 套直接命中，余下 11 套采样点落在主剪影与标识边界/坐标换算偏差，视觉复核标识均清晰；未把该采样数当硬门禁，以整图对账为准。
 
 **不动项**：`app-icons.js` 46 个模板串、4 张 PNG 主图标、06 点阵 launcher 样板、勾叉官方 path、试验田 26 组件 / 字体接入 / 涟漪 `1/n` 超越项 / `backup-*` 分支封存。
+
+### 7.19 tint 态偏位错位根治：结构合法性 + 坐标系同构 + 白主体不挖（2026-12-20）
+
+**反馈**：§7.18 落地后用户以「偏位错位，极大极严重」判定 tint 态仍不可用。逐层实测挖出**三个叠在一起的真根因**，全部在生成器，不在图标模板：
+
+**① 结构非法（最硬）**：早期 `buildMonochrome` 按 `ELEMENT_RE` 抽开标签序列重建 DOM，**丢弃全部 `</g>`**。含 `<g transform="rotate(...)">` 嵌套的 `phone` / `game2048` 等 monochrome.svg 开闭 g 不配平（phone 3 开 2 闭、game2048 5 开 3 闭），根本不是合法 SVG；浏览器容错解析后听筒只剩一条弧、卡牌整块空白——这正是「偏位错位」的观感来源。改为**在 foreground 缩进文本上按行摘除标识位**，`<g>…</g>` 开闭合与注释一并原样保留，`toMonochrome` 只改着色属性。
+
+**② 坐标系歧义**：`mask` 原先挂在带 `translate(4,4)` 的主 `<g>` 上，而 mask 内容又自带一个 `<g transform="translate(4,4)">`；实测 Chromium 对 mask 内容的 transform 解释与内联 SVG 不同（0/4/8 三档平移结果一致），跨渲染管线存在一组平移、一组不平移的 **4dp 错位**隐患。改为 **mask 挂在无 transform 的根 g，挖空组与主剪影组各带同一个 `translate(4,4)`**，两组显式同构落在根 viewport 空间。
+
+**③ 白色主体误挖**：`KNOCKOUT_RATIO` 只按面积分主次，把 weather 的白云圆、phone 的听筒端圆、contacts 的人像头当成「标识位」挖掉。改为**白色 `fill="#FFFFFF"` 一律保留**（主体/高光），仅面积 < 最大填充元素 ×0.35 的非白、circle/rect 类小元素作反白标识洞。标识位 121→**87 处**，有标识的 36→**30 套**；weather/phone 等靠轮廓即可辨，不硬凑标识。
+
+**守护重锚（19 例，38/38 含既有两组）**：新增「143 件 `<g`/`</g>` 配平 + 含 rotate 嵌套 g 的 phone/game2048 结构合法」「坐标系同构（根 g 无 transform、两组同一 translate）」「白色主体零挖空」；几何守恒改为按索引还原 foreground 全序列时兼容嵌套 g 开标签，白主体断言逐套核对 knockout 索引不指向白色元素。索引 note 同步登记三条口径。
+
+**验收**：定向 3 文件 **38/38**；浏览器按**真实系统染色模型**（monochrome.svg 作 alpha mask，取色层 `currentColor`，浅底）实跑 46×2 节点——phone 听筒、game2048 卡牌、weather 云、contacts 人像、calendar 16、piano 琴键全部完整且与上排合成态对位；msg 3 点、dice 点、clock 刻度等 87 处标识洞仍在，零 pageerror。`check:manifest` 等八项门禁、全套 `--check`、`verify-dist` 五通道、`e2e-dist 38/38`；precache 538 不变（资产数不变，仅内容重生）。
+
+**如实登记的边界**：`game2048` / `calendar` 的 `<text>` 元素不在 `ELEMENT_RE` 内，文本按原文保留并在染色模型下与主体同色（calendar 的 16 因原为深色文字、形成可辨字形；game2048 数字融入卡牌面），不做字符级挖空，不冒充真值。
+
+**不动项**：`app-icons.js` 46 个模板串、4 张 PNG 主图标、06 点阵 launcher 样板、运行时彩色合成态、勾叉官方 path、试验田 26 组件 / 字体接入 / 涟漪 `1/n` 超越项 / `backup-*` 分支封存。

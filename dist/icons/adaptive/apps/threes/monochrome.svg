@@ -11,9 +11,19 @@
       <circle cx="62.5" cy="49" r="1.5" fill="#000000" opacity="0.85"/>
     </g>
   </mask></defs>
-  <g mask="url(#knockout-threes)" transform="translate(4,4)">
-    <rect x="27" y="32" width="46" height="56" rx="10" fill="#000000"/>
-    <rect x="27" y="32" width="46" height="56" rx="10" fill="none" stroke="#000000" stroke-width="2"/>
-    <path d="M 46.5 51 Q 50 54.5 53.5 51" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round"/>
+  <g mask="url(#knockout-threes)">
+    <g transform="translate(4,4)">
+      <!-- 左侧蓝色卡牌 1 -->
+      <text x="23" y="49" font-size="18" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-weight="900" text-anchor="middle" fill="#000000">1</text>
+      <!-- 右侧红色卡牌 2 -->
+      <text x="77" y="49" font-size="18" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-weight="900" text-anchor="middle" fill="#000000">2</text>
+      <!-- 中间主角卡牌 3 (白底纯净卡牌，清晰上下二段式结构：上方颜文字表情，下方数字3) -->
+      <rect x="27" y="32" width="46" height="56" rx="10" fill="#000000"/>
+      <rect x="27" y="32" width="46" height="56" rx="10" fill="none" stroke="#000000" stroke-width="2"/>
+      <!-- 上方：颜文字表情 (Kaomoji) -->
+      <path d="M 46.5 51 Q 50 54.5 53.5 51" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round"/>
+      <!-- 下方：数字 3 (明显分离，间距通透不拥挤) -->
+      <text x="50" y="78" font-size="24" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-weight="900" text-anchor="middle" fill="#000000">3</text>
+    </g>
   </g>
 </svg>

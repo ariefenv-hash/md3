@@ -8,11 +8,15 @@
       <circle cx="58" cy="22" r="3.5" fill="#000000"/>
     </g>
   </mask></defs>
-  <g mask="url(#knockout-flow11)" transform="translate(4,4)">
-    <circle cx="36" cy="40" r="24" fill="#000000"/>
-    <circle cx="64" cy="60" r="22" fill="#000000"/>
-    <circle cx="62" cy="36" r="15" fill="#000000"/>
-    <rect x="38" y="28" width="8" height="44" rx="4" fill="#000000"/>
-    <rect x="54" y="28" width="8" height="44" rx="4" fill="#000000"/>
+  <g mask="url(#knockout-flow11)">
+    <g transform="translate(4,4)">
+      <!-- 纯色几何交叉流光圆环与色块 -->
+      <circle cx="36" cy="40" r="24" fill="#000000"/>
+      <circle cx="64" cy="60" r="22" fill="#000000"/>
+      <circle cx="62" cy="36" r="15" fill="#000000"/>
+      <!-- 中心纯白双立柱 11 符号与切角光斑 -->
+      <rect x="38" y="28" width="8" height="44" rx="4" fill="#000000"/>
+      <rect x="54" y="28" width="8" height="44" rx="4" fill="#000000"/>
+    </g>
   </g>
 </svg>

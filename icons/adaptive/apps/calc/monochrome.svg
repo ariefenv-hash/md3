@@ -1,21 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="108" height="108" viewBox="0 0 108 108">
-  <!-- monochrome 层 · calc · 着色归一 #000000 / 小元素挖空为反白标识位 7 处 / 系统按 alpha tint -->
-  <defs><mask id="knockout-calc" maskUnits="userSpaceOnUse" x="0" y="0" width="108" height="108">
-    <rect width="108" height="108" fill="#ffffff"/>
+  <!-- monochrome 层 · calc · 着色归一 #000000 / 小元素挖空为反白标识位 0 处 / 系统按 alpha tint -->
+  <g>
     <g transform="translate(4,4)">
+      <!-- 4 个纯色圆形计算符号色块 -->
+      <!-- 1. 加号 (琥珀橙圆) -->
+      <circle cx="34" cy="34" r="14" fill="#000000"/>
       <rect x="32" y="26" width="4" height="16" rx="2" fill="#000000"/>
       <rect x="26" y="32" width="16" height="4" rx="2" fill="#000000"/>
+      
+      <!-- 2. 减号 (靛蓝圆) -->
+      <circle cx="66" cy="34" r="14" fill="#000000"/>
       <rect x="58" y="32" width="16" height="4" rx="2" fill="#000000"/>
+      
+      <!-- 3. 乘号 (天蓝圆) -->
+      <circle cx="34" cy="66" r="14" fill="#000000"/>
       <rect x="32" y="58" width="4" height="16" rx="2" fill="#000000" transform="rotate(45 34 66)"/>
       <rect x="26" y="64" width="16" height="4" rx="2" fill="#000000" transform="rotate(45 34 66)"/>
+      
+      <!-- 4. 等号 (薄荷绿圆) -->
+      <circle cx="66" cy="66" r="14" fill="#000000"/>
       <rect x="58" y="61" width="16" height="3.5" rx="1.5" fill="#000000"/>
       <rect x="58" y="68" width="16" height="3.5" rx="1.5" fill="#000000"/>
     </g>
-  </mask></defs>
-  <g mask="url(#knockout-calc)" transform="translate(4,4)">
-    <circle cx="34" cy="34" r="14" fill="#000000"/>
-    <circle cx="66" cy="34" r="14" fill="#000000"/>
-    <circle cx="34" cy="66" r="14" fill="#000000"/>
-    <circle cx="66" cy="66" r="14" fill="#000000"/>
   </g>
 </svg>

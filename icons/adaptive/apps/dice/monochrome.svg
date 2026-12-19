@@ -12,10 +12,17 @@
       <circle cx="78" cy="22" r="3" fill="#000000"/>
     </g>
   </mask></defs>
-  <g mask="url(#knockout-dice)" transform="translate(4,4)">
-    <polygon points="50,18 80,35 80,68 50,85 20,68 20,35" fill="#000000" stroke-width="3" stroke-linejoin="round"/>
-    <polygon points="50,18 80,35 50,52 20,35" fill="#000000" stroke-width="1.5"/>
-    <polygon points="20,35 50,52 50,85 20,68" fill="#000000" stroke-width="1.5"/>
-    <polygon points="50,52 80,35 80,68 50,85" fill="#000000" stroke-width="1.5"/>
+  <g mask="url(#knockout-dice)">
+    <g transform="translate(4,4)">
+      <!-- 骰子主体外框 (金光六边形透视) -->
+      <polygon points="50,18 80,35 80,68 50,85 20,68 20,35" fill="#000000" stroke-width="3" stroke-linejoin="round"/>
+      <!-- 顶部面 (浅翡翠) -->
+      <polygon points="50,18 80,35 50,52 20,35" fill="#000000" stroke-width="1.5"/>
+      <!-- 左侧面 (中翡翠) -->
+      <polygon points="20,35 50,52 50,85 20,68" fill="#000000" stroke-width="1.5"/>
+      <!-- 右侧面 (深翡翠) -->
+      <polygon points="50,52 80,35 80,68 50,85" fill="#000000" stroke-width="1.5"/>
+      <!-- 闪耀金星点缀 -->
+    </g>
   </g>
 </svg>

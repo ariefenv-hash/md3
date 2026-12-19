@@ -37,11 +37,16 @@ const sig = (t) => {
   return `${m[1]}:${attrs}${/fill="none"/.test(m[2]) ? ':none' : ''}`;
 };
 const elements = (s) => [...s.matchAll(ELEMENT_RE)].map((m) => m[0]);
-/** monochrome 里的两组元素：mask 挖空组 + 主剪影组 */
-const monoGroups = (s) => ({
-  knock: elements((s.match(/<mask\b[\s\S]*?<\/mask>/) || [''])[0]),
-  main: (() => { const gs = [...s.matchAll(/<g\b[^>]*>[\s\S]*?<\/g>/g)]; return gs.length ? elements(gs[gs.length - 1][0]) : []; })(),
-});
+/** monochrome 里的两组元素：mask 挖空组 + 主剪影组（坐标系同构） */
+const monoGroups = (s) => {
+  const tail = s.replace(/<defs>[\s\S]*?<\/defs>/, ''); // 剥掉 defs，避免误取 mask 内挖空组
+  return {
+    knock: elements((s.match(/<mask\b[\s\S]*?<\/mask>/) || [''])[0]),
+    main: elements((tail.match(/<g transform="translate\(4,4\)">[\s\S]*/) || [''])[0]), // 到末尾，嵌套 </g> 不截断
+    rootG: (tail.match(/^[\s\S]*?<g([^>]*)>/) || [])[1] || '',
+    maskG: (s.match(/<mask\b[\s\S]*?<g([^>]*)>/) || [])[1] || '',
+  };
+};
 
 describe('生成器与单一真源', () => {
   it('app-icons.js 恰 46 个模板，生成器按同源正则切全量', () => {
@@ -55,7 +60,8 @@ describe('生成器与单一真源', () => {
   it('生成器保有 06 点阵样板、挖空规则与索引生成件', () => {
     expect(gen).toContain('06 点阵 · grid');
     expect(gen).toContain('const KNOCKOUT_RATIO = 0.35');
-    expect(gen).toContain('const buildMonochrome = (key, elements)');
+    expect(gen).toContain('const buildMonochrome = (key, lines, tagLines)');
+    expect(gen).toContain('const tagLines = []');
     expect(gen).toContain("join(APPS_DIR, 'index.json')");
   });
 });
@@ -118,16 +124,16 @@ describe('monochrome 单色 + alpha 与反白标识位', () => {
       // 按登记索引从 fg 取挖空元素，其余为主剪影
       const wantKnock = knockIdx.map((i) => fg[i]);
       const wantMain = fg.filter((_, i) => !knockIdx.includes(i));
-      expect(g.knock.slice(2).map(sig), k + ' knock').toEqual(wantKnock.map(sig)); // 去 mask 亮度底 rect + 外层 <g>
-      expect(g.main.slice(1).map(sig), k + ' main').toEqual(wantMain.map(sig));   // 去外层 <g>
+      expect(g.knock.slice(2).map(sig), k + ' knock').toEqual(wantKnock.map(sig)); // 去 mask 亮度底 rect + 挖空组 <g>
+      expect(g.main.slice(1).map(sig), k + ' main').toEqual(wantMain.map(sig));   // 去主剪影组 <g>
       expect(knockIdx.length + wantMain.length, k).toBe(fg.length);
     }
   });
 
-  it('36 套有反白标识位、共 121 处，mask id 逐套唯一', () => {
+  it('30 套有反白标识位、共 87 处，mask id 逐套唯一', () => {
     const withKnock = index.apps.filter((r) => r.knockout.length > 0);
-    expect(withKnock).toHaveLength(36);
-    expect(index.knockout_count).toBe(121);
+    expect(withKnock).toHaveLength(30);
+    expect(index.knockout_count).toBe(87);
     expect(index.knockout_ratio).toBe(0.35);
     const ids = [];
     for (const k of keys) {
@@ -138,6 +144,32 @@ describe('monochrome 单色 + alpha 与反白标识位', () => {
     }
     expect(new Set(ids).size).toBe(ids.length);
     expect(ids).toContain('knockout-msg');
+  });
+
+  it('坐标系同构：mask 挂无 transform 根 g，挖空组与主剪影组同一 translate（偏位错位根治）', () => {
+    for (const k of keys) {
+      const s = src(layer(k, 'monochrome'));
+      const g = monoGroups(s);
+      expect(g.rootG, k + ' 根 g 无 transform').not.toMatch(/transform=/);
+      const mainT = (s.match(/<g[^>]*transform="([^"]+)"/) || [])[1] || '';
+      expect(mainT, k + ' 主剪影组平移').toBe('translate(4,4)');
+      if (!g.maskG) continue; // 无标识位者无 mask 内容组
+      const maskT = (g.maskG.match(/transform="([^"]+)"/) || [])[1] || '';
+      expect(maskT, k + ' 挖空组平移').toBe('translate(4,4)');
+      // 主剪影组与挖空组显式同平移，杜绝一组平移、一组不平移的 4dp 错位
+      expect(s, k).toContain(`<g transform="${maskT}">`);
+      expect(mainT, k + ' 主剪影组同构').toBe(maskT);
+    }
+  });
+
+  it('白色主体/高光一律不挖（weather 云 / phone 听筒 / contacts 头等关键形状完整）', () => {
+    for (const r of index.apps) {
+      const fg = elements(src(r.foreground)).slice(1);
+      expect(r.knockout.every((i) => !/fill="#FFFFFF"/i.test(fg[i])), r.key + ' 挖空含白主体').toBe(true);
+    }
+    for (const k of ['weather', 'phone']) {
+      expect(index.apps.find((r) => r.key === k).knockout, k).toEqual([]);
+    }
   });
 
   it('mask 亮度底为白、挖空组着色为 #000000；tint 后形成反白洞', () => {
@@ -170,6 +202,17 @@ describe('monochrome 单色 + alpha 与反白标识位', () => {
       n += f;
     }
     expect(n).toBeGreaterThan(0);
+  });
+
+  it('143 件 g 开闭合配平（含 rotate 嵌套 g 的 phone / game2048 monochrome 结构合法）', () => {
+    for (const k of keys) for (const l of ['background', 'foreground', 'monochrome']) {
+      const s = src(layer(k, l));
+      expect((s.match(/<g\b/g) || []).length, `${k}/${l} 开 g`).toBe((s.match(/<\/g>/g) || []).length);
+    }
+    for (const k of ['phone', 'game2048']) {
+      const s = src(layer(k, 'monochrome'));
+      expect(s, k).toContain('<g transform="rotate(');
+    }
   });
 
   it('143 件生成件零渐变零阴影', () => {
@@ -207,6 +250,7 @@ describe('索引生成件与部署链', () => {
     expect(index.safe_zone).toBe(72);
     expect(index.note).toContain('72dp 安全区由系统遮罩裁切保证');
     expect(index.note).toContain('反白标识位');
+    expect(index.note).toContain('杜绝跨渲染管线的 4dp 偏位错位');
     expect(index.note).toContain('单色 + alpha');
   });
 

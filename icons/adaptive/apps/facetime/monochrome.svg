@@ -6,8 +6,13 @@
       <circle cx="32" cy="42" r="4" fill="#000000"/>
     </g>
   </mask></defs>
-  <g mask="url(#knockout-facetime)" transform="translate(4,4)">
-    <rect x="20" y="30" width="42" height="40" rx="10" fill="#000000"/>
-    <polygon points="66,42 84,30 84,70 66,58" fill="#000000"/>
+  <g mask="url(#knockout-facetime)">
+    <g transform="translate(4,4)">
+      <!-- 白色录像机机身方形 -->
+      <rect x="20" y="30" width="42" height="40" rx="10" fill="#000000"/>
+      <!-- 右侧投影镜头纯白三角形 -->
+      <polygon points="66,42 84,30 84,70 66,58" fill="#000000"/>
+      <!-- 机身内部指示圆点 -->
+    </g>
   </g>
 </svg>

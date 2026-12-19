@@ -20,7 +20,7 @@
 | photos | 相册 | iframe | photos | `photoCore` | 1/1 | 5 | 27 | core-full |
 | settings | 设置 | native | — | `settingsCore` | 1/1 | 0 | 132 | core-full |
 | calendar | 日历 | iframe | calendar | `calendarCore` | 1/1 | 7 | 4 | core-full |
-| weather | 天气 | iframe | weather | `weatherCore` | 1/1 | 8 | 24 | core-full |
+| weather | 天气 | iframe | weather | `weatherCore` | 1/1 | 8 | 25 | core-full |
 | music | 音乐 | iframe | music | `lyricCore` | 1/1 | 10 | 39 | core-full |
 | calculator | 计算器 | iframe | calculator | `fxCore` | 1/1 | 5 | 18 | core-full |
 | camera | 相机 | iframe | camera | `cameraCore` | 1/1 | 8 | 34 | core-full |
@@ -36,12 +36,12 @@
 | dice | 掷骰子 | iframe | dice | `diceCore` | 1/1 | 7 | 17 | core-full |
 | flow11 | Flow 11 | iframe | flow11 | `flow11Core` | 1/1 | 4 | 13 | core-full |
 | safari | 浏览器 | iframe | safari | `safariCore` | 1/1 | 4 | 20 | core-full |
-| phone | 电话 | iframe | phone | `phoneCore` | 1/1 | 4 | 30 | core-full |
+| phone | 电话 | iframe | phone | `phoneCore` | 1/1 | 4 | 31 | core-full |
 | facetime | Meet | native | — | — | — | 0 | 2 | ref-only |
-| contacts | 通讯录 | iframe | contacts | `contactsCore` | 1/1 | 5 | 17 | core-full |
+| contacts | 通讯录 | iframe | contacts | `contactsCore` | 1/1 | 5 | 18 | core-full |
 | findmy | 查找我的设备 | native | — | — | — | 0 | 2 | ref-only |
 | translate | 翻译 | iframe | translate | `translateCore` | 1/1 | 10 | 68 | core-full |
-| game2048 | 2048 接龙 | iframe | game2048 | `game2048Core` | 1/1 | 4 | 15 | core-full |
+| game2048 | 2048 接龙 | iframe | game2048 | `game2048Core` | 1/1 | 4 | 16 | core-full |
 | books | 图书 | iframe | books | — | — | 2 | 12 | ref-only |
 | files | 文件 | native | — | `filesCore` | 1/1 | 0 | 54 | core-full |
 | recorder | 录音机 | iframe | stt | `recorderCore`、`sttCore` | 2/2 | 3 | 6 | core-full |

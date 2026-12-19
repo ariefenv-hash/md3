@@ -1,14 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="108" height="108" viewBox="0 0 108 108">
-  <!-- monochrome 层 · calendar · 着色归一 #000000 / 小元素挖空为反白标识位 2 处 / 系统按 alpha tint -->
-  <defs><mask id="knockout-calendar" maskUnits="userSpaceOnUse" x="0" y="0" width="108" height="108">
-    <rect width="108" height="108" fill="#ffffff"/>
+  <!-- monochrome 层 · calendar · 着色归一 #000000 / 小元素挖空为反白标识位 0 处 / 系统按 alpha tint -->
+  <g>
     <g transform="translate(4,4)">
+      <rect width="98" height="98" x="1" y="1" rx="23" fill="none" stroke="#000000" stroke-width="2"/>
+      <!-- 顶部猩红纯色块 -->
+      <path d="M 0 24 C 0 10.7 10.7 0 24 0 L 76 0 C 89.3 0 100 10.7 100 24 L 100 32 L 0 32 Z" fill="#000000"/>
+      <!-- 两个白色纯圆挂扣 -->
       <circle cx="30" cy="16" r="4" fill="#000000"/>
       <circle cx="70" cy="16" r="4" fill="#000000"/>
+      <!-- 底部日期数字方形与圆形布局 -->
+      <text x="50" y="74" font-size="38" font-family="-apple-system, Roboto, sans-serif" font-weight="800" text-anchor="middle" fill="#000000">16</text>
     </g>
-  </mask></defs>
-  <g mask="url(#knockout-calendar)" transform="translate(4,4)">
-    <rect width="98" height="98" x="1" y="1" rx="23" fill="none" stroke="#000000" stroke-width="2"/>
-    <path d="M 0 24 C 0 10.7 10.7 0 24 0 L 76 0 C 89.3 0 100 10.7 100 24 L 100 32 L 0 32 Z" fill="#000000"/>
   </g>
 </svg>

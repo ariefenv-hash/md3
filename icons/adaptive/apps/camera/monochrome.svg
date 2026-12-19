@@ -8,8 +8,14 @@
       <circle cx="50" cy="54" r="12" fill="#000000"/>
     </g>
   </mask></defs>
-  <g mask="url(#knockout-camera)" transform="translate(4,4)">
-    <circle cx="50" cy="54" r="28" fill="#000000"/>
-    <circle cx="50" cy="54" r="20" fill="#000000"/>
+  <g mask="url(#knockout-camera)">
+    <g transform="translate(4,4)">
+      <!-- 顶部闪光灯与快门方形 -->
+      <!-- 镜头外圈 (中性灰圆) -->
+      <circle cx="50" cy="54" r="28" fill="#000000"/>
+      <!-- 镜头中圈 (皇家蓝纯圆) -->
+      <circle cx="50" cy="54" r="20" fill="#000000"/>
+      <!-- 镜头瞳孔 (黑曜深蓝圆) -->
+    </g>
   </g>
 </svg>

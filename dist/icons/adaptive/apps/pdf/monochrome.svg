@@ -1,10 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="108" height="108" viewBox="0 0 108 108">
   <!-- monochrome 层 · pdf · 着色归一 #000000 / 小元素挖空为反白标识位 0 处 / 系统按 alpha tint -->
-  <g transform="translate(4,4)">
-    <path d="M 30 22 L 58 22 L 72 36 L 72 78 L 30 78 Z" fill="none" stroke-width="3.5" stroke-linejoin="round" opacity="0.8" stroke="#000000"/>
-    <path d="M 58 22 L 58 36 L 72 36" fill="none" stroke-width="3" stroke-linejoin="round" opacity="0.6" stroke="#000000"/>
-    <path d="M 38 50 L 64 50 M 38 58 L 64 58 M 38 66 L 54 66" stroke-linecap="round" stroke-width="4" fill="none" stroke="#000000"/>
-    <circle cx="62" cy="64" r="9" fill="none" stroke-width="3.5" stroke="#000000"/>
-    <path d="M 69 71 L 74 76" stroke-linecap="round" stroke-width="3.5" fill="none" stroke="#000000"/>
+  <g>
+    <g transform="translate(4,4)">
+      <path d="M 30 22 L 58 22 L 72 36 L 72 78 L 30 78 Z" fill="none" stroke-width="3.5" stroke-linejoin="round" opacity="0.8" stroke="#000000"/>
+      <path d="M 58 22 L 58 36 L 72 36" fill="none" stroke-width="3" stroke-linejoin="round" opacity="0.6" stroke="#000000"/>
+      <path d="M 38 50 L 64 50 M 38 58 L 64 58 M 38 66 L 54 66" stroke-linecap="round" stroke-width="4" fill="none" stroke="#000000"/>
+      <circle cx="62" cy="64" r="9" fill="none" stroke-width="3.5" stroke="#000000"/>
+      <path d="M 69 71 L 74 76" stroke-linecap="round" stroke-width="3.5" fill="none" stroke="#000000"/>
+    </g>
   </g>
 </svg>

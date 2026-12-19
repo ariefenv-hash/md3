@@ -10,11 +10,11 @@
     "foreground",
     "monochrome"
   ],
-  "note": "foreground 沿用 app-icons 100dp 设计平移 4 居中；72dp 安全区由系统遮罩裁切保证，不虚报逐元素合规。background 的 hsl(calc(var(--md-h,215) …)) 族随宿主动态取色，独立文档回退 215。monochrome 为单色 + alpha：面积 < 最大填充元素 0.35 的 circle/rect 类元素挖成透明洞作反白标识位（tint 后露底板），path/polygon 恒保留；knockout 登记的是 foreground 元素序列 0-based 索引。",
+  "note": "foreground 沿用 app-icons 100dp 设计平移 4 居中；72dp 安全区由系统遮罩裁切保证，不虚报逐元素合规。background 的 hsl(calc(var(--md-h,215) …)) 族随宿主动态取色，独立文档回退 215。monochrome 为单色 + alpha：面积 < 最大填充元素 0.35、非白色、circle/rect 类元素挖成透明洞作反白标识位（tint 后露底板）；白色是主体/高光一律保留，path/polygon 恒保留；knockout 登记的是 foreground 元素序列 0-based 索引。mask 挂在无 transform 的根 g 上，挖空组与主剪影组显式同构平移，杜绝跨渲染管线的 4dp 偏位错位。",
   "knockout_ratio": 0.35,
   "count": 46,
   "dynamic_count": 36,
-  "knockout_count": 121,
+  "knockout_count": 87,
   "apps": [
     {
       "key": "msg",
@@ -35,8 +35,7 @@
       "monochrome": "icons/adaptive/apps/mail/monochrome.svg",
       "dynamic": true,
       "knockout": [
-        4,
-        5
+        4
       ]
     },
     {
@@ -73,8 +72,7 @@
         4,
         5,
         6,
-        7,
-        8
+        7
       ]
     },
     {
@@ -83,10 +81,7 @@
       "foreground": "icons/adaptive/apps/calendar/foreground.svg",
       "monochrome": "icons/adaptive/apps/calendar/monochrome.svg",
       "dynamic": false,
-      "knockout": [
-        2,
-        3
-      ]
+      "knockout": []
     },
     {
       "key": "weather",
@@ -94,10 +89,7 @@
       "foreground": "icons/adaptive/apps/weather/foreground.svg",
       "monochrome": "icons/adaptive/apps/weather/monochrome.svg",
       "dynamic": true,
-      "knockout": [
-        1,
-        3
-      ]
+      "knockout": []
     },
     {
       "key": "music",
@@ -119,15 +111,7 @@
       "foreground": "icons/adaptive/apps/calc/foreground.svg",
       "monochrome": "icons/adaptive/apps/calc/monochrome.svg",
       "dynamic": true,
-      "knockout": [
-        1,
-        2,
-        4,
-        6,
-        7,
-        9,
-        10
-      ]
+      "knockout": []
     },
     {
       "key": "camera",
@@ -147,9 +131,7 @@
       "foreground": "icons/adaptive/apps/map/foreground.svg",
       "monochrome": "icons/adaptive/apps/map/monochrome.svg",
       "dynamic": false,
-      "knockout": [
-        5
-      ]
+      "knockout": []
     },
     {
       "key": "notes",
@@ -191,8 +173,7 @@
       "monochrome": "icons/adaptive/apps/wallet/monochrome.svg",
       "dynamic": true,
       "knockout": [
-        4,
-        5
+        4
       ]
     },
     {
@@ -210,7 +191,6 @@
       "monochrome": "icons/adaptive/apps/safari/monochrome.svg",
       "dynamic": false,
       "knockout": [
-        5,
         6
       ]
     },
@@ -220,10 +200,7 @@
       "foreground": "icons/adaptive/apps/phone/foreground.svg",
       "monochrome": "icons/adaptive/apps/phone/monochrome.svg",
       "dynamic": true,
-      "knockout": [
-        1,
-        2
-      ]
+      "knockout": []
     },
     {
       "key": "facetime",
@@ -244,8 +221,7 @@
       "knockout": [
         0,
         1,
-        2,
-        3
+        2
       ]
     },
     {
@@ -255,8 +231,7 @@
       "monochrome": "icons/adaptive/apps/findmy/monochrome.svg",
       "dynamic": true,
       "knockout": [
-        3,
-        4
+        3
       ]
     },
     {
@@ -297,8 +272,7 @@
         2,
         3,
         4,
-        5,
-        6
+        5
       ]
     },
     {
@@ -307,9 +281,7 @@
       "foreground": "icons/adaptive/apps/shortcuts/foreground.svg",
       "monochrome": "icons/adaptive/apps/shortcuts/monochrome.svg",
       "dynamic": true,
-      "knockout": [
-        2
-      ]
+      "knockout": []
     },
     {
       "key": "threes",
@@ -381,8 +353,6 @@
       "monochrome": "icons/adaptive/apps/recorder/monochrome.svg",
       "dynamic": true,
       "knockout": [
-        2,
-        3,
         4
       ]
     },
@@ -403,7 +373,6 @@
       "monochrome": "icons/adaptive/apps/reaction/monochrome.svg",
       "dynamic": true,
       "knockout": [
-        3,
         7
       ]
     },
@@ -441,13 +410,6 @@
       "dynamic": true,
       "knockout": [
         1,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
         10,
         11,
         12,
@@ -476,9 +438,7 @@
       "knockout": [
         1,
         3,
-        4,
         5,
-        6,
         7
       ]
     },
