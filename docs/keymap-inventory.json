@@ -377,7 +377,7 @@
     {
       "key": " ",
       "op": "!==",
-      "site": "js/apps/settings-pages/animation.js:116",
+      "site": "js/apps/settings-pages/animation.js:114",
       "contextSite": null,
       "contextTarget": null,
       "contextCapture": null
@@ -385,7 +385,7 @@
     {
       "key": " ",
       "op": "!==",
-      "site": "js/apps/settings-pages/background.js:52",
+      "site": "js/apps/settings-pages/background.js:51",
       "contextSite": null,
       "contextTarget": null,
       "contextCapture": null
@@ -393,7 +393,7 @@
     {
       "key": " ",
       "op": "!==",
-      "site": "js/apps/settings-pages/navbar.js:145",
+      "site": "js/apps/settings-pages/navbar.js:144",
       "contextSite": null,
       "contextTarget": null,
       "contextCapture": null
@@ -601,7 +601,7 @@
     {
       "key": "Enter",
       "op": "!==",
-      "site": "js/apps/settings-pages/animation.js:116",
+      "site": "js/apps/settings-pages/animation.js:114",
       "contextSite": null,
       "contextTarget": null,
       "contextCapture": null
@@ -609,7 +609,7 @@
     {
       "key": "Enter",
       "op": "!==",
-      "site": "js/apps/settings-pages/background.js:52",
+      "site": "js/apps/settings-pages/background.js:51",
       "contextSite": null,
       "contextTarget": null,
       "contextCapture": null
@@ -617,7 +617,7 @@
     {
       "key": "Enter",
       "op": "!==",
-      "site": "js/apps/settings-pages/navbar.js:145",
+      "site": "js/apps/settings-pages/navbar.js:144",
       "contextSite": null,
       "contextTarget": null,
       "contextCapture": null

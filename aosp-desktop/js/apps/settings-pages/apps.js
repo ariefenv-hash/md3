@@ -104,7 +104,7 @@ export const APPS_PAGE_SCRIPT = `
               adrSheet.style.cssText = 'position:fixed;inset:0;z-index:9999;display:none;';
               adrSheet.innerHTML =
                 '<div class="adr-scrim" data-test="appinfo-scrim" style="position:absolute;inset:0;background:rgba(0,0,0,.5);"></div>' +
-                '<div class="adr-panel" role="dialog" aria-modal="true" data-test="appinfo-panel" style="position:absolute;left:0;right:0;bottom:0;background:var(--md-surface-container-low,var(--md-surface,#1b1b1f));border-radius:28px 28px 0 0;padding:16px 20px 24px;max-height:72%;overflow:auto;transform:translateY(100%);transition:transform .28s cubic-bezier(.2,0,0,1);">' +
+                '<div class="adr-panel" role="dialog" aria-modal="true" data-test="appinfo-panel" style="position:absolute;left:0;right:0;bottom:0;background:var(--md-surface-container-low,var(--md-surface,#1b1b1f));border-radius:28px 28px 0 0;padding:16px 20px 24px;max-height:72%;overflow:auto;transform:translateY(100%);transition:transform .28s var(--md-easing-standard);">' +
                   '<div style="width:32px;height:4px;border-radius:2px;background:var(--md-on-surface-variant,#9a9b9e);opacity:.4;margin:0 auto 12px;"></div>' +
                   '<div style="display:flex;align-items:center;gap:14px;">' +
                     '<span class="adr-icon" style="width:44px;height:44px;border-radius:12px;overflow:hidden;flex-shrink:0;"></span>' +

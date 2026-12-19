@@ -61,9 +61,9 @@
 | 键面 | op | 比较点 | context 注册点 | context target | context 相位 |
 |---|---|---|---|---|---|
 | Space | !== | js/apps/installer.js:499 | js/apps/installer.js:498 | element | bubble |
-| Space | !== | js/apps/settings-pages/animation.js:116 | （移位/具名处理器） |  |  |
-| Space | !== | js/apps/settings-pages/background.js:52 | （移位/具名处理器） |  |  |
-| Space | !== | js/apps/settings-pages/navbar.js:145 | （移位/具名处理器） |  |  |
+| Space | !== | js/apps/settings-pages/animation.js:114 | （移位/具名处理器） |  |  |
+| Space | !== | js/apps/settings-pages/background.js:51 | （移位/具名处理器） |  |  |
+| Space | !== | js/apps/settings-pages/navbar.js:144 | （移位/具名处理器） |  |  |
 | Space | !== | js/apps/settings-pages/panels-mode.js:45 | （移位/具名处理器） |  |  |
 | Space | !== | js/keyboard-activate.js:30 | （移位/具名处理器） |  |  |
 | Space | !== | js/notifications.js:1273 | js/notifications.js:1272 | element | bubble |
@@ -89,9 +89,9 @@
 | AudioVolumeMute | === | js/volume-dialog.js:834 | js/volume-dialog.js:813 | window | bubble |
 | AudioVolumeUp | === | js/volume-dialog.js:828 | js/volume-dialog.js:813 | window | bubble |
 | Enter | !== | js/apps/installer.js:499 | js/apps/installer.js:498 | element | bubble |
-| Enter | !== | js/apps/settings-pages/animation.js:116 | （移位/具名处理器） |  |  |
-| Enter | !== | js/apps/settings-pages/background.js:52 | （移位/具名处理器） |  |  |
-| Enter | !== | js/apps/settings-pages/navbar.js:145 | （移位/具名处理器） |  |  |
+| Enter | !== | js/apps/settings-pages/animation.js:114 | （移位/具名处理器） |  |  |
+| Enter | !== | js/apps/settings-pages/background.js:51 | （移位/具名处理器） |  |  |
+| Enter | !== | js/apps/settings-pages/navbar.js:144 | （移位/具名处理器） |  |  |
 | Enter | !== | js/apps/settings-pages/panels-mode.js:45 | （移位/具名处理器） |  |  |
 | Enter | !== | js/keyboard-activate.js:30 | （移位/具名处理器） |  |  |
 | Enter | !== | js/notifications.js:1273 | js/notifications.js:1272 | element | bubble |

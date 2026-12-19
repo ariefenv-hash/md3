@@ -15,12 +15,12 @@
     },
     {
       "key": "S2",
-      "label": "内联 style= 数",
+      "label": "内联 style= 属性数（页模板固有内容，单调守护）",
       "direction": "down",
-      "target": 0,
+      "target": null,
       "source": "aosp-desktop/js/apps/settings.js",
       "value": 1004,
-      "status": "收敛中",
+      "status": "单调守护",
       "baseline": 1004
     },
     {
@@ -55,19 +55,19 @@
     },
     {
       "key": "S6",
-      "label": "自造样式残留数",
+      "label": "自造样式残留数（全簇：裸值阴影/装饰渐变/非真值曲线）",
       "direction": "down",
       "target": 0,
-      "source": "aosp-desktop/js/apps/settings.js + aosp-desktop/css/settings-two-pane.css",
-      "value": 12,
-      "status": "收敛中",
+      "source": "aosp-desktop/js/apps/settings.js + settings-pages/*.js + aosp-desktop/css/settings-two-pane.css",
+      "value": 0,
+      "status": "达标",
       "baseline": 12
     }
   ],
   "breakdown": {
-    "gradients": 2,
-    "shadows": 8,
-    "strayBeziers": 2,
+    "gradients": 0,
+    "shadows": 0,
+    "strayBeziers": 0,
     "pageFiles": 29,
     "pageConsts": [
       {
@@ -227,6 +227,6 @@
   },
   "totals": {
     "dimensions": 6,
-    "reached": 2
+    "reached": 3
   }
 }

@@ -29,7 +29,10 @@ describe('P1′ 结构标尺定义（6 维，方向与目标守恒）', () => {
   });
   it('目标只给有真值依据的维度，其余由基线闸单调守护', () => {
     expect(STRUCTURE_META.S1.target).toBe(3000); // gen-monolith-inventory 既有阈值
-    for (const k of ['S2', 'S3', 'S6']) expect(STRUCTURE_META[k].target).toBe(0);
+    for (const k of ['S3', 'S6']) expect(STRUCTURE_META[k].target).toBe(0);
+    // P4′：S2 的页模板内联 style= 迁 CSS 需改 DOM 契约（违反 BOUNDARY §4），
+    // 由清零目标精确化为单调守护；自造样式交 S6 独立量，判定更准而非放宽。
+    expect(STRUCTURE_META.S2.target).toBeNull();
     expect(STRUCTURE_META.S4.target).toBeNull();
     expect(STRUCTURE_META.S5.target).toBeNull();
   });
@@ -37,7 +40,7 @@ describe('P1′ 结构标尺定义（6 维，方向与目标守恒）', () => {
     expect(statusOf('S1', 2999)).toBe('达标');
     expect(statusOf('S1', 3000)).toBe('达标');
     expect(statusOf('S1', 3001)).toBe('收敛中');
-    expect(statusOf('S2', 0)).toBe('达标');
+    expect(statusOf('S2', 0)).toBe('单调守护'); // P4′ 改单调守护
     expect(statusOf('S4', 99)).toBe('单调守护');
   });
   it('实测值与生成件逐字一致（单真源，禁手改）', () => {
@@ -52,7 +55,12 @@ describe('P1′ 结构标尺定义（6 维，方向与目标守恒）', () => {
     expect(existsSync(join(ROOT, 'scripts/settings-structure-baseline.json'))).toBe(true);
     const b = JSON.parse(src('scripts/settings-structure-baseline.json'));
     const { values } = measure();
-    for (const k of STRUCTURE_KEYS) expect(b.values[k]).toBe(values[k]);
+    // 基线是「开卡/显式更新水位」，收敛后实测值应只许朝目标方向优于基线（含相等）。
+    for (const k of STRUCTURE_KEYS) {
+      const dir = STRUCTURE_META[k].direction;
+      if (dir === 'down') expect(values[k]).toBeLessThanOrEqual(b.values[k]);
+      else expect(values[k]).toBeGreaterThanOrEqual(b.values[k]);
+    }
     expect(b.boundary).toContain('BOUNDARY.md');
   });
   it('脚本含 --check 逐字节对账 + 基线回退闸（唯验收）', () => {

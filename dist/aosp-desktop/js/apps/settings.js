@@ -4,7 +4,7 @@ import{ICONS as t}from"../icons.js";import{getAppIconSVG as S}from"../app-icons.
           <div class="tp-left">
           <!-- \u7528\u6237\u4E2A\u4EBA\u8D44\u6599\u5361\u7247 MD3 Elevated Card -->
           <div class="md3-card md3-card-elevated" style="margin:4px 0 16px;display:flex;align-items:center;gap:16px;">
-            <div style="width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,hsl(var(--md-h,215) 80% 40%),hsl(var(--md-h,215) 90% 65%));display:flex;align-items:center;justify-content:center;color:#fff;font-size:20px;font-weight:600;box-shadow:var(--md-shadow-2);">
+            <div style="width:52px;height:52px;border-radius:50%;background:var(--md-primary);display:flex;align-items:center;justify-content:center;color:var(--md-on-primary,#fff);font-size:20px;font-weight:600;">
               A
             </div>
             <div style="display:flex;flex-direction:column;flex:1;">
@@ -199,7 +199,7 @@ import{ICONS as t}from"../icons.js";import{getAppIconSVG as S}from"../app-icons.
           <span id="settingsBatteryChargeBadge" style="display:none;position:absolute;top:2px;right:-34px;font-size:22px;color:var(--md-primary,#7df8db);">${t.battery_charging}</span>
         </div>
         <div style="max-width:260px;margin:14px auto 0;height:8px;border-radius:99px;background:var(--md-surface-container-high,#353639);overflow:hidden;">
-          <div id="settingsBatteryBar" style="width:87%;height:100%;border-radius:99px;background:var(--md-success,#a8f5bb);transition:width .6s cubic-bezier(.2,.8,.2,1),background .4s;"></div>
+          <div id="settingsBatteryBar" style="width:87%;height:100%;border-radius:99px;background:var(--md-success,#a8f5bb);transition:width .6s var(--md-easing-emphasized-decelerate),background .4s;"></div>
         </div>
         <!-- \u2461 battery_header_text\uFF1ABatteryHeaderTextPreference\uFF08AVAILABLE_UNSEARCHABLE\uFF09\uFF1B
             generateLabel \u94FE\u6E32\u67D3\uFF08settings-battery.js generateHeaderLabel \u540C\u6784\uFF09 -->
@@ -288,7 +288,7 @@ import{ICONS as t}from"../icons.js";import{getAppIconSVG as S}from"../app-icons.
               <div class="md3-list-item-text" style="padding-top:8px;display:flex;align-items:center;gap:8px;">\u7535\u6C60\u5065\u5EB7<span id="settingsBatteryHealthStatus" style="font-size:12px;font-weight:600;">\u826F\u597D</span></div>
               <div style="font-size:12px;color:var(--md-on-surface-variant,#9a9b9e);margin:2px 0 8px;">\u76F8\u5BF9\u8BBE\u8BA1\u5BB9\u91CF\uFF08\u6A21\u62DF\u6570\u636E\uFF1A\u6D4F\u89C8\u5668 Battery API \u4E0D\u63D0\u4F9B\u5065\u5EB7\u5EA6\uFF0C\u6309\u5145\u7535\u541E\u5410\u6A21\u578B\u4F30\u7B97\uFF09</div>
               <div style="max-width:220px;height:6px;border-radius:99px;background:var(--md-surface-container-high,#353639);overflow:hidden;">
-                <div id="settingsBatteryHealthBar" style="width:100%;height:100%;border-radius:99px;background:var(--md-success,#a8f5bb);transition:width .6s cubic-bezier(.2,.8,.2,1);"></div>
+                <div id="settingsBatteryHealthBar" style="width:100%;height:100%;border-radius:99px;background:var(--md-success,#a8f5bb);transition:width .6s var(--md-easing-emphasized-decelerate);"></div>
               </div>
               <div id="settingsBatteryHealthPct" style="font-size:22px;font-weight:500;margin-top:6px;">100%</div>
               <div id="settingsBatteryHealthCycles" style="font-size:12px;color:var(--md-on-surface-variant,#9a9b9e);margin:2px 0 4px;">\u7D2F\u8BA1\u5145\u7535 0% \xB7 \u5FAA\u73AF 0 \u6B21</div>
@@ -794,7 +794,7 @@ import{ICONS as t}from"../icons.js";import{getAppIconSVG as S}from"../app-icons.
 
         <div id="unlockAnimList" style="display:flex;flex-direction:column;gap:10px;"></div>
 
-        <button id="unlockTryBtn" type="button" style="width:100%;margin-top:12px;display:flex;align-items:center;justify-content:center;gap:8px;padding:13px 16px;border:none;border-radius:16px;cursor:pointer;font-size:14px;font-weight:600;color:#fff;background:hsl(var(--md-h,215) 72% 45%);box-shadow:0 2px 12px hsl(var(--md-h,215) 72% 40% / .35);">
+        <button id="unlockTryBtn" type="button" style="width:100%;margin-top:12px;display:flex;align-items:center;justify-content:center;gap:8px;padding:13px 16px;border:none;border-radius:16px;cursor:pointer;font-size:14px;font-weight:600;color:var(--md-on-primary,#fff);background:var(--md-primary);">
           <svg viewBox="0 0 24 24" style="width:19px;height:19px;fill:currentColor;flex:none;" aria-hidden="true"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>
           \u7ACB\u5373\u9501\u5C4F\u4F53\u9A8C\u5F53\u524D\u6548\u679C
         </button>
@@ -880,7 +880,7 @@ import{ICONS as t}from"../icons.js";import{getAppIconSVG as S}from"../app-icons.
               \u58C1\u7EB8 + \u989C\u8272\uFF08Monet \u53D6\u8272\uFF09\u5408\u4E00\uFF1Bmd3 \u53D6\u8272\u5355\u6E90 = \u663E\u793A\u9875 --md-h\uFF0C
               \u672C\u590D\u5408\u5757\u4EE5 __tpNav \u8DF3\u8F6C\u627F\u63A5\u590D\u5408\u8BED\u4E49\uFF08A17 \u6743\u5A01\u5165\u53E3\u5BF9\u9F50\uFF09 -->
           <div class="md3-list-item" role="button" tabindex="0" data-test="wp-style-color-entry" onclick="__tpNav(this,1)" style="min-height:64px;display:flex;align-items:center;gap:16px;border-radius:16px;cursor:pointer;">
-            <span style="width:36px;height:36px;border-radius:50%;flex:none;background:linear-gradient(135deg,hsl(var(--md-h,215) 80% 40%),hsl(var(--md-h,215) 90% 65%));box-shadow:var(--md-shadow-1);"></span>
+            <span style="width:36px;height:36px;border-radius:50%;flex:none;background:var(--md-primary);"></span>
             <span style="flex:1;min-width:0;">
               <span style="display:block;font-size:15px;color:var(--md-on-surface);">\u4E3B\u9898\u8272</span>
               <span style="display:block;font-size:12px;color:var(--md-on-surface-variant);margin-top:2px;">\u53D6\u8272\u3001\u6DF1\u8272\u4E3B\u9898</span>
@@ -1236,7 +1236,7 @@ import{ICONS as t}from"../icons.js";import{getAppIconSVG as S}from"../app-icons.
         <!-- lock_screen_notifications \u4E09\u9009\u5BF9\u8BDD\u6846\uFF08entries \u7531 LockScreenNotificationPreferenceController
             \u4EE3\u7801\u52A8\u6001\u6CE8\u5165\u7684 Web \u7B49\u4EF7\u7269\uFF1B\u9875\u5185 overlay\uFF0C\u9009\u62E9\u5199\u56DE\u5355\u6E90\u5E76\u8054\u52A8\u6458\u8981\u4E0E\u654F\u611F\u901A\u77E5\u5F00\u5173\uFF09 -->
         <div id="notifLockDialog" style="display:none;position:absolute;inset:0;z-index:30;background:rgba(0,0,0,.4);align-items:center;justify-content:center;padding:24px;">
-          <div style="background:var(--md-surface-container-high,#eceff4);border-radius:28px;max-width:360px;width:100%;padding:24px;box-shadow:0 8px 32px rgba(0,0,0,.25);">
+          <div style="background:var(--md-surface-container-high,#eceff4);border-radius:28px;max-width:360px;width:100%;padding:24px;">
             <div style="font-size:16px;font-weight:500;padding-bottom:12px;">\u60A8\u5E0C\u671B\u9501\u5B9A\u7684\u5C4F\u5E55\u663E\u793A\u4EC0\u4E48\u5185\u5BB9\uFF1F</div>
             <div class="md3-list-item notif-lock-opt" role="button" tabindex="0" data-opt="show" style="min-height:52px;display:flex;align-items:center;gap:12px;border-radius:16px;cursor:pointer;">
               <span class="notif-opt-dot" style="width:20px;height:20px;flex:none;border-radius:50%;border:2px solid var(--md-primary,#0b57d0);display:inline-flex;align-items:center;justify-content:center;"></span>
@@ -1779,7 +1779,7 @@ import{ICONS as t}from"../icons.js";import{getAppIconSVG as S}from"../app-icons.
         <!-- ConfirmAutoSyncChangeFragment Web \u7B49\u4EF7\u786E\u8BA4\u5F39\u7A97\uFF08\u9875\u5185 overlay\uFF0CnotifLockDialog \u540C\u6784\uFF1B
             title/message \u7531 ACCOUNTS_PAGE_SCRIPT.openSyncDialog \u6309 enabling \u5206\u652F\u6CE8\u5165\uFF09 -->
         <div id="acSyncDialog" style="display:none;position:absolute;inset:0;z-index:30;background:rgba(0,0,0,.4);align-items:center;justify-content:center;padding:24px;">
-          <div style="background:var(--md-surface-container-high,#eceff4);border-radius:28px;max-width:360px;width:100%;padding:24px;box-shadow:0 8px 32px rgba(0,0,0,.25);">
+          <div style="background:var(--md-surface-container-high,#eceff4);border-radius:28px;max-width:360px;width:100%;padding:24px;">
             <div id="acSyncDlgTitle" style="font-size:16px;font-weight:500;padding-bottom:12px;"></div>
             <div id="acSyncDlgMsg" style="font-size:14px;color:var(--md-on-surface-variant,#9a9b9e);padding-bottom:20px;white-space:pre-line;line-height:1.5;"></div>
             <div style="display:flex;justify-content:flex-end;gap:8px;">

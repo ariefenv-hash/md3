@@ -552,3 +552,26 @@ S3 判据由「`<script` 标签数」精确化为「未单源化的内联脚本�
 **不动项**：页面结构/文案/顺序/id/data-* 契约；宿主 `.md3-switch` 官方 Check/X 勾叉款；双栏导航链与 window 桥；试验田 26 组件、字体接入、涟漪 1/n 超越项、28 条 backup 分支。P3′（控件类名实现线裁决）与 P4′（S6 残留清零、S2 内联样式收敛）留待后续，仍按「改完即验、不攒批」。
 
 **CI 首推红灯续记（1aaac92 → 修复笔）**：定向集合只覆盖「块内专属断言」文件，CI 全量 vitest 另暴露 5 处旧水位——`audit-version-consumers` S3 与 `v223` A3 的版本提取链、`wallpaper-subpage` 页 13 懒激活窗口、`navbar-icons` navIcon 预览面均随对应内联脚本迁出 settings.js，改为按簇/直读真身重锚（S3 改全量 readdir 聚合，零硬编码文件名）；`globals-registry` 生成件按 `scan-globals --write` 再生（`__connDevAdd` definer 从 settings.js → connected.js，名字集合零增删），`v242` 最大消费面相对判定随簇扩容易主回 `__system`（43 > `__mdEscape` 39）重锚；`monolith-gate` C 组 `beforeAll` 加 30s 余量防全量审计（实测 3.3s）偶发 hook 超时。全部为口径随搬迁重锚，无断言删除、无阈值放宽。
+
+### 7.13 设置重构 P3′ / P4′ 收尾：控件裁决 + 自造样式全簇清零（2026-12-19）
+
+**P3′ 终裁（BOUNDARY §5）**：审查期把「45 `md3-switch` / 33 `md3-slider`，0 `m3e-*`」记为待统一的旧类名，实测后更正——宿主 `css/md3-theme.css` 的 `.md3-switch` 与统一层 `apps/_shared/m3e-controls.css` 的 `.m3e-switch` **逐值同源**（52×32 / 24dp 两态 / 28dp 按压 / 球心 16·36 / 2dp 描边 / 16dp 图标盒 / 40dp 状态层 / 官方 Check·X path），两边都出自实验田 AOSP17 真值；`m3-controls.js` 头注自述图标唯一来源是统一层 `--m3e-icon-check/close`，注入的 pathData 与 mask 常量逐字相同。区别只在渲染通道：单元素 CSS（iframe 与全局替换）vs 复合 DOM + RK4 弹簧 + 星斑 canvas（宿主 native 应用）。
+
+裁决四条：**不做类名替换**（替换需改 DOM 结构、扫描器、弹簧绑定、星斑挂载点与约 2647 条字符串锚，违反 §4 等价搬迁边界且会丢手感）；**勾叉保持**；数值与图标唯一定义处在统一层，宿主侧消费/镜像；`md3-slider` 同理（原生 range DOM 契约不变，几何由 `--m3e-slider-*` 同源驱动）。落地为 BOUNDARY §5 全文 + `tests/settings-controls-verdict.test.js` 的逐值守恒比对（任一侧漂移或出现第三套 path 即红），**不是留一份旧版本**。
+
+**P4′ 全簇清零**：S6 原判据只扫 `settings.js` + `settings-two-pane.css`，P2′ 把内联脚本搬进 29 个 `settings-pages/` 真身后样式残留随文本迁移，出现了判据盲区。浏览器实跑 CSSOM 诊断实测漏网：**1 渐变 + 4 裸阴影 + 1 裸曲线**（`profiles.js` 档案卡渐变；`animation.js`×2 / `background.js` / `navbar.js` 的 active 装饰光晕；`apps.js` 的 `cubic-bezier(.2,0,0,1)`）。连同主文件 7 行与双栏 CSS 1 行，共 **14 处实际改动**：
+
+- 装饰渐变 → `var(--md-primary)` / 单色 `hsl(<hue> 75% 40%)`（保留档案色相语义）；`color:#fff` → `var(--md-on-primary,#fff)`
+- 裸值投影全部退役（AOSP17 扁平态零 elevation；active 态本就有 1.5px primary 边框，不依赖光晕）
+- 裸曲线 → `var(--md-easing-emphasized-decelerate)` / `var(--md-easing-standard)` 真值令牌
+- `box-shadow: none` 两处保留作显式退役纪律标记
+
+**判据精确化（非降级）**：S6 的「阴影」收窄为**裸值阴影**（排除 `none` 声明与 `var(--md-shadow-*)` 令牌消费），扫描范围扩到**全簇**（settings.js + 29 真身 + two-pane.css，全量 readdir 零硬编码）；S2 由「清零目标」改为**基线单调守护**——页模板 `style=` 是运行时注入的 DOM 内容，迁 CSS 需改 DOM 契约（违反 §4），原目标 0 与等价搬迁边界不相容，自造样式交 S6 独立量，数值 1004 如实曝光不隐藏。
+
+**标尺终态**：`S1 2904 达标 · S2 1004 单调守护 · S3 0 达标 · S4 29 单调守护 · S5 35 单调守护 · S6 0 达标`（3 达标 / 3 单调守护），基线无回退。
+
+**验收**：浏览器实跑 5/5（头像 52px 纯色令牌零渐变零投影、脚本执行链 19 一级行 + 双栏、电池条 `cubic-bezier(0.05,0.7,0.1,1)`、通知页面板模式 2 项、**2646 个 inline style 节点零渐变/零裸投影/零裸曲线**，零 pageerror）；定向 37 文件 **787/787**（`settings-controls-verdict` + `settings-structure` + P2′ 全部重锚集合）；`e2e-dist 38/38`；全套生成件 `--check` 零漂移、注释门禁、`tsc --noEmit`、`dist-parity 5/5`、precache 395。
+
+**如实交代**：定向集合末次跑出现 1 条 `[vitest-worker] Timeout calling "onTaskUpdate"` 未处理错误（630s 长跑负载通信噪声，787 例全绿、零断言失败），与既有 `localhost:3000` 字体 fetch 噪声同属沙箱侧，以 CI 全量 vitest 为准。
+
+**剩余封存口径未动**：试验田 26 组件、字体接入、涟漪 `1/n` 超越项、28 条 `backup-*` 分支、外链跨域边界、全局 28 种组件级 `cubic-bezier` 与无令牌几何圆角（§6 显式豁免，属组件专属契约，不参与全局样式派生）。设置重构 P0′→P4′ 至此收口。

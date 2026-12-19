@@ -128,7 +128,7 @@ body.light-theme {
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.22);
+  /* P4′：退役自造投影，AOSP17 扁平态表面无 elevation */
 }
 .tp-plate svg {
   width: 24px; /* v8.94 #135：glyph 24dp（非旧 19px） */

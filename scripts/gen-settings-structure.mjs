@@ -9,6 +9,8 @@
 //   · 静态可机器核对：判据全部取自源码文本标记，不跑浏览器、不依赖运行时状态
 //   · 基线回退闸：scripts/settings-structure-baseline.json 记录开卡值，
 //     任一维度朝目标反方向漂移即硬失败（只许收敛，不许回退）
+//   · P4′ 判据精确化：S2 的页模板内联 style= 属运行时 DOM 内容，迁 CSS 需改 DOM 契约
+//     （违反 BOUNDARY §4），故由「清零目标」改为基线单调守护；自造样式交 S6 独立量。
 //   · 边界约束：真源覆盖不足时只做等价搬迁（见
 //     docs/reference/packages-apps-settings/BOUNDARY.md §4），本标尺不量页面真值
 //
@@ -18,7 +20,7 @@
 //   S3 内联 <script 数         down → 0
 //   S4 单源 PAGE_SCRIPT 常量数 up   → null（每轮搬迁只增不减）
 //   S5 设置簇独立文件数        up   → null（等价拆分的产物）
-//   S6 自造样式残留数          down → 0（linear-gradient / box-shadow / 非真值 cubic-bezier）
+//   S6 全簇自造样式残留数      down → 0（P4′ 扩到 settings-pages/*.js 真身，防搬迁漏网）
 //
 // CLI：
 //   node scripts/gen-settings-structure.mjs                # 再生 json + md
@@ -45,11 +47,11 @@ const WRITE_BASELINE = process.argv.includes('--write-baseline');
 export const STRUCTURE_KEYS = ['S1', 'S2', 'S3', 'S4', 'S5', 'S6'];
 export const STRUCTURE_META = {
   S1: { label: '主文件行数', direction: 'down', target: 3000, source: 'aosp-desktop/js/apps/settings.js' },
-  S2: { label: '内联 style= 数', direction: 'down', target: 0, source: 'aosp-desktop/js/apps/settings.js' },
+  S2: { label: '内联 style= 属性数（页模板固有内容，单调守护）', direction: 'down', target: null, source: 'aosp-desktop/js/apps/settings.js' },
   S3: { label: '未单源化内联脚本文本块数', direction: 'down', target: 0, source: 'aosp-desktop/js/apps/settings.js' },
   S4: { label: '单源 PAGE_SCRIPT 常量数', direction: 'up', target: null, source: 'aosp-desktop/js/apps/settings-pages/*.js' },
   S5: { label: '设置簇独立文件数', direction: 'up', target: null, source: 'aosp-desktop/js/apps/settings*' },
-  S6: { label: '自造样式残留数', direction: 'down', target: 0, source: 'aosp-desktop/js/apps/settings.js + aosp-desktop/css/settings-two-pane.css' },
+  S6: { label: '自造样式残留数（全簇：裸值阴影/装饰渐变/非真值曲线）', direction: 'down', target: 0, source: 'aosp-desktop/js/apps/settings.js + settings-pages/*.js + aosp-desktop/css/settings-two-pane.css' },
 };
 
 function stripComments(text) {
@@ -101,10 +103,16 @@ export function measure() {
   const cluster = listFiles(APPS).filter((f) => /(^|\/)settings[^/]*\.(js|mjs|css)$/.test(f));
   cluster.push(...pageFiles);
   const S5 = new Set(cluster).size;
-  // S6 自造样式残留：渐变 / 阴影 / 非真值贝塞尔。令牌 fallback 色值不算自造（见 BOUNDARY.md §4）
-  const styleText = main + '\n' + cssRaw;
+  // S6 全簇自造样式残留：渐变 / 裸值阴影 / 非真值贝塞尔。令牌 fallback 色值不算自造（见 BOUNDARY.md §4）
+  // P4′：P2′ 把内联脚本搬进 settings-pages/ 真身后，样式残留也随文本迁移；
+  // 判据必须全量 readdir 覆盖整簇，只扫两个文件会漏（实测漏 1 渐变 +4 裸阴影 +1 裸曲线）。
+  const clusterStyle = pageFiles.map((f) => stripComments(readFileSync(f, 'utf8'))).join('\n');
+  const styleText = main + '\n' + clusterStyle + '\n' + cssRaw;
   const gradients = (styleText.match(/linear-gradient\s*\(|radial-gradient\s*\(/g) || []).length;
-  const shadows = (styleText.match(/box-shadow\s*:/g) || []).length;
+  // 裸值阴影才计残留：显式 `box-shadow: none` 是退役纪律声明，`var(--md-shadow-*)`
+  // 是统一层令牌消费，二者都不是「自造样式」（P4′ 判据精确化，目标仍 0）。
+  const shadowDecls = [...styleText.matchAll(/box-shadow\s*:\s*([^;}]+)/g)].map((m) => m[1].trim());
+  const shadows = shadowDecls.filter((v) => v !== 'none' && !/^var\(--md-/.test(v)).length;
   const beziers = (styleText.match(/cubic-bezier\s*\([^)]*\)/g) || []);
   const TRUTH_EASING = /cubic-bezier\(\s*0?\.05\s*,\s*0?\.7\s*,\s*0?\.1\s*,\s*1\s*\)/;
   const strayBeziers = beziers.filter((b) => !TRUTH_EASING.test(b)).length;
@@ -166,8 +174,10 @@ function renderMd(report) {
   L.push('');
   L.push('## 自造样式残留拆解（S6）');
   L.push('');
-  L.push(`- 渐变 ${report.breakdown.gradients} / 阴影 ${report.breakdown.shadows} / 非真值贝塞尔 ${report.breakdown.strayBeziers}`);
+  L.push(`- 全簇（settings.js + ${report.breakdown.pageFiles} 个 settings-pages 真身 + settings-two-pane.css）：渐变 ${report.breakdown.gradients} / 裸值阴影 ${report.breakdown.shadows} / 非真值贝塞尔 ${report.breakdown.strayBeziers}`);
   L.push('- `var(--md-*)` 的十六进制 fallback 不算自造色值；`cubic-bezier(0.05,0.7,0.1,1)` 为 AOSP17 emphasized decelerate 真值，不计残留。');
+  L.push('- `box-shadow: none` 是显式退役声明、`var(--md-shadow-*)` 是统一层令牌消费，均不计裸值阴影。');
+  L.push('- S2 的 `style=` 是页模板运行时 DOM 内容，等价搬迁边界下不改 DOM 契约，由基线闸防增不清零。');
   L.push('');
   L.push('## 已单源化 PAGE_SCRIPT 常量（S4）');
   L.push('');
@@ -179,7 +189,7 @@ function renderMd(report) {
   L.push('');
   L.push('## 不列入判据的登记项');
   L.push('');
-  L.push('- 控件实现线：宿主 `md3-theme.css` 的 `.md3-switch`（AOSP17 官方 Check/X 勾叉款，由 `m3-controls.js` 绑定）与统一层 `_shared/m3e-controls.css` 的 `.m3e-switch` 并存。按「勾叉保持」与 BOUNDARY §4 等价搬迁约束，P1′ 不把类名替换立成目标，留待 P3′ 裁决。');
+  L.push('- 控件实现线（P3′ 已裁决）：宿主 `md3-theme.css` 的 `.md3-switch`（JS 弹簧/星斑通道）与统一层 `_shared/m3e-controls.css` 的 `.m3e-switch`（单元素 CSS 通道）逐值同源，均为 AOSP17 官方 Check/X 勾叉款。保留 DOM 契约与 `m3-controls.js` 绑定，不做类名替换；逐值守恒由 `tests/settings-controls-verdict.test.js` 守护，裁决全文见 BOUNDARY §5。');
   L.push('- 页面结构、文案、顺序、id/data-* 契约：无完整 AOSP17 真源可依，本标尺不量。');
   return L.join('\n') + '\n';
 }

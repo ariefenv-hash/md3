@@ -8,15 +8,15 @@
     "retirable-candidate": "退役候选：仅由 review 复核产生（人工确认），机器永不全自动判退役"
   },
   "counts": {
-    "total": 335,
-    "evergreen": 309,
+    "total": 336,
+    "evergreen": 310,
     "snapshot": 26,
     "review": 0,
     "retirable-candidate": 0,
-    "unversioned": 302
+    "unversioned": 303
   },
   "version_prefix_distribution": {
-    "(none)": 302,
+    "(none)": 303,
     "v1": 1,
     "v1037": 1,
     "v1153": 1,
@@ -4205,6 +4205,26 @@
           "aosp-desktop/js/app-bus.js",
           "aosp-desktop/js/page-stack.js",
           "aosp-desktop/js/bg-freeze.js"
+        ],
+        "cores": [],
+        "missing": []
+      },
+      "note": "非版本前缀，已合常青命名范式"
+    },
+    {
+      "file": "settings-controls-verdict.test.js",
+      "version": null,
+      "stem": "settings-controls-verdict",
+      "tier": "evergreen",
+      "confidence": "high",
+      "evidence": {
+        "living_assets": [
+          "aosp-desktop/apps/_shared/m3e-controls.css",
+          "aosp-desktop/css/md3-theme.css",
+          "aosp-desktop/js/m3-controls.js",
+          "aosp-desktop/js/apps/settings.js",
+          "aosp-desktop/css/settings-two-pane.css",
+          "docs/reference/packages-apps-settings/BOUNDARY.md"
         ],
         "cores": [],
         "missing": []

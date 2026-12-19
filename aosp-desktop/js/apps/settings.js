@@ -267,7 +267,7 @@ const settingsApp = {
           <div class="tp-left">
           <!-- 用户个人资料卡片 MD3 Elevated Card -->
           <div class="md3-card md3-card-elevated" style="margin:4px 0 16px;display:flex;align-items:center;gap:16px;">
-            <div style="width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,hsl(var(--md-h,215) 80% 40%),hsl(var(--md-h,215) 90% 65%));display:flex;align-items:center;justify-content:center;color:#fff;font-size:20px;font-weight:600;box-shadow:var(--md-shadow-2);">
+            <div style="width:52px;height:52px;border-radius:50%;background:var(--md-primary);display:flex;align-items:center;justify-content:center;color:var(--md-on-primary,#fff);font-size:20px;font-weight:600;">
               A
             </div>
             <div style="display:flex;flex-direction:column;flex:1;">
@@ -538,7 +538,7 @@ const settingsApp = {
           <span id="settingsBatteryChargeBadge" style="display:none;position:absolute;top:2px;right:-34px;font-size:22px;color:var(--md-primary,#7df8db);">${ICONS.battery_charging}</span>
         </div>
         <div style="max-width:260px;margin:14px auto 0;height:8px;border-radius:99px;background:var(--md-surface-container-high,#353639);overflow:hidden;">
-          <div id="settingsBatteryBar" style="width:87%;height:100%;border-radius:99px;background:var(--md-success,#a8f5bb);transition:width .6s cubic-bezier(.2,.8,.2,1),background .4s;"></div>
+          <div id="settingsBatteryBar" style="width:87%;height:100%;border-radius:99px;background:var(--md-success,#a8f5bb);transition:width .6s var(--md-easing-emphasized-decelerate),background .4s;"></div>
         </div>
         <!-- ② battery_header_text：BatteryHeaderTextPreference（AVAILABLE_UNSEARCHABLE）；
             generateLabel 链渲染（settings-battery.js generateHeaderLabel 同构） -->
@@ -627,7 +627,7 @@ const settingsApp = {
               <div class="md3-list-item-text" style="padding-top:8px;display:flex;align-items:center;gap:8px;">电池健康<span id="settingsBatteryHealthStatus" style="font-size:12px;font-weight:600;">良好</span></div>
               <div style="font-size:12px;color:var(--md-on-surface-variant,#9a9b9e);margin:2px 0 8px;">相对设计容量（模拟数据：浏览器 Battery API 不提供健康度，按充电吞吐模型估算）</div>
               <div style="max-width:220px;height:6px;border-radius:99px;background:var(--md-surface-container-high,#353639);overflow:hidden;">
-                <div id="settingsBatteryHealthBar" style="width:100%;height:100%;border-radius:99px;background:var(--md-success,#a8f5bb);transition:width .6s cubic-bezier(.2,.8,.2,1);"></div>
+                <div id="settingsBatteryHealthBar" style="width:100%;height:100%;border-radius:99px;background:var(--md-success,#a8f5bb);transition:width .6s var(--md-easing-emphasized-decelerate);"></div>
               </div>
               <div id="settingsBatteryHealthPct" style="font-size:22px;font-weight:500;margin-top:6px;">100%</div>
               <div id="settingsBatteryHealthCycles" style="font-size:12px;color:var(--md-on-surface-variant,#9a9b9e);margin:2px 0 4px;">累计充电 0% · 循环 0 次</div>
@@ -1248,7 +1248,7 @@ const settingsApp = {
 
         <div id="unlockAnimList" style="display:flex;flex-direction:column;gap:10px;"></div>
 
-        <button id="unlockTryBtn" type="button" style="width:100%;margin-top:12px;display:flex;align-items:center;justify-content:center;gap:8px;padding:13px 16px;border:none;border-radius:16px;cursor:pointer;font-size:14px;font-weight:600;color:#fff;background:hsl(var(--md-h,215) 72% 45%);box-shadow:0 2px 12px hsl(var(--md-h,215) 72% 40% / .35);">
+        <button id="unlockTryBtn" type="button" style="width:100%;margin-top:12px;display:flex;align-items:center;justify-content:center;gap:8px;padding:13px 16px;border:none;border-radius:16px;cursor:pointer;font-size:14px;font-weight:600;color:var(--md-on-primary,#fff);background:var(--md-primary);">
           <svg viewBox="0 0 24 24" style="width:19px;height:19px;fill:currentColor;flex:none;" aria-hidden="true"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>
           立即锁屏体验当前效果
         </button>
@@ -1349,7 +1349,7 @@ const settingsApp = {
               壁纸 + 颜色（Monet 取色）合一；md3 取色单源 = 显示页 --md-h，
               本复合块以 __tpNav 跳转承接复合语义（A17 权威入口对齐） -->
           <div class="md3-list-item" role="button" tabindex="0" data-test="wp-style-color-entry" onclick="__tpNav(this,1)" style="min-height:64px;display:flex;align-items:center;gap:16px;border-radius:16px;cursor:pointer;">
-            <span style="width:36px;height:36px;border-radius:50%;flex:none;background:linear-gradient(135deg,hsl(var(--md-h,215) 80% 40%),hsl(var(--md-h,215) 90% 65%));box-shadow:var(--md-shadow-1);"></span>
+            <span style="width:36px;height:36px;border-radius:50%;flex:none;background:var(--md-primary);"></span>
             <span style="flex:1;min-width:0;">
               <span style="display:block;font-size:15px;color:var(--md-on-surface);">主题色</span>
               <span style="display:block;font-size:12px;color:var(--md-on-surface-variant);margin-top:2px;">取色、深色主题</span>
@@ -1902,7 +1902,7 @@ const settingsApp = {
         <!-- lock_screen_notifications 三选对话框（entries 由 LockScreenNotificationPreferenceController
             代码动态注入的 Web 等价物；页内 overlay，选择写回单源并联动摘要与敏感通知开关） -->
         <div id="notifLockDialog" style="display:none;position:absolute;inset:0;z-index:30;background:rgba(0,0,0,.4);align-items:center;justify-content:center;padding:24px;">
-          <div style="background:var(--md-surface-container-high,#eceff4);border-radius:28px;max-width:360px;width:100%;padding:24px;box-shadow:0 8px 32px rgba(0,0,0,.25);">
+          <div style="background:var(--md-surface-container-high,#eceff4);border-radius:28px;max-width:360px;width:100%;padding:24px;">
             <div style="font-size:16px;font-weight:500;padding-bottom:12px;">您希望锁定的屏幕显示什么内容？</div>
             <div class="md3-list-item notif-lock-opt" role="button" tabindex="0" data-opt="show" style="min-height:52px;display:flex;align-items:center;gap:12px;border-radius:16px;cursor:pointer;">
               <span class="notif-opt-dot" style="width:20px;height:20px;flex:none;border-radius:50%;border:2px solid var(--md-primary,#0b57d0);display:inline-flex;align-items:center;justify-content:center;"></span>
@@ -2633,7 +2633,7 @@ const settingsApp = {
         <!-- ConfirmAutoSyncChangeFragment Web 等价确认弹窗（页内 overlay，notifLockDialog 同构；
             title/message 由 ACCOUNTS_PAGE_SCRIPT.openSyncDialog 按 enabling 分支注入） -->
         <div id="acSyncDialog" style="display:none;position:absolute;inset:0;z-index:30;background:rgba(0,0,0,.4);align-items:center;justify-content:center;padding:24px;">
-          <div style="background:var(--md-surface-container-high,#eceff4);border-radius:28px;max-width:360px;width:100%;padding:24px;box-shadow:0 8px 32px rgba(0,0,0,.25);">
+          <div style="background:var(--md-surface-container-high,#eceff4);border-radius:28px;max-width:360px;width:100%;padding:24px;">
             <div id="acSyncDlgTitle" style="font-size:16px;font-weight:500;padding-bottom:12px;"></div>
             <div id="acSyncDlgMsg" style="font-size:14px;color:var(--md-on-surface-variant,#9a9b9e);padding-bottom:20px;white-space:pre-line;line-height:1.5;"></div>
             <div style="display:flex;justify-content:flex-end;gap:8px;">

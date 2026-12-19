@@ -27,7 +27,6 @@ export const ANIMATION_PAGE_SCRIPT=`
                   return '<div class="anim-preset-card" data-preset-id="' + p.id + '" role="button" tabindex="0" aria-label="\u52A8\u753B\u66F2\u7EBF ' + p.name + '"' +
                     ' style="display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:16px;cursor:pointer;' +
                     'background:var(--md-surface-container,#232529);border:1.5px solid ' + (active ? 'hsl(var(--md-h,215) 85% 60%)' : 'transparent') + ';' +
-                    'box-shadow:' + (active ? '0 0 0 1px hsl(var(--md-h,215) 85% 60% / .35), 0 4px 14px hsl(var(--md-h,215) 85% 45% / .18)' : 'none') + ';">' +
                     '<div style="width:42px;height:42px;border-radius:12px;flex:none;display:flex;align-items:center;justify-content:center;font-size:22px;' +
                     'background:' + (active ? 'hsl(var(--md-h,215) 80% 55% / .22)' : 'var(--md-surface-container-high,#2f3136)') + ';">' + p.emoji + '</div>' +
                     '<div style="flex:1;min-width:0;">' +
@@ -50,7 +49,6 @@ export const ANIMATION_PAGE_SCRIPT=`
                   return '<div class="unlock-style-card" data-style-id="' + s.id + '" role="button" tabindex="0" aria-label="\u89E3\u9501\u52A8\u6548 ' + s.name + '"' +
                     ' style="display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:16px;cursor:pointer;' +
                     'background:var(--md-surface-container,#232529);border:1.5px solid ' + (active ? 'hsl(var(--md-h,215) 85% 60%)' : 'transparent') + ';' +
-                    'box-shadow:' + (active ? '0 0 0 1px hsl(var(--md-h,215) 85% 60% / .35), 0 4px 14px hsl(var(--md-h,215) 85% 45% / .18)' : 'none') + ';">' +
                     '<div class="unlock-prev" aria-hidden="true">' + prevDots + '</div>' +
                     '<div style="flex:1;min-width:0;">' +
                     '<div style="font-size:15px;font-weight:600;color:var(--md-on-surface);display:flex;align-items:center;gap:8px;">' + s.name +
