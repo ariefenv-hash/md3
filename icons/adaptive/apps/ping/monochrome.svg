@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="108" height="108" viewBox="0 0 108 108">
+  <!-- monochrome 层 · ping · foreground 着色归一 #000000 / 空填充描边语义保留 / 系统 tint -->
+  <g transform="translate(4,4)">
+    <path d="M 22 62 A 34 34 0 0 1 78 62" stroke="#000000" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <path d="M 34 62 A 22 22 0 0 1 66 62" stroke="#000000" stroke-width="6" fill="none" stroke-linecap="round" opacity="0.5"/>
+    <path d="M 50 62 L 74 41" stroke="#000000" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <circle cx="74" cy="41" r="6.5" fill="#000000"/>
+    <circle cx="50" cy="62" r="6" fill="#000000"/>
+    <rect x="14" y="84" width="10" height="4" rx="2" fill="#000000"/>
+    <rect x="76" y="84" width="10" height="4" rx="2" fill="#000000"/>
+  </g>
+</svg>

@@ -1,19 +1,22 @@
 #!/usr/bin/env node
 // ==================== gen-adaptive-icons.mjs — Adaptive/Themed Icon 矢量层生成器 ====================
 //
-// 单一真源：选定图案「06 点阵 · grid」的 path 几何。四件 SVG 由本文件同源产出，
-// 不产生第二套图标库；Web/PWA 侧走 background+foreground 合成，APK 侧由系统
-// tint monochrome 层，两侧共用同一组圆点坐标。
+// 单一真源：① 选定图案「06 点阵 · grid」的 DOTS 几何（launcher 三件 + PWA monochrome）；
+//           ② aosp-desktop/js/app-icons.js 的 46 个应用图标模板（全量三层切分）。
+// 不产生第二套图标库：应用图标的 background/foreground/monochrome 全部由既有 SVG 模板
+// 同源切出，坐标、色值表达式、注释一字不改；Web/PWA 侧仍走 background+foreground 合成，
+// APK 侧由系统 tint monochrome 层，两侧共用同一组几何。
 //
 // 口径（沿用既有 app-icons.js 与 #292 PWA 对齐纪律）：
-//   · 108dp adaptive viewport / 中心 72dp 安全区（8 圆外缘 26..82，中心 54，
-//     最大半径 28 ≤ 36 安全区半径）
-//   · 纯色 squircle rx=26、零渐变、零阴影
-//   · background 取 hsl(var(--md-h, 215) 78% 42%)：宿主/iframe 注入 --md-h 时跟随
-//     动态取色，独立图片文档回退 215（manifest 固化静态默认值的同律，非第二套色板）
-//   · foreground 白色几何主体、透明底；monochrome 单色 #000 透明底供系统 tint
+//   · 108dp adaptive viewport / rx=26 全出血底板 / 前景 translate(4,4) 把 100dp 内容居中
+//   · background 保留原底板色表达式（其中 hsl(calc(var(--md-h,215) …)) 族随宿主 --md-h
+//     动态取色，独立图片文档回退 215，与 #292「manifest 固化静态默认、Monet 运行时覆盖」同律）
+//   · foreground 原样保留彩色装饰与白色主体、透明底
+//   · monochrome 由 foreground 归一：所有着色统一 #000000，fill="none" 的描边语义保留，
+//     供 Android Themed Icons 按壁纸取色 tint；零手工重画、零第二份几何
+//   · 72dp 安全区：原 100dp 设计并非 adaptive 专用，前景由系统遮罩裁切，不虚报逐元素合规
 //
-// 用法：node scripts/gen-adaptive-icons.mjs            # 生成四件（build 前调用）
+// 用法：node scripts/gen-adaptive-icons.mjs            # 生成全量（build 前调用）
 //       node scripts/gen-adaptive-icons.mjs --check    # 与盘上逐字节比对（不一致 exit 1）
 
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
@@ -22,54 +25,123 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const ADAPTIVE = join(ROOT, 'icons', 'adaptive');
+const APPS_DIR = join(ADAPTIVE, 'apps');
+const APP_ICONS_SRC = join(ROOT, 'aosp-desktop', 'js', 'app-icons.js');
 const CHECK = process.argv.includes('--check');
 
-// ---- 单一真源：06 点阵 · grid ----
 const VIEW = 108;
 const RX = 26;
+const OFFSET = 4; // (108 - 100) / 2：100dp 内容居中到 108dp viewport
+
+const HEAD = (w, h, note) =>
+  `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${VIEW} ${VIEW}">\n` +
+  `  <!-- ${note} -->\n`;
+const FOOT = '</svg>\n';
+const svgDoc = (w, h, note, inner) => HEAD(w, h, note) + inner + FOOT;
+
+const OUT = new Map();
+const put = (abs, text) => OUT.set(abs, text);
+
+// ==================== ① launcher 样板：06 点阵 · grid ====================
 const DOTS = [
   [34, 34, 6], [54, 34, 8], [74, 34, 6],
   [34, 54, 8],               [74, 54, 8],
   [34, 74, 6], [54, 74, 8], [74, 74, 6],
 ];
 const BG = 'hsl(var(--md-h, 215) 78% 42%)';
-
 const dots = (fill) => `<g fill="${fill}">\n` +
   DOTS.map(([cx, cy, r]) => `    <circle cx="${cx}" cy="${cy}" r="${r}"/>`).join('\n') + '\n  </g>';
 
-const HEAD = (w, h, note) =>
-  `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${VIEW} ${VIEW}">\n` +
-  `  <!-- ${note} -->\n`;
-const FOOT = '</svg>\n';
+put(join(ADAPTIVE, 'ic-launcher-background.svg'),
+  svgDoc(VIEW, VIEW,
+    'background 层 · 06 点阵 · 纯色 squircle 108dp / rx26 / 零渐变零阴影 / hsl(--md-h 78% 42%) 派生',
+    `  <rect width="${VIEW}" height="${VIEW}" rx="${RX}" style="fill:${BG}"/>\n`));
 
-// ① background：纯色 squircle，--md-h 派生
-const background = HEAD(VIEW, VIEW,
-  'background 层 · 06 点阵 · 纯色 squircle 108dp / rx26 / 零渐变零阴影 / hsl(--md-h 78% 42%) 派生') +
-  `  <rect width="${VIEW}" height="${VIEW}" rx="${RX}" style="fill:${BG}"/>\n` + FOOT;
+put(join(ADAPTIVE, 'ic-launcher-foreground.svg'),
+  svgDoc(VIEW, VIEW,
+    'foreground 层 · 06 点阵 · 8 圆白色主体 / 透明底 / 落在中心 72dp 安全区内',
+    '  ' + dots('#FFFFFF') + '\n'));
 
-// ② foreground：白色点阵，透明底，中心方孔由底板上透（不画 = 自然挖空）
-const foreground = HEAD(VIEW, VIEW,
-  'foreground 层 · 06 点阵 · 8 圆白色主体 / 透明底 / 落在中心 72dp 安全区内') +
-  '  ' + dots('#FFFFFF') + '\n' + FOOT;
+put(join(ADAPTIVE, 'ic-launcher-monochrome.svg'),
+  svgDoc(VIEW, VIEW,
+    'monochrome 层 · 06 点阵 · 与 foreground 同源 8 圆 / 单色 #000 透明底 / 系统按壁纸取色染此层',
+    '  ' + dots('#000000') + '\n'));
 
-// ③ monochrome：同组圆点单色 #000，供 Android Themed Icons 系统取色 tint
-const monoLayer = HEAD(VIEW, VIEW,
-  'monochrome 层 · 06 点阵 · 与 foreground 同源 8 圆 / 单色 #000 透明底 / 系统按壁纸取色染此层') +
-  '  ' + dots('#000000') + '\n' + FOOT;
+put(join(ROOT, 'icons', 'icon-monochrome-512.svg'),
+  svgDoc(512, 512,
+    'manifest purpose=monochrome · 06 点阵 · 与 adaptive/monochrome 同源 / 512x512 声明位 / 零渐变零阴影',
+    '  ' + dots('#000000') + '\n'));
 
-// ④ manifest monochrome 声明位：同几何放大声明为 512（viewBox 不变，矢量无损）
-const monoManifest = HEAD(512, 512,
-  'manifest purpose=monochrome · 06 点阵 · 与 adaptive/monochrome 同源 / 512x512 声明位 / 零渐变零阴影') +
-  '  ' + dots('#000000') + '\n' + FOOT;
+// ==================== ② 46 个应用图标全量切层 ====================
+const appSrc = readFileSync(APP_ICONS_SRC, 'utf8');
+const blocks = [...appSrc.matchAll(/^  (\w+): `([\s\S]*?)`,/gm)]
+  .map((m) => ({ key: m[1], body: m[2] }));
+if (blocks.length !== 46) throw new Error(`[adaptive-icons] app-icons.js 模板数异常：${blocks.length}`);
 
-const OUT = [
-  [join(ADAPTIVE, 'ic-launcher-background.svg'), background],
-  [join(ADAPTIVE, 'ic-launcher-foreground.svg'), foreground],
-  [join(ADAPTIVE, 'ic-launcher-monochrome.svg'), monoLayer],
-  [join(ROOT, 'icons', 'icon-monochrome-512.svg'), monoManifest],
-];
+/** 着色归一：所有 fill/stroke 着色 → #000000；fill="none" 与几何/透明度属性原样保留 */
+const toMonochrome = (s) => s
+  .replace(/style="fill:hsl\([^"]*\)"/g, 'fill="#000000"')
+  .replace(/style="stroke:hsl\([^"]*\)"/g, 'stroke="#000000"')
+  .replace(/fill="#[0-9a-fA-F]{3,8}"/g, 'fill="#000000"')
+  .replace(/stroke="#[0-9a-fA-F]{3,8}"/g, 'stroke="#000000"');
 
-mkdirSync(ADAPTIVE, { recursive: true });
+const indexRows = [];
+for (const { key, body } of blocks) {
+  const innerM = body.match(/<svg[^>]*>([\s\S]*?)<\/svg>/);
+  if (!innerM) throw new Error(`[adaptive-icons] ${key}: 无 <svg> 主体`);
+  const inner = innerM[1];
+  const baseM = inner.match(/<rect width="100" height="100" rx="24"([^>]*)\/>/);
+  if (!baseM) throw new Error(`[adaptive-icons] ${key}: 无 100dp 底板 rect`);
+  const baseAttrs = baseM[1].trim();
+  const restRaw = inner.slice(0, baseM.index) + inner.slice(baseM.index + baseM[0].length);
+  if (inner.slice(0, baseM.index).trim()) throw new Error(`[adaptive-icons] ${key}: 底板非首个元素`);
+  // 仅规整空白与缩进；注释文本、坐标、色值表达式逐字保留
+  const indent = (s) => s.trim().split('\n').map((l) => '    ' + l.trimStart()).join('\n');
+  const fgInner = `  <g transform="translate(${OFFSET},${OFFSET})">\n${indent(restRaw)}\n  </g>\n`;
+  const monoInner = `  <g transform="translate(${OFFSET},${OFFSET})">\n${indent(toMonochrome(restRaw))}\n  </g>\n`;
+  const dynamic = baseAttrs.includes('var(--md-h');
+  const dir = join(APPS_DIR, key);
+  const rel = (name) => `icons/adaptive/apps/${key}/${name}.svg`;
+
+  put(join(dir, 'background.svg'),
+    svgDoc(VIEW, VIEW,
+      `background 层 · ${key} · 108dp 全出血 squircle rx26 / 色值表达式沿用 app-icons.js / 零渐变零阴影`,
+      `  <rect width="${VIEW}" height="${VIEW}" rx="${RX}" ${baseAttrs}/>\n`));
+  put(join(dir, 'foreground.svg'),
+    svgDoc(VIEW, VIEW,
+      `foreground 层 · ${key} · 100dp 原设计平移 ${OFFSET} 居中 / 透明底 / 坐标与色值一字未改`, fgInner));
+  put(join(dir, 'monochrome.svg'),
+    svgDoc(VIEW, VIEW,
+      `monochrome 层 · ${key} · foreground 着色归一 #000000 / 空填充描边语义保留 / 系统 tint`,
+      monoInner));
+
+  indexRows.push({
+    key,
+    background: rel('background'),
+    foreground: rel('foreground'),
+    monochrome: rel('monochrome'),
+    dynamic,
+  });
+}
+
+// 索引生成件：插件/APK 打包侧读取的唯一清单（无时间戳，逐字节可重现）
+const index = {
+  generator: 'scripts/gen-adaptive-icons.mjs',
+  source: 'aosp-desktop/js/app-icons.js（46 个模板）',
+  viewport: VIEW,
+  base_rx: RX,
+  foreground_offset: OFFSET,
+  safe_zone: 72,
+  layers: ['background', 'foreground', 'monochrome'],
+  note: 'foreground 沿用 app-icons 100dp 设计平移 4 居中；72dp 安全区由系统遮罩裁切保证，不虚报逐元素合规。background 的 hsl(calc(var(--md-h,215) …)) 族随宿主动态取色，独立文档回退 215。',
+  count: indexRows.length,
+  dynamic_count: indexRows.filter((r) => r.dynamic).length,
+  apps: indexRows,
+};
+put(join(APPS_DIR, 'index.json'), JSON.stringify(index, null, 2) + '\n');
+
+// ==================== 写入 / 对账 ====================
+for (const p of new Set([...OUT.keys()].map(dirname))) mkdirSync(p, { recursive: true });
 let bad = 0;
 for (const [p, text] of OUT) {
   const rel = p.slice(ROOT.length + 1);
@@ -78,10 +150,11 @@ for (const [p, text] of OUT) {
     if (onDisk !== text) { console.error(`[adaptive-icons] 不一致：${rel}（先 node scripts/gen-adaptive-icons.mjs 再生）`); bad++; }
   } else {
     writeFileSync(p, text);
-    console.log(`[adaptive-icons] 生成 ${rel}`);
   }
 }
 if (CHECK) {
   if (bad) process.exit(1);
-  console.log(`[adaptive-icons] ${OUT.length} 件逐字节一致`);
+  console.log(`[adaptive-icons] ${OUT.size} 件逐字节一致（launcher 样板 4 + 应用 ${blocks.length}×3 + 索引 1）`);
+} else {
+  console.log(`[adaptive-icons] 生成 ${OUT.size} 件：launcher 样板 4 + 应用 ${blocks.length}×3 + 索引 1；dynamic ${index.dynamic_count}`);
 }

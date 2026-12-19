@@ -8,15 +8,15 @@
     "retirable-candidate": "退役候选：仅由 review 复核产生（人工确认），机器永不全自动判退役"
   },
   "counts": {
-    "total": 339,
-    "evergreen": 313,
+    "total": 340,
+    "evergreen": 314,
     "snapshot": 26,
     "review": 0,
     "retirable-candidate": 0,
-    "unversioned": 306
+    "unversioned": 307
   },
   "version_prefix_distribution": {
-    "(none)": 306,
+    "(none)": 307,
     "v1": 1,
     "v1037": 1,
     "v1153": 1,
@@ -150,6 +150,22 @@
           "aosp-desktop/js/apps/settings.js",
           "aosp-desktop/js/apps/settings-pages/accounts.js",
           "aosp-desktop/js/apps/settings-two-pane.js"
+        ],
+        "cores": [],
+        "missing": []
+      },
+      "note": "非版本前缀，已合常青命名范式"
+    },
+    {
+      "file": "adaptive-icon-layers-full.test.js",
+      "version": null,
+      "stem": "adaptive-icon-layers-full",
+      "tier": "evergreen",
+      "confidence": "high",
+      "evidence": {
+        "living_assets": [
+          "aosp-desktop/js/app-icons.js",
+          "scripts/gen-adaptive-icons.mjs"
         ],
         "cores": [],
         "missing": []

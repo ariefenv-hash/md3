@@ -641,3 +641,29 @@ S3 判据由「`<script` 标签数」精确化为「未单源化的内联脚本�
 **不动项**：现有 4 张 PNG 主图标、`app-icons.js` 46 个应用图标、动态时钟 `ClockDrawableWrapper` 真值链、`--md-h` 注入链、勾叉官方 path、试验田 26 组件 / 字体接入 / 涟漪 `1/n` 超越项 / `backup-*` 分支封存。
 
 **后续决策位**：本轮只落一份可验证的三层样板与 PWA monochrome 入口。是否把 46 个应用图标按此结构全量切层、以及插件侧把系统 Monet 取色写进 `--md-h` 上游、权限结果回灌 `PERMISSION_RESULT`，均属后续独立批次，不攒批。
+
+### 7.17 自适应图标全量切层：46 个应用图标三层分离（2026-12-20）
+
+**承接**：§7.16 只落 06 点阵 launcher 样板与 PWA monochrome 入口；本轮按「全量」把 `aosp-desktop/js/app-icons.js` 的 **46 个应用图标模板**全部按同结构切层。**纯增量**：运行时仍消费 `APP_ICONS` 模板串，桌面/抽屉/任务栏/通知图标视觉零改动。
+
+**生成器扩容（仍是同一份单一真源）**：`scripts/gen-adaptive-icons.mjs` 用与源码同形正则提取 46 个模板（断言 `blocks.length === 46`），逐套切出：
+
+- `background.svg`：第一块 100dp 底板 rect 改为 **108×108 rx26 全出血**，**色值表达式逐字沿用**（其中 **36 套**为 `hsl(calc(var(--md-h,215) …))` 派生，随宿主动态取色；10 套固定色底板原样保留）
+- `foreground.svg`：其余元素原样（注释文本、坐标、色值、opacity、transform 一字不改），包 `<g transform="translate(4,4)">` 把 100dp 内容居中到 108dp viewport，透明底
+- `monochrome.svg`：由 foreground **程序化归一**——所有 `style="fill:hsl(...)"` / `style="stroke:hsl(...)"` / 十六进制着色 → `#000000`，`fill="none"` 的描边框语义保留，几何坐标逐值守恒，供 Android Themed Icons 按壁纸取色 tint。**零手工重画、零第二份几何**
+
+另产 `icons/adaptive/apps/index.json`（46 项 key→三层路径 + `dynamic` 标志 + 72dp 安全区口径），作为插件/APK 打包侧读取的唯一清单，无时间戳、逐字节可重现。生成器 `--check` 覆盖 **143 件**（launcher 样板 4 + 应用 138 + 索引 1）。
+
+**如实登记的边界**：现有 100dp 图标并非 adaptive 专用设计，部分前景元素超出中心 72dp；索引明确写「安全区由系统遮罩裁切保证，不虚报逐元素合规」，不假装 46 套都通过 AOSP 安全区核验。这与 06 点阵样板（8 圆最大半径 28 ≤ 36，严格合规）分开登记。
+
+**门禁与守护**：新建 `tests/adaptive-icon-layers-full.test.js` **14 例**——46×3 在位、三层 108dp/rx26/translate(4,4)、background 表达式逐字沿用原模板、foreground 元素标签逐字沿用、fg/mono 几何序列与空填充语义守恒、monochrome 零 hsl/白/渐变/阴影、143 件零渐变阴影、索引 46 项与实物/动态标志一致、72dp 口径如实登记、整目录复制链、运行时模板零改动。生成件按依赖顺序再生（`gen-test-prefix-inventory` 340 → `test-coverage-matrix`），全套 `--check` 零漂移；注释/工作流/版本/dist-parity/docs-index/apps-doc/keymap/manifest 八项门禁全绿；`v292` 与 §7.16 的 11 例守护无回归。
+
+**部署链**：`vite.config.js` 的 `copyDir(icons/)` 整目录复制自动覆盖 46 个子目录，precache 由 dist 全量扫描纳入 139 件，399→**538**。SW 首装仍按 §7.2 的固定 8 批串行推进，538 条约 68 批，不回退到一次性并发洪峰。
+
+**验收**：定向 3 文件 **33/33**；浏览器全量实跑 **11/11**——138 件应用层逐项 HTTP 200 非空、零 XML 解析错、全为 108dp、46 套 monochrome 零残留着色、138 件全入 precache、46 套 fg/mono 几何与空填充语义守恒、**动态取色接缝实证**（`msg` 在 `--md-h` 215/25/145 三态底色各异）、固定色底板 `photos` 三态不漂移、46×2 合成/tint 节点均有绘制元素、零 pageerror；`verify-dist` 五通道、`e2e-dist 38/38`（precache 538 条逐 URL 200 非空）。
+
+**视觉对账**：同源内联拼装 46 个 background+foreground 与原 `APP_ICONS` 视觉一致；46 个 monochrome 在浅底上 tint 后剪影清晰可辨（四瓣、齿轮、日历 16、气泡、相机环等主体形状全部保留），证明归一未毁结构。
+
+**不动项**：`app-icons.js` 46 个模板串、4 张 PNG 主图标、`manifest.icons` 四项、动态时钟 `ClockDrawableWrapper` 真值链、勾叉官方 path、试验田 26 组件 / 字体接入 / 涟漪 `1/n` 超越项 / `backup-*` 分支封存。
+
+**后续独立批次**：插件侧把系统 Monet 取色写进 `--md-h` 上游、权限结果回灌 `PERMISSION_RESULT`，以及是否把 46 个 monochrome 逐个做 AOSP 安全区逐元素核验（现由系统遮罩兜底），均不攒入本批。

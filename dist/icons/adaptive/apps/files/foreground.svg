@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="108" height="108" viewBox="0 0 108 108">
+  <!-- foreground 层 · files · 100dp 原设计平移 4 居中 / 透明底 / 坐标与色值一字未改 -->
+  <g transform="translate(4,4)">
+    <!-- 内层深蓝文件夹背板（拉开层次） -->
+    <path d="M 24 34 C 24 30 27 27 31 27 L 43 27 L 48 33 L 69 33 C 73 33 76 36 76 40 L 76 66 C 76 70 73 73 69 73 L 31 73 C 27 73 24 70 24 66 Z" style="fill:hsl(calc(var(--md-h,215) - 1.88) 74.76% 40.39%)"/>
+    <!-- 纯白文件夹前板 -->
+    <path d="M 24 44 C 24 40 27 37 31 37 L 45 37 L 51 44 L 69 44 C 73 44 76 47 76 51 L 76 66 C 76 70 73 73 69 73 L 31 73 C 27 73 24 70 24 66 Z" fill="#FFFFFF"/>
+    <!-- 前板内淡蓝描边层次 -->
+    <path d="M 31 41 L 44 41 L 50 48 L 69 48 C 71 48 72 49 72 51" style="stroke:hsl(calc(var(--md-h,215) - 5.91) 89.19% 85.49%)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  </g>
+</svg>

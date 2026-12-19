@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="108" height="108" viewBox="0 0 108 108">
+  <!-- monochrome 层 · flow11 · foreground 着色归一 #000000 / 空填充描边语义保留 / 系统 tint -->
+  <g transform="translate(4,4)">
+    <!-- 纯色几何交叉流光圆环与色块 -->
+    <circle cx="36" cy="40" r="24" fill="#000000"/>
+    <circle cx="64" cy="60" r="22" fill="#000000"/>
+    <circle cx="62" cy="36" r="15" fill="#000000"/>
+    <circle cx="38" cy="64" r="14" fill="#000000"/>
+    <!-- 中心纯白双立柱 11 符号与切角光斑 -->
+    <rect x="38" y="28" width="8" height="44" rx="4" fill="#000000"/>
+    <rect x="54" y="28" width="8" height="44" rx="4" fill="#000000"/>
+    <circle cx="42" cy="22" r="3.5" fill="#000000"/>
+    <circle cx="58" cy="22" r="3.5" fill="#000000"/>
+  </g>
+</svg>

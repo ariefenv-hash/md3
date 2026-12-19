@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="108" height="108" viewBox="0 0 108 108">
+  <!-- monochrome 层 · safari · foreground 着色归一 #000000 / 空填充描边语义保留 / 系统 tint -->
+  <g transform="translate(4,4)">
+    <rect width="98" height="98" x="1" y="1" rx="23" fill="none" stroke="#000000" stroke-width="2"/>
+    <!-- 3 色纯圆扇区环 (红、黄、绿) -->
+    <!-- 红色扇形区 -->
+    <path d="M 50 18 A 32 32 0 0 1 77.7 34 L 50 50 Z" fill="#000000"/>
+    <!-- 黄色扇形区 -->
+    <path d="M 77.7 34 A 32 32 0 0 1 77.7 66 L 50 50 Z" fill="#000000"/>
+    <!-- 绿色扇形区 -->
+    <path d="M 77.7 66 A 32 32 0 0 1 22.3 66 L 50 50 Z" fill="#000000"/>
+    <!-- 蓝色扇形区 -->
+    <path d="M 22.3 66 A 32 32 0 0 1 50 18 L 50 50 Z" fill="#000000"/>
+    <!-- 隔离白色圆环 -->
+    <circle cx="50" cy="50" r="20" fill="#000000"/>
+    <!-- 核心皇家蓝纯圆 -->
+    <circle cx="50" cy="50" r="14" fill="#000000"/>
+  </g>
+</svg>

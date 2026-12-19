@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="108" height="108" viewBox="0 0 108 108">
+  <!-- foreground 层 · recorder · 100dp 原设计平移 4 居中 / 透明底 / 坐标与色值一字未改 -->
+  <g transform="translate(4,4)">
+    <!-- 麦克风网罩 -->
+    <rect x="41" y="22" width="18" height="32" rx="9" fill="#FFFFFF"/>
+    <!-- 支架弧线 -->
+    <path d="M 32 46 C 32 56 39 63 50 63 C 61 63 68 56 68 46" stroke="#FFFFFF" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <!-- 麦克风杆 -->
+    <rect x="47" y="62" width="6" height="10" rx="3" fill="#FFFFFF"/>
+    <rect x="38" y="72" width="24" height="6" rx="3" fill="#FFFFFF"/>
+    <!-- 录音指示点 -->
+    <circle cx="72" cy="26" r="6" style="fill:hsl(calc(var(--md-h,215) - 164.56) 97.85% 63.53%)"/>
+  </g>
+</svg>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="108" height="108" viewBox="0 0 108 108">
+  <!-- foreground 层 · appstore · 100dp 原设计平移 4 居中 / 透明底 / 坐标与色值一字未改 -->
+  <g transform="translate(4,4)">
+    <!-- Google Play 经典 4 纯色几何切片 (纯色无渐变) -->
+    <polygon points="26,20 26,80 56,50" style="fill:hsl(calc(var(--md-h,215) + 2.22) 91.22% 59.8%)"/>
+    <polygon points="26,20 56,50 68,38 38,14" style="fill:hsl(calc(var(--md-h,215) - 54.88) 84.08% 39.41%)"/>
+    <polygon points="26,80 56,50 68,62 38,86" style="fill:hsl(calc(var(--md-h,215) - 215) 84.24% 60.2%)"/>
+    <polygon points="56,50 68,38 82,46 82,54 68,62" style="fill:hsl(calc(var(--md-h,215) - 177.31) 92.13% 50.2%)"/>
+  </g>
+</svg>

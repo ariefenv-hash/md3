@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="108" height="108" viewBox="0 0 108 108">
+  <!-- foreground 层 · msg · 100dp 原设计平移 4 居中 / 透明底 / 坐标与色值一字未改 -->
+  <g transform="translate(4,4)">
+    <!-- 主体圆形对话气泡 -->
+    <path d="M 50 18 C 32 18 18 31 18 47 C 18 56 23 64 30 69 L 26 82 L 40 76 C 43 77 47 78 50 78 C 68 78 82 65 82 47 C 82 31 68 18 50 18 Z" fill="#FFFFFF"/>
+    <!-- 3 颗内部纯色几何实心圆 -->
+    <circle cx="36" cy="48" r="5" style="fill:hsl(calc(var(--md-h,215) - 55) 100% 26.47%)"/>
+    <circle cx="50" cy="48" r="5" style="fill:hsl(calc(var(--md-h,215) - 55) 100% 26.47%)"/>
+    <circle cx="64" cy="48" r="5" style="fill:hsl(calc(var(--md-h,215) - 55) 100% 26.47%)"/>
+  </g>
+</svg>

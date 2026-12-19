@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="108" height="108" viewBox="0 0 108 108">
+  <!-- foreground 层 · photos · 100dp 原设计平移 4 居中 / 透明底 / 坐标与色值一字未改 -->
+  <g transform="translate(4,4)">
+    <rect width="98" height="98" x="1" y="1" rx="23" fill="none" style="stroke:hsl(calc(var(--md-h,215) - 0.71) 31.82% 91.37%)" stroke-width="2"/>
+    <!-- 顶部红色圆形花瓣 -->
+    <circle cx="50" cy="32" r="16" style="fill:hsl(calc(var(--md-h,215) - 210.36) 81.17% 56.27%)"/>
+    <!-- 右侧黄色圆形花瓣 -->
+    <circle cx="68" cy="50" r="16" style="fill:hsl(calc(var(--md-h,215) - 170.37) 96.85% 50.2%)"/>
+    <!-- 底部绿色圆形花瓣 -->
+    <circle cx="50" cy="68" r="16" style="fill:hsl(calc(var(--md-h,215) - 78.97) 52.73% 43.14%)"/>
+    <!-- 左侧蓝色圆形花瓣 -->
+    <circle cx="32" cy="50" r="16" style="fill:hsl(calc(var(--md-h,215) + 2.42) 89% 60.78%)"/>
+    <!-- 中心纯白方形圆角遮罩核 -->
+    <rect x="38" y="38" width="24" height="24" rx="8" fill="#FFFFFF"/>
+    <circle cx="50" cy="50" r="6" style="fill:hsl(calc(var(--md-h,215) + 2.24) 32.58% 17.45%)"/>
+  </g>
+</svg>

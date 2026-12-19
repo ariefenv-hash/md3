@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="108" height="108" viewBox="0 0 108 108">
+  <!-- foreground 层 · music · 100dp 原设计平移 4 居中 / 透明底 / 坐标与色值一字未改 -->
+  <g transform="translate(4,4)">
+    <!-- 纯白黑胶圆形大底 -->
+    <circle cx="50" cy="50" r="34" fill="#FFFFFF"/>
+    <!-- 内部深青双音符 (双实心圆 + 矩形连接梁) -->
+    <circle cx="40" cy="60" r="7" style="fill:hsl(calc(var(--md-h,215) - 13.73) 96.34% 32.16%)"/>
+    <circle cx="60" cy="52" r="7" style="fill:hsl(calc(var(--md-h,215) - 13.73) 96.34% 32.16%)"/>
+    <rect x="44" y="34" width="4" height="26" style="fill:hsl(calc(var(--md-h,215) - 13.73) 96.34% 32.16%)"/>
+    <rect x="64" y="26" width="4" height="26" style="fill:hsl(calc(var(--md-h,215) - 13.73) 96.34% 32.16%)"/>
+    <polygon points="44,34 68,26 68,34 44,42" style="fill:hsl(calc(var(--md-h,215) - 13.73) 96.34% 32.16%)"/>
+    <!-- CyanWave 品牌青绿角标（brand-logo ::after 同源） -->
+    <rect x="73" y="73" width="13" height="13" rx="3" style="fill:hsl(calc(var(--md-h,215) - 40.33) 83.85% 31.57%)"/>
+  </g>
+</svg>

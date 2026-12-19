@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="108" height="108" viewBox="0 0 108 108">
+  <!-- foreground 层 · calc · 100dp 原设计平移 4 居中 / 透明底 / 坐标与色值一字未改 -->
+  <g transform="translate(4,4)">
+    <!-- 4 个纯色圆形计算符号色块 -->
+    <!-- 1. 加号 (琥珀橙圆) -->
+    <circle cx="34" cy="34" r="14" style="fill:hsl(calc(var(--md-h,215) - 177.31) 92.13% 50.2%)"/>
+    <rect x="32" y="26" width="4" height="16" rx="2" fill="#FFFFFF"/>
+    <rect x="26" y="32" width="16" height="4" rx="2" fill="#FFFFFF"/>
+    
+    <!-- 2. 减号 (靛蓝圆) -->
+    <circle cx="66" cy="34" r="14" style="fill:hsl(calc(var(--md-h,215) + 23.73) 83.53% 66.67%)"/>
+    <rect x="58" y="32" width="16" height="4" rx="2" fill="#FFFFFF"/>
+    
+    <!-- 3. 乘号 (天蓝圆) -->
+    <circle cx="34" cy="66" r="14" style="fill:hsl(calc(var(--md-h,215) - 16.37) 88.66% 48.43%)"/>
+    <rect x="32" y="58" width="4" height="16" rx="2" fill="#FFFFFF" transform="rotate(45 34 66)"/>
+    <rect x="26" y="64" width="16" height="4" rx="2" fill="#FFFFFF" transform="rotate(45 34 66)"/>
+    
+    <!-- 4. 等号 (薄荷绿圆) -->
+    <circle cx="66" cy="66" r="14" style="fill:hsl(calc(var(--md-h,215) - 54.88) 84.08% 39.41%)"/>
+    <rect x="58" y="61" width="16" height="3.5" rx="1.5" fill="#FFFFFF"/>
+    <rect x="58" y="68" width="16" height="3.5" rx="1.5" fill="#FFFFFF"/>
+  </g>
+</svg>

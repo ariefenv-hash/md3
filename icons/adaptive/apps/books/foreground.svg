@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="108" height="108" viewBox="0 0 108 108">
+  <!-- foreground 层 · books · 100dp 原设计平移 4 居中 / 透明底 / 坐标与色值一字未改 -->
+  <g transform="translate(4,4)">
+    <!-- 白色双翼展开书页 (方圆结合) -->
+    <path d="M 20 34 C 20 34 32 30 50 36 L 50 76 C 32 70 20 74 20 74 Z" fill="#FFFFFF"/>
+    <path d="M 80 34 C 80 34 68 30 50 36 L 50 76 C 68 70 80 74 80 74 Z" fill="#FFFFFF"/>
+    <!-- 书脊中心分隔 -->
+    <line x1="50" y1="36" x2="50" y2="76" style="stroke:hsl(calc(var(--md-h,215) - 197.53) 88.35% 40.39%)" stroke-width="2"/>
+    <!-- 顶部金黄阅读圆章 -->
+    <circle cx="50" cy="24" r="6" style="fill:hsl(calc(var(--md-h,215) - 171.74) 96.41% 56.27%)"/>
+  </g>
+</svg>

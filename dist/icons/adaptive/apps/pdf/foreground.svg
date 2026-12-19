@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="108" height="108" viewBox="0 0 108 108">
+  <!-- foreground 层 · pdf · 100dp 原设计平移 4 居中 / 透明底 / 坐标与色值一字未改 -->
+  <g transform="translate(4,4)">
+    <path d="M 30 22 L 58 22 L 72 36 L 72 78 L 30 78 Z" fill="none" stroke-width="3.5" stroke-linejoin="round" opacity="0.8" style="stroke:hsl(var(--md-h,215) 30% 60%)"/>
+    <path d="M 58 22 L 58 36 L 72 36" fill="none" stroke-width="3" stroke-linejoin="round" opacity="0.6" style="stroke:hsl(var(--md-h,215) 30% 60%)"/>
+    <path d="M 38 50 L 64 50 M 38 58 L 64 58 M 38 66 L 54 66" stroke-linecap="round" stroke-width="4" fill="none" style="stroke:hsl(calc(var(--md-h,215) - 55) 75% 68%)"/>
+    <circle cx="62" cy="64" r="9" fill="none" stroke-width="3.5" style="stroke:hsl(calc(var(--md-h,215) + 15) 60% 78%)"/>
+    <path d="M 69 71 L 74 76" stroke-linecap="round" stroke-width="3.5" fill="none" style="stroke:hsl(calc(var(--md-h,215) + 15) 60% 78%)"/>
+  </g>
+</svg>

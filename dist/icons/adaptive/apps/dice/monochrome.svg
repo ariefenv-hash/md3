@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="108" height="108" viewBox="0 0 108 108">
+  <!-- monochrome 层 · dice · foreground 着色归一 #000000 / 空填充描边语义保留 / 系统 tint -->
+  <g transform="translate(4,4)">
+    <!-- 骰子主体外框 (金光六边形透视) -->
+    <polygon points="50,18 80,35 80,68 50,85 20,68 20,35" fill="#000000" stroke-width="3" stroke-linejoin="round"/>
+    <!-- 顶部面 (浅翡翠) -->
+    <polygon points="50,18 80,35 50,52 20,35" fill="#000000" stroke-width="1.5"/>
+    <circle cx="50" cy="35" r="4.5" fill="#000000"/>
+    <!-- 左侧面 (中翡翠) -->
+    <polygon points="20,35 50,52 50,85 20,68" fill="#000000" stroke-width="1.5"/>
+    <circle cx="31" cy="49" r="3.5" fill="#000000"/>
+    <circle cx="39" cy="69" r="3.5" fill="#000000"/>
+    <!-- 右侧面 (深翡翠) -->
+    <polygon points="50,52 80,35 80,68 50,85" fill="#000000" stroke-width="1.5"/>
+    <circle cx="61" cy="69" r="3.5" fill="#000000"/>
+    <circle cx="69" cy="49" r="3.5" fill="#000000"/>
+    <circle cx="65" cy="59" r="3.5" fill="#000000"/>
+    <!-- 闪耀金星点缀 -->
+    <circle cx="78" cy="22" r="3" fill="#000000"/>
+  </g>
+</svg>

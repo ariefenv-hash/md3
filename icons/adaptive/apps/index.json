@@ -1,0 +1,340 @@
+{
+  "generator": "scripts/gen-adaptive-icons.mjs",
+  "source": "aosp-desktop/js/app-icons.js（46 个模板）",
+  "viewport": 108,
+  "base_rx": 26,
+  "foreground_offset": 4,
+  "safe_zone": 72,
+  "layers": [
+    "background",
+    "foreground",
+    "monochrome"
+  ],
+  "note": "foreground 沿用 app-icons 100dp 设计平移 4 居中；72dp 安全区由系统遮罩裁切保证，不虚报逐元素合规。background 的 hsl(calc(var(--md-h,215) …)) 族随宿主动态取色，独立文档回退 215。",
+  "count": 46,
+  "dynamic_count": 36,
+  "apps": [
+    {
+      "key": "msg",
+      "background": "icons/adaptive/apps/msg/background.svg",
+      "foreground": "icons/adaptive/apps/msg/foreground.svg",
+      "monochrome": "icons/adaptive/apps/msg/monochrome.svg",
+      "dynamic": true
+    },
+    {
+      "key": "mail",
+      "background": "icons/adaptive/apps/mail/background.svg",
+      "foreground": "icons/adaptive/apps/mail/foreground.svg",
+      "monochrome": "icons/adaptive/apps/mail/monochrome.svg",
+      "dynamic": true
+    },
+    {
+      "key": "photos",
+      "background": "icons/adaptive/apps/photos/background.svg",
+      "foreground": "icons/adaptive/apps/photos/foreground.svg",
+      "monochrome": "icons/adaptive/apps/photos/monochrome.svg",
+      "dynamic": false
+    },
+    {
+      "key": "settings",
+      "background": "icons/adaptive/apps/settings/background.svg",
+      "foreground": "icons/adaptive/apps/settings/foreground.svg",
+      "monochrome": "icons/adaptive/apps/settings/monochrome.svg",
+      "dynamic": true
+    },
+    {
+      "key": "clock",
+      "background": "icons/adaptive/apps/clock/background.svg",
+      "foreground": "icons/adaptive/apps/clock/foreground.svg",
+      "monochrome": "icons/adaptive/apps/clock/monochrome.svg",
+      "dynamic": false
+    },
+    {
+      "key": "calendar",
+      "background": "icons/adaptive/apps/calendar/background.svg",
+      "foreground": "icons/adaptive/apps/calendar/foreground.svg",
+      "monochrome": "icons/adaptive/apps/calendar/monochrome.svg",
+      "dynamic": false
+    },
+    {
+      "key": "weather",
+      "background": "icons/adaptive/apps/weather/background.svg",
+      "foreground": "icons/adaptive/apps/weather/foreground.svg",
+      "monochrome": "icons/adaptive/apps/weather/monochrome.svg",
+      "dynamic": true
+    },
+    {
+      "key": "music",
+      "background": "icons/adaptive/apps/music/background.svg",
+      "foreground": "icons/adaptive/apps/music/foreground.svg",
+      "monochrome": "icons/adaptive/apps/music/monochrome.svg",
+      "dynamic": true
+    },
+    {
+      "key": "calc",
+      "background": "icons/adaptive/apps/calc/background.svg",
+      "foreground": "icons/adaptive/apps/calc/foreground.svg",
+      "monochrome": "icons/adaptive/apps/calc/monochrome.svg",
+      "dynamic": true
+    },
+    {
+      "key": "camera",
+      "background": "icons/adaptive/apps/camera/background.svg",
+      "foreground": "icons/adaptive/apps/camera/foreground.svg",
+      "monochrome": "icons/adaptive/apps/camera/monochrome.svg",
+      "dynamic": false
+    },
+    {
+      "key": "map",
+      "background": "icons/adaptive/apps/map/background.svg",
+      "foreground": "icons/adaptive/apps/map/foreground.svg",
+      "monochrome": "icons/adaptive/apps/map/monochrome.svg",
+      "dynamic": false
+    },
+    {
+      "key": "notes",
+      "background": "icons/adaptive/apps/notes/background.svg",
+      "foreground": "icons/adaptive/apps/notes/foreground.svg",
+      "monochrome": "icons/adaptive/apps/notes/monochrome.svg",
+      "dynamic": true
+    },
+    {
+      "key": "reminders",
+      "background": "icons/adaptive/apps/reminders/background.svg",
+      "foreground": "icons/adaptive/apps/reminders/foreground.svg",
+      "monochrome": "icons/adaptive/apps/reminders/monochrome.svg",
+      "dynamic": false
+    },
+    {
+      "key": "health",
+      "background": "icons/adaptive/apps/health/background.svg",
+      "foreground": "icons/adaptive/apps/health/foreground.svg",
+      "monochrome": "icons/adaptive/apps/health/monochrome.svg",
+      "dynamic": false
+    },
+    {
+      "key": "wallet",
+      "background": "icons/adaptive/apps/wallet/background.svg",
+      "foreground": "icons/adaptive/apps/wallet/foreground.svg",
+      "monochrome": "icons/adaptive/apps/wallet/monochrome.svg",
+      "dynamic": true
+    },
+    {
+      "key": "appstore",
+      "background": "icons/adaptive/apps/appstore/background.svg",
+      "foreground": "icons/adaptive/apps/appstore/foreground.svg",
+      "monochrome": "icons/adaptive/apps/appstore/monochrome.svg",
+      "dynamic": true
+    },
+    {
+      "key": "safari",
+      "background": "icons/adaptive/apps/safari/background.svg",
+      "foreground": "icons/adaptive/apps/safari/foreground.svg",
+      "monochrome": "icons/adaptive/apps/safari/monochrome.svg",
+      "dynamic": false
+    },
+    {
+      "key": "phone",
+      "background": "icons/adaptive/apps/phone/background.svg",
+      "foreground": "icons/adaptive/apps/phone/foreground.svg",
+      "monochrome": "icons/adaptive/apps/phone/monochrome.svg",
+      "dynamic": true
+    },
+    {
+      "key": "facetime",
+      "background": "icons/adaptive/apps/facetime/background.svg",
+      "foreground": "icons/adaptive/apps/facetime/foreground.svg",
+      "monochrome": "icons/adaptive/apps/facetime/monochrome.svg",
+      "dynamic": true
+    },
+    {
+      "key": "contacts",
+      "background": "icons/adaptive/apps/contacts/background.svg",
+      "foreground": "icons/adaptive/apps/contacts/foreground.svg",
+      "monochrome": "icons/adaptive/apps/contacts/monochrome.svg",
+      "dynamic": true
+    },
+    {
+      "key": "findmy",
+      "background": "icons/adaptive/apps/findmy/background.svg",
+      "foreground": "icons/adaptive/apps/findmy/foreground.svg",
+      "monochrome": "icons/adaptive/apps/findmy/monochrome.svg",
+      "dynamic": true
+    },
+    {
+      "key": "translate",
+      "background": "icons/adaptive/apps/translate/background.svg",
+      "foreground": "icons/adaptive/apps/translate/foreground.svg",
+      "monochrome": "icons/adaptive/apps/translate/monochrome.svg",
+      "dynamic": true
+    },
+    {
+      "key": "game2048",
+      "background": "icons/adaptive/apps/game2048/background.svg",
+      "foreground": "icons/adaptive/apps/game2048/foreground.svg",
+      "monochrome": "icons/adaptive/apps/game2048/monochrome.svg",
+      "dynamic": true
+    },
+    {
+      "key": "books",
+      "background": "icons/adaptive/apps/books/background.svg",
+      "foreground": "icons/adaptive/apps/books/foreground.svg",
+      "monochrome": "icons/adaptive/apps/books/monochrome.svg",
+      "dynamic": true
+    },
+    {
+      "key": "stocks",
+      "background": "icons/adaptive/apps/stocks/background.svg",
+      "foreground": "icons/adaptive/apps/stocks/foreground.svg",
+      "monochrome": "icons/adaptive/apps/stocks/monochrome.svg",
+      "dynamic": false
+    },
+    {
+      "key": "shortcuts",
+      "background": "icons/adaptive/apps/shortcuts/background.svg",
+      "foreground": "icons/adaptive/apps/shortcuts/foreground.svg",
+      "monochrome": "icons/adaptive/apps/shortcuts/monochrome.svg",
+      "dynamic": true
+    },
+    {
+      "key": "threes",
+      "background": "icons/adaptive/apps/threes/background.svg",
+      "foreground": "icons/adaptive/apps/threes/foreground.svg",
+      "monochrome": "icons/adaptive/apps/threes/monochrome.svg",
+      "dynamic": false
+    },
+    {
+      "key": "dice",
+      "background": "icons/adaptive/apps/dice/background.svg",
+      "foreground": "icons/adaptive/apps/dice/foreground.svg",
+      "monochrome": "icons/adaptive/apps/dice/monochrome.svg",
+      "dynamic": true
+    },
+    {
+      "key": "gravity",
+      "background": "icons/adaptive/apps/gravity/background.svg",
+      "foreground": "icons/adaptive/apps/gravity/foreground.svg",
+      "monochrome": "icons/adaptive/apps/gravity/monochrome.svg",
+      "dynamic": true
+    },
+    {
+      "key": "flow11",
+      "background": "icons/adaptive/apps/flow11/background.svg",
+      "foreground": "icons/adaptive/apps/flow11/foreground.svg",
+      "monochrome": "icons/adaptive/apps/flow11/monochrome.svg",
+      "dynamic": true
+    },
+    {
+      "key": "files",
+      "background": "icons/adaptive/apps/files/background.svg",
+      "foreground": "icons/adaptive/apps/files/foreground.svg",
+      "monochrome": "icons/adaptive/apps/files/monochrome.svg",
+      "dynamic": true
+    },
+    {
+      "key": "recorder",
+      "background": "icons/adaptive/apps/recorder/background.svg",
+      "foreground": "icons/adaptive/apps/recorder/foreground.svg",
+      "monochrome": "icons/adaptive/apps/recorder/monochrome.svg",
+      "dynamic": true
+    },
+    {
+      "key": "installer",
+      "background": "icons/adaptive/apps/installer/background.svg",
+      "foreground": "icons/adaptive/apps/installer/foreground.svg",
+      "monochrome": "icons/adaptive/apps/installer/monochrome.svg",
+      "dynamic": true
+    },
+    {
+      "key": "reaction",
+      "background": "icons/adaptive/apps/reaction/background.svg",
+      "foreground": "icons/adaptive/apps/reaction/foreground.svg",
+      "monochrome": "icons/adaptive/apps/reaction/monochrome.svg",
+      "dynamic": true
+    },
+    {
+      "key": "word",
+      "background": "icons/adaptive/apps/word/background.svg",
+      "foreground": "icons/adaptive/apps/word/foreground.svg",
+      "monochrome": "icons/adaptive/apps/word/monochrome.svg",
+      "dynamic": true
+    },
+    {
+      "key": "terminal",
+      "background": "icons/adaptive/apps/terminal/background.svg",
+      "foreground": "icons/adaptive/apps/terminal/foreground.svg",
+      "monochrome": "icons/adaptive/apps/terminal/monochrome.svg",
+      "dynamic": true
+    },
+    {
+      "key": "piano",
+      "background": "icons/adaptive/apps/piano/background.svg",
+      "foreground": "icons/adaptive/apps/piano/foreground.svg",
+      "monochrome": "icons/adaptive/apps/piano/monochrome.svg",
+      "dynamic": true
+    },
+    {
+      "key": "bytebeat",
+      "background": "icons/adaptive/apps/bytebeat/background.svg",
+      "foreground": "icons/adaptive/apps/bytebeat/foreground.svg",
+      "monochrome": "icons/adaptive/apps/bytebeat/monochrome.svg",
+      "dynamic": true
+    },
+    {
+      "key": "python",
+      "background": "icons/adaptive/apps/python/background.svg",
+      "foreground": "icons/adaptive/apps/python/foreground.svg",
+      "monochrome": "icons/adaptive/apps/python/monochrome.svg",
+      "dynamic": true
+    },
+    {
+      "key": "ping",
+      "background": "icons/adaptive/apps/ping/background.svg",
+      "foreground": "icons/adaptive/apps/ping/foreground.svg",
+      "monochrome": "icons/adaptive/apps/ping/monochrome.svg",
+      "dynamic": true
+    },
+    {
+      "key": "drawcircle",
+      "background": "icons/adaptive/apps/drawcircle/background.svg",
+      "foreground": "icons/adaptive/apps/drawcircle/foreground.svg",
+      "monochrome": "icons/adaptive/apps/drawcircle/monochrome.svg",
+      "dynamic": true
+    },
+    {
+      "key": "typing",
+      "background": "icons/adaptive/apps/typing/background.svg",
+      "foreground": "icons/adaptive/apps/typing/foreground.svg",
+      "monochrome": "icons/adaptive/apps/typing/monochrome.svg",
+      "dynamic": true
+    },
+    {
+      "key": "markdown",
+      "background": "icons/adaptive/apps/markdown/background.svg",
+      "foreground": "icons/adaptive/apps/markdown/foreground.svg",
+      "monochrome": "icons/adaptive/apps/markdown/monochrome.svg",
+      "dynamic": true
+    },
+    {
+      "key": "archive",
+      "background": "icons/adaptive/apps/archive/background.svg",
+      "foreground": "icons/adaptive/apps/archive/foreground.svg",
+      "monochrome": "icons/adaptive/apps/archive/monochrome.svg",
+      "dynamic": true
+    },
+    {
+      "key": "pdf",
+      "background": "icons/adaptive/apps/pdf/background.svg",
+      "foreground": "icons/adaptive/apps/pdf/foreground.svg",
+      "monochrome": "icons/adaptive/apps/pdf/monochrome.svg",
+      "dynamic": true
+    },
+    {
+      "key": "chess",
+      "background": "icons/adaptive/apps/chess/background.svg",
+      "foreground": "icons/adaptive/apps/chess/foreground.svg",
+      "monochrome": "icons/adaptive/apps/chess/monochrome.svg",
+      "dynamic": true
+    }
+  ]
+}

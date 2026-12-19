@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="108" height="108" viewBox="0 0 108 108">
+  <!-- foreground 层 · shortcuts · 100dp 原设计平移 4 居中 / 透明底 / 坐标与色值一字未改 -->
+  <g transform="translate(4,4)">
+    <!-- 右下天蓝圆角菱形 -->
+    <rect x="36" y="36" width="34" height="34" rx="10" style="fill:hsl(calc(var(--md-h,215) - 26.26) 94.5% 42.75%)" transform="rotate(45 53 53)"/>
+    <!-- 左上洋红圆角菱形 -->
+    <rect x="30" y="30" width="34" height="34" rx="10" style="fill:hsl(calc(var(--md-h,215) + 115.37) 81.19% 60.39%)" transform="rotate(45 47 47)"/>
+    <!-- 中间交叠纯色圆 -->
+    <circle cx="50" cy="50" r="7" fill="#FFFFFF"/>
+  </g>
+</svg>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="108" height="108" viewBox="0 0 108 108">
+  <!-- monochrome 层 · mail · foreground 着色归一 #000000 / 空填充描边语义保留 / 系统 tint -->
+  <g transform="translate(4,4)">
+    <!-- 信封白色主体方块 -->
+    <rect x="18" y="26" width="64" height="48" rx="8" fill="#000000"/>
+    <!-- 纯色几何折叠折痕 (纯色灰蓝) -->
+    <path d="M 18 32 L 50 56 L 82 32 L 82 26 L 18 26 Z" fill="#000000"/>
+    <path d="M 18 74 L 40 50" stroke="#000000" stroke-width="4" stroke-linecap="round"/>
+    <path d="M 82 74 L 60 50" stroke="#000000" stroke-width="4" stroke-linecap="round"/>
+    <!-- 封口红印圆形色块 -->
+    <circle cx="50" cy="54" r="9" fill="#000000"/>
+    <circle cx="50" cy="54" r="4" fill="#000000"/>
+  </g>
+</svg>
