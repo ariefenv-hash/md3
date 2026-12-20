@@ -876,3 +876,5 @@ private fun calculateArrowPath(dx, dy): Path {
 **验收**：定向 12/14 文件 389/392（3 条失败：2 条 `vitest-worker onTaskUpdate` 超时噪声、`calendarCore` 沙箱 TZ=Asia/Shanghai 下 `toISOString` 老时区偏移，单跑复现与本轮改动无关）；全套生成件 `--check` 零漂移（keymap / postmessage 随 folder.js 与两 HTML 行号合法再生）、注释/用途契约 43 条、版本门禁 7/7、`tsc` rc=0、`verify-dist` 五通道、`check-dist-parity 5/5`、`check:motion`、`check:manifest 27/27`、`e2e-dist 38/38`；浏览器四组实拍 + 冲突归位定量双证。
 
 **未动 / 登记**：状态栏双栏同坐标重叠与 104px 叠加带（L2「谁承担标题」专项裁决）；Flow 11 高光与扁平化、状态栏图标单源、classic 合体态模糊语义、卡顿架构级主因（page-stack 全量重建）；`tone-bridge --check` 依赖 `/tmp/tone-keys.json` 的既有环境噪声；字体接入、涟漪 `1/n` 超越项、28 条 backup 分支。
+
+**§7.14 续记（首推 CI 红灯）**：`7a7e953` 首推 `test` 挂一条——`tests/midi-player.test.js:226` 的「全库动态色总数 226」是第三处总数锚（前两处在 `app-icons.test.js`），本轮退役音乐角标只重锚了两处。CI annotations 精确定位后改为 225 并补注。教训更新：水位重锚的检索面是**全库断言字面量**（含非图标域测试文件），不是「同主题测试文件」；与 §7.14「`--check` 覆盖按支持 `--check` 的脚本全集取」同属一类盲区。
