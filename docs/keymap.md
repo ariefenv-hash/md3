@@ -32,10 +32,10 @@
 | js/bubbles.js:109 | element | false | Space | Enter |  |
 | js/bubbles.js:352 | window | false | Escape | v11.50 #91 二期：Esc / 点空白回收扇出（BubbleStackView 栈展开的收起路径同构） |
 | js/desktop.js:75 | element | false | Space | Enter | 键盘激活（与点按同路径：openAppByData） |
-| js/folder.js:155 | element | false | Space | Enter |  |
-| js/folder.js:280 | element | false | Enter | Escape |  |
-| js/folder.js:383 | element | false | Space | Enter |  |
-| js/folder.js:661 | document | false | Escape |  |
+| js/folder.js:159 | element | false | Space | Enter |  |
+| js/folder.js:284 | element | false | Enter | Escape |  |
+| js/folder.js:387 | element | false | Space | Enter |  |
+| js/folder.js:665 | document | false | Escape |  |
 | js/keyboard-activate.js:40 | element | false | （无键面比较——行为性监听） |  |
 | js/notifications.js:1272 | element | false | （无键面比较——行为性监听） | a11y 基线：键盘激活同点击路由（Enter/Space） |
 | js/performance.js:18 | window | false | / | Escape | 2. 键盘全局快捷键 |
@@ -71,8 +71,8 @@
 | Space | === | js/apps/settings-pages/storage.js:90 | js/apps/settings-pages/storage.js:89 | element | bubble |
 | Space | === | js/bubbles.js:110 | js/bubbles.js:109 | element | bubble |
 | Space | === | js/desktop.js:76 | js/desktop.js:75 | element | bubble |
-| Space | === | js/folder.js:156 | js/folder.js:155 | element | bubble |
-| Space | === | js/folder.js:384 | js/folder.js:383 | element | bubble |
+| Space | === | js/folder.js:160 | js/folder.js:159 | element | bubble |
+| Space | === | js/folder.js:388 | js/folder.js:387 | element | bubble |
 | Space | === | js/quick-settings.js:770 | （移位/具名处理器） |  |  |
 | Space | === | js/theme-engine.js:1332 | js/theme-engine.js:1332 | element | bubble |
 | Space | === | js/theme-engine.js:1474 | js/theme-engine.js:1473 | element | bubble |
@@ -102,9 +102,9 @@
 | Enter | === | js/apps/settings-pages/storage.js:90 | js/apps/settings-pages/storage.js:89 | element | bubble |
 | Enter | === | js/bubbles.js:110 | js/bubbles.js:109 | element | bubble |
 | Enter | === | js/desktop.js:76 | js/desktop.js:75 | element | bubble |
-| Enter | === | js/folder.js:156 | js/folder.js:155 | element | bubble |
-| Enter | === | js/folder.js:282 | js/folder.js:280 | element | bubble |
-| Enter | === | js/folder.js:384 | js/folder.js:383 | element | bubble |
+| Enter | === | js/folder.js:160 | js/folder.js:159 | element | bubble |
+| Enter | === | js/folder.js:286 | js/folder.js:284 | element | bubble |
+| Enter | === | js/folder.js:388 | js/folder.js:387 | element | bubble |
 | Enter | === | js/quick-settings.js:770 | （移位/具名处理器） |  |  |
 | Enter | === | js/search-service.js:379 | js/search-service.js:366 | element | bubble |
 | Enter | === | js/theme-engine.js:1332 | js/theme-engine.js:1332 | element | bubble |
@@ -114,8 +114,8 @@
 | Escape | !== | js/sidebubble.js:504 | （移位/具名处理器） |  |  |
 | Escape | === | js/all-apps.js:181 | （移位/具名处理器） |  |  |
 | Escape | === | js/bubbles.js:353 | js/bubbles.js:352 | window | bubble |
-| Escape | === | js/folder.js:285 | js/folder.js:280 | element | bubble |
-| Escape | === | js/folder.js:662 | js/folder.js:661 | document | bubble |
+| Escape | === | js/folder.js:289 | js/folder.js:284 | element | bubble |
+| Escape | === | js/folder.js:666 | js/folder.js:665 | document | bubble |
 | Escape | === | js/performance.js:21 | js/performance.js:18 | window | bubble |
 | Escape | === | js/performance.js:28 | js/performance.js:18 | window | bubble |
 | Escape | === | js/quick-settings.js:770 | （移位/具名处理器） |  |  |
@@ -139,8 +139,8 @@
 |---|---|---|
 | 1 | js/apps/music.js:29（守卫） | bubble（js/apps/music.js:28） |
 | 2 | js/bubbles.js:353 | bubble（js/bubbles.js:352） |
-| 3 | js/folder.js:285 | bubble（js/folder.js:280） |
-| 4 | js/folder.js:662 | bubble（js/folder.js:661） |
+| 3 | js/folder.js:289 | bubble（js/folder.js:284） |
+| 4 | js/folder.js:666 | bubble（js/folder.js:665） |
 | 5 | js/performance.js:21 | bubble（js/performance.js:18） |
 | 6 | js/performance.js:28 | bubble（js/performance.js:18） |
 | 7 | js/share-sheet.js:270 | bubble（js/share-sheet.js:269） |

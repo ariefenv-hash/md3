@@ -504,6 +504,11 @@
 .md3-btn-tonal {
   background: var(--md-secondary-container);
   color: var(--md-on-secondary-container);
+  /* 列表内小圆钮只带本类、不带 .md3-btn 基类，UA 默认 2px outset 边框会露出
+     浏览器经典立体圆环；在此补重置，保持纯色 tonal 面。 */
+  border: none;
+  appearance: none;
+  -webkit-appearance: none;
 }
 .md3-btn-outlined {
   background: transparent;

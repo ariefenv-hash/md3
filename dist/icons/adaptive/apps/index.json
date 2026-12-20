@@ -14,7 +14,7 @@
   "knockout_ratio": 0.35,
   "count": 43,
   "dynamic_count": 34,
-  "knockout_count": 79,
+  "knockout_count": 78,
   "apps": [
     {
       "key": "msg",
@@ -101,8 +101,7 @@
         1,
         2,
         3,
-        4,
-        6
+        4
       ]
     },
     {

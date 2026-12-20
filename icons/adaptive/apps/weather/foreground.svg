@@ -7,6 +7,6 @@
     <circle cx="34" cy="62" r="14" fill="#FFFFFF"/>
     <circle cx="52" cy="52" r="18" fill="#FFFFFF"/>
     <circle cx="70" cy="62" r="12" fill="#FFFFFF"/>
-    <rect x="34" y="60" width="36" height="16" fill="#FFFFFF"/>
+    <rect x="34" y="60" width="48" height="16" fill="#FFFFFF"/>
   </g>
 </svg>

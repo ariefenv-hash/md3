@@ -19,6 +19,7 @@
 
 import { state, savePagesApps } from './state.js';
 import { dom } from './dom.js';
+import { getGridColumns } from './utils.js';
 import { createDynamicIconHTML } from './dynamic-icons.js';
 import { getAppIconSVG } from './app-icons.js';
 import { bindIconEvents, bindFolderIconEvents } from './drag-reorder.js';
@@ -74,8 +75,11 @@ export function createFolderElement(folder, pageIdx, itemIdx) {
   div.dataset.id = folder.id;
   div.dataset.slot = folder.slot ?? 0;
 
-  const row = Math.floor((folder.slot ?? 0) / 4) + 1;
-  const col = ((folder.slot ?? 0) % 4) + 1;
+  // 与 desktop.js 普通图标同一列数真源（v7.53 响应式/偏好档位）；旧写死 4 列在
+  // 6 列档位会把文件夹画到别的图标格上，即「成夹后错位到已有图标位置」的根因。
+  const cols = getGridColumns();
+  const row = Math.floor((folder.slot ?? 0) / cols) + 1;
+  const col = ((folder.slot ?? 0) % cols) + 1;
   div.style.gridArea = `${row} / ${col}`;
 
   // 生成 3×3 缩略图（最多显示前 9 个应用的图标）

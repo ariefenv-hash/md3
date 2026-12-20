@@ -8,7 +8,7 @@
       <circle cx="34" cy="62" r="14" fill="#000000"/>
       <circle cx="52" cy="52" r="18" fill="#000000"/>
       <circle cx="70" cy="62" r="12" fill="#000000"/>
-      <rect x="34" y="60" width="36" height="16" fill="#000000"/>
+      <rect x="34" y="60" width="48" height="16" fill="#000000"/>
     </g>
   </g>
 </svg>

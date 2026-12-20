@@ -855,3 +855,24 @@ private fun calculateArrowPath(dx, dy): Path {
 **不动项**（沿用 §7.22/§7.23 裁决）：手势期短窗口（AOSP pill 与容器变换严格同相位，不加自创最小可见时长）；交互期掉帧架构级主因（page-stack 全量 innerHTML 重建 + 内联脚本求值，牵动 P2′ 拼接面契约）；侧边栏小窗 `#mdSidebubbleOrb`（#253 另一套系统）；六态弹簧 k/c、450/375、DOM/CSS 源码锚全不动。
 
 **验收**：定向 5 文件 153/153；全套生成件 `--check` 零漂移、八项 npm 门禁、`verify-dist` 五通道、`e2e-dist 38/38`；逐帧 trace + 放大截图 + 权威定量脚本三重实证；CI 与 Pages 部署后线上回读。
+
+### §7.25 待办回归首批：文件夹归位 / 假分栏 / UA 按钮 / 图标精修（2026-12-20）
+
+承接 §7.19–7.22 实拍审查与 L0–L4 任务分解，本轮挑「现象 + 定量根因双证」里最影响观感的四处先动，零新增实现线。
+
+**① 文件夹错位与不归位（两个独立根因）**
+- `folder.js createFolderElement()` 把 `gridArea` 写死 `/4`：普通图标走 `getGridColumns()`（6 列档位），文件夹仍按 4 列算 → 同一 slot 落在别人的格上。改为同一列数真源。
+- `performPlacement()` 五条放置路径各写 `savePagesApps()`，无冲突消解；`createFolder(targetSlot)` 用的是**被合成的目标槽**，不是目标应用原槽，成夹后与既有图标同槽；`exitEditMode()` 也不复核。新增 `resolveSlotConflicts()`（先出现者优先、冲突/越界归位到首个空槽、不压缩稀疏排布）+ `commitPages()` 统一出口，成夹改取 `targetApp.slot`，退出编辑态补一次归位。实拍：1440px/6 列档文件夹 `slot=7 → gridArea 2/2`；注入冲突 `fnew:3`（与 `b:3` 撞）后退出编辑态 → `fnew:0`，零重复 slot 且落盘一致。
+
+**② 电话 / 信息「为分栏而分栏」**
+两处 `data-bridge` 760 断点把单列容器硬套 `1fr 1fr`，产生半屏空白与内容分裂（§7.21 嫌疑组实证）。改为单列内容流：电话 `max-width:480px` 居中，信息 `minmax(0,1fr)`。1440×900 实拍：电话 `gridTemplateColumns:480px`、信息单列 `1120px`、两者零横向溢出、子元素纵向顺排。B/C/D 准入仍由 760 断点内的实质布局差异满足，未动判据与生成件。
+
+**③ 录音按钮 UA 经典样式 / 空态位移**
+列表内小圆钮只带 `.md3-btn-tonal` 不带 `.md3-btn` 基类，`.md3-btn` 的 `border:none` 覆盖不到 → `2px outset` 立体环。在 `.md3-btn-tonal` 补 `border:none / appearance:none`；空态麦克风 span 补 `align-items/justify-content:center`。实拍 computed `border:0px none`、`appearance:none`；空态圆 64px 内 span 30px 居中、svg 22px 居中，零 pageerror。
+
+**④ 天气 / 音乐矢量精修（依用户「直接读矢量绘制效果」口径）**
+天气 `<rect x=34 y=60 w=36 h=16>` 右边界 70 与右圆 r=12 延伸到 82 不齐 → `width=48`；音乐符干/横梁 x 与符头差 4dp → 47/67/71 对齐，退役「CyanWave 品牌青绿角标」（tint 态会变独立深灰方块）。`gen-adaptive-icons --write` 同源重生 134 件；fixture 与 `app-icons.test.js` 两处总数锚 226→225 重锚（品牌角标删减，零动态公式形态改动）。
+
+**验收**：定向 12/14 文件 389/392（3 条失败：2 条 `vitest-worker onTaskUpdate` 超时噪声、`calendarCore` 沙箱 TZ=Asia/Shanghai 下 `toISOString` 老时区偏移，单跑复现与本轮改动无关）；全套生成件 `--check` 零漂移（keymap / postmessage 随 folder.js 与两 HTML 行号合法再生）、注释/用途契约 43 条、版本门禁 7/7、`tsc` rc=0、`verify-dist` 五通道、`check-dist-parity 5/5`、`check:motion`、`check:manifest 27/27`、`e2e-dist 38/38`；浏览器四组实拍 + 冲突归位定量双证。
+
+**未动 / 登记**：状态栏双栏同坐标重叠与 104px 叠加带（L2「谁承担标题」专项裁决）；Flow 11 高光与扁平化、状态栏图标单源、classic 合体态模糊语义、卡顿架构级主因（page-stack 全量重建）；`tone-bridge --check` 依赖 `/tmp/tone-keys.json` 的既有环境噪声；字体接入、涟漪 `1/n` 超越项、28 条 backup 分支。

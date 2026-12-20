@@ -151,7 +151,7 @@ describe('v7.27 动态取色锚定不变量', () => {
         checked.push(1);
       }
     }
-    expect(checked.length).toBe(226); // v11.50 #250：ping 瓦片重绘 7→8 处动态色（chess 后 281 → 282）
+    expect(checked.length).toBe(225); // 音乐品牌青绿角标退役（tint 态独立深灰方块），226 → 225
   });
 
   it('fixture：换色相 140 全部变色且等于理论旋转值', () => {
@@ -191,8 +191,9 @@ describe('v7.27 动态取色锚定不变量', () => {
     // v9.18 #164：pdf 图标 6 处补录 fixture 后 272 → 278
     // v11.50 #132：chess 图标 3 处补录 fixture 后 278 → 281
     // v11.50 #250：ping 瓦片重绘（雷达扫描语义）7 → 8 处动态色
+    // 品牌青绿角标退役：源码动态声明 226 → 225，fixture 同步删减同条
     const total = (iconsSrc.match(/(?:fill|stroke):hsl\(/g) || []).length;
-    expect(total).toBe(226);
+    expect(total).toBe(225);
   });
 
   it('每个图标至少 1 处动态色（全量覆盖）', () => {

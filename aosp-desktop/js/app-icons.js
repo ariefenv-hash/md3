@@ -105,7 +105,7 @@ export const APP_ICONS = {
     <circle cx="34" cy="62" r="14" fill="#FFFFFF"/>
     <circle cx="52" cy="52" r="18" fill="#FFFFFF"/>
     <circle cx="70" cy="62" r="12" fill="#FFFFFF"/>
-    <rect x="34" y="60" width="36" height="16" fill="#FFFFFF"/>
+    <rect x="34" y="60" width="48" height="16" fill="#FFFFFF"/>
   </svg>`,
 
   // 8. 音乐 (CyanWave · 极简青蓝本地音乐) — 青蓝方圆基底 + 纯白黑胶圆盘 + 深青双音符 + 品牌青绿角标
@@ -116,11 +116,10 @@ export const APP_ICONS = {
     <!-- 内部深青双音符 (双实心圆 + 矩形连接梁) -->
     <circle cx="40" cy="60" r="7" style="fill:hsl(calc(var(--md-h,215) - 13.73) 96.34% 32.16%)"/>
     <circle cx="60" cy="52" r="7" style="fill:hsl(calc(var(--md-h,215) - 13.73) 96.34% 32.16%)"/>
-    <rect x="44" y="34" width="4" height="26" style="fill:hsl(calc(var(--md-h,215) - 13.73) 96.34% 32.16%)"/>
-    <rect x="64" y="26" width="4" height="26" style="fill:hsl(calc(var(--md-h,215) - 13.73) 96.34% 32.16%)"/>
-    <polygon points="44,34 68,26 68,34 44,42" style="fill:hsl(calc(var(--md-h,215) - 13.73) 96.34% 32.16%)"/>
-    <!-- CyanWave 品牌青绿角标（brand-logo ::after 同源） -->
-    <rect x="73" y="73" width="13" height="13" rx="3" style="fill:hsl(calc(var(--md-h,215) - 40.33) 83.85% 31.57%)"/>
+    <rect x="47" y="34" width="4" height="26" style="fill:hsl(calc(var(--md-h,215) - 13.73) 96.34% 32.16%)"/>
+    <rect x="67" y="26" width="4" height="26" style="fill:hsl(calc(var(--md-h,215) - 13.73) 96.34% 32.16%)"/>
+    <polygon points="47,34 71,26 71,34 47,42" style="fill:hsl(calc(var(--md-h,215) - 13.73) 96.34% 32.16%)"/>
+    <!-- 品牌青绿角标退役：tint 态会变成独立深灰方块，破坏单色可辨性 -->
   </svg>`,
 
   // 9. 计算器 (Calculator / Calc) — 墨黑方圆基底 + 4 色纯圆运算几何块

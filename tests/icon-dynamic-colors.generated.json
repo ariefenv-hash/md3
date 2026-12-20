@@ -157,7 +157,7 @@
       ]
     },
     "music": {
-      "dynamic": 7,
+      "dynamic": 6,
       "colors": [
         {
           "orig": "#0284C7",
@@ -182,10 +182,6 @@
         {
           "orig": "#0369A1",
           "decl": "fill:hsl(calc(var(--md-h,215) - 13.73) 96.34% 32.16%)"
-        },
-        {
-          "orig": "#0D9488",
-          "decl": "fill:hsl(calc(var(--md-h,215) - 40.33) 83.85% 31.57%)"
         }
       ]
     },

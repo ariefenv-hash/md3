@@ -77,7 +77,7 @@ export const APP_ICONS={msg:`<svg viewBox="0 0 100 100" width="100%" height="100
     <circle cx="34" cy="62" r="14" fill="#FFFFFF"/>
     <circle cx="52" cy="52" r="18" fill="#FFFFFF"/>
     <circle cx="70" cy="62" r="12" fill="#FFFFFF"/>
-    <rect x="34" y="60" width="36" height="16" fill="#FFFFFF"/>
+    <rect x="34" y="60" width="48" height="16" fill="#FFFFFF"/>
   </svg>`,music:`<svg viewBox="0 0 100 100" width="100%" height="100%">
     <rect width="100" height="100" rx="24" style="fill:hsl(calc(var(--md-h,215) - 14.59) 98.01% 39.41%)"/>
     <!-- \u7EAF\u767D\u9ED1\u80F6\u5706\u5F62\u5927\u5E95 -->
@@ -85,11 +85,10 @@ export const APP_ICONS={msg:`<svg viewBox="0 0 100 100" width="100%" height="100
     <!-- \u5185\u90E8\u6DF1\u9752\u53CC\u97F3\u7B26 (\u53CC\u5B9E\u5FC3\u5706 + \u77E9\u5F62\u8FDE\u63A5\u6881) -->
     <circle cx="40" cy="60" r="7" style="fill:hsl(calc(var(--md-h,215) - 13.73) 96.34% 32.16%)"/>
     <circle cx="60" cy="52" r="7" style="fill:hsl(calc(var(--md-h,215) - 13.73) 96.34% 32.16%)"/>
-    <rect x="44" y="34" width="4" height="26" style="fill:hsl(calc(var(--md-h,215) - 13.73) 96.34% 32.16%)"/>
-    <rect x="64" y="26" width="4" height="26" style="fill:hsl(calc(var(--md-h,215) - 13.73) 96.34% 32.16%)"/>
-    <polygon points="44,34 68,26 68,34 44,42" style="fill:hsl(calc(var(--md-h,215) - 13.73) 96.34% 32.16%)"/>
-    <!-- CyanWave \u54C1\u724C\u9752\u7EFF\u89D2\u6807\uFF08brand-logo ::after \u540C\u6E90\uFF09 -->
-    <rect x="73" y="73" width="13" height="13" rx="3" style="fill:hsl(calc(var(--md-h,215) - 40.33) 83.85% 31.57%)"/>
+    <rect x="47" y="34" width="4" height="26" style="fill:hsl(calc(var(--md-h,215) - 13.73) 96.34% 32.16%)"/>
+    <rect x="67" y="26" width="4" height="26" style="fill:hsl(calc(var(--md-h,215) - 13.73) 96.34% 32.16%)"/>
+    <polygon points="47,34 71,26 71,34 47,42" style="fill:hsl(calc(var(--md-h,215) - 13.73) 96.34% 32.16%)"/>
+    <!-- \u54C1\u724C\u9752\u7EFF\u89D2\u6807\u9000\u5F79\uFF1Atint \u6001\u4F1A\u53D8\u6210\u72EC\u7ACB\u6DF1\u7070\u65B9\u5757\uFF0C\u7834\u574F\u5355\u8272\u53EF\u8FA8\u6027 -->
   </svg>`,calc:`<svg viewBox="0 0 100 100" width="100%" height="100%">
     <rect width="100" height="100" rx="24" style="fill:hsl(calc(var(--md-h,215) + 2.24) 32.58% 17.45%)"/>
     <!-- 4 \u4E2A\u7EAF\u8272\u5706\u5F62\u8BA1\u7B97\u7B26\u53F7\u8272\u5757 -->

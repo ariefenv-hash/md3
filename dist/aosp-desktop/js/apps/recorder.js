@@ -112,7 +112,7 @@ import{iframeAppContent as r}from"../iframe-app.js";import{sttPage as a}from"./s
             </div>
             <div id="recList"></div>
             <div id="recEmpty" style="padding:38px 20px;text-align:center;color:var(--md-on-surface-variant);">
-              <div style="width:64px;height:64px;margin:0 auto 12px;border-radius:50%;background:hsl(var(--md-h,215) 80% 50% / .12);display:flex;align-items:center;justify-content:center;color:hsl(var(--md-h,215) 80% 62%);"><span style="display:flex;width:30px;height:30px;font-size:28px;">${e.recorder}</span></div>
+              <div style="width:64px;height:64px;margin:0 auto 12px;border-radius:50%;background:hsl(var(--md-h,215) 80% 50% / .12);display:flex;align-items:center;justify-content:center;color:hsl(var(--md-h,215) 80% 62%);"><span style="display:flex;align-items:center;justify-content:center;width:30px;height:30px;">${e.recorder}</span></div>
               <div style="font-size:14px;font-weight:600;color:var(--md-on-surface);">\u8FD8\u6CA1\u6709\u5F55\u97F3</div>
               <div style="font-size:12px;margin-top:5px;opacity:.8;">\u70B9\u4E0A\u65B9\u9EA6\u514B\u98CE\u6309\u94AE\uFF0C\u5F00\u59CB\u7B2C\u4E00\u6BB5\u5F55\u97F3</div>
             </div>

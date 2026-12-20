@@ -51,6 +51,9 @@ export function exitEditMode() {
   // 健壮性：编辑拖拽若异常中断（pointercancel / 焦点丢失），iconDragState 可能残留，
   // 残留会连带锁死桌面滑动手势 —— 退出编辑模式时一并清空
   state.iconDragState = null;
+  // 编辑态异常中断（pointercancel / 焦点丢失）可能留下未提交的同槽叠放，
+  // 退出时统一归位到首个空槽，避免「文件夹停在已有图标位置上不再归位」。
+  commitPages();
   document.querySelectorAll('.app-icon, .app-folder').forEach((el) => {
     el.classList.remove('jiggling');
   });
@@ -818,6 +821,35 @@ function updateTargetOnNewPage(clientX, clientY) {
 
 // ==================== 放置与落位 ====================
 
+/**
+ * 槽位冲突消解：同页内重复或越界的 slot 归位到首个空槽，先出现者优先。
+ * 只处理冲突与越界，不压缩稀疏排布（Launcher3 Workspace 保留 cell 语义）。
+ * 24 格容量与 gridCellMetrics 的「两种档位总容量均为 24 格」同源。
+ */
+function resolveSlotConflicts() {
+  const capacity = 24;
+  state.pagesApps.forEach((pageApps) => {
+    const used = new Set();
+    pageApps.forEach((item) => {
+      let slot = Number.isInteger(item.slot) ? item.slot : 0;
+      if (slot < 0 || slot >= capacity || used.has(slot)) {
+        let free = 0;
+        while (free < capacity && used.has(free)) free++;
+        if (free >= capacity) return; // 满页无空位：保持原值，不臆造新页
+        slot = free;
+      }
+      item.slot = slot;
+      used.add(slot);
+    });
+  });
+}
+
+/** 落位统一出口：先消解冲突再落盘，保证任何放置路径都不会留下同槽叠放 */
+function commitPages() {
+  resolveSlotConflicts();
+  savePagesApps();
+}
+
 function performPlacement() {
   const ds = state.iconDragState;
 
@@ -828,7 +860,7 @@ function performPlacement() {
       const item = folder.apps.splice(folderIdx, 1)[0];
       folder.apps.splice(targetFolderIdx, 0, item);
       folder.apps.forEach((a, i) => (a.slot = i));
-      savePagesApps();
+      commitPages();
     }
     return;
   }
@@ -851,7 +883,7 @@ function performPlacement() {
       const targetApps = state.pagesApps[targetPage];
       const targetAppIdx = targetApps.findIndex((a) => a.id === targetApp.id);
       if (targetAppIdx !== -1) {
-        const newFolder = createFolder(targetSlot);
+        const newFolder = createFolder(targetApp.slot ?? targetSlot);
         newFolder.apps.push({ ...targetApp, slot: 0 });
         newFolder.apps.push({ ...app, slot: 1 });
         targetApps.splice(targetAppIdx, 1);
@@ -872,7 +904,7 @@ function performPlacement() {
 
     // 若原文件夹仅剩 1 个应用或变空，自动解散并将剩余应用放回桌面原文件夹位置
     dissolveFolderIfSingle(folder);
-    savePagesApps();
+    commitPages();
     return;
   }
 
@@ -885,7 +917,7 @@ function performPlacement() {
     state.pagesApps[originalPage].splice(origIdx, 1);
     app.slot = targetFolder.apps.length;
     targetFolder.apps.push(app);
-    savePagesApps();
+    commitPages();
     return;
   }
 
@@ -893,14 +925,14 @@ function performPlacement() {
     const targetApps = state.pagesApps[targetPage];
     const targetAppIdx = targetApps.findIndex((a) => a.id === targetApp.id);
     if (targetAppIdx !== -1) {
-      const folder = createFolder(targetSlot);
+      const folder = createFolder(targetApp.slot ?? targetSlot);
       folder.apps.push({ ...targetApp, slot: 0 });
       folder.apps.push({ ...app, slot: 1 });
       targetApps.splice(targetAppIdx, 1);
       const appOrigIdx = state.pagesApps[originalPage].findIndex((a) => a.id === app.id);
       if (appOrigIdx !== -1) state.pagesApps[originalPage].splice(appOrigIdx, 1);
       targetApps.push(folder);
-      savePagesApps();
+      commitPages();
       return;
     }
   }
@@ -938,7 +970,7 @@ function performPlacement() {
     app.slot = targetSlot;
     targetApps.push(app);
   }
-  savePagesApps();
+  commitPages();
 }
 
 function onDragPointerUp() {

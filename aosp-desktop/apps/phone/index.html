@@ -387,8 +387,10 @@
 <style data-bridge="1">
 /* P4 平板分栏适配面：760px 双轨（B）+ 状态层/形状/表面令牌宿主统一。
    原应用几何与色值常量零改动；本层只做宽屏布局与令牌派生。 */
+/* 原 760 双轨把单列容器硬套 1fr 1fr，右半整列无内容（拨号盘压左半）。
+   改为单列内容流 + 宽屏内容宽度约束：宽度还给内容，不再「为分栏而分栏」。 */
 @media (min-width:760px){
-  .app-container{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+  .app-container{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;max-width:480px;margin-inline:auto}
   .display-area{grid-column:1 / -1}
 }
 [data-bridge-empty]{padding:16px 12px;text-align:center;font-size:12px;color:var(--md-on-surface-variant);background:var(--md-surface-container-low);border-radius:var(--md-r-md)}

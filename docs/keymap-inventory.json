@@ -155,7 +155,7 @@
       "note": "键盘激活（与点按同路径：openAppByData）"
     },
     {
-      "site": "js/folder.js:155",
+      "site": "js/folder.js:159",
       "target": "element",
       "capture": false,
       "keys": [
@@ -166,7 +166,7 @@
       "note": ""
     },
     {
-      "site": "js/folder.js:280",
+      "site": "js/folder.js:284",
       "target": "element",
       "capture": false,
       "keys": [
@@ -177,7 +177,7 @@
       "note": ""
     },
     {
-      "site": "js/folder.js:383",
+      "site": "js/folder.js:387",
       "target": "element",
       "capture": false,
       "keys": [
@@ -188,7 +188,7 @@
       "note": ""
     },
     {
-      "site": "js/folder.js:661",
+      "site": "js/folder.js:665",
       "target": "document",
       "capture": false,
       "keys": [
@@ -457,16 +457,16 @@
     {
       "key": " ",
       "op": "===",
-      "site": "js/folder.js:156",
-      "contextSite": "js/folder.js:155",
+      "site": "js/folder.js:160",
+      "contextSite": "js/folder.js:159",
       "contextTarget": "element",
       "contextCapture": false
     },
     {
       "key": " ",
       "op": "===",
-      "site": "js/folder.js:384",
-      "contextSite": "js/folder.js:383",
+      "site": "js/folder.js:388",
+      "contextSite": "js/folder.js:387",
       "contextTarget": "element",
       "contextCapture": false
     },
@@ -705,24 +705,24 @@
     {
       "key": "Enter",
       "op": "===",
-      "site": "js/folder.js:156",
-      "contextSite": "js/folder.js:155",
+      "site": "js/folder.js:160",
+      "contextSite": "js/folder.js:159",
       "contextTarget": "element",
       "contextCapture": false
     },
     {
       "key": "Enter",
       "op": "===",
-      "site": "js/folder.js:282",
-      "contextSite": "js/folder.js:280",
+      "site": "js/folder.js:286",
+      "contextSite": "js/folder.js:284",
       "contextTarget": "element",
       "contextCapture": false
     },
     {
       "key": "Enter",
       "op": "===",
-      "site": "js/folder.js:384",
-      "contextSite": "js/folder.js:383",
+      "site": "js/folder.js:388",
+      "contextSite": "js/folder.js:387",
       "contextTarget": "element",
       "contextCapture": false
     },
@@ -801,16 +801,16 @@
     {
       "key": "Escape",
       "op": "===",
-      "site": "js/folder.js:285",
-      "contextSite": "js/folder.js:280",
+      "site": "js/folder.js:289",
+      "contextSite": "js/folder.js:284",
       "contextTarget": "element",
       "contextCapture": false
     },
     {
       "key": "Escape",
       "op": "===",
-      "site": "js/folder.js:662",
-      "contextSite": "js/folder.js:661",
+      "site": "js/folder.js:666",
+      "contextSite": "js/folder.js:665",
       "contextTarget": "document",
       "contextCapture": false
     },
@@ -947,16 +947,16 @@
     {
       "key": "Escape",
       "op": "===",
-      "site": "js/folder.js:285",
-      "contextSite": "js/folder.js:280",
+      "site": "js/folder.js:289",
+      "contextSite": "js/folder.js:284",
       "contextTarget": "element",
       "contextCapture": false
     },
     {
       "key": "Escape",
       "op": "===",
-      "site": "js/folder.js:662",
-      "contextSite": "js/folder.js:661",
+      "site": "js/folder.js:666",
+      "contextSite": "js/folder.js:665",
       "contextTarget": "document",
       "contextCapture": false
     },
