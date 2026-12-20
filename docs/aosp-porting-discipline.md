@@ -777,3 +777,38 @@ CDP Profiler 3.5s 采样 **95.2% idle、4.5% (program)**，说明不是 JS 计�
 **验收**：定向 7 文件 **223/223**；全套生成件 `--check` 零漂移、八项 npm 门禁、`verify-dist` 五通道、`e2e-dist 38/38`；浏览器实跑 6 面量测 + 零 pageerror。
 
 **不动项**：`--g93-*` 几何常量与 style bag 逐字色值、宿主 `.app-header` 布局口径、P2′ 拼接面契约、43 套图标资产、勾叉官方 path、试验田 26 组件 / 字体接入 / 涟漪 `1/n` 超越项 / `backup-*` 分支封存。
+
+### 7.23 侧边返回小球三点重提：六态形变 / 箭头 / 闪现（2026-12-20）
+
+**反馈面**（Fit 应用实机截图 + 三条重提）：①「我记得这个小球不是不止一种形态吗？」②「这个箭头我记得不长这个样子的呀」③「闪现问题还是没修好，闪一下就消失，必须 0.5 倍速不停点按播放与关闭查录屏才能截到」。承接 §7.8 ①「侧滑返回小球刚显示就闪没」的 `entrySeeded` 补丁（用户判定未修好）。
+
+**先认元素，再谈修复**：截图右缘半嵌白色圆 + 深色实心「➤」= `#backPill` 的 **ACTIVE 态右缘镜像**（`--md-secondary-container` 浅底 48×48 / ec=fc=24 正圆 / `#backPill.right svg` scaleX(-1) 把 "<" 翻成 ">"），不是侧边栏小窗 `#mdSidebubbleOrb`（后者 `--md-primary` 蓝底 + 字符 `‹`，两态箭头/圆点由 `dropIcon()` 切换，属 #253 三段手势系统，本轮不动）。截图里另一个空心描边圆是系统「显示点按操作」触摸指示，非网页元素。
+
+**调研方法**：本地 dist 服务 + Playwright 1440×1059 复现应用打开态，注入 rAF 逐帧采样器记录 `#backPill` 的 visibility/opacity/width/height/borderRadius/箭头尺寸/态机；形态去重 + 首末帧对照；CDP 已在上轮用于卡顿归因。
+
+#### 三条实证根因（同一条链）
+
+**① 六态 dimens 全在位，形变却被补丁与发散弹簧吃掉**
+`back-pill.js` 六态（entry/pre/active/stretch/cancelled/committed）逐值锚定 `res/values/dimens.xml`，但逐帧 trace 首帧即 `w=49 h=48 ACTIVE`、态序列只有 `GONE→ENTRY(1帧)→ACTIVE→CANCELLED`：§7.8 的 `entrySeeded` **十维全量 `s.snap(s.target)`** 把 ENTRY→PRE→ACTIVE 的圆角/箭头/scale 渐变一次吃完（补丁本意只是补回被 `EDGE_CONFIRM_SLOP` 丢弃的输入序列，让首帧可见）。更重的是 `Spring.step` 显式欧拉在 `dt` 上限 1/30（掉帧帧）下越出稳定域 `2/√k`：active edgeCorner k=2600/0.855、committed 10000/1、vertical 30000/1，实测 farCorner 在 `0px ↔ 3.3e7px` 间交替发散（`504.567 → 8679.12 → 155951 → 9.67e6 → 3.36e7`），CSS 把超大圆角按比例折成半圆、0 折成方角 → **圆球↔方角跳变**，六态形变全被噪声淹没。
+
+**② 箭头 = 坐标系压扁 + 4dp 描边糊成实心三角**
+旧实现把 `viewBox="0 0 8 6" preserveAspectRatio="none"` 的 svg 用 JS 拉成 `al×ah`（active 6.4×7.2，比例倒挂），`vector-effect:non-scaling-stroke` 让描边恒 4px —— 相对 6px 箭头糊成带尾巴的实心「➤」。官方 BackPanel.kt 是 **Canvas.drawPath：path 点按 arrowLength/arrowHeight 变化 + arrowPaint 恒定 4dp SQUARE cap，坐标系不缩放**，Web 用「压缩坐标系」是偏差。
+
+**③ 闪现 = 真值短窗口 + 三个放大器**
+手势期本就只几百毫秒（pill 与手势严格同相位，松手即走 COMMITTED/CANCELLED 弹簧收场，官方值 1400/450 不动）；放大器是：全量 snap 让球突然满尺寸出现、圆角发散抖动、主线程掉帧（上轮 §7.22 已定位交互期 27 个长任务/3574ms、峰值 645ms，并卸掉 3 张常驻全屏滤波面）。实机快滑 100~200ms 窗口里只剩 3~6 帧，才需要 0.5 倍速录屏抓帧。
+
+#### 本轮修复（三处，均为 Web 平台适配；源码 k/c、六态 dimens、450/375、DOM/CSS 锚全不动或同步重锚）
+
+1. **`Spring.step` 子步稳定化**：`dt` 细分到 ≤1/240s，`a = k(t−x) − c·2√k·v` 公式逐字不变，十维弹簧值不变。
+2. **箭头官方 drawPath 同构**：`init()` 运行时把 viewBox 切 `0 0 48 48`、preserveAspectRatio 切 `xMidYMid meet`；`render()` 按 `S.al/S.ah` 生成 V 形 path（`arrowPathD`），svg 固定 48×48 居中画布，stroke 恒 4dp。HTML 初始锚 `8×6 / M7,1 L1,3 L7,5` 保留作源码契约。
+3. **`entrySeeded` 收窄**：只 `S.w.snap(S.w.target)`（首帧仍 ≈45px 可见，§7.8 不回退），其余九维保留弹簧积分让六态形变逐帧呈现。`tests/back-pill.test.js` ⑰ 源码锚同步重锚 + 新增 ⑱ 三处适配锚。
+
+**复验（同脚本同手势前后对照）**：圆角 `6/6 → 17/17 → 28/22 → 24/24` 平滑收敛，1e7 级发散归零；箭头 alpha `0.01→0.22→1` 渐显；运行时 path `M26.85,20.05 L21.15,24 L26.85,27.95`（al≈5.7/ah≈7.9，清晰 V 形 chevron ">"），放大截图确认不再是实心「➤」；态序列 ENTRY→ACTIVE→CANCELLED 形变完整；首帧 w=49 可见。定向 **152/152**。
+
+**如实登记的边界**：
+- 手势期短是 AOSP 预测性返回 pill 固有语义，不擅自加「最小可见时长」之类自创改良（会破坏 pill 与容器变换严格同相位），如需常驻观察建议走专项演示入口，交用户裁决。
+- stretch（拉过 412dp 阈值）/ committed（提交时 scale .86+α0）需对应手势条件才出现，快速轻扫只呈现其中几态；六态代码全在位。
+- 交互期掉帧主因（page-stack 全量 innerHTML 重建 + 内联脚本求值）属架构级，牵动 P2′ 拼接面契约，仍按 §7.22 结论不在本批范围。
+- 侧边栏小窗 `#mdSidebubbleOrb`（#253 三段手势、箭头/圆点两态、停驻球）是另一套系统，本轮零改动。
+
+**验收**：定向 5 文件 152/152；全套生成件 `--check` 零漂移、八项 npm 门禁、`verify-dist` 五通道、`e2e-dist 38/38`；逐帧 trace 与放大截图双重实证。

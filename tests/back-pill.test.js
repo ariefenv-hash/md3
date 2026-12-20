@@ -159,10 +159,23 @@ describe('v8.21 · #42 pill：视图/挂钩/压制', () => {
     const bp = src('aosp-desktop/js/back-pill.js');
     expect(bp).toContain('let entrySeeded = false;');
     expect(bp).toMatch(/entrySeeded = false;\s*\/\/ 新手势/);
-    expect(bp).toMatch(/if \(!entrySeeded\) \{[\s\S]{0,900}for \(const s of Object\.values\(S\)\) s\.snap\(s\.target\)/);
+    // v7.23 重锚：§7.8 全量 snap 收窄为只落位宽度（其余九维保留六态形变积分）
+    expect(bp).toMatch(/if \(!entrySeeded\) \{[\s\S]{0,1400}S\.w\.snap\(S\.w\.target\)/);
+    expect(bp).not.toMatch(/for \(const s of Object\.values\(S\)\) s\.snap\(s\.target\)/);
     expect(bp).toContain('Web 平台适配（AOSP 无对应逻辑，不伪装源码规则）');
     // begin 调用形态不变（⑭ 锚不破）
     expect(gest).toMatch(/activateEdgeBackChannel\(\)[\s\S]*?backPill\.begin\(state\.gestureType, state\.drag\.startY\);/);
+  });
+
+  test('⑱ v7.23 三处 Web 适配实证修复：弹簧子步稳定化 / 箭头 Canvas.drawPath 同构 / 收窄 snap', () => {
+    const bp = src('aosp-desktop/js/back-pill.js');
+    // ① 高 k 弹簧（active 2600 / committed 10000 / vertical 30000）在 1/30 掉帧帧发散 → ≤1/240 子步
+    expect(bp).toContain('const n = Math.max(1, Math.ceil(dt / (1 / 240)));');
+    expect(bp).toMatch(/this\.k \* \(this\.target - this\.pos\) - this\.c \* 2 \* Math\.sqrt\(this\.k\) \* this\.v/); // 公式逐字未动
+    // ② 箭头按 al/ah 生成 V 形 path、48×48 固定画布（坐标系零压缩，非实心三角）
+    expect(bp).toMatch(/function arrowPathD\(al, ah\)/);
+    expect(bp).toContain("arrow.setAttribute('viewBox', '0 0 48 48');");
+    expect(bp).toContain("pathEl.setAttribute('d', arrowPathD(S.al.pos, S.ah.pos));");
   });
 
   test('⑰ 行为级：确认帧 progress 后首帧即有可见宽度，无需等弹簧积分', () => {

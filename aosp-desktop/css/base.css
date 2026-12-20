@@ -226,13 +226,13 @@ img, svg {
 }
 #backPill svg {
   display: block;
-  width: 8px;
-  height: 5px;
-  /* v8.94 #141：stroke 4dp 加在 y=1/y=5 端点上，外扩后实际占 y∈[−1,7]，
-     而 viewBox 仅 6 单位高（0–6）——SVG 根默认 overflow:hidden 会把箭头上下尖端裁掉。
-     entry 态高仅 5px 时裁切最重、stretch 态 8px 时反而正常（观感「某些阶段更怪」即源于此）。
-     AOSP 无此问题：BackPanel.kt 是 Canvas drawPath 自绘，不存在画布裁笔迹的概念。
-     pill 背景有 48dp 高度，溢出部分不会越出背景外。 */
+  /* v7.23：箭头画布固定 48×48（= panel 尺寸），viewBox 运行时由 init() 切到
+     0 0 48 48，path 按 arrowLength/arrowHeight 逐帧生成 —— BackPanel.kt
+     Canvas.drawPath 同构（path 点变、坐标系不缩放、arrowPaint 恒定 4dp）。
+     旧版 8×6 viewBox + preserveAspectRatio:none 被 JS 压成 6.4×7.2 等倒挂比例，
+     4dp 描边糊成实心三角「➤」；overflow:visible 保留作 SQUARE cap 外扩兜底。 */
+  width: 48px;
+  height: 48px;
   overflow: visible;
 }
 #backPill svg path {

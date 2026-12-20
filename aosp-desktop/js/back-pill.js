@@ -148,9 +148,18 @@ class Spring {
   snap(p) { this.pos = this.target = p; this.v = 0; }
   step(dt) {
     // 解析弹簧逐帧积分（tile-bounce v7.92 范式）：a = k(t−x) − c·v
-    const a = this.k * (this.target - this.pos) - this.c * 2 * Math.sqrt(this.k) * this.v;
-    this.v += a * dt;
-    this.pos += this.v * dt;
+    // v7.23 Web 平台适配（源码 k/c 逐字不动，仅修积分步长）：显式欧拉的稳定域
+    // 要求 dt < 2/√k；active 态 edgeCorner k=2600/0.855、committed 10000/1、
+    // vertical 30000/1 在 dt 上限 1/30（掉帧帧）下越界，实测 farCorner 在 0 与
+    // 1e7 级间交替发散（border-radius 0px ↔ 3.3e7px，圆球↔方角跳变，六态形变
+    // 全被噪声淹没）。按 ≤1/240s 细分子步回到稳定域，公式与十维弹簧值全不变。
+    const n = Math.max(1, Math.ceil(dt / (1 / 240)));
+    const h = dt / n;
+    for (let i = 0; i < n; i++) {
+      const a = this.k * (this.target - this.pos) - this.c * 2 * Math.sqrt(this.k) * this.v;
+      this.v += a * h;
+      this.pos += this.v * h;
+    }
   }
   settled() { return Math.abs(this.target - this.pos) < 0.05 && Math.abs(this.v) < 0.5; }
 }
@@ -171,6 +180,23 @@ const S = {
   y: new Spring(...SPRING.vertical),
 };
 
+/**
+ * v7.23 箭头几何（BackPanel.kt drawArrow / Canvas.drawPath 同构）：
+ * 官方是「path 点按 arrowLength/arrowHeight 变化 + arrowPaint 恒定 4dp SQUARE cap」，
+ * 不缩放 Canvas 坐标系。旧 Web 实现把 8×6 viewBox 的 svg 用 preserveAspectRatio=none
+ * 压成 al×ah（6.4×7.2 等比例倒挂），4px non-scaling 描边相对 6px 箭头糊成实心三角
+ * 「➤」（实机截图右缘镜像态）。改为 48×48 固定画布居中，按两维弹簧实时生成 V 形
+ * 折线 path —— 尺寸随六态 dimens 变化、线宽恒 4dp，坐标系零压缩。
+ */
+function arrowPathD(al, ah) {
+  const cx = 24, cy = 24;
+  const xa = (cx + Math.max(0, al) / 2).toFixed(2);
+  const xb = (cx - Math.max(0, al) / 2).toFixed(2);
+  const ya = (cy - Math.max(0, ah) / 2).toFixed(2);
+  const yb = (cy + Math.max(0, ah) / 2).toFixed(2);
+  return `M${xa},${ya} L${xb},${cy} L${xa},${yb}`;
+}
+
 function render() {
   if (!el) return;
   const left = side === 'left';
@@ -186,8 +212,10 @@ function render() {
   el.style.opacity = String(Math.max(0, Math.min(1, S.ba.pos)));
   el.style.transform =
     `translate3d(${x}px, ${cy - S.h.pos / 2}px, 0) scale(${Math.max(0, S.s.pos)})`;
-  arrow.style.width = `${Math.max(0, S.al.pos)}px`;
-  arrow.style.height = `${Math.max(0, S.ah.pos)}px`;
+  arrow.style.width = '48px';
+  arrow.style.height = '48px';
+  const pathEl = arrow.querySelector && arrow.querySelector('path');
+  if (pathEl) pathEl.setAttribute('d', arrowPathD(S.al.pos, S.ah.pos));
   arrow.style.opacity = String(Math.max(0, Math.min(1, S.aa.pos)));
 }
 
@@ -268,6 +296,10 @@ export const backPill = {
     el = document.getElementById('backPill');
     arrow = document.getElementById('backPillArrow');
     if (!el || !arrow) return;
+    // v7.23：HTML 初始锚（8×6 viewBox / none）保留作源码契约，运行时切到
+    // BackPanel 同构的 48×48 画布（path 由 arrowPathD 逐帧按 al/ah 生成）。
+    arrow.setAttribute('viewBox', '0 0 48 48');
+    arrow.setAttribute('preserveAspectRatio', 'xMidYMid meet');
     state = 'GONE';
     el.style.visibility = 'hidden';
   },
@@ -352,7 +384,12 @@ export const backPill = {
       // AOSP 的 ACTION_MOVE 序列不会被浏览器滚动抢断，无需此补偿。这里把
       // 「已确认的水平位移」对应的形变一次性落到 pos，等价于补回被丢弃的
       // 那段输入序列；弹簧参数、六态 dimens、450/375 时序一律不动。
-      for (const s of Object.values(S)) s.snap(s.target);
+      // v7.23 收窄（实机反馈「小球不止一种形态 / 闪一下就消失」根因之一）：
+      // §7.8 原补丁对十维全量 snap，把 ENTRY→PRE→ACTIVE 的圆角、箭头、scale
+      // 渐变一次吃掉，实机只剩 active 圆 + 收尾两态。现只 snap 宽度（首帧仍
+      // 有可见宽度，不回退「刚冒头就没了」的修复），其余九维保留弹簧积分，
+      // 六态形变逐帧呈现；配合 step 子步稳定化，圆角不再在 0↔1e7 间跳变。
+      S.w.snap(S.w.target);
     }
     wake();
   },
