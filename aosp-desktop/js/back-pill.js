@@ -17,7 +17,7 @@
  *   箭头 stroke 4dp SQUARE cap；springForce?.let 语义：null = 沿用上一态弹簧，非「无弹簧」）
  * - res/values/dimens.xml（navigation_edge_* 全量 dp 实值：entry 0×48 ec6 fc6 margin4 /
  *   preThreshold 51×46 ec16 fc20 / active 48×48 ec24 fc24 margin14 / stretch 60×48 margin18 /
- *   committed scale .86 α0 / cancelled w0 arrow 12×0 ec6 / fingerOffset 64dp /
+ *   committed scale .85 α0 / cancelled w0 arrow 12×0 ec6 / fingerOffset 64dp /
  *   arrow_min_y 64dp / staticTrigger 16dp / progressThreshold 412dp）
  *
  * Web 移植：十维解析弹簧（k/d ζ 源码值）+ 三次贝塞尔求值器（PathInterpolator 同构，
@@ -33,8 +33,9 @@ const DIMS = {
   stretch: { w: 60, h: 48, ec: 24, fc: 24, m: 18, s: 1, al: 5.6, ah: 8, aa: 1, ba: 1 },
   // cancelled：宽→0，箭头拉长压扁 12×0，edge 圆角回 6（navigation_edge_cancelled_*）
   cancelled: { w: 0, h: 48, ec: 6, fc: 6, m: 4, s: 0.98, al: 12, ah: 0, aa: 0, ba: 0 },
-  // committed：scale .86 + 背景 α→0
-  committed: { w: 48, h: 48, ec: 24, fc: 24, m: 14, s: 0.86, al: 6.4, ah: 7.2, aa: 0, ba: 0 },
+  // committed：scale .85 + 背景 α→0
+  // v7.24 权威对账：navigation_edge_committed_scale = 0.85（旧写 0.86 为 #142 补齐时笔误）
+  committed: { w: 48, h: 48, ec: 24, fc: 24, m: 14, s: 0.85, al: 6.4, ah: 7.2, aa: 0, ba: 0 },
 };
 
 // PathInterpolator 源码值（EdgePanelParams.kt L157-165 实拉）→ 三次贝塞尔控制点
@@ -187,13 +188,26 @@ const S = {
  * 压成 al×ah（6.4×7.2 等比例倒挂），4px non-scaling 描边相对 6px 箭头糊成实心三角
  * 「➤」（实机截图右缘镜像态）。改为 48×48 固定画布居中，按两维弹簧实时生成 V 形
  * 折线 path —— 尺寸随六态 dimens 变化、线宽恒 4dp，坐标系零压缩。
+ *
+ * v7.24 权威对账（BackPanel.kt 实拉）：
+ *   源码注释：The height of the arrow measured vertically from its center to its top
+ *   (i.e. half the total height). Used for animating arrowPath。
+ *   private fun calculateArrowPath(dx, dy): Path {
+ *     arrowPath.moveTo(dx, -dy); arrowPath.lineTo(0f, 0f); arrowPath.lineTo(dx, dy)
+ *   }
+ *   dx = arrowLength.pos，dy = arrowHeight.pos → 垂直总张开 = 2·ah（ah 是半高），
+ *   水平长度 = al；arrowOffset = (backgroundWidth − dx)/2 使箭头整体居中于背景。
+ *   §7.23 修复把 ah 误当总高（ya/yb = cy ± ah/2），垂直张开少了一半，比例仍偏矮宽；
+ *   此处按权威改为 cy ± ah，得到权威比例的高瘦 V（各态具体数值见复盘 §7.24）。
  */
 function arrowPathD(al, ah) {
   const cx = 24, cy = 24;
-  const xa = (cx + Math.max(0, al) / 2).toFixed(2);
-  const xb = (cx - Math.max(0, al) / 2).toFixed(2);
-  const ya = (cy - Math.max(0, ah) / 2).toFixed(2);
-  const yb = (cy + Math.max(0, ah) / 2).toFixed(2);
+  const h = Math.max(0, ah); // 权威 arrowHeight = 半高（center → top）
+  const l = Math.max(0, al);
+  const xa = (cx + l / 2).toFixed(2);   // 两端 x（对应 moveTo(dx, ±dy) 的 dx）
+  const xb = (cx - l / 2).toFixed(2);   // 尖端 x（对应 lineTo(0, 0)）
+  const ya = (cy - h).toFixed(2);       // 上端 y（−dy）
+  const yb = (cy + h).toFixed(2);       // 下端 y（+dy）
   return `M${xa},${ya} L${xb},${cy} L${xa},${yb}`;
 }
 
@@ -394,7 +408,7 @@ export const backPill = {
     wake();
   },
   /**
-   * 提交（v8.94 #142 补齐 committed 态：authority 除 scale .86 + 背景 α→0 外，
+   * 提交（v8.94 #142 补齐 committed 态：authority 除 scale .85 + 背景 α→0 外，
    * 还驱动 arrow length/height/width/corners 的 committed 专属弹簧）
    */
   commit() {

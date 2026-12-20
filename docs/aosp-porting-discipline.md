@@ -807,8 +807,51 @@ CDP Profiler 3.5s 采样 **95.2% idle、4.5% (program)**，说明不是 JS 计�
 
 **如实登记的边界**：
 - 手势期短是 AOSP 预测性返回 pill 固有语义，不擅自加「最小可见时长」之类自创改良（会破坏 pill 与容器变换严格同相位），如需常驻观察建议走专项演示入口，交用户裁决。
-- stretch（拉过 412dp 阈值）/ committed（提交时 scale .86+α0）需对应手势条件才出现，快速轻扫只呈现其中几态；六态代码全在位。
+- stretch（拉过 412dp 阈值）/ committed（提交时 scale .85+α0，v7.24 校正）需对应手势条件才出现，快速轻扫只呈现其中几态；六态代码全在位。
 - 交互期掉帧主因（page-stack 全量 innerHTML 重建 + 内联脚本求值）属架构级，牵动 P2′ 拼接面契约，仍按 §7.22 结论不在本批范围。
 - 侧边栏小窗 `#mdSidebubbleOrb`（#253 三段手势、箭头/圆点两态、停驻球）是另一套系统，本轮零改动。
 
 **验收**：定向 5 文件 152/152；全套生成件 `--check` 零漂移、八项 npm 门禁、`verify-dist` 五通道、`e2e-dist 38/38`；逐帧 trace 与放大截图双重实证。
+
+### 7.24 预测性返回管线权威源全量对账（2026-12-20「继续」轮）
+
+承接 §7.23 侧边返回小球三点修复，本轮不停在"观感改好"，而是把**整条预测性返回管线**拉回权威源逐值/逐段对账：本地 `docs/reference` 快照 + 公网 Googlesource 原文（用户给出的 AOSP 权威源清单方向，检索命中 `BackPanel.kt`、`FlingOnBackAnimationCallback.kt`、`FlingAnimation.java`、`DynamicAnimation.java`、`BackAnimationSpec.kt`、`CrossActivityBackAnimation.kt` 等）。
+
+#### 定量对账结果
+
+**① `navigation_edge_*` 全量 dimens（56 项）vs `back-pill.js` DIMS**
+脚本逐值映射 45 个可比项（entry/pre/active 各 10 维 + stretch/cancelled/committed 有定义项）：**修复前 44/45，唯一偏差 `committed.s` 实现 0.86 / 权威 `navigation_edge_committed_scale = 0.85`**（#142 补齐 committed 态时笔误，注释、测试锚、§7.23 复盘连写成 .86）。修为 **0.85** 后复验 **45/45 全一致**，entry/pre/active 30 项零偏差。
+
+**② 箭头几何：§7.23 的 V 形方向对了，比例仍偏一半**
+公网 Googlesource `BackPanel.kt` 实拉补上两条此前缺的权威证据：
+```
+/** The height of the arrow measured vertically from its center to its top
+ * (i.e. half the total height). Used for animating [arrowPath] */
+private fun calculateArrowPath(dx, dy): Path {
+    arrowPath.moveTo(dx, -dy); arrowPath.lineTo(0f, 0f); arrowPath.lineTo(dx, dy)
+}
+```
+`onDraw` 里 `dx = arrowLength.pos`、`dy = arrowHeight.pos`、`arrowOffset = (backgroundWidth − dx)/2`，`arrowPaint` 恒 `strokeWidth = arrowThickness` + `Paint.Cap.SQUARE`。
+→ **`arrowHeight` 是半高，垂直总张开 = 2·ah**。§7.23 的 `arrowPathD` 把 ah 当总高（ya/yb = cy ± ah/2），垂直张开少一半，active 态渲染成 ≈1.39:1 矮宽 V，权威应为 **14.4dp : 6.4dp = 2.25:1 高瘦 V**（stretch 态 16:5.6 = 2.857:1）。这就是"箭头我记得不长这个样子的呀"在 §7.23 之后仍残留的那层偏差。按权威改 `ya/yb = cy ∓ ah`，并保留 `arrowOffset` 居中语义（cx ± al/2）。
+
+**③ 其余实现逐段对照零偏差（不改）**
+- `FlingOnBackAnimationCallback.kt`（168 行全文）vs `fling-back-callback.js`：`FLING_FRICTION=6` / `SCALE_FACTOR=100` / `progress/SCALE_FACTOR` 回发 / `setStartValue(progress×100)` / `setMinValue(0)` / `setMaxValue(100)` / 手动 `doAnimationFrame` 防 idle frame / `reset()` 清 tracker 与 listeners —— 逐段同构。
+- `FlingAnimation.java` `DragForce`：`DEFAULT_FRICTION=-4.2f` / `VELOCITY_THRESHOLD_MULTIPLIER=1000/16` / 闭式指数解 / `DynamicAnimation.MIN_VISIBLE_CHANGE_PIXELS=1f` —— 实现常量逐字一致。
+- `back-animation.js`：`BACK_GESTURE = cubic-bezier(0.1,0.1,0,1)`、ST1–ST4 floating 参数、`UPDATE_SYSUI_FLAGS_THRESHOLD=0.2` 与 `BackAnimationSpec.kt` / `BackAnimationSpecForSysUi.kt` / `BackAnimationConstants.java` 同值。
+- `gestures.js`：`COMMIT_PROGRESS_VELOCITY = 400/(412−16)`、`backThr = min(屏宽, 412)` 与 `navigation_edge_action_progress_threshold=412dp` / `drag_threshold=16dp` 同源。
+
+#### 已定位但不擅自改的口径差异（登记交裁决）
+
+**`arrowPaint.alpha = 255 × min(arrowAlpha, backgroundAlpha)`**（权威 `onDraw` 逐字）vs Web 实现 `el.opacity = ba`（父）× `arrow.opacity = aa`（子）→ 合成 **ba·aa**。收尾 committed/cancelled 态两者都趋 0 时，乘积比 min 衰减更快。要精确同构需把箭头从背景元素内提出为兄弟层（或按 ba 做除法补偿，但 ba→0 有除零抖动），牵动 #42 DOM 锚、`body.back-pill-active` 压制规则与 z 序，属结构级改动，本轮只登记不改。
+
+**证据链缺口**：注释声称 `EdgePanelParams.kt` / `BackPanel.kt` / `BackPanelController.kt` 由「aosp-mirror main 实拉取证」，但本地 `docs/reference` **未沉淀这三份快照**（只有 `android17-keyguard/dimens.xml`），故 `INTERP` 8+1 组 PathInterpolator 控制点、`SPRING` 十维 k/c、`CORNER_SPRING` 每态独立弹簧的逐值**无法离线复核**。本轮借公网原文补上了 `BackPanel.kt` 的 `drawArrow` / `calculateArrowPath` / `setStretch` / `setRestingDimens` 语义证据，其余三组仍属"注释自证"，列为后续补快照项，不冒充已验证。
+
+#### 本轮改动与验收
+
+改动仅 2 处真值/几何纠偏 + 3 处同步重锚：`back-pill.js`（`committed.s=0.85`、`arrowPathD` 半高语义、头部/注释同步）、`tests/back-pill.test.js`（①⑧ 重锚 + 新增 ⑲ 权威对账锚）、`docs/aosp-porting-discipline.md`（§7.23 .86 校正 + 本段）。
+
+**实机复验**：运行时 path `M26.86,16.12 L21.14,24 L26.86,31.88`（水平 5.72 / 垂直总张开 15.76 ≈ 2.76:1，落在 active 2.25:1 → stretch 2.857:1 区间内），放大截图为高瘦 ">" chevron，不再是矮宽 V 或实心三角；尺寸/圆角/描边/态序列与 §7.23 复验一致无回归。定向 **153/153**。
+
+**不动项**（沿用 §7.22/§7.23 裁决）：手势期短窗口（AOSP pill 与容器变换严格同相位，不加自创最小可见时长）；交互期掉帧架构级主因（page-stack 全量 innerHTML 重建 + 内联脚本求值，牵动 P2′ 拼接面契约）；侧边栏小窗 `#mdSidebubbleOrb`（#253 另一套系统）；六态弹簧 k/c、450/375、DOM/CSS 源码锚全不动。
+
+**验收**：定向 5 文件 153/153；全套生成件 `--check` 零漂移、八项 npm 门禁、`verify-dist` 五通道、`e2e-dist 38/38`；逐帧 trace + 放大截图 + 权威定量脚本三重实证；CI 与 Pages 部署后线上回读。

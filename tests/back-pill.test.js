@@ -19,9 +19,9 @@ describe('v8.21 · #42 A17 pill：六态定量（EdgePanelParams + dimens.xml �
     expect(js).toContain("pre: { w: 51, h: 46, ec: 16, fc: 20, m: 4, s: 0.98, al: 8, ah: 5.6, aa: 1, ba: 1 }");
     expect(js).toContain("active: { w: 48, h: 48, ec: 24, fc: 24, m: 14, s: 1, al: 6.4, ah: 7.2, aa: 1, ba: 1 }");
     expect(js).toContain("stretch: { w: 60, h: 48, ec: 24, fc: 24, m: 18, s: 1, al: 5.6, ah: 8, aa: 1, ba: 1 }");
-    // v8.94 #142 补齐的两态（v8.97 重锚：cancelled 箭头拉长压扁 12×0 / committed scale .86 α0）
+    // v8.94 #142 补齐的两态（v8.97 重锚；v7.24 committed scale 0.86 → 权威 0.85）
     expect(js).toContain("cancelled: { w: 0, h: 48, ec: 6, fc: 6, m: 4, s: 0.98, al: 12, ah: 0, aa: 0, ba: 0 }");
-    expect(js).toContain("committed: { w: 48, h: 48, ec: 24, fc: 24, m: 14, s: 0.86, al: 6.4, ah: 7.2, aa: 0, ba: 0 }");
+    expect(js).toContain("committed: { w: 48, h: 48, ec: 24, fc: 24, m: 14, s: 0.85, al: 6.4, ah: 7.2, aa: 0, ba: 0 }");
   });
 
   test('② 插值器 = PathInterpolator 源码控制点（entryWidth .19,1.27,.71,.86 / activeWidth .7,−.24,.48,1.21 / farCorner .03,.19,.14,1.09 等）', () => {
@@ -76,7 +76,7 @@ describe('v8.21 · #42 A17 pill：六态定量（EdgePanelParams + dimens.xml �
     expect(js).toMatch(/p > 0\.165 \? 1 : p \* \(1 \/ 0\.165\)/);
   });
 
-  test('⑧ commit：scale .86 + 背景 α→0；cancel：宽→0 + α→0（v8.97 重锚：dims 改由 DIMS.committed/cancelled 单源消费）', () => {
+  test('⑧ commit：scale .85 + 背景 α→0；cancel：宽→0 + α→0（v8.97 重锚：dims 改由 DIMS.committed/cancelled 单源消费）', () => {
     expect(js).toMatch(/state = 'COMMITTED';[\s\S]*?S\.s\.target = DIMS\.committed\.s;[\s\S]*?S\.ba\.target = DIMS\.committed\.ba;/);
     expect(js).toMatch(/state = 'CANCELLED';[\s\S]*?S\.w\.target = DIMS\.cancelled\.w;/);
   });
@@ -176,6 +176,18 @@ describe('v8.21 · #42 pill：视图/挂钩/压制', () => {
     expect(bp).toMatch(/function arrowPathD\(al, ah\)/);
     expect(bp).toContain("arrow.setAttribute('viewBox', '0 0 48 48');");
     expect(bp).toContain("pathEl.setAttribute('d', arrowPathD(S.al.pos, S.ah.pos));");
+  });
+
+  test('⑲ v7.24 权威对账：committed scale 0.85 + arrowHeight 半高语义（BackPanel.kt calculateArrowPath）', () => {
+    const bp = src('aosp-desktop/js/back-pill.js');
+    // ① navigation_edge_committed_scale 权威 = 0.85（dimens.xml 逐值对照 44/45 → 45/45）
+    expect(bp).toMatch(/committed: \{[^}]*s: 0\.85,/);
+    expect(bp).not.toMatch(/committed: \{[^}]*s: 0\.86,/);
+    // ② arrowHeight = 半高（center→top）：垂直总张开 2·ah，非 ah
+    expect(bp).toContain('const h = Math.max(0, ah); // 权威 arrowHeight = 半高（center → top）');
+    expect(bp).toContain('const ya = (cy - h).toFixed(2);');
+    expect(bp).toContain('const yb = (cy + h).toFixed(2);');
+    expect(bp).toContain('arrowPath.moveTo(dx, -dy); arrowPath.lineTo(0f, 0f); arrowPath.lineTo(dx, dy)');
   });
 
   test('⑰ 行为级：确认帧 progress 后首帧即有可见宽度，无需等弹簧积分', () => {
