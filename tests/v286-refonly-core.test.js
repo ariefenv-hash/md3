@@ -1657,12 +1657,13 @@ const contactsCtx = { window: {} };
 new Function('window', CONTACTS_CORE_SRC)(contactsCtx.window);
 const ctc = contactsCtx.window.__contactsCore;
 
-describe('v11.50 #286 续第十批 contactsCore（合流改号 X，避让对侧增值 threes U/game2048 V 组与对侧第十批 calendar W 组）：头像码点单源/按压衰减数学核/过滤与密度纯函数', () => {
-  it('X1 出口结构立契（八键全集）与常量值序', () => {
+describe('v11.50 #286 续第十批 contactsCore（§7.34 密度滑条两出口退役）：头像码点单源/按压衰减数学核/过滤纯函数', () => {
+  it('X1 出口结构立契（六键全集）与常量值序', () => {
     expect(Object.keys(ctc).sort()).toEqual([
-      'AVATAR_FG', 'DENSITY_RANGE', 'RIPPLE_CARD_R', 'SEED_CONTACT', 'cardRipple', 'densitySliderPct', 'filterContacts', 'hueOf',
+      'AVATAR_FG', 'RIPPLE_CARD_R', 'SEED_CONTACT', 'cardRipple', 'filterContacts', 'hueOf',
     ]);
-    expect(ctc.DENSITY_RANGE).toEqual({ min: 0.85, max: 1.3 });
+    expect(ctc).not.toHaveProperty('DENSITY_RANGE');
+    expect(ctc).not.toHaveProperty('densitySliderPct');
     expect(ctc.AVATAR_FG).toBe('#21005D');
     expect(ctc.RIPPLE_CARD_R).toBe(16);
     expect(ctc.SEED_CONTACT).toEqual({ name: '设计指南', phone: '10086', email: 'md3@google.com', note: 'Material Design 3' });
@@ -1720,8 +1721,9 @@ describe('v11.50 #286 续第十批 contactsCore（合流改号 X，避让对侧�
     expect(CONTACTS_APP_SRC).toContain('window.__contactsCore.hueOf(c.name)');
     expect(CONTACTS_APP_SRC).toContain('window.__contactsCore.filterContacts(contacts, filter)');
     expect(CONTACTS_APP_SRC).toContain('window.__contactsCore.cardRipple(Math.abs(i - oi), i < oi ? 1 : -1)');
-    expect(CONTACTS_APP_SRC).toContain('window.__contactsCore.densitySliderPct(parseFloat(el.value))');
-    expect(CONTACTS_APP_SRC).toContain('window.__contactsCore.DENSITY_RANGE.min');
+    // §7.34 密度滑条退役：两处旧消费点改阴性锚，六消费点口径由余下六条阳性锚承担
+    expect(CONTACTS_APP_SRC).not.toContain('densitySliderPct');
+    expect(CONTACTS_APP_SRC).not.toContain('DENSITY_RANGE');
     expect(CONTACTS_APP_SRC).toContain('window.__contactsCore.AVATAR_FG');
     expect(CONTACTS_APP_SRC).toContain('window.__contactsCore.SEED_CONTACT');
     // 内联真身退役（剥离注释后匹配——代码区零残留，语义=实现体上移非字面清场）

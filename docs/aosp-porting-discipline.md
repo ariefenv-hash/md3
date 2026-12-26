@@ -1117,3 +1117,30 @@ L0 判据补 **(e) 子块选择器规则**（断点块内除 gtc 规则外另有
 **④ 守护重锚（零断言删除、零阈值放宽）**：`tests/adaptive-icon-layers-full.test.js` 的 §7.32 四例改为 §7.33 五例——真源/fg/mono 的 `d` 逐值同源且是唯一音符图元（含旧拼接件阴性守护）、轮廓闭合与弧/线数守恒、连续洞 1 处且 mask 与主剪影组分工、真源声明驱动且 calendar/map 零误伤、动态取色与零渐变零阴影不回潮。全文件 **26/26**。索引 `note` 补登记 outline-knockout 语义。
 
 **验收**：18 个 `--check` 零漂移、八项 npm 门禁、覆盖矩阵按脚本全集再生、`tsc`、`verify-dist` 五通道、`e2e-dist 38/38`、precache 529。
+
+### §7.34 三面收口：tint 展示模型 / 滑块滥用 / 电话平板排版（2026-12-27）
+
+**用户三项**：①「右上角还说得过去，右下角又不行了」（指 §7.33 对照图 tint 格）；②「滑块的滥用，联系人根本没必要加一个滑块专门去显示有这个组件，控制密度没用处」；③「修复电话应用的排版问题，尤其是平板上」。
+
+#### ① 右下角不是图标坏了，是展示模型失真
+
+`§7.33` 对照图的下排用 CSS `fill:#3b5ea8!important` 强行给主剪影组染色来近似系统 tint，与 Android monochrome「alpha 决定形状、系统只给一个 tint 色」**不同构**：mask 语义被 CSS 覆盖搅乱，斜梁没显出来，看起来像两个棒棒糖加小台阶。
+
+改用真实 alpha tint 模型（canvas 画 monochrome → `source-in` 填单色 → 垫浅底）复拍：重构后 tint 态斜梁、两杆、两符头**连成一条完整轮廓**；重构前是四处零碎反白洞、斜梁缺失。逐点采样亦证洞区 `monoAlpha=0` 覆盖梁中点、两杆、两符头，圆底 `alpha=255`。**图标真身零改动**，§7.33 守护 26/26 不动。登记纪律：展示脚本必须与真值同构，近似染色不得作为验收依据。
+
+#### ② 联系人密度滑条退役（滑块滥用）
+
+全库审计：**13 应用 / 19 个 range**，仅 contacts 的「列表密度」是为满足 #181 ⑤ 形态语言而加、密度调节无实际用途（0.85–1.3× 乘算 `--density-scale`）；其余（字号/音量/进度/重力/弹性/推演速度/模糊强度/重定位间隔）均有真实消费。`threes 背景模糊强度`、`weather 静默重定位间隔分钟数` 略显凑数但真有消费，登记观察、不动。
+
+- 撤：`.density-row` 控件与 CSS、`initDensity` 与落盘键 `aosp-desktop:contacts-density-v1`、`--density-scale` 乘算（`.card` 回落 `12px 16px / 14px`）、`idle-slider.css/js` 两处外链、760 断点里 `density-row` 的 grid 行（4 行→3 行）。
+- 核内 `DENSITY_RANGE` / `densitySliderPct` 两出口随控件撤除，`contactsCore` 八→**六出口**；内容资料层三条换成 `cardRipple` / `RIPPLE_CARD_R` / `SEED_CONTACT`（词边界真值在盘，16 条 / 2 pane 结构不破）。
+- **`@media (max-width:400px)` 断点保留实质用途**：改承载 `.card { padding:10px 12px }` 窄屏收紧，避免为删滑条连带破 #179 ② 响应式双断点与既有断言。
+- 重锚（零断言删除、零阈值放宽）：`batch3` 准入⑤五条阳性锚→退役阴性守护 + `pressRipple` 阳性替代；`v1-dynamic-color` A2 直连锚换 `.btn-filled` 真实规范令牌行、A3 改「零本地滑块映射、零自引用环」；`v286-refonly-core` X1 八键→六键 + 两 `not.toHaveProperty`、X5 两消费点→阴性锚；`v1037` 全库 13→**12 个 range 应用**。D 硬门禁「无 range 天然通过」，评分卡 A–I / V 仍 36/36。
+
+#### ③ 电话平板排版根治
+
+§7.25 撤 `1fr 1fr` 假双轨后留下的 `display:grid; grid-template-columns:minmax(0,1fr); gap:16px; max-width:480px; margin-inline:auto` 把 flex 单列改成了 grid 行 + 480px 窄容器：1440 平板两侧各 480px 空白、`gap` 把 header/display/keypad 逐块撑开（header 高 141）、为旧双轨右半服务的 `[data-bridge-empty] 暂无匹配联系人` 提示游离到视口右缘。
+
+改回 **flex 单列铺满 + 420px 统一中心列**（header / display-area / keypad-container 同宽同 `margin-inline:auto`），平板 `--btn-size 72→84`、`--keypad-gap 10→14`；空态提示 DOM、CSS、MutationObserver 守卫一并退役。三档实拍（1440×900 / 1100×800 / 760×900）：容器满宽、四块 x 同轴、按钮 84px、`cs=flex`、零横向溢出、零 pageerror；呼叫钮回到视口中心列。
+
+**生成件与验收**：按脚本全集检索出 4 件漂移并再生（`storage-keys` 138 键、`content-density` 达标 36/36、`touch-snapshot` 违规锚 8、`pane-admission` 成立 19 / 待复核 0 / 单列声明 10 / 无断点 7，phone 仍「单列声明」）；18 个 `--check` 全绿、八项门禁、`tsc`、定向首批 58/58 + 第二批 171/173（两条失败为既有「矩阵 check 15s 超时」与「calendar monthGrid 时区」噪声 + vitest-worker 通信超时，非本批回归）。

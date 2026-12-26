@@ -110,7 +110,7 @@
       "p1": true,
       "p2": true,
       "p3": false,
-      "rules": 14,
+      "rules": 13,
       "tier": "成立"
     },
     {
@@ -226,11 +226,11 @@
     {
       "id": "phone",
       "blocks": 1,
-      "tracks": 1,
+      "tracks": 0,
       "p1": false,
-      "p2": true,
-      "p3": false,
-      "rules": 2,
+      "p2": false,
+      "p3": true,
+      "rules": 4,
       "tier": "单列声明"
     },
     {

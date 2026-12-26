@@ -241,8 +241,8 @@
       "touch": {
         "pass": true,
         "small": 0,
-        "na": 11,
-        "total": 17
+        "na": 10,
+        "total": 16
       }
     },
     {
@@ -635,7 +635,7 @@
     "min": 44,
     "pass": 37,
     "gap": 1,
-    "na_total": 535,
+    "na_total": 534,
     "small_total": 8,
     "source": "node scripts/gen-touch-snapshot.mjs（audit-app-quality checkJ 实测 · 报告级非硬门禁 #243 先例）"
   }

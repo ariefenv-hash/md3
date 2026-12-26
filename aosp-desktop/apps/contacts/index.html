@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
-<head><script src="./core.js"></script> <!-- #286 续 ref-only 第十批：DENSITY_RANGE/densitySliderPct/AVATAR_FG/hueOf/filterContacts/RIPPLE_CARD_R/cardRipple/SEED_CONTACT 八出口单源 core，真身先于主脚本同步加载 -->
+<head><script src="./core.js"></script> <!-- #286 续 ref-only 第十批：AVATAR_FG/hueOf/filterContacts/RIPPLE_CARD_R/cardRipple/SEED_CONTACT 六出口单源 core（§7.34 密度滑条两出口退役），真身先于主脚本同步加载 -->
 <script src="../freeze-shim.js"></script>
 <script src="../_shared/md3-toast.js"></script> <!-- #268 组件统一化：Toast/Snackbar 单源（M3 inverse-surface 语义） -->
 <script src="../_shared/sanitize.js"></script>
@@ -11,7 +11,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>MD3 通讯录</title>
   <link rel="stylesheet" href="../_shared/md3-tokens.css">
-  <link rel="stylesheet" href="../_shared/idle-slider.css">
 <style>
     /* ===== 精简 MD3 令牌 ===== */
     * { box-sizing: border-box; margin: 0; }
@@ -118,8 +117,8 @@
       background: var(--md-surface);
       border: 1px solid var(--md-surface-container-high);
       border-radius: var(--corner-lg);
-      padding: calc(12px * var(--density-scale, 1)) calc(16px * var(--density-scale, 1));
-      gap: calc(14px * var(--density-scale, 1));
+      padding: 12px 16px;
+      gap: 14px;
       display: flex;
       align-items: center;
       cursor: pointer;
@@ -269,29 +268,23 @@
          手机态点击=直接呼叫零变化，详情面板 display:none 零变化）；
        ④SDK：通讯录备份镜像 VFS /documents/contacts-backup.json（__system.fs）+ 新增联系人 __system.notify
          + openApp 深链既有接入保留；
-       ⑤形态语言：列表密度带手柄滑条（.mdslider 细竖条手柄/hover 胶囊展开，--p 同步 + localStorage 持久化）
-         + 联系人卡片纵向按压联动（pressRipple Y 轴让位版，圆角按基准形状形变）。 */
+       ⑤形态语言：联系人卡片纵向按压联动（pressRipple Y 轴让位版，圆角按基准形状形变）。
+         §7.34 列表密度带手柄滑条退役——为展示统一滑块组件而设、密度调节无实际用途，
+         不再加一个滑块专门证明组件存在；形态语言锚由 pressRipple 真实交互承担。 */
     #detailPane { display: none; }
-    .density-row { display: flex; align-items: center; gap: 8px; padding: 6px 16px 2px; border-bottom: 1px solid var(--md-surface-container-high); flex-shrink: 0; }
-    .density-row .lab { font-size: 12px; color: var(--md-on-surface-variant); white-space: nowrap; }
-    .density-row #densityVal { font-size: 12px; color: var(--md-primary); font-variant-numeric: tabular-nums; min-width: 30px; }
-/* v11.22 #227 滑块单源化：几何/轨道/拇指/focus/disabled 视觉规范已收编
-           _shared/idle-slider.css（单一组件源，audit D 门禁禁止本地滑块伪元素）；
-           此处仅保留布局与应用主题令牌映射 */
-        .mdslider { width: 104px; --md-primary: var(--primary); --md-background: var(--surface); }
 
   /* 开屏入场动效（#308 批 4；曲线令牌消费口径同 #239 组） */
   @keyframes ct-list-in{from{opacity:0;transform:translateY(8px)}}
   .list{animation:ct-list-in var(--md-duration-medium,400ms) var(--md-easing-emphasized-decelerate, cubic-bezier(0.05,0.7,0.1,1)) both}
+    /* #179 ② 手机紧凑断点：密度滑条退役后由固定间距承担窄屏收紧，断点仍有实质内容 */
     @media (max-width: 400px) {
-      .density-row { flex-wrap: wrap; }
+      .card { padding: 10px 12px; }
     }
     @media (min-width: 760px) {
-      body { display: grid; grid-template-columns: 1fr 340px; grid-template-rows: auto auto auto 1fr; }
+      body { display: grid; grid-template-columns: 1fr 340px; grid-template-rows: auto auto 1fr; }
       .top-bar { grid-column: 1 / -1; grid-row: 1; }
-      .density-row { grid-column: 1 / -1; grid-row: 2; }
-      .search-wrap { grid-column: 1; grid-row: 3; }
-      body > main { grid-column: 1; grid-row: 4; min-height: 0; }
+      .search-wrap { grid-column: 1; grid-row: 2; }
+      body > main { grid-column: 1; grid-row: 3; min-height: 0; }
       #detailPane { display: flex; flex-direction: column; grid-column: 2; grid-row: 1 / -1; border-left: 1px solid var(--md-surface-container-high); background: var(--md-surface); min-height: 0; }
       #detailPane .detail-empty { margin: auto; text-align: center; color: var(--md-on-surface-variant); font-size: 14px; padding: 24px; }
       #detailPane .detail-card { padding: 24px; display: flex; flex-direction: column; gap: 14px; overflow-y: auto; }
@@ -346,13 +339,6 @@
     <svg viewBox="0 0 24 24" width="20" height="20"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
     <input type="text" id="searchInput" placeholder="搜索联系人...">
   </div>
-</div>
-
-<!-- #181 ⑤：列表密度带手柄滑条 -->
-<div class="density-row">
-  <span class="lab">列表密度</span>
-  <input type="range" class="mdslider" id="densitySlider" min="0.85" max="1.3" step="0.05" value="1" aria-label="列表密度">
-  <span id="densityVal">1.00×</span>
 </div>
 
 <!-- 主列表 -->
@@ -436,31 +422,6 @@
       save();
     };
     const genId = () => Date.now() + Math.random();
-
-    // #181 ⑤：列表密度带手柄滑条（mdslider，--p 同步 + localStorage 持久化）
-    const DENSITY_KEY = 'aosp-desktop:contacts-density-v1';
-    (function initDensity() {
-      const el = document.getElementById('densitySlider');
-      const val = document.getElementById('densityVal');
-      if (!el || !val) return;
-      const syncP = () => {
-        const p = window.__contactsCore.densitySliderPct(parseFloat(el.value));
-        el.style.setProperty('--p', p);
-      };
-      try {
-        const v = parseFloat(localStorage.getItem(DENSITY_KEY));
-        if (v >= window.__contactsCore.DENSITY_RANGE.min && v <= window.__contactsCore.DENSITY_RANGE.max) el.value = v;
-      } catch (e) {}
-      document.documentElement.style.setProperty('--density-scale', el.value);
-      val.textContent = parseFloat(el.value).toFixed(2) + '×';
-      syncP();
-      el.addEventListener('input', () => {
-        document.documentElement.style.setProperty('--density-scale', el.value);
-        val.textContent = parseFloat(el.value).toFixed(2) + '×';
-        try { localStorage.setItem(DENSITY_KEY, el.value); } catch (e) {}
-        syncP();
-      });
-    })();
 
     // #181 ⑤：联系人卡片纵向按压联动（pressRipple Y 轴让位版：按压者压缩+圆角形变，
     // 邻项按距离衰减让位——tile-bounce Bounceable 数学同构轻量版，事件委托覆盖动态列表）
@@ -618,7 +579,6 @@
     render();
   })();
 </script>
-    <script src="../_shared/idle-slider.js"></script>
 <button class="cd-entry" type="button" data-cd-open aria-label="展开内容资料">内容</button>
 <section class="cd-layer cd-hide" data-cd-layer aria-label="内容资料">
 <div class="cd-nav" data-cd-nav role="tablist">
@@ -627,22 +587,22 @@
 <button class="cd-tab" type="button" data-cd-close aria-label="收起内容资料">收起</button>
 </div>
 <div class="cd-pane" data-cd-pane="A" role="tabpanel">
-<div class="cd-stat" data-cd-stat>contactsCore · DENSITY_RANGE / AVATAR_FG / hueOf</div>
+<div class="cd-stat" data-cd-stat>contactsCore · cardRipple / AVATAR_FG / hueOf</div>
 <div class="cd-list" data-cd-list>
-<div class="cd-item" data-cd-entry><b>DENSITY_RANGE</b><span><span class="cd-em">密度区间</span> · 滑块取值域</span></div>
-<div class="cd-item" data-cd-entry><b>densitySliderPct</b><span><span class="cd-em">百分比换算</span> · 核内纯函数</span></div>
+<div class="cd-item" data-cd-entry><b>cardRipple</b><span><span class="cd-em">按压衰减核</span> · 距离步进让位</span></div>
+<div class="cd-item" data-cd-entry><b>RIPPLE_CARD_R</b><span><span class="cd-em">基准圆角</span> · 形变起点</span></div>
 <div class="cd-item" data-cd-entry><b>AVATAR_FG</b><span><span class="cd-em">头像前景</span> · 按色相派生</span></div>
 <div class="cd-item" data-cd-entry><b>hueOf</b><span><span class="cd-em">色相提取</span> · 姓名散列稳定</span></div>
 <div class="cd-item" data-cd-entry><b>filterContacts</b><span><span class="cd-em">过滤核</span> · 两段匹配</span></div>
 <div class="cd-item" data-cd-entry><b>RIPPLE_</b><span><span class="cd-em">涟漪常量</span> · 统一状态层面</span></div>
-<div class="cd-item" data-cd-entry><b>列表密度</b><span><span class="cd-em">档位</span> · 紧凑/标准/宽松</span></div>
+<div class="cd-item" data-cd-entry><b>SEED_CONTACT</b><span><span class="cd-em">首启种子</span> · 空表回落</span></div>
 <div class="cd-item" data-cd-entry><b>分组</b><span><span class="cd-em">首字母</span> · 联系人索引</span></div>
 </div>
 <div class="cd-empty cd-hide" data-cd-empty>当前未收录资料</div>
-<div class="cd-detail" data-cd-detail>联系人核为 ref-only 第十批成果，密度换算、头像色相与两段过滤均在核内；转义与弹层走全库共享件。</div>
+<div class="cd-detail" data-cd-detail>联系人核为 ref-only 第十批成果，按压衰减、头像色相与两段过滤均在核内；转义与弹层走全库共享件。</div>
 </div>
 <div class="cd-pane cd-hide" data-cd-pane="B" role="tabpanel">
-<div class="cd-stat" data-cd-stat>contactsCore · DENSITY_RANGE / AVATAR_FG / hueOf</div>
+<div class="cd-stat" data-cd-stat>contactsCore · cardRipple / AVATAR_FG / hueOf</div>
 <div class="cd-list" data-cd-list>
 <div class="cd-item" data-cd-entry><b>搜索</b><span><span class="cd-em">姓名/号码</span> · 即时过滤</span></div>
 <div class="cd-item" data-cd-entry><b>详情</b><span><span class="cd-em">右侧面板</span> · 平板真分栏</span></div>

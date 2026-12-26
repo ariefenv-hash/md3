@@ -185,8 +185,8 @@ describe('#227 滑块单源化 · 组件真源与全库接入', () => {
     expect(COMPONENT_JS).toContain('window.__idleSlider');
     expect(COMPONENT_JS).not.toMatch(/\bimport\b|\bexport\b/);
   });
-  it('全库 13 个 range 应用全部接入组件且零本地滑块伪元素（#227 要求②：六套异形清零）', () => {
-    const APPS = ['calculator', 'contacts', 'dice', 'flow11', 'markdown',
+  it('全库 12 个 range 应用全部接入组件且零本地滑块伪元素（#227 要求②；§7.34 contacts 密度滑条退役）', () => {
+    const APPS = ['calculator', 'dice', 'flow11', 'markdown',
       'music', 'ocr', 'pdf', 'photos', 'radio', 'threes', 'typing', 'weather'];
     for (const app of APPS) {
       const src = readFileSync(join(ROOT, `aosp-desktop/apps/${app}/index.html`), 'utf-8');

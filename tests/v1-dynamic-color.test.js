@@ -66,7 +66,7 @@ describe('v312 · #312 V1 动态取色 8 家（批 7 · A 口径继承）', () =
   it('A2 · 直连形态锚：消费点绑定规范令牌（逐家代表行原文）', () => {
     const guards = [
       ['calendar', '.date-cell--today { background: var(--md-primary); color: var(--md-on-primary); }'],
-      ['contacts', '.mdslider { width: 104px; --md-primary: var(--primary); --md-background: var(--surface); }'],
+      ['contacts', '.btn-filled { background: var(--md-primary); color: var(--md-on-primary); }'], // §7.34 密度滑条退役，直连锚换真实规范令牌消费行
       ['threes', 'border: 1px solid color-mix(in srgb, var(--md-outline) 25%, transparent);'],
       ['translate', 'transition: background 0.4s var(--md-easing-emphasized, cubic-bezier(0.2, 0, 0, 1)), color 0.4s var(--md-easing-emphasized, cubic-bezier(0.2, 0, 0, 1));'],
       ['music', 'background: var(--md-surface-container-low);\n      border-color: var(--md-primary);'],
@@ -78,13 +78,14 @@ describe('v312 · #312 V1 动态取色 8 家（批 7 · A 口径继承）', () =
     }
   });
 
-  it('A3 · stash 防护锚：contacts .mdslider 令牌反向重定义行零触碰（防自引用环实录）', () => {
+  it('A3 · §7.34 退役守护：contacts 零滑块令牌反向重定义、零自引用环', () => {
     const t = readApp('contacts');
-    // 该行 --md-primary 从 --primary 取值（应用主色别名直通），若被误转换成
-    // 「--md-primary: var(--md-primary)」自引用环则滑条组件崩坏 —— 本锚钉死原样在位。
-    expect(t.includes('--md-primary: var(--primary);'), '.mdslider 反向重定义原样在位').toBe(true);
-    expect(t.includes('--md-background: var(--surface);'), '.mdslider 第二重定义原样在位').toBe(true);
+    // 原 .mdslider 的 --md-primary:var(--primary) 反向重定义行随控件退役；
+    // 防自引用环的阴性不变量保留，另加「零本地滑块映射」守护防回潮。
+    expect(t).not.toContain('mdslider');
+    expect(t).not.toContain('--md-background: var(--surface);');
     expect(t).not.toContain('--md-primary: var(--md-primary);');
+    expect(t).toContain('--primary: var(--md-primary);'); // 应用主色别名直通仍在
   });
 
   it('B1 · 等值派生面抽证：fallback/公式逐位保原值零漂移', () => {

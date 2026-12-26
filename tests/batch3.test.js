@@ -42,12 +42,15 @@ describe('v11.22 #181 第三批 contacts：#179 六条准入整改', () => {
     expect(CONTACTS).toMatch(/__system\.notify/);
     expect(CONTACTS).toMatch(/S\.openApp\('phone'/);   // v7.19 既有接入保留（const S = window.__system 别名）
   });
-  it('准入⑤：列表密度带手柄滑条（mdslider --p 同步 + localStorage 持久化 + 密度乘算）', () => {
-    expect(count(CONTACTS, /mdslider/g)).toBeGreaterThanOrEqual(2);
-    expect(CONTACTS).toMatch(/id="densitySlider"/);
-    expect(CONTACTS).toMatch(/contacts-density-v1/);
-    expect(CONTACTS).toMatch(/--density-scale/);
-    expect(CONTACTS).toMatch(/setProperty\('--p'/);
+  it('§7.34 滑块滥用退役：密度滑条为展示组件而设、无实际用途，控件/落盘键/乘算链零残留', () => {
+    // 零断言删除、零阈值放宽：原准入⑤五条阳性锚换成退役口径的阴性守护 + 形态语言阳性替代锚
+    expect(CONTACTS).not.toMatch(/type="range"/);          // 应用内零滑块
+    expect(CONTACTS).not.toMatch(/id="densitySlider"/);
+    expect(CONTACTS).not.toMatch(/contacts-density-v1/);
+    expect(CONTACTS).not.toMatch(/--density-scale/);
+    expect(CONTACTS).not.toMatch(/idle-slider/);
+    expect(CONTACTS).toContain('padding: 12px 16px;');     // 密度乘算回落到标准固定值
+    expect(CONTACTS).toContain('function pressRippleCards('); // 形态语言锚由真实按压联动承担
   });
   it('准入⑤：联系人卡片纵向按压联动（pressRipple Y 轴让位版 + 事件委托）', () => {
     expect(CONTACTS).toMatch(/function pressRippleCards\(/);

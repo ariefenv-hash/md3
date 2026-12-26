@@ -9,8 +9,8 @@
   ],
   "exclusion": "apps/_shared/vendor（第三方库内部键）/ dist / *.test.*",
   "totals": {
-    "all": 139,
-    "aosp-desktop": 94,
+    "all": 138,
+    "aosp-desktop": 93,
     "settings": 6,
     "android17": 1,
     "bare": 38
@@ -180,15 +180,6 @@
         ],
         "files": [
           "aosp-desktop/apps/clock-app/app.mjs"
-        ]
-      },
-      {
-        "name": "aosp-desktop:contacts-density-v1",
-        "forms": [
-          "constant"
-        ],
-        "files": [
-          "aosp-desktop/apps/contacts/index.html"
         ]
       },
       {
