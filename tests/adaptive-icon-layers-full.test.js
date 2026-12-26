@@ -282,3 +282,67 @@ describe('索引生成件与部署链', () => {
     expect(appSrc).toContain('<svg viewBox="0 0 100 100" width="100%" height="100%">');
   });
 });
+
+// ==================== §7.32 音乐双音符：符干与符头面积重叠（放大断开根治） ====================
+describe('§7.32 · music 双音符符干接上两边符头', () => {
+  const fg = src(layer('music', 'foreground'));
+  const mo = src(layer('music', 'monochrome'));
+  const body = (blocks.find((b) => b.key === 'music') || {}).body || '';
+  /** 取所有 rect / circle / polygon 的数值属性 */
+  const parse = (s) => [...s.matchAll(/<(circle|rect|polygon)\b([^>]*)>/g)].map((m) => {
+    const attrs = Object.fromEntries([...m[2].matchAll(/([\w-]+)="([^"]*)"/g)].map(([, k, v]) => [k, v]));
+    return { tag: m[1], ...attrs };
+  });
+  const num = (v) => Number(v);
+
+  it('两根符干的左缘压进对应符头右缘（不再是切点相切）', () => {
+    const el = parse(fg);
+    const heads = el.filter((e) => e.tag === 'circle' && e.r === '7');
+    const stems = el.filter((e) => e.tag === 'rect' && e.width === '4' && e.height === '26');
+    expect(heads.length).toBe(2);
+    expect(stems.length).toBe(2);
+    // 符头按 y 排序：低音 (40,60) 配 y34 竖杆，高音 (60,52) 配 y26 竖杆
+    const pairs = [[heads.find((h) => h.cy === '60'), stems.find((r) => r.y === '34')],
+                   [heads.find((h) => h.cy === '52'), stems.find((r) => r.y === '26')]];
+    for (const [h, r] of pairs) {
+      expect(h).toBeTruthy(); expect(r).toBeTruthy();
+      const headRight = num(h.cx) + num(h.r);
+      const stemLeft = num(r.x), stemRight = num(r.x) + num(r.width);
+      const stemBottom = num(r.y) + num(r.height);
+      // 面积重叠：竖杆左缘严格小于符头右缘，且右缘越过圆心、y 区间与符头相交
+      expect(stemLeft).toBeLessThan(headRight);
+      expect(stemRight).toBeGreaterThan(num(h.cx));
+      expect(stemBottom).toBeGreaterThan(num(h.cy) - num(h.r));
+      // 真实重叠面积（矩形 ∩ 圆右半）非零：取竖杆左缘处圆内 y 跨度
+      const dx = headRight - stemLeft;                 // 压入深度
+      const halfChord = Math.sqrt(num(h.r) ** 2 - (num(h.r) - dx) ** 2);
+      expect(halfChord).toBeGreaterThan(0);
+      expect(stemBottom).toBeGreaterThan(num(h.cy) - halfChord);
+    }
+  });
+  it('横梁端点随符干同量平移，两端都压在竖杆上', () => {
+    const el = parse(fg);
+    const bar = el.find((e) => e.tag === 'polygon');
+    const stems = el.filter((e) => e.tag === 'rect' && e.width === '4' && e.height === '26');
+    expect(bar).toBeTruthy();
+    const xs = bar.points.split(/[\s,]+/).filter(Boolean).map(Number);
+    const xsOdd = xs.filter((_, i) => i % 2 === 0);
+    expect(Math.min(...xsOdd)).toBe(Number(stems.find((r) => r.y === '34').x));
+    expect(Math.max(...xsOdd)).toBe(Number(stems.find((r) => r.y === '26').x) + 4);
+  });
+  it('真源 / foreground / monochrome 三组坐标逐值同源', () => {
+    for (const s of [body, fg, mo]) {
+      expect(s).toContain('x="44"');
+      expect(s).toContain('x="64"');
+      expect(s).toContain('44,34 68,26 68,34 44,42');
+      expect(s).not.toContain('x="47" y="34"');
+      expect(s).not.toContain('47,34 71,26');
+    }
+  });
+  it('退役角标与零渐变零阴影口径不回潮', () => {
+    expect(fg).not.toContain('linearGradient');
+    expect(fg).not.toContain('box-shadow');
+    expect(fg).not.toContain('drop-shadow');
+    expect(fg).toContain('品牌青绿角标退役');
+  });
+});

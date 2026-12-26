@@ -82,12 +82,13 @@ export const APP_ICONS={msg:`<svg viewBox="0 0 100 100" width="100%" height="100
     <rect width="100" height="100" rx="24" style="fill:hsl(calc(var(--md-h,215) - 14.59) 98.01% 39.41%)"/>
     <!-- \u7EAF\u767D\u9ED1\u80F6\u5706\u5F62\u5927\u5E95 -->
     <circle cx="50" cy="50" r="34" fill="#FFFFFF"/>
-    <!-- \u5185\u90E8\u6DF1\u9752\u53CC\u97F3\u7B26 (\u53CC\u5B9E\u5FC3\u5706 + \u77E9\u5F62\u8FDE\u63A5\u6881) -->
+    <!-- \u5185\u90E8\u6DF1\u9752\u53CC\u97F3\u7B26 (\u53CC\u5B9E\u5FC3\u5706 + \u77E9\u5F62\u8FDE\u63A5\u6881) \u2014\u2014 \u7B26\u5E72\u5DE6\u7F18\u538B\u5165\u7B26\u5934\u5F62\u6210\u9762\u79EF\u91CD\u53E0\uFF0C
+         \u4E0D\u518D\u662F\u5207\u70B9\u76F8\u5207\uFF08\u653E\u5927\u540E\u5706\u4E0E\u7AD6\u7EBF\u65AD\u5F00\u7684\u89C2\u611F\u6839\u56E0\uFF09\uFF1B\u6A2A\u6881\u4E24\u7AEF\u968F\u7B26\u5E72\u540C\u91CF\u5E73\u79FB\u3002 -->
     <circle cx="40" cy="60" r="7" style="fill:hsl(calc(var(--md-h,215) - 13.73) 96.34% 32.16%)"/>
     <circle cx="60" cy="52" r="7" style="fill:hsl(calc(var(--md-h,215) - 13.73) 96.34% 32.16%)"/>
-    <rect x="47" y="34" width="4" height="26" style="fill:hsl(calc(var(--md-h,215) - 13.73) 96.34% 32.16%)"/>
-    <rect x="67" y="26" width="4" height="26" style="fill:hsl(calc(var(--md-h,215) - 13.73) 96.34% 32.16%)"/>
-    <polygon points="47,34 71,26 71,34 47,42" style="fill:hsl(calc(var(--md-h,215) - 13.73) 96.34% 32.16%)"/>
+    <rect x="44" y="34" width="4" height="26" style="fill:hsl(calc(var(--md-h,215) - 13.73) 96.34% 32.16%)"/>
+    <rect x="64" y="26" width="4" height="26" style="fill:hsl(calc(var(--md-h,215) - 13.73) 96.34% 32.16%)"/>
+    <polygon points="44,34 68,26 68,34 44,42" style="fill:hsl(calc(var(--md-h,215) - 13.73) 96.34% 32.16%)"/>
     <!-- \u54C1\u724C\u9752\u7EFF\u89D2\u6807\u9000\u5F79\uFF1Atint \u6001\u4F1A\u53D8\u6210\u72EC\u7ACB\u6DF1\u7070\u65B9\u5757\uFF0C\u7834\u574F\u5355\u8272\u53EF\u8FA8\u6027 -->
   </svg>`,calc:`<svg viewBox="0 0 100 100" width="100%" height="100%">
     <rect width="100" height="100" rx="24" style="fill:hsl(calc(var(--md-h,215) + 2.24) 32.58% 17.45%)"/>

@@ -21,7 +21,7 @@
 | settings | 设置 | native | — | `settingsCore` | 1/1 | 0 | 132 | core-full |
 | calendar | 日历 | iframe | calendar | `calendarCore` | 1/1 | 7 | 4 | core-full |
 | weather | 天气 | iframe | weather | `weatherCore` | 1/1 | 8 | 27 | core-full |
-| music | 音乐 | iframe | music | `lyricCore` | 1/1 | 10 | 41 | core-full |
+| music | 音乐 | iframe | music | `lyricCore` | 1/1 | 10 | 42 | core-full |
 | calculator | 计算器 | iframe | calculator | `fxCore` | 1/1 | 5 | 21 | core-full |
 | camera | 相机 | iframe | camera | `cameraCore` | 1/1 | 8 | 36 | core-full |
 | map | 地图 | native | — | — | — | 0 | 136 | ref-only |
