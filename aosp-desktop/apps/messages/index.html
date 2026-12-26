@@ -244,6 +244,26 @@
 }
 [data-bridge-empty]{padding:16px 12px;text-align:center;font-size:12px;color:var(--md-on-surface-variant);background:var(--md-surface-container-low);border-radius:var(--md-r-md)}
 </style>
+<style data-cd="1">
+/* P2 内容资料层：同页次级内容面，扁平态 surface-container 分层，零渐变零阴影。
+   顶部为紧凑文字分段条，无大图标无大标题；应用打开即主内容，资料层按需展开。 */
+.cd-entry{position:fixed;left:14px;bottom:14px;z-index:2050;min-height:44px;padding:0 18px;border:1px solid var(--md-outline-variant);border-radius:var(--md-r-full,999px);background:var(--md-secondary-container);color:var(--md-on-secondary-container);font:inherit;font-size:12px;cursor:pointer}
+.cd-layer{position:fixed;inset:0;z-index:2100;display:flex;flex-direction:column;gap:8px;padding:10px 12px 12px;overflow:auto;background:var(--md-surface-container-low);color:var(--md-on-surface);font-family:inherit}
+.cd-hide{display:none!important}
+.cd-nav{display:flex;gap:6px;flex:0 0 auto}
+.cd-tab{flex:1;min-height:44px;padding:0 10px;border:1px solid var(--md-outline-variant);border-radius:var(--md-r-full,999px);background:transparent;color:var(--md-on-surface-variant);font:inherit;font-size:12px;cursor:pointer}
+.cd-tab.on{background:var(--md-primary);color:var(--md-on-primary);border-color:transparent;font-weight:600}
+.cd-pane{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:8px}
+.cd-stat{flex:0 0 auto;padding:2px 2px 8px;border-bottom:1px solid var(--md-outline-variant);font-size:11px;color:var(--md-on-surface-variant);font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.cd-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:6px}
+.cd-item{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:var(--md-r-lg,14px);background:var(--md-surface-container);color:var(--md-on-surface);font-size:12px}
+.cd-item b{flex:0 0 auto;color:var(--md-primary);font-weight:600;font-family:var(--md-font-num,ui-monospace,monospace)}
+.cd-item span{color:var(--md-on-surface-variant);text-align:right}
+.cd-em{color:var(--md-on-surface);font-weight:500}
+.cd-detail{flex:0 0 auto;padding:8px 10px;border-radius:var(--md-r-md,12px);background:var(--md-surface-container-high);font-size:11px;color:var(--md-on-surface-variant);line-height:1.6}
+.cd-empty{padding:18px;text-align:center;font-size:12px;color:var(--md-on-surface-variant)}
+
+</style>
 </head>
 <body>
   <div class="sidebar-overlay" id="sidebarOverlay"></div>
@@ -1748,6 +1768,69 @@
     } catch (err) { /* SDK 缺失/被冻结时不干扰本体 */ }
   }, true);
 
+})();
+</script>
+<button class="cd-entry" type="button" data-cd-open aria-label="展开内容资料">内容</button>
+<section class="cd-layer cd-hide" data-cd-layer aria-label="内容资料">
+<div class="cd-nav" data-cd-nav role="tablist">
+<button class="cd-tab on" type="button" data-cd-tab="A" role="tab">房间与机器人</button>
+<button class="cd-tab" type="button" data-cd-tab="B" role="tab">投递与状态</button>
+<button class="cd-tab" type="button" data-cd-close aria-label="收起内容资料">收起</button>
+</div>
+<div class="cd-pane" data-cd-pane="A" role="tabpanel">
+<div class="cd-stat" data-cd-stat>消息 · 房间/机器人状态与投递真源面</div>
+<div class="cd-list" data-cd-list>
+<div class="cd-item" data-cd-entry><b>BOT_STATE_KEY</b><span><span class="cd-em">机器人状态键</span> · 消息 core</span></div>
+<div class="cd-item" data-cd-entry><b>MSG_STATE_KEY</b><span><span class="cd-em">消息状态键</span> · 消息 core</span></div>
+<div class="cd-item" data-cd-entry><b>ROOM_STATE_KEY</b><span><span class="cd-em">房间状态键</span> · 消息 core</span></div>
+<div class="cd-item" data-cd-entry><b>ROOM_TOPIC_BASE</b><span><span class="cd-em">房间主题基</span> · MQTT 投递</span></div>
+<div class="cd-item" data-cd-entry><b>MQTT_BROKER</b><span><span class="cd-em">代理地址</span> · MQTT 投递</span></div>
+<div class="cd-item" data-cd-entry><b>ROOM_CACHE_CAP</b><span><span class="cd-em">房间缓存容量</span> · 消息 core</span></div>
+<div class="cd-item" data-cd-entry><b>md3_messages_bots_v1</b><span><span class="cd-em">机器人落盘</span> · 本地存储</span></div>
+<div class="cd-item" data-cd-entry><b>md3_messages_rooms_v1</b><span><span class="cd-em">房间落盘</span> · 本地存储</span></div>
+</div>
+<div class="cd-empty cd-hide" data-cd-empty>当前未收录资料</div>
+<div class="cd-detail" data-cd-detail>资料取自本应用 core 的四个落盘键、MQTT 主题基与机器人问候延迟常量；条目均为真实源码标记。</div>
+</div>
+<div class="cd-pane cd-hide" data-cd-pane="B" role="tabpanel">
+<div class="cd-stat" data-cd-stat>消息 · 房间/机器人状态与投递真源面</div>
+<div class="cd-list" data-cd-list>
+<div class="cd-item" data-cd-entry><b>BOT_GREET_DELAY_MIN</b><span><span class="cd-em">问候最小延迟</span> · 机器人真值</span></div>
+<div class="cd-item" data-cd-entry><b>BOT_GREET_DELAY_RAND</b><span><span class="cd-em">问候随机延迟</span> · 机器人真值</span></div>
+<div class="cd-item" data-cd-entry><b>aosp-desktop:messages-state-v1</b><span><span class="cd-em">宿主状态键</span> · 宿主存储</span></div>
+<div class="cd-item" data-cd-entry><b>md3_messages_state_v1</b><span><span class="cd-em">状态落盘</span> · 本地存储</span></div>
+<div class="cd-item" data-cd-entry><b>activeBotId</b><span><span class="cd-em">当前机器人</span> · 会话面</span></div>
+<div class="cd-item" data-cd-entry><b>activeRoomHash</b><span><span class="cd-em">当前房间哈希</span> · 会话面</span></div>
+<div class="cd-item" data-cd-entry><b>addRoom</b><span><span class="cd-em">新增房间</span> · 房间链</span></div>
+<div class="cd-item" data-cd-entry><b>data-copy-room</b><span><span class="cd-em">复制房间号</span> · 房间接线</span></div>
+</div>
+<div class="cd-empty cd-hide" data-cd-empty>当前未收录资料</div>
+<div class="cd-detail" data-cd-detail>资料取自本应用 core 的四个落盘键、MQTT 主题基与机器人问候延迟常量；条目均为真实源码标记。</div>
+</div>
+</section>
+
+<script data-cd="1">
+(function () {
+  'use strict';
+  var layer = document.querySelector('[data-cd-layer]');
+  var open = document.querySelector('[data-cd-open]');
+  if (!layer || !open) return;
+  var tabs = [].slice.call(layer.querySelectorAll('[data-cd-tab]'));
+  var panes = [].slice.call(layer.querySelectorAll('[data-cd-pane]'));
+  function show(key) {
+    panes.forEach(function (p) { p.classList.toggle('cd-hide', p.getAttribute('data-cd-pane') !== key); });
+    tabs.forEach(function (t) { t.classList.toggle('on', t.getAttribute('data-cd-tab') === key); });
+  }
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () { show(t.getAttribute('data-cd-tab')); });
+  });
+  open.addEventListener('click', function () {
+    layer.classList.remove('cd-hide');
+    if (tabs.length) show(tabs[0].getAttribute('data-cd-tab'));
+  });
+  [].slice.call(layer.querySelectorAll('[data-cd-close]')).forEach(function (b) {
+    b.addEventListener('click', function () { layer.classList.add('cd-hide'); });
+  });
 })();
 </script>
 </body>

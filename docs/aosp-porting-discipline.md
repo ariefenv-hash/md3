@@ -978,3 +978,33 @@ L0 判据补 **(e) 子块选择器规则**（断点块内除 gtc 规则外另有
 - `tests/batch7.test.js` 的 #181 裸色收尾 `rgba(` 精确计数 `toBe(6)`，因 2048 瓦片青色外发光退役变 5 → 按收敛方向重锚 `toBe(5)`，补 `rgba(0,229,255,.45)` 阴性守护与状态环阳性锚，注释同步。
 
 **零断言删除、零阈值放宽**：两处都是把「旧真值字面量」换成「新真值字面量 + 旧值阴性守护」，守护强度只增不减。这是继 §7.14（生成件覆盖按前缀取）、§7.25（全库动态色水位）、§7.27（#181 白高光历史断言）之后第四类同根盲区：**改 CSS 字面量时必须先做全库测试断言的字面量检索**，不能只跑同主题测试文件。补推后定向 47/47、全套 18 个 `--check` 零漂移。
+
+### §7.29 P0 内容密度收口：剩余 18 家同页内容资料层（2026-12-26「继续」轮）
+
+承接 §7.28 末「剩余候选」的内容密度剩余 18 家，按「各起独立批次」纪律单独开工。目标是把 `gen-content-density` 的 P0 口径从 **18/36 达标**拉到全量达标，不动 A–I / V / J / K / S 任何阈值。
+
+**① 施工面**
+
+18 家：`archive / books / calculator / calendar / camera / clock-app / dice / flow11 / game2048 / messages / music / pdf / photos / python / safari / threes / translate / weather`。
+
+沿用 P1/P2 已验证范式，**CSS 块与 `shortcuts` 逐字同源、接线 `<script data-cd="1">` 与 `radio` 逐字同源**：`<style data-cd="1">` 独立块 + 左下 `14px` 文字入口（z=2050）+ 全屏 `cd-layer`（z=2100）+ 2 tab / 2 pane / 6 carriers / 16 entries + 零 innerHTML 零定时器接线。入口位置与层级沿用 §7.25 修过的「避开 FAB 叠放、顶栏盖不住」结论。
+
+**② 资料真值（零自造）**
+
+每家 16 条、共 **288 条**，取自各自 core 真源：常量（如 `ZIP_MAX_ENTRIES` / `ALARM_RINGTONES` / `WMO_CODES`）、落盘键（如 `md3_books_progress_v1` / `threes_hi`）、函数名（如 `applyGravityAndRefill` / `flattenOutline`）、data 属性与 AOSP 语义名。施工前逐条做**原始源码文本词边界校验 288/288 命中**；施工后守护测试再按「注入块之外的应用目录合并源码」复核一遍，防自证。分 A/B 两 pane 各 8 条，tab 名、stat、detail 均按该应用真实语义命名。
+
+**③ 判据实值与收口**
+
+`gen-content-density` 的 `panes` / `tabs` 会连接线选择器里的字面量一起计数，故每家实值 `panes=4 / tabs=6 / nav=1 / carriers=6 / entries=16`，六维全通过。终态 **36 应用达标 36 / 偏薄 0 / 严重 0**，基线零回退。
+
+**④ 生成件与门禁全集再生**
+
+按 §7.14 教训先取「支持 `--check` 的脚本全集」而非文件名前缀：3 件漂移按脚本再生——`content-density`（18→36 达标）、`gen-monolith-inventory`（18 家 HTML 增长；`files=6 lines=13904 over3000=0 violations=0 exempt=0`）、`gen-touch-snapshot`（新增 44px 触控按钮；违规锚仍 8、证据齐 37/缺口 1 不变）。新增测试文件后按序再生 `test-coverage-matrix`。**18 个 `--check` 零漂移**、八项 npm 门禁、`tsc` 全绿。评分卡 `hardFailures 0`、A–I 与 V **36/36 达标**，分档从 25·6·5 变 **27·4·5**（内容层接入面带来的两档上移，非回归）。
+
+**⑤ 实拍与交互验收**
+
+无头 Chromium 逐家加载 18 应用：入口 `elementFromPoint` 命中 `.cd-entry`（无遮挡）、点击展开、2 tab / 16 条目 / pane A 显 B 隐、切 B 后 A 隐 B 显且 `.on` 在 B、收起后 `cd-hide` 复位——**18/18 全过、零 pageerror**。`cd18_weather.png` 等实拍确认仍是紧凑文字分段条、扁平 surface-container 分层、零渐变零阴影，与 P1 形态一致。
+
+守护 `tests/cd-layer-p2-complete.test.js` 6 例：P0 收口 / 六维齐备 / 范式逐字同源 / 接线纪律 / 288 条真值在盘 / 生成件全量扫描一致性。定向 **20/20**（连同 `v1162-content-density`）。`verify-dist` 五通道、`e2e-dist 38/38`、precache 529 全绿。
+
+**未动 / 登记**：谁承担标题与 104px 叠加带专项裁决、hover brightness 状态层近似统一、classic 合体态模糊语义、`page-stack` 架构级卡顿主因、28 条 backup 分支、外链跨域边界、字体接入 / 涟漪 `1/n` / 试验田 26 组件封存。

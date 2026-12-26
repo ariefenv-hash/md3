@@ -36,30 +36,30 @@
     {
       "path": "aosp-desktop/apps/music/index.html",
       "kind": "html",
-      "lines": 2414,
+      "lines": 2497,
       "threshold": 3000,
       "exceeds3000": false,
       "exempt": false,
       "status": "ok",
       "banners": [
         {
-          "line": 1152,
+          "line": 1172,
           "text": "v7.44 持久化（双通道）"
         },
         {
-          "line": 2170,
+          "line": 2190,
           "text": "="
         },
         {
-          "line": 2176,
+          "line": 2196,
           "text": "="
         },
         {
-          "line": 2183,
+          "line": 2203,
           "text": "="
         },
         {
-          "line": 2199,
+          "line": 2219,
           "text": "="
         }
       ],
@@ -83,58 +83,64 @@
           "inlineFns": 0
         },
         {
-          "openLine": 1146,
-          "closeLine": 1146,
+          "openLine": 1166,
+          "closeLine": 1166,
           "src": "lyric-core.js",
           "inlineFns": 0
         },
         {
-          "openLine": 1147,
-          "closeLine": 2161,
+          "openLine": 1167,
+          "closeLine": 2181,
           "src": null,
           "inlineFns": 3
         },
         {
-          "openLine": 2162,
-          "closeLine": 2389,
+          "openLine": 2182,
+          "closeLine": 2409,
           "src": null,
           "inlineFns": 4
         },
         {
-          "openLine": 2391,
-          "closeLine": 2391,
-          "src": "../_shared/audio-core.js",
-          "inlineFns": 0
-        },
-        {
-          "openLine": 2392,
-          "closeLine": 2392,
-          "src": "../_shared/m3e-mini.js",
-          "inlineFns": 0
-        },
-        {
-          "openLine": 2393,
-          "closeLine": 2393,
-          "src": "../_shared/m3e-pull.js",
-          "inlineFns": 0
-        },
-        {
-          "openLine": 2394,
-          "closeLine": 2394,
-          "src": "../_shared/stretch.js",
-          "inlineFns": 0
-        },
-        {
-          "openLine": 2395,
+          "openLine": 2411,
           "closeLine": 2411,
-          "src": null,
+          "src": "../_shared/audio-core.js",
           "inlineFns": 0
         },
         {
           "openLine": 2412,
           "closeLine": 2412,
+          "src": "../_shared/m3e-mini.js",
+          "inlineFns": 0
+        },
+        {
+          "openLine": 2413,
+          "closeLine": 2413,
+          "src": "../_shared/m3e-pull.js",
+          "inlineFns": 0
+        },
+        {
+          "openLine": 2414,
+          "closeLine": 2414,
+          "src": "../_shared/stretch.js",
+          "inlineFns": 0
+        },
+        {
+          "openLine": 2415,
+          "closeLine": 2431,
+          "src": null,
+          "inlineFns": 0
+        },
+        {
+          "openLine": 2432,
+          "closeLine": 2432,
           "src": "../_shared/idle-slider.js",
           "inlineFns": 0
+        },
+        {
+          "openLine": 2472,
+          "closeLine": 2495,
+          "src": null,
+          "inlineFns": 1
         }
       ],
       "externals": [
@@ -150,40 +156,44 @@
       ],
       "inlineFns": [
         {
-          "line": 1164,
+          "line": 1184,
           "name": "fsWrite"
         },
         {
-          "line": 1169,
+          "line": 1189,
           "name": "fsReadTextSafe"
         },
         {
-          "line": 1180,
+          "line": 1200,
           "name": "saveMusicPrefs"
         },
         {
-          "line": 2240,
+          "line": 2260,
           "name": "seqOf"
         },
         {
-          "line": 2244,
+          "line": 2264,
           "name": "lerpSeq"
         },
         {
-          "line": 2250,
+          "line": 2270,
           "name": "makeBezier"
         },
         {
-          "line": 2276,
+          "line": 2296,
           "name": "createA17PlayButton"
+        },
+        {
+          "line": 2480,
+          "name": "show"
         }
       ],
       "counts": {
         "banners": 5,
-        "scriptBlocks": 12,
-        "inlineScriptBlocks": 3,
+        "scriptBlocks": 13,
+        "inlineScriptBlocks": 4,
         "externalScripts": 9,
-        "inlineFunctions": 7
+        "inlineFunctions": 8
       }
     },
     {
@@ -1010,7 +1020,7 @@
   ],
   "totals": {
     "files": 6,
-    "lines": 13821,
+    "lines": 13904,
     "over3000": 0,
     "violations": 0,
     "exemptHits": 0

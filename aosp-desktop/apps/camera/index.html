@@ -659,6 +659,26 @@
     :focus-visible { outline: 2px solid var(--md-primary, #7cacf8); outline-offset: 2px; }
 
 </style>
+<style data-cd="1">
+/* P2 内容资料层：同页次级内容面，扁平态 surface-container 分层，零渐变零阴影。
+   顶部为紧凑文字分段条，无大图标无大标题；应用打开即主内容，资料层按需展开。 */
+.cd-entry{position:fixed;left:14px;bottom:14px;z-index:2050;min-height:44px;padding:0 18px;border:1px solid var(--md-outline-variant);border-radius:var(--md-r-full,999px);background:var(--md-secondary-container);color:var(--md-on-secondary-container);font:inherit;font-size:12px;cursor:pointer}
+.cd-layer{position:fixed;inset:0;z-index:2100;display:flex;flex-direction:column;gap:8px;padding:10px 12px 12px;overflow:auto;background:var(--md-surface-container-low);color:var(--md-on-surface);font-family:inherit}
+.cd-hide{display:none!important}
+.cd-nav{display:flex;gap:6px;flex:0 0 auto}
+.cd-tab{flex:1;min-height:44px;padding:0 10px;border:1px solid var(--md-outline-variant);border-radius:var(--md-r-full,999px);background:transparent;color:var(--md-on-surface-variant);font:inherit;font-size:12px;cursor:pointer}
+.cd-tab.on{background:var(--md-primary);color:var(--md-on-primary);border-color:transparent;font-weight:600}
+.cd-pane{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:8px}
+.cd-stat{flex:0 0 auto;padding:2px 2px 8px;border-bottom:1px solid var(--md-outline-variant);font-size:11px;color:var(--md-on-surface-variant);font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.cd-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:6px}
+.cd-item{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:var(--md-r-lg,14px);background:var(--md-surface-container);color:var(--md-on-surface);font-size:12px}
+.cd-item b{flex:0 0 auto;color:var(--md-primary);font-weight:600;font-family:var(--md-font-num,ui-monospace,monospace)}
+.cd-item span{color:var(--md-on-surface-variant);text-align:right}
+.cd-em{color:var(--md-on-surface);font-weight:500}
+.cd-detail{flex:0 0 auto;padding:8px 10px;border-radius:var(--md-r-md,12px);background:var(--md-surface-container-high);font-size:11px;color:var(--md-on-surface-variant);line-height:1.6}
+.cd-empty{padding:18px;text-align:center;font-size:12px;color:var(--md-on-surface-variant)}
+
+</style>
 </head>
 <body>
 
@@ -1418,5 +1438,68 @@
     startCamera();
     restoreHistory();     // #181 准入④落点二：启动恢复镜像（宿主在库时异步回填）
   </script>
+<button class="cd-entry" type="button" data-cd-open aria-label="展开内容资料">内容</button>
+<section class="cd-layer cd-hide" data-cd-layer aria-label="内容资料">
+<div class="cd-nav" data-cd-nav role="tablist">
+<button class="cd-tab on" type="button" data-cd-tab="A" role="tab">相册历史</button>
+<button class="cd-tab" type="button" data-cd-tab="B" role="tab">取景与采集</button>
+<button class="cd-tab" type="button" data-cd-close aria-label="收起内容资料">收起</button>
+</div>
+<div class="cd-pane" data-cd-pane="A" role="tabpanel">
+<div class="cd-stat" data-cd-stat>相机 · 相册历史与滤镜真源面</div>
+<div class="cd-list" data-cd-list>
+<div class="cd-item" data-cd-entry><b>CAM_HISTORY_CAP</b><span><span class="cd-em">历史容量</span> · 相册 core</span></div>
+<div class="cd-item" data-cd-entry><b>CAM_HISTORY_PATH</b><span><span class="cd-em">历史路径</span> · VFS 落盘</span></div>
+<div class="cd-item" data-cd-entry><b>pixel_camera_gallery</b><span><span class="cd-em">相册命名空间</span> · 宿主存储</span></div>
+<div class="cd-item" data-cd-entry><b>aosp-desktop:camera-gallery</b><span><span class="cd-em">相册存储键</span> · 宿主存储</span></div>
+<div class="cd-item" data-cd-entry><b>restoreHistory</b><span><span class="cd-em">恢复历史</span> · 启动回填</span></div>
+<div class="cd-item" data-cd-entry><b>FILTER_CSS</b><span><span class="cd-em">滤镜样式表</span> · 滤镜单源</span></div>
+<div class="cd-item" data-cd-entry><b>filterCssFor</b><span><span class="cd-em">按名取滤镜</span> · 滤镜链</span></div>
+<div class="cd-item" data-cd-entry><b>data-filter</b><span><span class="cd-em">滤镜属性</span> · 滤镜接线</span></div>
+</div>
+<div class="cd-empty cd-hide" data-cd-empty>当前未收录资料</div>
+<div class="cd-detail" data-cd-detail>资料取自本应用 core 的相册历史容量/路径、滤镜样式单源与采集链；条目均为真实源码标记。</div>
+</div>
+<div class="cd-pane cd-hide" data-cd-pane="B" role="tabpanel">
+<div class="cd-stat" data-cd-stat>相机 · 相册历史与滤镜真源面</div>
+<div class="cd-list" data-cd-list>
+<div class="cd-item" data-cd-entry><b>constraints</b><span><span class="cd-em">采集约束</span> · 媒体流</span></div>
+<div class="cd-item" data-cd-entry><b>dataUrl</b><span><span class="cd-em">图像数据</span> · 快门链</span></div>
+<div class="cd-item" data-cd-entry><b>bottomControls</b><span><span class="cd-em">底部控件</span> · 取景界面</span></div>
+<div class="cd-item" data-cd-entry><b>camGranted</b><span><span class="cd-em">授权状态</span> · 权限链</span></div>
+<div class="cd-item" data-cd-entry><b>canvas</b><span><span class="cd-em">绘制画布</span> · 快门链</span></div>
+<div class="cd-item" data-cd-entry><b>durSec</b><span><span class="cd-em">录制时长</span> · 录像链</span></div>
+<div class="cd-item" data-cd-entry><b>count</b><span><span class="cd-em">计数</span> · 状态栏</span></div>
+<div class="cd-item" data-cd-entry><b>data-mode</b><span><span class="cd-em">模式属性</span> · 模式切换</span></div>
+</div>
+<div class="cd-empty cd-hide" data-cd-empty>当前未收录资料</div>
+<div class="cd-detail" data-cd-detail>资料取自本应用 core 的相册历史容量/路径、滤镜样式单源与采集链；条目均为真实源码标记。</div>
+</div>
+</section>
+
+<script data-cd="1">
+(function () {
+  'use strict';
+  var layer = document.querySelector('[data-cd-layer]');
+  var open = document.querySelector('[data-cd-open]');
+  if (!layer || !open) return;
+  var tabs = [].slice.call(layer.querySelectorAll('[data-cd-tab]'));
+  var panes = [].slice.call(layer.querySelectorAll('[data-cd-pane]'));
+  function show(key) {
+    panes.forEach(function (p) { p.classList.toggle('cd-hide', p.getAttribute('data-cd-pane') !== key); });
+    tabs.forEach(function (t) { t.classList.toggle('on', t.getAttribute('data-cd-tab') === key); });
+  }
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () { show(t.getAttribute('data-cd-tab')); });
+  });
+  open.addEventListener('click', function () {
+    layer.classList.remove('cd-hide');
+    if (tabs.length) show(tabs[0].getAttribute('data-cd-tab'));
+  });
+  [].slice.call(layer.querySelectorAll('[data-cd-close]')).forEach(function (b) {
+    b.addEventListener('click', function () { layer.classList.add('cd-hide'); });
+  });
+})();
+</script>
 </body>
 </html>

@@ -380,6 +380,26 @@
             transform: translateY(-2px);
         }
     </style>
+<style data-cd="1">
+/* P2 内容资料层：同页次级内容面，扁平态 surface-container 分层，零渐变零阴影。
+   顶部为紧凑文字分段条，无大图标无大标题；应用打开即主内容，资料层按需展开。 */
+.cd-entry{position:fixed;left:14px;bottom:14px;z-index:2050;min-height:44px;padding:0 18px;border:1px solid var(--md-outline-variant);border-radius:var(--md-r-full,999px);background:var(--md-secondary-container);color:var(--md-on-secondary-container);font:inherit;font-size:12px;cursor:pointer}
+.cd-layer{position:fixed;inset:0;z-index:2100;display:flex;flex-direction:column;gap:8px;padding:10px 12px 12px;overflow:auto;background:var(--md-surface-container-low);color:var(--md-on-surface);font-family:inherit}
+.cd-hide{display:none!important}
+.cd-nav{display:flex;gap:6px;flex:0 0 auto}
+.cd-tab{flex:1;min-height:44px;padding:0 10px;border:1px solid var(--md-outline-variant);border-radius:var(--md-r-full,999px);background:transparent;color:var(--md-on-surface-variant);font:inherit;font-size:12px;cursor:pointer}
+.cd-tab.on{background:var(--md-primary);color:var(--md-on-primary);border-color:transparent;font-weight:600}
+.cd-pane{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:8px}
+.cd-stat{flex:0 0 auto;padding:2px 2px 8px;border-bottom:1px solid var(--md-outline-variant);font-size:11px;color:var(--md-on-surface-variant);font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.cd-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:6px}
+.cd-item{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:var(--md-r-lg,14px);background:var(--md-surface-container);color:var(--md-on-surface);font-size:12px}
+.cd-item b{flex:0 0 auto;color:var(--md-primary);font-weight:600;font-family:var(--md-font-num,ui-monospace,monospace)}
+.cd-item span{color:var(--md-on-surface-variant);text-align:right}
+.cd-em{color:var(--md-on-surface);font-weight:500}
+.cd-detail{flex:0 0 auto;padding:8px 10px;border-radius:var(--md-r-md,12px);background:var(--md-surface-container-high);font-size:11px;color:var(--md-on-surface-variant);line-height:1.6}
+.cd-empty{padding:18px;text-align:center;font-size:12px;color:var(--md-on-surface-variant)}
+
+</style>
 </head>
 <body>
     <div id="app">
@@ -990,5 +1010,68 @@
         init();
     </script>
     <script src="../_shared/idle-slider.js"></script>
+<button class="cd-entry" type="button" data-cd-open aria-label="展开内容资料">内容</button>
+<section class="cd-layer cd-hide" data-cd-layer aria-label="内容资料">
+<div class="cd-nav" data-cd-nav role="tablist">
+<button class="cd-tab on" type="button" data-cd-tab="A" role="tab">媒体与权限</button>
+<button class="cd-tab" type="button" data-cd-tab="B" role="tab">预览与编辑</button>
+<button class="cd-tab" type="button" data-cd-close aria-label="收起内容资料">收起</button>
+</div>
+<div class="cd-pane" data-cd-pane="A" role="tabpanel">
+<div class="cd-stat" data-cd-stat>相册 · 滤镜表/权限态/编辑真源面</div>
+<div class="cd-list" data-cd-list>
+<div class="cd-item" data-cd-entry><b>FILTERS</b><span><span class="cd-em">滤镜表</span> · 编辑 core</span></div>
+<div class="cd-item" data-cd-entry><b>GRANTED_USER_SELECTED</b><span><span class="cd-em">选定媒体授权</span> · 权限真值</span></div>
+<div class="cd-item" data-cd-entry><b>ensurePhotoAccess</b><span><span class="cd-em">确保相册权限</span> · 权限链</span></div>
+<div class="cd-item" data-cd-entry><b>buildFilterStr</b><span><span class="cd-em">构造滤镜串</span> · 编辑 core</span></div>
+<div class="cd-item" data-cd-entry><b>drawCanvas</b><span><span class="cd-em">绘制画布</span> · 编辑 core</span></div>
+<div class="cd-item" data-cd-entry><b>editorCanvasSize</b><span><span class="cd-em">编辑画布尺寸</span> · 编辑 core</span></div>
+<div class="cd-item" data-cd-entry><b>dataUrl</b><span><span class="cd-em">图像数据</span> · 导出链</span></div>
+<div class="cd-item" data-cd-entry><b>deleteMedia</b><span><span class="cd-em">删除媒体</span> · 媒体链</span></div>
+</div>
+<div class="cd-empty cd-hide" data-cd-empty>当前未收录资料</div>
+<div class="cd-detail" data-cd-detail>资料取自本应用 core 的滤镜表、权限授权态与编辑/预览链；条目均为真实源码标记。</div>
+</div>
+<div class="cd-pane cd-hide" data-cd-pane="B" role="tabpanel">
+<div class="cd-stat" data-cd-stat>相册 · 滤镜表/权限态/编辑真源面</div>
+<div class="cd-list" data-cd-list>
+<div class="cd-item" data-cd-entry><b>closeEditor</b><span><span class="cd-em">关闭编辑器</span> · 编辑链</span></div>
+<div class="cd-item" data-cd-entry><b>closeLightbox</b><span><span class="cd-em">关闭大图</span> · 预览链</span></div>
+<div class="cd-item" data-cd-entry><b>closeVideoPlayer</b><span><span class="cd-em">关闭播放器</span> · 预览链</span></div>
+<div class="cd-item" data-cd-entry><b>clearAll</b><span><span class="cd-em">清空</span> · 媒体链</span></div>
+<div class="cd-item" data-cd-entry><b>download</b><span><span class="cd-em">下载</span> · 导出链</span></div>
+<div class="cd-item" data-cd-entry><b>data-action</b><span><span class="cd-em">操作属性</span> · 界面接线</span></div>
+<div class="cd-item" data-cd-entry><b>data-idx</b><span><span class="cd-em">索引属性</span> · 界面接线</span></div>
+<div class="cd-item" data-cd-entry><b>data-speed</b><span><span class="cd-em">速度属性</span> · 播放接线</span></div>
+</div>
+<div class="cd-empty cd-hide" data-cd-empty>当前未收录资料</div>
+<div class="cd-detail" data-cd-detail>资料取自本应用 core 的滤镜表、权限授权态与编辑/预览链；条目均为真实源码标记。</div>
+</div>
+</section>
+
+<script data-cd="1">
+(function () {
+  'use strict';
+  var layer = document.querySelector('[data-cd-layer]');
+  var open = document.querySelector('[data-cd-open]');
+  if (!layer || !open) return;
+  var tabs = [].slice.call(layer.querySelectorAll('[data-cd-tab]'));
+  var panes = [].slice.call(layer.querySelectorAll('[data-cd-pane]'));
+  function show(key) {
+    panes.forEach(function (p) { p.classList.toggle('cd-hide', p.getAttribute('data-cd-pane') !== key); });
+    tabs.forEach(function (t) { t.classList.toggle('on', t.getAttribute('data-cd-tab') === key); });
+  }
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () { show(t.getAttribute('data-cd-tab')); });
+  });
+  open.addEventListener('click', function () {
+    layer.classList.remove('cd-hide');
+    if (tabs.length) show(tabs[0].getAttribute('data-cd-tab'));
+  });
+  [].slice.call(layer.querySelectorAll('[data-cd-close]')).forEach(function (b) {
+    b.addEventListener('click', function () { layer.classList.add('cd-hide'); });
+  });
+})();
+</script>
 </body>
 </html>
