@@ -43,7 +43,10 @@ describe('v7.66 ① game2048 主题色自动穿透', () => {
   it('AI 模式光晕/选中描边改为令牌驱动（去 #00e5ff 硬编码 UI 位）', () => {
     expect(g2048).toMatch(/\.game-wrapper\.ai-running\{border-color:var\(--sol-tertiary\)/);
     expect(g2048).toMatch(/\.hand-card-wrapper\.ai-selected \.card\{border-color:var\(--sol-tertiary\)/);
-    expect(g2048).toMatch(/@keyframes pulse\{to\{box-shadow:0 0 18px color-mix\(in srgb,var\(--sol-tertiary\)/);
+    // §7.28 扁平化：光晕 pulse 改 M3 状态环；旧光晕做阴性守护，力度不降
+    expect(g2048).toMatch(/@keyframes pulse\{to\{box-shadow:0 0 0 3px var\(--sol-tertiary\)\}\}/);
+    expect(g2048).not.toMatch(/@keyframes pulse\{to\{box-shadow:0 0 18px color-mix/);
+    expect(g2048).toContain('background:var(--sol-primary);color:var(--md-on-primary,#fff)');
   });
 
   it('双轨制：applyFollowTheme 移除内联覆盖恢复穿透；预设覆盖保留', () => {

@@ -36,10 +36,14 @@ describe('v10.76 #181 第七批 game2048：令牌化收尾（非棋子类裸色�
     // slot 占位文字：--md-on-surface 派生（原裸 rgba(77,111,128,.4) 退役）
     expect(HTML).toContain('color:color-mix(in srgb,var(--md-on-surface,hsl(var(--sol-h) 25% 40%)) 40%,transparent);');
     expect(HTML).not.toContain('rgba(77,111,128');
-    // 裸色收尾：全文件剩余 rgba 豁免 4+2 处（卡面白高光/卡面阴影/2048 glow/wildcard 边
+    // 裸色收尾：全文件剩余 rgba 豁免 3+2 处（卡面白高光/卡面阴影/wildcard 边
     // + #306 批 2 V4 状态层 icon-btn/tool-btn 两面 state-pressed fallback rgba(255,255,255,0.12)——
     // 令牌化配套合法 fallback，非裸色，重锚 #18 §7 仓库惯例）
-    expect((HTML.match(/rgba\(/g) || []).length).toBe(6);
+    // §7.28 扁平化：2048 瓦片青色外发光 rgba(0,229,255,.45) 改 --sol-tertiary 状态环，
+    // 裸色 6→5 是收敛方向；改精确等值锚（不放宽）+ 旧光晕阴性守护。
+    expect((HTML.match(/rgba\(/g) || []).length).toBe(5);
+    expect(HTML).not.toContain('rgba(0,229,255,.45)');
+    expect(HTML).toContain('box-shadow:0 0 0 2px var(--sol-tertiary)');
     // #181 ②豁免口径声明（卡面棋子身份色板不机械化替换）
     expect(HTML).toContain('#181 ②豁免口径：卡面棋子身份色板');
   });
