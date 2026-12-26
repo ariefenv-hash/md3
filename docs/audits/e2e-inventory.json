@@ -1157,12 +1157,12 @@
       "tier": "B",
       "tierOverride": "",
       "vPrefix": true,
-      "lines": 156,
+      "lines": 134,
       "importsPlaywright": true,
       "writesArtifacts": [],
       "referencedByNpm": false,
       "referencedByWorkflows": false,
-      "head": "e2e-v173-word-karaoke.mjs — #173 逐字跟随歌词行为真跑（v9.49）"
+      "head": "e2e-v173-word-karaoke.mjs — §7.35 行级歌词 + 逐字链路零残留真跑"
     },
     {
       "file": "scripts/e2e-v176-audio-r45.mjs",
@@ -1196,7 +1196,7 @@
       "tier": "B",
       "tierOverride": "",
       "vPrefix": true,
-      "lines": 153,
+      "lines": 149,
       "importsPlaywright": true,
       "writesArtifacts": [],
       "referencedByNpm": false,

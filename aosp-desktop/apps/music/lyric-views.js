@@ -5,7 +5,7 @@
    #284 巨石拆分批16：自 apps/music/index.html 内联主逻辑段整簇搬迁（逐字节保真，
    唯一语义差异 = class 方法 → 首参注入 app 的导出纯函数，`this.` → `app.`）。
    boundary-map §3.2 表前两簇：
-     ① 歌词滚动渲染（v7.61 #46 面板 / v9.49 #173 逐字卡拉OK 消费端）
+     ① 歌词滚动渲染（v7.61 #46 面板 · §7.35 后仅行级高亮）
         prepareLyricsUI / toggleLyricsPanel / renderLyrics / updateLyricsHighlight
      ② 歌词制作编辑器（v9.13 #180，原 49 号独立应用并入；#251 IA 方案卡联动面）
         initLyricMaker / openLyricMaker / closeLyricMaker（含 window.__lyricMakerUI e2e 桥）
@@ -21,11 +21,10 @@
      saveMusicPrefs(patch)          —— 歌词面板开关落盘（v7.44 双通道 prefs）
      fsReadTextSafe(path)           —— 草稿回读双引擎兼容（v9.13 #180 桥无 readText）
    打轴核依赖 window.__lyricCore（apps/music/lyric-core.js，#121/#180 单源核）：
-     parseLrc / serializeLrc / fmtTime / clampMark / splitWords / karaokeAt /
-     DEMO / exportJson / parseEnhancedLrc（v9.49 #173 词级标签保留）。
+     parseLrc / serializeLrc / fmtTime / clampMark / DEMO（§7.35 逐字链路退役后仅行级出口）。
 
    DOM 契约（apps/music/index.html 结构零触碰）：#lyricsPanel/#lyricsList/
-   #btnLyrics 行级 li.active + .wkw/.lw/.sung 逐字 span（dataset.t 消费契约=秒）；
+   #btnLyrics 行级 li.active 高亮（§7.35 零逐字 span）；
    #lyricMakerView + lm* 25 元素 + .lm-lrow/.lm-tag/.lm-tx/.lm-del 行列表；
    快捷键 Space（打点）/ KeyP（播放/暂停）——仅二级界面打开时生效。
    ========================================================================== */
@@ -70,7 +69,6 @@ export function renderLyrics(app) {
       return;
     }
     app.dom.lyricsPanel.classList.remove('no-lyrics');
-    const core = window.__lyricCore;
     const dur = app.audio.duration || 0;
     lyrics.forEach((l, i) => {
       const li = document.createElement('li');
@@ -79,30 +77,8 @@ export function renderLyrics(app) {
       if (t >= 0) {
         li.dataset.t = String(t);
         li.onclick = () => { app.audio.currentTime = t; if (app.audio.paused) app.togglePlay(); };
-        // v9.49 #173 逐字卡拉OK：行内逐字 span 化——词级真实时戳（map 层已归一秒）优先，
-        // 缺省 estimateWords 行区间毫秒均分 → 归一秒（dataset.t 消费契约秒，勿二次除算）；
-        // 行区间钳可听时长：下一行越界 dur 时推进止于曲尾，不跨无音频区段
-        if (core && l.text) {
-          const nextT = (i + 1 < lyrics.length && lyrics[i + 1].t >= 0) ? lyrics[i + 1].t : (dur || t + 4);
-          const nt = dur ? Math.min(nextT, dur) : nextT;
-          const words = (l.words && l.words.length)
-            ? l.words
-            : core.estimateWords(l.text, Math.round(t * 1000), Math.round(nt * 1000)).map(w => ({ w: w.w, t: w.t / 1000 }));
-          if (words.length) {
-            li.classList.add('wkw');
-            words.forEach(wd => {
-              const sp = document.createElement('span');
-              sp.className = 'lw';
-              sp.textContent = wd.w;
-              sp.dataset.t = String(wd.t);
-              li.appendChild(sp);
-            });
-          } else {
-            li.textContent = l.text;
-          }
-        } else {
-          li.textContent = l.text;
-        }
+        // §7.35 逐字链路退役：整行文本直出，零 span 化、零每 tick 逐字扫描
+        li.textContent = l.text;
       } else {
         li.onclick = null;
         li.style.cursor = 'default';
@@ -112,7 +88,6 @@ export function renderLyrics(app) {
       ul.appendChild(li);
     });
     app._lyricActive = -1;
-    app._lyricWordLine = null; // v9.49 #173：逐字扫描行指针复位
     app.updateLyricsHighlight(true);
   }
 
@@ -136,21 +111,6 @@ export function updateLyricsHighlight(app, force = false) {
       const vp = app.dom.lyricsPanel.clientHeight;
       const target = li.offsetTop - vp / 2 + li.offsetHeight / 2;
       app.dom.lyricsList.style.transform = `translateY(${(-Math.max(0, target)).toFixed(1)}px)`;
-      // v9.49 #173 逐字卡拉OK：换行时清旧行已唱态，扫描行指针切换
-      if (li !== app._lyricWordLine) {
-        if (app._lyricWordLine) {
-          app._lyricWordLine.querySelectorAll('.lw.sung').forEach(s => s.classList.remove('sung'));
-        }
-        app._lyricWordLine = li;
-      }
-    }
-    // active 行内逐字着色：每 tick 对行内 span 扫描（O(行字数)，timeupdate 4Hz +
-    // CSS transition 平滑）；seek 回退/前进均幂等（toggle 语义），与行级指针解耦
-    if (app._lyricWordLine) {
-      const now = t;
-      app._lyricWordLine.querySelectorAll('.lw').forEach(sp => {
-        sp.classList.toggle('sung', now >= (parseFloat(sp.dataset.t) || 0));
-      });
     }
   }
 
@@ -159,7 +119,7 @@ export function updateLyricsHighlight(app, force = false) {
        * 曲库与播放器同源（app.tracks = 本地选择/深链/VFS 恢复），打点跟随真实播放进度（同一 app.audio）；
        * 歌词草稿落 VFS /music/.lyric-draft.json（不新建 localStorage 键，#178 孤岛自查第 1 条）；
        * 存入曲库：写 /music/<题名>.lrc 并同步注入当前曲目 → v7.61 歌词面板即存即用
-       * （生产端→消费端同应用闭环；词级渲染消费端属 #173，此处交付生产端与同核 karaokeAt）。 */
+       * （生产端→消费端同应用闭环；§7.35 后仅行级 LRC 打轴与导出）。 */
 export function initLyricMaker(app) {
     const core = window.__lyricCore;
     app._lm = {
@@ -229,7 +189,6 @@ export function initLyricMaker(app) {
       if (idx < 0 && app._lm.sel >= 0) idx = app._lm.sel;
       if (idx < 0) { app.lmToast('没有可打点的行：先「载入行」'); return -1; }
       lines[idx].time = core.clampMark(ms, prevTimed(idx));
-      lines[idx].words = null; // 时间变了，逐字需重算
       app._lm.sel = idx;
       app.lmRender();
       app.lmSaveDraft();
@@ -239,24 +198,9 @@ export function initLyricMaker(app) {
     app.dom.lmRemarkBtn.onclick = () => {
       if (app._lm.sel < 0) { app.lmToast('先在列表中选中一行'); return; }
       app._lm.lines[app._lm.sel].time = null;
-      app._lm.lines[app._lm.sel].words = null;
       app.lmRender();
       app.lmToast('已清空第 ' + (app._lm.sel + 1) + ' 行时间，重新打点');
     };
-    app.lmGenWords = () => {
-      const lines = app._lm.lines;
-      const timed = [];
-      lines.forEach((l, i) => { if (l.time != null) timed.push(i); });
-      if (!timed.length) { app.lmToast('先打点再生成逐字'); return; }
-      timed.forEach((idx, k) => {
-        const l = lines[idx];
-        const end = k + 1 < timed.length ? lines[timed[k + 1]].time : l.time + 4000;
-        l.words = core.splitWords(l.text, l.time, end);
-      });
-      app.lmToast('逐字对齐已生成（' + timed.length + ' 行）');
-      app.lmSaveDraft();
-    };
-    app.dom.lmWordsBtn.onclick = () => app.lmGenWords();
 
     /* ---- 载入 ---- */
     app.lmLoadFromText = () => {
@@ -276,13 +220,12 @@ export function initLyricMaker(app) {
       app.dom.lmTi.value = core.DEMO.title;
       app.dom.lmSrc.value = app._lm.lines.map((l) => '[' + core.fmtTime(l.time) + ']' + l.text).join('\n');
       app._lm.sel = -1;
-      app.lmGenWords();
       app.lmRender();
       app.lmToast('演示已载入（6 行预打轴）');
     };
     app.dom.lmDemoBtn.onclick = () => app.lmLoadDemo();
 
-    /* ---- 渲染（行列表 / 卡拉OK逐字预览） ---- */
+    /* ---- 渲染（行列表） ---- */
     app.lmRender = () => {
       const box = app.dom.lmList;
       box.innerHTML = '';
@@ -311,28 +254,9 @@ export function initLyricMaker(app) {
       app.dom.lmDraftState.textContent = '草稿 · VFS ' + ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);
     };
 
-    app.lmRenderKaraoke = () => {
-      if (!app._lm.open) return; // 二级界面未开 → 零 DOM 开销（rAF 常驻守卫）
-      const t = app.lmNow();
-      const k = core.karaokeAt(app._lm.lines, t);
-      const cur = app.dom.lmKCur, nxt = app.dom.lmKNext;
-      if (k.idx < 0 || !k.line) {
-        cur.innerHTML = '<span class="lm-muted">载入歌词后开始预览</span>';
-        nxt.textContent = '';
-        return;
-      }
-      let html = '';
-      k.words.forEach((w, i) => {
-        const cls = 'w' + (i < k.wordIdx || (i === k.wordIdx && k.wordProgress >= 1) ? ' done'
-          : (i === k.wordIdx && k.wordProgress > 0 ? ' on' : ''));
-        html += '<span class="' + cls + '">' + w.w.replace(/</g, '&lt;') + '</span>';
-      });
-      cur.innerHTML = html || '<span class="lm-muted">（空行）</span>';
-      const timed = app._lm.lines.filter((l) => l.time != null);
-      nxt.textContent = (k.idx + 1 < timed.length) ? '下一句：' + timed[k.idx + 1].text : '— 尾句 —';
-      const src = app._lm.sim.on ? ' / 模拟' : (app.audio.src ? ' / 音频' : '');
-      app.dom.lmClock.innerHTML = core.fmtTime(t) + '<small>' + src + '</small>';
-    };
+    /* §7.35 逐字预览退役：模拟时钟只保留一个轻量 rAF 推进器，
+       每帧至多一次 textContent（二级界面关闭时零 DOM 写），
+       不再有卡拉OK定位扫描 + 逐字 span 的 innerHTML 重建。 */
     const lmTick = (ts) => {
       const s = app._lm.sim;
       if (s.on) {
@@ -340,14 +264,13 @@ export function initLyricMaker(app) {
         s.last = ts;
         if (s.t > 8 * 60000) { s.on = false; app.dom.lmSimBtn.textContent = '模拟播放'; app.dom.lmSimBtn.classList.add('lm-ghost'); }
       }
-      app.lmRenderKaraoke();
+      if (app._lm.open) app.dom.lmClock.textContent = core.fmtTime(app.lmNow());
       app._lm.raf = requestAnimationFrame(lmTick);
     };
     app._lm.raf = requestAnimationFrame(lmTick);
 
     /* ---- 导出 ---- */
     app.lmLrcText = () => core.serializeLrc(app._lm.lines, { ti: app._lm.meta.ti || app.dom.lmTi.value.trim() || '未命名' });
-    app.lmJsonText = () => core.exportJson(app._lm.lines, { ti: app.dom.lmTi.value.trim() || '未命名' });
     app.lmDownload = (name, text, mime) => {
       const a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob([text], { type: mime || 'text/plain' }));
@@ -358,7 +281,6 @@ export function initLyricMaker(app) {
       app.lmToast('已下载 ' + name);
     };
     app.dom.lmDlLrc.onclick = () => app.lmDownload((app.dom.lmTi.value.trim() || 'lyrics') + '.lrc', app.lmLrcText());
-    app.dom.lmDlJson.onclick = () => app.lmDownload((app.dom.lmTi.value.trim() || 'lyrics') + '.md3lyric.json', app.lmJsonText(), 'application/json');
     app.dom.lmCpLrc.onclick = () => {
       const txt = app.lmLrcText();
       if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -380,11 +302,10 @@ export function initLyricMaker(app) {
       try { r = await window.__system.fs.write(path, text); } catch (e) { r = null; }
       if (!r || (r.ok === false)) { app.lmToast('VFS 写入失败' + (r && r.error ? '：' + r.error : '')); return null; }
       if (track) {
-        // v9.49 #173：parseEnhancedLrc 接线——词级标签行保留 words（毫秒→秒），行级数据同构兼容
-        track.lyrics = core.parseEnhancedLrc(text).map((l) => ({
+        // §7.35 逐字链路退役：存入曲库只走行级 parseLrc（毫秒→秒），词级字段不再注入
+        track.lyrics = core.parseLrc(text).map((l) => ({
           t: l.time == null ? -1 : l.time / 1000,
-          text: l.text,
-          words: (l.words && l.words.length) ? l.words.map(w => ({ w: w.w, t: w.t / 1000 })) : []
+          text: l.text
         }));
         app.prepareLyricsUI(track);
         if (app.lyricsOn) app.renderLyrics();
@@ -444,9 +365,7 @@ export function initLyricMaker(app) {
       markAt: (ms) => self.lmMarkAt(ms),
       loadDemo: () => self.lmLoadDemo(),
       loadFromText: () => self.lmLoadFromText(),
-      genWords: () => self.lmGenWords(),
       exportLrc: () => self.lmLrcText(),
-      exportJsonText: () => self.lmJsonText(),
       setSrc: (v) => { self.dom.lmSrc.value = v; },
       setTi: (v) => { self.dom.lmTi.value = v; },
       openPanel: () => self.openLyricMaker(),

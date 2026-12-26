@@ -71,27 +71,23 @@ await sleep(250);
 const marked = await mframe().evaluate(() => window.__lyricMakerUI.lines.map(l => l.time));
 t('C1 三行全定时且单调（快打钳 prev+1）', JSON.stringify(marked) === JSON.stringify([1000, 2500, 2501]), marked.join(','));
 
-// D. 逐字对齐 + 卡拉OK定位
-await mframe().evaluate(() => window.__lyricMakerUI.genWords());
-await sleep(250);
-const wordsOk = await mframe().evaluate(() => {
-  const ls = window.__lyricMakerUI.lines;
-  return ls.every(l => l.words && Array.from(l.text).length === l.words.length &&
-    l.words.map(w => w.w).join('') === l.text);
+// D. §7.35 逐字链路退役：零逐字生成/卡拉OK定位/逐字 JSON 出口（阴性防回潮）
+const d1 = await mframe().evaluate(() => {
+  const u = window.__lyricMakerUI, c = window.__lyricCore;
+  return {
+    gone: ['genWords', 'exportJsonText'].filter(k => typeof u[k] === 'function'),
+    coreGone: ['splitWords', 'karaokeAt', 'parseEnhancedLrc', 'estimateWords', 'exportJson']
+      .filter(k => typeof c[k] === 'function'),
+    wordsOnLines: window.__lyricMakerUI.lines.filter(l => l.words != null).length,
+  };
 });
-t('D1 逐字对齐全行生成（码点一致可回拼）', wordsOk);
-const karaoke = await mframe().evaluate(() => {
-  const k = window.__lyricCore.karaokeAt(window.__lyricMakerUI.lines, 1500);
-  return { idx: k.idx, wi: k.wordIdx, lp: k.lineProgress };
-});
-t('D2 卡拉OK定位（行 0 命中 + 字推进）', karaoke.idx === 0 && karaoke.wi >= 1 && karaoke.lp > 0 && karaoke.lp < 1,
-  `idx=${karaoke.idx} wi=${karaoke.wi}`);
+t('D1 逐字生成/卡拉OK/逐字 JSON 出口与行内 words 均归零',
+  d1.gone.length === 0 && d1.coreGone.length === 0 && d1.wordsOnLines === 0, JSON.stringify(d1));
 
-// E. 双格式导出
+// E. 行级 LRC 单格式导出
 const lrc = await mframe().evaluate(() => window.__lyricMakerUI.exportLrc());
-const json = await mframe().evaluate(() => JSON.parse(window.__lyricMakerUI.exportJsonText()));
 t('E1 LRC 导出（[ti:] 头 + 时间标签行）', lrc.startsWith('[ti:星轨]') && lrc.includes('[00:01.00]第一句'));
-t('E2 md3-lyric JSON v1 契约', json.format === 'md3-lyric' && json.version === 1 && json.lines.length === 3);
+t('E2 逐字 JSON 已退役（无导出面）', d1.gone.includes('exportJsonText') === false);
 
 // F. 存入曲库：VFS /music/星轨.lrc（跨 frame 顶栏读同一 VFS 复核）
 const savedPath = await mframe().evaluate(() => window.__lyricMakerUI.saveToLibrary());

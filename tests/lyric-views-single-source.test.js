@@ -141,7 +141,7 @@ describe('B · 歌词滚动渲染四函数语义保真（v7.61 / v9.49 #173）',
     expect(globalThis.saveMusicPrefs).toHaveBeenLastCalledWith({ lyricsOn: false });
   });
 
-  it('renderLyrics：行 li + 逐字 span 化（dataset.t 消费契约=秒）+ 空词回退整行文本', () => {
+  it('§7.35 renderLyrics：行 li 整行文本直出（零逐字 span / 零 dataset.t / 零 wkw）', () => {
     const app = makeApp();
     app.tracks = [{
       lyrics: [
@@ -153,18 +153,16 @@ describe('B · 歌词滚动渲染四函数语义保真（v7.61 / v9.49 #173）',
     renderLyrics(app);
     const lis = app.dom.lyricsList.children;
     expect(lis.length).toBe(2);
-    expect(lis[0].classList.contains('wkw')).toBe(true);          // 词级 → 逐字行
-    const spans = lis[0].children;
-    expect(spans.length).toBe(2);
-    expect(spans[0].textContent).toBe('A');
-    expect(spans[0].dataset.t).toBe('1');                          // 秒契约（勿二次除算）
-    expect(spans[1].dataset.t).toBe('1.5');
-    expect(lis[1].textContent).toBe('自由句');                     // 未定时行整文本
+    expect(lis[0].textContent).toBe('AB');                        // 整行文本，不再按字拆 span
+    expect(lis[0].children.length).toBe(0);
+    expect(lis[0].classList.contains('wkw')).toBe(false);
+    expect(lis[1].textContent).toBe('自由句');
     expect(app._lyricEls.length).toBe(2);
     expect(app._lyricActive).toBe(-1);
+    expect(app._lyricWordLine).toBeUndefined();                    // 逐字扫描行指针已撤
   });
 
-  it('updateLyricsHighlight：行指针前进 + active 类 + 逐字 sung 着色幂等', () => {
+  it('§7.35 updateLyricsHighlight：行指针前进 + active 类（零逐字着色）', () => {
     const app = makeApp();
     app.lyricsOn = true;
     app.tracks = [{
@@ -180,7 +178,6 @@ describe('B · 歌词滚动渲染四函数语义保真（v7.61 / v9.49 #173）',
     updateLyricsHighlight(app);
     expect(app._lyricActive).toBe(0);
     expect(app._lyricEls[0].li.classList.contains('active')).toBe(true);
-    // 逐字扫描经行内真实 span —— 用 happy-dom 元素重建（renderLyrics 产生真实 li/span）
     // t=3 → 行 1 激活，行 0 active 退位
     app.audio.currentTime = 3;
     updateLyricsHighlight(app);
@@ -200,7 +197,7 @@ describe('B · 歌词滚动渲染四函数语义保真（v7.61 / v9.49 #173）',
   });
 });
 
-describe('B2 · 歌词制作编辑器三函数语义保真（v9.13 #180 / v9.49 #173）', () => {
+describe('B2 · 歌词制作编辑器三函数语义保真（v9.13 #180 · §7.35 行级）', () => {
   beforeEach(() => {
     vi.stubGlobal('saveMusicPrefs', vi.fn());
     vi.stubGlobal('fsReadTextSafe', vi.fn(async () => null));
@@ -242,7 +239,7 @@ describe('B2 · 歌词制作编辑器三函数语义保真（v9.13 #180 / v9.49 
     window.__lyricCore = coreBak;
   });
 
-  it('打轴闭环：载入 → 单调打点（clampMark 快打钳 prev+1）→ 逐字生成 → LRC/JSON 导出', () => {
+  it('打轴闭环：载入 → 单调打点（clampMark 快打钳 prev+1）→ 行级 LRC 导出（逐字 JSON 退役）', () => {
     const app = makeApp();
     initLyricMaker(app);
     app.dom.lmSrc.value = '甲句\n乙句';       // 未定时行（parseLrc time=null 沉底保留）
@@ -254,14 +251,12 @@ describe('B2 · 歌词制作编辑器三函数语义保真（v9.13 #180 / v9.49 
     expect(app._lm.sel).toBe(0);
     app.lmMarkAt(1000);                       // 快打 → 钳 prev+1（单调化）
     expect(app._lm.lines[1].time).toBe(5001);
-    app.lmGenWords();                         // 逐字对齐（splitWords 码点均分）
-    expect(Array.isArray(app._lm.lines[0].words)).toBe(true);
+    expect(app.lmGenWords).toBeUndefined();   // §7.35 逐字生成整体退役
+    expect(app.lmJsonText).toBeUndefined();
     const lrc = app.lmLrcText();
     expect(lrc).toContain('[ti:未命名]');
     expect(lrc).toContain('[00:05.00]甲句');
     expect(lrc).toContain('[00:05.00]乙句'); // fmtTime 百分秒截断（clamp +1ms 由 lines[1].time===5001 实证）
-    const json = JSON.parse(app.lmJsonText());
-    expect(json.format).toBe('md3-lyric');
   });
 
   it('草稿落 VFS：saveDraftNow 写 /music/.lyric-draft.json（桥/直驱双形态写法）+ restore 回填', async () => {
@@ -316,10 +311,15 @@ describe('C · 源码锚：单源搬迁收口面（宿主/簇体/桥三面）', 
   });
 
   it('簇体负向锚：打轴/卡拉OK 渲染内部件在宿主零残留（防双轨）', () => {
-    for (const token of ['lmRenderKaraoke', 'clampMark', 'karaokeAt', 'splitWords', 'serializeLrc',
-      'estimateWords', '_lyricWordLine', '_lyricEls', 'DRAFT_PATH', 'lmMarkAt', 'lyricMakerUI', 'lmSaveDraftNow']) {
+    for (const token of ['clampMark', 'serializeLrc', '_lyricEls', 'DRAFT_PATH',
+      'lmMarkAt', 'lyricMakerUI', 'lmSaveDraftNow']) {
       expect(HOST_CODE, token).not.toContain(token);
       expect(VIEWS_SRC).toContain(token);
+    }
+    // §7.35 逐字内部件在簇体与宿主两侧均零残留（防回潮）
+    for (const gone of ['lmRenderKaraoke', 'karaokeAt', 'splitWords', 'estimateWords', '_lyricWordLine', 'wkw']) {
+      expect(VIEWS_SRC, `簇体残留 ${gone}`).not.toContain(gone);
+      expect(HOST_CODE, `宿主残留 ${gone}`).not.toContain(gone);
     }
     // 阳性守护：资料条目确实登记了 DRAFT_PATH，且宿主代码面仍被完整扫描（非空壳）
     expect(MUSIC_SRC).toContain('<b>DRAFT_PATH</b>');

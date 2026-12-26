@@ -772,11 +772,7 @@
     }
     #lyricsList li.no-lyrics:hover { opacity: .85; }
 
-    /* v9.49 #173 逐字卡拉OK：span 化行（.wkw），行级色让位给字级推进——
-     * active 行内已唱字 .sung 主色、未唱字维持弱化色，timeupdate 4Hz 驱动 + color transition 平滑 */
-    #lyricsList li.wkw.active { color: var(--md-on-surface-variant); }
-    #lyricsList li.wkw .lw { transition: color .16s ease; }
-    #lyricsList li.wkw.active .lw.sung { color: var(--md-primary); }
+    /* §7.35 逐字卡拉OK 退役：词级 span 与已唱态规则整体撤除，行级 li.active 直接着色 */
 
     /* 播放列表封面缩略图（v7.61）：有内置/压缩包封面时替代序号位 */
     .track-thumb {
@@ -843,12 +839,6 @@
     .lm-lrow .lm-tag.untimed { color: var(--md-on-surface-variant, #9a9fa6); background: color-mix(in srgb, var(--md-on-surface-variant, #9a9fa6) 14%, transparent); }
     .lm-lrow .lm-tx { flex: 1; font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .lm-lrow .lm-del { border: none; background: transparent; color: var(--md-on-surface-variant, #9a9fa6); padding: 2px 6px; font-size: 13px; }
-    #lmKaraoke { min-height: 96px; display: flex; flex-direction: column; justify-content: center; gap: 6px; text-align: center; }
-    #lmKCur { font-size: 20px; font-weight: 800; line-height: 1.45; letter-spacing: .5px; }
-    #lmKCur .w { color: var(--md-on-surface-variant, #9a9fa6); transition: color .12s; }
-    #lmKCur .w.on { color: var(--md-on-surface, #e2e2e9); }
-    #lmKCur .w.done { color: var(--md-primary, #4c8dd8); }
-    #lmKNext { font-size: 12px; color: var(--md-on-surface-variant, #9a9fa6); }
     .lm-muted { color: var(--md-on-surface-variant, #9a9fa6); font-size: 12px; }
     #lmToast {
       position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%) translateY(20px);
@@ -896,7 +886,7 @@
     </div>
     <div class="header-actions">
       <!-- v9.13 #180 歌词制作二级界面入口（原 49 号独立应用并入音乐应用） -->
-      <button class="md-btn md-btn-tonal" id="btnLyricMaker" title="歌词制作（打轴 / 逐字对齐 / 存入曲库）">
+      <button class="md-btn md-btn-tonal" id="btnLyricMaker" title="歌词制作（行级打轴 / 存入曲库）">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3v11.22c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z" opacity=".35"/><path d="M4 5h9v1.6H4zM4 8.4h9V10H4zM4 11.8h6v1.6H4z"/></svg>
         <span>歌词制作</span>
       </button>
@@ -1135,26 +1125,16 @@
         <div class="lm-row">
           <button id="lmMarkBtn" class="lm-accent">打点</button>
           <button id="lmRemarkBtn" class="lm-ghost">重打当前选中</button>
-          <button id="lmWordsBtn" class="lm-ghost">生成逐字对齐</button>
           <span class="lm-muted" id="lmStat">未定时 0 / 共 0 行</span>
         </div>
         <div id="lmList"></div>
       </div>
 
       <div class="lm-card">
-        <h2>预览 · 卡拉OK逐字跟随（播放/模拟即动）</h2>
-        <div id="lmKaraoke">
-          <div id="lmKCur"><span class="lm-muted">载入歌词后开始预览</span></div>
-          <div id="lmKNext"></div>
-        </div>
-      </div>
-
-      <div class="lm-card">
-        <h2>导出 · 存入曲库（VFS，即存即入歌词面板）/ 下载 LRC / md3-lyric JSON</h2>
+        <h2>导出 · 存入曲库（VFS，即存即入歌词面板）/ 下载 LRC</h2>
         <div class="lm-row">
           <button id="lmSaveBtn" class="lm-accent">存入曲库</button>
           <button id="lmDlLrc">下载 LRC</button>
-          <button id="lmDlJson">下载逐字 JSON</button>
           <button id="lmCpLrc" class="lm-ghost">复制 LRC</button>
         </div>
       </div>
@@ -1273,15 +1253,10 @@
           lmDemoBtn: document.getElementById('lmDemoBtn'),
           lmMarkBtn: document.getElementById('lmMarkBtn'),
           lmRemarkBtn: document.getElementById('lmRemarkBtn'),
-          lmWordsBtn: document.getElementById('lmWordsBtn'),
           lmStat: document.getElementById('lmStat'),
           lmList: document.getElementById('lmList'),
-          lmKaraoke: document.getElementById('lmKaraoke'),
-          lmKCur: document.getElementById('lmKCur'),
-          lmKNext: document.getElementById('lmKNext'),
           lmSaveBtn: document.getElementById('lmSaveBtn'),
           lmDlLrc: document.getElementById('lmDlLrc'),
-          lmDlJson: document.getElementById('lmDlJson'),
           lmCpLrc: document.getElementById('lmCpLrc'),
           lmDraftState: document.getElementById('lmDraftState'),
           lmToast: document.getElementById('lmToast')
@@ -1555,13 +1530,10 @@
           const embedded = meta.lyricsSynced ? meta.lyrics : null;
           const plain = !lrcText && !embedded && meta.lyrics ? meta.lyrics : null;
           if (lrcText || embedded) {
-            // v9.49 #173：parseEnhancedLrc 统一四链路——包内/内嵌同步歌词的词级 <mm:ss.xx>
-            // 标签保留为 words（media-meta.parseLrc 会剥标签丢弃词级信息，仅行级消费者可用）；
-            // 行级数据与 parseLrc 同构，纯静态 USLT 分支不变
-            track.lyrics = window.__lyricCore.parseEnhancedLrc(lrcText || embedded).map((l) => ({
+            // §7.35 逐字链路退役：包内/内嵌同步歌词统一走行级 parseLrc，纯静态 USLT 分支不变
+            track.lyrics = window.__lyricCore.parseLrc(lrcText || embedded).map((l) => ({
               t: l.time == null ? -1 : l.time / 1000,
-              text: l.text,
-              words: (l.words && l.words.length) ? l.words.map(w => ({ w: w.w, t: w.t / 1000 })) : []
+              text: l.text
             }));
           } else if (plain && plain.trim()) {
             const lines = plain.split(/\r\n|\n|\r/).map(s => s.trim()).filter(Boolean);
@@ -2085,13 +2057,9 @@
             try {
               const lrcRec = await fsReadTextSafe('/music/' + meta.name.replace(/\.[^/.]+$/, '') + '.lrc');
               if (lrcRec && window.__lyricCore) {
-                // v9.49 #173：parseEnhancedLrc 接线——词级标签行保留 words（毫秒→秒）供逐字卡拉OK渲染
-                app.tracks[app.tracks.length - 1].lyrics = window.__lyricCore.parseEnhancedLrc(lrcRec)
-                  .map((l) => ({
-                    t: l.time == null ? -1 : l.time / 1000,
-                    text: l.text,
-                    words: (l.words && l.words.length) ? l.words.map(w => ({ w: w.w, t: w.t / 1000 })) : []
-                  }));
+                // §7.35 逐字链路退役：曲库恢复 pairing 只走行级 parseLrc
+                app.tracks[app.tracks.length - 1].lyrics = window.__lyricCore.parseLrc(lrcRec)
+                  .map((l) => ({ t: l.time == null ? -1 : l.time / 1000, text: l.text }));
               }
             } catch (e2) { /* 同名歌词缺失静默跳过 */ }
             restored++;

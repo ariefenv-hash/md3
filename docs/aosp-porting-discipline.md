@@ -1144,3 +1144,29 @@ L0 判据补 **(e) 子块选择器规则**（断点块内除 gtc 规则外另有
 改回 **flex 单列铺满 + 420px 统一中心列**（header / display-area / keypad-container 同宽同 `margin-inline:auto`），平板 `--btn-size 72→84`、`--keypad-gap 10→14`；空态提示 DOM、CSS、MutationObserver 守卫一并退役。三档实拍（1440×900 / 1100×800 / 760×900）：容器满宽、四块 x 同轴、按钮 84px、`cs=flex`、零横向溢出、零 pageerror；呼叫钮回到视口中心列。
 
 **生成件与验收**：按脚本全集检索出 4 件漂移并再生（`storage-keys` 138 键、`content-density` 达标 36/36、`touch-snapshot` 违规锚 8、`pane-admission` 成立 19 / 待复核 0 / 单列声明 10 / 无断点 7，phone 仍「单列声明」）；18 个 `--check` 全绿、八项门禁、`tsc`、定向首批 58/58 + 第二批 171/173（两条失败为既有「矩阵 check 15s 超时」与「calendar monthGrid 时区」噪声 + vitest-worker 通信超时，非本批回归）。
+
+### §7.35 逐字/词级歌词链路退役（浏览器端性能口径；2026-12-27）
+
+**用户裁决**：音乐应用内「我之前设想的、分析逐字歌词」可以去掉——「浏览器实在是太拖后腿了，极大地限制了实际的性能发挥」。即 #52 逐字歌词引擎消费端 + #173 词级歌词引擎生产端整体退役；**行级 LRC 歌词面板与打轴编辑器保留**（用户要去掉的是「逐字」这一层，不是歌词功能）。
+
+#### 结构性开销定位
+
+`lyric-views.js` 的 `initLyricMaker` 有一条**常驻 rAF**（`lmTick → lmRenderKaraoke`）：每帧调 `core.karaokeAt` 做行/字定位、逐字拼 HTML 串并 `cur.innerHTML` 重建，同时刷新 `lmClock.innerHTML`；`renderLyrics` 又为每行每字建一个 `<span class="lw" data-t>`，`updateLyricsHighlight` 每 tick 对行内全部 span 做 `classList.toggle('sung', …)`。三处叠加即「浏览器拖后腿」的具体形态，与用户判断一致。
+
+#### 切除面
+
+- **`lyric-core.js`**：删逐字对齐、卡拉OK定位、增强标签解析、字数均分估算、逐字 JSON 导出五函数；`window.__lyricCore` 十一→**六出口**（parseTime / fmtTime / parseLrc / serializeLrc / clampMark / DEMO）；自有逐字 JSON 格式与行内词级时戳标签停用；字节 15424→5528。
+- **`lyric-views.js`**：`renderLyrics` 回整行 `li.textContent`；`updateLyricsHighlight` 只留行级指针与滚动；`lmGenWords`/`lmJsonText`/`lmRenderKaraoke` 退役；e2e 桥删 `genWords`/`exportJsonText`；`lmSaveToLibrary` 与演示载入改行级 `parseLrc`。**保留一个轻量 rAF 只推进模拟时钟**（每帧至多一次 `textContent`，二级界面关闭时零 DOM 写），否则模拟播放打点会失效。簇体 20804→19276 B（−1528）。
+- **`music/index.html`**：删词级 CSS 规则、卡拉OK预览卡整块、`生成逐字对齐`/`下载逐字 JSON` 两按钮、5 个 dom 映射；两处 `parseEnhancedLrc` 接线（包内/内嵌同步歌词、VFS pairing）改 `parseLrc`，词级 `words` 字段不再注入曲目。入口按钮 title、导出标题改行级口径。
+- **测试/脚本口径（零断言删除、零阈值放宽）**：`tests/word-karaoke.test.js` 改写成退役阴性守护 + 行级阳性替代（文件名保留，覆盖矩阵不漂移）；`tests/lyric-merge.test.js`、`tests/lyric-views-single-source.test.js` 逐字面重锚为阴性防回潮 + 行级锚；`scripts/e2e-v173-word-karaoke.mjs` 改造成行级歌词真跑（6/6）、`scripts/e2e-v180-lyric-merge-r42.mjs` D/E 段改行级闭环。
+
+#### 性能实证（如实登记，不夸大）
+
+- **等价负载微基准**（Chromium，3000 帧同规模歌词）：旧「行定位 + 逐字拼 HTML + innerHTML」39.5ms，新「一次 textContent」3.5ms，**约 11.3×**。这是合成负载，不是真机全链结论。
+- **完整页面 A/B**（各启一份仓库快照 `628ebbf` vs 本批，打开歌词制作 + 载入演示 + 模拟播放，CDP Performance 3s 窗口）：ScriptDuration **38.5→32.1ms（−16.6%）**、RecalcStyleDuration **13.5→8.5ms（−37%）**、TaskDuration 208.2→211.3ms、LayoutDuration 35→42.5ms（噪声量级）、**两侧 longtask 均为 0**、零 pageerror。即：在这个无头环境与 6 行演示数据下，绝对差值落在小样本噪声量级，**不能宣称真机大幅提速**；真实收益是撤掉了「每帧 innerHTML 重建 + 每字 span 扫描」这一随歌词规模线性增长的结构性隐患，并让两个真源文件合计减重 11.5KB。
+
+#### 验收
+
+18 个 `--check` 零漂移（4 件生成件按脚本全集再生：e2e-inventory 219 / monolith-inventory 13872 行 over3000=0 / touch-snapshot / coverage-matrix）；八项门禁、`tsc`、定向 **40/40**、改造后 `e2e-v173 6/6`；行级歌词面板、打轴闭环、草稿 VFS、存入曲库、模拟时钟与快捷键全部保留。
+
+**口径边界**：历史文档（`docs/worklog.md`、`candidate-pool-specification.md` 等）里 #173 / #52 / 逐字字样的**史实叙述不改写**，仅代码、测试、e2e 与生成件按退役口径收口；`docs/reference/` 参考快照一律未动。

@@ -67,7 +67,7 @@ describe('v9.13 #180 core：parseLrc 解析语义', () => {
   });
 });
 
-describe('v9.13 #180 core：serializeLrc / exportJson 导出', () => {
+describe('v9.13 #180 core：serializeLrc 行级导出（§7.35 逐字 JSON 退役）', () => {
   it('parse → serialize → parse 往返一致；[ti:] 元标签头在册', () => {
     const src = '[00:20]B句\n[00:10]A句\n[00:30]C句';
     const out = core.serializeLrc(core.parseLrc(src), { ti: '星轨', ar: 'md3' });
@@ -82,50 +82,27 @@ describe('v9.13 #180 core：serializeLrc / exportJson 导出', () => {
     ]);
     expect(out.split('\n')).toEqual(['[00:05.00]定时', '尾巴一', '尾巴二']);
   });
-  it('exportJson：md3-lyric v1 契约（#52 消费端）+ 逐字缺省均分补齐 + 字时间递增', () => {
-    const lines = core.parseLrc('[00:10]一二三四五\n[00:20]你好');
-    const json = JSON.parse(core.exportJson(lines, { ti: '星轨' }));
-    expect(json.format).toBe('md3-lyric');
-    expect(json.version).toBe(1);
-    expect(json.meta.ti).toBe('星轨');
-    expect(json.lines.length).toBe(2);
-    expect(json.lines[0].words.length).toBe(5);
-    for (let i = 1; i < 5; i++) expect(json.lines[0].words[i].t).toBeGreaterThan(json.lines[0].words[i - 1].t);
-    expect(json.lines[0].words.map((w) => w.w).join('')).toBe('一二三四五');
+  it('§7.35 逐字 JSON 退役：无 exportJson 出口、无自有格式字面；LRC 往返仍完整', () => {
+    expect(core.exportJson).toBeUndefined();
+    expect(CORE_SRC).not.toContain('md3-lyric');
+    const src = '[00:10]一二三四五\n[00:20]你好';
+    expect(core.serializeLrc(core.parseLrc(src), { ti: '星轨' })).toContain('[00:10.00]一二三四五');
   });
 });
 
-describe('v9.13 #180 core：逐字对齐 / 打点单调化 / 卡拉OK定位', () => {
-  it('splitWords 码点均分：astral 𠮷 不劈裂；最小步长 80ms（工程自定）', () => {
-    const ws = core.splitWords('𠮷ab', 1000, 4000);
-    expect(ws.map((w) => w.w)).toEqual(['𠮷', 'a', 'b']);
-    expect(ws[0].t).toBe(1000);
-    expect(ws[2].t).toBeGreaterThan(ws[1].t);
-    const short = core.splitWords('ab', 0, 40); // span 40 < 2×80 → 步长钳 80ms
-    expect(short[1].t).toBe(80);
-    expect(core.splitWords('', 0, 1000)).toEqual([]);
+describe('v9.13 #180 core：打点单调化（§7.35 逐字对齐与卡拉OK定位退役）', () => {
+  it('§7.35 逐字对齐/卡拉OK定位/增强标签/均分估算整体退役（阴性防回潮）', () => {
+    for (const k of ['splitWords', 'karaokeAt', 'parseEnhancedLrc', 'estimateWords']) {
+      expect(core[k]).toBeUndefined();
+      expect(CORE_SRC).not.toContain('function ' + k);
+    }
+    expect(CORE_SRC).not.toContain('alignSyllables');
   });
   it('clampMark 打点单调化：快打钳 prev+1，负值钳 0', () => {
     expect(core.clampMark(3000, 5000)).toBe(5001);
     expect(core.clampMark(8000, 5000)).toBe(8000);
     expect(core.clampMark(-1, null)).toBe(0);
     expect(core.clampMark(250.6, null)).toBe(251);
-  });
-  it('karaokeAt 行区间归属 + 开唱前 idx0 + 逐字半程进度', () => {
-    const lines = core.parseLrc('[00:10]一二三四五\n[00:20]你好吗');
-    const mid = core.karaokeAt(lines, 13000); // 行 0 区间 [10s,20s) 内 3s/10s
-    expect(mid.idx).toBe(0);
-    expect(mid.line.text).toBe('一二三四五');
-    expect(mid.wordIdx).toBe(1); // 3s 处第 1 字(1s-2s)已完、第 2 字进行中
-    expect(mid.wordProgress).toBeGreaterThan(0);
-    expect(mid.lineProgress).toBeCloseTo(0.3, 5);
-    const before = core.karaokeAt(lines, 1000);
-    expect(before.idx).toBe(0);
-    expect(before.wordProgress).toBe(0);
-    const last = core.karaokeAt(lines, 23000); // 末行兜底 4s：[20s,24s)
-    expect(last.idx).toBe(1);
-    expect(last.wordIdx).toBe(2); // 「你好吗」第 3 字
-    expect(core.karaokeAt([], 1000).idx).toBe(-1);
   });
   it('内置演示歌词：6 行预打轴、时间严格递增、文本非空', () => {
     expect(core.DEMO.lines.length).toBe(6);
@@ -143,13 +120,16 @@ describe('v9.13 #180 挂载位：music 二级界面（AOSP 语义：歌词从属
     expect(CORE_SRC).toContain('#180 v9.13 并入 music'); // 挂载位变更留痕
     expect(MUSIC_SRC).toContain('<script src="lyric-core.js"></script>');
   });
-  it('二级界面 UI 面：视图/入口/返回/曲目下拉/打点/逐字/卡拉OK/存入曲库/导出 在册', () => {
+  it('二级界面 UI 面：视图/入口/返回/曲目下拉/打点/存入曲库/导出 在册（§7.35 逐字控件退役）', () => {
     for (const id of ['id="lyricMakerView"', 'id="btnLyricMaker"', 'id="btnLmBack"', 'id="lmTrackSel"',
       'id="lmSrc"', 'id="lmLoadBtn"', 'id="lmDemoBtn"', 'id="lmMarkBtn"', 'id="lmRemarkBtn"',
-      'id="lmWordsBtn"', 'id="lmList"', 'id="lmKaraoke"', 'id="lmSaveBtn"', 'id="lmDlLrc"',
-      'id="lmDlJson"', 'id="lmCpLrc"', 'id="lmToast"',
+      'id="lmList"', 'id="lmSaveBtn"', 'id="lmDlLrc"',
+      'id="lmCpLrc"', 'id="lmToast"',
       'openLyricMaker', 'closeLyricMaker', 'initLyricMaker']) {
       expect(MUSIC_SRC).toContain(id);
+    }
+    for (const gone of ['id="lmWordsBtn"', 'id="lmDlJson"', 'id="lmKaraoke"', 'id="lmKCur"', 'id="lmKNext"']) {
+      expect(MUSIC_SRC, `残留 ${gone}`).not.toContain(gone);
     }
     // #284 批16 归源分流：e2e 桥与快捷键随簇迁 lyric-views.js（宿主 HTML 结构零触碰）
     expect(VIEWS_SRC).toContain('__lyricMakerUI');
