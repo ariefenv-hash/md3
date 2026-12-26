@@ -898,3 +898,43 @@ private fun calculateArrowPath(dx, dy): Path {
 新增 2 测试文件后按 §7.14 教训做全集再生：`test-coverage-matrix`、`audit-docs-index --write`（递归 821 件）。实测定向 **14/14**、全套 **18 个 `--check` 零漂移**、`check:docs-index` / `check:comments` / `check:workflows` / `check:version 7/7` / `check:manifest 27/27` / `check:motion` / `check:dist-parity 5/5` / `tsc` / `verify-dist` 五通道 / `e2e-dist 38/38` / precache **529** 全绿。新增 `package.json` 闸 `check:pane-admission` 与守护测试（含基线回退负向钩子：注入不成立项必红、恢复后通过）。
 
 **未动 / 登记**：谁承担标题与 104px 叠加带专项裁决、shade 退出相位动态复拍、待复核 5 家的人工复核、Flow 11 去高光与小游戏扁平化、classic 合体态模糊语义、`page-stack` 架构级卡顿主因、内容密度剩余 18 家、28 条 backup 分支、外链跨域边界、字体接入 / 涟漪 `1/n` / 试验田 26 组件封存。
+
+### §7.27 L0 待复核 5 家人工复核 + Flow 11 去高光 + Shade 退出相位复拍（2026-12-26「继续」轮）
+
+承接 §7.26：L0 标尺开出「待复核 5 家」后，本轮按用户口径做**浏览器几何复核**（不是纸面判断），分类处置；再落用户点名的「先给这个高光去掉」；并对 §7.26 登记的 Shade 退出相位做动态复拍取证。
+
+**① 待复核 5 家：3 家真凑数 / 2 家判据漏检**
+
+1440×900 无头 Chromium 逐家量 DOM 几何，结论分两类：
+
+| 应用 | 实测 | 处置 |
+|---|---|---|
+| calendar | `.views` 双轨 712/712，但 `.view` 是 `absolute inset:0` 视图栈，唯一可见视图 w=1440 跨满，第二轨恒空 | 撤双轨 → `display:flex;flex-direction:column` 单列流 |
+| reminders | `#main-content` 双轨 562/562，唯一主内容 `.tasks-scroll-area{grid-column:1/-1}` 整行跨列 | 撤双轨 → 单列流 + `.task-list-container{max-width:960px}` |
+| safari | `#newTabPage` 的 gtc 声明被 JS `style.display='block'` 覆盖，computed `display:block`、唯一子块 896px 居中 → **声明根本不生效** | 换成真内容网格差异 `#shortcutGrid` 6 列 |
+| reaction | `.rx-content` 双轨 362/362，两个实体子块 `.rx-l`（测试）/`.rx-r`（历史最佳）左右各有内容 | 判据漏检，补 (e) 证据 |
+| stocks | `#stocksList` 双轨 310/310，20 张卡按两列铺开，两栏都有实体内容 | 判据漏检，补 (f) 证据 |
+
+L0 判据补 **(e) 子块选择器规则**（断点块内除 gtc 规则外另有 ≥1 条子块规则）与 **(f) 内容集合语义容器 + gap**（list/grid/cards/items/feed/wall），两条都由本次几何复核确认，静态 CSS 可自证，不读运行时 DOM。开卡终态：**成立 19 / 待复核 0 / 单列声明 10 / 无断点 7**，基线无回退。B 判据的「760 块内实质布局差异」仍命中（替换规则含 `flex-direction` / `grid-template-columns`），评分卡 36/36 A–I 与 V 达标、hardFailures 0 零漂移。
+
+**② Flow 11 去高光（用户框选的球体白高光点）**
+
+只清**通用棋子的白高光/立体层**，`#181 ②` 已豁免的棋子身份色板（`gem-lvl-*` / `gem-special-*` / `glowColors`）一字未动：
+- `.gem::after` 白色渐变高光点整块退役（根因）、`.gem` 白顶/黑底双内阴影退役
+- `.board-wrapper` 白 inset 高光退役、零消费的 `--fl-highlight` 退役
+- `.gem.selected` 白色光晕 `0 0 18px rgba(255,255,255,.95)` 改 **M3 主色状态环** `0 0 0 3px var(--md-primary)`
+- `pulseNotice` 金色 `drop-shadow` 发光退役，仅留 opacity 呼吸
+
+浏览器 CSSOM 定量：白色 inset 高光 **25 → 0**、`.gem::after` 渐变 `linear-gradient(白) → none`、棋子仅余 `0 4px 12px rgba(0,0,0,.12)` 海拔投影；选中态过渡终值实测 `rgb(21,84,172) 0 0 0 3px` 状态环 + `scale(1.2)`，扁平但可辨。改前/改后同参数截图对比留档，零 pageerror。
+
+**③ Shade 退出相位动态复拍：未复现「退出后状态栏重叠」**
+
+真实手势链（解锁 → 状态栏左侧下拉展开 → 面板内上划收起）+ 5 档时延逐帧快照：展开态 `dualNotifPanel top=42`（= `--md-status-bar-height` 状态栏底）、`bottom=555`；收起后 `top=-569 / bottom=-56` 完全出屏，scrim opacity 1→0、`ppBlurUnderlay` filter `none`、状态栏 opacity 恒 1 独立可见，`--md-status-bar-height=42px`。`elementsFromPoint(720,15)` 命中 `diz-hit notif` 是 30px 手势命中区（设计语义），非视觉重叠。零 pageerror。故 §7.26 登记的动态相位疑问**结论为干净**；「谁承担标题 / 104px 叠加带」仍属结构裁决，本批不替用户拍板、未动 z 序与几何。
+
+**④ 门禁与水位（§7.14 教训再验）**
+
+改 4 个 HTML + 2 个测试文件 + 1 个生成器后，先做「全库断言字面量」检索，抓到 `tests/batch6.test.js` 的 #181/#312 白高光历史断言 3 处（同 §7.25 midi-player 那类盲区），按「零断言删除、零阈值放宽」改为阴性守护 + §7.27 新增 6 条守护。`tests/pane-admission.test.js` 分档断言按复核结论重锚（待复核清零 / (e)(f) 判据锚）。
+
+实测定向 **23/23**、全套 **18 个 `--check` 零漂移**、`check:pane-admission` / docs-index / comments / workflows / version 7/7 / manifest 27/27 / motion / dist-parity 5/5 / `tsc` / `verify-dist` 五通道 / **`e2e-dist 38/38`** / precache 529 全绿。
+
+**未动 / 登记**：谁承担标题与 104px 叠加带专项裁决、Flow 11 其余拟物动效（`gemPulse` brightness、`bombFuse`、身份色板渐变）与「其他一部分应用」的扁平化全扫、classic 合体态模糊语义、`page-stack` 架构级卡顿主因、内容密度剩余 18 家、28 条 backup 分支、外链跨域边界、字体接入 / 涟漪 `1/n` / 试验田 26 组件封存。

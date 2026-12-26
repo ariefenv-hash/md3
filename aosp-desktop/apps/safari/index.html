@@ -451,7 +451,9 @@ html, body {
 /* P4 平板分栏适配面：760px 双轨（B）+ 状态层/形状/表面令牌宿主统一。
    原应用几何与色值常量零改动；本层只做宽屏布局与令牌派生。 */
 @media (min-width:760px){
-  #newTabPage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+  /* §7.27 复核：#newTabPage 被 JS style.display='block' 覆盖，原 gtc 声明根本不生效
+     （computed display:block，唯一子块 896px 居中）。改为快捷入口内容网格的宽屏真差异。 */
+  #shortcutGrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
 }
 [data-bridge-empty]{padding:16px 12px;text-align:center;font-size:12px;color:var(--md-on-surface-variant);background:var(--md-surface-container-low);border-radius:var(--md-r-md)}
 </style>

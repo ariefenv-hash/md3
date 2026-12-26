@@ -25,6 +25,9 @@ describe('L0 · A 生成器单真源结构锚', () => {
     expect(gen).toContain('grid-template-areas');
     expect(gen).toContain('topTracks');
     expect(gen).toContain('不读取运行时 DOM');
+    expect(gen).toContain('childBlockRules');   // (e) 子块选择器规则
+    expect(gen).toContain('collectionEvidence'); // (f) 内容集合语义容器 + gap
+    expect(gen).toContain('§7.27');
   });
 });
 
@@ -47,12 +50,14 @@ describe('L0 · C 关键应用分档', () => {
   it('实体双栏判成立（含 areas 同构与顶栏跨列不误伤）', () => {
     for (const id of ['calculator', 'contacts', 'weather', 'driving', 'stt', 'radio']) expect(tier(id)).toBe('成立');
   });
-  it('审查点名的假双栏/空轨进待复核，不冒充成立', () => {
-    for (const id of ['calendar', 'reminders', 'safari', 'stocks']) expect(tier(id)).toBe('待复核');
+  it('§7.27 复核：双实体块与内容网格由 (e)(f) 证据归成立', () => {
+    for (const id of ['reaction', 'stocks']) expect(tier(id)).toBe('成立');
   });
-  it('§7.25 撤假双列的电话/信息归单列声明', () => {
-    expect(tier('phone')).toBe('单列声明');
-    expect(tier('messages')).toBe('单列声明');
+  it('§7.27 复核：3 家真凑数撤假双列后归单列声明（与 §7.25 电话/信息同律）', () => {
+    for (const id of ['calendar', 'reminders', 'safari', 'phone', 'messages']) expect(tier(id)).toBe('单列声明');
+  });
+  it('人工复核后待复核档清零', () => {
+    expect(data.tally['待复核']).toBe(0);
   });
 });
 

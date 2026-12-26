@@ -46,7 +46,7 @@
 | files | 文件 | native | — | `filesCore` | 1/1 | 0 | 54 | core-full |
 | recorder | 录音机 | iframe | stt | `recorderCore`、`sttCore` | 2/2 | 3 | 6 | core-full |
 | installer | 安装包 | native | — | `installerCore` | 1/1 | 0 | 10 | core-full |
-| reaction | 反应力测试 | iframe | reaction | `rxCore` | 1/1 | 1 | 13 | core-full |
+| reaction | 反应力测试 | iframe | reaction | `rxCore` | 1/1 | 1 | 14 | core-full |
 | word | 每日单词 | iframe | word | `wordCore` | 1/1 | 3 | 21 | core-full |
 | terminal | 终端 | iframe | terminal | `terminalCore` | 1/1 | 8 | 26 | core-full |
 | codeEditor | 代码编辑器 | iframe | code-editor | `codeEditorCore` | 1/1 | 4 | 10 | core-full |

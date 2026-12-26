@@ -29,7 +29,7 @@
       --cell-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.04);
       /* v9.54 #181 六批：非棋子类裸色令牌化收尾（棋子身份色板按 #181 ②口径豁免保留） */
       --fl-track: color-mix(in srgb, var(--md-on-surface) 14%, transparent);
-      --fl-highlight: color-mix(in srgb, var(--md-surface-bright) 65%, transparent);
+      /* §7.27 去高光：--fl-highlight（白 65% 面）零消费，退役；棋子身份色板按 #181 ② 口径保留 */
     }
 
     * {
@@ -232,7 +232,7 @@
     }
     @keyframes pulseNotice {
       from { opacity: 0.9; }
-      to { opacity: 1; filter: drop-shadow(0 0 4px rgba(245, 158, 11, 0.3)); }
+      to { opacity: 1; } /* §7.27 去高光：金色 drop-shadow 发光退役，仅留 opacity 呼吸 */
     }
 
     /* 棋盘核心区域 */
@@ -241,8 +241,8 @@
       background: var(--md-surface-container-low);
       padding: 10px;
       border-radius: 24px;
-      /* v9.54 #181 六批：白高光令牌化派生（明暗两态自洽，原裸 rgba(255,255,255,.6) 退役） */
-      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06), inset 0 2px 4px color-mix(in srgb, var(--md-surface-bright) 65%, transparent);
+      /* §7.27 去高光：白 inset 高光退役，容器只留 MD3 海拔投影 */
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
       width: 100%;
       aspect-ratio: 1 / 1;
       display: flex;
@@ -290,7 +290,7 @@
       align-items: center;
       justify-content: center;
       position: relative;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12), inset 0 2px 4px rgba(255, 255, 255, 0.5), inset 0 -2px 4px rgba(0, 0, 0, 0.2);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12); /* §7.27 去高光：白顶/黑底双内阴影退役，棋子改扁平实色 */
       font-size: 15px;
       font-weight: 800;
       color: #ffffff;
@@ -298,21 +298,11 @@
       transition: transform 0.18s var(--md-easing-spring-legacy, cubic-bezier(0.34, 1.56, 0.64, 1)), box-shadow 0.18s;
       cursor: pointer;
     }
-    .gem::after {
-      content: '';
-      position: absolute;
-      top: 10%;
-      left: 18%;
-      width: 32%;
-      height: 22%;
-      border-radius: 50%;
-      background: linear-gradient(to bottom, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0));
-      pointer-events: none;
-    }
+    /* §7.27 去高光：.gem::after 白色渐变高光点退役（用户框选「球体高光」根因） */
 
     .gem.selected {
       transform: scale(1.2);
-      box-shadow: 0 0 18px rgba(255, 255, 255, 0.95), 0 6px 16px rgba(0, 0, 0, 0.3);
+      box-shadow: 0 0 0 3px var(--md-primary, #a8c7fa), 0 6px 16px rgba(0, 0, 0, 0.3); /* §7.27 去高光：白光晕改 M3 主色状态环 */
       z-index: 20;
       animation: gemPulse 0.8s infinite alternate ease-in-out;
     }

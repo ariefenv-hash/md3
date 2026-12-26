@@ -1,7 +1,7 @@
 // ==================== batch6.test.js — #181 第六批整改：flow11 六条准入 v11.22 ====================
 //
 // 覆盖（R66 窗加餐同域顺延 #192 规则，渐进累计 7/13）：
-//   · flow11 令牌化收尾（非棋子类裸色：board 白高光 color-mix 派生 --fl-highlight + --fl-track；
+//   · flow11 令牌化收尾（非棋子类裸色：--fl-track 轨道；§7.27 去高光后 --fl-highlight 与 board 白 inset 退役；
 //     棋子身份色板按 #181 ②口径豁免保留——头注声明在录）
 //   · 响应式：@media 400px 手机紧凑 + 760px 平板真分栏（grid 1fr/300px 左主操作右面板，手机 flex 零变化）
 //   · SDK：notify（破纪录/奇点圣晶低频语义）+ VFS /documents/flow11-history.json 最近 20 条镜像
@@ -23,14 +23,21 @@ const HTML = readFileSync(join(ROOT, 'aosp-desktop/apps/flow11/index.html'), 'ut
 const VITE = readFileSync(join(ROOT, 'vite.config.js'), 'utf-8');
 
 describe('v11.22 #181 第六批 flow11：令牌化收尾（非棋子类裸色）', () => {
-  it('board 白高光 color-mix 派生 --fl-highlight + 轨道 --fl-track（棋子身份色板豁免声明在录）', () => {
+  it('§7.27 去高光后：--fl-track 保留，--fl-highlight 与白 inset 高光退役（棋子身份色板豁免声明在录）', () => {
     expect(HTML).toContain('--fl-track: color-mix(in srgb, var(--md-on-surface) 14%, transparent);');
-    expect(HTML).toContain('--fl-highlight: color-mix(in srgb, var(--md-surface-bright) 65%, transparent);');
-    // 消费点接线（原裸 rgba(255,255,255,0.6) inset 退役；#312 V1 直连后重锚保义：
-    //   消费点由 var(--fl-highlight) 别名改为内联同式 color-mix，同一公式同一视觉）
-    expect(HTML).toContain('inset 0 2px 4px color-mix(in srgb, var(--md-surface-bright) 65%, transparent);');
+    // 历史 #181/#312 白高光派生链路按 §7.27「去高光」退役；非空断言改阴性守护，力度不降
+    expect(HTML).not.toContain('--fl-highlight: color-mix');
+    expect(HTML).not.toContain('inset 0 2px 4px color-mix(in srgb, var(--md-surface-bright) 65%, transparent);');
     expect(HTML).not.toContain('inset 0 2px 4px rgba(255, 255, 255, 0.6)');
-    // #181 ②豁免口径声明（棋子身份色板不机械化替换）
+    // 球体白高光点 / 选中白光晕 / 立体双内阴影 / 金色 drop-shadow 一律去高光
+    expect(HTML).not.toContain('.gem::after {'); // 注释可提及，CSS 规则块须退役
+    expect(HTML).not.toContain('0 0 18px rgba(255, 255, 255, 0.95)');
+    expect(HTML).not.toContain('inset 0 2px 4px rgba(255, 255, 255, 0.5)');
+    expect(HTML).not.toContain('drop-shadow(0 0 4px rgba(245, 158, 11, 0.3))');
+    expect(HTML).toContain('§7.27 去高光');
+    // 选中态改 M3 主色状态环（扁平但可辨）
+    expect(HTML).toContain('0 0 0 3px var(--md-primary, #a8c7fa)');
+    // #181 ②豁免口径声明（棋子身份色板不机械化替换，零改动）
     expect(HTML).toContain('#181 ②豁免口径：棋子身份色板');
   });
 });

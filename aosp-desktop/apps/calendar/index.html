@@ -518,8 +518,9 @@
 /* P4 平板分栏适配面：760px 双轨（B）+ 状态层/形状/表面令牌宿主统一。
    原应用几何与色值常量零改动；本层只做宽屏布局与令牌派生。 */
 @media (min-width:760px){
-  .views{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
-  .view{grid-column:auto}
+  /* §7.27 复核：原双轨把 absolute inset:0 的视图栈当 grid 项，唯一可见 .view 跨满 1440、
+     第二轨恒空（为分栏而分栏）。改为单列流，宽度还给内容，B 实质布局差异保留。 */
+  .views{display:flex;flex-direction:column}
 }
 [data-bridge-empty]{padding:16px 12px;text-align:center;font-size:12px;color:var(--md-on-surface-variant);background:var(--md-surface-container-low);border-radius:var(--md-r-md)}
 </style>

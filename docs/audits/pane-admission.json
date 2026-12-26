@@ -6,7 +6,7 @@
   "breakpoint": "760px",
   "keys": {
     "P1": "双轨声明",
-    "P2": "第二栏实体",
+    "P2": "第二栏实体（含子块规则 / 内容网格证据）",
     "P3": "无整行跨列（信息列，不否决）"
   },
   "tiers": [
@@ -17,9 +17,9 @@
   ],
   "appsCount": 36,
   "tally": {
-    "成立": 17,
-    "待复核": 5,
-    "单列声明": 7,
+    "成立": 19,
+    "待复核": 0,
+    "单列声明": 10,
     "无断点": 7
   },
   "apps": [
@@ -56,12 +56,12 @@
     {
       "id": "calendar",
       "blocks": 1,
-      "tracks": 2,
-      "p1": true,
+      "tracks": 0,
+      "p1": false,
       "p2": false,
       "p3": true,
-      "rules": 2,
-      "tier": "待复核"
+      "rules": 1,
+      "tier": "单列声明"
     },
     {
       "id": "camera",
@@ -228,7 +228,7 @@
       "blocks": 1,
       "tracks": 1,
       "p1": false,
-      "p2": false,
+      "p2": true,
       "p3": false,
       "rules": 2,
       "tier": "单列声明"
@@ -268,30 +268,30 @@
       "blocks": 1,
       "tracks": 2,
       "p1": true,
-      "p2": false,
+      "p2": true,
       "p3": true,
       "rules": 2,
-      "tier": "待复核"
+      "tier": "成立"
     },
     {
       "id": "reminders",
       "blocks": 1,
-      "tracks": 2,
-      "p1": true,
-      "p2": false,
+      "tracks": 0,
+      "p1": false,
+      "p2": true,
       "p3": false,
       "rules": 2,
-      "tier": "待复核"
+      "tier": "单列声明"
     },
     {
       "id": "safari",
       "blocks": 1,
-      "tracks": 2,
-      "p1": true,
-      "p2": false,
+      "tracks": 1,
+      "p1": false,
+      "p2": true,
       "p3": true,
       "rules": 1,
-      "tier": "待复核"
+      "tier": "单列声明"
     },
     {
       "id": "shortcuts",
@@ -308,10 +308,10 @@
       "blocks": 1,
       "tracks": 2,
       "p1": true,
-      "p2": false,
+      "p2": true,
       "p3": true,
       "rules": 1,
-      "tier": "待复核"
+      "tier": "成立"
     },
     {
       "id": "stt",

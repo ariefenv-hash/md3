@@ -10,7 +10,11 @@
 //                   (a) grid-column:2 / nth-child(2) 带落位；
 //                   (b) grid-template-areas 至少一行含 ≥2 个区域 token（driving/stt/radio 同构）；
 //                   (c) 块内 grid-area/grid-row 落位规则 ≥2 且 P1 成立；
-//                   (d) 侧栏类选择器规则带布局属性且块内规则 ≥2（容器自身声明 gtc 不算侧栏）
+//                   (d) 侧栏类选择器规则带布局属性且块内规则 ≥2（容器自身声明 gtc 不算侧栏）；
+//                   (e) 断点块内除 gtc 声明规则外另有 ≥1 条子块选择器规则（reaction：.rx-cards/.rx-history）；
+//                   (f) 容器选择器命中内容集合语义（list/grid/cards/items/feed/wall）且块内含 gap
+//                       （stocks：#stocksList 20 张卡按双轨铺开，属内容网格非假分栏）。
+//                   (e)(f) 由 §7.27 浏览器几何复核确认，静态 CSS 证据可自证。
 //   P3 整行跨列   : 仅作信息列曝光（grid-column: 1/-1），不作否决——顶栏跨列是 AOSP 合理语义
 // 分档：成立(P1∧P2) / 待复核(P1∧¬P2) / 单列声明(有断点但 P1 不成立) / 无断点(无 760 块)
 // 纪律：单真源禁手改；--check 逐字节对账；基线回退闸只许朝「成立」收敛（掉线即 rc=1）。
@@ -94,7 +98,15 @@ function auditApp(dir) {
   const areaRules = rules.filter((r) => /grid-(?:area|row|column)\s*:/.test(r.body)).length;
   // (d) 侧栏类选择器带布局属性
   const sideRules = rules.filter((r) => SIDE_HINT.test(r.sel) && !/grid-template-columns/.test(r.body) && /(?:width|flex|grid|display|padding|margin|border)/.test(r.body));
-  const p2 = secondColumn || areas || (areaRules >= 2 && p1) || (sideRules.length >= 1 && rules.length >= 2);
+  // (e) 除 gtc 声明规则外另有子块选择器规则
+  const gtcRule = rules.filter((r) => /grid-template-columns\s*:/.test(r.body));
+  const otherRules = rules.filter((r) => !/grid-template-columns\s*:/.test(r.body) && r.sel && !/^from$|^to$|^\d+%$/.test(r.sel));
+  const childBlockRules = otherRules.length >= 1 && gtcRule.length >= 1;
+  // (f) 内容集合语义容器 + gap
+  const COLLECTION_SEL = /(?:list|grid|cards|items|feed|wall|tiles|shortcuts)/i;
+  const collectionEvidence = gtcRule.some((r) => COLLECTION_SEL.test(r.sel)) && /\bgap\s*:/.test(css);
+  const p2 = secondColumn || areas || (areaRules >= 2 && p1) || (sideRules.length >= 1 && rules.length >= 2)
+    || childBlockRules || collectionEvidence;
   const p3 = !cross; // 信息列：true=块内无整行跨列
   const tier = p1 ? (p2 ? '成立' : '待复核') : '单列声明';
   return { ...base, tracks: maxTracks, p1, p2, p3, rules: rules.length, tier };
@@ -115,7 +127,7 @@ const data = {
   note: '平板分栏「第二栏实体内容」准入标尺（L0）；报告级并行段，不进 ITEM_KEYS / hardFailures，不改既有阈值',
   discipline: '单真源禁手改；--check 逐字节对账；基线回退闸只许朝「成立」收敛',
   breakpoint: BREAKPOINT,
-  keys: { P1: '双轨声明', P2: '第二栏实体', P3: '无整行跨列（信息列，不否决）' },
+  keys: { P1: '双轨声明', P2: '第二栏实体（含子块规则 / 内容网格证据）', P3: '无整行跨列（信息列，不否决）' },
   tiers: ['成立', '待复核', '单列声明', '无断点'],
   appsCount: apps.length,
   tally,
@@ -135,7 +147,7 @@ md += `\n应用总数 ${apps.length}。\n\n## 明细\n\n| 应用 | 断点块 | �
 for (const a of apps) {
   md += `| ${a.id} | ${a.blocks} | ${a.tracks} | ${a.p1 ? '✓' : '—'} | ${a.p2 ? '✓' : '—'} | ${a.p3 ? '✓' : '—'} | ${a.rules} | ${a.tier} |\n`;
 }
-md += `\n口径边界：静态 CSS 启发式对账，不读取运行时 DOM；「待复核」是候选清单，不是自动违规判定；P3 仅作信息列，顶栏整行跨列属 AOSP 合理语义。\n`;
+md += `\n口径边界：静态 CSS 启发式对账，不读取运行时 DOM；「待复核」是候选清单，不是自动违规判定；P3 仅作信息列，顶栏整行跨列属 AOSP 合理语义。(e)(f) 判据已由 §7.27 浏览器几何复核确认。\n`;
 
 if (!process.argv.includes('--write-baseline') && !process.argv.includes('--check')) {
   writeFileSync(OUT_JSON, jsonText);
