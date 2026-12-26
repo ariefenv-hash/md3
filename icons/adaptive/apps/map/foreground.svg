@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="108" height="108" viewBox="0 0 108 108">
+  <!-- foreground 层 · map · 100dp 原设计平移 4 居中 / 透明底 / 坐标与色值一字未改 -->
+  <g transform="translate(4,4)">
+    <rect width="98" height="98" x="1" y="1" rx="23" fill="none" style="stroke:hsl(calc(var(--md-h,215) - 0.71) 31.82% 91.37%)" stroke-width="2"/>
+    <!-- 绿色几何公园色块 -->
+    <path d="M 0 24 C 0 10.7 10.7 0 24 0 L 52 0 L 32 48 L 0 38 Z" style="fill:hsl(calc(var(--md-h,215) - 73.29) 76.64% 73.14%)"/>
+    <!-- 蓝色几何水系色块 -->
+    <path d="M 68 0 L 100 0 L 100 48 L 84 54 Z" style="fill:hsl(calc(var(--md-h,215) - 3.3) 96.36% 78.43%)"/>
+    <!-- 黄色道路纵贯线 -->
+    <polygon points="20,100 80,0 92,0 32,100" style="fill:hsl(calc(var(--md-h,215) - 164.56) 97.85% 63.53%)"/>
+    <!-- 纯红地图定位标记 (圆+三角) -->
+    <path d="M 50 26 C 40 26 32 34 32 44 C 32 58 50 78 50 78 C 50 78 68 58 68 44 C 68 34 60 26 50 26 Z" style="fill:hsl(calc(var(--md-h,215) - 215) 84.24% 60.2%)"/>
+    <!-- 中心纯白圆形空腔 -->
+    <circle cx="50" cy="44" r="7" fill="#FFFFFF"/>
+  </g>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="108" height="108" viewBox="0 0 108 108">
+  <!-- monochrome 层 · flow11 · 着色归一 #000000 / 小元素挖空为反白标识位 2 处 / 系统按 alpha tint -->
+  <defs><mask id="knockout-flow11" maskUnits="userSpaceOnUse" x="0" y="0" width="108" height="108">
+    <rect width="108" height="108" fill="#ffffff"/>
+    <g transform="translate(4,4)">
+      <circle cx="41" cy="18" r="3.5" fill="#000000"/>
+      <circle cx="59" cy="18" r="3.5" fill="#000000"/>
+    </g>
+  </mask></defs>
+  <g mask="url(#knockout-flow11)">
+    <g transform="translate(4,4)">
+      <rect x="16" y="24" width="32" height="28" rx="9" fill="#000000"/>
+      <rect x="52" y="24" width="32" height="28" rx="9" fill="#000000"/>
+      <rect x="16" y="54" width="32" height="28" rx="9" fill="#000000"/>
+      <rect x="52" y="54" width="32" height="28" rx="9" fill="#000000"/>
+      <rect x="38" y="28" width="7" height="48" rx="3.5" fill="#000000"/>
+      <rect x="55" y="28" width="7" height="48" rx="3.5" fill="#000000"/>
+    </g>
+  </g>
+</svg>

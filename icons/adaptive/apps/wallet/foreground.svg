@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="108" height="108" viewBox="0 0 108 108">
+  <!-- foreground 层 · wallet · 100dp 原设计平移 4 居中 / 透明底 / 坐标与色值一字未改 -->
+  <g transform="translate(4,4)">
+    <!-- 顶部插卡 1 (蓝绿纯色矩形) -->
+    <rect x="24" y="20" width="52" height="24" rx="6" style="fill:hsl(calc(var(--md-h,215) - 40.33) 83.85% 31.57%)"/>
+    <!-- 顶部插卡 2 (金黄纯色矩形) -->
+    <rect x="28" y="28" width="44" height="24" rx="6" style="fill:hsl(calc(var(--md-h,215) - 177.31) 92.13% 50.2%)"/>
+    <!-- 钱包白色主体 -->
+    <rect x="18" y="38" width="64" height="42" rx="10" fill="#FFFFFF"/>
+    <!-- 钱包翻盖横条与金圆扣 -->
+    <rect x="18" y="38" width="64" height="18" rx="6" style="fill:hsl(calc(var(--md-h,215) - 0.71) 31.82% 91.37%)"/>
+    <circle cx="50" cy="58" r="8" style="fill:hsl(calc(var(--md-h,215) - 177.31) 92.13% 50.2%)"/>
+    <circle cx="50" cy="58" r="4" fill="#FFFFFF"/>
+  </g>
+</svg>

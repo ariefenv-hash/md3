@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="108" height="108" viewBox="0 0 108 108">
+  <!-- foreground 层 · flow11 · 100dp 原设计平移 4 居中 / 透明底 / 坐标与色值一字未改 -->
+  <g transform="translate(4,4)">
+    <rect x="16" y="24" width="32" height="28" rx="9" style="fill:hsl(calc(var(--md-h,215) - 52.37) 16.52% 54.9%)"/>
+    <rect x="52" y="24" width="32" height="28" rx="9" style="fill:hsl(calc(var(--md-h,215) - 215) 53.37% 68.04%)"/>
+    <rect x="16" y="54" width="32" height="28" rx="9" style="fill:hsl(calc(var(--md-h,215) - 176.18) 76.58% 56.47%)"/>
+    <rect x="52" y="54" width="32" height="28" rx="9" style="fill:hsl(calc(var(--md-h,215) + 2.22) 91.22% 59.8%)"/>
+    <rect x="38" y="28" width="7" height="48" rx="3.5" fill="#18181B"/>
+    <rect x="55" y="28" width="7" height="48" rx="3.5" fill="#18181B"/>
+    <circle cx="41" cy="18" r="3.5" style="fill:hsl(calc(var(--md-h,215) - 164.56) 97.85% 63.53%)"/>
+    <circle cx="59" cy="18" r="3.5" style="fill:hsl(calc(var(--md-h,215) - 164.56) 97.85% 63.53%)"/>
+  </g>
+</svg>

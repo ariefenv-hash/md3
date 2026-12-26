@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="108" height="108" viewBox="0 0 108 108">
+  <!-- foreground 层 · facetime · 100dp 原设计平移 4 居中 / 透明底 / 坐标与色值一字未改 -->
+  <g transform="translate(4,4)">
+    <!-- 白色录像机机身方形 -->
+    <rect x="20" y="30" width="42" height="40" rx="10" fill="#FFFFFF"/>
+    <!-- 右侧投影镜头纯白三角形 -->
+    <polygon points="66,42 84,30 84,70 66,58" fill="#FFFFFF"/>
+    <!-- 机身内部指示圆点 -->
+    <circle cx="32" cy="42" r="4" style="fill:hsl(calc(var(--md-h,215) - 53.62) 93.55% 30.39%)"/>
+  </g>
+</svg>

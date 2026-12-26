@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="108" height="108" viewBox="0 0 108 108">
+  <!-- monochrome 层 · settings · 着色归一 #000000 / 小元素挖空为反白标识位 2 处 / 系统按 alpha tint -->
+  <defs><mask id="knockout-settings" maskUnits="userSpaceOnUse" x="0" y="0" width="108" height="108">
+    <rect width="108" height="108" fill="#ffffff"/>
+    <g transform="translate(4,4)">
+      <circle cx="50" cy="50" r="16" fill="#000000"/>
+      <circle cx="50" cy="50" r="9" fill="#000000"/>
+    </g>
+  </mask></defs>
+  <g mask="url(#knockout-settings)">
+    <g transform="translate(4,4)">
+      <!-- 8 方位几何十字齿轮 (方圆组合) -->
+      <rect x="42" y="16" width="16" height="68" rx="5" fill="#000000"/>
+      <rect x="16" y="42" width="68" height="16" rx="5" fill="#000000"/>
+      <rect x="42" y="16" width="16" height="68" rx="5" fill="#000000" transform="rotate(45 50 50)"/>
+      <rect x="16" y="42" width="68" height="16" rx="5" fill="#000000" transform="rotate(45 50 50)"/>
+      <!-- 外部白色主圆 -->
+      <circle cx="50" cy="50" r="26" fill="#000000"/>
+      <!-- 中间纯色深灰圆环 -->
+      <!-- 核心翡翠绿圆形指示点 -->
+    </g>
+  </g>
+</svg>

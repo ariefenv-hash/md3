@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="108" height="108" viewBox="0 0 108 108">
+  <!-- foreground 层 · stocks · 100dp 原设计平移 4 居中 / 透明底 / 坐标与色值一字未改 -->
+  <g transform="translate(4,4)">
+    <!-- 绿色趋势折线底色块 (方圆剪裁) -->
+    <polygon points="18,72 38,52 58,62 82,30 82,82 18,82" style="fill:hsl(calc(var(--md-h,215) - 50.83) 85.71% 16.47%)" opacity="0.6"/>
+    <!-- 绿色趋势实心折线 -->
+    <polyline points="18,72 38,52 58,62 82,30" fill="none" style="stroke:hsl(calc(var(--md-h,215) - 54.88) 84.08% 39.41%)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- 趋势折点纯色实心圆 -->
+    <circle cx="18" cy="72" r="5" style="fill:hsl(calc(var(--md-h,215) - 54.88) 84.08% 39.41%)"/>
+    <circle cx="38" cy="52" r="5" style="fill:hsl(calc(var(--md-h,215) - 54.88) 84.08% 39.41%)"/>
+    <circle cx="58" cy="62" r="5" style="fill:hsl(calc(var(--md-h,215) - 54.88) 84.08% 39.41%)"/>
+    <circle cx="82" cy="30" r="6" style="fill:hsl(calc(var(--md-h,215) - 56.89) 64.37% 51.57%)"/>
+    <circle cx="82" cy="30" r="3" fill="#FFFFFF"/>
+  </g>
+</svg>

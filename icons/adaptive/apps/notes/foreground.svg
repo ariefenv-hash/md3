@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="108" height="108" viewBox="0 0 108 108">
+  <!-- foreground 层 · notes · 100dp 原设计平移 4 居中 / 透明底 / 坐标与色值一字未改 -->
+  <g transform="translate(4,4)">
+    <!-- 奶黄方形便签主体 (带折角) -->
+    <path d="M 22 20 L 78 20 L 78 62 L 62 78 L 22 78 Z" style="fill:hsl(calc(var(--md-h,215) - 167) 96.49% 88.82%)"/>
+    <!-- 折角三角形纯色块 -->
+    <polygon points="62,62 78,62 62,78" style="fill:hsl(calc(var(--md-h,215) - 167) 96.64% 76.67%)"/>
+    <!-- 顶部固定圆图钉 -->
+    <circle cx="50" cy="28" r="5" style="fill:hsl(calc(var(--md-h,215) - 189.04) 90.48% 37.06%)"/>
+    <!-- 3 条纯色横线 -->
+    <rect x="30" y="40" width="40" height="4" rx="2" style="fill:hsl(calc(var(--md-h,215) - 182.87) 94.62% 43.73%)"/>
+    <rect x="30" y="50" width="40" height="4" rx="2" style="fill:hsl(calc(var(--md-h,215) - 182.87) 94.62% 43.73%)"/>
+    <rect x="30" y="60" width="24" height="4" rx="2" style="fill:hsl(calc(var(--md-h,215) - 182.87) 94.62% 43.73%)"/>
+  </g>
+</svg>
