@@ -282,7 +282,13 @@ describe('设置页接线（app.mjs）', () => {
     expect(APP().match(/reportBackState\(\);/g).length).toBeGreaterThanOrEqual(7);
   });
   it('v11.61 字号乘子 CSS：全部 font-size 声明 calc 化（零裸 px 残留）', () => {
-    const idx = HTML();
+    // §7.29 独立车道：P0 内容资料层 CSS（与 shortcuts 逐字同源的紧凑文字分段条）
+    // 不属 9.3 还原基准，其 12px/11px 排版值不进字号乘子断言；基准面单独抽取并阳性守护。
+    const full = HTML();
+    const cdCss = full.match(/<style data-cd="1">[\s\S]*?<\/style>/);
+    expect(cdCss, '内容层 CSS 块在盘').toBeTruthy();
+    expect(cdCss[0]).toContain('font-size:12px');
+    const idx = full.replace(/<style data-cd="1">[\s\S]*?<\/style>/, '');
     const sizes = idx.match(/font-size:[^;]+;/g) || [];
     expect(sizes.length).toBeGreaterThanOrEqual(55);
     const bare = sizes.filter((s) => !s.includes('calc(') && !s.includes('var(--g93-fs'));

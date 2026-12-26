@@ -1008,3 +1008,11 @@ L0 判据补 **(e) 子块选择器规则**（断点块内除 gtc 规则外另有
 守护 `tests/cd-layer-p2-complete.test.js` 6 例：P0 收口 / 六维齐备 / 范式逐字同源 / 接线纪律 / 288 条真值在盘 / 生成件全量扫描一致性。定向 **20/20**（连同 `v1162-content-density`）。`verify-dist` 五通道、`e2e-dist 38/38`、precache 529 全绿。
 
 **未动 / 登记**：谁承担标题与 104px 叠加带专项裁决、hover brightness 状态层近似统一、classic 合体态模糊语义、`page-stack` 架构级卡顿主因、28 条 backup 分支、外链跨域边界、字体接入 / 涟漪 `1/n` / 试验田 26 组件封存。
+
+**⑥ CI 首推红灯续记（独立车道口径，非水位降级）**
+
+`90bbe3f` 首推 `test` job 挂两处，均由 check-run annotations 精确定位，根因都是**内容层注入块被旧断言当成了同一判据面**：
+- `tests/lyric-views-single-source.test.js` 的 #284「簇体负向锚」要求宿主 `music/index.html` 零 `DRAFT_PATH` 等打轴内部件字面量；§7.29 资料条目登记了真源名 `DRAFT_PATH`，被误判为双轨。重锚为「剥离内容层注入块之后的宿主代码面」再扫负向锚，并补三条阳性守护（`<b>DRAFT_PATH</b>` 登记在盘、`lyric-core.js` 挂载位仍在宿主代码面、`window.__lyricViews` 计数仍 9），防「排除整块」掩盖真实回归。
+- `tests/clock93-settings.test.js` 的「9.3 字号乘子 CSS 零裸 px 残留」把内容层 CSS 的 `font-size:12px/11px` 计入基准面。重锚为剥离 `<style data-cd="1">` 后的 9.3 还原基准面，并加内容层 CSS 块在盘 + 含 `font-size:12px` 的阳性守护。
+
+**零断言删除、零阈值放宽**：两处都是把「全文件扫描」精确化为「本判据所属车道的代码面」，且各补阳性守护锁定被剥离面确实在盘、确实合规。与 §7.28 的「旧真值字面量重锚」不同类，这是 §7.15 起「独立车道」纪律的第三次实跑验证。定向复验 **48/48**（两文件）；全套 18 个 `--check` 零漂移（生成件不受测试重锚影响）。

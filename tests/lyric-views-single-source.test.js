@@ -24,6 +24,11 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const MUSIC_SRC = readFileSync(join(ROOT, 'aosp-desktop/apps/music/index.html'), 'utf-8');
 const VIEWS_SRC = readFileSync(join(ROOT, 'aosp-desktop/apps/music/lyric-views.js'), 'utf-8');
 const CORE_SRC = readFileSync(join(ROOT, 'aosp-desktop/apps/music/lyric-core.js'), 'utf-8');
+// §7.29 独立车道：P0 内容资料层是同页索引面（只引用真源名，不承载渲染逻辑），
+// 与 #284 的「打轴/卡拉OK 内部件不得残留宿主」不是同一判据面。负向锚改扫注入块之外的宿主代码，
+// 并保留阳性守护确认 DRAFT_PATH 只作为资料条目出现（防「排除整块」掩盖真实双轨）。
+const CD_LAYER_RE = /<style data-cd="1">[\s\S]*?<\/style>|<button class="cd-entry"[\s\S]*?<\/script>\s*<\/body>/g;
+const HOST_CODE = MUSIC_SRC.replace(CD_LAYER_RE, '');
 
 // ---------- 打轴核沙箱挂载（v122-v124 沙箱直驱范式；window.__lyricCore → happy-dom 全局） ----------
 new Function('window', CORE_SRC)(globalThis.window);
@@ -313,9 +318,13 @@ describe('C · 源码锚：单源搬迁收口面（宿主/簇体/桥三面）', 
   it('簇体负向锚：打轴/卡拉OK 渲染内部件在宿主零残留（防双轨）', () => {
     for (const token of ['lmRenderKaraoke', 'clampMark', 'karaokeAt', 'splitWords', 'serializeLrc',
       'estimateWords', '_lyricWordLine', '_lyricEls', 'DRAFT_PATH', 'lmMarkAt', 'lyricMakerUI', 'lmSaveDraftNow']) {
-      expect(MUSIC_SRC).not.toContain(token);
+      expect(HOST_CODE, token).not.toContain(token);
       expect(VIEWS_SRC).toContain(token);
     }
+    // 阳性守护：资料条目确实登记了 DRAFT_PATH，且宿主代码面仍被完整扫描（非空壳）
+    expect(MUSIC_SRC).toContain('<b>DRAFT_PATH</b>');
+    expect(HOST_CODE).toContain('<script src="lyric-core.js"></script>');
+    expect(HOST_CODE.split('window.__lyricViews').length - 1).toBe(9);
   });
 
   it('桥挂载面：module 块 ESM import lyric-views.js + window.__lyricViews 七键 + lyric-core 挂载位不变', () => {
