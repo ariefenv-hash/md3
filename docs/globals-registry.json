@@ -911,6 +911,15 @@
         "aosp-desktop/js/notifications.js"
       ]
     },
+    "__hideMiniEntrance": {
+      "kind": "implicit-coupling",
+      "definers": [
+        "aosp-desktop/js/main.js"
+      ],
+      "consumers": [
+        "aosp-desktop/js/main.js"
+      ]
+    },
     "__idleSlider": {
       "kind": "implicit-coupling",
       "definers": [
@@ -1176,6 +1185,15 @@
       ],
       "consumers": [
         "aosp-desktop/js/error-hub.js"
+      ]
+    },
+    "__md3MiniLongPressHooked": {
+      "kind": "implicit-coupling",
+      "definers": [
+        "aosp-desktop/js/main.js"
+      ],
+      "consumers": [
+        "aosp-desktop/js/main.js"
       ]
     },
     "__md3SliderSet": {
@@ -2104,6 +2122,15 @@
       "consumers": [
         "aosp-desktop/apps/shortcuts/core.js",
         "aosp-desktop/apps/shortcuts/index.html"
+      ]
+    },
+    "__showMiniEntrance": {
+      "kind": "implicit-coupling",
+      "definers": [
+        "aosp-desktop/js/main.js"
+      ],
+      "consumers": [
+        "aosp-desktop/js/main.js"
       ]
     },
     "__splitDebug": {

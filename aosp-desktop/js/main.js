@@ -787,9 +787,47 @@ window.__syncIframeApp = function(iframe) {
             __fwdErr('promise', r && (r.message || (typeof r === 'string' ? r : '')), '', 0, 0);
           });
         }
+
+        // ---------- §7.31：iframe 应用面长按 1s 转发（右上悬浮小窗入口唤出） ----------
+        // 与宿主热区同源 1000ms 计时；零可见面、零遮挡、不改应用自有手势链。
+        if (!window.__md3MiniLongPressHooked) {
+          window.__md3MiniLongPressHooked = true;
+          var __miniLpTimer = null;
+          var __miniLpCancel = function () {
+            if (__miniLpTimer) { clearTimeout(__miniLpTimer); __miniLpTimer = null; }
+          };
+          window.addEventListener('pointerdown', function () {
+            __miniLpCancel();
+            __miniLpTimer = setTimeout(function () {
+              __miniLpTimer = null;
+              try { window.parent.postMessage({ type: 'md3-mini-longpress' }, '*'); } catch (e) {}
+            }, 1000);
+          }, { passive: true });
+          ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (t) {
+            window.addEventListener(t, __miniLpCancel, { passive: true });
+          });
+        }
       })();
     `;
     iDoc.body ? iDoc.body.appendChild(script) : (iDoc.head || iDoc.documentElement).appendChild(script);
+
+    // ---------- §7.31 全屏：iframe 内应用名/品牌名统一撤除（注入层，零源码改动） ----------
+    // per-document 幂等；只隐「应用名/品牌名」精确元素，不撤顶栏容器（操作按钮仍在），
+    // 不碰内容标题（如天气城市名）、不碰 9.3 真值几何、不碰 P2′ 拼接契约。
+    if (!iDoc.__md3TitleStripInjected) {
+      iDoc.__md3TitleStripInjected = true;
+      const strip = iDoc.createElement('style');
+      strip.setAttribute('data-md3-title-strip', '1');
+      strip.textContent = `
+        #g93Title, .g93-set-topbar h1, .top-bar .title, #header-title,
+        .app-bar__title, .top-bar h1, .top-bar-title, .py-title, .py-head h1,
+        .app-title, .app-title .title-text, .title-box, .title-box h1, .title-box .subtitle,
+        .brand, .brand span, .app-brand span, .header .brand, .py-head .py-title,
+        .sidebar .p-5 h1.font-display, .top-app-bar h1, header > h1,
+        .split-pane-title { display: none !important; }
+      `;
+      (iDoc.head || iDoc.documentElement).appendChild(strip);
+    }
   } catch (e) {
     // 跨域限制时 fallback
   }
@@ -809,13 +847,78 @@ dom.backBtn.addEventListener('click', () => {
   if (!state.isDragging) popSubPage();
 });
 
-// v7.53：真小窗入口（应用头部右缘）—— 当前应用收入悬浮小窗
+// §7.31：真小窗入口 —— 右上悬浮，平常隐藏；首次打开应用显示一下，长按 1s 唤出并延长。
+//   · 零 DOM 删除：id="miniWindowBtn" / dom.miniWindowBtn 四处测试锚保持不动
+//   · 长按在热区与 iframe 内 SDK 转发两条通道上同源计时（1000ms），唤出后 5s 自动收起
+//   · 首次打开显示 2.6s（引导「显示一下」），长按唤出延长到 5s（「然后再延长」）
+const MINI_LONGPRESS_MS = 1000;
+const MINI_FIRST_SHOW_MS = 2600;
+const MINI_LONG_SHOW_MS = 5000;
+const miniFirstShown = new Set();
+let miniHideTimer = null;
+function showMiniEntrance(ms) {
+  const btn = dom.miniWindowBtn;
+  if (!btn || !state.currentApp) return;
+  if (miniHideTimer) { clearTimeout(miniHideTimer); miniHideTimer = null; }
+  btn.classList.add('is-visible');
+  miniHideTimer = setTimeout(() => {
+    btn.classList.remove('is-visible');
+    miniHideTimer = null;
+  }, ms);
+}
+function hideMiniEntrance() {
+  const btn = dom.miniWindowBtn;
+  if (!btn) return;
+  if (miniHideTimer) { clearTimeout(miniHideTimer); miniHideTimer = null; }
+  btn.classList.remove('is-visible');
+}
+window.__showMiniEntrance = showMiniEntrance;  // iframe SDK 通道与测试探针共用
+window.__hideMiniEntrance = hideMiniEntrance;
 if (dom.miniWindowBtn) {
   dom.miniWindowBtn.addEventListener('click', () => {
     if (state.currentApp && window.__miniWindowOpen) {
+      hideMiniEntrance();
       window.__miniWindowOpen(state.currentApp.id, null);
     }
   });
+}
+// 首次打开应用：引导显示一下
+document.addEventListener('app-page-active', (e) => {
+  const id = e && e.detail && e.detail.appId;
+  if (!id || miniFirstShown.has(id)) return;
+  miniFirstShown.add(id);
+  showMiniEntrance(MINI_FIRST_SHOW_MS);
+});
+// 关闭/切走应用：入口即刻隐藏，避免悬浮到桌面或其他应用上
+document.addEventListener('app-window-closed', hideMiniEntrance);
+// 热区长按 1s（宿主 native 应用面）
+const miniZone = document.getElementById('miniLongPressZone');
+let miniZoneTimer = null;
+function armMiniLongPress() {
+  if (miniZoneTimer) clearTimeout(miniZoneTimer);
+  miniZoneTimer = setTimeout(() => {
+    miniZoneTimer = null;
+    showMiniEntrance(MINI_LONG_SHOW_MS);
+  }, MINI_LONGPRESS_MS);
+}
+function cancelMiniLongPress() {
+  if (miniZoneTimer) { clearTimeout(miniZoneTimer); miniZoneTimer = null; }
+}
+if (miniZone) {
+  miniZone.addEventListener('pointerdown', armMiniLongPress);
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach((t) => miniZone.addEventListener(t, cancelMiniLongPress));
+}
+// iframe 应用面：由 __syncIframeApp 注入的 SDK 转发长按，宿主侧统一结算
+window.addEventListener('message', (e) => {
+  if (e && e.data && e.data.type === 'md3-mini-longpress') showMiniEntrance(MINI_LONG_SHOW_MS);
+});
+// native 应用面（无 iframe 转发）：appBody 内长按同源计时
+if (dom.appBody) {
+  dom.appBody.addEventListener('pointerdown', (e) => {
+    if (e.target && e.target.closest && e.target.closest('iframe')) return;
+    armMiniLongPress();
+  });
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach((t) => dom.appBody.addEventListener(t, cancelMiniLongPress));
 }
 
 // ---------- Touch 事件 ----------

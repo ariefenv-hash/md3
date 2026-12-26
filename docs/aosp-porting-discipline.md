@@ -1051,3 +1051,35 @@ L0 判据补 **(e) 子块选择器规则**（断点块内除 gtc 规则外另有
 权威核对：`OverlayShade.kt` L91 `OverlayScrim(showBackgroundColor = enableTransparency)`、L235–241 `panelBackground(transparencyEnabled) = Color(shadePanel(blurSupported = transparencyEnabled, withScrim = false))`，**「shade 背后内容/壁纸经模糊透出」有真值依据**，所以全屏 depth-blur 本身不是 bug。但 `shadePanel()` 函数体不在这批 A17 快照里（13 份原文无一含其定义），**20px 半径是 v7.32 性能妥协（32→20）、`saturate(1.8)` 是项目自造强化层**，二者均无权威原文可对齐。按「不改良、无真源不改真值」，本轮**只登记证据边界、不动代码**：要裁决需先补 `ShadeColors.kt` / `BlurUtils` 原文。
 
 **未动 / 登记**：谁承担标题与 104px 叠加带专项裁决、`page-stack` 架构级卡顿主因、28 条 backup 分支、外链跨域边界、字体接入 / 涟漪 `1/n` / 试验田 26 组件封存。
+
+### §7.31 全屏裁决收官：名字全撤 / 右上悬浮小窗入口 / 架构级收尾（2026-12-26）
+
+**用户裁决**：「名字全部撤；小窗放在右上角，平常隐藏，长按 1 秒后再打开，首次打开应用时显示一下，然后再延长；把最后的工作也一并做了」。
+
+**① 全屏几何（零 DOM 删除、零测试锚改动）**
+
+`.app-header` 高度 52→**0**、让位 `max(38px, …)`→`var(--md-status-bar-height, 42px)`；`.app-body` 的 `calc(100% - max(90px, …))`→`calc(100% - var(--md-status-bar-height, 42px))`。实测状态栏 42px、header 高 **0** 且 top=42、body/iframe 起点 **y=42**（旧 90px 叠加带的宿主侧 48px 归零）。`#appTitle` / `.back-btn` 只做 `display:none`，元素与 `page-stack.js` 的 `appTitle.textContent`、`main.js` 的 `dom.backBtn.addEventListener` 四处锚一字未动；返回由侧边返回小球 + `popSubPage` 手势链承担。分屏 `.split-pane .app-header` 48px 真顶栏覆写保持独立车道（大量 e2e sweep 尺寸基准零漂移）。
+
+**② 名字全撤：宿主 + iframe 注入层**
+
+36 个 iframe 应用的名字/品牌名形态各异（`.g93-topbar #g93Title`、`.app-bar__title`、`.top-bar .title`、`.top-bar-title`、`.py-title`、`.app-title`、`.title-box`、`.brand`、`.app-brand span`…），逐文件改会撞数百条字符串锚。改在 `__syncIframeApp` 的 per-document 注入点加 `<style data-md3-title-strip>`，精确选择器统一 `display:none`：**只撤名字，不撤顶栏容器（操作按钮仍在）、不碰内容标题（天气城市名）、不碰 9.3 真值几何、不碰 P2′ 拼接契约**。实拍 clock93 的 `#g93Title` computed `display:none` 而文本仍为「闹钟」，注入幂等标记在位。
+
+**③ 小窗入口状态机（右上悬浮 / 隐藏 / 长按 / 首次 / 延长）**
+
+`miniWindowBtn` 从 header 右缘改 `position:fixed` 右上（实测 `[1228,52,40,40]`），平时 `opacity:0 / pointer-events:none`；`.is-visible` 才 `opacity:.92 / auto`。三条时长真值：`1000ms` 长按、`2600ms` 首次打开引导、`5000ms` 长按唤出后延长。`app-page-active` 首次按 appId 引导显示一下；`app-window-closed` 即隐；点击才调 `__miniWindowOpen(currentApp.id)` 原地接管当前实例（其余 5 个小窗入口全保留）。
+
+长按三条通道同源结算：**宿主热区**（`.mini-longpress-zone` 零可见面）、**native 应用面**（`appBody` pointerdown）、**iframe 应用面**（SDK 注入脚本 `postMessage({type:'md3-mini-longpress'})`）。实拍：初始 `opacity 0 / pe none` → 首开 `is-visible / .92 / auto` → 长按 1s 唤出 → 5.4s 自动隐 → 点击后小窗在场（miniNodes 2、`__miniWindow()` active）且按钮即刻收起，零 pageerror。
+
+**④ 施工中抓到并修掉两个真层级问题**
+
+- 悬浮层初版留在 `.app-header`（z:2 stacking context）内，fixed z=545 被限制在父上下文，hit-test 实测被 iframe 拦截 → 移到 `.app-window` 之外的 `.stage` 直属，545 > 540 生效。
+- `.stage` 是 `pointer-events:none` 且该属性**可继承**，热区收不到长按 → 显式 `pointer-events:auto`。
+- `globals-registry-guard` 首推拦截 3 个新全局，按既有纪律 `scan-globals` 补登记（249 个：implicit-coupling 229 / test-hook 12 / sdk-facade 8），非降级。
+
+**⑤ 最后的工作：架构级卡顿主因复测收口**
+
+同 §7.22 口径（4.4s 内 8 次开合应用、`PerformanceObserver('longtask')`）重测：**16 个长任务 / 2173ms / 峰值 681ms**，对比 §7.22 旧 SHA 的 27 / 3574ms / 645ms，**总量 −39%** —— `deferAppInstanceBuild`（v11.61 P1 延后两跳 rAF）与实例常驻内存已把「每次开合全量 innerHTML 重建」这条主因收口。逐条看 list，681ms 是第 9 项（settings 首次冷构建），其后全部 ≤131ms，即**只剩首次冷构建固有成本**，且已落在开窗动画起飞之后。要再切分 4137 行模板与 29 个单源脚本的求值必须动 P2′ 等价搬迁契约与数百条字符串锚，按封存口径**登记边界、不强行开工**；§7.22 的滤波面放大项治理（撤滤镜 A/B −21%/−36%）与 §7.30 状态层收口均已在前批落地。
+
+**验收**：`tests/fullscreen-title-strip.test.js` 17 例（几何 / 状态机 / 注入层 / 零误伤 / 既有锚）；全套 **18 个 `--check`**、八项 npm 门禁、`tsc`、评分卡、`verify-dist` 五通道、`e2e-dist 38/38`、precache 529。定向 4 文件里 `fixes-batch-753` 在并行负载下有一次 `beforeEach` hook 超时噪声，单跑 **36/36** 复验通过，以 CI 全量为准。
+
+**未动**：classic 合体态模糊的 `ShadeColors.kt` 原文边界、箭头 alpha 同构、SPAC 第六轴、涟漪 `1/n` 超越项、28 条 backup 分支、外链跨域、试验田 26 组件 / 字体接入封存。

@@ -11,7 +11,7 @@
 - **test-hook**：测试钩子（*Test 命名或人工确认），仅供自动化锚定；
 - **implicit-coupling**：模块间隐式耦合——classic script 暴露、他处消费（#226 型加载顺序脆弱点所在），**整改方向 = 惰性访问器**（alarm instCore / v10.36 ensureSw 范式已在库，推广即可不新造轮子）。
 
-## 清单（共 246 个全局）
+## 清单（共 249 个全局）
 
 | 名字 | 类别 | 定义文件（window.__X =） | 消费文件数 | 消费文件 |
 |---|---|---|---|---|
@@ -107,6 +107,7 @@
 | __globalActions | implicit-coupling | `aosp-desktop/js/quick-settings.js` | 1 | `aosp-desktop/js/quick-settings.js` |
 | __handleIframeGesture | implicit-coupling | `aosp-desktop/js/main.js` | 1 | `aosp-desktop/js/main.js` |
 | __headsUpDebug | implicit-coupling | `aosp-desktop/js/notifications.js` | 1 | `aosp-desktop/js/notifications.js` |
+| __hideMiniEntrance | implicit-coupling | `aosp-desktop/js/main.js` | 1 | `aosp-desktop/js/main.js` |
 | __idleSlider | implicit-coupling | `aosp-desktop/apps/_shared/idle-slider.js` | 4 | `aosp-desktop/apps/_shared/idle-slider.js` …等 4 处 |
 | __initM3Controls | implicit-coupling | `aosp-desktop/js/m3-controls.js` | 1 | `aosp-desktop/js/m3-controls.js` |
 | __initWallpaperPage | implicit-coupling | `aosp-desktop/js/theme-engine.js` | 2 | `aosp-desktop/js/apps/settings-pages/wallpaper-source.js`<br>`aosp-desktop/js/theme-engine.js` |
@@ -134,6 +135,7 @@
 | __markupTest | test-hook | `aosp-desktop/js/screenshot-markup.js` | 1 | `aosp-desktop/js/screenshot-markup.js` |
 | __md3ErrForwardHooked | implicit-coupling | `aosp-desktop/js/main.js` | 1 | `aosp-desktop/js/main.js` |
 | __md3ErrorHub | sdk-facade | `aosp-desktop/js/error-hub.js` | 1 | `aosp-desktop/js/error-hub.js` |
+| __md3MiniLongPressHooked | implicit-coupling | `aosp-desktop/js/main.js` | 1 | `aosp-desktop/js/main.js` |
 | __md3SliderSet | implicit-coupling | `aosp-desktop/js/apps/settings.js` | 4 | `aosp-desktop/js/apps/settings-pages/developer.js` …等 4 处 |
 | __md3SliderWatch | implicit-coupling | `aosp-desktop/js/apps/settings.js` | 4 | `aosp-desktop/js/apps/settings-pages/developer.js` …等 4 处 |
 | __mdA11y | implicit-coupling | `aosp-desktop/apps/_shared/a11y.js` | 1 | `aosp-desktop/apps/_shared/a11y.js` |
@@ -218,6 +220,7 @@
 | __sfx | implicit-coupling | `aosp-desktop/js/sound-haptics.js` | 2 | `aosp-desktop/js/apps/settings-pages/sound.js`<br>`aosp-desktop/js/sound-haptics.js` |
 | __shareSheet | implicit-coupling | `aosp-desktop/js/share-sheet.js` | 6 | `aosp-desktop/js/all-apps.js` …等 6 处 |
 | __shortcutsCore | implicit-coupling | （无赋值形态·仅读取） | 2 | `aosp-desktop/apps/shortcuts/core.js`<br>`aosp-desktop/apps/shortcuts/index.html` |
+| __showMiniEntrance | implicit-coupling | `aosp-desktop/js/main.js` | 1 | `aosp-desktop/js/main.js` |
 | __splitDebug | implicit-coupling | `aosp-desktop/js/split-screen.js` | 1 | `aosp-desktop/js/split-screen.js` |
 | __splitDestroyParked | implicit-coupling | `aosp-desktop/js/split-screen.js` | 2 | `aosp-desktop/js/recent-apps.js`<br>`aosp-desktop/js/split-screen.js` |
 | __splitE2E | implicit-coupling | `aosp-desktop/js/split-screen.js` | 1 | `aosp-desktop/js/split-screen.js` |

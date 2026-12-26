@@ -158,10 +158,12 @@
   -webkit-user-drag: none;
 }
 
-/* 应用头部 — MD3 Top App Bar 风格 */
+/* §7.31 全屏裁决：宿主标题条退役（名字全部撤），仅让位状态栏实测高、零占位。
+   #appTitle / .back-btn 元素保留（page-stack 与测试锚零改动），只做 display:none；
+   miniWindowBtn 改右上悬浮态由下方规则承载。 */
 .app-header {
-  margin-top: max(38px, calc(38px + env(safe-area-inset-top, 0px)));
-  height: 52px;
+  margin-top: var(--md-status-bar-height, 42px);
+  height: 0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -174,6 +176,9 @@
   z-index: 2;
   padding: 0 max(16px, calc((100vw - 680px) / 2));
 }
+
+/* §7.31：返回由侧边返回小球 + popSubPage 手势链承担，宿主返回键与名字一并隐去 */
+#appTitle, .back-btn { display: none !important; }
 
 /* 返回按钮 — MD3 图标按钮 */
 .back-btn {
@@ -198,30 +203,57 @@
   background: hsla(var(--md-h, 215), 15%, 40%, 0.15);
 }
 
-/* v7.53：真小窗入口 —— 头部右缘镜像返回键（按下即时反馈，原则 1） */
+/* §7.31：真小窗入口 —— 右上角悬浮，平常隐藏；首次打开显示一下、长按 1s 唤出并延长。
+   fixed 脱离零高度顶栏，盖在应用内容之上但低于通知/控制中心（z 1060+）。 */
 .mini-entrance-btn {
-  position: absolute;
-  right: max(8px, calc((100vw - 680px) / 2 + 8px));
-  top: 50%;
-  transform: translateY(-50%);
-  background: none;
+  position: fixed;
+  right: 12px;
+  top: calc(var(--md-status-bar-height, 42px) + 10px);
+  transform: none;
+  background: var(--md-surface-container-high, #2b2d31);
   border: none;
   color: var(--md-on-surface, #e2e2e9);
   cursor: pointer;
   display: flex;
   align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
   padding: 9px;
   border-radius: 50%;
-  transition: background 0.15s, transform 0.15s;
+  z-index: 545;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s var(--md-easing-standard, ease), background 0.15s, transform 0.15s;
+}
+.mini-entrance-btn.is-visible {
+  opacity: 0.92;
+  pointer-events: auto;
 }
 .mini-entrance-btn:active {
   background: hsla(var(--md-h, 215), 15%, 40%, 0.15);
-  transform: translateY(-50%) scale(0.9);
+  transform: scale(0.9);
+}
+/* §7.31：右上角长按热区（零遮挡、零可见面，仅捕获按住时长） */
+.mini-longpress-zone {
+  position: fixed;
+  right: 0;
+  top: var(--md-status-bar-height, 42px);
+  width: 56px;
+  height: 56px;
+  z-index: 544;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  /* .stage 为 pointer-events:none 且该属性可继承，热区须显式 auto 才能接住长按 */
+  pointer-events: auto;
+  touch-action: manipulation;
 }
 
-/* 应用主体 */
+/* §7.31 全屏：应用主体从状态栏下沿直铺到底，宿主顶栏与 iframe 顶栏的
+   叠加带中宿主侧归零（iframe 内 AppBar 由 title-strip 注入层按需撤名字）。 */
 .app-body {
-  height: calc(100% - max(90px, calc(90px + env(safe-area-inset-top, 0px))));
+  height: calc(100% - var(--md-status-bar-height, 42px));
   position: relative;
   background: var(--md-surface, #1a1b1e);
   -webkit-overflow-scrolling: touch;
