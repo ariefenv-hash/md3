@@ -1016,3 +1016,38 @@ L0 判据补 **(e) 子块选择器规则**（断点块内除 gtc 规则外另有
 - `tests/clock93-settings.test.js` 的「9.3 字号乘子 CSS 零裸 px 残留」把内容层 CSS 的 `font-size:12px/11px` 计入基准面。重锚为剥离 `<style data-cd="1">` 后的 9.3 还原基准面，并加内容层 CSS 块在盘 + 含 `font-size:12px` 的阳性守护。
 
 **零断言删除、零阈值放宽**：两处都是把「全文件扫描」精确化为「本判据所属车道的代码面」，且各补阳性守护锁定被剥离面确实在盘、确实合规。与 §7.28 的「旧真值字面量重锚」不同类，这是 §7.15 起「独立车道」纪律的第三次实跑验证。定向复验 **48/48**（两文件）；全套 18 个 `--check` 零漂移（生成件不受测试重锚影响）。
+
+### §7.30 V4 状态层收口：最后 5 处裸亮度交互反馈（2026-12-26「继续」轮）
+
+承接 §7.29 末「hover brightness 状态层近似统一」候选，单独开工。目标是把 #306 批 2 已建立的 `--md-state-hover/pressed` 令牌范式推到全库，**不新造样式、不动 A–I / V / J / K / S 阈值**。
+
+**① 深挖：不是审美问题，是上一批收编漏网**
+
+全库 `filter: brightness` 仅 6 处。其中 `threes/.bg` 的 `brightness(0.92)` 是 §7.28 已裁决的可读性壁纸压暗（语义性，有阳性守护）；其余 **5 处全是交互反馈**：`calendar` 2（`.today-btn:hover` / `.date-cell--today:hover`）、`safari` 2（`.icon-btn.filled:hover` / `.tonal:hover`）、`word` 1（`.wd-btn:active`）。
+
+而项目早有 V4 状态层（#306 批 2）：22 个应用带同款头注与 `:active { background: var(--md-state-pressed, …) }`，`archive` / `chess` 已建立 filled 容器 hover 的 `color-mix(in srgb, <底色> 92%, var(--md-state-hover, …))` 范式，`sidebubble.css` 是 I / V4 断言面。所以这 5 处是**收编漏网**，收敛到既有真值而非改良。
+
+**② 顺带抓到一个真 bug（改前实拍定量）**
+
+`calendar` 改前 hover 今日格 computed `bg=rgb(227,222,237)`（= `surface-container-high`），`filter=brightness(1.1)` —— `.date-cell:hover` 的背景声明把 `--md-primary` 底色覆盖掉，今日紫色高亮**在 hover 时消失**，再靠自造提亮找补。改后 `.date-cell--today:hover` 特异性更高且携 `color-mix(var(--md-primary) 92%, …)`，实拍 26 号紫圆完整守住。
+
+**③ 施工面**
+
+- `calendar`：两处 hover → `color-mix` 状态层；today 一格同时守住底色
+- `safari`：filled / tonal hover 同款；`filled:hover` 的 `box-shadow: 0 1px 3px var(--shadow)` 是 §7.28 裸阴影清零漏网的一处（藏在复合规则里），随唯一消费点把裸色 `--shadow: rgba(0,0,0,0.15)` 一并退役
+- `word`：`:active` 删叠加的 `brightness(1.08)`，按压态由既有 V4 `.wd-btn:active { background: var(--md-state-pressed, …) }` 单源承担，`scale(.94)` 保留
+- **零误伤**：threes 壁纸压暗、§7.28 全部豁免面（身份色板 / scrim / 金色渐色）原样
+
+**④ 验收**
+
+浏览器 CSSOM 前后定量：`calendar` hover `brightness(0.97)`→`none` + `color(srgb … / 0.9263)`、today 格 `rgb(227,222,237)`→`color(srgb 0.299 0.083 0.672 / 0.9263)`、`safari` tonal `brightness(0.96)`→`none`、`word` `:active` `brightness(1.08)`→`none` 而状态层 `rgba(255,255,255,0.12)` 仍在。**A/B 像素**：日历 hover 态全图差异 **0.184%**、峰值 **9/255**、bbox 精确落在 today-btn 区，零外溢。零 pageerror。
+
+守护 `tests/state-layer-v4-convergence.test.js` 7 例：裸亮度归零 / 立体投影与裸色令牌退役 / 语义性压暗零误伤 / 四处状态层消费面在盘 / today 底色特异性 / archive·chess 范式阳性对照 / I·V4 令牌计数只增不减。定向 **27/27**（连同 `flat-visual-l3`、`batch12`）。全套 **18 个 `--check`**（新增测试后按 §7.14 全集再生 `test-coverage-matrix`）、八项门禁、`tsc`、评分卡、`verify-dist`、`e2e-dist` 全绿。
+
+**⑤ 深挖但明确不动：classic 合体态模糊语义**
+
+真手势链实拍：classic 模式点击状态栏展开，`ppBlurUnderlay.on` 为 `inset:0 / 1280×820 / z=849 / blur(20px) saturate(1.8)`，整屏落在应用窗口之上、overlay(z=850) 之下 —— 与用户第一张图标注的「模糊掉了」一致。
+
+权威核对：`OverlayShade.kt` L91 `OverlayScrim(showBackgroundColor = enableTransparency)`、L235–241 `panelBackground(transparencyEnabled) = Color(shadePanel(blurSupported = transparencyEnabled, withScrim = false))`，**「shade 背后内容/壁纸经模糊透出」有真值依据**，所以全屏 depth-blur 本身不是 bug。但 `shadePanel()` 函数体不在这批 A17 快照里（13 份原文无一含其定义），**20px 半径是 v7.32 性能妥协（32→20）、`saturate(1.8)` 是项目自造强化层**，二者均无权威原文可对齐。按「不改良、无真源不改真值」，本轮**只登记证据边界、不动代码**：要裁决需先补 `ShadeColors.kt` / `BlurUtils` 原文。
+
+**未动 / 登记**：谁承担标题与 104px 叠加带专项裁决、`page-stack` 架构级卡顿主因、28 条 backup 分支、外链跨域边界、字体接入 / 涟漪 `1/n` / 试验田 26 组件封存。

@@ -81,7 +81,8 @@
         .wd-btn { flex: 1; height: 48px; border-radius: var(--md-r-full, 999px); border: none; cursor: pointer;
                   font-size: 15px; font-weight: 700; font-family: inherit;
                   transition: transform 130ms var(--md-easing-spring-legacy, cubic-bezier(.34,1.56,.64,1)), filter 130ms; }
-        .wd-btn:active { transform: scale(.94); filter: brightness(1.08); }
+        /* §7.30：按压反馈已由下方 V4 状态层（#306 批 2）承担，退役叠加的裸亮度 */
+        .wd-btn:active { transform: scale(.94); }
         .wd-know { background: var(--wd-accent); color: var(--md-on-primary, #fff); }
         .wd-fuzzy { background: var(--wd-chip); color: var(--wd-chip-text); }
         .wd-no { background: var(--wd-err-bg); color: var(--wd-err-text); }

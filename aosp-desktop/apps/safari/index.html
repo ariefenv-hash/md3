@@ -45,7 +45,7 @@
   --error: var(--md-error);
   --inverse-surface: var(--md-surface-container-highest);
   --inverse-on-surface: var(--md-on-surface);
-  --shadow: rgba(0,0,0,0.15);
+  /* §7.30：裸色 --shadow 随唯一消费点（filled:hover 立体投影）一并退役 */
 }
 * { box-sizing: border-box; -webkit-font-smoothing: antialiased; }
 html, body {
@@ -93,9 +93,10 @@ html, body {
 .icon-btn:active:not(:disabled) { background: var(--md-surface-container-highest); }
 .icon-btn:disabled { opacity: 0.38; cursor: not-allowed; }
 .icon-btn.filled { background: var(--md-primary); color: var(--md-on-primary); }
-.icon-btn.filled:hover { filter: brightness(1.05); box-shadow: 0 1px 3px var(--shadow); }
+/* §7.30 V4 状态层收口：filled / tonal hover 由裸亮度+立体投影改 M3 状态层，范式同 archive/chess */
+.icon-btn.filled:hover { background: color-mix(in srgb, var(--md-primary) 92%, var(--md-state-hover, transparent)); }
 .icon-btn.tonal { background: var(--md-secondary-container); color: var(--md-on-secondary-container); }
-.icon-btn.tonal:hover { background: var(--md-secondary-container); filter: brightness(0.96); }
+.icon-btn.tonal:hover { background: color-mix(in srgb, var(--md-secondary-container) 92%, var(--md-state-hover, transparent)); }
 .icon-btn .material-symbols-rounded { font-size: 22px; }
 
 /* ===== Tab ===== */

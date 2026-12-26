@@ -94,7 +94,8 @@
       transition: background .15s;
       flex-shrink: 0;
     }
-    .today-btn:hover { filter: brightness(.97); }
+    /* §7.30 V4 状态层收口：退役裸亮度滤镜，与 archive/chess 已建立的 color-mix 同款范式 */
+    .today-btn:hover { background: color-mix(in srgb, var(--md-primary-container) 92%, var(--md-state-hover, transparent)); }
 
     /* ==================== 视图栈（v7.25：日历主页 → 当日笔记 → 编辑器） ====================
        v7.31 修复：视图必须自带不透明底色 —— PBNav 揭示层设计下层视图在场，
@@ -147,7 +148,8 @@
     }
     .date-cell:hover { background: var(--md-surface-container-high); }
     .date-cell--today { background: var(--md-primary); color: var(--md-on-primary); }
-    .date-cell--today:hover { filter: brightness(1.1); }
+    /* §7.30：同时守住 today 底色不被 .date-cell:hover 的 surface-container-high 覆盖 */
+    .date-cell--today:hover { background: color-mix(in srgb, var(--md-primary) 92%, var(--md-state-hover, transparent)); }
     .date-cell--selected:not(.date-cell--today) {
       background: var(--md-primary-container); color: var(--md-on-primary-container);
     }

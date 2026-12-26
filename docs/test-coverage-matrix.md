@@ -9,7 +9,7 @@
 - 应用定义：**43**（iframe 33 / native 10）
 - core 出口（`window.__*Core` 范式）：**40** 个，被 vitest 消费 **40** 个（覆盖率 100%）
 - 应用档位：core-full **34** / core-gap **0** / ref-only **9** / zero-touch **0**（其中高频 P0 **0**）
-- 测试文件：344 个（tests/*.test.js）
+- 测试文件：345 个（tests/*.test.js）
 
 ## 应用 × core × 测试触达矩阵
 
@@ -32,10 +32,10 @@
 | appstore | 应用商店 | native | — | `asCatalogCore` | 1/1 | 0 | 5 | core-full |
 | stocks | 股票 | iframe | stocks | `stocksCore` | 1/1 | 4 | 11 | core-full |
 | shortcuts | 快捷指令 | iframe | shortcuts | `shortcutsCore` | 1/1 | 2 | 16 | core-full |
-| threes | 小三传奇 | iframe | threes | `threesCore` | 1/1 | 5 | 17 | core-full |
+| threes | 小三传奇 | iframe | threes | `threesCore` | 1/1 | 5 | 18 | core-full |
 | dice | 掷骰子 | iframe | dice | `diceCore` | 1/1 | 7 | 19 | core-full |
 | flow11 | Flow 11 | iframe | flow11 | `flow11Core` | 1/1 | 4 | 15 | core-full |
-| safari | 浏览器 | iframe | safari | `safariCore` | 1/1 | 4 | 22 | core-full |
+| safari | 浏览器 | iframe | safari | `safariCore` | 1/1 | 4 | 23 | core-full |
 | phone | 电话 | iframe | phone | `phoneCore` | 1/1 | 4 | 32 | core-full |
 | facetime | Meet | native | — | — | — | 0 | 2 | ref-only |
 | contacts | 通讯录 | iframe | contacts | `contactsCore` | 1/1 | 5 | 19 | core-full |
@@ -47,7 +47,7 @@
 | recorder | 录音机 | iframe | stt | `recorderCore`、`sttCore` | 2/2 | 3 | 6 | core-full |
 | installer | 安装包 | native | — | `installerCore` | 1/1 | 0 | 10 | core-full |
 | reaction | 反应力测试 | iframe | reaction | `rxCore` | 1/1 | 1 | 14 | core-full |
-| word | 每日单词 | iframe | word | `wordCore` | 1/1 | 3 | 21 | core-full |
+| word | 每日单词 | iframe | word | `wordCore` | 1/1 | 3 | 22 | core-full |
 | terminal | 终端 | iframe | terminal | `terminalCore` | 1/1 | 8 | 26 | core-full |
 | codeEditor | 代码编辑器 | iframe | code-editor | `codeEditorCore` | 1/1 | 4 | 10 | core-full |
 | midiPlayer | MIDI 播放器 | iframe | midi-player | `midiPlayerCore` | 1/1 | 6 | 12 | core-full |
@@ -56,7 +56,7 @@
 | driving | 驾考题库 | iframe | driving | `drivingCore` | 1/1 | 3 | 20 | core-full |
 | typing | 打字练习 | iframe | typing | `typingCore`、`wordCore` | 2/2 | 5 | 21 | core-full |
 | markdown | Markdown | iframe | markdown | `markdownCore` | 1/1 | 4 | 17 | core-full |
-| chess | Chess | iframe | chess | `chessCore` | 1/1 | 7 | 28 | core-full |
+| chess | Chess | iframe | chess | `chessCore` | 1/1 | 7 | 29 | core-full |
 | clock93 | 时钟 9.3 | iframe | clock-app | — | — | 8 | 7 | ref-only |
 
 ## 共享层 core（零单应用归属，如实登记）
