@@ -31,7 +31,7 @@
 | wallet | Google 钱包 | native | — | — | — | 0 | 2 | ref-only |
 | appstore | 应用商店 | native | — | `asCatalogCore` | 1/1 | 0 | 5 | core-full |
 | stocks | 股票 | iframe | stocks | `stocksCore` | 1/1 | 4 | 11 | core-full |
-| shortcuts | 快捷指令 | iframe | shortcuts | `shortcutsCore` | 1/1 | 2 | 15 | core-full |
+| shortcuts | 快捷指令 | iframe | shortcuts | `shortcutsCore` | 1/1 | 2 | 16 | core-full |
 | threes | 小三传奇 | iframe | threes | `threesCore` | 1/1 | 5 | 17 | core-full |
 | dice | 掷骰子 | iframe | dice | `diceCore` | 1/1 | 7 | 19 | core-full |
 | flow11 | Flow 11 | iframe | flow11 | `flow11Core` | 1/1 | 4 | 15 | core-full |
