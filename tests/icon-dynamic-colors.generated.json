@@ -157,27 +157,11 @@
       ]
     },
     "music": {
-      "dynamic": 6,
+      "dynamic": 2,
       "colors": [
         {
           "orig": "#0284C7",
           "decl": "fill:hsl(calc(var(--md-h,215) - 14.59) 98.01% 39.41%)"
-        },
-        {
-          "orig": "#0369A1",
-          "decl": "fill:hsl(calc(var(--md-h,215) - 13.73) 96.34% 32.16%)"
-        },
-        {
-          "orig": "#0369A1",
-          "decl": "fill:hsl(calc(var(--md-h,215) - 13.73) 96.34% 32.16%)"
-        },
-        {
-          "orig": "#0369A1",
-          "decl": "fill:hsl(calc(var(--md-h,215) - 13.73) 96.34% 32.16%)"
-        },
-        {
-          "orig": "#0369A1",
-          "decl": "fill:hsl(calc(var(--md-h,215) - 13.73) 96.34% 32.16%)"
         },
         {
           "orig": "#0369A1",
