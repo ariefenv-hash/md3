@@ -38,7 +38,7 @@
 | safari | 浏览器 | iframe | safari | `safariCore` | 1/1 | 4 | 23 | core-full |
 | phone | 电话 | iframe | phone | `phoneCore` | 1/1 | 4 | 32 | core-full |
 | facetime | Meet | native | — | — | — | 0 | 2 | ref-only |
-| contacts | 通讯录 | iframe | contacts | `contactsCore` | 1/1 | 5 | 19 | core-full |
+| contacts | 通讯录 | iframe | contacts | `contactsCore` | 1/1 | 5 | 24 | core-full |
 | findmy | 查找我的设备 | native | — | — | — | 0 | 2 | ref-only |
 | translate | 翻译 | iframe | translate | `translateCore` | 1/1 | 10 | 69 | core-full |
 | game2048 | 2048 接龙 | iframe | game2048 | `game2048Core` | 1/1 | 4 | 18 | core-full |
