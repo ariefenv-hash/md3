@@ -223,7 +223,7 @@ describe('v8.51 #56 注册链：五件套', () => {
     expect(FIXTURE.icons['midi-player'].dynamic).toBe(5);
     expect(FIXTURE.icons['midi-player'].colors).toHaveLength(5);
     const total = Object.values(FIXTURE.icons).reduce((s, v) => s + (v.colors || []).length, 0);
-    expect(total).toBe(225); // 退役 9 枚图标随户口一并移除：282 → 226；音乐品牌青绿角标退役 226 → 225
+    expect(total).toBe(221); // §7.33 音乐双音符五件拼图合一为单 path：music.colors 6 → 2，225 → 221（与 app-icons 全库口径同源）
   });
 });
 
