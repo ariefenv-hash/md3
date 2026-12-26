@@ -878,3 +878,23 @@ private fun calculateArrowPath(dx, dy): Path {
 **未动 / 登记**：状态栏双栏同坐标重叠与 104px 叠加带（L2「谁承担标题」专项裁决）；Flow 11 高光与扁平化、状态栏图标单源、classic 合体态模糊语义、卡顿架构级主因（page-stack 全量重建）；`tone-bridge --check` 依赖 `/tmp/tone-keys.json` 的既有环境噪声；字体接入、涟漪 `1/n` 超越项、28 条 backup 分支。
 
 **§7.14 续记（首推 CI 红灯）**：`7a7e953` 首推 `test` 挂一条——`tests/midi-player.test.js:226` 的「全库动态色总数 226」是第三处总数锚（前两处在 `app-icons.test.js`），本轮退役音乐角标只重锚了两处。CI annotations 精确定位后改为 225 并补注。教训更新：水位重锚的检索面是**全库断言字面量**（含非图标域测试文件），不是「同主题测试文件」；与 §7.14「`--check` 覆盖按支持 `--check` 的脚本全集取」同属一类盲区。
+
+### §7.26 L0 分栏准入标尺 + L2 状态栏图标单源（2026-12-26「继续」轮）
+
+承接全量审查（基线 `b8d4af0`）与 L0–L4 分解：本批只做 **L0 口径先行** 与 **L2 中可确定性收敛的图标单源**，「谁承担标题」结构裁决不动。
+
+**① L0：「分栏须有第二栏实体内容」落生成件**
+新增 `scripts/gen-pane-admission.mjs` → `docs/audits/pane-admission.json/.md` + 基线回退闸。报告级并行段，与 A–I / V / J / K / D / S 独立，不进 ITEM_KEYS、不进 hardFailures、不改既有阈值。三键判据取 `@media(min-width:760px)` 块内 CSS：P1 双轨声明、P2 第二栏实体（显式 `grid-column:2` / `grid-template-areas` 双列 / 多规则区域落位 / 侧栏类规则且排除容器自身 gtc 声明）、P3 整行跨列**仅作信息列**（顶栏跨列是 AOSP 合理语义，首版当否决项时误伤 calculator / contacts / weather）。
+开卡实测 36 应用：**成立 17 / 待复核 5（calendar、reaction、reminders、safari、stocks）/ 单列声明 7 / 无断点 7**；§7.25 撤假双列的电话、信息归单列声明；reminders 经「sideRules 排除容器自身」修正后回到待复核，与 §7.21 审查一致。口径边界明写：静态 CSS 启发式，不读运行时 DOM，待复核是候选清单而非自动违规判定。
+
+**② L2a：状态栏图标单源**
+`aosp-desktop/index.html` 两处静态 `5G` 纯文本（`font-size:11px` 内联）退役为 `.status-icon.mobile-data-badge` 空接线位，统一由 `status-bar.js renderMobileBadge()` 填矢量；`status-bar.css` 立 `--md-sb-icon-size:16px` 唯一出口（`.status-icon svg` 消费），徽章保留 AOSP `ic_5g_mobiledata` 族宽扁 **20×13**（此前被 16×16 方盒拉伸失真，即「图标大小参差不齐」的渲染根因）。`mobileBadgeSvg` 的 `viewBox="0 0 32 20" width="20" height="13"` 真值一字未动。
+无头 Chromium 实跑：普通图标 computed 16×16（4 种 viewBox 渲染统一）、两处 badge 20×13 / 32×20 不失真、静态 5G 文本 0；残留 11px 仅为隐藏态 `.privacy-chip`（AOSP 隐私 chip 独立口径，非图标位）。
+
+**③ 一处证据更正（不擅改结构）**
+此前实拍「两条状态栏同坐标 (0,0,1440,42)/(0,0,1440,38) 重叠」经复核：桌面稳态 `.app-window` 与 `.app-window-status-bar` 均为 `visibility:hidden`，`app-window.js` 开窗稳态 `statusBar.opacity=0` / 关窗 `=1` 互斥链在位——**同坐标是 DOM 几何，不是稳态视觉重叠**。此前截图应属 shade 退出/开合过渡态或锁屏态，动态相位需专项复拍后再判；本批不改 z 序、不改几何、不替用户拍「谁承担标题」的板。
+
+**④ 门禁与水位**
+新增 2 测试文件后按 §7.14 教训做全集再生：`test-coverage-matrix`、`audit-docs-index --write`（递归 821 件）。实测定向 **14/14**、全套 **18 个 `--check` 零漂移**、`check:docs-index` / `check:comments` / `check:workflows` / `check:version 7/7` / `check:manifest 27/27` / `check:motion` / `check:dist-parity 5/5` / `tsc` / `verify-dist` 五通道 / `e2e-dist 38/38` / precache **529** 全绿。新增 `package.json` 闸 `check:pane-admission` 与守护测试（含基线回退负向钩子：注入不成立项必红、恢复后通过）。
+
+**未动 / 登记**：谁承担标题与 104px 叠加带专项裁决、shade 退出相位动态复拍、待复核 5 家的人工复核、Flow 11 去高光与小游戏扁平化、classic 合体态模糊语义、`page-stack` 架构级卡顿主因、内容密度剩余 18 家、28 条 backup 分支、外链跨域边界、字体接入 / 涟漪 `1/n` / 试验田 26 组件封存。

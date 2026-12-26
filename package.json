@@ -30,6 +30,7 @@
     "check:dist-parity": "node scripts/check-dist-parity.mjs",
     "check:docs-index": "node scripts/audit-docs-index.mjs",
     "check:apps-doc": "node scripts/gen-apps-doc.mjs --check",
+    "check:pane-admission": "node scripts/gen-pane-admission.mjs --check",
     "check:keymap": "node scripts/gen-keymap-doc.mjs --check",
     "triage:missing": "node scripts/missing-refs-triage.mjs --write"
   },

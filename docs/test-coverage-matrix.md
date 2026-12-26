@@ -9,7 +9,7 @@
 - 应用定义：**43**（iframe 33 / native 10）
 - core 出口（`window.__*Core` 范式）：**40** 个，被 vitest 消费 **40** 个（覆盖率 100%）
 - 应用档位：core-full **34** / core-gap **0** / ref-only **9** / zero-touch **0**（其中高频 P0 **0**）
-- 测试文件：340 个（tests/*.test.js）
+- 测试文件：342 个（tests/*.test.js）
 
 ## 应用 × core × 测试触达矩阵
 
@@ -20,25 +20,25 @@
 | photos | 相册 | iframe | photos | `photoCore` | 1/1 | 5 | 27 | core-full |
 | settings | 设置 | native | — | `settingsCore` | 1/1 | 0 | 132 | core-full |
 | calendar | 日历 | iframe | calendar | `calendarCore` | 1/1 | 7 | 4 | core-full |
-| weather | 天气 | iframe | weather | `weatherCore` | 1/1 | 8 | 25 | core-full |
+| weather | 天气 | iframe | weather | `weatherCore` | 1/1 | 8 | 26 | core-full |
 | music | 音乐 | iframe | music | `lyricCore` | 1/1 | 10 | 39 | core-full |
-| calculator | 计算器 | iframe | calculator | `fxCore` | 1/1 | 5 | 18 | core-full |
+| calculator | 计算器 | iframe | calculator | `fxCore` | 1/1 | 5 | 19 | core-full |
 | camera | 相机 | iframe | camera | `cameraCore` | 1/1 | 8 | 34 | core-full |
-| map | 地图 | native | — | — | — | 0 | 134 | ref-only |
+| map | 地图 | native | — | — | — | 0 | 135 | ref-only |
 | notes | 备忘录 | iframe | notes | `notesCore` | 1/1 | 7 | 33 | core-full |
-| reminders | 提醒 | iframe | reminders | — | — | 6 | 16 | ref-only |
+| reminders | 提醒 | iframe | reminders | — | — | 6 | 17 | ref-only |
 | health | Fit | native | — | — | — | 0 | 7 | ref-only |
 | wallet | Google 钱包 | native | — | — | — | 0 | 2 | ref-only |
 | appstore | 应用商店 | native | — | `asCatalogCore` | 1/1 | 0 | 5 | core-full |
-| stocks | 股票 | iframe | stocks | `stocksCore` | 1/1 | 4 | 10 | core-full |
+| stocks | 股票 | iframe | stocks | `stocksCore` | 1/1 | 4 | 11 | core-full |
 | shortcuts | 快捷指令 | iframe | shortcuts | `shortcutsCore` | 1/1 | 2 | 14 | core-full |
 | threes | 小三传奇 | iframe | threes | `threesCore` | 1/1 | 5 | 15 | core-full |
 | dice | 掷骰子 | iframe | dice | `diceCore` | 1/1 | 7 | 17 | core-full |
 | flow11 | Flow 11 | iframe | flow11 | `flow11Core` | 1/1 | 4 | 13 | core-full |
-| safari | 浏览器 | iframe | safari | `safariCore` | 1/1 | 4 | 20 | core-full |
-| phone | 电话 | iframe | phone | `phoneCore` | 1/1 | 4 | 31 | core-full |
+| safari | 浏览器 | iframe | safari | `safariCore` | 1/1 | 4 | 21 | core-full |
+| phone | 电话 | iframe | phone | `phoneCore` | 1/1 | 4 | 32 | core-full |
 | facetime | Meet | native | — | — | — | 0 | 2 | ref-only |
-| contacts | 通讯录 | iframe | contacts | `contactsCore` | 1/1 | 5 | 18 | core-full |
+| contacts | 通讯录 | iframe | contacts | `contactsCore` | 1/1 | 5 | 19 | core-full |
 | findmy | 查找我的设备 | native | — | — | — | 0 | 2 | ref-only |
 | translate | 翻译 | iframe | translate | `translateCore` | 1/1 | 10 | 68 | core-full |
 | game2048 | 2048 接龙 | iframe | game2048 | `game2048Core` | 1/1 | 4 | 16 | core-full |
@@ -52,8 +52,8 @@
 | codeEditor | 代码编辑器 | iframe | code-editor | `codeEditorCore` | 1/1 | 4 | 10 | core-full |
 | midiPlayer | MIDI 播放器 | iframe | midi-player | `midiPlayerCore` | 1/1 | 6 | 12 | core-full |
 | ocr | OCR 文字识别 | iframe | ocr | `ocrCore` | 1/1 | 5 | 19 | core-full |
-| radio | 收音机 | iframe | radio | `radioCore` | 1/1 | 3 | 22 | core-full |
-| driving | 驾考题库 | iframe | driving | `drivingCore` | 1/1 | 3 | 19 | core-full |
+| radio | 收音机 | iframe | radio | `radioCore` | 1/1 | 3 | 23 | core-full |
+| driving | 驾考题库 | iframe | driving | `drivingCore` | 1/1 | 3 | 20 | core-full |
 | typing | 打字练习 | iframe | typing | `typingCore`、`wordCore` | 2/2 | 5 | 21 | core-full |
 | markdown | Markdown | iframe | markdown | `markdownCore` | 1/1 | 4 | 17 | core-full |
 | chess | Chess | iframe | chess | `chessCore` | 1/1 | 7 | 28 | core-full |

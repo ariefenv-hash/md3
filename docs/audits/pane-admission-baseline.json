@@ -1,0 +1,22 @@
+{
+  "note": "L0 开卡水位：曾成立项掉线即硬失败",
+  "apps": [
+    "calculator",
+    "camera",
+    "chess",
+    "contacts",
+    "dice",
+    "driving",
+    "flow11",
+    "game2048",
+    "midi-player",
+    "ocr",
+    "python",
+    "radio",
+    "stt",
+    "threes",
+    "typing",
+    "weather",
+    "word"
+  ]
+}

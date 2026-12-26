@@ -108,9 +108,19 @@ body.light-theme:has(#pullPanelsOverlay.active) .status-bar .battery-pill {
   justify-content: center;
   line-height: 1;
 }
+/* L2 状态栏图标单源口径：普通图标统一 16×16 方盒（--md-sb-icon-size 唯一出口）；
+   移动数据徽章沿用 AOSP ic_5g_mobiledata 族宽扁 20×13 视口，不被方盒拉伸失真。
+   退役 index.html 两处 11px 纯文本 5G，统一由 status-bar.js renderMobileBadge 填矢量。 */
+.status-bar,
+.app-window-status-bar,
+.panel-status-bar { --md-sb-icon-size: 16px; }
 .status-icon svg {
-  width: 16px;
-  height: 16px;
+  width: var(--md-sb-icon-size, 16px);
+  height: var(--md-sb-icon-size, 16px);
+}
+.status-icon.mobile-data-badge svg {
+  width: 20px;
+  height: 13px;
 }
 
 /* MD3 风格电量胶囊 (Battery Pill) */

@@ -1,0 +1,387 @@
+{
+  "generator": "scripts/gen-pane-admission.mjs",
+  "issue": 300,
+  "note": "平板分栏「第二栏实体内容」准入标尺（L0）；报告级并行段，不进 ITEM_KEYS / hardFailures，不改既有阈值",
+  "discipline": "单真源禁手改；--check 逐字节对账；基线回退闸只许朝「成立」收敛",
+  "breakpoint": "760px",
+  "keys": {
+    "P1": "双轨声明",
+    "P2": "第二栏实体",
+    "P3": "无整行跨列（信息列，不否决）"
+  },
+  "tiers": [
+    "成立",
+    "待复核",
+    "单列声明",
+    "无断点"
+  ],
+  "appsCount": 36,
+  "tally": {
+    "成立": 17,
+    "待复核": 5,
+    "单列声明": 7,
+    "无断点": 7
+  },
+  "apps": [
+    {
+      "id": "archive",
+      "blocks": 1,
+      "tracks": 0,
+      "p1": false,
+      "p2": false,
+      "p3": true,
+      "rules": 1,
+      "tier": "单列声明"
+    },
+    {
+      "id": "books",
+      "blocks": 0,
+      "tracks": 0,
+      "p1": false,
+      "p2": false,
+      "p3": true,
+      "rules": 0,
+      "tier": "无断点"
+    },
+    {
+      "id": "calculator",
+      "blocks": 1,
+      "tracks": 2,
+      "p1": true,
+      "p2": true,
+      "p3": false,
+      "rules": 8,
+      "tier": "成立"
+    },
+    {
+      "id": "calendar",
+      "blocks": 1,
+      "tracks": 2,
+      "p1": true,
+      "p2": false,
+      "p3": true,
+      "rules": 2,
+      "tier": "待复核"
+    },
+    {
+      "id": "camera",
+      "blocks": 1,
+      "tracks": 2,
+      "p1": true,
+      "p2": true,
+      "p3": true,
+      "rules": 7,
+      "tier": "成立"
+    },
+    {
+      "id": "chess",
+      "blocks": 1,
+      "tracks": 2,
+      "p1": true,
+      "p2": true,
+      "p3": true,
+      "rules": 5,
+      "tier": "成立"
+    },
+    {
+      "id": "clock-app",
+      "blocks": 0,
+      "tracks": 0,
+      "p1": false,
+      "p2": false,
+      "p3": true,
+      "rules": 0,
+      "tier": "无断点"
+    },
+    {
+      "id": "code-editor",
+      "blocks": 1,
+      "tracks": 0,
+      "p1": false,
+      "p2": true,
+      "p3": true,
+      "rules": 4,
+      "tier": "单列声明"
+    },
+    {
+      "id": "contacts",
+      "blocks": 1,
+      "tracks": 2,
+      "p1": true,
+      "p2": true,
+      "p3": false,
+      "rules": 14,
+      "tier": "成立"
+    },
+    {
+      "id": "dice",
+      "blocks": 1,
+      "tracks": 2,
+      "p1": true,
+      "p2": true,
+      "p3": true,
+      "rules": 2,
+      "tier": "成立"
+    },
+    {
+      "id": "driving",
+      "blocks": 1,
+      "tracks": 2,
+      "p1": true,
+      "p2": true,
+      "p3": true,
+      "rules": 9,
+      "tier": "成立"
+    },
+    {
+      "id": "flow11",
+      "blocks": 1,
+      "tracks": 2,
+      "p1": true,
+      "p2": true,
+      "p3": true,
+      "rules": 10,
+      "tier": "成立"
+    },
+    {
+      "id": "game2048",
+      "blocks": 1,
+      "tracks": 2,
+      "p1": true,
+      "p2": true,
+      "p3": true,
+      "rules": 9,
+      "tier": "成立"
+    },
+    {
+      "id": "markdown",
+      "blocks": 1,
+      "tracks": 0,
+      "p1": false,
+      "p2": false,
+      "p3": true,
+      "rules": 1,
+      "tier": "单列声明"
+    },
+    {
+      "id": "messages",
+      "blocks": 1,
+      "tracks": 1,
+      "p1": false,
+      "p2": false,
+      "p3": true,
+      "rules": 1,
+      "tier": "单列声明"
+    },
+    {
+      "id": "midi-player",
+      "blocks": 1,
+      "tracks": 2,
+      "p1": true,
+      "p2": true,
+      "p3": true,
+      "rules": 6,
+      "tier": "成立"
+    },
+    {
+      "id": "music",
+      "blocks": 0,
+      "tracks": 0,
+      "p1": false,
+      "p2": false,
+      "p3": true,
+      "rules": 0,
+      "tier": "无断点"
+    },
+    {
+      "id": "notes",
+      "blocks": 0,
+      "tracks": 0,
+      "p1": false,
+      "p2": false,
+      "p3": true,
+      "rules": 0,
+      "tier": "无断点"
+    },
+    {
+      "id": "ocr",
+      "blocks": 1,
+      "tracks": 2,
+      "p1": true,
+      "p2": true,
+      "p3": true,
+      "rules": 8,
+      "tier": "成立"
+    },
+    {
+      "id": "pdf",
+      "blocks": 1,
+      "tracks": 0,
+      "p1": false,
+      "p2": false,
+      "p3": true,
+      "rules": 1,
+      "tier": "单列声明"
+    },
+    {
+      "id": "phone",
+      "blocks": 1,
+      "tracks": 1,
+      "p1": false,
+      "p2": false,
+      "p3": false,
+      "rules": 2,
+      "tier": "单列声明"
+    },
+    {
+      "id": "photos",
+      "blocks": 0,
+      "tracks": 0,
+      "p1": false,
+      "p2": false,
+      "p3": true,
+      "rules": 0,
+      "tier": "无断点"
+    },
+    {
+      "id": "python",
+      "blocks": 1,
+      "tracks": 2,
+      "p1": true,
+      "p2": true,
+      "p3": true,
+      "rules": 10,
+      "tier": "成立"
+    },
+    {
+      "id": "radio",
+      "blocks": 1,
+      "tracks": 2,
+      "p1": true,
+      "p2": true,
+      "p3": true,
+      "rules": 7,
+      "tier": "成立"
+    },
+    {
+      "id": "reaction",
+      "blocks": 1,
+      "tracks": 2,
+      "p1": true,
+      "p2": false,
+      "p3": true,
+      "rules": 2,
+      "tier": "待复核"
+    },
+    {
+      "id": "reminders",
+      "blocks": 1,
+      "tracks": 2,
+      "p1": true,
+      "p2": false,
+      "p3": false,
+      "rules": 2,
+      "tier": "待复核"
+    },
+    {
+      "id": "safari",
+      "blocks": 1,
+      "tracks": 2,
+      "p1": true,
+      "p2": false,
+      "p3": true,
+      "rules": 1,
+      "tier": "待复核"
+    },
+    {
+      "id": "shortcuts",
+      "blocks": 0,
+      "tracks": 0,
+      "p1": false,
+      "p2": false,
+      "p3": true,
+      "rules": 0,
+      "tier": "无断点"
+    },
+    {
+      "id": "stocks",
+      "blocks": 1,
+      "tracks": 2,
+      "p1": true,
+      "p2": false,
+      "p3": true,
+      "rules": 1,
+      "tier": "待复核"
+    },
+    {
+      "id": "stt",
+      "blocks": 1,
+      "tracks": 2,
+      "p1": true,
+      "p2": true,
+      "p3": true,
+      "rules": 7,
+      "tier": "成立"
+    },
+    {
+      "id": "terminal",
+      "blocks": 1,
+      "tracks": 0,
+      "p1": false,
+      "p2": true,
+      "p3": true,
+      "rules": 8,
+      "tier": "单列声明"
+    },
+    {
+      "id": "threes",
+      "blocks": 1,
+      "tracks": 2,
+      "p1": true,
+      "p2": true,
+      "p3": true,
+      "rules": 7,
+      "tier": "成立"
+    },
+    {
+      "id": "translate",
+      "blocks": 0,
+      "tracks": 0,
+      "p1": false,
+      "p2": false,
+      "p3": true,
+      "rules": 0,
+      "tier": "无断点"
+    },
+    {
+      "id": "typing",
+      "blocks": 1,
+      "tracks": 2,
+      "p1": true,
+      "p2": true,
+      "p3": true,
+      "rules": 8,
+      "tier": "成立"
+    },
+    {
+      "id": "weather",
+      "blocks": 1,
+      "tracks": 2,
+      "p1": true,
+      "p2": true,
+      "p3": false,
+      "rules": 7,
+      "tier": "成立"
+    },
+    {
+      "id": "word",
+      "blocks": 1,
+      "tracks": 2,
+      "p1": true,
+      "p2": true,
+      "p3": true,
+      "rules": 6,
+      "tier": "成立"
+    }
+  ]
+}
