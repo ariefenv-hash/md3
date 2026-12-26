@@ -76,7 +76,8 @@ button:focus-visible,.column:focus-visible{outline:2px solid var(--sol-primary);
 }
 .icon-btn:active{transform:scale(.9)}
 .icon-btn.ai-btn.active{
-  background:linear-gradient(135deg,var(--sol-secondary),var(--sol-primary));color:#fff;
+  /* §7.28 扁平化：渐变面改实色主容器，发光 pulse 改状态环 */
+  background:var(--sol-primary);color:var(--md-on-primary,#fff);
   border-color:var(--sol-tertiary);animation:pulse 1s infinite alternate;
 }
 .ui-svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block}
@@ -139,7 +140,7 @@ button:focus-visible,.column:focus-visible{outline:2px solid var(--sol-primary);
 .card[data-val="256"]{background:#0083B0;color:#FFF;font-size:calc(var(--fs)*.85)}
 .card[data-val="512"]{background:#006C94;color:#FFF;font-size:calc(var(--fs)*.85)}
 .card[data-val="1024"]{background:#005273;color:#D8F8FF;font-size:calc(var(--fs)*.7)}
-.card[data-val="2048"]{background:#072B3B;color:#00E5FF;border:1.5px solid #00E5FF;box-shadow:0 0 14px rgba(0,229,255,.45);font-size:calc(var(--fs)*.7)}
+.card[data-val="2048"]{background:#072B3B;color:#00E5FF;border:1.5px solid #00E5FF;box-shadow:0 0 0 2px var(--sol-tertiary);font-size:calc(var(--fs)*.7)}
 .card.wildcard{background:linear-gradient(145deg,#00b4db,#00769a);color:#fff;border-color:rgba(255,255,255,.85)}
 .card.special-bomb{background:#2a1b1b;color:#ff5555;border-color:#ff5555}
 .card.special-double{background:#e67e22;color:#fff}
@@ -256,7 +257,7 @@ button:focus-visible,.column:focus-visible{outline:2px solid var(--sol-primary);
   .side-hint{font-size:10px;line-height:1.6;color:var(--text-secondary)}
 }
 
-@keyframes pulse{to{box-shadow:0 0 18px color-mix(in srgb,var(--sol-tertiary) 90%,transparent)}}
+@keyframes pulse{to{box-shadow:0 0 0 3px var(--sol-tertiary)}}
 @keyframes pop{50%{transform:scale(1.22)}100%{transform:scale(1)}}
 @keyframes bump{50%{transform:scale(1.15)}}
 @keyframes floatScore{to{opacity:0;transform:translate(-50%,-42px)}}

@@ -54,7 +54,7 @@
     .icon-btn:hover { background: var(--md-primary-container); color: var(--md-on-primary-container); }
 
     /* Universal Display */
-    .display-area { padding: 16px 28px; text-align: right; display: flex; flex-direction: column; justify-content: flex-end; height: 22vh; min-height: 140px; background: linear-gradient(180deg, rgba(255,255,255,0.2) 0%, var(--md-primary-container) 100%); border-bottom: 1px solid var(--calc-glass-outline); cursor: pointer; }
+    .display-area { padding: 16px 28px; text-align: right; display: flex; flex-direction: column; justify-content: flex-end; height: 22vh; min-height: 140px; /* §7.28 扁平化：白高光渐变改实色主容器面 */ background: var(--md-primary-container); border-bottom: 1px solid var(--calc-glass-outline); cursor: pointer; }
     .game-badge-header { display: none; align-items: center; justify-content: space-between; width: 100%; margin-bottom: auto; padding-top: 4px; }
     .game-badge-header.active { display: flex; }
     .badge-chip { padding: 4px 12px; border-radius: var(--radius-l); font-size: 0.8rem; font-weight: 700; display: inline-flex; align-items: center; gap: 4px; backdrop-filter: blur(8px);-webkit-backdrop-filter: blur(8px); cursor: pointer; transition: var(--transition); }

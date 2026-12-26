@@ -304,12 +304,9 @@
       transform: scale(1.2);
       box-shadow: 0 0 0 3px var(--md-primary, #a8c7fa), 0 6px 16px rgba(0, 0, 0, 0.3); /* §7.27 去高光：白光晕改 M3 主色状态环 */
       z-index: 20;
-      animation: gemPulse 0.8s infinite alternate ease-in-out;
+      /* §7.28 扁平化：gemPulse 亮度发光脉冲退役，选中态由 M3 状态环 + scale 静态表达 */
     }
-    @keyframes gemPulse {
-      from { filter: brightness(1); }
-      to { filter: brightness(1.3); }
-    }
+
 
     /* 晶石等级配色表 (Morandi x Material You 宝石体系)
        #181 ②豁免口径：棋子身份色板（gem-lvl/gem-special/canvas glowColors/badge-11 徽标）
@@ -347,8 +344,9 @@
       animation: bombFuse 1s infinite alternate;
     }
     @keyframes bombFuse {
-      from { filter: brightness(1); }
-      to { filter: brightness(1.25) drop-shadow(0 0 6px #ef4444); }
+      /* §7.28 扁平化：亮度+红色 drop-shadow 发光改 M3 错误色状态环 */
+      from { box-shadow: 0 0 0 0 var(--md-error, #f2b8b5); }
+      to { box-shadow: 0 0 0 3px var(--md-error, #f2b8b5); }
     }
     .gem-special-laser {
       background: linear-gradient(135deg, #0284c7, #38bdf8, #f0f9ff);

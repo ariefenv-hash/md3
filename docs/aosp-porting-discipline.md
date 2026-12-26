@@ -938,3 +938,35 @@ L0 判据补 **(e) 子块选择器规则**（断点块内除 gtc 规则外另有
 实测定向 **23/23**、全套 **18 个 `--check` 零漂移**、`check:pane-admission` / docs-index / comments / workflows / version 7/7 / manifest 27/27 / motion / dist-parity 5/5 / `tsc` / `verify-dist` 五通道 / **`e2e-dist 38/38`** / precache 529 全绿。
 
 **未动 / 登记**：谁承担标题与 104px 叠加带专项裁决、Flow 11 其余拟物动效（`gemPulse` brightness、`bombFuse`、身份色板渐变）与「其他一部分应用」的扁平化全扫、classic 合体态模糊语义、`page-stack` 架构级卡顿主因、内容密度剩余 18 家、28 条 backup 分支、外链跨域边界、字体接入 / 涟漪 `1/n` / 试验田 26 组件封存。
+
+### §7.28 L3 装饰性拟物层扁平化全扫（2026-12-26「继续」轮）
+
+承接 §7.27「Flow 11 去高光」与用户原话「还有其它一部分没有彻底将视觉动效改为扁平化 MD3，只是接入了部分组件」。本轮先做**全库 36 应用 CSSOM 拟物残留审计**，再按「装饰性 vs 语义性」分诊，只收敛前者，不动任何已豁免/可读性面。
+
+**① 审计口径与实测**
+
+无头 Chromium 逐应用加载，统计 computed `background-image` 渐变、`box-shadow` 发光/白色 inset、`filter` 的 `drop-shadow`/`brightness`，再加 `<style>` 文本里的关键帧字面量。TOP：flow11 26（全在身份色板/徽章渐变）、camera 6（取景器 scrim）、dice 6（金色身份色）、safari 4（快捷入口站点色）、music 3、threes 2，其余 ≤1。
+
+分诊结论：**渐变数量本身不是违规信号**——flow11 的 26 处是 `#181 ②` 已豁免的棋子身份色板（`gem-lvl-*` / `gem-special-*` / `badge-11` / `rainbowShift`），camera 的上下 scrim 是取景器可读性（已 `--md-scrim` 令牌化），safari/dice/books/music 的渐变分别是站点图标色、金色身份色板、网格线、唱片网格。真正的「装饰性拟物残留」集中在**发光动效、亮度脉冲、白高光渐变、立体厚度阴影**四类。
+
+**② 5 应用 11 处收敛**
+
+| 应用 | 退役 | 替代 |
+|---|---|---|
+| flow11 | `gemPulse` brightness 脉冲；`bombFuse` brightness+红 drop-shadow 发光 | 选中态仅留 M3 主色状态环 + scale；炸弹态改 `--md-error` 状态环脉冲 |
+| threes | `aiPulse`/`mergePop`/`settleRev` 三处 brightness 脉冲；`.tile` 的 `0 4px 0` 立体厚度层 | 仅留 M3 形状 scale 反馈；瓦片改既有 `--md-elevation-2` 海拔单面 |
+| game2048 | `.ai-btn.active` 双色渐变 + `pulse` 光晕；`2048` 瓦片青色外发光 | `--sol-primary` 实色主容器；`pulse` 与瓦片改 `--sol-tertiary` 状态环 |
+| music | `.empty-icon` 插画光晕 `drop-shadow` | 纯矢量扁平面 |
+| calculator | `.display-area` 白高光渐变 | `var(--md-primary-container)` 实色面 |
+
+**不动面（明确登记）**：flow11 身份色板与 `rainbowShift`、threes 暗角 scrim 与壁纸 `brightness(0.92)` 压暗、camera 取景器 scrim、dice `--gold-grad`、books/music 网格线与 mask 渐隐、各应用 hover/active 的轻微 brightness 状态反馈（属状态层近似，非发光装饰）。
+
+**③ 定量验证**
+
+改前/改后同源加载 CSSOM 对账：`filter:brightness` 字面量 flow11 **4→0**、threes **4→1**（仅壁纸压暗）；`drop-shadow` flow11/music **1→0** 各；立体厚度阴影 threes **1→0**；白高光渐变 calculator **1→0**；状态环 flow11 **1→2**、game2048 **2→4**；身份色板发光数 flow11 6 / game2048 2 原样不动。同参数截图像素差：game2048 0.062%、music 0.267%、calculator 15.123%（大面积显示区从渐变到实色的轻微亮度差，平均差仅 4.11）、flow11 7.699% / threes 4.821%（含游戏态与动画帧差异，非样式崩坏）。零 pageerror。
+
+**④ 门禁与水位**
+
+新增 `tests/flat-visual-l3.test.js` 13 例（阴性退役 + 阳性替代面 + 豁免面零改动三重守护）。按 §7.14 教训先做全库断言字面量检索，确认无其它测试锚定本批字面量；再按「新增测试文件 → 全集再生」补 `test-coverage-matrix`。定向 **13/13**（连同 §7.27 三文件复跑 31/31）、全套 **18 个 `--check` 零漂移**、八项 npm 门禁、`tsc`、评分卡 **36/36 A–I 与 V 达标 / hardFailures 0**（分档 25·6·5 与 §7.27 完全一致，零漂移）、`verify-dist` 五通道、`e2e-dist 38/38`、precache 529。
+
+**未动 / 登记**：谁承担标题与 104px 叠加带专项裁决、hover brightness 状态层近似统一、Flow 11 身份色板动效（`rainbowShift`）、classic 合体态模糊语义、`page-stack` 架构级卡顿主因、内容密度剩余 18 家、28 条 backup 分支、外链跨域边界、字体接入 / 涟漪 `1/n` / 试验田 26 组件封存。
