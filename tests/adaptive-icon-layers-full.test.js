@@ -283,66 +283,83 @@ describe('索引生成件与部署链', () => {
   });
 });
 
-// ==================== §7.32 音乐双音符：符干与符头面积重叠（放大断开根治） ====================
-describe('§7.32 · music 双音符符干接上两边符头', () => {
+// ==================== §7.33 音乐双音符：单一连续轮廓重构（拼接几何根治） ====================
+// 旧口径（§7.32）靠调 rect/circle/polygon 坐标让符干"压入"符头，边界始终不连续。
+// 新口径：音符是单条闭合 path 的并集轮廓，符头弧/两干/斜梁天然相接；
+// 旧断言按「零断言删除、零阈值放宽」重锚为新真值 + 旧拼接阴性 + 阳性替代锚。
+describe('§7.33 · music 双音符为单一连续闭合 path', () => {
   const fg = src(layer('music', 'foreground'));
   const mo = src(layer('music', 'monochrome'));
   const body = (blocks.find((b) => b.key === 'music') || {}).body || '';
-  /** 取所有 rect / circle / polygon 的数值属性 */
-  const parse = (s) => [...s.matchAll(/<(circle|rect|polygon)\b([^>]*)>/g)].map((m) => {
-    const attrs = Object.fromEntries([...m[2].matchAll(/([\w-]+)="([^"]*)"/g)].map(([, k, v]) => [k, v]));
-    return { tag: m[1], ...attrs };
-  });
-  const num = (v) => Number(v);
+  const D = 'M44 36 L64 28 L68 28 L68 52 C68 56.4 64.4 60 60 60 '
+          + 'C55.6 60 52 56.4 52 52 C52 47.6 55.6 44 60 44 '
+          + 'C61.5 44 62.9 44.4 64 45.1 L64 37.6 L48 44 L48 60 '
+          + 'C48 64.4 44.4 68 40 68 C35.6 68 32 64.4 32 60 '
+          + 'C32 55.6 35.6 52 40 52 C41.5 52 42.9 52.4 44 53.1 Z';
 
-  it('两根符干的左缘压进对应符头右缘（不再是切点相切）', () => {
-    const el = parse(fg);
-    const heads = el.filter((e) => e.tag === 'circle' && e.r === '7');
-    const stems = el.filter((e) => e.tag === 'rect' && e.width === '4' && e.height === '26');
-    expect(heads.length).toBe(2);
-    expect(stems.length).toBe(2);
-    // 符头按 y 排序：低音 (40,60) 配 y34 竖杆，高音 (60,52) 配 y26 竖杆
-    const pairs = [[heads.find((h) => h.cy === '60'), stems.find((r) => r.y === '34')],
-                   [heads.find((h) => h.cy === '52'), stems.find((r) => r.y === '26')]];
-    for (const [h, r] of pairs) {
-      expect(h).toBeTruthy(); expect(r).toBeTruthy();
-      const headRight = num(h.cx) + num(h.r);
-      const stemLeft = num(r.x), stemRight = num(r.x) + num(r.width);
-      const stemBottom = num(r.y) + num(r.height);
-      // 面积重叠：竖杆左缘严格小于符头右缘，且右缘越过圆心、y 区间与符头相交
-      expect(stemLeft).toBeLessThan(headRight);
-      expect(stemRight).toBeGreaterThan(num(h.cx));
-      expect(stemBottom).toBeGreaterThan(num(h.cy) - num(h.r));
-      // 真实重叠面积（矩形 ∩ 圆右半）非零：取竖杆左缘处圆内 y 跨度
-      const dx = headRight - stemLeft;                 // 压入深度
-      const halfChord = Math.sqrt(num(h.r) ** 2 - (num(h.r) - dx) ** 2);
-      expect(halfChord).toBeGreaterThan(0);
-      expect(stemBottom).toBeGreaterThan(num(h.cy) - halfChord);
+  it('真源 / foreground / monochrome 的 path 逐值同源，且是唯一音符图形元素', () => {
+    for (const t of [body, fg, mo]) {
+      expect(t).toContain(`d="${D}"`);
+      expect((t.match(/<path\b/g) || []).length).toBe(1);
+      // 旧拼接件全部退役：双圆符头 / 两根符干 rect / 斜梁 polygon
+      expect(t).not.toContain('<circle cx="40" cy="60"');
+      expect(t).not.toContain('<circle cx="60" cy="52"');
+      expect(t).not.toMatch(/<rect x="(?:44|47|64|67)"/);
+      expect(t).not.toContain('<polygon');
+      expect(t).not.toContain('x="47" y="34"');
+      expect(t).not.toContain('44,34 68,26 68,34 44,42');
+      expect(t).not.toContain('47,34 71,26');
     }
   });
-  it('横梁端点随符干同量平移，两端都压在竖杆上', () => {
-    const el = parse(fg);
-    const bar = el.find((e) => e.tag === 'polygon');
-    const stems = el.filter((e) => e.tag === 'rect' && e.width === '4' && e.height === '26');
-    expect(bar).toBeTruthy();
-    const xs = bar.points.split(/[\s,]+/).filter(Boolean).map(Number);
-    const xsOdd = xs.filter((_, i) => i % 2 === 0);
-    expect(Math.min(...xsOdd)).toBe(Number(stems.find((r) => r.y === '34').x));
-    expect(Math.max(...xsOdd)).toBe(Number(stems.find((r) => r.y === '26').x) + 4);
+  it('轮廓闭合、含符头圆弧与符干/梁直线，笔画宽度与视觉重心守恒', () => {
+    expect(D.trim().endsWith('Z')).toBe(true);
+    expect((D.match(/\bC/g) || []).length).toBe(8);          // 两符头各四段三次曲线
+    expect((D.match(/\bL/g) || []).length).toBe(6);          // 右干右缘 / 梁上边 / 右干顶 / 左干右缘 / 梁下边 / 右干左缘
+    // 左干 x∈[44,48]、右干 x∈[64,68]：宽 4；梁上下边各跨 (44,36)→(64,28) / (64,37.6)→(48,44)
+    expect(D.startsWith('M44 36')).toBe(true);
+    expect(D).toContain('L64 28 L68 28');
+    expect(D).toContain('L64 37.6 L48 44');
+    // 白黑胶圆底仍是主体，零偏移
+    for (const t of [body, fg, mo]) expect(t).toContain('<circle cx="50" cy="50" r="34"');
   });
-  it('真源 / foreground / monochrome 三组坐标逐值同源', () => {
-    for (const s of [body, fg, mo]) {
-      expect(s).toContain('x="44"');
-      expect(s).toContain('x="64"');
-      expect(s).toContain('44,34 68,26 68,34 44,42');
-      expect(s).not.toContain('x="47" y="34"');
-      expect(s).not.toContain('47,34 71,26');
+  it('单色层把整条轮廓挖成一处连续透明洞，tint 后露出完整音符剪影', () => {
+    const row = index.apps.find((r) => r.key === 'music');
+    expect(row.knockout).toEqual([1]);           // 白圆底索引 0，path 主轮廓索引 1
+    expect(row.dynamic).toBe(true);
+    expect(mo).toContain('<mask id="knockout-music"');
+    expect(mo).toContain('<defs>');
+    expect(mo).toContain('小元素挖空为反白标识位 1 处');
+    // 洞是完整 path 而非零碎小元素：mask 组内恰一件，且与 foreground 的 d 逐值同源
+    const mask = mo.match(/<mask\b[\s\S]*?<\/mask>/)[0];
+    expect((mask.match(/<path\b/g) || []).length).toBe(1);
+    expect(mask).toContain(`d="${D}"`);
+    expect(mask).not.toContain('<circle');
+    expect(mask).not.toContain('<rect x=');
+    // 主剪影组只剩白圆底（归一后实心），洞区由系统 tint 露浅底形成音符
+    const main = mo.replace(/<defs>[\s\S]*?<\/defs>/, '');
+    expect((main.match(/<circle\b/g) || []).length).toBe(1);
+    expect(main).not.toContain('<path');
+    expect(index.knockout_count).toBe(index.apps.reduce((n, r) => n + r.knockout.length, 0));
+  });
+  it('真源声明驱动、calendar / map 等「白圆 + path」套零误伤', () => {
+    expect(body).toContain('adaptive: outline-knockout');
+    expect(gen).toContain("l.includes('adaptive: outline-knockout')");
+    expect(index.note).toContain('outline-knockout');
+    for (const k of ['calendar', 'map']) {
+      expect(index.apps.find((r) => r.key === k).knockout, k).toEqual([]);
     }
+    // 全库仅 music 一套声明该语义
+    expect(keys.filter((k) => (blocks.find((b) => b.key === k) || {}).body?.includes('adaptive: outline-knockout'))).toEqual(['music']);
   });
-  it('退役角标与零渐变零阴影口径不回潮', () => {
-    expect(fg).not.toContain('linearGradient');
-    expect(fg).not.toContain('box-shadow');
-    expect(fg).not.toContain('drop-shadow');
+  it('动态取色表达式、退役角标与零渐变零阴影口径不回潮', () => {
+    expect(fg).toContain('hsl(calc(var(--md-h,215) - 13.73) 96.34% 32.16%)');
     expect(fg).toContain('品牌青绿角标退役');
+    for (const t of [fg, mo]) {
+      expect(t).not.toContain('linearGradient');
+      expect(t).not.toContain('box-shadow');
+      expect(t).not.toContain('drop-shadow');
+    }
+    expect(mo).not.toContain('hsl(');
+    expect(mo).not.toContain('#FFFFFF');
   });
 });

@@ -125,7 +125,14 @@ const buildMonochrome = (key, lines, tagLines) => {
   const fills = elements.map((t, i) => (isFill(t) ? i : -1)).filter((i) => i >= 0);
   const sizes = new Map(fills.map((i) => [i, elementArea(elements[i])]));
   const max = fills.length ? Math.max(...sizes.values()) : 0;
-  const knock = fills.filter((i) => !isWhite(elements[i]) && knockable(elements[i]) && sizes.get(i) < max * KNOCKOUT_RATIO);
+  let knock = fills.filter((i) => !isWhite(elements[i]) && knockable(elements[i]) && sizes.get(i) < max * KNOCKOUT_RATIO);
+  // §7.33 主轮廓洞：真源以 `adaptive: outline-knockout` 声明「这套的 path 是完整主形状」。
+  // 白色圆底与 path 若同为实心，系统按 alpha tint 后会叠成纯色圆、形状全失；把该 path
+  // 挖成连续透明洞，tint 后即露出完整轮廓剪影。声明在真源而非按 key 硬编码，避免误伤
+  // calendar / map 等同样「白圆 + path」但需保留实心语义的套。
+  if (lines.some((l) => l.includes('adaptive: outline-knockout'))) {
+    knock = [...new Set([...knock, ...fills.filter((i) => !isWhite(elements[i]) && /^<path\b/.test(elements[i]))])].sort((a, b) => a - b);
+  }
   const knockLines = new Set(knock.map((i) => tagLines[i].li));
   const mainText = lines.filter((_, li) => !knockLines.has(li)).map(toMonochrome).join('\n');
   const masked = knock.map((i) => toMonochrome(tagLines[i].tag));
@@ -198,7 +205,7 @@ const index = {
   foreground_offset: OFFSET,
   safe_zone: 72,
   layers: ['background', 'foreground', 'monochrome'],
-  note: 'foreground 沿用 app-icons 100dp 设计平移 4 居中；72dp 安全区由系统遮罩裁切保证，不虚报逐元素合规。background 的 hsl(calc(var(--md-h,215) …)) 族随宿主动态取色，独立文档回退 215。monochrome 为单色 + alpha：面积 < 最大填充元素 0.35、非白色、circle/rect 类元素挖成透明洞作反白标识位（tint 后露底板）；白色是主体/高光一律保留，path/polygon 恒保留；knockout 登记的是 foreground 元素序列 0-based 索引。mask 挂在无 transform 的根 g 上，挖空组与主剪影组显式同构平移，杜绝跨渲染管线的 4dp 偏位错位。',
+  note: 'foreground 沿用 app-icons 100dp 设计平移 4 居中；72dp 安全区由系统遮罩裁切保证，不虚报逐元素合规。background 的 hsl(calc(var(--md-h,215) …)) 族随宿主动态取色，独立文档回退 215。monochrome 为单色 + alpha：面积 < 最大填充元素 0.35、非白色、circle/rect 类元素挖成透明洞作反白标识位（tint 后露底板）；白色是主体/高光一律保留，path/polygon 恒保留；knockout 登记的是 foreground 元素序列 0-based 索引。mask 挂在无 transform 的根 g 上，挖空组与主剪影组显式同构平移，杜绝跨渲染管线的 4dp 偏位错位。真源可声明 adaptive: outline-knockout，把主形状 path 挖成连续透明洞供系统 tint，避免与白色主体叠成实心团。',
   knockout_ratio: KNOCKOUT_RATIO,
   count: indexRows.length,
   dynamic_count: indexRows.filter((r) => r.dynamic).length,

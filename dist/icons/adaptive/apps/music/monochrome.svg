@@ -1,21 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="108" height="108" viewBox="0 0 108 108">
-  <!-- monochrome 层 · music · 着色归一 #000000 / 小元素挖空为反白标识位 4 处 / 系统按 alpha tint -->
+  <!-- monochrome 层 · music · 着色归一 #000000 / 小元素挖空为反白标识位 1 处 / 系统按 alpha tint -->
   <defs><mask id="knockout-music" maskUnits="userSpaceOnUse" x="0" y="0" width="108" height="108">
     <rect width="108" height="108" fill="#ffffff"/>
     <g transform="translate(4,4)">
-      <circle cx="40" cy="60" r="7" fill="#000000"/>
-      <circle cx="60" cy="52" r="7" fill="#000000"/>
-      <rect x="44" y="34" width="4" height="26" fill="#000000"/>
-      <rect x="64" y="26" width="4" height="26" fill="#000000"/>
+      <path d="M44 36 L64 28 L68 28 L68 52 C68 56.4 64.4 60 60 60 C55.6 60 52 56.4 52 52 C52 47.6 55.6 44 60 44 C61.5 44 62.9 44.4 64 45.1 L64 37.6 L48 44 L48 60 C48 64.4 44.4 68 40 68 C35.6 68 32 64.4 32 60 C32 55.6 35.6 52 40 52 C41.5 52 42.9 52.4 44 53.1 Z" fill="#000000"/>
     </g>
   </mask></defs>
   <g mask="url(#knockout-music)">
     <g transform="translate(4,4)">
       <!-- 纯白黑胶圆形大底 -->
       <circle cx="50" cy="50" r="34" fill="#000000"/>
-      <!-- 内部深青双音符 (双实心圆 + 矩形连接梁) —— 符干左缘压入符头形成面积重叠，
-      不再是切点相切（放大后圆与竖线断开的观感根因）；横梁两端随符干同量平移。 -->
-      <polygon points="44,34 68,26 68,34 44,42" fill="#000000"/>
+      <!-- adaptive: outline-knockout —— 该 path 是主轮廓：monochrome 侧挖成连续透明洞，
+      系统按 alpha tint 后露出完整音符剪影，而非与白圆底叠成实心团 -->
+      <!-- 深青双音符：单一闭合轮廓（左符头弧 → 左符干 → 斜梁 → 右符干 → 右符头弧 → 合拢） -->
       <!-- 品牌青绿角标退役：tint 态会变成独立深灰方块，破坏单色可辨性 -->
     </g>
   </g>
