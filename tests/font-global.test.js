@@ -26,9 +26,9 @@ const APP = (id) => `aosp-desktop/apps/${id}/index.html`;
 describe('v7.58 — md3-tokens.css 全局字体契约', () => {
   const css = R('aosp-desktop/apps/_shared/md3-tokens.css');
 
-  it('@import Noto Serif SC 存在且位于全部规则之前（CSS 规范：先于任何规则）', () => {
+  it('@import 本地 GST 字体注册存在且位于全部规则之前（CSS 规范：先于任何规则）', () => {
     expect(css).toContain(
-      "@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;600;700&display=swap');"
+      "@import url('../../assets/fonts/google-sans-text.css');"
     );
     // 去掉注释后，@import 必须是第一条语句
     const stripped = css.replace(/\/\*[\s\S]*?\*\//g, '').trim();
@@ -44,8 +44,9 @@ describe('v7.58 — md3-tokens.css 全局字体契约', () => {
     // 语义一致：压平空白 + 统一引号（base.css 双引号 / tokens 单引号，CSS 等价）
     const norm = (s) => s.replace(/\s+/g, ' ').replace(/["']/g, '').trim();
     expect(norm(m[1])).toBe(norm(bm[1]));
-    expect(m[1]).toContain("'Noto Serif SC'");
-    expect(m[1]).toContain("serif");
+    expect(m[1]).toContain("'Google Sans Text'");
+    expect(m[1]).toContain("'Noto Sans CJK SC'");
+    expect(m[1]).toContain("sans-serif");
   });
 
   it('--md-font 兼容别名指向 --md-text-font（收编 camera/notes/shortcuts 既有消费方）', () => {
@@ -62,12 +63,13 @@ describe('v7.58 — md3-tokens.css 全局字体契约', () => {
 // ==================== ② 字体加载两端同源 ====================
 
 describe('v7.58 — 字体加载与宿主同 URL 同权重', () => {
-  it('tokens @import 与 aosp-desktop/index.html 的 Noto Serif SC 链接同参数', () => {
+  it('tokens @import 与宿主 index.html 的本地 GST 注册同源（零外链）', () => {
     const css = R('aosp-desktop/apps/_shared/md3-tokens.css');
     const shell = R('aosp-desktop/index.html');
-    const family = 'Noto+Serif+SC:wght@300;400;600;700';
-    expect(css).toContain(family);
-    expect(shell).toContain(family);
+    expect(css).toContain("@import url('../../assets/fonts/google-sans-text.css');");
+    expect(shell).toContain('<link rel="stylesheet" href="assets/fonts/google-sans-text.css">');
+    expect(shell).not.toContain('Noto+Serif+SC');
+    expect(css).not.toContain("@import url('https://fonts.googleapis.com");
   });
 });
 

@@ -198,7 +198,7 @@
 .csh-clock {
   font-size: 14px; /* 源码 status_bar_shade_header_text_size_sp=14sp */
   font-weight: 600; /* variable-display-small-emphasized → emphasized 中量级 */
-  font-family: var(--md-font, 'Noto Serif SC', 'Songti SC', serif);
+  font-family: var(--md-font, 'Google Sans Text', sans-serif);
   letter-spacing: 0.01em; /* 源码 letterSpacing 0.01 */
   color: var(--md-on-surface, #ffffff);
 }
@@ -261,7 +261,7 @@
   font-size: 36px;
   font-weight: 700;
   line-height: 1;
-  font-family: var(--md-font, 'Noto Serif SC', 'Songti SC', serif);
+  font-family: var(--md-font, 'Google Sans Text', sans-serif);
   letter-spacing: -0.5px;
   color: var(--md-on-surface, #ffffff);
 }

@@ -18,7 +18,7 @@ html, body {
      此处再钳 Safari 特性模式下固定布局的残余 rubber-band（滚面级 contain
      由 v7.48 盲区清扫覆盖，见下方 .app-page 等分组）。 */
   overscroll-behavior: none;
-  font-family: 'Noto Serif SC', "Songti SC", "SimSun", serif;
+  font-family: 'Google Sans Text', 'Noto Sans CJK SC', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', 'WenQuanYi Micro Hei', sans-serif;
   background: var(--md-surface, #000);
   touch-action: none;
   -webkit-touch-callout: none;
@@ -50,7 +50,7 @@ img, svg {
   color: #fff;
   z-index: 900;
   pointer-events: none;
-  font-family: 'Noto Serif SC', serif;
+  font-family: var(--md-text-font, 'Google Sans Text', sans-serif);
   text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
   transition: opacity 0.25s ease;
 }

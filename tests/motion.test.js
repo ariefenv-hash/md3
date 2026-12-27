@@ -22,8 +22,9 @@ const read = (p) => readFileSync(join(ROOT, p), "utf8");
 describe("A1 — 桌面 --md-font 契约补全（477 元素割裂根治）", () => {
   const theme = read("aosp-desktop/css/md3-theme.css");
 
-  it("md3-theme.css --md-font 与宿主 base.css 同衬线栈（不再 Roboto）", () => {
-    expect(theme).toMatch(/--md-font:\s*'Noto Serif SC',\s*'Songti SC',\s*'SimSun',\s*serif;/);
+  it("md3-theme.css --md-font 与宿主 base.css 同 GST 无衬线栈（不再衬线/Roboto）", () => {
+    expect(theme).toMatch(/--md-font:\s*'Google Sans Text',\s*'Noto Sans CJK SC'/);
+    expect(theme).toContain("sans-serif;");
     expect(theme).not.toMatch(/--md-font:\s*'Roboto'/);
   });
 
@@ -31,7 +32,7 @@ describe("A1 — 桌面 --md-font 契约补全（477 元素割裂根治）", () 
     expect(theme).toMatch(/--md-font-num:\s*'Roboto',\s*'Quicksand',\s*system-ui,\s*tabular-nums;/);
   });
 
-  it("四个 var(--md-font) 消费方回落栈同步衬线（status-bar/files/installer/pull-panels）", () => {
+  it("四个 var(--md-font) 消费方回落栈同步 GST（status-bar/files/installer/pull-panels）", () => {
     for (const f of [
       "aosp-desktop/css/status-bar.css",
       "aosp-desktop/css/files-app.css",
@@ -41,7 +42,7 @@ describe("A1 — 桌面 --md-font 契约补全（477 元素割裂根治）", () 
       const src = read(f);
       const fallback = src.match(/var\(--md-font,\s*([^)]+)\)/);
       expect(fallback, f).toBeTruthy();
-      expect(fallback[1]).toContain("Noto Serif SC");
+      expect(fallback[1]).toContain("Google Sans Text");
       expect(fallback[1]).not.toContain("Roboto");
     }
   });

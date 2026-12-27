@@ -8,15 +8,15 @@
     "retirable-candidate": "退役候选：仅由 review 复核产生（人工确认），机器永不全自动判退役"
   },
   "counts": {
-    "total": 340,
-    "evergreen": 314,
+    "total": 346,
+    "evergreen": 320,
     "snapshot": 26,
     "review": 0,
     "retirable-candidate": 0,
-    "unversioned": 307
+    "unversioned": 313
   },
   "version_prefix_distribution": {
-    "(none)": 307,
+    "(none)": 313,
     "v1": 1,
     "v1037": 1,
     "v1153": 1,
@@ -1038,6 +1038,23 @@
       "note": "非版本前缀，已合常青命名范式"
     },
     {
+      "file": "cd-layer-p2-complete.test.js",
+      "version": null,
+      "stem": "cd-layer-p2-complete",
+      "tier": "evergreen",
+      "confidence": "high",
+      "evidence": {
+        "living_assets": [
+          "docs/audits/content-density.json",
+          "aosp-desktop/apps",
+          "docs/audits/content-density.json"
+        ],
+        "cores": [],
+        "missing": []
+      },
+      "note": "非版本前缀，已合常青命名范式"
+    },
+    {
       "file": "cdn-health.test.js",
       "version": null,
       "stem": "cdn-health",
@@ -1975,6 +1992,21 @@
       "note": "非版本前缀，已合常青命名范式"
     },
     {
+      "file": "flat-visual-l3.test.js",
+      "version": null,
+      "stem": "flat-visual-l3",
+      "tier": "evergreen",
+      "confidence": "high",
+      "evidence": {
+        "living_assets": [
+          "aosp-desktop/apps"
+        ],
+        "cores": [],
+        "missing": []
+      },
+      "note": "非版本前缀，已合常青命名范式"
+    },
+    {
       "file": "fling-back-r53.test.js",
       "version": null,
       "stem": "fling-back-r53",
@@ -2074,6 +2106,26 @@
           "aosp-desktop/js/pkg-sdk.js",
           "aosp-desktop/js/theme-engine.js",
           "aosp-desktop/index.html"
+        ],
+        "cores": [],
+        "missing": []
+      },
+      "note": "非版本前缀，已合常青命名范式"
+    },
+    {
+      "file": "fullscreen-title-strip.test.js",
+      "version": null,
+      "stem": "fullscreen-title-strip",
+      "tier": "evergreen",
+      "confidence": "high",
+      "evidence": {
+        "living_assets": [
+          "aosp-desktop/css/app-window.css",
+          "aosp-desktop/index.html",
+          "aosp-desktop/js/main.js",
+          "aosp-desktop/css/split-screen.css",
+          "aosp-desktop/js/page-stack.js",
+          "aosp-desktop/js/dom.js"
         ],
         "cores": [],
         "missing": []
@@ -3462,6 +3514,26 @@
       "note": "非版本前缀，已合常青命名范式"
     },
     {
+      "file": "pane-admission.test.js",
+      "version": null,
+      "stem": "pane-admission",
+      "tier": "evergreen",
+      "confidence": "high",
+      "evidence": {
+        "living_assets": [
+          "scripts/gen-pane-admission.mjs",
+          "docs/audits/pane-admission.json",
+          "docs/audits/pane-admission.md",
+          "docs/audits/pane-admission-baseline.json",
+          "docs/audits/pane-admission.json",
+          "docs/audits/pane-admission-baseline.json"
+        ],
+        "cores": [],
+        "missing": []
+      },
+      "note": "非版本前缀，已合常青命名范式"
+    },
+    {
       "file": "panels-setting.test.js",
       "version": null,
       "stem": "panels-setting",
@@ -4607,6 +4679,21 @@
       "note": "非版本前缀，已合常青命名范式"
     },
     {
+      "file": "state-layer-v4-convergence.test.js",
+      "version": null,
+      "stem": "state-layer-v4-convergence",
+      "tier": "evergreen",
+      "confidence": "high",
+      "evidence": {
+        "living_assets": [
+          "aosp-desktop/apps"
+        ],
+        "cores": [],
+        "missing": []
+      },
+      "note": "非版本前缀，已合常青命名范式"
+    },
+    {
       "file": "status-bar-policy.test.js",
       "version": null,
       "stem": "status-bar-policy",
@@ -4630,6 +4717,23 @@
       "evidence": {
         "living_assets": [
           "aosp-desktop/js/state.js",
+          "aosp-desktop/js/status-bar.js"
+        ],
+        "cores": [],
+        "missing": []
+      },
+      "note": "非版本前缀，已合常青命名范式"
+    },
+    {
+      "file": "statusbar-icon-single-source.test.js",
+      "version": null,
+      "stem": "statusbar-icon-single-source",
+      "tier": "evergreen",
+      "confidence": "high",
+      "evidence": {
+        "living_assets": [
+          "aosp-desktop/index.html",
+          "aosp-desktop/css/status-bar.css",
           "aosp-desktop/js/status-bar.js"
         ],
         "cores": [],

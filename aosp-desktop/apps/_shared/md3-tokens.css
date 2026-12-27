@@ -1,8 +1,8 @@
-/* v7.58 全局字体契约：Noto Serif SC 子应用同款加载（@import 必须位于全部规则之前）。
+/* 全局字体契约：本地 Google Sans Text 注册（@import 必须位于全部规则之前；零外链）。
  * 与宿主 aosp-desktop/index.html 的 Google Fonts 链接同 URL 同权重 —— SW
  * crossOriginFontCacheFirst 白名单（fonts.googleapis.com / fonts.gstatic.com）
  * 对子应用文档内发起的字体请求同样缓存，离线不回退系统字体。 */
-@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;600;700&display=swap');
+@import url('../../assets/fonts/google-sans-text.css');
 /* 2026-12-12 全库控件去旧改新：实验田 AOSP17 统一真值层（41/41 iframe 唯一注入点） */
 @import url('./m3e-controls.css');
 
@@ -149,7 +149,7 @@
 
   /* ---- 字体 ---- */
   /* v7.59：此处不再重复定义 --md-font —— 文件末尾「v7.58 全局字体契约」区块
-   * 是唯一真源（--md-text-font 衬线栈 + --md-font 别名）。旧早期定义
+   * 是唯一真源（--md-text-font GST + 中文无衬线回退栈 + --md-font 别名）。旧早期定义
    * 'Roboto' 曾与末尾区块构成同文件双写，重排即静默翻车，已移除。 */
   --md-font-num: 'Roboto', 'Quicksand', system-ui, tabular-nums;
 
@@ -284,7 +284,9 @@
 
 /* ==================== v7.58 全局字体契约（与宿主 base.css 同栈） ====================
  * 子应用此前各自为政（'Noto Sans SC' / 'Outfit' / system-ui / 未定义的 --md-font），
- * 与宿主桌面（'Noto Serif SC'）割裂 —— 议题反馈「字体应用不是全局的」。
+ * 与宿主桌面（旧衬线栈）割裂 —— 议题反馈「字体应用不是全局的」。
+ * 现基线 = Google Sans Text（拉丁/数字，opsz 17 Text 设计） + 系统中文无衬线回退，
+ *   与 Android font fallback 同构；Latin unicode-range 不抢中文码位。
  * 现约定：
  *   --md-text-font   全局正文/UI 唯一真源（宿主 base.css html,body 同栈逐字一致）；
  *   --md-font        兼容别名（camera/notes/shortcuts 等既有 var(--md-font) 消费方，
@@ -295,7 +297,7 @@
  *   禁止再硬编码字体栈；图标字体（Material Symbols/Icons）与场景化等宽/品牌展示字体
  *   （类内作用域）不在此约束内。 */
 :root {
-  --md-text-font: 'Noto Serif SC', 'Songti SC', 'SimSun', serif;
+  --md-text-font: 'Google Sans Text', 'Noto Sans CJK SC', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', 'WenQuanYi Micro Hei', sans-serif;
   --md-font: var(--md-text-font);
 }
 
