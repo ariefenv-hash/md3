@@ -49,13 +49,14 @@ describe('v7.66 ① game2048 主题色自动穿透', () => {
     expect(g2048).toContain('background:var(--sol-primary);color:var(--md-on-primary,#fff)');
   });
 
-  it('双轨制：applyFollowTheme 移除内联覆盖恢复穿透；预设覆盖保留', () => {
-    expect(g2048).toMatch(/window\.applyFollowTheme = \(\) => \{/);
-    expect(g2048).toMatch(/'--sol-primary','--sol-secondary','--sol-tertiary'\]\.forEach\(p => document\.documentElement\.style\.removeProperty\(p\)\)/);
-    // 预设仍写内联接管
-    expect(g2048).toMatch(/document\.documentElement\.style\.setProperty\('--sol-primary', t\.p\)/);
-    // 初始化：预设覆盖或跟随系统（缺省 = 跟随）
-    expect(g2048).toMatch(/if\(th && th\.type === 'preset'\) applyTheme\(th\.idx\); else applyFollowTheme\(\);/);
+  it('§7.38：应用内双轨制与预设覆盖退役，--sol-* 纯由系统令牌派生', () => {
+    expect(g2048).not.toMatch(/window\.applyFollowTheme/);
+    expect(g2048).not.toMatch(/window\.applyTheme/);
+    expect(g2048).not.toMatch(/SOL_THEME_KEY/);
+    expect(g2048).not.toContain('2048_solitaire_wallpaper');
+    // 强调三色仍从规范令牌派生（零内联覆盖）
+    expect(g2048).toMatch(/--sol-primary:\s*var\(--md-primary/);
+    expect(g2048).not.toMatch(/setProperty\('--sol-primary'/);
   });
 
   it('宿主广播应答：set-theme-hue 消息镜像明暗模式', () => {
@@ -63,10 +64,13 @@ describe('v7.66 ① game2048 主题色自动穿透', () => {
     expect(g2048).toMatch(/d\.mode === 'light' \|\| d\.mode === 'dark'\) document\.documentElement\.dataset\.themeMode = d\.mode/);
   });
 
-  it('主题弹窗含「跟随系统主题」选项（默认高亮）+ 调试桥暴露 themeType', () => {
-    expect(g2048).toMatch(/跟随系统主题/);
-    expect(g2048).toMatch(/onclick="applyFollowTheme\(\)"/);
-    expect(g2048).toMatch(/themeType: currentSolThemeType/);
+  it('§7.38：应用内主题/壁纸弹窗退役 + 调试桥主题三键退役（系统设置接管）', () => {
+    expect(g2048).not.toContain('跟随系统主题');
+    expect(g2048).not.toContain('id="btn-theme"');
+    expect(g2048).not.toContain('wallpaper-input');
+    expect(g2048).not.toMatch(/themeType:\s*currentSolThemeType/);
+    expect(g2048).toContain('window.__g2048 = {'); // 调试桥主体保留
+    expect(g2048).toContain('--sol-*'); // 资料层改登记系统令牌派生
   });
 
   it('命名空间纪律：不以自建定义遮蔽规范令牌名 --md-*（md3-tokens 锁定纪律）', () => {
