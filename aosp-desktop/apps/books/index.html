@@ -615,15 +615,7 @@
             </div>
           </div>
 
-          <!-- Font Family -->
-          <div>
-            <label class="text-sm font-medium mb-3 block">字体</label>
-            <select id="font-family" class="w-full p-3 rounded-xl bg-[var(--md-surface-container-high)] border border-[var(--md-outline-variant)] text-[var(--md-on-surface)]">
-              <option value="sans-serif">无衬线</option>
-              <option value="serif">衬线</option>
-              <option value="monospace">等宽</option>
-            </select>
-          </div>
+          <!-- §7.38：应用内字体家族选择退役，正文继承 --md-text-font（系统设置字体导入接管） -->
         </aside>
       </div>
     </div>
@@ -677,8 +669,7 @@
       toc: [],
       settings: {
         fontSize: 16,
-        theme: 'light',
-        fontFamily: 'sans-serif'
+        theme: 'light'
       }
     };
 
@@ -689,7 +680,6 @@
         if (s && typeof s === 'object') {
           if (typeof s.fontSize === 'number') state.settings.fontSize = Math.min(32, Math.max(12, s.fontSize));
           if (['light', 'sepia', 'dark'].includes(s.theme)) state.settings.theme = s.theme;
-          if (typeof s.fontFamily === 'string') state.settings.fontFamily = s.fontFamily;
         }
       } catch (e) {}
     })();
@@ -718,8 +708,7 @@
       // v7.29：应用内明暗切换已删（v7.26 令牌化后 .dark 类即失效）—— 明暗统一由宿主设置中心接管
       fontDecrease: document.getElementById('font-decrease'),
       fontIncrease: document.getElementById('font-increase'),
-      fontSizeDisplay: document.getElementById('font-size-display'),
-      fontFamily: document.getElementById('font-family')
+      fontSizeDisplay: document.getElementById('font-size-display')
     };
 
     // File Drop Handling
@@ -1017,7 +1006,6 @@
       state.rendition.themes.register('custom', themes[state.settings.theme]);
       state.rendition.themes.select('custom');
       state.rendition.themes.fontSize(`${state.settings.fontSize}px`);
-      state.rendition.themes.font(state.settings.fontFamily);
     }
 
     // Update Progress
@@ -1122,13 +1110,6 @@
       });
     });
 
-    // Font family
-    elements.fontFamily.addEventListener('change', () => {
-      state.settings.fontFamily = elements.fontFamily.value;
-      persistBooksSettings(); // v7.44：设置落盘
-      applyEpubSettings();
-    });
-
     // Filter chips
     document.querySelectorAll('[data-filter]').forEach(chip => {
       chip.addEventListener('click', () => {
@@ -1176,7 +1157,6 @@
     // Initial render（v7.44：先同步设置 UI，再启动 VFS 书架重建）
     elements.fontSizeDisplay.textContent = `${state.settings.fontSize}px`;
     document.querySelectorAll('[data-theme]').forEach(b => b.classList.toggle('active', b.dataset.theme === state.settings.theme));
-    elements.fontFamily.value = state.settings.fontFamily;
     renderLibrary();
     loadFromVfs();
   </script>

@@ -77,7 +77,7 @@ describe('v7.58 — 字体加载与宿主同 URL 同权重', () => {
 
 const NORMALIZED = [
   ['books', "font-family: var(--md-text-font);"],
-  ['calculator', "--app-font: var(--md-text-font);"],
+  ['calculator', "font-family: var(--md-text-font);"],
   ['contacts', "--font: var(--md-text-font);"],
   ['dice', "font-family: var(--md-text-font);"],
   ['flow11', 'font-family: var(--md-text-font), "Segoe UI Emoji", sans-serif;'],
@@ -136,7 +136,8 @@ describe('v7.58 — 图标/等宽/品牌展示字体不受归一化影响', () =
   it('品牌/展示作用域保留：books Playfair、safari Google Sans、threes/game2048 游戏字体契约', () => {
     expect(R(APP('books'))).toContain("font-family: 'Playfair Display', serif;");
     expect(R(APP('safari'))).toContain("font-family: 'Google Sans';");
-    expect(R(APP('threes'))).toMatch(/--font:\s*var\(--custom-font/);
+    // §7.38：应用内 --custom-font 注入通道退役，品牌展示 Nunito + 系统字体链保留
+    expect(R(APP('threes'))).toMatch(/--font:\s*'Nunito', system-ui, var\(--md-text-font\)/);
     // v11.50 #313 V2 批重锚：fallback 硬编码栈→var(--md-text-font) 等值直连（首项 'Noto Serif SC' 逐位等值），品牌面 Playfair Display 保留语义不变
     expect(R(APP('game2048'))).toMatch(/--font:\s*'Playfair Display',var\(--md-text-font\)/);
   });

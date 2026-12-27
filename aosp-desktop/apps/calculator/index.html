@@ -32,7 +32,7 @@
       --calc-glass: color-mix(in srgb, var(--md-surface) 75%, transparent);
       --calc-glass-variant: color-mix(in srgb, var(--md-surface-container-high) 60%, transparent);
       --calc-glass-outline: color-mix(in srgb, var(--md-outline) 35%, transparent);
-      --bg-blur: 0px; --slider-pct: 0%; --app-font: var(--md-text-font);
+      --bg-blur: 0px; --slider-pct: 0%;
       /* #181：面板/按键/输入面统一自 --md-surface 派生（玻璃质感保留，裸白黑走令牌） */
       --calc-key: color-mix(in srgb, var(--md-surface) 60%, transparent);
       --calc-key-hover: color-mix(in srgb, var(--md-surface) 92%, transparent);
@@ -42,7 +42,7 @@
       --btn-font-scale: 1;
       --radius-s: var(--md-r-sm, 12px); --radius-m: var(--md-r-lg, 20px); --radius-l: var(--md-r-xl, 28px); --radius-xl: 36px; --transition: all 0.2s var(--md-easing-emphasized, cubic-bezier(0.2, 0, 0, 1));
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: var(--app-font); user-select: none; -webkit-tap-highlight-color: transparent; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: var(--md-text-font); user-select: none; -webkit-tap-highlight-color: transparent; }
     body, html { width: 100vw; height: 100vh; overflow: hidden; background: var(--md-background); color: var(--md-on-surface); }
     #bg-layer { position: fixed; inset: 0; background-size: cover; background-position: center; filter: blur(var(--bg-blur)); transform: translateZ(0) scale(1.05); will-change: filter; z-index: 0; }
     .app-viewport { position: relative; z-index: 1; width: 100vw; height: 100vh; display: flex; flex-direction: column; background: var(--calc-glass); backdrop-filter: blur(16px);-webkit-backdrop-filter: blur(16px); }
@@ -91,8 +91,8 @@
     .btn.scientific-btn { font-size: clamp(0.85rem, 1.6vh, 1.15rem); }
 
     /* Ripple（v7.76 老式波纹样式退役，视觉由 _shared/m3e-ripple.js Expressive 涟漪承载）
-    .tab-btn, .icon-btn, .cat-chip, .md-file-btn, .mem-btn, .badge-chip { position: relative; overflow: hidden; } */
-    .tab-btn, .icon-btn, .cat-chip, .md-file-btn, .mem-btn, .badge-chip { position: relative; overflow: hidden; }
+    .tab-btn, .icon-btn, .cat-chip, .mem-btn, .badge-chip { position: relative; overflow: hidden; } */
+    .tab-btn, .icon-btn, .cat-chip, .mem-btn, .badge-chip { position: relative; overflow: hidden; }
 
     /* MD3 Controls */
     .md-switch-wrapper { display: flex; align-items: center; justify-content: space-between; padding: 6px 0; }
@@ -110,12 +110,8 @@
        盒内 ::before 轨道一并移除，由组件轨道 + --p 填充承担。 */
     .md-slider-box .mdslider { width: 100%; }
 
-    .md-file-btn-row { display: flex; align-items: center; gap: 10px; margin-top: 4px; }
-    .md-file-btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: var(--radius-l); background: var(--md-primary-container); color: var(--md-on-primary-container); font-size: 0.85rem; font-weight: 700; cursor: pointer; border: 1px solid var(--calc-glass-outline); }
-    .md-file-name { font-size: 0.8rem; font-weight: 600; color: var(--md-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 180px; }
-    .preset-dots { display: flex; gap: 10px; margin-top: 4px; }
-    .preset-dot { width: 28px; height: 28px; border-radius: 50%; cursor: pointer; border: 2px solid #FFF; transition: var(--transition); }
-    .preset-dot:hover { transform: scale(1.15); }
+    /* §7.38：应用内字体上传/壁纸上传/预设主题色二次实现退役 —— 字体与主题色
+       由宿主设置（wallpaper.js / theme-engine.js → set-font / set-theme-hue）统一接管。 */
 
     /* Other Sub-modes */
     .converter-categories { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: none; }
@@ -439,25 +435,7 @@
         <span style="font-size:0.9rem; font-weight:600;">毛玻璃透光视角</span>
         <label class="md-switch"><input type="checkbox" id="switch-glass" checked><span class="md-switch-track"><span class="md-switch-thumb"></span></span></label>
       </div>
-      <div>
-        <label style="font-size: 0.85rem; font-weight: 600; color: var(--md-secondary);">预设主题色</label>
-        <div class="preset-dots">
-          <div class="preset-dot" style="background:#6750A4;" data-preset="270"></div>
-          <div class="preset-dot" style="background:#006A60;" data-preset="175"></div>
-          <div class="preset-dot" style="background:#984061;" data-preset="340"></div>
-          <div class="preset-dot" style="background:#32628D;" data-preset="210"></div>
-        </div>
-      </div>
-      <div class="md-file-btn-row">
-        <input type="file" id="font-upload" accept=".ttf,.otf,.woff,.woff2" hidden>
-        <label for="font-upload" class="md-file-btn"><span class="material-symbols-outlined">font_download</span><span>字体</span></label>
-        <span class="md-file-name" id="font-file-name">默认圆体</span>
-      </div>
-      <div class="md-file-btn-row">
-        <input type="file" id="bg-upload" accept="image/*" hidden>
-        <label for="bg-upload" class="md-file-btn"><span class="material-symbols-outlined">image</span><span>壁纸</span></label>
-        <span class="md-file-name" id="bg-file-name">未选择图片</span>
-      </div>
+      <!-- §7.38：字体/壁纸/主题色改由系统设置接管，应用内上传与预设调色盘退役 -->
       <div class="md-slider-container">
         <div style="display:flex; justify-content:space-between; align-items:center;">
           <label style="font-size:0.85rem; font-weight:600; color: var(--md-secondary);">背景 Blur</label>
@@ -605,7 +583,7 @@
     // v7.76：波纹创建逻辑退役 —— 视觉全部交给 m3e-ripple.js（MD3 Expressive 涟漪），
     // 此处仅保留触感反馈与按钮定位防御（涟漪层已自带宿主遮罩）
     document.addEventListener('click', e => {
-      const btn = e.target.closest('.btn, .icon-btn, .tab-btn, .cat-chip, .md-file-btn, .mem-btn, .badge-chip');
+      const btn = e.target.closest('.btn, .icon-btn, .tab-btn, .cat-chip, .mem-btn, .badge-chip');
       if (!btn) return;
       triggerHaptic();
       if (getComputedStyle(btn).position === 'static') btn.style.position = 'relative';
@@ -720,27 +698,6 @@
       pressRippleOn(sibs, sibs.indexOf(chip));
     });
     ['pointerup', 'pointercancel'].forEach(ev => document.addEventListener(ev, releaseRippleAll));
-
-    $$('.preset-dot').forEach(dot => dot.onclick = () => { applyThemeFromHue(parseInt(dot.dataset.preset)); showToast('主题色已更新'); });
-
-    function applyThemeFromHue(h) {
-      const f = (l, s) => hslToHex(h, s, l);
-      document.documentElement.style.setProperty('--md-primary', f(0.4, 0.45));
-      document.documentElement.style.setProperty('--md-primary-container', f(0.92, 0.3));
-      document.documentElement.style.setProperty('--md-on-primary-container', f(0.12, 0.4));
-      document.documentElement.style.setProperty('--md-secondary', hslToHex((h + 30) % 360, 0.3, 0.45));
-      document.documentElement.style.setProperty('--md-tertiary', hslToHex((h + 60) % 360, 0.4, 0.4));
-    }
-
-    $('font-upload').onchange = async e => {
-      const f = e.target.files[0]; if (!f) return;
-      $('font-file-name').textContent = f.name;
-      try {
-        const font = new FontFace('CustomFont', await f.arrayBuffer());
-        await font.load(); document.fonts.add(font);
-        document.documentElement.style.setProperty('--app-font', "'CustomFont', sans-serif");
-      } catch (err) { showToast('字体加载失败'); }
-    };
 
     /* 计算核心 */
     function updateDisplay() {
@@ -1061,43 +1018,7 @@
       initGameLevel(lvl); $('level-modal').classList.remove('open'); if (window.__mdDialogA11y) window.__mdDialogA11y.close($('level-modal')); showToast(`已跳转至第 ${lvl} 关`);
     };
 
-    /* 取色 */
-    $('bg-upload').onchange = e => {
-      const f = e.target.files[0]; if (!f) return;
-      $('bg-file-name').textContent = f.name;
-      const reader = new FileReader();
-      reader.onload = evt => {
-        $('bg-layer').style.backgroundImage = `url(${evt.target.result})`;
-        const img = new Image(); img.src = evt.target.result;
-        img.onload = () => {
-          const cvs = document.createElement('canvas'), ctx = cvs.getContext('2d'); cvs.width = cvs.height = 16;
-          ctx.drawImage(img, 0, 0, 16, 16);
-          const data = ctx.getImageData(0, 0, 16, 16).data; let r = 0, g = 0, b = 0;
-          for (let i = 0; i < data.length; i += 4) { r += data[i]; g += data[i+1]; b += data[i+2]; }
-          applyThemeFromHue(rgbToHsl(r/64, g/64, b/64)[0]);
-        };
-      };
-      reader.readAsDataURL(f);
-    };
-
-    function rgbToHsl(r, g, b) {
-      r /= 255; g /= 255; b /= 255;
-      let max = Math.max(r, g, b), min = Math.min(r, g, b), h, s, l = (max + min) / 2;
-      if (max !== min) {
-        let d = max - min; s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
-        switch (max) { case r: h = (g - b) / d + (g < b ? 6 : 0); break; case g: h = (b - r) / d + 2; break; case b: h = (r - g) / d + 4; break; }
-        h /= 6;
-      }
-      return [h * 360, s, l];
-    }
-
-    function hslToHex(h, s, l) {
-      const a = s * Math.min(l, 1 - l), f = n => {
-        const k = (n + h / 30) % 12;
-        return Math.round(255 * (l - a * Math.max(Math.min(k - 3, 9 - k, 1), -1))).toString(16).padStart(2, '0');
-      };
-      return `#${f(0)}${f(8)}${f(4)}`;
-    }
+    /* §7.38：应用内壁纸上传取色退役 —— 主题色由宿主 set-theme-hue / set-palette 广播接管 */
 
     window.onkeydown = e => {
       if (state.mode === 'standard' || state.mode === 'scientific') {
@@ -1127,7 +1048,6 @@
 <div class="cd-item" data-cd-entry><b>FX_NAMES</b><span><span class="cd-em">币种名表</span> · 汇率面</span></div>
 <div class="cd-item" data-cd-entry><b>FX_POPULAR</b><span><span class="cd-em">常用币种</span> · 汇率面</span></div>
 <div class="cd-item" data-cd-entry><b>FX_SNAPSHOT_DATE</b><span><span class="cd-em">汇率快照日</span> · 汇率面</span></div>
-<div class="cd-item" data-cd-entry><b>applyThemeFromHue</b><span><span class="cd-em">按色相应用主题</span> · 主题接线</span></div>
 <div class="cd-item" data-cd-entry><b>applyGameOp</b><span><span class="cd-em">游戏操作</span> · 内置小游戏</span></div>
 </div>
 <div class="cd-empty cd-hide" data-cd-empty>当前未收录资料</div>

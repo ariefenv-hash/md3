@@ -1206,3 +1206,44 @@ L0 判据补 **(e) 子块选择器规则**（断点块内除 gtc 规则外另有
 定向 **82/82**（新增/重锚守护含核内纯函数逐值、offset、窗口语义）；18 个 `--check` 零漂移（按脚本全集再生 e2e-inventory / monolith-inventory / touch-snapshot / visual-admission-baseline 等）；十项门禁、`tsc`、`vite build`、`verify-dist` 五通道（dist 543 件 / precache 529）；`e2e-dist 38/38`、`e2e-v173 6/6`、`e2e-v180 16/16`（P2 过期聚合水位 52→43 重锚，与本卡无因果）；浏览器实跑同批 wav+增强 LRC → 3 个 `word-line`、零 span、扫光位置随播放推进（−99.8→−31.4px）、点击第二行跳转、暂停归零、零 pageerror。
 
 **口径边界**：§7.35 的退役结论继续成立，本卡恢复的是**外部时戳纯函数消费**而非浏览器造词；历史 worklog 的 #173 史实叙述不改写；`docs/reference/` 参考快照未动。
+
+### §7.37 全局字体基线：Google Sans Text + 系统中文无衬线回退（2026-12-27）
+
+**用户裁决**：「直接使用 Google Sans Text 作为中文字体，这个是新系统中谷歌加入的中文显示字体」。
+
+- **取证边界**：Google Fonts CSS API 的 `family=Google+Sans+Text` 返回 400 Font family not found；`google/fonts` 的 `ofl/googlesans` 全量可变 TTF（fvar: opsz 17–18 / wght 400–700 / GRAD -50–200）与 `GoogleSansText-{Regular,Medium,Bold}.woff2` 三档（1177 字形/档）经 fontTools 实测 **CJK 码位均为 0**；Google Sans 的 20+ 书写系统覆盖是品牌族扩展，不含中文 CJK 字形。故「GST 中文字体」严格意义取不到。
+- **落地口径**：opsz=17 光学设计即 "Google Sans Text"（googlefonts/googlesans README 真源）；Latin/数字走本地三档 GST，中文按 Android font fallback 同构语义回退系统中文无衬线（Noto Sans CJK SC / 苹方 / 雅黑 / 文泉驿），`unicode-range` 只声明 Latin 区不抢中文码位、不触发 CJK 帧下载。全局唯一真源 `--md-text-font`（md3-tokens.css）、宿主 base.css、md3-theme.css 三处同栈；`Noto Serif SC` 外链退役，`@import` 改本地 `assets/fonts/google-sans-text.css`。锁屏一言衬线、小游戏品牌展示字体按既有保护位保留。
+- **验收**：宿主与 7 子应用 `font-family` 全命中新栈，3 字重 loaded、宽度 99.8→103.1→106.5 递增（多字重真生效）、零衬线外链请求；定向 47/47、`e2e-dist 38/38`、precache 536 全 200、18 个 `--check` 与十项门禁零漂移；`main=2da2e18` / `gh-pages=317066c`。
+
+### §7.38 应用内字体/壁纸取色二次实现退役：统一由系统设置接管（2026-12-27）
+
+**用户裁决**：「删除掉所有的自定义的字体，在应用内的二次实现，或者说是上传壁纸识别主题色之类的，全部由系统的设置进行接管」；并点名「是不是还落了个小三传奇」——Threes! 上一轮归 B 档局部重排时未进二次实现清单，本批补上。
+
+#### 全库普查与退役面（5 应用）
+
+| 应用 | 退役内容 |
+|---|---|
+| calculator | `--app-font` 注入 / `#font-upload` + `new FontFace('CustomFont')` / `#bg-upload` + 16×16 canvas 取色 → `applyThemeFromHue` / `rgbToHsl`+`hslToHex` / `.preset-dot` 四色预设 / 相关 CSS 与资料层条目 |
+| **threes（小三传奇）** | `--custom-font` 注入通道 / `#fontInput` 优先字体输入 / `#fontFileInput` + `new FontFace('CustomF')` / `#bgInput` 更换壁纸 / `#resetBgBtn` / `#blurRange` / `applyBg` 30×30 取色 → `--md-h`/`--md-s` / 远程 DEF_BG / 资料层条目 |
+| books | `#font-family` 选择（sans/serif/mono）+ `state.settings.fontFamily` + `rendition.themes.font()` + 持久化键内字段 |
+| dice | `#wallpaper-input` + `handleWallpaperUpload`（40×40 canvas 平均色 → `--md-primary`/`--md-bg`/three.js 场景底色）+ `.custom-file-btn` CSS |
+| game2048（卡片接龙） | `THEMES` 四套预设 / `SOL_THEME_KEY` / `applyTheme`/`applyFollowTheme`/`currentSolThemeType` / `#btn-theme` 弹窗 / `#wallpaper-input` / `2048_solitaire_wallpaper` 偏好 / `preset-theme-*` CSS / `__g2048` 调试桥主题三键；资料层改登记 `--sol-*` 系统令牌派生 |
+
+#### 接管链（唯一真源，未动）
+
+`wallpaper.js`（`extractPaletteFromImage` → `applyThemeHue`/`applyMonetSeed`、`fontInput` → `--custom-user-font` → `syncToIframes('set-font')`）→ `theme-engine.js`（动态取色开关 / 上传图片视频 / 字体导入与恢复默认 / ColorBlendr 覆盖层）→ `main.js`（`set-wallpaper` / `set-font` / `set-theme-hue` / `set-palette` 广播）→ `pkg-sdk.js` + 注入 SDK 应答。应用侧只保留 `set-theme-hue` 明暗兑底与 `--sol-*` 从 `var(--md-*)` 派生，删掉内联覆盖后色相/字体自然由系统广播驱动。
+
+#### 保留边界（零误伤）
+
+- `btnfont-slider` 按键字号缩放（`e2e-v181-batch2` / `batch2.test.js` 锚）、books 阅读字号与浅色/护眼/深色阅读主题（内容排版偏好，非字体二次实现）；
+- 品牌/展示作用域字体：threes Nunito、books Playfair、game2048 Playfair、clock 9.3 Google Sans Flex、terminal Roboto Mono、图标 Material Symbols；
+- OCR / photos / books / music 的**内容导入** file input（图片、音频、epub/pdf），与字体/壁纸上传不同类。
+
+#### 重锚与验收
+
+- 测试重锚 5 文件：`font-global`（calculator 归一锚改 `font-family: var(--md-text-font)`、threes 品牌展示锚改 `'Nunito', system-ui, var(--md-text-font)`）、`motion`（前批）、`a11y-apps-phase2`（dice 壁纸输入 → 负向锚、threes 模糊/字体输入 → 负向锚）、`vendor-gate`（C2 描述去 handleWallpaperUpload、场景底色改出厂值锚）、`batch7`（存储五键 → 三键，theme/wallpaper 两偏好键负向锚）。
+- 生成件水位按 §7.14 纪律全集再生：`gen-content-density`（36 应用达标 36）、`gen-touch-snapshot`（5 应用触控目标数随 UI 退役下降）；18 个 `--check` 零漂移。
+- 五应用无头实跑：字体栈全为系统 GST 链、应用内 `input[type=file]` 仅剩 books 内容导入、零 pageerror（calculator 的 5 条 console error 是汇率 API 跨域与外域噪声，改动前同款）。
+- `e2e-dist` 首跑 36/38（时钟功能级 2 条时序抖动，复跑 **38/38**）；全套单测、`verify-dist` 五通道、precache 536 全 200、十项门禁、`tsc`、`vite build`。
+
+**口径边界**：用户贴的 17 条链接解析服务仍全部失败，结论只取源码、本地实跑与线上产物回读；`docs/reference/` 参考快照未动。

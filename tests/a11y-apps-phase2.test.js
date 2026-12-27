@@ -115,7 +115,7 @@ describe('#105 二期 · 批3 纯图形钮批', () => {
     expect(h).toContain('<script src="../_shared/md3-toast.js"></script>');
   });
 
-  it('threes：五 icon 钮具名 + 棋盘 role=application（裁决注）+ 四输入具名', () => {
+  it('threes：五 icon 钮具名 + 棋盘 role=application（裁决注）+ 签名输入具名', () => {
     const h = read('aosp-desktop/apps/threes/index.html');
     expect(h).toContain('id="histBtn" title="战绩" aria-label="战绩"');
     expect(h).toContain('id="aiBtn" title="AI推演" aria-label="AI推演"');
@@ -124,8 +124,9 @@ describe('#105 二期 · 批3 纯图形钮批', () => {
     expect(h).toContain('id="rstBtn" title="重开" aria-label="重新开局"');
     expect(h).toContain('id="board" role="application" aria-label="Threes 棋盘：方向键（WASD）或滑动手势移动方块，快滑下棋"');
     expect(h).toContain('id="aiSpeed" class="mdslider" min="10" max="300" value="40" step="5" aria-label="AI 推演速度"'); // v11.22 #227 组件类接入
-    expect(h).toContain('aria-label="背景模糊强度"');
-    expect(h).toContain('aria-label="优先字体"');
+    // §7.38：应用内模糊强度/优先字体输入退役（改由系统设置接管），签名输入保留
+    expect(h).not.toContain('aria-label="背景模糊强度"');
+    expect(h).not.toContain('aria-label="优先字体"');
     expect(h).toContain('aria-label="签名文字"');
   });
 });
@@ -154,7 +155,9 @@ describe('#105 二期 · 批5 状态语义批', () => {
     expect(h).toContain('id="toggle-shake" aria-label="震动反馈"');
     expect(h).toContain('id="param-gravity" min="20" max="100" value="60" aria-label="重力"');
     expect(h).toContain('id="param-bounciness" min="0" max="0.8" step="0.05" value="0.3" aria-label="弹性"');
-    expect(h).toContain('id="wallpaper-input" accept="image/*" aria-label="自定义壁纸"');
+    // §7.38：应用内自定义壁纸上传退役（取色与字体统一由系统设置接管）
+    expect(h).not.toContain('wallpaper-input');
+    expect(h).not.toContain('handleWallpaperUpload');
   });
 });
 

@@ -202,11 +202,6 @@ button:focus-visible,.column:focus-visible{outline:2px solid var(--sol-primary);
 }
 .modal-btn.secondary{background:color-mix(in srgb,var(--md-surface-bright,#fff) 70%,transparent);color:var(--text-primary);border-color:var(--glass-border)}
 [data-theme-mode="dark"] .modal-btn.secondary{background:color-mix(in srgb,hsl(var(--sol-h) 30% 30%) 72%,transparent)}
-.preset-theme-list{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0}
-.preset-theme-item{display:flex;align-items:center;justify-content:space-between;padding:8px;border-radius: var(--md-r-xs, 8px);border:1px solid var(--glass-border);background:color-mix(in srgb,var(--md-surface-bright,#fff) 50%,transparent);font-size:11px}
-.preset-theme-item.on{border-color:var(--sol-primary);box-shadow:0 0 0 1px var(--sol-primary) inset}
-[data-theme-mode="dark"] .preset-theme-item{background:color-mix(in srgb,hsl(var(--sol-h) 30% 26%) 55%,transparent)}
-.preset-theme-item .follow-swatch{width:22px;height:14px;border-radius:7px;background:linear-gradient(90deg,var(--sol-primary),var(--sol-secondary),var(--sol-tertiary));border:1px solid var(--glass-border)}
 .stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}
 .stats-box{padding:6px;border-radius: var(--md-r-xs, 8px);background:color-mix(in srgb,var(--md-surface-bright,#fff) 50%,transparent);border:1px solid var(--glass-border)}
 [data-theme-mode="dark"] .stats-box{background:color-mix(in srgb,hsl(var(--sol-h) 30% 26%) 55%,transparent)}
@@ -294,14 +289,13 @@ button:focus-visible,.column:focus-visible{outline:2px solid var(--sol-primary);
 </style>
 </head>
 <body>
-<input type="file" id="wallpaper-input" accept="image/*" hidden>
 <div class="game-wrapper" id="game-wrapper">
   <div class="top-bar">
     <div class="controls-top">
       <button class="icon-btn" id="btn-pause" title="暂停"><svg class="ui-svg" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg></button>
       <button class="icon-btn" id="btn-restart" title="重新开始"><svg class="ui-svg" viewBox="0 0 24 24"><path d="M21.5 2v6h-6"/><path d="M21.34 15.57a10 10 0 1 1-.57-8.38L21.5 8"/></svg></button>
       <button class="icon-btn ai-btn" id="btn-ai-toggle" title="AI 极速智脑"><svg class="ui-svg" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="10" rx="2.5"/><circle cx="8.5" cy="16" r="1.4"/><circle cx="15.5" cy="16" r="1.4"/><path d="M12 2v4M8.5 6h7"/></svg></button>
-      <button class="icon-btn" id="btn-theme" title="主题与壁纸"><svg class="ui-svg" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button>
+      <!-- §7.38：应用内主题/壁纸弹窗退役，主题色由宿主设置广播链接管 -->
       <button class="icon-btn" id="btn-stats" title="成就战绩"><svg class="ui-svg" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17c0 .55-.45 1-1 1H8v4h8v-2h-1c-.55 0-1-.45-1-1v-2.34M18 2H6v10.5a6 6 0 0 0 12 0V2z"/></svg></button>
     </div>
     <div class="scores-container">
@@ -354,12 +348,6 @@ const ICONS = {
   wand:`<svg class="ui-svg" viewBox="0 0 24 24"><path d="M15 4l5 5L8 21H3v-5L15 4z"/></svg>`,
   shuffle:`<svg class="ui-svg" viewBox="0 0 24 24"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/></svg>`
 };
-const THEMES = [
-  {name:"极光海洋", p:"#0083b0", s:"#00b4db", t:"#00e5ff", bg:"#e6f4f8"},
-  {name:"莫奈暖秋", p:"#d84a2a", s:"#8b5a2b", t:"#d4af37", bg:"#f4ede1"},
-  {name:"翡翠竹林", p:"#2e7d32", s:"#558b2f", t:"#ffb300", bg:"#edf4ee"},
-  {name:"樱花洛神", p:"#e91e63", s:"#ad1457", t:"#ff9800", bg:"#fcebf0"}
-];
 const VALS = window.__game2048Core.VALS; // v11.50 #286 续：卡值分布表上移 apps/game2048/core.js（真身单源）
 
 let gameMode = 'normal', selectedHandIdx = 0, isEraserTargeting = false;
@@ -659,47 +647,8 @@ $('#btn-mode-toggle').onclick = () => {
   }, true);
 };
 
-const SOL_THEME_KEY = '2048_solitaire_theme';
-const currentSolThemeType = () => {
-  try { const t = JSON.parse(LS.getItem(SOL_THEME_KEY) || 'null'); return (t && t.type === 'preset') ? 'preset' : 'follow'; } catch (e) { return 'follow'; }
-};
-
-$('#btn-theme').onclick = () => {
-  const cur = currentSolThemeType();
-  const themesHtml = `<div class="preset-theme-list">
-    <div class="preset-theme-item${cur === 'follow' ? ' on' : ''}" onclick="applyFollowTheme()">
-      <span>跟随系统主题</span><span class="follow-swatch"></span>
-    </div>
-    ${THEMES.map((t,i) => `
-    <div class="preset-theme-item${cur === 'preset' && (() => { try { return JSON.parse(LS.getItem(SOL_THEME_KEY)||'{}').idx === i; } catch(e){ return false; } })() ? ' on' : ''}" onclick="applyTheme(${i})">
-      <span>${t.name}</span><div style="display:flex;gap:2px"><span style="width:10px;height:10px;border-radius:50%;background:${t.p}"></span><span style="width:10px;height:10px;border-radius:50%;background:${t.bg};border:1px solid #ccc"></span></div>
-    </div>`).join('')}</div>
-    <button class="modal-btn secondary" style="width:100%;margin-top:6px" onclick="$('#wallpaper-input').click()">上传自定义背景壁纸</button>`;
-  showModal("主题与壁纸", "跟随系统主题将自动采用桌面壁纸取色与明暗外观；预设调色盘为游戏内独立覆盖：", "完成", null, false, themesHtml);
-};
-
-window.applyTheme = i => {
-  const t = THEMES[i];
-  document.documentElement.style.setProperty('--sol-primary', t.p);
-  document.documentElement.style.setProperty('--sol-secondary', t.s);
-  document.documentElement.style.setProperty('--sol-tertiary', t.t);
-  document.body.style.backgroundColor = t.bg;
-  document.body.style.backgroundImage = 'none';
-  LS.setItem(SOL_THEME_KEY, JSON.stringify({type:'preset', idx:i}));
-  setTip('已切换预设主题：' + t.name);
-};
-
-/* v7.66 主题自动穿透：「跟随系统」为默认态 —— 移除预设内联覆盖，令 --sol-* 恢复
-   从规范令牌 var(--md-*) 派生，宿主注入样式表/inline --md-h/data-theme-mode
-   三通道同步即刻生效（换壁纸取色、切色相、切明暗全实时联动，无需任何 JS 刷新 ——
-   强调色/玻璃面/文本/底色全部 CSS 变量驱动）。自定义壁纸不受影响（独立偏好）。 */
-window.applyFollowTheme = () => {
-  ['--sol-primary','--sol-secondary','--sol-tertiary'].forEach(p => document.documentElement.style.removeProperty(p));
-  document.body.style.backgroundColor = '';
-  if (!LS.getItem('2048_solitaire_wallpaper')) document.body.style.backgroundImage = '';
-  LS.setItem(SOL_THEME_KEY, JSON.stringify({type:'follow'}));
-  setTip('已跟随系统主题（桌面壁纸取色）');
-};
+/* §7.38：应用内预设主题表 / 跟随系统开关 / 自定义壁纸上传与 localStorage 覆盖
+   全部退役；--sol-* 保持从 var(--md-*) 派生，主题色与外观由宿主设置统一接管。 */
 
 /* v7.66 宿主主题广播应答：令牌更新由宿主注入样式表自动驱动（含重载窗口 inline
    --md-h 双保险），此处只需镜像明暗模式（宿主已直写 data-theme-mode，消息兑底
@@ -709,17 +658,6 @@ window.addEventListener('message', (e) => {
   if (!d || d.type !== 'set-theme-hue') return;
   if (d.mode === 'light' || d.mode === 'dark') document.documentElement.dataset.themeMode = d.mode;
 });
-
-$('#wallpaper-input').onchange = e => {
-  const file = e.target.files[0]; if(!file) return;
-  const reader = new FileReader();
-  reader.onload = ev => {
-    document.body.style.backgroundImage = `url(${ev.target.result})`;
-    try{ LS.setItem('2048_solitaire_wallpaper', ev.target.result); }catch(err){}
-    setTip("已设置自定义背景");
-  };
-  reader.readAsDataURL(file);
-};
 
 $('#btn-stats').onclick = () => {
   const bHtml = `
@@ -935,15 +873,7 @@ function findWorstBlockedCol(){
   return window.__game2048Core.worstBlockedCol(columns, 5); // v11.50 #286 续：最长列救场判定上移 core.js（阈值 5 参数化）
 }
 
-// 初始化状态与壁纸
-try{
-  const bg = LS.getItem('2048_solitaire_wallpaper');
-  if(bg) document.body.style.backgroundImage = `url(${bg})`;
-  const th = JSON.parse(LS.getItem(SOL_THEME_KEY)||'null');
-  // v7.66：预设覆盖或「跟随系统」（缺省 = 跟随；applyFollowTheme 幂等）
-  if(th && th.type === 'preset') applyTheme(th.idx); else applyFollowTheme();
-}catch(e){}
-
+// §7.38：初始化不再读应用内主题/壁纸偏好，--sol-* 由系统令牌直接派生
 window.onresize = () => renderAll();
 initGame(true);
 
@@ -954,12 +884,8 @@ initGame(true);
    ========================================================================= */
 window.__g2048 = {
   initGame,
-  applyTheme,
-  applyFollowTheme,
-  themeType: currentSolThemeType,
   snapshot: () => ({
     score, highScore, gameMode, isAIMode,
-    themeType: currentSolThemeType(),
     columnLens: columns.map(c => c.length),
     handVals: hand.map(c => String(c.val)),
     tools: { ...tools },
@@ -994,8 +920,7 @@ window.__g2048 = {
 <div class="cd-pane" data-cd-pane="A" role="tabpanel">
 <div class="cd-stat" data-cd-stat>2048 · 主题穿透/瓦片值/历史真源面</div>
 <div class="cd-list" data-cd-list>
-<div class="cd-item" data-cd-entry><b>SOL_THEME_KEY</b><span><span class="cd-em">主题键</span> · 主题穿透</span></div>
-<div class="cd-item" data-cd-entry><b>THEMES</b><span><span class="cd-em">预设主题表</span> · 主题穿透</span></div>
+<div class="cd-item" data-cd-entry><b>--sol-*</b><span><span class="cd-em">系统令牌派生</span> · 主题穿透</span></div>
 <div class="cd-item" data-cd-entry><b>VALS</b><span><span class="cd-em">瓦片值表</span> · 棋局真值</span></div>
 <div class="cd-item" data-cd-entry><b>ICONS</b><span><span class="cd-em">图标表</span> · 界面资源</span></div>
 <div class="cd-item" data-cd-entry><b>G2048_HISTORY_CAP</b><span><span class="cd-em">历史容量</span> · VFS 落盘</span></div>

@@ -112,7 +112,7 @@ describe('v10.76 #181 第七批 game2048：形态语言（pressRipple 整排联�
 });
 
 describe('v10.76 #181 第七批 game2048：回归锚（游戏核心零变化）', () => {
-  it('落牌合并核心/存储五键/AI 引擎/冻结协议 零变化', () => {
+  it('落牌合并核心/存储三键/AI 引擎/冻结协议 零变化', () => {
     // 合并核心：wildcard 双倍语义与连击积分链零变化
     // v11.50 #286 续深提演进重锚：合并数值上移 core mergeVal（与 mergePoints 分工：val/pts 两公式），host 委托同源
     expect(CORE).toContain("(t.isWildcard && n.isWildcard) ? 64 : (t.isWildcard ? n.val * 2 : (n.isWildcard ? t.val * 2 : t.val * 2))");
@@ -121,12 +121,12 @@ describe('v10.76 #181 第七批 game2048：回归锚（游戏核心零变化）'
     expect(CORE).toContain('function mergePoints(val, comboCount) {');
     expect(CORE).toContain('return val * comboCount;');
     expect(HTML).toContain('window.__game2048Core.mergePoints(val, comboCount)');
-    // 存储五键不动（hi/stats/state/theme/wallpaper）
+    // 存储三键不动（hi/stats/state）；§7.38 退役应用内 theme/wallpaper 两偏好键
     expect(HTML).toContain("LS.getItem('2048_solitaire_hi')");
     expect(HTML).toContain("LS.setItem('2048_solitaire_stats'");
     expect(HTML).toContain("LS.setItem('2048_solitaire_state'");
-    expect(HTML).toContain("const SOL_THEME_KEY = '2048_solitaire_theme';");
-    expect(HTML).toContain("LS.getItem('2048_solitaire_wallpaper')");
+    expect(HTML).not.toContain('SOL_THEME_KEY');
+    expect(HTML).not.toContain('2048_solitaire_wallpaper');
     // 游戏结束语义零变化（五列全满 8 张）
     expect(HTML).toContain('const allFull = columns.every(c => c.length >= 8);');
     // AI 引擎入口零变化

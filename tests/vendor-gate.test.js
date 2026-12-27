@@ -115,12 +115,13 @@ describe('vendor-gate · C 建议②③施工面锚（dice 懒装载 + PRECACHE_
     expect(dice).toContain('setTimeout(bootWhenNeeded, 900)'); // 空闲自动引导（无交互探针确定性）
   });
 
-  it('C2 预装载可达路径守卫六条：spawnDice/throwDice/updateSettings/handleWallpaperUpload + state 字面量后移', () => {
+  it('C2 预装载可达路径守卫：spawnDice/throwDice/updateSettings + state 字面量后移（§7.38 壁纸取色退役）', () => {
     const dice = readFileSync(join(ROOT, 'aosp-desktop/apps/dice/index.html'), 'utf8');
     expect(dice).toContain("if (!THREE) { bootWhenNeeded(); return; } // #280 ②：预装载可达路径守卫（selectType/setD6Style/adjustCount/resetToDefault 共用）");
     expect(dice).toContain("if (!state.world) { bootWhenNeeded(); return; } // #280 ②：预装载可达路径守卫（roll 按钮+摇晃 handleMotion）");
     expect(dice).toMatch(/if \(state\.world\) \{ state\.world\.gravity\.set/);
-    expect(dice).toMatch(/if \(state\.scene\) \{ state\.scene\.background\.set/);
+    expect(dice).toContain('state.scene.background = new THREE.Color(0x11211E)'); // §7.38：场景底色走出厂值
+    expect(dice).not.toContain('handleWallpaperUpload'); // §7.38：应用内取色覆盖零回潮
     expect(dice).toContain('raycaster: null, pointer: null'); // state 初始化零 THREE 字面量
     expect(dice).toContain('state.raycaster = new THREE.Raycaster(); state.pointer = new THREE.Vector2(); // #280 ②');
   });

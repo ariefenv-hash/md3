@@ -74,7 +74,7 @@
         "tabs": 6,
         "carriers": 6,
         "entries": 16,
-        "anchors": 22
+        "anchors": 21
       },
       "passed": [
         "D1",
@@ -103,8 +103,8 @@
         "nav": 1,
         "tabs": 6,
         "carriers": 6,
-        "entries": 16,
-        "anchors": 147
+        "entries": 15,
+        "anchors": 152
       },
       "passed": [
         "D1",
@@ -314,7 +314,7 @@
         "tabs": 6,
         "carriers": 6,
         "entries": 16,
-        "anchors": 34
+        "anchors": 33
       },
       "passed": [
         "D1",
@@ -403,8 +403,8 @@
         "nav": 1,
         "tabs": 6,
         "carriers": 6,
-        "entries": 16,
-        "anchors": 9
+        "entries": 15,
+        "anchors": 16
       },
       "passed": [
         "D1",
@@ -973,8 +973,8 @@
         "nav": 1,
         "tabs": 6,
         "carriers": 6,
-        "entries": 16,
-        "anchors": 18
+        "entries": 15,
+        "anchors": 22
       },
       "passed": [
         "D1",

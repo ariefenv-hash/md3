@@ -66,9 +66,6 @@
         .vintage-panel::before { content: ''; position: absolute; inset: 6px; border: 1px dashed rgba(212,175,55,0.2); border-radius: 18px; pointer-events: none; }
         .panel-title { font-family: 'Cinzel', serif; font-weight: 900; letter-spacing: 3px; background: var(--gold-grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin: 0 0 1.2rem; text-align: center; font-size: 1.5rem; }
         .setting-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.1rem; font-size: 0.88rem; font-weight: 700; gap: 15px; }
-        .custom-file-btn { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; background: rgba(212,175,55,0.1); border: 1px solid var(--gold-light); border-radius: var(--md-r-lg, 20px); font-size: 0.8rem; font-weight: 700; color: var(--gold); cursor: pointer; transition: 0.25s; }
-        .custom-file-btn:hover { background: var(--gold); color: #000; }
-        .custom-file-btn input { display: none; }
         .switch { position: relative; display: inline-block; width: 46px; height: 24px; }
         .switch input { opacity: 0; width: 0; height: 0; }
         .slider-toggle { position: absolute; cursor: pointer; inset: 0; background-color: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); border-radius: 30px; transition: 0.3s; }
@@ -211,13 +208,7 @@
                         <button class="type-btn" id="d6-style-numbers" onclick="setD6Style('numbers')">数字</button>
                     </div>
                 </div>
-                <div class="setting-row">
-                    <span>自定义壁纸</span>
-                    <label class="custom-file-btn">
-                        <i class="ph ph-image-square" id="wallpaper-icon"></i><span id="wallpaper-text">选择图片</span>
-                        <input type="file" id="wallpaper-input" accept="image/*" aria-label="自定义壁纸" onchange="handleWallpaperUpload(event)">
-                    </label>
-                </div>
+                <!-- §7.38：自定义壁纸上传 + canvas 取色二次实现退役，底色由系统主题令牌接管 -->
                 <div class="setting-row">
                     <span>显示总点数</span>
                     <label class="switch"><input type="checkbox" id="toggle-total" aria-label="显示总点数" checked onchange="updateSettings()"><span class="slider-toggle"></span></label>
@@ -631,31 +622,8 @@
             updateLabels(); state.renderer.render(state.scene, state.camera);
         }
 
-        window.handleWallpaperUpload = (e) => {
-            const file = e.target.files[0]; if (!file) return;
-            $('wallpaper-text').textContent = '已设置'; $('wallpaper-icon').className = 'ph ph-check-circle';
-            const reader = new FileReader();
-            reader.onload = (evt) => {
-                const img = new Image();
-                img.onload = () => {
-                    document.body.style.backgroundImage = `url(${evt.target.result})`;
-                    const c = document.createElement('canvas'), ctx = c.getContext('2d'); c.width = c.height = 40;
-                    ctx.drawImage(img, 0, 0, 40, 40);
-                    const data = ctx.getImageData(0, 0, 40, 40).data;
-                    let r=0, g=0, b=0, cnt=0;
-                    for (let i = 0; i < data.length; i += 4) { r += data[i]; g += data[i+1]; b += data[i+2]; cnt++; }
-                    r = Math.floor(r/cnt); g = Math.floor(g/cnt); b = Math.floor(b/cnt);
-
-                    const color = `rgb(${r}, ${g}, ${b})`;
-                    document.documentElement.style.setProperty('--md-primary', `rgb(${Math.max(0, r-80)}, ${Math.max(0, g-80)}, ${Math.max(0, b-80)})`);
-                    document.documentElement.style.setProperty('--md-bg', color);
-                    if (state.scene) { state.scene.background.set(color); state.scene.fog.color.set(color); state.floorMesh.material.color.set(color); }
-                    else bootWhenNeeded(); // #280 ②：场景未装载仅 DOM 生效，场景底色走 init 出厂值（预装载守卫）
-                };
-                img.src = evt.target.result;
-            };
-            reader.readAsDataURL(file);
-        };
+        /* §7.38：应用内壁纸上传/平均色取色 → --md-primary/--md-bg/three.js 场景底色
+           的二次实现退役；场景底色走 init 出厂值，主题色由宿主广播链接管。 */
 
         function recordStats(total) {
             const s = state.stats; s.totalRolls++; s.sumScores += total;

@@ -28,7 +28,7 @@
       --th-scrim-45: color-mix(in srgb, var(--md-scrim, #000) 45%, transparent);
       --th-scrim-65: color-mix(in srgb, var(--md-scrim, #000) 65%, transparent);
       --tile-1: #5fa8eb; --tile-2: #eb5757; --t-dur: 120ms; --blur: 24px;
-      --font: var(--custom-font, 'Nunito', system-ui), var(--md-text-font), 'Noto Sans Symbols 2', sans-serif;
+      --font: 'Nunito', system-ui, var(--md-text-font), 'Noto Sans Symbols 2', sans-serif;
       --gap: clamp(6px, 1.8vw, 10px);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; }
@@ -283,17 +283,8 @@
         <input type="range" id="aiSpeed" class="mdslider" min="10" max="300" value="40" step="5" aria-label="AI 推演速度" />
         
         <label style="font-size:12px; font-weight:700;">毛玻璃强度</label>
-        <input type="range" id="blurRange" class="mdslider" min="4" max="40" value="24" aria-label="背景模糊强度" />
-
-        <div style="display:flex; gap:8px;">
-          <button class="btn btn-t" style="flex:1" onclick="$('#bgInput').click()"><span class="material-symbols-rounded">image</span>更换壁纸</button>
-          <button class="btn btn-t" id="resetBgBtn">重置</button>
-          <input type="file" id="bgInput" accept="image/*" hidden />
-        </div>
-        
-        <input type="text" id="fontInput" class="input" placeholder="输入优先字体 (如 Inter, PingFang SC)" aria-label="优先字体" />
-        <button class="btn btn-t" onclick="$('#fontFileInput').click()"><span class="material-symbols-rounded">font_download</span>上传本地字体</button>
-        <input type="file" id="fontFileInput" accept=".ttf,.otf,.woff,.woff2" hidden />
+        <!-- §7.38：本地字体上传 / 优先字体输入 / 自定义壁纸与模糊强度二次实现退役，
+             字体链由 --md-text-font 与宿主 set-font 广播接管，主题色由 set-theme-hue 接管 -->
         <button class="btn btn-p" style="align-self:flex-end; margin-top:4px;" onclick="toggleModal('#setModal', 0)">完成</button>
       </div>
     </div>
@@ -843,45 +834,8 @@
     };
     $('#againBtn').onclick = () => { toggleModal('#polaroidModal', 0); game.init(); render(); };
 
-    // 壁纸与动态取色
-    function applyBg(url) {
-      $('#bg').style.backgroundImage = `url('${url}')`;
-      const img = new Image(); img.crossOrigin = "Anonymous"; img.src = url;
-      img.onload = () => {
-        const c = document.createElement('canvas'), ctx = c.getContext('2d');
-        c.width = c.height = 30; ctx.drawImage(img, 0, 0, 30, 30);
-        const data = ctx.getImageData(0, 0, 30, 30).data;
-        let r = 0, g = 0, b = 0, count = 0;
-        for (let i = 0; i < data.length; i += 16) {
-          if (Math.max(data[i], data[i+1], data[i+2]) > 40 && Math.min(data[i], data[i+1], data[i+2]) < 220) {
-            r += data[i]; g += data[i+1]; b += data[i+2]; count++;
-          }
-        }
-        if (count) {
-          r /= count * 255; g /= count * 255; b /= count * 255;
-          const max = Math.max(r, g, b), min = Math.min(r, g, b), d = max - min;
-          let h = 0, s = d ? (d / (1 - Math.abs(max + min - 1))) : 0;
-          if (d) { h = max === r ? ((g - b) / d) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4; h = Math.round(h * 60); if (h < 0) h += 360; }
-          document.documentElement.style.setProperty('--md-h', h);
-          document.documentElement.style.setProperty('--md-s', `${Math.max(Math.round(s * 100), 45)}%`);
-        }
-      };
-    }
-
-    const DEF_BG = "https://images.unsplash.com/photo-1579546929518-9e396f3cc809?auto=format&fit=crop&w=1200&q=80";
-    $('#setBtn').onclick = () => toggleModal('#setModal', 1);
-    $('#bgInput').onchange = e => { const f = e.target.files[0]; if (f) { const r = new FileReader(); r.onload = ev => applyBg(ev.target.result); r.readAsDataURL(f); } };
-    $('#resetBgBtn').onclick = () => applyBg(DEF_BG);
-    $('#blurRange').oninput = e => document.documentElement.style.setProperty('--blur', `${e.target.value}px`);
-    $('#fontInput').oninput = e => document.documentElement.style.setProperty('--custom-font', e.target.value.trim() ? `"${e.target.value.trim()}"` : '');
-    $('#fontFileInput').onchange = async e => {
-      const f = e.target.files[0];
-      if (f) {
-        const font = new FontFace('CustomF', await f.arrayBuffer());
-        await font.load(); document.fonts.add(font);
-        document.documentElement.style.setProperty('--custom-font', 'CustomF');
-      }
-    };
+    /* §7.38：应用内壁纸取色（canvas getImageData → --md-h/--md-s）、远程默认壁纸、
+       字体输入/上传二次实现全部退役；色相与字体统一由宿主设置广播链接管。 */
 
     // ==================== #181 第十二批准入④：SDK 双通道（sysAvail/fsAvail 双守卫降级零炸）====================
     // 直开/旧版宿主无 __system → 全部静默降级；notify 已有（新纪录，v7.26 铁律保留）
@@ -966,7 +920,6 @@
 
     // 启动（SDK 块后：fsAvail 已赋值——R68 坑①同源纪律）
     signPad.init();
-    applyBg(DEF_BG);
     render();
     refreshSidePanel();
     setupPressRipple();
@@ -1016,7 +969,6 @@
 <div class="cd-item" data-cd-entry><b>TH_HISTORY_PATH</b><span><span class="cd-em">历史路径</span> · VFS 落盘</span></div>
 <div class="cd-item" data-cd-entry><b>bestDirFlat</b><span><span class="cd-em">最佳方向平铺</span> · AI 求值</span></div>
 <div class="cd-item" data-cd-entry><b>bestSnake</b><span><span class="cd-em">蛇形最优</span> · AI 求值</span></div>
-<div class="cd-item" data-cd-entry><b>applyBg</b><span><span class="cd-em">应用壁纸</span> · 视觉链</span></div>
 <div class="cd-item" data-cd-entry><b>boardEl</b><span><span class="cd-em">棋盘元素</span> · 棋盘接线</span></div>
 </div>
 <div class="cd-empty cd-hide" data-cd-empty>当前未收录资料</div>

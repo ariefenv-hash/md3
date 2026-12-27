@@ -152,8 +152,8 @@
       "touch": {
         "pass": true,
         "small": 0,
-        "na": 18,
-        "total": 22
+        "na": 17,
+        "total": 21
       }
     },
     {
@@ -166,8 +166,8 @@
       "touch": {
         "pass": true,
         "small": 0,
-        "na": 139,
-        "total": 154
+        "na": 137,
+        "total": 152
       }
     },
     {
@@ -256,8 +256,8 @@
       "touch": {
         "pass": true,
         "small": 0,
-        "na": 16,
-        "total": 24
+        "na": 15,
+        "total": 23
       }
     },
     {
@@ -299,8 +299,8 @@
       "touch": {
         "pass": true,
         "small": 0,
-        "na": 10,
-        "total": 20
+        "na": 7,
+        "total": 16
       }
     },
     {
@@ -570,8 +570,8 @@
       "touch": {
         "pass": true,
         "small": 0,
-        "na": 17,
-        "total": 26
+        "na": 10,
+        "total": 19
       }
     },
     {
@@ -635,7 +635,7 @@
     "min": 44,
     "pass": 37,
     "gap": 1,
-    "na_total": 533,
+    "na_total": 519,
     "small_total": 8,
     "source": "node scripts/gen-touch-snapshot.mjs（audit-app-quality checkJ 实测 · 报告级非硬门禁 #243 先例）"
   }
