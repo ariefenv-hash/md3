@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "generated": "2026-11-22T01:24:08.554Z",
-  "head": "bd692617",
+  "generated": "2026-12-27T01:13:14.294Z",
+  "head": "a3f4e80",
   "stamp": null,
   "note": "#304 深测全绿面快照（应用×三通道计数表；重切请跑 npm run sweep:write-baseline）",
   "apps": {
@@ -216,7 +216,7 @@
       "netfail": 0
     },
     "recorder": {
-      "dir": null,
+      "dir": "stt",
       "ok": true,
       "pageerror": 0,
       "consoleRes": 0,
@@ -250,34 +250,6 @@
       "consoleRes": 0,
       "netfail": 0
     },
-    "piano": {
-      "dir": "piano",
-      "ok": true,
-      "pageerror": 0,
-      "consoleRes": 0,
-      "netfail": 0
-    },
-    "bytebeat": {
-      "dir": "bytebeat",
-      "ok": true,
-      "pageerror": 0,
-      "consoleRes": 0,
-      "netfail": 0
-    },
-    "python": {
-      "dir": "python",
-      "ok": true,
-      "pageerror": 0,
-      "consoleRes": 0,
-      "netfail": 0
-    },
-    "ping": {
-      "dir": "ping",
-      "ok": true,
-      "pageerror": 0,
-      "consoleRes": 0,
-      "netfail": 0
-    },
     "code-editor": {
       "dir": "code-editor",
       "ok": true,
@@ -299,13 +271,6 @@
       "consoleRes": 0,
       "netfail": 0
     },
-    "stt": {
-      "dir": "stt",
-      "ok": true,
-      "pageerror": 0,
-      "consoleRes": 0,
-      "netfail": 0
-    },
     "radio": {
       "dir": "radio",
       "ok": true,
@@ -315,20 +280,6 @@
     },
     "driving": {
       "dir": "driving",
-      "ok": true,
-      "pageerror": 0,
-      "consoleRes": 0,
-      "netfail": 0
-    },
-    "gravity": {
-      "dir": "gravity",
-      "ok": true,
-      "pageerror": 0,
-      "consoleRes": 0,
-      "netfail": 0
-    },
-    "drawcircle": {
-      "dir": "drawcircle",
       "ok": true,
       "pageerror": 0,
       "consoleRes": 0,
@@ -348,20 +299,6 @@
       "consoleRes": 0,
       "netfail": 0
     },
-    "archive": {
-      "dir": "archive",
-      "ok": true,
-      "pageerror": 0,
-      "consoleRes": 0,
-      "netfail": 0
-    },
-    "pdf": {
-      "dir": "pdf",
-      "ok": true,
-      "pageerror": 0,
-      "consoleRes": 0,
-      "netfail": 0
-    },
     "chess": {
       "dir": "chess",
       "ok": true,
@@ -371,7 +308,7 @@
     }
   },
   "summary": {
-    "apps": 52,
+    "apps": 43,
     "appsWithError": 0,
     "totalErrors": 0
   }
