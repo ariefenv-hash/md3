@@ -9,6 +9,9 @@ const APPS = join(ROOT, 'aosp-desktop/apps');
 const P2 = ['archive', 'books', 'calculator', 'calendar', 'camera', 'clock-app',
   'dice', 'flow11', 'game2048', 'messages', 'music', 'pdf', 'photos', 'python',
   'safari', 'threes', 'translate', 'weather'];
+
+// §7.38 二次实现退役后资料层在册条目数（零自造：每条仍须在注入块外源码可查）
+const SEC738_ENTRIES = { calculator: 14, game2048: 15, threes: 15 }; // 其余 16，合计 284
 const density = JSON.parse(readFileSync(join(ROOT, 'docs/audits/content-density.json'), 'utf8'));
 const byId = Object.fromEntries(density.apps.map((a) => [a.id, a]));
 const sh = readFileSync(join(APPS, 'shortcuts/index.html'), 'utf8');
@@ -43,7 +46,8 @@ describe('§7.29 · P0 口径收口', () => {
       const a = byId[id];
       expect(a, id).toBeTruthy();
       expect(a.tier, id).toBe('达标');
-      expect(a.detail.entries, id).toBe(16);
+      // §7.38：二次实现退役带走的资料条目 → calculator 14 / game2048 15，其余 16
+      expect(a.detail.entries, id).toBe(SEC738_ENTRIES[id] ?? 16);
       // panes/tabs 含接线选择器里的字面量（范式统一后每家恒 4 / 6，与 P1 同款）
       expect(a.detail.panes, id).toBe(4);
       expect(a.detail.tabs, id).toBe(6);
@@ -76,19 +80,24 @@ describe('§7.29 · 范式逐字同源', () => {
   });
 });
 
-describe('§7.29 · 288 条资料真值在盘（零自造）', () => {
+describe('§7.29 · 284 条资料真值在盘（零自造）', () => {
   it('每条 <b>KEY</b> 都在注入块之外的原始源码里可查', () => {
     let n = 0;
     for (const id of P2) {
       const s = read(id), orig = original(id);
       const keys = [...s.matchAll(/<div class="cd-item" data-cd-entry><b>([^<]+)<\/b>/g)].map((m) => m[1]);
-      expect(keys.length, id).toBe(16);
+      expect(keys.length, id).toBe(SEC738_ENTRIES[id] ?? 16);
       for (const k of keys) {
         expect(orig, `${id} :: ${k}`).toMatch(new RegExp('(?<![\\w$])' + k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?![\\w$])'));
         n++;
       }
     }
-    expect(n).toBe(288);
+    // §7.38：18 家 288 条 → 284 条（calculator −2 / game2048 −1 / threes −1，随二次实现退役）
+    expect(n).toBe(284);
+    // 负向锚：退役的接线标记不得回潮进资料层
+    for (const k of ['applyThemeFromHue', 'data-preset']) expect(read('calculator')).not.toContain(`<b>${k}</b>`);
+    for (const k of ['SOL_THEME_KEY', 'THEMES']) expect(read('game2048')).not.toContain(`<b>${k}</b>`);
+    expect(read('threes')).not.toContain('<b>applyBg</b>');
   });
 });
 

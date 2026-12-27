@@ -1241,8 +1241,8 @@ L0 判据补 **(e) 子块选择器规则**（断点块内除 gtc 规则外另有
 
 #### 重锚与验收
 
-- 测试重锚 6 文件：`g2048-theme-files-ripple`（双轨制/主题弹窗/调试桥主题三键 → §7.38 负向锚）、`font-global`（calculator 归一锚改 `font-family: var(--md-text-font)`、threes 品牌展示锚改 `'Nunito', system-ui, var(--md-text-font)`）、`motion`（前批）、`a11y-apps-phase2`（dice 壁纸输入 → 负向锚、threes 模糊/字体输入 → 负向锚）、`vendor-gate`（C2 描述去 handleWallpaperUpload、场景底色改出厂值锚）、`batch7`（存储五键 → 三键，theme/wallpaper 两偏好键负向锚）。
-- 生成件水位按 §7.14 纪律全集再生：`gen-content-density`（36 应用达标 36）、`gen-touch-snapshot`（5 应用触控目标数随 UI 退役下降）；18 个 `--check` 零漂移。
+- 测试重锚 7 文件：`cd-layer-p2-complete`（资料层 288 条 → 284 条：calculator −2 `applyThemeFromHue`/`data-preset`、game2048 −1 `SOL_THEME_KEY`/`THEMES`→`--sol-*`、threes −1 `applyBg`；改按家映射 `SEC738_ENTRIES` 精确对账并加三条负向锚）、`g2048-theme-files-ripple`（双轨制/主题弹窗/调试桥主题三键 → §7.38 负向锚）、`font-global`（calculator 归一锚改 `font-family: var(--md-text-font)`、threes 品牌展示锚改 `'Nunito', system-ui, var(--md-text-font)`）、`motion`（前批）、`a11y-apps-phase2`（dice 壁纸输入 → 负向锚、threes 模糊/字体输入 → 负向锚）、`vendor-gate`（C2 描述去 handleWallpaperUpload、场景底色改出厂值锚）、`batch7`（存储五键 → 三键，theme/wallpaper 两偏好键负向锚）。
+- 生成件水位按 §7.14 纪律全集再生：`gen-content-density`（36 应用达标 36）、`gen-touch-snapshot`（5 应用触控目标数随 UI 退役下降）、`test-coverage-matrix`；18 个 `--check` 零漂移。CI 连红两轮均为资料层条目数/主题旧锚的过期水位，逐类重锚到真身并补负向锚，零断言删除、零阈值放宽。
 - 五应用无头实跑：字体栈全为系统 GST 链、应用内 `input[type=file]` 仅剩 books 内容导入、零 pageerror（calculator 的 5 条 console error 是汇率 API 跨域与外域噪声，改动前同款）。
 - `e2e-dist` 首跑 36/38（时钟功能级 2 条时序抖动，复跑 **38/38**）；全套单测、`verify-dist` 五通道、precache 536 全 200、十项门禁、`tsc`、`vite build`。
 
