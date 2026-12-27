@@ -36,30 +36,30 @@
     {
       "path": "aosp-desktop/apps/music/index.html",
       "kind": "html",
-      "lines": 2465,
+      "lines": 2506,
       "threshold": 3000,
       "exceeds3000": false,
       "exempt": false,
       "status": "ok",
       "banners": [
         {
-          "line": 1152,
+          "line": 1176,
           "text": "v7.44 持久化（双通道）"
         },
         {
-          "line": 2158,
+          "line": 2199,
           "text": "="
         },
         {
-          "line": 2164,
+          "line": 2205,
           "text": "="
         },
         {
-          "line": 2171,
+          "line": 2212,
           "text": "="
         },
         {
-          "line": 2187,
+          "line": 2228,
           "text": "="
         }
       ],
@@ -83,62 +83,62 @@
           "inlineFns": 0
         },
         {
-          "openLine": 1146,
-          "closeLine": 1146,
+          "openLine": 1170,
+          "closeLine": 1170,
           "src": "lyric-core.js",
           "inlineFns": 0
         },
         {
-          "openLine": 1147,
-          "closeLine": 2149,
+          "openLine": 1171,
+          "closeLine": 2190,
           "src": null,
           "inlineFns": 3
         },
         {
-          "openLine": 2150,
-          "closeLine": 2377,
+          "openLine": 2191,
+          "closeLine": 2418,
           "src": null,
           "inlineFns": 4
         },
         {
-          "openLine": 2379,
-          "closeLine": 2379,
+          "openLine": 2420,
+          "closeLine": 2420,
           "src": "../_shared/audio-core.js",
           "inlineFns": 0
         },
         {
-          "openLine": 2380,
-          "closeLine": 2380,
+          "openLine": 2421,
+          "closeLine": 2421,
           "src": "../_shared/m3e-mini.js",
           "inlineFns": 0
         },
         {
-          "openLine": 2381,
-          "closeLine": 2381,
+          "openLine": 2422,
+          "closeLine": 2422,
           "src": "../_shared/m3e-pull.js",
           "inlineFns": 0
         },
         {
-          "openLine": 2382,
-          "closeLine": 2382,
+          "openLine": 2423,
+          "closeLine": 2423,
           "src": "../_shared/stretch.js",
           "inlineFns": 0
         },
         {
-          "openLine": 2383,
-          "closeLine": 2399,
+          "openLine": 2424,
+          "closeLine": 2440,
           "src": null,
           "inlineFns": 0
         },
         {
-          "openLine": 2400,
-          "closeLine": 2400,
+          "openLine": 2441,
+          "closeLine": 2441,
           "src": "../_shared/idle-slider.js",
           "inlineFns": 0
         },
         {
-          "openLine": 2440,
-          "closeLine": 2463,
+          "openLine": 2481,
+          "closeLine": 2504,
           "src": null,
           "inlineFns": 1
         }
@@ -156,35 +156,35 @@
       ],
       "inlineFns": [
         {
-          "line": 1164,
+          "line": 1188,
           "name": "fsWrite"
         },
         {
-          "line": 1169,
+          "line": 1193,
           "name": "fsReadTextSafe"
         },
         {
-          "line": 1180,
+          "line": 1204,
           "name": "saveMusicPrefs"
         },
         {
-          "line": 2228,
+          "line": 2269,
           "name": "seqOf"
         },
         {
-          "line": 2232,
+          "line": 2273,
           "name": "lerpSeq"
         },
         {
-          "line": 2238,
+          "line": 2279,
           "name": "makeBezier"
         },
         {
-          "line": 2264,
+          "line": 2305,
           "name": "createA17PlayButton"
         },
         {
-          "line": 2448,
+          "line": 2489,
           "name": "show"
         }
       ],
@@ -1020,7 +1020,7 @@
   ],
   "totals": {
     "files": 6,
-    "lines": 13872,
+    "lines": 13913,
     "over3000": 0,
     "violations": 0,
     "exemptHits": 0

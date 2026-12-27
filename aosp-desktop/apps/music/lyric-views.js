@@ -5,8 +5,9 @@
    #284 巨石拆分批16：自 apps/music/index.html 内联主逻辑段整簇搬迁（逐字节保真，
    唯一语义差异 = class 方法 → 首参注入 app 的导出纯函数，`this.` → `app.`）。
    boundary-map §3.2 表前两簇：
-     ① 歌词滚动渲染（v7.61 #46 面板 · §7.35 后仅行级高亮）
-        prepareLyricsUI / toggleLyricsPanel / renderLyrics / updateLyricsHighlight
+     ① 歌词滚动渲染（v7.61 #46 面板 · §7.35 行级高亮 · §7.36 逐字 CSS 时间线可选增强）
+        prepareLyricsUI / toggleLyricsPanel / renderLyrics / updateLyricsHighlight /
+        alignLyricTimelines（仅状态变化与切行调用，零常驻 rAF）
      ② 歌词制作编辑器（v9.13 #180，原 49 号独立应用并入；#251 IA 方案卡联动面）
         initLyricMaker / openLyricMaker / closeLyricMaker（含 window.__lyricMakerUI e2e 桥）
    §3.2 表第三簇（播放器 UI 绑定 + 媒体会话桥）留宿主零触碰。
@@ -21,10 +22,13 @@
      saveMusicPrefs(patch)          —— 歌词面板开关落盘（v7.44 双通道 prefs）
      fsReadTextSafe(path)           —— 草稿回读双引擎兼容（v9.13 #180 桥无 readText）
    打轴核依赖 window.__lyricCore（apps/music/lyric-core.js，#121/#180 单源核）：
-     parseLrc / serializeLrc / fmtTime / clampMark / DEMO（§7.35 逐字链路退役后仅行级出口）。
+     parseLrc / serializeLrc / fmtTime / clampMark / DEMO / lyricsFromLrc /
+     parseEnhancedLrc / serializeEnhancedLrc / hasWordTimings
+     （§7.36：外部词级时戳经纯函数解析一次，渲染层只消费 words，零模型零均分造词）。
 
    DOM 契约（apps/music/index.html 结构零触碰）：#lyricsPanel/#lyricsList/
-   #btnLyrics 行级 li.active 高亮（§7.35 零逐字 span）；
+   #btnLyrics 行级 li.active 高亮（§7.35 零逐字 span；§7.36 增强行加 li.word-line
+   连续扫光，仍零词级 span）；
    #lyricMakerView + lm* 25 元素 + .lm-lrow/.lm-tag/.lm-tx/.lm-del 行列表；
    快捷键 Space（打点）/ KeyP（播放/暂停）——仅二级界面打开时生效。
    ========================================================================== */
@@ -49,16 +53,52 @@ export function toggleLyricsPanel(app) {
     } else {
       app.dom.lyricsPanel.style.display = 'none';
       app.dom.canvas.style.display = 'block';
+      for (const x of app._lyricAnims || []) { try { x.a.pause(); } catch (e) {} }
     }
     saveMusicPrefs({ lyricsOn: app.lyricsOn });
+  }
+
+/* ---- §7.36 逐字时间线对齐（仅在状态变化/切行时调用，零常驻 rAF、零每帧扫描）----
+   每行一个 WAAPI 动画推进原生 background-position（固定渐变 200% 画布 + clip:text，
+   20% 过渡带连贯扫光）；亮度窗口 ±2 行，窗口外动画停在静态端点。 */
+export function alignLyricTimelines(app) {
+    const arr = app._lyricAnims;
+    if (!arr || !arr.length) return;
+    const t = app.audio.currentTime || 0;
+    const els = app._lyricEls || [];
+    let idx = -1;
+    for (let i = 0; i < els.length; i++) { if (els[i].t <= t + 0.05) idx = i; else break; }
+    const lo = Math.max(0, idx - 2), hi = Math.max(idx, 0) + 3;
+    const playing = !app.audio.paused;
+    const rate = app.audio.playbackRate || 1;
+    arr.forEach((x) => {
+      const ct = Math.max(0, Math.min(x.dur, (t - x.t) * 1000));
+      if (x.line >= lo && x.line <= hi) {
+        x.a.currentTime = ct;
+        x.a.playbackRate = rate;
+        // 窗口内只有「当前行」可 play：未来行若一并 play，WAAPI 时钟会脱离音频
+        // 自己走起来，未唱行提前泛蓝（实拍抓到），必须停在静态端点等切行接管
+        if (playing && x.line === idx && ct < x.dur) x.a.play(); else x.a.pause();
+      } else {
+        x.a.pause();
+        x.a.currentTime = ct <= 0 ? 0 : x.dur;   // fill:both 保持静态端点
+      }
+    });
   }
 
 export function renderLyrics(app) {
     const ul = app.dom.lyricsList;
     const track = app.tracks[app.currentIndex];
     ul.innerHTML = '';
+    for (const x of app._lyricAnims || []) { try { x.a.cancel(); } catch (e) {} }
     app._lyricEls = [];
+    app._lyricAnims = [];
     app._lyricActive = -1;
+    if (!app._lyricAlignBound && app.audio) {
+      app._lyricAlignBound = true;
+      ['play', 'pause', 'seeked', 'ratechange', 'ended'].forEach((ev) =>
+        app.audio.addEventListener(ev, () => alignLyricTimelines(app)));
+    }
     const lyrics = track && track.lyrics;
     if (!lyrics || !lyrics.length) {
       const li = document.createElement('li');
@@ -86,9 +126,33 @@ export function renderLyrics(app) {
       }
       app._lyricEls.push({ li, t });
       ul.appendChild(li);
+      // §7.36：仅带外部词级时戳的行挂扫光时间线；纯行级保持原样零回归
+      if (l.words && l.words.length && li.animate) {
+        li.classList.add('word-line');
+        const next = lyrics[i + 1] && lyrics[i + 1].t >= 0 ? lyrics[i + 1].t : null;
+        const endSec = next != null ? next : (l.words[l.words.length - 1].end != null
+          ? l.words[l.words.length - 1].end : t + 4);
+        const dur = Math.max(1, (endSec - t) * 1000);
+        const W = li.offsetWidth || 1;             // 构建期一次测量，零每帧布局读
+        const pos = (f) => (-W + f * W).toFixed(2) + 'px 0px';
+        const frames = [{ backgroundPosition: pos(0), offset: 0 }];
+        let prev = -1;
+        l.words.forEach((w, k) => {
+          let off = (w.t - t) * 1000 / dur;
+          off = Math.max(0, Math.min(1, off));
+          if (off <= prev) off = Math.min(1, prev + 1e-5); // 同刻时戳退化为极小偏移，保持严格递增
+          prev = off;
+          frames.push({ backgroundPosition: pos((k + 0.5) / l.words.length), offset: off });
+        });
+        if (frames[frames.length - 1].offset < 1) frames.push({ backgroundPosition: pos(1), offset: 1 });
+        const a = li.animate(frames, { duration: dur, easing: 'linear', fill: 'both' });
+        a.pause();
+        app._lyricAnims.push({ a, t, dur, line: i });
+      }
     });
     app._lyricActive = -1;
     app.updateLyricsHighlight(true);
+    alignLyricTimelines(app);
   }
 
 export function updateLyricsHighlight(app, force = false) {
@@ -112,6 +176,7 @@ export function updateLyricsHighlight(app, force = false) {
       const target = li.offsetTop - vp / 2 + li.offsetHeight / 2;
       app.dom.lyricsList.style.transform = `translateY(${(-Math.max(0, target)).toFixed(1)}px)`;
     }
+    alignLyricTimelines(app);                    // 仅在行切换时重定亮度窗口
   }
 
 /* ---- ② 歌词制作编辑器（原 index.html L1698-2013 · v9.13 #180）---- */
@@ -165,9 +230,18 @@ export function initLyricMaker(app) {
         if (!app.dom.lmTi.value.trim()) app.dom.lmTi.value = t.title || '';
         // 当前曲目已有歌词且编辑器为空 → 预填（闭环起点：既有歌词可重打轴）
         if (t.lyrics && t.lyrics.length && !app._lm.lines.length) {
-          app.dom.lmSrc.value = core.serializeLrc(
-            t.lyrics.map((l) => ({ time: l.t >= 0 ? Math.round(l.t * 1000) : null, text: l.text }))
-          );
+          // §7.36：已升级的曲目回填规范化逐字 LRC（可在编辑器导出/再存），
+          // 未升级曲目仍走行级 serializeLrc，逐值同构
+          const enhanced = t.lyrics.some((l) => l.words && l.words.length);
+          app.dom.lmSrc.value = enhanced
+            ? core.serializeEnhancedLrc(t.lyrics.map((l) => ({
+                time: l.t >= 0 ? Math.round(l.t * 1000) : null,
+                text: l.text,
+                words: l.words ? l.words.map((w) => ({
+                  w: w.w, t: w.t * 1000, end: w.end == null ? null : w.end * 1000
+                })) : null
+              })))
+            : core.serializeLrc(t.lyrics.map((l) => ({ time: l.t >= 0 ? Math.round(l.t * 1000) : null, text: l.text })));
         }
       }
     };
@@ -271,6 +345,21 @@ export function initLyricMaker(app) {
 
     /* ---- 导出 ---- */
     app.lmLrcText = () => core.serializeLrc(app._lm.lines, { ti: app._lm.meta.ti || app.dom.lmTi.value.trim() || '未命名' });
+    /* §7.36 升级后文件导出：优先取歌词源里的外部词级时戳；源为空时从当前曲目
+       words 重建。无词级数据返回 null，不造时戳、不跑模型。 */
+    app.lmEnhancedText = () => {
+      const src = app.dom.lmSrc.value;
+      const meta = { ti: app._lm.meta.ti || app.dom.lmTi.value.trim() || '未命名' };
+      if (core.hasWordTimings(src)) return core.serializeEnhancedLrc(core.parseEnhancedLrc(src), meta);
+      const t = app.tracks[app.currentIndex];
+      if (t && t.lyrics && t.lyrics.some((l) => l.words && l.words.length)) {
+        return core.serializeEnhancedLrc(t.lyrics.map((l) => ({
+          time: l.t >= 0 ? Math.round(l.t * 1000) : null, text: l.text,
+          words: l.words ? l.words.map((w) => ({ w: w.w, t: w.t * 1000, end: w.end == null ? null : w.end * 1000 })) : null
+        })), meta);
+      }
+      return null;
+    };
     app.lmDownload = (name, text, mime) => {
       const a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob([text], { type: mime || 'text/plain' }));
@@ -281,6 +370,11 @@ export function initLyricMaker(app) {
       app.lmToast('已下载 ' + name);
     };
     app.dom.lmDlLrc.onclick = () => app.lmDownload((app.dom.lmTi.value.trim() || 'lyrics') + '.lrc', app.lmLrcText());
+    app.dom.lmDlEnhanced.onclick = () => {
+      const txt = app.lmEnhancedText();
+      if (!txt) { app.lmToast('当前无升级过的逐字歌词'); return; }
+      app.lmDownload((app.dom.lmTi.value.trim() || 'lyrics') + '.enhanced.lrc', txt);
+    };
     app.dom.lmCpLrc.onclick = () => {
       const txt = app.lmLrcText();
       if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -290,7 +384,8 @@ export function initLyricMaker(app) {
 
     /* ---- 存入曲库：写 VFS /music/<题名>.lrc + 注入当前曲目（同应用闭环） ---- */
     app.lmSaveToLibrary = async () => {
-      const text = app.lmLrcText();
+      // §7.36：歌词源含外部词级时戳时，存规范化的 Enhanced LRC（缓存与导出同一份）
+      const text = app.lmEnhancedText() || app.lmLrcText();
       if (!text.trim()) { app.lmToast('无可导出的歌词'); return null; }
       if (!(window.__system && window.__system.fs)) { app.lmToast('VFS 不可用（独立运行无系统桥）'); return null; }
       const track = app.tracks[app.currentIndex];
@@ -302,11 +397,8 @@ export function initLyricMaker(app) {
       try { r = await window.__system.fs.write(path, text); } catch (e) { r = null; }
       if (!r || (r.ok === false)) { app.lmToast('VFS 写入失败' + (r && r.error ? '：' + r.error : '')); return null; }
       if (track) {
-        // §7.35 逐字链路退役：存入曲库只走行级 parseLrc（毫秒→秒），词级字段不再注入
-        track.lyrics = core.parseLrc(text).map((l) => ({
-          t: l.time == null ? -1 : l.time / 1000,
-          text: l.text
-        }));
+        // §7.36：统一单源解析（毫秒→秒 + 词级时戳携带），纯行级逐值同构
+        track.lyrics = core.lyricsFromLrc(text);
         app.prepareLyricsUI(track);
         if (app.lyricsOn) app.renderLyrics();
       }
@@ -366,6 +458,7 @@ export function initLyricMaker(app) {
       loadDemo: () => self.lmLoadDemo(),
       loadFromText: () => self.lmLoadFromText(),
       exportLrc: () => self.lmLrcText(),
+      exportEnhanced: () => self.lmEnhancedText(),
       setSrc: (v) => { self.dom.lmSrc.value = v; },
       setTi: (v) => { self.dom.lmTi.value = v; },
       openPanel: () => self.openLyricMaker(),

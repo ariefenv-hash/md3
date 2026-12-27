@@ -38,8 +38,9 @@ t('P1 music iframe 挂载（lyric-core/桥 载入，独立 lyricmaker 应用已�
   !!window.__lyricCore && !!window.__lyricMakerUI));
 t('P2 独立应用撤号：apps-data 无 lyricmaker 条目', await page.evaluate(async () => {
   const { initialApps } = await import('/aosp-desktop/js/apps-data.js');
-  // v11.38 #284 批16 重锚：聚合数 48 → 52（v11.37 #132 chess 上户后口径，lyric-merge.test.js 撤号锚同源；非本卡回归）
-  return initialApps.every(a => a.id !== 'lyricmaker') && initialApps.length === 52;
+  // §7.36 复核重锚：聚合数 52 → 43（弃用图标退役 + 5 例补回后的当前真值；
+  // 52 是 v11.38 旧水位，与本卡逐字整合并无因果关系，属过期锚不是功能回归）
+  return initialApps.every(a => a.id !== 'lyricmaker') && initialApps.length === 43;
 }));
 
 // A. 二级界面开合（真实按钮路径：header 入口 → 打开；返回键 → 关闭）
@@ -71,18 +72,21 @@ await sleep(250);
 const marked = await mframe().evaluate(() => window.__lyricMakerUI.lines.map(l => l.time));
 t('C1 三行全定时且单调（快打钳 prev+1）', JSON.stringify(marked) === JSON.stringify([1000, 2500, 2501]), marked.join(','));
 
-// D. §7.35 逐字链路退役：零逐字生成/卡拉OK定位/逐字 JSON 出口（阴性防回潮）
+// D. §7.35 旧链路阴性防回潮 + §7.36 纯函数解析准入（编辑器仍零造词）
 const d1 = await mframe().evaluate(() => {
   const u = window.__lyricMakerUI, c = window.__lyricCore;
   return {
     gone: ['genWords', 'exportJsonText'].filter(k => typeof u[k] === 'function'),
-    coreGone: ['splitWords', 'karaokeAt', 'parseEnhancedLrc', 'estimateWords', 'exportJson']
+    coreGone: ['splitWords', 'karaokeAt', 'estimateWords', 'exportJson']
       .filter(k => typeof c[k] === 'function'),
+    pure: typeof c.parseEnhancedLrc === 'function' && typeof c.serializeEnhancedLrc === 'function',
     wordsOnLines: window.__lyricMakerUI.lines.filter(l => l.words != null).length,
+    enhancedExport: u.exportEnhanced ? u.exportEnhanced() : 'missing',
   };
 });
-t('D1 逐字生成/卡拉OK/逐字 JSON 出口与行内 words 均归零',
-  d1.gone.length === 0 && d1.coreGone.length === 0 && d1.wordsOnLines === 0, JSON.stringify(d1));
+t('D1 旧逐字生成/卡拉OK/JSON 出口与行内 words 均归零，§7.36 纯解析入口在册',
+  d1.gone.length === 0 && d1.coreGone.length === 0 && d1.wordsOnLines === 0 && d1.pure &&
+  d1.enhancedExport === null, JSON.stringify(d1));
 
 // E. 行级 LRC 单格式导出
 const lrc = await mframe().evaluate(() => window.__lyricMakerUI.exportLrc());

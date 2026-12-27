@@ -773,6 +773,29 @@
     #lyricsList li.no-lyrics:hover { opacity: .85; }
 
     /* §7.35 逐字卡拉OK 退役：词级 span 与已唱态规则整体撤除，行级 li.active 直接着色 */
+    /* §7.36 逐字时间线（可选增强）：固定渐变铺 200% 画布，动画只移动原生
+       background-position，20% 过渡带连续扫光；零词级 span、零整字硬切换色、零每帧 JS。 */
+    #lyricsList li.word-line {
+      width: max-content;
+      max-width: none;
+      margin: 0 auto;
+      overflow: visible;
+      text-overflow: clip;
+      background-image: linear-gradient(90deg,
+        var(--md-primary) 0%, var(--md-primary) 45%,
+        var(--md-on-surface-variant) 55%, var(--md-on-surface-variant) 100%);
+      background-size: 200% 100%;
+      background-repeat: no-repeat;
+      background-position: -10000px 0;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+    }
+    #lyricsList li.word-line.active {
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+    }
 
     /* 播放列表封面缩略图（v7.61）：有内置/压缩包封面时替代序号位 */
     .track-thumb {
@@ -1135,6 +1158,7 @@
         <div class="lm-row">
           <button id="lmSaveBtn" class="lm-accent">存入曲库</button>
           <button id="lmDlLrc">下载 LRC</button>
+          <button id="lmDlEnhanced" class="lm-ghost">下载逐字 LRC</button>
           <button id="lmCpLrc" class="lm-ghost">复制 LRC</button>
         </div>
       </div>
@@ -1256,6 +1280,7 @@
           lmStat: document.getElementById('lmStat'),
           lmList: document.getElementById('lmList'),
           lmSaveBtn: document.getElementById('lmSaveBtn'),
+          lmDlEnhanced: document.getElementById('lmDlEnhanced'),
           lmDlLrc: document.getElementById('lmDlLrc'),
           lmCpLrc: document.getElementById('lmCpLrc'),
           lmDraftState: document.getElementById('lmDraftState'),
@@ -1499,6 +1524,21 @@
         }
       }
 
+      /* ---- §7.36 升级后逐字歌词按曲缓存（VFS 同名 .lrc，零新键零孤岛） ----
+         外部工具产出的 Enhanced LRC 导入即规范化一次并写回曲库目录；曲库恢复的
+         pairing 链路读同一路径，天然形成「对应歌曲自动缓存」，无需 IndexedDB。 */
+      async cacheEnhancedLyrics(track, text) {
+        if (!(window.__system && window.__system.fs)) return null; // 独立运行无系统桥静默降级
+        const core = window.__lyricCore;
+        let norm = '';
+        try { norm = core.serializeEnhancedLrc(core.parseEnhancedLrc(text)); } catch (e) { return null; }
+        const raw = track.vfsName || (track.file && track.file.name) || track.title || '';
+        const base = String(raw).split('/').pop().replace(/\.[^/.]+$/, '').replace(/[\\/:*?"<>|]/g, '_');
+        if (!base || !norm) return null;
+        try { await window.__system.fs.write('/music/' + base + '.lrc', norm); return '/music/' + base + '.lrc'; }
+        catch (e) { return null; }
+      }
+
       /* ---- v7.61 元数据懒解析：内置封面 / 标签修正 / 歌词 ----
          来源优先级：包内/同批 .lrc > ID3 USLT / Vorbis LYRICS / MP4 ©lyr；
          封面：ID3 APIC / FLAC PICTURE / MP4 covr > 包内同目录图 > 同名散图。 */
@@ -1530,11 +1570,13 @@
           const embedded = meta.lyricsSynced ? meta.lyrics : null;
           const plain = !lrcText && !embedded && meta.lyrics ? meta.lyrics : null;
           if (lrcText || embedded) {
-            // §7.35 逐字链路退役：包内/内嵌同步歌词统一走行级 parseLrc，纯静态 USLT 分支不变
-            track.lyrics = window.__lyricCore.parseLrc(lrcText || embedded).map((l) => ({
-              t: l.time == null ? -1 : l.time / 1000,
-              text: l.text
-            }));
+            // §7.36 CSS 时间线：外部词级时戳由纯函数解析一次，零模型零均分造词；
+            // 无词级标签时与 §7.35 行级 parseLrc 逐值同构，纯静态 USLT 分支不变
+            const lyricsText = lrcText || embedded;
+            track.lyrics = window.__lyricCore.lyricsFromLrc(lyricsText);
+            // 按曲自动缓存：升级后的规范化逐字歌词写回 VFS /music/<同名>.lrc，
+            // 曲库恢复 pairing 即复用，零 IndexedDB / 零 localStorage 新键（#178 孤岛自查）
+            if (window.__lyricCore.hasWordTimings(lyricsText)) this.cacheEnhancedLyrics(track, lyricsText);
           } else if (plain && plain.trim()) {
             const lines = plain.split(/\r\n|\n|\r/).map(s => s.trim()).filter(Boolean);
             if (lines.length) track.lyrics = lines.map((text, i) => ({ t: -1, text, _plainIdx: i }));
@@ -2057,9 +2099,8 @@
             try {
               const lrcRec = await fsReadTextSafe('/music/' + meta.name.replace(/\.[^/.]+$/, '') + '.lrc');
               if (lrcRec && window.__lyricCore) {
-                // §7.35 逐字链路退役：曲库恢复 pairing 只走行级 parseLrc
-                app.tracks[app.tracks.length - 1].lyrics = window.__lyricCore.parseLrc(lrcRec)
-                  .map((l) => ({ t: l.time == null ? -1 : l.time / 1000, text: l.text }));
+                // §7.36：缓存命中的增强 LRC 由统一单源解析（无词级标签同行级逐值同构）
+                app.tracks[app.tracks.length - 1].lyrics = window.__lyricCore.lyricsFromLrc(lrcRec);
               }
             } catch (e2) { /* 同名歌词缺失静默跳过 */ }
             restored++;
@@ -2163,10 +2204,10 @@
     //   缺位时宿主委托行可选链静默降级（打轴核缺位防御同律）。
     // =====================================================================
     import {
-      prepareLyricsUI, toggleLyricsPanel, renderLyrics, updateLyricsHighlight,
+      prepareLyricsUI, toggleLyricsPanel, renderLyrics, updateLyricsHighlight, alignLyricTimelines,
       initLyricMaker, openLyricMaker, closeLyricMaker
     } from './lyric-views.js';
-    window.__lyricViews = { prepareLyricsUI, toggleLyricsPanel, renderLyrics, updateLyricsHighlight, initLyricMaker, openLyricMaker, closeLyricMaker };
+    window.__lyricViews = { prepareLyricsUI, toggleLyricsPanel, renderLyrics, updateLyricsHighlight, alignLyricTimelines, initLyricMaker, openLyricMaker, closeLyricMaker };
 
     // =====================================================================
     // v8.25 #46 音乐应用三联动（A17 remedia 对标）：

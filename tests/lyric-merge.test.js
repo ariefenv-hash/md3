@@ -91,12 +91,16 @@ describe('v9.13 #180 core：serializeLrc 行级导出（§7.35 逐字 JSON 退�
 });
 
 describe('v9.13 #180 core：打点单调化（§7.35 逐字对齐与卡拉OK定位退役）', () => {
-  it('§7.35 逐字对齐/卡拉OK定位/增强标签/均分估算整体退役（阴性防回潮）', () => {
-    for (const k of ['splitWords', 'karaokeAt', 'parseEnhancedLrc', 'estimateWords']) {
+  it('§7.35 逐字对齐/卡拉OK定位/均分估算整体退役（阴性防回潮；§7.36 纯函数解析另行准入）', () => {
+    for (const k of ['splitWords', 'karaokeAt', 'estimateWords']) {
       expect(core[k]).toBeUndefined();
       expect(CORE_SRC).not.toContain('function ' + k);
     }
     expect(CORE_SRC).not.toContain('alignSyllables');
+    // §7.36：恢复的入口必须只是外部时戳纯函数，不得夹带任何旧渲染/模型语义
+    expect(core.parseEnhancedLrc).toBeTypeOf('function');
+    expect(core.serializeEnhancedLrc).toBeTypeOf('function');
+    expect(CORE_SRC).not.toMatch(/function (lmRenderKaraoke|alignSyllables|karaokeAt)/);
   });
   it('clampMark 打点单调化：快打钳 prev+1，负值钳 0', () => {
     expect(core.clampMark(3000, 5000)).toBe(5001);

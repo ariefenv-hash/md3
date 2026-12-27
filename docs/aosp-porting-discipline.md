@@ -1170,3 +1170,39 @@ L0 判据补 **(e) 子块选择器规则**（断点块内除 gtc 规则外另有
 18 个 `--check` 零漂移（4 件生成件按脚本全集再生：e2e-inventory 219 / monolith-inventory 13872 行 over3000=0 / touch-snapshot / coverage-matrix）；八项门禁、`tsc`、定向 **40/40**、改造后 `e2e-v173 6/6`；行级歌词面板、打轴闭环、草稿 VFS、存入曲库、模拟时钟与快捷键全部保留。
 
 **口径边界**：历史文档（`docs/worklog.md`、`candidate-pool-specification.md` 等）里 #173 / #52 / 逐字字样的**史实叙述不改写**，仅代码、测试、e2e 与生成件按退役口径收口；`docs/reference/` 参考快照一律未动。
+
+### §7.36 逐字歌词 CSS 时间线整合（外部时戳消费口径；2026-12-27）
+
+**用户裁决**：不要「之前那种割裂感过强」的样式；不要再下载大几百兆模型在浏览器跑（浪费时间与性能）；「解析完之后，对于对应歌曲自动缓存，且支持对于升级过歌词后的文件进行导出」。即：§7.35 退役的是**浏览器内造词 + 每帧扫描**，不是「逐字歌词」这个能力本身；逐字时戳改由外部离线工具产出，浏览器只消费、缓存、导出与高保真播放。
+
+#### 调研结论（外部真源）
+
+现成升级链分三类：官方逐字直取（Kiralrc：网易云 YRC / QQ QRC / AMLL TTML / 酷狗 KRC / LRCLIB，核显即可）、在线 AI 对齐（Lacuna 人声分离后逐词误差中位数 36–69ms，中日韩按字计时；NoCutoff 同类）、本地强制对齐（LRC Line-to-Word Converter 用 stable-ts 把已有 LRC 文本对齐到音频；WhisperX 转写+wav2vec2 音素对齐；Aegisub `\k` 卡拉OK标签与汉字计时器人工精修）。`@applemusic-like-lyrics/lyric` 把 TTML/LRC A2/SPL/YRC/QRC/Lyricify 归一到 `LyricLine/LyricWord` 统一模型。**这些工具产出的正是 `<mm:ss.xx>` 增强 LRC**，与 #173 曾消费的格式同源，故数据契约无需另起炉灶。
+
+渲染侧真值：Apple Music 网页生产组件用 `background-clip:text` + `linear-gradient`，`--gradient-progress` 从 −20% 线性到 100%（20% 宽扫光带），词时长即动画时长；YesPlayMusic 整合 AMLL 后逐字帧率 55.9→60fps、掉帧 34→0、样式重算 1.19→0.345s；AMLL 上游有「避免滚动时逐帧更新遮罩样式」的性能提交。SPlayer 桌面歌词用 WebKit mask 渐进高亮 + 本地 RAF 算进度，IPC −99% / CPU −40%。
+
+#### 样片阶段的两次选型实证（60 行 / 720 字，3s 窗口）
+
+- 旧式每帧扫 720 span + innerHTML：script 69.6ms / task 389.6ms / style 27.6ms / layout 55.8ms。
+- 注册自定义属性 `--gp` + 无亮度窗口：task 648.5ms / style 319.4ms —— **反而劣化**，正是 AMLL Chromium 91 `CalcMaskAnimator` 与 #619 同款坑：每行每帧插值触发该行 RecalcStyle。
+- 加可视 ±2 行亮度窗口后：task 293.8ms / style 86.4ms。
+- 改用**原生可动画属性 `background-position`** + 窗口（最终）：script 3.5ms（−95%）/ task 230.6ms（−40.8%）/ layout 5.2ms（−90.7%）/ style 37.9ms（+10ms 绝对差，噪声量级，如实登记）；DOM 720 span → **0**。
+
+结论：逐字时间线必须走「外部时戳 + 每行一个 CSS 动画 + 亮度窗口 + 原生属性」，JS 只在播放/暂停/seek/倍速/切行时对齐 `animation.currentTime`。
+
+#### 仓内整合面
+
+- **`lyric-core.js`**：新增 `parseEnhancedLrc` / `serializeEnhancedLrc` / `fmtTime3` / `hasWordTimings` / `lyricsFromLrc` 五出口（行级六键保留，共十一键）。纯函数：词级标签来自外部，段内按码点拆字并均分（标签语义：中文按字、拉丁按词），乱序钳 `max(前字+1, 行时间)`、`offset` 行字同步平移；导出三位小数 `<mm:ss.SSS>` + 行末闭合结束标签（防播放器末字起唱瞬间提前切字）；`lyricsFromLrc` 统一输出**秒**（规避 #173「words 单位双重除 1000」坑）。旧 `splitWords`/`karaokeAt`/`estimateWords`/`exportJson`/`md3-lyric` 自有 JSON 仍按 §7.35 阴性守护零回潮。
+- **`music/index.html`**：三处导入链路（包内/内嵌同步歌词、VFS 曲库恢复 pairing、歌词制作存入曲库）统一改 `lyricsFromLrc`；新增 `cacheEnhancedLyrics(track, text)`——词级歌词导入即规范化写回 VFS `/music/<同名>.lrc`，与既有 pairing 路径同源，**对应歌曲自动缓存，零 IndexedDB / 零 localStorage 新键**（#178 孤岛自查）；新增 `li.word-line` 的 200% 渐变画布 + `clip:text` CSS；导出区加「下载逐字 LRC」按钮与 dom 映射。
+- **`lyric-views.js`**：新增 `alignLyricTimelines`（第八个导出函数，ESM 桥同步八键）；`renderLyrics` 对带 `words` 的行建一个 WAAPI 动画，keyframe offsets 取真实词级时戳、值取构建期一次测量的文字宽 px；`updateLyricsHighlight` 切行时重定亮度窗口；audio 的 play/pause/seeked/ratechange/ended 事件接对齐（无 `timeupdate` 每帧调用）；歌词制作 `lmEnhancedText()` 提供升级后文件导出与规范缓存，曲目下拉预填已升级歌词，e2e 桥加 `exportEnhanced`。
+- **可选增强、零回归**：无词级标签的 LRC 逐值同构走行级面板；零模型、零权重下载、零联网、零常驻对齐 rAF、零词级 span、零整字硬切换色。
+
+#### 实拍抓到的一个真 bug（已修并加守护）
+
+首版 `alignLyricTimelines` 对亮度窗口内**所有行** `a.play()`，WAAPI 时钟会脱离音频自己走：未唱行提前泛蓝。Chromium 实拍放大图见「风翻过第几页的温柔」均匀浅蓝。改为 `x.line === idx` 才 play，窗口内其余行 `pause()` 且 `currentTime` 停在静态端点；修复后实拍当前行「夜色把路灯调成慢镜头」蓝→灰连续过渡、下一行纯灰，`running` 动画恒为 1（当前行），暂停为 0。新增 `lyric-views-single-source` 语义守护 1 例。
+
+#### 验收
+
+定向 **82/82**（新增/重锚守护含核内纯函数逐值、offset、窗口语义）；18 个 `--check` 零漂移（按脚本全集再生 e2e-inventory / monolith-inventory / touch-snapshot / visual-admission-baseline 等）；十项门禁、`tsc`、`vite build`、`verify-dist` 五通道（dist 543 件 / precache 529）；`e2e-dist 38/38`、`e2e-v173 6/6`、`e2e-v180 16/16`（P2 过期聚合水位 52→43 重锚，与本卡无因果）；浏览器实跑同批 wav+增强 LRC → 3 个 `word-line`、零 span、扫光位置随播放推进（−99.8→−31.4px）、点击第二行跳转、暂停归零、零 pageerror。
+
+**口径边界**：§7.35 的退役结论继续成立，本卡恢复的是**外部时戳纯函数消费**而非浏览器造词；历史 worklog 的 #173 史实叙述不改写；`docs/reference/` 参考快照未动。

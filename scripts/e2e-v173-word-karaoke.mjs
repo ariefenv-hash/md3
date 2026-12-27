@@ -85,17 +85,21 @@ try {
     q2.states.map(s => s.text).join('|') === '春风起|夜色慢|尾段',
     `states=${JSON.stringify(q2.states)}`);
 
-  // Q3 核内逐字出口整体撤除（阴性防回潮）
+  // Q3 §7.35 旧逐字链路阴性防回潮 + §7.36 外部时戳纯函数入口阳性锚
   const q3 = await page.evaluate(() => {
     const c = window.__lyricCore || {};
+    const rows = c.parseEnhancedLrc ? c.parseEnhancedLrc('[00:05.000]<00:05.000>风<00:05.520>翻') : [];
     return {
       keys: Object.keys(c).sort(),
-      gone: ['splitWords', 'karaokeAt', 'parseEnhancedLrc', 'estimateWords', 'exportJson']
-        .filter(k => c[k] !== undefined),
+      gone: ['splitWords', 'karaokeAt', 'estimateWords', 'exportJson'].filter(k => c[k] !== undefined),
+      pure: typeof c.parseEnhancedLrc === 'function' && typeof c.serializeEnhancedLrc === 'function',
+      words: rows[0] && rows[0].words ? rows[0].words.map(w => [w.w, w.t]) : [],
     };
   });
-  A('Q3 打轴核恰为六键行级真值、零逐字出口',
-    q3.keys.length === 6 && q3.gone.length === 0, `keys=${q3.keys.join(',')} gone=${q3.gone.join(',')}`);
+  A('Q3 打轴核 = 行级六键 + 外部时戳纯函数五键，旧逐字链路零回潮',
+    q3.keys.length === 11 && q3.gone.length === 0 && q3.pure &&
+    JSON.stringify(q3.words) === JSON.stringify([['风', 5000], ['翻', 5520]]),
+    `keys=${q3.keys.join(',')} gone=${q3.gone.join(',')} words=${JSON.stringify(q3.words)}`);
 
   // Q4 点击行1 → 时间跳转 + active 切换
   await page.evaluate(() => { document.querySelectorAll('#lyricsList li')[0].click(); });

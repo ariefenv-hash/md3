@@ -16,7 +16,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import {
-  prepareLyricsUI, toggleLyricsPanel, renderLyrics, updateLyricsHighlight,
+  prepareLyricsUI, toggleLyricsPanel, renderLyrics, updateLyricsHighlight, alignLyricTimelines,
   initLyricMaker, openLyricMaker, closeLyricMaker,
 } from '../aosp-desktop/apps/music/lyric-views.js';
 
@@ -61,12 +61,12 @@ function makeApp() {
     lmSrc: makeEl(), lmTi: makeEl(), lmLoadBtn: makeEl(), lmDemoBtn: makeEl(),
     lmMarkBtn: makeEl(), lmRemarkBtn: makeEl(), lmWordsBtn: makeEl(), lmStat: makeEl(),
     lmList: makeEl(), lmKaraoke: makeEl(), lmKCur: makeEl(), lmKNext: makeEl(),
-    lmSaveBtn: makeEl(), lmDlLrc: makeEl(), lmDlJson: makeEl(), lmCpLrc: makeEl(),
+    lmSaveBtn: makeEl(), lmDlLrc: makeEl(), lmDlEnhanced: makeEl(), lmDlJson: makeEl(), lmCpLrc: makeEl(),
     lmDraftState: makeEl(), lmToast: makeEl(),
   };
   const app = {
     dom,
-    audio: { currentTime: 0, duration: 120, paused: true, src: '' },
+    audio: { currentTime: 0, duration: 120, paused: true, src: '', playbackRate: 1, addEventListener() {} },
     tracks: [], currentIndex: -1, lyricsOn: false, isPlaying: false,
     updateViewState: vi.fn(),
     // 宿主委托行镜像（G2 桥接同形态）：mock app 以真实簇函数互绑，组合语义端到端可测
@@ -81,8 +81,9 @@ function makeApp() {
   return app;
 }
 
-describe('A · 模块面：ESM 直连 + 导出面恰 7 + 顶层零副作用', () => {
-  it('导出面恰 7 函数且函数签名首参注入 app（#286 消费形态学第三形态：tests ESM 直连）', () => {
+describe('A · 模块面：ESM 直连 + 导出面恰 8（§7.36 时间线对齐新增 1）+ 顶层零副作用', () => {
+  it('导出面恰 8 函数且函数签名首参注入 app（#286 消费形态学第三形态：tests ESM 直连）', () => {
+    expect(alignLyricTimelines).toBeTypeOf('function');
     expect(prepareLyricsUI).toBeTypeOf('function');
     expect(toggleLyricsPanel).toBeTypeOf('function');
     expect(renderLyrics).toBeTypeOf('function');
@@ -94,9 +95,10 @@ describe('A · 模块面：ESM 直连 + 导出面恰 7 + 顶层零副作用', ()
       expect(fn.length).toBeGreaterThanOrEqual(1); // 首参 app 注入
     }
   });
-  it('头注考证链在册 + 导出语句恰 7（顶层零副作用由导入即通过承载）', () => {
+  it('头注考证链在册 + 导出语句恰 8（§7.36 对齐函数；顶层零副作用由导入即通过承载）', () => {
     expect(VIEWS_SRC).toContain('#284 批16');
-    expect((VIEWS_SRC.match(/^export function /gm) || []).length).toBe(7);
+    expect((VIEWS_SRC.match(/^export function /gm) || []).length).toBe(8);
+    expect(VIEWS_SRC).toContain('export function alignLyricTimelines(app)');
   });
 });
 
@@ -184,6 +186,32 @@ describe('B · 歌词滚动渲染四函数语义保真（v7.61 / v9.49 #173）',
     expect(app._lyricActive).toBe(1);
     expect(app._lyricEls[0].li.classList.contains('active')).toBe(false);
     expect(app._lyricEls[1].li.classList.contains('active')).toBe(true);
+  });
+
+  it('§7.36 alignLyricTimelines：仅当前行 play，窗口内未来行停静态端点（防提前泛蓝）', () => {
+    const app = makeApp();
+    const mk = () => ({ currentTime: 0, playbackRate: 1, play: vi.fn(), pause: vi.fn() });
+    const a0 = mk(), a1 = mk(), a2 = mk();
+    app._lyricEls = [{ li: makeEl(), t: 0 }, { li: makeEl(), t: 5 }, { li: makeEl(), t: 10 }];
+    app._lyricAnims = [
+      { a: a0, t: 0, dur: 5000, line: 0 },
+      { a: a1, t: 5, dur: 5000, line: 1 },
+      { a: a2, t: 10, dur: 5000, line: 2 },
+    ];
+    app.audio.currentTime = 2;
+    app.audio.paused = false;
+    alignLyricTimelines(app);
+    expect(a0.play).toHaveBeenCalled();       // 当前行按音频时钟推进
+    expect(a0.currentTime).toBe(2000);
+    expect(a1.pause).toHaveBeenCalled();      // 窗口内未来行零自播
+    expect(a1.currentTime).toBe(0);
+    expect(a1.play).not.toHaveBeenCalled();
+    expect(a2.pause).toHaveBeenCalled();      // 窗口外行静态端点
+    expect(a2.currentTime).toBe(0);
+    // 暂停 → 全部零 running
+    app.audio.paused = true;
+    alignLyricTimelines(app);
+    expect(a0.pause).toHaveBeenCalled();
   });
 
   it('纯静态防御：无时间标签且时长未知 → 早退零 DOM 写（原 L1662 守卫随簇走）', () => {
@@ -327,9 +355,9 @@ describe('C · 源码锚：单源搬迁收口面（宿主/簇体/桥三面）', 
     expect(HOST_CODE.split('window.__lyricViews').length - 1).toBe(9);
   });
 
-  it('桥挂载面：module 块 ESM import lyric-views.js + window.__lyricViews 七键 + lyric-core 挂载位不变', () => {
+  it('桥挂载面：module 块 ESM import lyric-views.js + window.__lyricViews 八键（§7.36）+ lyric-core 挂载位不变', () => {
     expect(MUSIC_SRC).toContain("from './lyric-views.js'");
-    expect(MUSIC_SRC).toContain('window.__lyricViews = { prepareLyricsUI, toggleLyricsPanel, renderLyrics, updateLyricsHighlight, initLyricMaker, openLyricMaker, closeLyricMaker };');
+    expect(MUSIC_SRC).toContain('window.__lyricViews = { prepareLyricsUI, toggleLyricsPanel, renderLyrics, updateLyricsHighlight, alignLyricTimelines, initLyricMaker, openLyricMaker, closeLyricMaker };');
     expect(MUSIC_SRC).toContain('<script src="lyric-core.js"></script>'); // #180 挂载位不动
     expect(VIEWS_SRC).toContain('window.__lyricCore'); // 打轴核消费契约随簇走
     expect(VIEWS_SRC).toContain('saveMusicPrefs');      // 宿主全局依赖面如实登记
