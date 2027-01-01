@@ -1,0 +1,20 @@
+{
+  "note": "T0 排版/断点开卡或显式更新基线；仅由 --write-baseline 写入，禁止手改",
+  "values": {
+    "T1": 166,
+    "T2": 446,
+    "T3": -10,
+    "T4": 31,
+    "T5": 12468,
+    "T6": -10
+  },
+  "dimensions": {
+    "T1": "down",
+    "T2": "down",
+    "T3": "up",
+    "T4": "down",
+    "T5": "down",
+    "T6": "up"
+  },
+  "boundary": "docs/aosp-porting-discipline.md §7.40"
+}

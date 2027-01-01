@@ -1308,3 +1308,34 @@ SpringAnimation/Choreographer → rAF + 1/240s 子步解析积分；mainHandler.
 **仍为明示合规偏离（非浏览器限制，是保留的工程裁决）**：`entrySeeded` 首帧宽度 snap（防 `EDGE_CONFIRM_SLOP` 丢弃输入导致的"刚冒头就没了"，退役会重开闪现风险）、`predictiveBackTimestampApi` 恒 true、贝塞尔牛顿迭代、dt 上限 1/30、`min(α)` 归一除法的 ≤0.001 截断、接线层 `committed:false` 门控（真源 `triggerBack()` 驱动返回，Web 业务关窗由 `isCommitRoot` 判定，防"球收了页面没退"）。清单同步进 `A17_BACK_PANEL_TRUTH.md §四/§五`，复核时按此口径判定，**不再表述为"100% 同构"**。
 
 至此 R0–R5 + ACTION_UP 接线统一 + 收尾节奏/触觉全部落地；pill 这块除上列硬限制与保留裁决外，无剩余可修项。
+
+#### §7.40 T0 口径先行：排版四轴 + 断点收敛标尺开卡
+
+**用户裁决**：按上轮四项倾向执行，从 P0 开工；有问题再报。
+
+**先更正上轮规划里的一个重复项**：「把『第二栏须有实体内容』写进准入生成件」**不是待办**——`gen-pane-admission.mjs`（#300，L0）早已落地，含 P1 双轨声明 / P2 第二栏实体 / P3 整行跨列信息列、四档分档、基线回退闸与 `check:pane-admission`，并由 §7.27 浏览器几何复核补了 (e)(f) 判据。本批不重复造轮子，只在 T0 报告里把 `760px` 登记为真值适配面豁免，声明**不改 #300 判据与基线**。
+
+**新生成件**：`scripts/gen-typography-scale.mjs` → `docs/audits/typography-scale.{json,md}`，基线 `scripts/typography-scale-baseline.json`，守护 `tests/typography-scale.test.js`，门禁 `check:typography`。与 A–I / V / J / K / D / S / 分栏准入各段**报告级并行独立**，不进 ITEM_KEYS / hardFailures，不动任何既有阈值；判据全部取源码文本标记（剥离注释、全量 readdir、零硬编码清单），不跑浏览器、不读运行时 DOM。
+
+| 维 | 口径 | 方向 / 目标 | 开卡 |
+|---|---|---|---|
+| T1 | 唯一 `font-size` 值数 | ↓ 15（15 档 baseline） | 156 |
+| T2 | 越界数值字重声明数（非 400/500/700） | ↓ 0 | 436 |
+| T3 | `--md-typescale-*` 定义数（15 档 × 5 轴） | ↑ 75 | 0 |
+| T4 | 等效断点组数 | ↓ 5（4 权威阈值 + 760 真值豁免） | 21 |
+| T5 | `px` 字面量数 | 单调守护（存量长程收敛，只防增） | 12458 |
+| T6 | 四轴令牌化率（百分点整数） | ↑ 80 | 0 |
+
+开卡 **0/6 达标**，符合「先立标尺、后收敛」的预期；其余五维由基线回退闸守护，只许朝目标走。
+
+**判据精确化两处，避免误伤**：
+- T2 只计**纯数值**字重；`var()` / `bold` / `inherit` / `initial` 不计，避免把统一层令牌消费误判成越界。
+- T4 先把 `min-width:N` 与 `max-width:N-1` / `N-0.02` 视作同一断点两面：就近取整后按 ≤1.02px 升序聚类，并把组代表**升级到 min-width 侧整数**（599→600、759→760、1023→1024），才能与权威阈值集合直接对照。原始 25 种值 → 21 组。
+
+**设计改进：基线不参与生成件**。`gen-settings-structure.mjs` 的 `dimensions[].baseline` 写进 JSON/MD，导致任何基线改动都先触发逐字节漂移，回退闸无法被独立负向验证。T0 把基线单独存放、仅供 `--check` 闸使用，生成件只由源码测量决定；守护测试因此能干净地注入「朝目标方向的假基线 → rc=0」与「回退基线 → rc=1」两条路径。
+
+**动态算术锚范式**：守护测试**不写死开卡水位**，全部从生成件读值并做自洽断言（`sizeUnique === T1`、`strayWeightKinds 求和 === T2`、`tokenDefinitions.length === T3`、`breakpointGroups.length === T4`、`T6 === round(consumption/axisDecl×100)`）。历史测试里的过期硬编码水位（§7.36 / §7.38 / §7.39 三次连环红的根因）动态化列 **P1 首项**，本批不动——它要改几十个测试锚，与「零视觉改动的口径批」性质不同，混批会让红灯无法归因。
+
+**四项裁决固化在生成件 `verdicts` 段**（后续批次不得凭感觉改）：字体族 Google Sans Text + 系统中文无衬线回退；emphasized 15 样式本批不启用；多字重走数值 `font-weight`、六轴原件只补齐不接入；断点权威 600/840/1200/1600dp，760px 为 9.3 真值分栏适配面显式豁免。
+
+**验收**：守护 12/12（含聚类纯函数、基线自洽、双路径负向钩子、package 挂闸）；生成件 `--check` 逐字节一致；`check:typography` 挂进 npm 门禁；CI 侧 `npx vitest run` 会实跑 `--check`。本批**零视觉改动、零既有阈值改动**。

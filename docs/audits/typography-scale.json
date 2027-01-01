@@ -1,0 +1,305 @@
+{
+  "generator": "scripts/gen-typography-scale.mjs",
+  "note": "排版四轴 + 断点收敛标尺（T0）；与 A–I / V / J / K / D / S / 分栏准入各段并行独立，不改既有阈值",
+  "discipline": "单真源禁手改；--check 逐字节对账；基线回退闸只许朝目标收敛；静态文本判据不读运行时",
+  "verdicts": {
+    "fontFamily": "Google Sans Text 管拉丁/数字，中文回退系统无衬线；衬线外链已退役",
+    "emphasized": "15 emphasized 样式本批不启用，先收敛到 400/500/700",
+    "variableAxes": "多字重走数值 font-weight；全量六轴原件已补齐但不接入（无 AOSP 真源依据扩 SPAC）",
+    "breakpoints": "权威 600/840/1200/1600dp；760px 为 9.3 真值分栏适配面，显式豁免不改 #300 准入"
+  },
+  "dimensions": [
+    {
+      "key": "T1",
+      "label": "唯一 font-size 值数",
+      "direction": "down",
+      "target": 15,
+      "source": "aosp-desktop/**/*.{js,mjs,css,html}",
+      "value": 156,
+      "status": "收敛中"
+    },
+    {
+      "key": "T2",
+      "label": "越界数值字重声明数（非 400/500/700）",
+      "direction": "down",
+      "target": 0,
+      "source": "同上",
+      "value": 436,
+      "status": "收敛中"
+    },
+    {
+      "key": "T3",
+      "label": "typescale 令牌定义数（15 档 × 5 轴）",
+      "direction": "up",
+      "target": 75,
+      "source": "同上",
+      "value": 0,
+      "status": "收敛中"
+    },
+    {
+      "key": "T4",
+      "label": "等效断点组数（4 权威阈值 + 760 真值豁免）",
+      "direction": "down",
+      "target": 5,
+      "source": "@media 内的 px 值",
+      "value": 21,
+      "status": "收敛中"
+    },
+    {
+      "key": "T5",
+      "label": "px 字面量数（存量长程收敛，单调守护）",
+      "direction": "down",
+      "target": null,
+      "source": "同上",
+      "value": 12458,
+      "status": "单调守护"
+    },
+    {
+      "key": "T6",
+      "label": "四轴令牌化率（百分点整数）",
+      "direction": "up",
+      "target": 80,
+      "source": "var(--md-typescale-*) / 四轴声明",
+      "value": 0,
+      "status": "收敛中"
+    }
+  ],
+  "breakdown": {
+    "files": 422,
+    "scanRoot": "aosp-desktop",
+    "sizeUnique": 156,
+    "sizeTop": [
+      {
+        "value": "12px",
+        "count": 398
+      },
+      {
+        "value": "13px",
+        "count": 298
+      },
+      {
+        "value": "11px",
+        "count": 213
+      },
+      {
+        "value": "15px",
+        "count": 207
+      },
+      {
+        "value": "14px",
+        "count": 192
+      },
+      {
+        "value": "12.5px",
+        "count": 70
+      },
+      {
+        "value": "16px",
+        "count": 55
+      },
+      {
+        "value": "11.5px",
+        "count": 54
+      },
+      {
+        "value": "10px",
+        "count": 50
+      },
+      {
+        "value": "24px",
+        "count": 49
+      }
+    ],
+    "weightTop": [
+      {
+        "value": "600",
+        "count": 380
+      },
+      {
+        "value": "500",
+        "count": 240
+      },
+      {
+        "value": "700",
+        "count": 140
+      },
+      {
+        "value": "800",
+        "count": 28
+      },
+      {
+        "value": "900",
+        "count": 21
+      },
+      {
+        "value": "400",
+        "count": 12
+      },
+      {
+        "value": "normal",
+        "count": 11
+      },
+      {
+        "value": "bold",
+        "count": 4
+      },
+      {
+        "value": "200",
+        "count": 3
+      },
+      {
+        "value": "300",
+        "count": 3
+      }
+    ],
+    "strayWeightKinds": [
+      {
+        "value": "600",
+        "count": 380
+      },
+      {
+        "value": "800",
+        "count": 28
+      },
+      {
+        "value": "900",
+        "count": 21
+      },
+      {
+        "value": "200",
+        "count": 3
+      },
+      {
+        "value": "300",
+        "count": 3
+      },
+      {
+        "value": "450",
+        "count": 1
+      }
+    ],
+    "axisDecl": 3426,
+    "consumption": 0,
+    "tokenDefinitions": [],
+    "breakpointGroups": [
+      340,
+      360,
+      370,
+      400,
+      420,
+      480,
+      500,
+      520,
+      560,
+      580,
+      600,
+      640,
+      720,
+      760,
+      768,
+      800,
+      900,
+      1000,
+      1024,
+      1280,
+      1536
+    ],
+    "rawBreakpoints": [
+      {
+        "group": 340,
+        "hits": 1
+      },
+      {
+        "group": 360,
+        "hits": 6
+      },
+      {
+        "group": 370,
+        "hits": 1
+      },
+      {
+        "group": 400,
+        "hits": 12
+      },
+      {
+        "group": 420,
+        "hits": 1
+      },
+      {
+        "group": 480,
+        "hits": 3
+      },
+      {
+        "group": 500,
+        "hits": 1
+      },
+      {
+        "group": 520,
+        "hits": 1
+      },
+      {
+        "group": 560,
+        "hits": 1
+      },
+      {
+        "group": 580,
+        "hits": 3
+      },
+      {
+        "group": 600,
+        "hits": 11
+      },
+      {
+        "group": 640,
+        "hits": 3
+      },
+      {
+        "group": 720,
+        "hits": 2
+      },
+      {
+        "group": 760,
+        "hits": 36
+      },
+      {
+        "group": 768,
+        "hits": 14
+      },
+      {
+        "group": 800,
+        "hits": 2
+      },
+      {
+        "group": 900,
+        "hits": 2
+      },
+      {
+        "group": 1000,
+        "hits": 1
+      },
+      {
+        "group": 1024,
+        "hits": 4
+      },
+      {
+        "group": 1280,
+        "hits": 2
+      },
+      {
+        "group": 1536,
+        "hits": 2
+      }
+    ],
+    "authoritative": [
+      600,
+      840,
+      1200,
+      1600
+    ],
+    "truthExempt": 760
+  },
+  "totals": {
+    "dimensions": 6,
+    "reached": 0
+  }
+}
