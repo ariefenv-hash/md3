@@ -842,7 +842,7 @@ export function onMove(x, y) {
         else if (typeof pbDrag.def.endGesture === 'function') pbDrag.def.endGesture(false, 0);
         pbDrag = null;
       }
-      backPill.cancel(); // v8.21 #42：打断即弹回（BackPanel cancel 语义）
+      backPill.interrupt(); // §7.39 ACTION_CANCEL 同构：拦截手势即 GONE（最小动静，不播放取消形变）
       backBackground.removeBackground(); // v9.22 #191：打断同步拆层复位（removeBackground 幂等）
     }
     return;

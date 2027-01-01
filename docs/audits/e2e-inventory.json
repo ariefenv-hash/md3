@@ -10,9 +10,9 @@
   "read_only_pledge": "本清单为只读盘点：对 230 家裸脚本（生成时点现值）零删除零改写零改名；既有三通道（npm e2e:dist / npm e2e:sweep / 直跑）零触碰",
   "counts": {
     "A": 5,
-    "B": 214,
+    "B": 215,
     "C": 0,
-    "total": 219
+    "total": 220
   },
   "scripts": [
     {
@@ -1799,6 +1799,21 @@
       "lines": 156,
       "importsPlaywright": true,
       "writesArtifacts": [],
+      "referencedByNpm": false,
+      "referencedByWorkflows": false,
+      "head": ""
+    },
+    {
+      "file": "scripts/e2e-v739-backpill-truth.mjs",
+      "basename": "e2e-v739-backpill-truth.mjs",
+      "tier": "B",
+      "tierOverride": "",
+      "vPrefix": true,
+      "lines": 117,
+      "importsPlaywright": true,
+      "writesArtifacts": [
+        "writeFileSync("
+      ],
       "referencedByNpm": false,
       "referencedByWorkflows": false,
       "head": ""

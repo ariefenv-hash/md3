@@ -1,6 +1,11 @@
 /**
- * v8.21 · #42 预测性返回 pill 重做 —— A17 BackPanel.kt / BackPanelController.kt /
- * EdgePanelParams.kt / res dimen 实值权威锚定（aosp-mirror main gestural/ 实拉取证）
+ * §7.39 · #42 预测性返回 pill —— A17 真源全量同步锚定
+ * （aosp17_truth_snapshot.zip：BackPanel.kt / BackPanelController.kt /
+ *   EdgePanelParams.kt / shade/dimens.xml 逐分支对账）
+ *
+ * 本轮重锚性质：旧 ⑥⑧⑰⑲ 把项目实现锚成「权威/同构」，实际锚错了真源层
+ * （分母 −16、committed 0.85 资源层、仅 2/11 维 spring 分派、五态态机）。
+ * 现全部改为按 Kotlin 态机执行路径正向锚 + 负向守护。
  */
 import { describe, test, expect, vi } from 'vitest';
 import { backPill } from '../aosp-desktop/js/back-pill.js';
@@ -11,22 +16,23 @@ import { fileURLToPath } from 'node:url';
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), '..');
 const src = (p) => readFileSync(join(repoRoot, p), 'utf8');
 
-describe('v8.21 · #42 A17 pill：六态定量（EdgePanelParams + dimens.xml 权威值；v8.97 重锚对齐 v8.94 #140/#142/#143/#148 源码重写）', () => {
+describe('§7.39 A17 pill：七态定量（EdgePanelParams.kt + dimens.xml + BackPanelController.kt 权威值）', () => {
   const js = src('aosp-desktop/js/back-pill.js');
 
-  test('① 六态 dims：entry 0×48 ec6 fc6 m4 / pre 51×46 ec16 fc20 / active 48×48 ec24 fc24 m14 / stretch 60×48 m18（v8.97 补 #142 cancelled/committed 两态）', () => {
+  test('① 六态 dimens（dimens.xml 逐值）+ committed 跟 Kotlin 态机层 0.86f', () => {
     expect(js).toContain("entry: { w: 0, h: 48, ec: 6, fc: 6, m: 4, s: 0.98, al: 8.6, ah: 5, aa: 0, ba: 1 }");
     expect(js).toContain("pre: { w: 51, h: 46, ec: 16, fc: 20, m: 4, s: 0.98, al: 8, ah: 5.6, aa: 1, ba: 1 }");
     expect(js).toContain("active: { w: 48, h: 48, ec: 24, fc: 24, m: 14, s: 1, al: 6.4, ah: 7.2, aa: 1, ba: 1 }");
     expect(js).toContain("stretch: { w: 60, h: 48, ec: 24, fc: 24, m: 18, s: 1, al: 5.6, ah: 8, aa: 1, ba: 1 }");
-    // v8.94 #142 补齐的两态（v8.97 重锚；v7.24 committed scale 0.86 → 权威 0.85）
     expect(js).toContain("cancelled: { w: 0, h: 48, ec: 6, fc: 6, m: 4, s: 0.98, al: 12, ah: 0, aa: 0, ba: 0 }");
-    expect(js).toContain("committed: { w: 48, h: 48, ec: 24, fc: 24, m: 14, s: 0.85, al: 6.4, ah: 7.2, aa: 0, ba: 0 }");
+    // EdgePanelParams.kt committedIndicator = activeIndicator.copy(scale = 0.86f)
+    expect(js).toMatch(/committed: \{[^}]*s: 0\.86,/);
+    expect(js).not.toMatch(/committed: \{[^}]*s: 0\.85,/);
+    expect(js).toContain('dimens.xml:103 的 0.85 为资源层保留值、全快照无 Kotlin 消费点');
   });
 
-  test('② 插值器 = PathInterpolator 源码控制点（entryWidth .19,1.27,.71,.86 / activeWidth .7,−.24,.48,1.21 / farCorner .03,.19,.14,1.09 等）', () => {
+  test('② 插值器 = PathInterpolator 源码控制点（EdgePanelParams.kt L157-165，8 组独立 + 1 组复用）', () => {
     expect(js).toContain("entryWidth: [0.19, 1.27, 0.71, 0.86]");
-    // v8.94 #148 补齐 + 复用声明（v8.97 重锚）
     expect(js).toContain("entryWidthTowardsEdge: [1.0, -3.0, 1.0, 1.2]");
     expect(js).toContain("arrowAngle: [0.19, 1.27, 0.71, 0.86]");
     expect(js).toContain("activeWidth: [0.7, -0.24, 0.48, 1.21]");
@@ -37,7 +43,7 @@ describe('v8.21 · #42 A17 pill：六态定量（EdgePanelParams + dimens.xml �
     expect(js).toContain("vertical: [0.5, 1.15, 0.41, 0.94]");
   });
 
-  test('③ 弹簧 = createSpring(stiffness, dampingRatio) 源码值（width 450/.65 / vertical 30000/1 / scaleCommit 5700/1）', () => {
+  test('③ 弹簧常量池 = createSpring(stiffness,dampingRatio) 源码值（含 §7.39 逐态补齐）', () => {
     expect(js).toContain('width: [450, 0.65]');
     expect(js).toContain('height: [1500, 0.45]');
     expect(js).toContain('edgeCorner: [150, 0.5]');
@@ -47,67 +53,111 @@ describe('v8.21 · #42 A17 pill：六态定量（EdgePanelParams + dimens.xml �
     expect(js).toContain('scaleCommit: [5700, 1]');
     expect(js).toContain('bgAlphaCommit: [1400, 1]');
     expect(js).toContain('bgAlphaCancel: [450, 1]');
+    // 逐态专属（旧版全程用 entry 池）
+    expect(js).toContain('const S_ACTIVE_ARROW = [1500, 0.29]');
+    expect(js).toContain('const S_FLUNG_COMMITTED = [10000, 1]');
+    expect(js).toContain('const S_FLUNG_ARROW = [850, 0.46]');
+    expect(js).toContain('const S_ACTIVE_WIDTH = [850, 0.75]');
+    expect(js).toContain('const S_ACTIVE_HEIGHT = [10000, 1]');
+    expect(js).toContain('const S_ACTIVE_MARGIN = [1000, 0.8]');
+    expect(js).toContain('const S_ACTIVE_SCALE = [325, 0.55]');
+    expect(js).toContain('const S_PRE_ARROW = [100, 0.6]');
+    expect(js).toContain('const S_PRE_WIDTH = [650, 1]');
+    expect(js).toContain('const S_PRE_FAR = [300, 1]');
+    expect(js).toContain('const S_PRE_EDGE = [250, 0.5]');
+    expect(js).toContain('const S_PRE_MARGIN = [6000, 1]');
+    expect(js).toContain('const S_CORNER_ACTIVE_EDGE = [2600, 0.855]');
+    expect(js).toContain('const S_CORNER_ACTIVE_FAR = [1200, 0.30]');
   });
 
-  test('④ 阈值常量：fingerOffset 64 / staticTrigger 16dp / progressThreshold 412 / rubberband 15 / panelH 268', () => {
+  test('④ 阈值 / 时序 / popping 常量（dimens.xml + BackPanelController.kt L60-79）', () => {
     expect(js).toContain('const FINGER_OFFSET = 64');
     expect(js).toContain('const STATIC_THRESHOLD = 16');
     expect(js).toContain('const PROGRESS_THRESHOLD = 412');
+    expect(js).toContain('const REACTIVATION_THRESHOLD = 32');
+    expect(js).toContain('const DEACTIVATION_THRESHOLD = -32');
     expect(js).toContain('const RUBBERBAND = 15');
     expect(js).toContain('const EDGE_PANEL_H = 268');
+    expect(js).toContain('const MIN_DURATION_ACTIVE_BEFORE_INACTIVE_ANIMATION = 300');
+    expect(js).toContain('const MIN_DURATION_FLING_ANIMATION = 160');
+    expect(js).toContain('const POP_ON_ENTRY_TO_ACTIVE_VELOCITY = 4.5');
+    expect(js).toContain('const POP_ON_INACTIVE_VELOCITY = -1.5');
+    expect(js).toContain('const COMMON_ARROW_ALPHA_THRESHOLD = 0.165');
+    expect(js).toContain('const COMMON_ARROW_ALPHA_FACTOR = 1.05');
   });
 
-  test('⑤ stretchBy 语义 = resting + amount×(final−resting)（BackPanel.kt 同构）+ #148 preThreshold 插值器三分支选取（v8.97 重锚）', () => {
-    // v8.94 #148：entry→pre 段宽度走 preThresholdInterp 三分支选择器（wInterp），非固定 E.entryWidth
-    expect(js).toMatch(/S\.w\.target = DIMS\.entry\.w \+ wInterp\(p\) \* \(DIMS\.pre\.w - DIMS\.entry\.w\)/);
-    expect(js).toMatch(/S\.m\.target = DIMS\.active\.m \+ E\.horizontal\(p\) \* \(DIMS\.stretch\.m - DIMS\.active\.m\)/);
-    expect(js).toMatch(/totalDelta > 0 \? 'entryWidth' : 'entryWidthTowardsEdge'/);
-    expect(js).toMatch(/: prevPreThresholdInterp;/);
+  test('⑤ stretchBy = resting + amount×(final−resting)（BackPanel.kt 同构）+ preThreshold 三分支', () => {
+    expect(js).toMatch(/stretchBy\(finalPosition, amount\) \{\s*\n\s*this\.target = this\.resting \+ amount \* \(\(finalPosition \?\? 0\) - this\.resting\);/);
+    expect(js).toMatch(/S\.w\.stretchBy\(fully\.bg\.w, amounts\.backgroundWidthStretchAmount\)/);
+    expect(js).toMatch(/S\.m\.stretchBy\(fully\.ht, amounts\.horizontalTranslationStretchAmount\)/);
+    expect(js).toMatch(/totalTouchDeltaInactive > 0 \? 'entryWidth' : 'entryWidthTowardsEdge'/);
+    expect(js).toMatch(/: previousPreThresholdWidthInterpolator;/);
   });
 
-  test('⑥ 进度映射：staticThresholdProgress = xT/16、fullScreenProgress = (xT−16)/(min(vw,412)−16)（handleMoveEvent 同构）', () => {
-    expect(js).toMatch(/xT \/ STATIC_THRESHOLD/);
-    expect(js).toMatch(/const thr = Math\.min\(window\.innerWidth, PROGRESS_THRESHOLD\);/);
-    expect(js).toMatch(/\(xT - STATIC_THRESHOLD\) \/ Math\.max\(thr - STATIC_THRESHOLD, 1\)/);
+  test('⑥ 进度映射 = Controller L540-543 权威式：分母 min(屏宽,412) 不减 16 + activeOffset 记录', () => {
+    expect(js).toMatch(/const staticThresholdProgress = \(x\) => saturate\(x \/ STATIC_THRESHOLD\)/);
+    expect(js).toMatch(/\(xTranslation - previousXTranslationOnActiveOffset\) \/\s*\n\s*Math\.min\(window\.innerWidth, PROGRESS_THRESHOLD\)/);
+    expect(js).toContain('previousXTranslationOnActiveOffset = previousXTranslation;');
+    // 负向守护：旧版 −16 公式不得回潮
+    expect(js).not.toMatch(/\(xT - STATIC_THRESHOLD\) \/ Math\.max\(thr - STATIC_THRESHOLD, 1\)/);
   });
 
-  test('⑦ ENTRY→ACTIVE 态切换（xT > 16）+ alphaStep threshold .165（commonArrowDimensAlphaThreshold）', () => {
-    expect(js).toMatch(/state === 'ENTRY' && xT > STATIC_THRESHOLD/);
-    expect(js).toMatch(/p > 0\.165 \? 1 : p \* \(1 \/ 0\.165\)/);
+  test('⑦ 七态态机 + INACTIVE/ACTIVE 门控 + Step 门控（Controller L389-432 / L1102-1154）', () => {
+    expect(js).toContain("const springsByState = {");
+    expect(js).toContain("INACTIVE: IND.pre.springs, ACTIVE: IND.active.springs,");
+    expect(js).toContain("FLUNG: IND.flung.springs, COMMITTED: IND.committed.springs,");
+    expect(js).toMatch(/function updateArrowStateOnMove\(yTranslation, xTranslation\)/);
+    expect(js).toContain('const isPastDynamicDeactivationThreshold = totalTouchDeltaActive <= DEACTIVATION_THRESHOLD;');
+    expect(js).toContain('const isMinDurationElapsed = elapsedTimeSinceEntry() > MIN_DURATION_ACTIVE_BEFORE_INACTIVE_ANIMATION;');
+    expect(js).toContain("const isPastDynamicReactivationThreshold = totalTouchDeltaInactive >= REACTIVATION_THRESHOLD;");
+    expect(js).toMatch(/class Step \{/);
+    expect(js).toContain('this.lowerFactor = 2 - factor;');
+    expect(js).toContain('const hasCrossedUpperBound = progress > this.threshold * this.factor;');
+    // 负向守护：连续 ramp 不是真源
+    expect(js).not.toMatch(/p > 0\.165 \? 1 : p \* \(1 \/ 0\.165\)/);
+    expect(js).not.toMatch(/state === 'ENTRY' && xT > STATIC_THRESHOLD/);
   });
 
-  test('⑧ commit：scale .85 + 背景 α→0；cancel：宽→0 + α→0（v8.97 重锚：dims 改由 DIMS.committed/cancelled 单源消费）', () => {
-    expect(js).toMatch(/state = 'COMMITTED';[\s\S]*?S\.s\.target = DIMS\.committed\.s;[\s\S]*?S\.ba\.target = DIMS\.committed\.ba;/);
-    expect(js).toMatch(/state = 'CANCELLED';[\s\S]*?S\.w\.target = DIMS\.cancelled\.w;/);
+  test('⑧ 收尾分派（Controller L850-980）：COMMITTED popScale / FLUNG 延时 / CANCELLED 最小时长 / ACTION_CANCEL→GONE', () => {
+    expect(js).toMatch(/function updateArrowState\(newState, force = false\)/);
+    expect(js).toContain('popScale(POP_ON_COMMITTED_VELOCITY)');
+    expect(js).toContain("later(() => updateArrowState('COMMITTED'), MIN_DURATION_FLING_ANIMATION)");
+    expect(js).toContain('const delay = Math.max(0, MIN_DURATION_CANCELLED_ANIMATION - elapsedTimeSinceEntry());');
+    expect(js).toContain('popArrowAlpha(0, springForceOnCancelled)');
+    expect(js).toMatch(/interrupt\(\) \{[\s\S]*?cancelPending\(\);[\s\S]*?updateArrowState\('GONE'\)/);
   });
 
-  test('⑨ 垂直橡皮筋：maxOffset=(268−48)/2=110 × 15 饱和 + vertical 插值器（setVerticalTranslation 同构）+ #140 权威钳位 max(touchY−64, 64)（v8.97 重锚退役自创 +24）', () => {
-    expect(js).toMatch(/const maxOff = \(EDGE_PANEL_H - 48\) \/ 2;/);
-    expect(js).toMatch(/Math\.abs\(dy\) \/ \(maxOff \* RUBBERBAND\)/);
-    // v8.94 #140 权威推导：y = max(touchY−fingerOffset, minArrowY)，再 constrain [0, 屏高]
-    expect(js).toMatch(/const y = Math\.max\(touchY - FINGER_OFFSET, MIN_ARROW_Y\);/);
-    expect(js).toMatch(/Math\.max\(0, Math\.min\(window\.innerHeight, y\)\)/);
+  test('⑨ 垂直橡皮筋 + #140 权威钳位（Controller L523-535 / L695-699）', () => {
+    expect(js).toContain('const maxYOffset = (EDGE_PANEL_H - 48) / 2;');
+    expect(js).toMatch(/Math\.abs\(yOffset\) \/ \(maxYOffset \* RUBBERBAND\)/);
+    expect(js).toContain('const y = Math.max(touchY - FINGER_OFFSET, MIN_ARROW_Y);');
+    expect(js).toContain('Math.max(0, Math.min(window.innerHeight, y))');
   });
 
-  test('⑰ #143 圆角弹簧每态独立（active ec 2600/0.855 fc 1200/0.30）+ stretch null 沿用语义（v8.97 重锚新增）', () => {
-    expect(js).toContain('active:   { ec: [2600, 0.855], fc: [1200, 0.30] }');
-    expect(js).toContain('committed:{ ec: [10000, 1],  fc: [10000, 1] }');
-    expect(js).toMatch(/function applyCornerSpring\(stateName\)/);
-    expect(js).toMatch(/if \(!cs\) return; \/\/ null → 沿用上一态/);
-    expect(js).toMatch(/applyCornerSpring\('active'\)/);
-    expect(js).toMatch(/applyCornerSpring\('committed'\)/);
-    expect(js).toMatch(/applyCornerSpring\('cancelled'\)/);
+  test('⑰ setSpring 11 维按态分派（BackPanel.kt L428-447 `?.let` 沿用语义）', () => {
+    expect(js).toMatch(/function setSpring\(springs\)/);
+    expect(js).toContain('const map = { al: S.al, ah: S.ah, aa: S.aa, ba: S.ba, w: S.w, h: S.h,');
+    expect(js).toContain("if (sp && map[k]) map[k].set(...sp);");
+    expect(js).toContain('function updateRestingArrowDimens()');
+    expect(js).toContain('setSpring(springsByState[state]);');
+    // 负向守护：旧版只切 ec/fc 两维
+    expect(js).not.toContain('function applyCornerSpring(');
+    expect(js).not.toContain('S.w.target = DIMS.entry.w + wInterp(p)');
   });
 
-  test('⑩ 解析弹簧积分（k(t−x)−c·v，tile-bounce v7.92 范式）+ commit/cancel 落定回 GONE + edge/far 四角分离绘制', () => {
+  test('⑩ 解析弹簧积分 + 收尾回 GONE + edge/far 四角分离 + scalePivotX + min(α)', () => {
     expect(js).toMatch(/this\.k \* \(this\.target - this\.pos\) - this\.c \* 2 \* Math\.sqrt\(this\.k\) \* this\.v/);
+    expect(js).toContain('const n = Math.max(1, Math.ceil(dt / (1 / 240)));');
     expect(js).toMatch(/state === 'COMMITTED' \|\| state === 'CANCELLED'/);
     expect(js).toMatch(/`\$\{ec\}px \$\{fc\}px \$\{fc\}px \$\{ec\}px`/);
     expect(js).toMatch(/`\$\{fc\}px \$\{ec\}px \$\{ec\}px \$\{fc\}px`/);
+    expect(js).toContain('el.style.transformOrigin = `${S.px.pos}px 50%`;');
+    expect(js).toContain('arrow.style.opacity = String(ba > 0.001 ? Math.min(aa, ba) / ba : 0);');
+    expect(js).toContain('const arrowPointsAwayFromEdge = arrowsPointLeft === left;');
   });
 });
 
-describe('v8.21 · #42 pill：视图/挂钩/压制', () => {
+describe('§7.39 pill：视图/挂钩/压制', () => {
   const html = src('aosp-desktop/index.html');
   const css = src('aosp-desktop/css/base.css');
   const gest = src('aosp-desktop/js/gestures.js');
@@ -118,7 +168,7 @@ describe('v8.21 · #42 pill：视图/挂钩/压制', () => {
     expect(html).toMatch(/<svg id="backPillArrow" viewBox="0 0 8 6" preserveAspectRatio="none"><path d="M7,1 L1,3 L7,5"\/><\/svg>/);
   });
 
-  test('⑫ 颜色/描边：bg secondaryContainer / 箭头 onSecondaryContainer / stroke 4dp square cap / non-scaling-stroke / z 12001（QS 之上锁屏之下）', () => {
+  test('⑫ 颜色/描边：bg secondaryContainer / 箭头 onSecondaryContainer / stroke 4dp square cap / non-scaling-stroke / z 12001', () => {
     expect(css).toMatch(/#backPill \{[^]*?background: var\(--md-secondary-container\);/s);
     expect(css).toMatch(/stroke: var\(--md-on-secondary-container\);/);
     expect(css).toMatch(/stroke-width: 4px;\s*\/\* navigation_edge_arrow_thickness 4dp \*\//);
@@ -127,22 +177,21 @@ describe('v8.21 · #42 pill：视图/挂钩/压制', () => {
     expect(css).toMatch(/z-index: 12001;/);
   });
 
-  test('⑬ 弃自创样式：pill 激活期（body.back-pill-active）压制 edge-indicator 本体与 ::after 光环', () => {
+  test('⑬ 弃自创样式：pill 激活期压制 edge-indicator 本体与 ::after 光环', () => {
     expect(css).toMatch(/body\.back-pill-active \.edge-indicator \{\s*\n\s*opacity: 0 !important;\s*\n\s*animation: none;/);
     expect(css).toMatch(/body\.back-pill-active \.edge-indicator::after \{\s*\n\s*opacity: 0;/);
   });
 
-  test('⑭ 手势链挂钩：begin 于方向确认（activateEdgeBackChannel）/ progress 于 EDGE 公共点（四通道前）/ commit·cancel 四通道收口 / 打断即 cancel', () => {
+  test('⑭ 手势链挂钩：begin / progress / commit / cancel / interrupt（ACTION_CANCEL 同构）', () => {
     expect(gest).toContain("import { backPill, ProgressVelocityTracker } from './back-pill.js';");
     expect(gest).toMatch(/activateEdgeBackChannel\(\)[\s\S]*?backPill\.begin\(state\.gestureType, state\.drag\.startY\);/);
-    // progress 在 EDGE 分支顶部（ovBack/pbDrag 子分支 return 之前 = 四通道公共点）
     const edgeBlock = gest.slice(gest.indexOf('// ---------- 边缘拖拽 → 返回上级 / 关闭 ----------'), gest.indexOf('if (overlayBackDrag && ovBack) {', gest.indexOf('// ---------- 边缘拖拽')));
     expect(edgeBlock).toContain('backPill.progress(');
     expect(gest).toMatch(/if \(isCommitOv\) \{ ovBack\.commitGesture\(vRel\); backPill\.commit\(\); \}/);
     expect(gest).toMatch(/else \{ ovBack\.cancelGesture\(vRel\); backPill\.cancel\(\); \}/);
     expect(gest).toMatch(/if \(isCommitPb\) backPill\.commit\(\); else backPill\.cancel\(\);/);
     expect(gest).toMatch(/if \(isCommit\) \{\s*\n\s*backPill\.commit\(\);/);
-    expect(gest).toMatch(/backPill\.cancel\(\); \/\/ v8\.21 #42：打断即弹回/);
+    expect(gest).toContain('backPill.interrupt(); // §7.39 ACTION_CANCEL 同构');
   });
 
   test('⑮ main 接线：backPill.init() 于 init 序列（initTileBounce 后）', () => {
@@ -150,40 +199,34 @@ describe('v8.21 · #42 pill：视图/挂钩/压制', () => {
     expect(main).toMatch(/initTileBounce\(\);[\s\S]*?backPill\.init\(\);/);
   });
 
-  test('⑯ v7.49 自创语言退役防回潮：pill 态机无「边缘条缩放放大」旧式（scale 1.15 仅属旧 CSS）', () => {
+  test('⑯ v7.49 自创语言退役防回潮', () => {
     expect(gest).not.toMatch(/backPill[\s\S]{0,40}scale\(1\.15\)/);
     expect(src('aosp-desktop/js/back-pill.js')).not.toContain('backdrop-filter');
   });
 
-  test('⑰ 方向确认帧补回 pending 丢弃位移（消除「刚显示就闪没」）：源码锚', () => {
+  test('⑰ 方向确认帧补回 pending 丢弃位移（Web 平台适配，源码无对应逻辑）', () => {
     const bp = src('aosp-desktop/js/back-pill.js');
     expect(bp).toContain('let entrySeeded = false;');
     expect(bp).toMatch(/entrySeeded = false;\s*\/\/ 新手势/);
-    // v7.23 重锚：§7.8 全量 snap 收窄为只落位宽度（其余九维保留六态形变积分）
     expect(bp).toMatch(/if \(!entrySeeded\) \{[\s\S]{0,1400}S\.w\.snap\(S\.w\.target\)/);
     expect(bp).not.toMatch(/for \(const s of Object\.values\(S\)\) s\.snap\(s\.target\)/);
     expect(bp).toContain('Web 平台适配（AOSP 无对应逻辑，不伪装源码规则）');
-    // begin 调用形态不变（⑭ 锚不破）
     expect(gest).toMatch(/activateEdgeBackChannel\(\)[\s\S]*?backPill\.begin\(state\.gestureType, state\.drag\.startY\);/);
   });
 
-  test('⑱ v7.23 三处 Web 适配实证修复：弹簧子步稳定化 / 箭头 Canvas.drawPath 同构 / 收窄 snap', () => {
+  test('⑱ 三处 Web 适配实证修复：弹簧子步稳定化 / 箭头 Canvas.drawPath 同构 / 收窄 snap', () => {
     const bp = src('aosp-desktop/js/back-pill.js');
-    // ① 高 k 弹簧（active 2600 / committed 10000 / vertical 30000）在 1/30 掉帧帧发散 → ≤1/240 子步
     expect(bp).toContain('const n = Math.max(1, Math.ceil(dt / (1 / 240)));');
-    expect(bp).toMatch(/this\.k \* \(this\.target - this\.pos\) - this\.c \* 2 \* Math\.sqrt\(this\.k\) \* this\.v/); // 公式逐字未动
-    // ② 箭头按 al/ah 生成 V 形 path、48×48 固定画布（坐标系零压缩，非实心三角）
+    expect(bp).toMatch(/this\.k \* \(this\.target - this\.pos\) - this\.c \* 2 \* Math\.sqrt\(this\.k\) \* this\.v/);
     expect(bp).toMatch(/function arrowPathD\(al, ah\)/);
     expect(bp).toContain("arrow.setAttribute('viewBox', '0 0 48 48');");
     expect(bp).toContain("pathEl.setAttribute('d', arrowPathD(S.al.pos, S.ah.pos));");
   });
 
-  test('⑲ v7.24 权威对账：committed scale 0.85 + arrowHeight 半高语义（BackPanel.kt calculateArrowPath）', () => {
+  test('⑲ committed scale 0.86f + arrowHeight 半高语义（BackPanel.kt calculateArrowPath）', () => {
     const bp = src('aosp-desktop/js/back-pill.js');
-    // ① navigation_edge_committed_scale 权威 = 0.85（dimens.xml 逐值对照 44/45 → 45/45）
-    expect(bp).toMatch(/committed: \{[^}]*s: 0\.85,/);
-    expect(bp).not.toMatch(/committed: \{[^}]*s: 0\.86,/);
-    // ② arrowHeight = 半高（center→top）：垂直总张开 2·ah，非 ah
+    expect(bp).toMatch(/committed: \{[^}]*s: 0\.86,/);
+    expect(bp).not.toMatch(/committed: \{[^}]*s: 0\.85,/);
     expect(bp).toContain('const h = Math.max(0, ah); // 权威 arrowHeight = 半高（center → top）');
     expect(bp).toContain('const ya = (cy - h).toFixed(2);');
     expect(bp).toContain('const yb = (cy + h).toFixed(2);');
@@ -201,11 +244,10 @@ describe('v8.21 · #42 pill：视图/挂钩/压制', () => {
     try {
       backPill.init();
       backPill.begin('EDGE_LEFT', 300);
-      backPill.progress(10, 0);            // 方向确认位移（EDGE_CONFIRM_SLOP = 10）
+      backPill.progress(10, 0);
       const q = rafs.slice(); rafs.length = 0;
-      q.forEach((cb) => cb(16));           // 首帧
-      const w = parseFloat(el.style.width);
-      expect(w).toBeGreaterThan(30);       // 落位后首帧即 ≈45px；旧实现 ≈5px 近乎不可见
+      q.forEach((cb) => cb(16));
+      expect(parseFloat(el.style.width)).toBeGreaterThan(30);
       expect(el.style.visibility).toBe('visible');
       expect(backPill.state).toBe('ENTRY');
     } finally {

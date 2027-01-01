@@ -1,0 +1,210 @@
+[
+  {
+    "tag": "entry-early",
+    "d": {
+      "state": "ENTRY",
+      "previousState": "GONE",
+      "triggerBack": false,
+      "vel": 0,
+      "samples": 0,
+      "firstT": null,
+      "lastT": null,
+      "totalTouchDeltaActive": 10,
+      "totalTouchDeltaInactive": 10,
+      "previousXTranslationOnActiveOffset": 0
+    },
+    "p": {
+      "vis": "visible",
+      "op": 1,
+      "w": 48.88273620605469,
+      "h": 4.82733154296875,
+      "radius": "0.152038px 0.394687px 0.394687px 0.152038px",
+      "tf": "matrix(0.999839, 0, 0, 0.999839, 0.215168, 333.579)",
+      "origin": "1.54316px 2.41406px",
+      "arrowOp": 0,
+      "arrowTf": "none"
+    }
+  },
+  {
+    "tag": "active",
+    "d": {
+      "state": "ACTIVE",
+      "previousState": "ENTRY",
+      "triggerBack": true,
+      "vel": 0.990687537151959,
+      "samples": 2,
+      "firstT": 7931.099999999977,
+      "lastT": 7989.899999999907,
+      "totalTouchDeltaActive": 212,
+      "totalTouchDeltaInactive": 212,
+      "previousXTranslationOnActiveOffset": 44
+    },
+    "p": {
+      "vis": "visible",
+      "op": 1,
+      "w": 49.341426849365234,
+      "h": 48.15020751953125,
+      "radius": "24px 23.9671px 23.9671px 24px",
+      "tf": "matrix(1.00313, 0, 0, 1.00313, 16.9633, 312)",
+      "origin": "48.0162px 24px",
+      "arrowOp": 1,
+      "arrowTf": "none"
+    }
+  },
+  {
+    "tag": "active-settled",
+    "d": {
+      "state": "ACTIVE",
+      "previousState": "ENTRY",
+      "triggerBack": true,
+      "vel": 0.990687537151959,
+      "samples": 2,
+      "firstT": 7931.099999999977,
+      "lastT": 7989.899999999907,
+      "totalTouchDeltaActive": 212,
+      "totalTouchDeltaInactive": 212,
+      "previousXTranslationOnActiveOffset": 44
+    },
+    "p": {
+      "vis": "visible",
+      "op": 1,
+      "w": 49.341426849365234,
+      "h": 48.15020751953125,
+      "radius": "24px 23.9671px 23.9671px 24px",
+      "tf": "matrix(1.00313, 0, 0, 1.00313, 16.9633, 312)",
+      "origin": "48.0162px 24px",
+      "arrowOp": 1,
+      "arrowTf": "none"
+    }
+  },
+  {
+    "tag": "inactive",
+    "d": {
+      "state": "INACTIVE",
+      "previousState": "ACTIVE",
+      "triggerBack": false,
+      "vel": -0.08400378857085605,
+      "samples": 2,
+      "firstT": 7989.899999999907,
+      "lastT": 8452.199999999953,
+      "totalTouchDeltaActive": -136,
+      "totalTouchDeltaInactive": -8,
+      "previousXTranslationOnActiveOffset": 44
+    },
+    "p": {
+      "vis": "visible",
+      "op": 1,
+      "w": 1.0599751472473145,
+      "h": 47.191925048828125,
+      "radius": "3.20774px 7.61665px 7.61665px 3.20774px",
+      "tf": "matrix(0.983165, 0, 0, 0.983165, 4.00018, 312)",
+      "origin": "51.1284px 24px",
+      "arrowOp": 0,
+      "arrowTf": "none"
+    }
+  },
+  {
+    "tag": "cancelled-gone",
+    "d": {
+      "state": "GONE",
+      "previousState": "CANCELLED",
+      "triggerBack": false,
+      "vel": -0.08400378857085605,
+      "samples": 2,
+      "firstT": 7989.899999999907,
+      "lastT": 8452.199999999953,
+      "totalTouchDeltaActive": -136,
+      "totalTouchDeltaInactive": -8,
+      "previousXTranslationOnActiveOffset": 44
+    },
+    "p": {
+      "vis": "hidden",
+      "op": 0.999578,
+      "w": 0,
+      "h": 47.0400390625,
+      "radius": "6.0033px 6.00094px 6.00094px 6.0033px",
+      "tf": "matrix(0.980001, 0, 0, 0.980001, -48.0002, 312)",
+      "origin": "51px 24px",
+      "arrowOp": 0,
+      "arrowTf": "none"
+    }
+  },
+  {
+    "tag": "fast-active",
+    "d": {
+      "state": "ACTIVE",
+      "previousState": "ENTRY",
+      "triggerBack": true,
+      "vel": 3.7672486168737978,
+      "samples": 2,
+      "firstT": 10841.59999999986,
+      "lastT": 10886.699999999953,
+      "totalTouchDeltaActive": 640,
+      "totalTouchDeltaInactive": 640,
+      "previousXTranslationOnActiveOffset": 290
+    },
+    "p": {
+      "vis": "visible",
+      "op": 1,
+      "w": 56.48719024658203,
+      "h": 47.89404296875,
+      "radius": "24.0005px 23.101px 23.101px 24.0005px",
+      "tf": "matrix(0.998117, 0, 0, 0.998117, 17.669, 312)",
+      "origin": "47.8262px 23.9922px",
+      "arrowOp": 0.93441,
+      "arrowTf": "none"
+    }
+  },
+  {
+    "tag": "after-fast-up",
+    "d": {
+      "state": "GONE",
+      "previousState": "COMMITTED",
+      "triggerBack": true,
+      "vel": 3.7672486168737978,
+      "samples": 2,
+      "firstT": 10841.59999999986,
+      "lastT": 10886.699999999953,
+      "totalTouchDeltaActive": 640,
+      "totalTouchDeltaInactive": 640,
+      "previousXTranslationOnActiveOffset": 290
+    },
+    "p": {
+      "vis": "hidden",
+      "op": 1,
+      "w": 0,
+      "h": 47.278717041015625,
+      "radius": "3.17112px 5.15955px 5.15955px 3.17112px",
+      "tf": "matrix(0.984973, 0, 0, 0.984973, -48.0184, 312)",
+      "origin": "51.1882px 24px",
+      "arrowOp": 0.0516551,
+      "arrowTf": "none"
+    }
+  },
+  {
+    "tag": "committed-or-gone",
+    "d": {
+      "state": "GONE",
+      "previousState": "COMMITTED",
+      "triggerBack": true,
+      "vel": 3.7672486168737978,
+      "samples": 2,
+      "firstT": 10841.59999999986,
+      "lastT": 10886.699999999953,
+      "totalTouchDeltaActive": 640,
+      "totalTouchDeltaInactive": 640,
+      "previousXTranslationOnActiveOffset": 290
+    },
+    "p": {
+      "vis": "hidden",
+      "op": 1,
+      "w": 0,
+      "h": 47.278717041015625,
+      "radius": "3.17112px 5.15955px 5.15955px 3.17112px",
+      "tf": "matrix(0.984973, 0, 0, 0.984973, -48.0184, 312)",
+      "origin": "51.1882px 24px",
+      "arrowOp": 0.0516551,
+      "arrowTf": "none"
+    }
+  }
+]

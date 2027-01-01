@@ -1247,3 +1247,29 @@ L0 判据补 **(e) 子块选择器规则**（断点块内除 gtc 规则外另有
 - `e2e-dist` 首跑 36/38（时钟功能级 2 条时序抖动，复跑 **38/38**）；全套单测、`verify-dist` 五通道、precache 536 全 200、十项门禁、`tsc`、`vite build`。
 
 **口径边界**：用户贴的 17 条链接解析服务仍全部失败，结论只取源码、本地实跑与线上产物回读；`docs/reference/` 参考快照未动。
+
+### §7.39 侧边返回 pill：A17 真源全量同步移植（2027-01-01）
+
+**用户裁决**：「开始全量地移植标准的进行对于真源的同步修改」。前置复核（`侧边返回小球_A17真源复核.md`）证实 §7.24 只核了常量与几何，测试⑥⑲ 反而把项目实现锚成「权威」——本次按 `aosp17_truth_snapshot.zip` 四份全文（BackPanel.kt / BackPanelController.kt / EdgePanelParams.kt / FlingOnBackAnimationCallback.kt + shade/dimens.xml）逐分支同步。
+
+#### 六项同步修正（复核报告 R1–R5 一次落地）
+
+1. **态机 5→7 态**：补 `INACTIVE` / `FLUNG`，连同 `updateArrowStateOnMove` 的 32dp 重激活/去激活阈值、300ms ACTIVE 停留、`xTranslation*2 >= yTranslation` 主导判定、`isPastThresholdToActive` 时间门控（10–100ms 速度换算）、`MIN_DURATION_*` 八条最短动画时长、`popOffEdge` / `popScale` 六组 popping 速度常量、ACTION_CANCEL → GONE 的 `interrupt()` 入口。
+2. **setSpring 11 维按态分派**：`updateRestingArrowDimens()` 逐态调用，null 按 `?.let` 语义沿用上一态；旧版只有 `applyCornerSpring` 切 ec/fc 两维，其余九维全程用 entry 弹簧。补齐 active（850/.75、10000/1、1000/.8、325/.55、1500/.29）、pre（650/1、100/.6、6000/1）、flung（850/.46、10000/1）等逐态常量。
+3. **fullScreenProgress 改权威式**：`(xTranslation − previousXTranslationOnActiveOffset) / min(displaySize.x, 412dp)`，分母不减 16；进入 ACTIVE 时记录真实 `previousXTranslation`。旧测试⑥ 的 `(xT−16)/(min(vw,412)−16)` 是锚错真源层，已改负向守护。
+4. **committed.scale 跟 Kotlin 态机层 0.86f**：`EdgePanelParams.kt` committedIndicator 显式 `scale = 0.86f`；`dimens.xml:103 navigation_edge_committed_scale = 0.85` 在整份快照只有定义、无 Kotlin 消费点。上轮「45/45」核的是资源层，不等于态机同构。
+5. **Step 门控 + 绘制真值**：`Step<SpringForce>(.165, 1.05)` 阈值回移防闪烁 + `popArrowAlpha`；`arrowAlphaInterpolator` 二值 Step 驱动 stretch amount；绘制端 `min(arrowAlpha, backgroundAlpha)`（Web 父子 opacity 相乘 → 子层归一除法）；`scalePivotX` 承载 `transform-origin`；`arrowsPointLeft = isLayoutRtl` 与 `arrowPointsAwayFromEdge` 镜像语义。
+6. **handleMoveEvent 逐分支同构**：xDelta / totalTouchDeltaActive / totalTouchDeltaInactive 累加、进度三态分派、`setArrowStrokeAlpha`、`setVerticalTranslation` 全部按 Controller 执行路径重写；`AnimatedFloat` 十二维（snap/stretchTo/stretchBy/updateRestingPosition）与 `setStretch` 九维按 BackPanel.kt 语义落地，弹簧积分公式与全部源码值不变。
+
+#### 明示的 Web 平台适配（不伪装源码规则）
+
+SpringAnimation/Choreographer → rAF + 1/240s 子步解析积分；mainHandler.postDelayed → setTimeout；触觉反馈与 InteractionJankMonitor 无对应物；VelocityTracker → ProgressVelocityTracker 100ms 滑窗；`entrySeeded` 首帧 snap 宽度补回 EDGE_CONFIRM_SLOP 丢弃输入；`backCallback.triggerBack/cancelBack` 真关窗仍由 gestures.js 承担（pill 只维护 `triggerBack` 状态位与视觉态）。**接线层形态差异如实登记**：真源 ACTION_UP 由 Controller 自己决定 FLUNG/COMMITTED/CANCELLED，Web 由 gestures.js 先判 isCommit 再调 `commit()`/`cancel()`，因此 ENTRY 态下的 `isFlungAwayFromEdge → FLUNG` 不会在短滑松手时独立出现；FLUNG 链经公开 API 与 ACTIVE<100ms 快速甩动两条路径实证可达。
+
+#### 重锚与验收
+
+- `tests/back-pill.test.js` 整体重锚为 Kotlin 态机正向锚 + 负向守护（21/21），新增七态、11 维分派、时序常量、Step、0.86、分母语义、interrupt 锚；`comment-claims-allowlist` 按叙述性引用补 3 条豁免（9 组 / 11 维 / 9 维）。
+- `test-coverage-matrix` 按 §7.14 纪律再生（idRefFiles 136→137），18 个 `--check` 零漂移；十项门禁、`check-comment-claims`、`tsc`、`vite build`、`verify-dist` 五通道（dist 550 件 / precache 536）、`e2e-dist 38/38` 全绿。
+- 浏览器实跑 `scripts/e2e-v739-backpill-truth.mjs`（1280×800 真实鼠标手势 + 公开 API 复现）**13/13**：态序列 `ENTRY → ACTIVE → ACTIVE → INACTIVE → GONE`；API 复现 `FLUNG×4 → COMMITTED×4 → GONE`（160ms FLING → 120ms COMMITTED 定时链）；activeOffset 实时记录 44px；`transform-origin` 承载 scalePivotX；圆角四分量分离；interrupt 前置 ENTRY → GONE；零 pageerror。
+- `e2e-v821-back-pill` 无头回归 **14/14**（宽 48.6 → stretch 60.0、圆角 24px 分离、commit α 衰减、取消回 GONE），旧断言未降级。
+
+**口径边界**：本卡只动 `back-pill.js` / `gestures.js` 一处接线 / 测试与生成件；fling 滑行管线（45/45）、六态 dimens、9 组插值器、箭头几何、垂直橡皮筋、起始 y、颜色层级与全部既有 Web 适配零改动。`docs/reference/` 参考快照未动；用户贴的链接解析服务仍全部失败，结论只取镜像 r1 快照、本地实跑与线上产物回读。

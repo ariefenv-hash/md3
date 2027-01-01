@@ -1080,6 +1080,21 @@
       "file": "aosp-desktop/js/aosp/ripple-engine.js",
       "token": "750ms",
       "reason": "叙述性引用（v11.53 asset-drop 入库卷谱系说明：Android 13/14 旧 SystemUI 时长对照值，Android 17 真值 3000ms 已实现为 AOSP_SYSTEMUI_DURATION）"
+    },
+    {
+      "file": "aosp-desktop/js/back-pill.js",
+      "token": "9组",
+      "reason": "叙述性引用（§7.39 权威源清单：EdgePanelParams.kt 独立 PathInterpolator 组数，非本文件结构声明；实现侧为 INTERP 对象键值）"
+    },
+    {
+      "file": "aosp-desktop/js/back-pill.js",
+      "token": "11维",
+      "reason": "叙述性引用（§7.39 权威源清单：BackPanel.setSpring/updateRestingArrowDimens 的按态分派维数，非本文件结构声明；实现侧为 setSpring 的 map 键集）"
+    },
+    {
+      "file": "aosp-desktop/js/back-pill.js",
+      "token": "9维",
+      "reason": "叙述性引用（§7.39 权威源清单：BackPanel.setStretch 的 stretchBy 维数，非本文件结构声明；实现侧为 setStretch 调用序列）"
     }
   ]
 }
