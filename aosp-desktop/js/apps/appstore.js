@@ -65,14 +65,14 @@ export default {
             background:var(--md-primary, #a8c8ff); }
           .as-state[data-as-mode="down"] .as-dot { background:var(--md-error, #b3261e); }
           .as-state[data-as-mode="loading"] .as-dot { opacity:.45; }
-          .as-sec-title { font-size:15px; font-weight:var(--md-typescale-title-medium-weight); color:var(--md-on-surface, #e8eaf0); margin:2px 0 10px; }
+          .as-sec-title { font-size:var(--md-typescale-body-medium-size); font-weight:var(--md-typescale-title-medium-weight); color:var(--md-on-surface, #e8eaf0); margin:2px 0 10px; }
           .as-row { cursor:pointer; }
           .as-thumb { width:44px; height:44px; border-radius:12px; flex:none; display:flex; align-items:center;
             justify-content:center; font-size:20px; font-weight:var(--md-typescale-title-medium-weight); color:var(--md-on-primary, #062e5f);
             background:hsl(var(--md-h, 215) 60% 45%); overflow:hidden; }
           .as-thumb svg { width:26px; height:26px; }
           .as-get { padding:6px 14px; font-size:12px; }
-          .as-empty { padding:22px 16px; text-align:center; color:var(--md-on-surface-variant, #49454f); font-size:13px; }
+          .as-empty { padding:22px 16px; text-align:center; color:var(--md-on-surface-variant, #49454f); font-size:var(--md-typescale-body-small-size); }
           .as-import { display:flex; align-items:center; gap:12px; margin-top:14px; padding:14px 16px; cursor:pointer;
             border-radius:var(--md-r-md, 16px); background:var(--md-surface-container, #211f26);
             border:1px solid var(--md-outline-variant, #47464f); }
@@ -81,7 +81,7 @@ export default {
           .as-import-sub { font-size:12px; color:var(--md-on-surface-variant, #49454f); margin-top:2px; }
           .as-toast { position:absolute; left:50%; bottom:22px; transform:translateX(-50%) translateY(8px);
             background:var(--md-surface-container-highest, #36343b); color:var(--md-on-surface, #e8eaf0);
-            padding:9px 18px; border-radius:var(--md-r-full, 999px); font-size:13px; opacity:0; pointer-events:none;
+            padding:9px 18px; border-radius:var(--md-r-full, 999px); font-size:var(--md-typescale-body-small-size); opacity:0; pointer-events:none;
             transition:opacity .2s ease, transform .2s ease; box-shadow:var(--md-shadow-1, 0 1px 3px rgba(0,0,0,.3)); max-width:82%; }
           .as-toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
           .as-confirm-ov { position:absolute; inset:0; background:rgba(0,0,0,.5); display:flex; align-items:center;
@@ -115,7 +115,7 @@ export default {
             </div>
             <div style="display:flex;align-items:center;justify-content:space-between;margin-top:16px;">
               <div class="as-sec-title" style="margin-bottom:10px;">外部项目</div>
-              <div style="font-size:11.5px;color:var(--md-on-surface-variant,#49454f);padding:4px 8px;">轻量壳 · 无系统权限</div>
+              <div style="font-size:var(--md-typescale-label-small-size);color:var(--md-on-surface-variant,#49454f);padding:4px 8px;">轻量壳 · 无系统权限</div>
             </div>
             <div class="md3-card" style="padding:4px 0;overflow:hidden;">
               <div id="as-ext-home" data-test="as-ext-home"></div>
@@ -126,7 +126,7 @@ export default {
         <div class="as-confirm-ov" data-as-ext-confirm hidden data-test="as-ext-confirm">
           <div class="as-confirm-card">
             <div style="font-size:var(--md-typescale-body-large-size);font-weight:var(--md-typescale-title-medium-weight);">移除这个外部项目？</div>
-            <div style="font-size:13px;color:var(--md-on-surface-variant,#49454f);margin-top:6px;">仅移除桌面入口与本地记录，不影响外部站点本身。</div>
+            <div style="font-size:var(--md-typescale-body-small-size);color:var(--md-on-surface-variant,#49454f);margin-top:6px;">仅移除桌面入口与本地记录，不影响外部站点本身。</div>
             <div class="m3e-btngroup" style="display:flex; margin-top:18px; width:100%;">
               <button class="m3e-bg-seg" data-as-ext-cancel style="flex:1; justify-content:center; height:40px;" data-test="as-ext-cancel">取消</button>
               <button class="m3e-bg-seg" data-as-ext-ok style="flex:1; justify-content:center; height:40px; color:var(--md-error,#b3261e);" data-test="as-ext-ok">移除</button>
@@ -383,14 +383,14 @@ export default {
                 + '<div class="md3-card md3-card-elevated" style="text-align:center;padding:24px 20px;">'
                 + '<div style="width:80px;height:80px;border-radius:20px;margin:0 auto 14px;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:var(--md-typescale-display-small-size);font-weight:var(--md-typescale-title-medium-weight);color:var(--md-on-primary,#062e5f);background:hsl(var(--md-h,215) 60% 45%);box-shadow:var(--md-shadow-2,0 2px 6px rgba(0,0,0,.3));">' + (r.iconHTML || esc((r.name || '?').charAt(0).toUpperCase())) + '</div>'
                 + '<div style="font-size:20px;font-weight:var(--md-typescale-title-medium-weight);color:var(--md-on-surface,#e8eaf0);">' + esc(r.name) + '</div>'
-                + '<div style="font-size:13px;color:var(--md-on-surface-variant,#49454f);margin-top:2px;">' + esc(r.author || '本地安装包应用') + '</div>'
+                + '<div style="font-size:var(--md-typescale-body-small-size);color:var(--md-on-surface-variant,#49454f);margin-top:2px;">' + esc(r.author || '本地安装包应用') + '</div>'
                 + '<div style="font-size:var(--md-typescale-body-small-size);color:var(--md-on-surface-variant,#49454f);margin-top:10px;">包名 <span style="font-family:monospace;">' + esc(r.pkgId || r.appId) + '</span> · v' + esc(r.version || '—') + ' · ' + fmtSize(r.size) + '</div>'
                 + '<div style="font-size:12px;color:var(--md-on-surface-variant,#49454f);margin-top:4px;">安装于 ' + esc(new Date(r.installedAt || Date.now()).toLocaleDateString()) + '</div>'
                 + '<button class="md3-btn md3-btn-filled" style="width:100%;margin-top:20px;background:var(--md-error,#b3261e);color:var(--md-on-error,#ffffff);" data-test="as-uninstall-btn" onclick="__asAskUninstall && __asAskUninstall()">卸载</button>'
                 + '</div>'
-                + '<div class="md3-card" style="margin-top:16px;"><div style="font-size:15px;font-weight:var(--md-typescale-title-medium-weight);color:var(--md-on-surface,#e8eaf0);margin-bottom:8px;">权限声明</div>'
+                + '<div class="md3-card" style="margin-top:16px;"><div style="font-size:var(--md-typescale-body-medium-size);font-weight:var(--md-typescale-title-medium-weight);color:var(--md-on-surface,#e8eaf0);margin-bottom:8px;">权限声明</div>'
                 + '<div style="display:flex;flex-wrap:wrap;gap:8px;">' + perms + '</div></div>'
-                + (r.description ? '<div class="md3-card" style="margin-top:16px;"><div style="font-size:15px;font-weight:var(--md-typescale-title-medium-weight);color:var(--md-on-surface,#e8eaf0);margin-bottom:8px;">应用简介</div><p style="font-size:13px;color:var(--md-on-surface-variant,#49454f);line-height:1.6;margin:0;">' + esc(r.description) + '</p></div>' : '');
+                + (r.description ? '<div class="md3-card" style="margin-top:16px;"><div style="font-size:var(--md-typescale-body-medium-size);font-weight:var(--md-typescale-title-medium-weight);color:var(--md-on-surface,#e8eaf0);margin-bottom:8px;">应用简介</div><p style="font-size:var(--md-typescale-body-small-size);color:var(--md-on-surface-variant,#49454f);line-height:1.6;margin:0;">' + esc(r.description) + '</p></div>' : '');
             }
             function openDetail(appId) {
               var r = findInstalled(appId);
@@ -562,7 +562,7 @@ export default {
         <div id="as-confirm" hidden data-test="as-confirm">
           <div class="as-confirm-card">
             <div style="font-size:var(--md-typescale-body-large-size);font-weight:var(--md-typescale-title-medium-weight);">卸载这个应用？</div>
-            <div style="font-size:13px;color:var(--md-on-surface-variant,#49454f);margin-top:6px;">应用及其数据将从本机移除，此操作不可撤销。</div>
+            <div style="font-size:var(--md-typescale-body-small-size);color:var(--md-on-surface-variant,#49454f);margin-top:6px;">应用及其数据将从本机移除，此操作不可撤销。</div>
             <div class="m3e-btngroup" style="display:flex; margin-top:18px; width:100%;">
               <button class="m3e-bg-seg" id="as-confirm-cancel" style="flex:1; justify-content:center; height:40px;" data-test="as-confirm-cancel">取消</button>
               <button class="m3e-bg-seg" id="as-confirm-ok" style="flex:1; justify-content:center; height:40px; color:var(--md-error,#b3261e);" data-test="as-confirm-ok">卸载</button>
@@ -580,7 +580,7 @@ export default {
           </div>
           <div style="display:flex;align-items:center;justify-content:space-between;margin-top:16px;">
             <div class="as-sec-title" style="margin-bottom:10px;">外部项目</div>
-            <div style="font-size:11.5px;color:var(--md-on-surface-variant,#49454f);padding:4px 8px;">轻量壳 · 无系统权限</div>
+            <div style="font-size:var(--md-typescale-label-small-size);color:var(--md-on-surface-variant,#49454f);padding:4px 8px;">轻量壳 · 无系统权限</div>
           </div>
           <div class="md3-card" style="padding:4px 0;overflow:hidden;">
             <div id="as-ext-full" data-test="as-ext-full"></div>
@@ -595,7 +595,7 @@ export default {
         <div class="as-confirm-ov" data-as-ext-confirm hidden>
           <div class="as-confirm-card" style="background:var(--md-surface-container-high, #e6e1e5); color:var(--md-on-surface, #e8eaf0); border-radius:var(--md-r-xl, 28px); padding:22px 20px 16px; width:min(320px, 86%); box-shadow:var(--md-shadow-2, 0 2px 6px rgba(0,0,0,.4));">
             <div style="font-size:var(--md-typescale-body-large-size);font-weight:var(--md-typescale-title-medium-weight);">移除这个外部项目？</div>
-            <div style="font-size:13px;color:var(--md-on-surface-variant,#49454f);margin-top:6px;">仅移除桌面入口与本地记录，不影响外部站点本身。</div>
+            <div style="font-size:var(--md-typescale-body-small-size);color:var(--md-on-surface-variant,#49454f);margin-top:6px;">仅移除桌面入口与本地记录，不影响外部站点本身。</div>
             <div class="m3e-btngroup" style="display:flex; margin-top:18px; width:100%;">
               <button class="m3e-bg-seg" data-as-ext-cancel style="flex:1; justify-content:center; height:40px;">取消</button>
               <button class="m3e-bg-seg" data-as-ext-ok style="flex:1; justify-content:center; height:40px; color:var(--md-error,#b3261e);">移除</button>
@@ -605,8 +605,8 @@ export default {
         <style>
           .as-confirm-ov { position:absolute; inset:0; background:rgba(0,0,0,.5); display:flex; align-items:center; justify-content:center; z-index:30; }
           .as-confirm-ov[hidden] { display:none; }
-          .as-sec-title { font-size:15px; font-weight:var(--md-typescale-title-medium-weight); color:var(--md-on-surface, #e8eaf0); margin:2px 0 10px; }
-          .as-empty { padding:22px 16px; text-align:center; color:var(--md-on-surface-variant, #49454f); font-size:13px; }
+          .as-sec-title { font-size:var(--md-typescale-body-medium-size); font-weight:var(--md-typescale-title-medium-weight); color:var(--md-on-surface, #e8eaf0); margin:2px 0 10px; }
+          .as-empty { padding:22px 16px; text-align:center; color:var(--md-on-surface-variant, #49454f); font-size:var(--md-typescale-body-small-size); }
         </style>
         <script>
           (function () {

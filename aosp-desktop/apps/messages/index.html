@@ -46,7 +46,7 @@
     .md-btn-error { background: var(--md-error); color: white; }
     .md-input {
       background: var(--md-surface-container); border: none; border-radius: var(--md-r-md, 16px); padding: 14px 18px;
-      font-size: 15px; width: 100%; outline: none; transition: all 0.2s; color: var(--md-on-surface);
+      font-size: var(--md-typescale-body-medium-size); width: 100%; outline: none; transition: all 0.2s; color: var(--md-on-surface);
     }
     .md-input:focus { background: var(--md-surface-container-highest); box-shadow: 0 0 0 2px var(--md-primary); }
     .md-input::placeholder { color: var(--md-on-surface-variant); }
@@ -70,7 +70,7 @@
       background: rgba(186, 26, 26, 0.1); color: var(--md-error);
       border: none; border-radius: 50%; width: 26px; height: 26px;
       display: flex; align-items: center; justify-content: center; cursor: pointer;
-      font-size: 13px; flex-shrink: 0; margin-top: 8px;
+      font-size: var(--md-typescale-body-small-size); flex-shrink: 0; margin-top: 8px;
     }
     .message-row:hover .msg-delete-btn { opacity: 1; }
     /* 触屏设备无 hover：删除按钮常显（底部提示文案引导用户点击 ⊗） */
@@ -95,7 +95,7 @@
     .action-btn {
       width: 44px; height: 44px; border-radius: 50%; border: none; background: transparent;
       cursor: pointer; display: flex; align-items: center; justify-content: center;
-      transition: background 0.2s; color: var(--md-on-surface-variant); font-size: 13px;
+      transition: background 0.2s; color: var(--md-on-surface-variant); font-size: var(--md-typescale-body-small-size);
     }
     .action-btn:hover { background: var(--md-outline-variant); }
     .action-btn.delete:hover { background: color-mix(in srgb, var(--md-error) 15%, transparent); color: var(--md-error); }
@@ -206,7 +206,7 @@
                   white-space:nowrap; max-width:100%; }
     .quote-chip__name { font-weight:var(--md-typescale-title-medium-weight); font-size:var(--md-typescale-label-small-size); color:var(--md-primary); margin-right:4px; }
     @media (max-width: 768px) {
-      .conn-banner { padding:6px 12px; font-size:11.5px; }
+      .conn-banner { padding:6px 12px; font-size:var(--md-typescale-label-small-size); }
       .quote-bar { padding:0 0 6px; }
     }
     /* bot 卡片 unread 徽标与联机房间 room-badge 复用 */

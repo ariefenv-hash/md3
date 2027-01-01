@@ -256,7 +256,7 @@
 
     .empty-subtitle {
       margin-top: 8px;
-      font-size: 13px;
+      font-size: var(--md-typescale-body-small-size);
       color: var(--md-on-surface-variant);
       letter-spacing: 0.05em;
     }
@@ -289,7 +289,7 @@
       border: 2px solid var(--md-primary);
       padding: 22px 36px;
       border-radius: var(--md-r-sm);
-      font-size: 15px;
+      font-size: var(--md-typescale-body-medium-size);
       font-weight: 700;
       letter-spacing: 0.1em;
       color: var(--md-primary);
@@ -578,7 +578,7 @@
     .time-labels {
       display: flex;
       justify-content: space-between;
-      font-size: 11.5px;
+      font-size: var(--md-typescale-label-small-size);
       font-family: var(--mono);
       letter-spacing: 0.06em;
       color: var(--md-on-surface-variant);
@@ -692,7 +692,7 @@
         display: none;
       }
 
-      .now-playing-title { text-align: left; font-size: 15px; }
+      .now-playing-title { text-align: left; font-size: var(--md-typescale-body-medium-size); }
       .now-playing-sub { text-align: left; margin-bottom: 12px; }
       .progress-wrap { margin-bottom: 12px; }
       .controls-main { margin-bottom: 0; justify-content: center; gap: 10px; }
@@ -836,7 +836,7 @@
     .lm-card h2 { font-size: var(--md-typescale-body-small-size); font-weight: var(--md-typescale-title-medium-weight); color: var(--md-on-surface-variant, #9a9fa6); letter-spacing: 1px; margin-bottom: 8px; }
     .lm-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     #lyricMakerView button {
-      border: none; border-radius: var(--md-r-full, 999px); padding: 7px 14px; font-size: 13px; font-weight: var(--md-typescale-title-medium-weight);
+      border: none; border-radius: var(--md-r-full, 999px); padding: 7px 14px; font-size: var(--md-typescale-body-small-size); font-weight: var(--md-typescale-title-medium-weight);
       background: color-mix(in srgb, var(--md-primary, #4c8dd8) 22%, transparent); color: var(--md-on-surface, #e2e2e9); cursor: pointer;
     }
     #lyricMakerView button:active { transform: scale(.97); }
@@ -860,8 +860,8 @@
       border-radius: var(--md-r-sm, 6px); padding: 2px 5px; text-align: center;
     }
     .lm-lrow .lm-tag.untimed { color: var(--md-on-surface-variant, #9a9fa6); background: color-mix(in srgb, var(--md-on-surface-variant, #9a9fa6) 14%, transparent); }
-    .lm-lrow .lm-tx { flex: 1; font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .lm-lrow .lm-del { border: none; background: transparent; color: var(--md-on-surface-variant, #9a9fa6); padding: 2px 6px; font-size: 13px; }
+    .lm-lrow .lm-tx { flex: 1; font-size: var(--md-typescale-body-small-size); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .lm-lrow .lm-del { border: none; background: transparent; color: var(--md-on-surface-variant, #9a9fa6); padding: 2px 6px; font-size: var(--md-typescale-body-small-size); }
     .lm-muted { color: var(--md-on-surface-variant, #9a9fa6); font-size: var(--md-typescale-body-small-size); }
     #lmToast {
       position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%) translateY(20px);

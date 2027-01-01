@@ -50,7 +50,7 @@ export const APPS_PAGE_SCRIPT=`
                   var app = map[id];
                   return '<div class="md3-list-item" role="button" tabindex="0" data-test="apps-recent-row" data-app-id="' + esc(id) + '" style="min-height:64px;display:flex;align-items:center;gap:16px;border-radius:16px;">' +
                     '<span style="width:40px;height:40px;border-radius:11px;overflow:hidden;flex-shrink:0;">' + window.__getAppIconSVG(id) + '</span>' +
-                    '<span style="flex:1;min-width:0;font-size:15px;color:var(--md-on-surface,#e2e2e9);">' + esc(app.name || id) + '</span>' +
+                    '<span style="flex:1;min-width:0;font-size:var(--md-typescale-body-medium-size);color:var(--md-on-surface,#e2e2e9);">' + esc(app.name || id) + '</span>' +
                     '</div>';
                 }).join('');
                 // loadAllAppsCount\uFF1Asee_all_apps_title ICU \u590D\u6570\uFF08zh\uFF1A=1 \u65E0\u8BA1\u6570\uFF0Cother \u5E26 # \uFF09
@@ -98,23 +98,23 @@ export const APPS_PAGE_SCRIPT=`
                     '<span class="adr-name" data-test="appinfo-app-name" style="font-size:var(--md-typescale-body-large-size);font-weight:var(--md-typescale-title-medium-weight);color:var(--md-on-surface,#e2e2e9);flex:1;min-width:0;"></span>' +
                   '</div>' +
                   '<div class="adr-body" data-test="appinfo-body">' +
-                    '<div class="adr-summary" data-test="appinfo-storage-summary" style="font-size:13px;color:var(--md-on-surface-variant,#9a9b9e);margin:10px 0 14px;line-height:1.7;"></div>' +
-                    '<div class="adr-undo" data-test="appinfo-undo-bar" style="display:none;align-items:center;gap:10px;margin:0 0 14px;padding:10px 14px;border-radius:14px;background:var(--md-surface-container,var(--md-surface,#222226));font-size:13px;color:var(--md-on-surface,#e2e2e9);">' +
+                    '<div class="adr-summary" data-test="appinfo-storage-summary" style="font-size:var(--md-typescale-body-small-size);color:var(--md-on-surface-variant,#9a9b9e);margin:10px 0 14px;line-height:1.7;"></div>' +
+                    '<div class="adr-undo" data-test="appinfo-undo-bar" style="display:none;align-items:center;gap:10px;margin:0 0 14px;padding:10px 14px;border-radius:14px;background:var(--md-surface-container,var(--md-surface,#222226));font-size:var(--md-typescale-body-small-size);color:var(--md-on-surface,#e2e2e9);">' +
                       '<span class="adr-undo-msg" style="flex:1;"></span>' +
-                      '<button class="adr-undo-btn" data-test="appinfo-undo-btn" style="padding:6px 14px;border-radius:9999px;border:none;background:transparent;color:var(--md-primary,#a8c8ff);font-size:13px;font-weight:var(--md-typescale-title-medium-weight);cursor:pointer;">\u64A4\u9500</button>' +
+                      '<button class="adr-undo-btn" data-test="appinfo-undo-btn" style="padding:6px 14px;border-radius:9999px;border:none;background:transparent;color:var(--md-primary,#a8c8ff);font-size:var(--md-typescale-body-small-size);font-weight:var(--md-typescale-title-medium-weight);cursor:pointer;">\u64A4\u9500</button>' +
                     '</div>' +
                     '<div style="display:flex;gap:10px;flex-wrap:wrap;">' +
-                      '<button class="adr-clear-data" data-test="appinfo-clear-data" style="padding:9px 20px;border-radius:9999px;border:none;background:var(--md-primary,#a8c8ff);color:var(--md-on-primary,#0a3050);font-size:13px;font-weight:var(--md-typescale-title-medium-weight);cursor:pointer;">\u6E05\u9664\u6570\u636E</button>' +
-                      '<button class="adr-clear-cache" data-test="appinfo-clear-cache" style="padding:9px 20px;border-radius:9999px;border:none;background:var(--md-secondary-container,#3f4757);color:var(--md-on-secondary-container,#dce3f2);font-size:13px;font-weight:var(--md-typescale-title-medium-weight);cursor:pointer;">\u6E05\u9664\u7F13\u5B58</button>' +
-                      '<button class="adr-close" data-test="appinfo-close" style="padding:9px 20px;border-radius:9999px;border:none;background:transparent;color:var(--md-on-surface-variant,#9a9b9e);font-size:13px;font-weight:var(--md-typescale-title-medium-weight);cursor:pointer;">\u5173\u95ED</button>' +
+                      '<button class="adr-clear-data" data-test="appinfo-clear-data" style="padding:9px 20px;border-radius:9999px;border:none;background:var(--md-primary,#a8c8ff);color:var(--md-on-primary,#0a3050);font-size:var(--md-typescale-body-small-size);font-weight:var(--md-typescale-title-medium-weight);cursor:pointer;">\u6E05\u9664\u6570\u636E</button>' +
+                      '<button class="adr-clear-cache" data-test="appinfo-clear-cache" style="padding:9px 20px;border-radius:9999px;border:none;background:var(--md-secondary-container,#3f4757);color:var(--md-on-secondary-container,#dce3f2);font-size:var(--md-typescale-body-small-size);font-weight:var(--md-typescale-title-medium-weight);cursor:pointer;">\u6E05\u9664\u7F13\u5B58</button>' +
+                      '<button class="adr-close" data-test="appinfo-close" style="padding:9px 20px;border-radius:9999px;border:none;background:transparent;color:var(--md-on-surface-variant,#9a9b9e);font-size:var(--md-typescale-body-small-size);font-weight:var(--md-typescale-title-medium-weight);cursor:pointer;">\u5173\u95ED</button>' +
                     '</div>' +
                   '</div>' +
                   '<div class="adr-confirm" data-test="appinfo-confirm" style="display:none;">' +
                     '<div style="font-size:var(--md-typescale-body-large-size);font-weight:var(--md-typescale-title-medium-weight);color:var(--md-on-surface,#e2e2e9);margin:10px 0 6px;">\u6E05\u9664\u6570\u636E\uFF1F</div>' +
-                    '<div class="adr-confirm-desc" style="font-size:13px;color:var(--md-on-surface-variant,#9a9b9e);line-height:1.7;margin-bottom:16px;"></div>' +
+                    '<div class="adr-confirm-desc" style="font-size:var(--md-typescale-body-small-size);color:var(--md-on-surface-variant,#9a9b9e);line-height:1.7;margin-bottom:16px;"></div>' +
                     '<div style="display:flex;gap:10px;justify-content:flex-end;">' +
-                      '<button class="adr-cancel" data-test="appinfo-cancel" style="padding:9px 20px;border-radius:9999px;border:none;background:transparent;color:var(--md-primary,#a8c8ff);font-size:13px;font-weight:var(--md-typescale-title-medium-weight);cursor:pointer;">\u53D6\u6D88</button>' +
-                      '<button class="adr-confirm-btn" data-test="appinfo-confirm-btn" style="padding:9px 20px;border-radius:9999px;border:none;background:var(--md-error,#ffb4ab);color:var(--md-on-error,#601410);font-size:13px;font-weight:var(--md-typescale-title-medium-weight);cursor:pointer;">\u6E05\u9664</button>' +
+                      '<button class="adr-cancel" data-test="appinfo-cancel" style="padding:9px 20px;border-radius:9999px;border:none;background:transparent;color:var(--md-primary,#a8c8ff);font-size:var(--md-typescale-body-small-size);font-weight:var(--md-typescale-title-medium-weight);cursor:pointer;">\u53D6\u6D88</button>' +
+                      '<button class="adr-confirm-btn" data-test="appinfo-confirm-btn" style="padding:9px 20px;border-radius:9999px;border:none;background:var(--md-error,#ffb4ab);color:var(--md-on-error,#601410);font-size:var(--md-typescale-body-small-size);font-weight:var(--md-typescale-title-medium-weight);cursor:pointer;">\u6E05\u9664</button>' +
                     '</div>' +
                   '</div>' +
                 '</div>';

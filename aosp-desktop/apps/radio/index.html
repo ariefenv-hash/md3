@@ -71,7 +71,7 @@
         /* ---------- 状态横幅：Announcement.TYPE_* / RadioAlert 分级 ---------- */
         .rd-banner { display: none; flex: 0 0 auto; color: var(--rd-err);
                      border: 1px solid var(--rd-err); border-radius: 4px 12px 4px 4px;
-                     padding: 8px 11px; font-size: 11.5px; line-height: 1.55;
+                     padding: 8px 11px; font-size: var(--md-typescale-label-small-size); line-height: 1.55;
                      background: var(--rd-card-2); }
         .rd-banner.show { display: block; }
         .rd-banner.info { border-color: var(--rd-line); color: var(--rd-dim); }
@@ -105,7 +105,7 @@
         @media (prefers-reduced-motion: reduce) { .rd-dial.playing::after, .rd-dial.connecting::after { animation: none; opacity: .4; } }
         .rd-dial svg { display: block; }
         .rd-nowinfo { min-width: 0; flex: 1; }
-        .rd-nowname { font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden;
+        .rd-nowname { font-size: var(--md-typescale-body-medium-size); font-weight: 700; white-space: nowrap; overflow: hidden;
                       text-overflow: ellipsis; letter-spacing: .01em; }
         .rd-nowmeta { font-size: var(--md-typescale-label-small-size); color: var(--rd-dim); margin-top: 3px;
                       font-family: var(--md-font-num, ui-monospace, monospace); letter-spacing: .02em;
@@ -136,7 +136,7 @@
         .rd-urlrow { display: flex; gap: 7px; flex: 0 0 auto; min-width: 0; position: relative; }
         .rd-url { flex: 1; min-width: 0; border: 1px solid var(--rd-line);
                   border-radius: 12px 4px 12px 4px; background: var(--rd-card-2);
-                  color: var(--rd-text); font-size: 11.5px; padding: 9px 11px;
+                  color: var(--rd-text); font-size: var(--md-typescale-label-small-size); padding: 9px 11px;
                   font-family: var(--md-font-num, ui-monospace, monospace); }
         .rd-url::placeholder { color: var(--rd-dim); opacity: .85; }
         .rd-url:focus { outline: none; border-color: var(--rd-accent); background: var(--rd-card-3); }

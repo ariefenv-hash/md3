@@ -1,4 +1,4 @@
-import{ICONS as t}from"../icons.js";import{getAppIconSVG as S}from"../app-icons.js";import{AOSP_ICONS as e}from"../icons-aosp.js";import"../data-backup.js";import"../settings-core.js";import"../app-data-registry.js";import{mediaService as w}from"../media-service.js";import"../battery-service.js";import{setSwitchChecked as P}from"../m3-controls.js";window.__setSwitchChecked=P;import"./settings-battery.js";import"./settings-appnotif.js";import{MODES_PAGE_SCRIPT as k}from"./settings-pages/modes.js";import{STATUSBAR_PAGE_SCRIPT as z}from"./settings-pages/statusbar.js";import{ACCOUNTS_PAGE_SCRIPT as C}from"./settings-pages/accounts.js";import{SAFETY_PAGE_SCRIPT as E}from"./settings-pages/safety.js";import{APPS_PAGE_SCRIPT as L}from"./settings-pages/apps.js";import{NOTIF_PAGE_SCRIPT as T}from"./settings-pages/notif.js";import{SOUND_PAGE_SCRIPT as D}from"./settings-pages/sound.js";import{DISPLAY_PAGE_SCRIPT as I}from"./settings-pages/display.js";import{A11Y_PAGE_SCRIPT as O}from"./settings-pages/a11y.js";import{COLOR_MOTION_PAGE_SCRIPT as B}from"./settings-pages/color-motion.js";import{TEXT_READING_PAGE_SCRIPT as N}from"./settings-pages/text-reading.js";import{DALTONIZER_PAGE_SCRIPT as R}from"./settings-pages/daltonizer.js";import{ABOUT_PAGE_SCRIPT as v}from"./settings-pages/about.js";import{LOCATION_PAGE_SCRIPT as f}from"./settings-pages/location.js";import{HOME_PAGE_SCRIPT as V}from"./settings-pages/home.js";import{REMOVED_APPS_PAGE_SCRIPT as M}from"./settings-pages/removed-apps.js";import{PERMISSIONS_PAGE_SCRIPT as F}from"./settings-pages/permissions.js";import{APPS_INSTALLED_PAGE_SCRIPT as U}from"./settings-pages/apps-installed.js";import{STORAGE_PAGE_SCRIPT as W}from"./settings-pages/storage.js";import{DEVELOPER_PAGE_SCRIPT as j}from"./settings-pages/developer.js";import{PROFILES_PAGE_SCRIPT as H}from"./settings-pages/profiles.js";import{ANIMATION_PAGE_SCRIPT as G}from"./settings-pages/animation.js";import{BACKGROUND_PAGE_SCRIPT as $}from"./settings-pages/background.js";import{NAVBAR_PAGE_SCRIPT as q}from"./settings-pages/navbar.js";import{WALLPAPER_SOURCE_PAGE_SCRIPT as Y}from"./settings-pages/wallpaper-source.js";import{DESKTOP_DOCK_PAGE_SCRIPT as X}from"./settings-pages/desktop-dock.js";import{NETWORK_PAGE_SCRIPT as K}from"./settings-pages/network.js";import{CONNECTED_PAGE_SCRIPT as Q}from"./settings-pages/connected.js";import{PANELS_MODE_PAGE_SCRIPT as Z}from"./settings-pages/panels-mode.js";import"./settings-wellbeing.js";import"./settings-ripple.js";import{getResolvedTheme as J,setThemeMode as ee}from"../theme-mode.js";import{state as p,savePagesApps as ie}from"../state.js";import{dissolveFolderIfSingle as te}from"../folder.js";import{renderDesktopPages as ae}from"../desktop.js";import{sliderClipPaths as se,M3_SLIDER_GAP as ne}from"../slider-geom.js";import{renderSettingsListHTML as re,setPages as le}from"./settings-two-pane.js";import{getRecentAppsList as oe}from"../recent-apps.js";if(typeof window<"u"){if(window.__settingsMedia={setVolume:i=>w.setVolume(i),getVolume:()=>w.getState().volume},window.__getAppIconSVG=S,window.__settingsAppsBridge={recent:()=>oe().slice()},window.__settingsTheme={resolved:()=>J(),set:i=>ee(i)},!window.__md3SliderSet){var y=ne;window.__md3SliderSet=function(i,a,s,c,g){if(a){var r=i&&i.clientWidth||0;if(!(r<=0)){var o=Math.max(0,Math.min(1,c))*r,u=se(r,o,y);a.style.width="",a.style.transform="translateY(-50%)",a.style.clipPath=u.fill;var d=i._md3Line;d===void 0&&(d=i._md3Line=i.querySelector(".md3-slider-line")),d&&(d.style.transform="translateY(-50%)",d.style.clipPath=u.line),s&&(s.style.left="",s.style.transform="translateX("+o.toFixed(1)+"px) translate(-50%,-50%)");var n=i._md3Dots;if(n===void 0&&(n=i._md3Dots=Array.prototype.slice.call(i.querySelectorAll(".m3-slider-dot"))),n.length){for(var b=r-4,h=-1,l=0;l<n.length;l++){var _=2+(n.length===1?b/2:l*b/(n.length-1));Math.abs(_-o)<=y+3?n[l].classList.add("is-hidden"):(n[l].classList.remove("is-hidden"),_<o&&(h=l))}for(var m=0;m<n.length;m++)n[m].classList.toggle("is-active",m<=h)}var x=i._md3Stop;x===void 0&&(x=i._md3Stop=i.querySelector(".m3-slider-stop-dot")),x&&x.classList.toggle("is-hidden",o>r*.98-y-4)}}}}!window.__md3SliderWatch&&window.ResizeObserver&&(window.__md3SliderWatch=function(i,a){!i||i._md3SliderWatched||(i._md3SliderWatched=!0,new ResizeObserver(function(){i.isConnected&&i.clientWidth>0&&a()}).observe(i))}),window.__settingsFolderUninstall=function(i){try{for(const a of p.pagesApps)if(Array.isArray(a))for(const s of a){if(!s||s.type!=="folder"||!Array.isArray(s.apps))continue;const c=s.apps.findIndex(r=>r&&r.id===i);if(c===-1)continue;const g=s.apps.splice(c,1)[0];p.removedApps||(p.removedApps=[]),p.removedApps.push(g);try{localStorage.setItem("aosp-desktop:removed-apps",JSON.stringify(p.removedApps))}catch{}return te(s),ie(),ae(),!0}}catch{}return!1}}import{initialApps as de}from"../apps-data.js";import{getDesktopPrefs as pe,setDesktopPref as ce,GRID_COL_CHOICES as me,GRID_ROW_CHOICES as xe,DOCK_MAX as ve,DOCK_RECENTS_MAX as fe,isTabletSize as ye}from"../desktop-prefs.js";import{getDockItems as ge,addToDock as ue,removeFromDock as be}from"../dock.js";typeof window<"u"&&(window.__desktopPrefs={get:pe,set:ce,cols:me,rows:xe,dockMax:ve,recentsMax:fe,tablet:ye},window.__dockPrefs={items:ge,add:ue,remove:be,allApps:()=>de.map(i=>({id:i.id,name:i.name}))});const A={id:"settings",name:"\u8BBE\u7F6E",pages:[{title:"\u8BBE\u7F6E",content:`
+import{ICONS as t}from"../icons.js";import{getAppIconSVG as S}from"../app-icons.js";import{AOSP_ICONS as e}from"../icons-aosp.js";import"../data-backup.js";import"../settings-core.js";import"../app-data-registry.js";import{mediaService as w}from"../media-service.js";import"../battery-service.js";import{setSwitchChecked as P}from"../m3-controls.js";window.__setSwitchChecked=P;import"./settings-battery.js";import"./settings-appnotif.js";import{MODES_PAGE_SCRIPT as z}from"./settings-pages/modes.js";import{STATUSBAR_PAGE_SCRIPT as k}from"./settings-pages/statusbar.js";import{ACCOUNTS_PAGE_SCRIPT as C}from"./settings-pages/accounts.js";import{SAFETY_PAGE_SCRIPT as E}from"./settings-pages/safety.js";import{APPS_PAGE_SCRIPT as L}from"./settings-pages/apps.js";import{NOTIF_PAGE_SCRIPT as T}from"./settings-pages/notif.js";import{SOUND_PAGE_SCRIPT as D}from"./settings-pages/sound.js";import{DISPLAY_PAGE_SCRIPT as I}from"./settings-pages/display.js";import{A11Y_PAGE_SCRIPT as O}from"./settings-pages/a11y.js";import{COLOR_MOTION_PAGE_SCRIPT as B}from"./settings-pages/color-motion.js";import{TEXT_READING_PAGE_SCRIPT as N}from"./settings-pages/text-reading.js";import{DALTONIZER_PAGE_SCRIPT as R}from"./settings-pages/daltonizer.js";import{ABOUT_PAGE_SCRIPT as x}from"./settings-pages/about.js";import{LOCATION_PAGE_SCRIPT as y}from"./settings-pages/location.js";import{HOME_PAGE_SCRIPT as V}from"./settings-pages/home.js";import{REMOVED_APPS_PAGE_SCRIPT as M}from"./settings-pages/removed-apps.js";import{PERMISSIONS_PAGE_SCRIPT as F}from"./settings-pages/permissions.js";import{APPS_INSTALLED_PAGE_SCRIPT as U}from"./settings-pages/apps-installed.js";import{STORAGE_PAGE_SCRIPT as W}from"./settings-pages/storage.js";import{DEVELOPER_PAGE_SCRIPT as j}from"./settings-pages/developer.js";import{PROFILES_PAGE_SCRIPT as H}from"./settings-pages/profiles.js";import{ANIMATION_PAGE_SCRIPT as G}from"./settings-pages/animation.js";import{BACKGROUND_PAGE_SCRIPT as $}from"./settings-pages/background.js";import{NAVBAR_PAGE_SCRIPT as q}from"./settings-pages/navbar.js";import{WALLPAPER_SOURCE_PAGE_SCRIPT as Y}from"./settings-pages/wallpaper-source.js";import{DESKTOP_DOCK_PAGE_SCRIPT as X}from"./settings-pages/desktop-dock.js";import{NETWORK_PAGE_SCRIPT as K}from"./settings-pages/network.js";import{CONNECTED_PAGE_SCRIPT as Q}from"./settings-pages/connected.js";import{PANELS_MODE_PAGE_SCRIPT as Z}from"./settings-pages/panels-mode.js";import"./settings-wellbeing.js";import"./settings-ripple.js";import{getResolvedTheme as J,setThemeMode as ee}from"../theme-mode.js";import{state as p,savePagesApps as ie}from"../state.js";import{dissolveFolderIfSingle as te}from"../folder.js";import{renderDesktopPages as ae}from"../desktop.js";import{sliderClipPaths as se,M3_SLIDER_GAP as ne}from"../slider-geom.js";import{renderSettingsListHTML as re,setPages as le}from"./settings-two-pane.js";import{getRecentAppsList as oe}from"../recent-apps.js";if(typeof window<"u"){if(window.__settingsMedia={setVolume:i=>w.setVolume(i),getVolume:()=>w.getState().volume},window.__getAppIconSVG=S,window.__settingsAppsBridge={recent:()=>oe().slice()},window.__settingsTheme={resolved:()=>J(),set:i=>ee(i)},!window.__md3SliderSet){var f=ne;window.__md3SliderSet=function(i,a,s,c,g){if(a){var r=i&&i.clientWidth||0;if(!(r<=0)){var o=Math.max(0,Math.min(1,c))*r,u=se(r,o,f);a.style.width="",a.style.transform="translateY(-50%)",a.style.clipPath=u.fill;var d=i._md3Line;d===void 0&&(d=i._md3Line=i.querySelector(".md3-slider-line")),d&&(d.style.transform="translateY(-50%)",d.style.clipPath=u.line),s&&(s.style.left="",s.style.transform="translateX("+o.toFixed(1)+"px) translate(-50%,-50%)");var n=i._md3Dots;if(n===void 0&&(n=i._md3Dots=Array.prototype.slice.call(i.querySelectorAll(".m3-slider-dot"))),n.length){for(var b=r-4,h=-1,l=0;l<n.length;l++){var _=2+(n.length===1?b/2:l*b/(n.length-1));Math.abs(_-o)<=f+3?n[l].classList.add("is-hidden"):(n[l].classList.remove("is-hidden"),_<o&&(h=l))}for(var m=0;m<n.length;m++)n[m].classList.toggle("is-active",m<=h)}var v=i._md3Stop;v===void 0&&(v=i._md3Stop=i.querySelector(".m3-slider-stop-dot")),v&&v.classList.toggle("is-hidden",o>r*.98-f-4)}}}}!window.__md3SliderWatch&&window.ResizeObserver&&(window.__md3SliderWatch=function(i,a){!i||i._md3SliderWatched||(i._md3SliderWatched=!0,new ResizeObserver(function(){i.isConnected&&i.clientWidth>0&&a()}).observe(i))}),window.__settingsFolderUninstall=function(i){try{for(const a of p.pagesApps)if(Array.isArray(a))for(const s of a){if(!s||s.type!=="folder"||!Array.isArray(s.apps))continue;const c=s.apps.findIndex(r=>r&&r.id===i);if(c===-1)continue;const g=s.apps.splice(c,1)[0];p.removedApps||(p.removedApps=[]),p.removedApps.push(g);try{localStorage.setItem("aosp-desktop:removed-apps",JSON.stringify(p.removedApps))}catch{}return te(s),ie(),ae(),!0}}catch{}return!1}}import{initialApps as de}from"../apps-data.js";import{getDesktopPrefs as pe,setDesktopPref as ce,GRID_COL_CHOICES as me,GRID_ROW_CHOICES as ve,DOCK_MAX as xe,DOCK_RECENTS_MAX as ye,isTabletSize as fe}from"../desktop-prefs.js";import{getDockItems as ge,addToDock as ue,removeFromDock as be}from"../dock.js";typeof window<"u"&&(window.__desktopPrefs={get:pe,set:ce,cols:me,rows:ve,dockMax:xe,recentsMax:ye,tablet:fe},window.__dockPrefs={items:ge,add:ue,remove:be,allApps:()=>de.map(i=>({id:i.id,name:i.name}))});const A={id:"settings",name:"\u8BBE\u7F6E",pages:[{title:"\u8BBE\u7F6E",content:`
         <!-- v7.51 issue#7\uFF1AAndroid 16 \u5F0F\u53CC\u680F\u6839\uFF08\u7A84\u5BB9\u5668=\u5355\u680F\u65E7\u5E03\u5C40\uFF1B\u5BBD\u5BB9\u5668\u7531 JS \u52A0 .tp-wide\uFF09 -->
         <div class="tp-root">
           <div class="tp-left">
@@ -9,7 +9,7 @@ import{ICONS as t}from"../icons.js";import{getAppIconSVG as S}from"../app-icons.
             </div>
             <div style="display:flex;flex-direction:column;flex:1;">
               <span style="font-size:17px;font-weight:500;color:var(--md-on-surface,#e2e2e9);">Android / MD3 \u7528\u6237</span>
-              <span style="font-size:13px;color:var(--md-on-surface-variant,#9a9b9e);margin-top:2px;">Google \u8D26\u53F7 \xB7 \u540C\u6B65\u4E0E\u4E2A\u6027\u5316</span>
+              <span style="font-size:var(--md-typescale-body-small-size);color:var(--md-on-surface-variant,#9a9b9e);margin-top:2px;">Google \u8D26\u53F7 \xB7 \u540C\u6B65\u4E0E\u4E2A\u6027\u5316</span>
             </div>
             <span style="color:var(--md-on-surface-variant,#9a9b9e);font-size:18px;">\u203A</span>
           </div>
@@ -52,7 +52,7 @@ import{ICONS as t}from"../icons.js";import{getAppIconSVG as S}from"../app-icons.
             <div style="flex:1;min-width:0;">
               <div style="display:flex;justify-content:space-between;align-items:center;">
                 <span style="font-size:15px;">\u4EAE\u5EA6</span>
-                <span id="dspBriVal" style="font-size:13px;color:var(--md-primary);font-weight:var(--md-typescale-title-large-weight);font-variant-numeric:tabular-nums;">80%</span>
+                <span id="dspBriVal" style="font-size:var(--md-typescale-body-small-size);color:var(--md-primary);font-weight:var(--md-typescale-title-large-weight);font-variant-numeric:tabular-nums;">80%</span>
               </div>
               <div class="md3-slider" id="dspBriSlider" style="margin-top:6px;">
                 <div class="md3-slider-line"></div>
@@ -209,7 +209,7 @@ import{ICONS as t}from"../icons.js";import{getAppIconSVG as S}from"../app-icons.
             \u70B9\u51FB \u2192 BatterySaverAction \u5F00\u542F\u7701\u7535\u6A21\u5F0F -->
         <div id="settingsBatteryTipCard" data-test="battery-tip" style="display:none;margin:18px 0 0;padding:14px 18px;border-radius:16px;background:var(--md-error-container,#5c1a1b);cursor:pointer;text-align:left;">
           <div style="font-size:15px;font-weight:500;color:var(--md-on-error-container,#f9dedc);">\u7535\u6C60\u7535\u91CF\u4F4E</div>
-          <div style="font-size:13px;color:var(--md-on-error-container,#f9dedc);opacity:.85;margin-top:2px;">\u5F00\u542F\u7701\u7535\u6A21\u5F0F\u53EF\u5EF6\u957F\u7535\u6C60\u7EED\u822A\u65F6\u95F4</div>
+          <div style="font-size:var(--md-typescale-body-small-size);color:var(--md-on-error-container,#f9dedc);opacity:.85;margin-top:2px;">\u5F00\u542F\u7701\u7535\u6A21\u5F0F\u53EF\u5EF6\u957F\u7535\u6C60\u7EED\u822A\u65F6\u95F4</div>
         </div>
         <div id="settingsBatterySource" style="font-size:var(--md-typescale-label-small-size);color:var(--md-outline,#6a6b6e);margin-top:8px;">\u6570\u636E\u6765\u6E90\uFF1A\u8BBE\u5907\u7535\u6C60\uFF08\u5B9E\u65F6\uFF09</div>
 
@@ -323,7 +323,7 @@ import{ICONS as t}from"../icons.js";import{getAppIconSVG as S}from"../app-icons.
               <div class="md3-list-item-text" style="padding-top:8px;">\u5145\u7535\u6D9F\u6F2A</div>
               <div style="font-size:12px;color:var(--md-on-surface-variant,#9a9b9e);margin:2px 0 8px;">\u63A5\u5165\u5145\u7535\u5668\u65F6\u4ECE\u5145\u7535\u53E3\u6269\u6563\u7684 Expressive \u6D9F\u6F2A</div>
             </div>
-            <button id="ripplePreviewBtn" style="border:0;border-radius:999px;padding:8px 18px;font:inherit;font-size:13px;font-weight:500;background:var(--md-primary-container,var(--md-primary,#a8c7fa));color:var(--md-on-primary-container,var(--md-on-primary,#042e4e));cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none;">\u9884\u89C8</button>
+            <button id="ripplePreviewBtn" style="border:0;border-radius:999px;padding:8px 18px;font:inherit;font-size:var(--md-typescale-body-small-size);font-weight:500;background:var(--md-primary-container,var(--md-primary,#a8c7fa));color:var(--md-on-primary-container,var(--md-on-primary,#042e4e));cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none;">\u9884\u89C8</button>
           </div>
           <div style="padding:2px 16px 0;">
             <div style="font-size:12px;color:var(--md-outline,#6a6b6e);margin:6px 0 8px;">\u624B\u673A\u5145\u7535\u53E3\u4F4D\u7F6E\uFF08\u7AD6\u5C4F\uFF09</div>
@@ -367,7 +367,7 @@ import{ICONS as t}from"../icons.js";import{getAppIconSVG as S}from"../app-icons.
             <div style="flex:1;min-width:0;">
               <div style="display:flex;justify-content:space-between;align-items:center;">
                 <span style="font-size:15px;">\u5A92\u4F53\u97F3\u91CF</span>
-                <span id="sndMediaVal" style="font-size:13px;color:var(--md-primary);font-weight:var(--md-typescale-title-large-weight);font-variant-numeric:tabular-nums;">60%</span>
+                <span id="sndMediaVal" style="font-size:var(--md-typescale-body-small-size);color:var(--md-primary);font-weight:var(--md-typescale-title-large-weight);font-variant-numeric:tabular-nums;">60%</span>
               </div>
               <div class="md3-slider" id="sndMediaSlider" style="margin-top:6px;">
                 <div class="md3-slider-line"></div>
@@ -391,7 +391,7 @@ import{ICONS as t}from"../icons.js";import{getAppIconSVG as S}from"../app-icons.
             <div style="flex:1;min-width:0;">
               <div style="display:flex;justify-content:space-between;align-items:center;">
                 <span style="font-size:15px;">\u901A\u8BDD\u97F3\u91CF</span>
-                <span id="sndCallVal" style="font-size:13px;color:var(--md-primary);font-weight:var(--md-typescale-title-large-weight);font-variant-numeric:tabular-nums;">50%</span>
+                <span id="sndCallVal" style="font-size:var(--md-typescale-body-small-size);color:var(--md-primary);font-weight:var(--md-typescale-title-large-weight);font-variant-numeric:tabular-nums;">50%</span>
               </div>
               <div class="md3-slider" id="sndCallSlider" style="margin-top:6px;">
                 <div class="md3-slider-line"></div>
@@ -409,7 +409,7 @@ import{ICONS as t}from"../icons.js";import{getAppIconSVG as S}from"../app-icons.
             <div style="flex:1;min-width:0;">
               <div style="display:flex;justify-content:space-between;align-items:center;">
                 <span style="font-size:15px;">\u94C3\u58F0\u97F3\u91CF</span>
-                <span id="sndRingVal" style="font-size:13px;color:var(--md-primary);font-weight:var(--md-typescale-title-large-weight);font-variant-numeric:tabular-nums;">70%</span>
+                <span id="sndRingVal" style="font-size:var(--md-typescale-body-small-size);color:var(--md-primary);font-weight:var(--md-typescale-title-large-weight);font-variant-numeric:tabular-nums;">70%</span>
               </div>
               <div class="md3-slider" id="sndRingSlider" style="margin-top:6px;">
                 <div class="md3-slider-line"></div>
@@ -426,7 +426,7 @@ import{ICONS as t}from"../icons.js";import{getAppIconSVG as S}from"../app-icons.
             <div style="flex:1;min-width:0;">
               <div style="display:flex;justify-content:space-between;align-items:center;">
                 <span style="font-size:15px;">\u901A\u77E5\u97F3\u91CF</span>
-                <span id="sndNotifVal" style="font-size:13px;color:var(--md-primary);font-weight:var(--md-typescale-title-large-weight);font-variant-numeric:tabular-nums;">70%</span>
+                <span id="sndNotifVal" style="font-size:var(--md-typescale-body-small-size);color:var(--md-primary);font-weight:var(--md-typescale-title-large-weight);font-variant-numeric:tabular-nums;">70%</span>
               </div>
               <div class="md3-slider" id="sndNotifSlider" style="margin-top:6px;">
                 <div class="md3-slider-line"></div>
@@ -443,7 +443,7 @@ import{ICONS as t}from"../icons.js";import{getAppIconSVG as S}from"../app-icons.
             <div style="flex:1;min-width:0;">
               <div style="display:flex;justify-content:space-between;align-items:center;">
                 <span style="font-size:15px;">\u95F9\u949F\u97F3\u91CF</span>
-                <span id="sndAlarmVal" style="font-size:13px;color:var(--md-primary);font-weight:var(--md-typescale-title-large-weight);font-variant-numeric:tabular-nums;">70%</span>
+                <span id="sndAlarmVal" style="font-size:var(--md-typescale-body-small-size);color:var(--md-primary);font-weight:var(--md-typescale-title-large-weight);font-variant-numeric:tabular-nums;">70%</span>
               </div>
               <div class="md3-slider" id="sndAlarmSlider" style="margin-top:6px;">
                 <div class="md3-slider-line"></div>
@@ -547,10 +547,10 @@ import{ICONS as t}from"../icons.js";import{getAppIconSVG as S}from"../app-icons.
 
           <!-- Web \u6269\u5C55\u5361\uFF08\u94C1\u5F8B#2 \u5408\u6CD5\u8D85\u8D8A\uFF1AAOSP XML \u65E0\u5BF9\u5E94\u6761\u76EE\uFF0C\u4FDD\u7559 v7.34 \u65E2\u6709\u771F\u5B9E\u529F\u80FD\uFF09 -->
           <div class="md3-card" style="margin-top:16px;padding:14px 16px;">
-            <div style="font-size:13px;font-weight:500;color:var(--md-on-surface-variant,#9a9b9e);margin-bottom:10px;">\u7CFB\u7EDF\u97F3\u6548\uFF08Web \u6269\u5C55 \xB7 AOSP \u65E0\u5BF9\u5E94\u6761\u76EE\uFF09</div>
+            <div style="font-size:var(--md-typescale-body-small-size);font-weight:500;color:var(--md-on-surface-variant,#9a9b9e);margin-bottom:10px;">\u7CFB\u7EDF\u97F3\u6548\uFF08Web \u6269\u5C55 \xB7 AOSP \u65E0\u5BF9\u5E94\u6761\u76EE\uFF09</div>
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
               <span style="font-size:14px;">\u97F3\u6548\u97F3\u91CF</span>
-              <span id="sfxVolVal" style="font-size:13px;color:var(--md-primary);font-weight:var(--md-typescale-title-large-weight);font-variant-numeric:tabular-nums;">50%</span>
+              <span id="sfxVolVal" style="font-size:var(--md-typescale-body-small-size);color:var(--md-primary);font-weight:var(--md-typescale-title-large-weight);font-variant-numeric:tabular-nums;">50%</span>
             </div>
             <div class="md3-slider" id="sfxVolSlider">
               <div class="md3-slider-line"></div>
@@ -567,7 +567,7 @@ import{ICONS as t}from"../icons.js";import{getAppIconSVG as S}from"../app-icons.
             </div>
             <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;">
               <span style="font-size:14px;">\u97F3\u9891\u8D44\u6E90\u6A21\u5F0F\uFF08\u7CFB\u7EDF\u97F3\u6548+\u95F9\u949F/\u8BA1\u65F6\u5668\u94C3\u58F0\u7EDF\u4E00\u56DE\u9000 \xB7 #158/#161\uFF09</span>
-              <select id="audioResourceModeSelect" style="padding:6px 10px;border-radius:8px;border:1px solid var(--md-outline-variant,#c4c7c5);background:var(--md-surface-container,#fff);color:var(--md-on-surface,#1c1b1f);font-size:13px;max-width:180px;"><option value="auto">\u81EA\u52A8\uFF08\u91C7\u6837\u4F18\u5148\uFF09</option><option value="asset">\u5F3A\u5236\u771F\u5B9E\u91C7\u6837</option><option value="synth">\u5F3A\u5236\u5408\u6210\u97F3</option></select>
+              <select id="audioResourceModeSelect" style="padding:6px 10px;border-radius:8px;border:1px solid var(--md-outline-variant,#c4c7c5);background:var(--md-surface-container,#fff);color:var(--md-on-surface,#1c1b1f);font-size:var(--md-typescale-body-small-size);max-width:180px;"><option value="auto">\u81EA\u52A8\uFF08\u91C7\u6837\u4F18\u5148\uFF09</option><option value="asset">\u5F3A\u5236\u771F\u5B9E\u91C7\u6837</option><option value="synth">\u5F3A\u5236\u5408\u6210\u97F3</option></select>
             </div>
             <div style="font-size:12px;color:var(--md-on-surface-variant,#9a9b9e);margin-top:8px;line-height:1.6;">\u7CFB\u7EDF\u97F3\u6548\u91C7\u7528 AOSP \u539F\u5382\u91C7\u6837\uFF08\u79BB\u7EBF\u5185\u7F6E\uFF0C\u65E0\u7F51\u7EDC\u8BF7\u6C42\uFF09\uFF0C\u8D44\u6E90\u4E0D\u53EF\u7528\u65F6\u81EA\u52A8\u56DE\u843D\u4E3A WebAudio \u5B9E\u65F6\u5408\u6210\u97F3\uFF1B\u89E6\u611F\u632F\u52A8\u4F9D\u8D56 navigator.vibrate \u80FD\u529B\uFF08\u90E8\u5206\u684C\u9762\u6D4F\u89C8\u5668\u8C03\u7528\u9759\u9ED8\u65E0\u6548\uFF09\u3002</div>
           </div>
@@ -666,7 +666,7 @@ import{ICONS as t}from"../icons.js";import{getAppIconSVG as S}from"../app-icons.
               fix(audit-E) \u9012\u5F52\u5C55\u5F00\uFF09\uFF0C\u975E AOSP 1:1 \u8303\u7574\uFF0C\u7279\u6B64\u6807\u6CE8 -->
           <div data-test="apps-mgmt" style="margin-top:18px;">
             <div style="font-size:14px;font-weight:500;color:var(--md-on-surface-variant,#9a9b9e);padding:0 12px 6px;">\u5E94\u7528\u7BA1\u7406<span style="margin-left:8px;font-size:var(--md-typescale-label-small-size);padding:2px 8px;border-radius:999px;background:var(--md-secondary-container,#e8def8);color:var(--md-on-secondary-container,#1d192b);vertical-align:middle;">Web \u6269\u5C55 \xB7 \u5408\u6CD5\u8D85\u8D8A</span></div>
-            <div style="font-size:13px;color:var(--md-on-surface-variant,#9a9b9e);margin:0 12px 12px;">\u5378\u8F7D\u5C06\u4ECE\u684C\u9762\u79FB\u9664\u5E94\u7528\uFF08\u53EF\u968F\u65F6\u6062\u590D\uFF09\uFF1B\u7CFB\u7EDF\u5E94\u7528\u4E0D\u53EF\u5378\u8F7D</div>
+            <div style="font-size:var(--md-typescale-body-small-size);color:var(--md-on-surface-variant,#9a9b9e);margin:0 12px 12px;">\u5378\u8F7D\u5C06\u4ECE\u684C\u9762\u79FB\u9664\u5E94\u7528\uFF08\u53EF\u968F\u65F6\u6062\u590D\uFF09\uFF1B\u7CFB\u7EDF\u5E94\u7528\u4E0D\u53EF\u5378\u8F7D</div>
             <div id="installedAppsList" style="padding:0 4px;"></div>
             <div id="appMgmtRemovedSection" style="padding:0 4px;"></div>
           </div>
@@ -675,7 +675,7 @@ import{ICONS as t}from"../icons.js";import{getAppIconSVG as S}from"../app-icons.
         <script>`+U+"<\/script>"},{title:"\u5B58\u50A8\u7A7A\u95F4",content:`<div style="padding:16px 0;">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
           <div style="font-size:14px;color:var(--md-on-surface-variant,#9a9b9e);">AOSP \u6743\u5A01\u7ED3\u6784 + localStorage/IndexedDB/VFS \u771F\u5B9E\u7EDF\u8BA1</div>
-          <button id="storageRefreshBtn" class="md3-btn md3-btn-tonal" style="padding:6px 16px;font-size:13px;flex-shrink:0;">\u91CD\u65B0\u7EDF\u8BA1</button>
+          <button id="storageRefreshBtn" class="md3-btn md3-btn-tonal" style="padding:6px 16px;font-size:var(--md-typescale-body-small-size);flex-shrink:0;">\u91CD\u65B0\u7EDF\u8BA1</button>
         </div>
         <div id="storageAosp" data-test="storage-aosp"></div>
         <div id="storageOverview"></div>
@@ -710,7 +710,7 @@ import{ICONS as t}from"../icons.js";import{getAppIconSVG as S}from"../app-icons.
           <div style="height:1px;background:var(--md-outline-variant);margin:0 16px;"></div>
           <!-- #322\uFF1A\u56FE\u6807\u6269\u6563/\u6536\u56DE\u6CE2\u6D6A\u573A\u5F00\u5173\uFF08md3 \u6269\u5C55\u2014\u2014#76 \u4FDD\u7559\u8D85\u8D8A\u9879\uFF0C\u65E0 AOSP \u5BF9\u5E94\uFF0C\u4E0D\u4F2A\u88C5\u539F\u751F\uFF09 -->
           <div class="md3-list-item" style="cursor:default;">
-            <span class="md3-list-item-text">\u56FE\u6807\u6269\u6563/\u6536\u56DE\u6CE2\u6D6A\u573A<span style="display:block;font-size:11.5px;color:var(--md-on-surface-variant,#9a9b9e);line-height:1.6;">\u5F00\u7A97\u65F6\u5468\u56F4\u56FE\u6807\u9519\u5CF0\u6269\u6563\u3001\u5173\u7A97\u6536\u56DE \xB7 md3 \u6269\u5C55\u6548\u679C\uFF08\u65E0 AOSP \u5BF9\u5E94\u5B9E\u73B0\uFF09</span></span>
+            <span class="md3-list-item-text">\u56FE\u6807\u6269\u6563/\u6536\u56DE\u6CE2\u6D6A\u573A<span style="display:block;font-size:var(--md-typescale-label-small-size);color:var(--md-on-surface-variant,#9a9b9e);line-height:1.6;">\u5F00\u7A97\u65F6\u5468\u56F4\u56FE\u6807\u9519\u5CF0\u6269\u6563\u3001\u5173\u7A97\u6536\u56DE \xB7 md3 \u6269\u5C55\u6548\u679C\uFF08\u65E0 AOSP \u5BF9\u5E94\u5B9E\u73B0\uFF09</span></span>
             <label class="md3-switch"><input type="checkbox" id="devIconWaveToggle"><span class="slider"><span class="thumb"></span></span></label>
           </div>
         </div>
@@ -720,7 +720,7 @@ import{ICONS as t}from"../icons.js";import{getAppIconSVG as S}from"../app-icons.
             <span>\u52A8\u753B\u500D\u7387</span>
             <span id="devAnimSpeedVal" style="color:var(--md-primary);font-weight:var(--md-typescale-title-large-weight);font-variant-numeric:tabular-nums;">1\xD7</span>
           </div>
-          <div style="font-size:11.5px;color:var(--md-on-surface-variant,#9a9b9e);line-height:1.6;margin-bottom:10px;">
+          <div style="font-size:var(--md-typescale-label-small-size);color:var(--md-on-surface-variant,#9a9b9e);line-height:1.6;margin-bottom:10px;">
             \u5E94\u7528\u5F00\u5408 / \u5207\u6362\u9000\u573A / \u5B50\u9875\u5BFC\u822A\u7684\u7269\u7406\u5F39\u7C27\u901F\u5EA6 \xB7 \u5373\u65F6\u751F\u6548\uFF08\u8FD0\u884C\u4E2D\u7684\u52A8\u753B\u70ED\u6362\u66F2\u7EBF\u4E0D\u8DF3\u53D8\uFF09
           </div>
           <div class="md3-slider is-discrete" id="devAnimSpeedSlider">
@@ -774,7 +774,7 @@ import{ICONS as t}from"../icons.js";import{getAppIconSVG as S}from"../app-icons.
       </div>`},{title:"\u52A8\u753B\u4E0E\u52A8\u6548",content:`<div style="padding:16px 0;">
         <div class="md3-card md3-card-elevated" style="margin:4px 0 16px;padding:16px;">
           <div style="font-size:15px;font-weight:500;color:var(--md-on-surface);margin-bottom:6px;">\u5E94\u7528\u5F00 / \u5173\u52A8\u753B\u66F2\u7EBF</div>
-          <div style="font-size:13px;color:var(--md-on-surface-variant);line-height:1.6;">
+          <div style="font-size:var(--md-typescale-body-small-size);color:var(--md-on-surface-variant);line-height:1.6;">
             \u9009\u62E9\u5E94\u7528\u4ECE\u56FE\u6807\u5C55\u5F00 / \u6536\u56DE\u65F6\u7684\u5F39\u7C27\u624B\u611F\uFF08\u65E7\u7248\u62DF\u7269 \u6DB2\u6001\u73BB\u7483 \xB7 macOS \u5438\u5165\u878D\u5408\u98CE\u683C\uFF09\u3002
             \u5207\u6362\u5373\u65F6\u751F\u6548\uFF1A\u6B63\u5728\u64AD\u653E\u7684\u52A8\u753B\u4F1A\u65E0\u7F1D\u6362\u66F2\u7EBF\uFF0C\u4E0D\u4F1A\u8DF3\u53D8\uFF1B\u9009\u62E9\u4F1A\u88AB\u8BB0\u4F4F\u3002
           </div>
@@ -785,7 +785,7 @@ import{ICONS as t}from"../icons.js";import{getAppIconSVG as S}from"../app-icons.
         <!-- \u9501\u5C4F\u89E3\u9501\u5165\u573A\u52A8\u6548\u98CE\u683C\uFF08v7.13 \u9AD8\u4FDD\u771F\u590D\u523B\u53CC\u98CE\u683C + \u5361\u5185\u5FAE\u7F29\u9884\u6F14\uFF09 -->
         <div class="md3-card md3-card-elevated" style="margin:20px 0 16px;padding:16px;">
           <div style="font-size:15px;font-weight:500;color:var(--md-on-surface);margin-bottom:6px;">\u9501\u5C4F\u89E3\u9501\u684C\u9762\u5165\u573A\u52A8\u6548</div>
-          <div style="font-size:13px;color:var(--md-on-surface-variant);line-height:1.6;">
+          <div style="font-size:var(--md-typescale-body-small-size);color:var(--md-on-surface-variant);line-height:1.6;">
             \u590D\u523B\u4E24\u5927\u539F\u751F\u89E3\u9501\u52A8\u6548\uFF1AAOSP \u56FE\u6807\u81EA\u5C4F\u5E55\u5E95\u7F18\u4E00\u6574\u6392\u4E00\u6574\u6392\u9519\u5CF0\u98DE\u5165\uFF1B
             Android \u4EE5\u5C4F\u5E55\u4E2D\u5FC3\u4E3A\u6CE2\u6E90\u7684\u6D9F\u6F2A\u5F0F\u5411\u5916\u6269\u6563\u6DE1\u5165\u3002\u5207\u6362\u5373\u65F6\u751F\u6548\u5E76\u6301\u4E45\u4FDD\u5B58\uFF0C
             \u70B9\u6309\u5361\u7247\u53EF\u67E5\u770B\u5FAE\u7F29\u9884\u6F14\uFF0C\u9009\u597D\u540E\u70B9\u4E0B\u65B9\u6309\u94AE\u4E0A\u6ED1\u89E3\u9501\u5373\u53EF\u770B\u5230\u5B8C\u6574\u6548\u679C\u3002
@@ -810,7 +810,7 @@ import{ICONS as t}from"../icons.js";import{getAppIconSVG as S}from"../app-icons.
       </div>`},{title:"\u540E\u53F0\u4E0E\u591A\u4EFB\u52A1",content:`<div style="padding:16px 0;">
         <div class="md3-card md3-card-elevated" style="margin:4px 0 16px;padding:16px;">
           <div style="font-size:15px;font-weight:500;color:var(--md-on-surface);margin-bottom:6px;">\u540E\u53F0\u8FD0\u884C\u7B56\u7565</div>
-          <div style="font-size:13px;color:var(--md-on-surface-variant);line-height:1.6;">
+          <div style="font-size:var(--md-typescale-body-small-size);color:var(--md-on-surface-variant);line-height:1.6;">
             \u51B3\u5B9A\u591A\u4EFB\u52A1\u540E\u53F0\u91CC\u5404\u5E94\u7528\u5B9E\u4F8B\u7684\u8FD0\u884C\u65B9\u5F0F\u3002\u5207\u6362\u5373\u65F6\u751F\u6548\uFF1B\u6B63\u5728\u64AD\u653E\u5A92\u4F53\uFF08\u97F3\u9891 / \u89C6\u9891 / \u5F55\u97F3\uFF09
             \u7684\u4EFB\u52A1\u5728\u4EFB\u4F55\u6A21\u5F0F\u4E0B\u90FD\u4E0D\u4F1A\u88AB\u51BB\u7ED3\u3002
           </div>
@@ -830,7 +830,7 @@ import{ICONS as t}from"../icons.js";import{getAppIconSVG as S}from"../app-icons.
       </div>`},{title:"\u7CFB\u7EDF\u5BFC\u822A",content:`<div style="padding:16px 0;">
         <div class="md3-card md3-card-elevated" style="margin:4px 0 16px;padding:16px;">
           <div style="font-size:15px;font-weight:500;color:var(--md-on-surface);margin-bottom:6px;">\u5BFC\u822A\u65B9\u5F0F</div>
-          <div style="font-size:13px;color:var(--md-on-surface-variant);line-height:1.6;">
+          <div style="font-size:var(--md-typescale-body-small-size);color:var(--md-on-surface-variant);line-height:1.6;">
             \u624B\u52BF\u5BFC\u822A\u4E3A\u9ED8\u8BA4\u65B9\u6848\uFF1B\u5F00\u542F\u4E09\u952E\u5BFC\u822A\u540E\u5168\u65B0\u77E2\u91CF\u4E09\u952E\uFF08\u52FE\u89D2\u8FD4\u56DE \xB7 \u60AC\u6311\u5C4B\u9876\u4E3B\u5C4F \xB7 \u4E09\u6A2A\u7EBF\u591A\u4EFB\u52A1\uFF09\u60AC\u6D6E\u4E8E\u5C4F\u5E55\u5E95\u90E8\uFF0C
             \u4E14\u624B\u52BF\u5BFC\u822A\u4ECD\u7136\u4FDD\u6301\u8FD0\u4F5C \u2014\u2014 \u4E24\u5957\u65B9\u6848\u878D\u5408\u5171\u5B58\uFF0C\u4E92\u4E0D\u5E72\u6270\u3002
           </div>
@@ -839,10 +839,10 @@ import{ICONS as t}from"../icons.js";import{getAppIconSVG as S}from"../app-icons.
         <div id="navModeList" style="display:flex;flex-direction:column;gap:10px;"></div>
 
         <div id="navPosSection" style="display:none;margin-top:16px;">
-          <div style="font-size:13px;font-weight:500;color:var(--md-primary,hsl(var(--md-h,215) 80% 32%));margin:0 12px 8px;letter-spacing:0.3px;">\u4E09\u952E\u680F\u4F4D\u7F6E</div>
+          <div style="font-size:var(--md-typescale-body-small-size);font-weight:500;color:var(--md-primary,hsl(var(--md-h,215) 80% 32%));margin:0 12px 8px;letter-spacing:0.3px;">\u4E09\u952E\u680F\u4F4D\u7F6E</div>
           <div id="navPosList" style="display:flex;gap:10px;"></div>
           <div id="navVkeysSection" style="display:none;margin-top:16px;">
-            <div style="font-size:13px;font-weight:500;color:var(--md-primary,hsl(var(--md-h,215) 80% 32%));margin:0 12px 8px;letter-spacing:0.3px;">\u5BFC\u822A\u680F\u9644\u52A0\u952E</div>
+            <div style="font-size:var(--md-typescale-body-small-size);font-weight:500;color:var(--md-primary,hsl(var(--md-h,215) 80% 32%));margin:0 12px 8px;letter-spacing:0.3px;">\u5BFC\u822A\u680F\u9644\u52A0\u952E</div>
             <div id="navVkeysList" style="display:flex;gap:10px;flex-wrap:wrap;"></div>
             <div class="md3-card" style="margin-top:12px;padding:13px 16px;display:flex;align-items:center;gap:10px;">
               <svg viewBox="0 0 24 24" style="width:20px;height:20px;fill:var(--md-primary,hsl(var(--md-h,215) 80% 55%));flex:none;" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
@@ -862,7 +862,7 @@ import{ICONS as t}from"../icons.js";import{getAppIconSVG as S}from"../app-icons.
         </div>
 
         <div id="navVolSideSection" style="margin-top:16px;">
-          <div style="font-size:13px;font-weight:500;color:var(--md-primary,hsl(var(--md-h,215) 80% 32%));margin:0 12px 8px;letter-spacing:0.3px;">\u97F3\u91CF\u9762\u677F\u4FA7</div>
+          <div style="font-size:var(--md-typescale-body-small-size);font-weight:500;color:var(--md-primary,hsl(var(--md-h,215) 80% 32%));margin:0 12px 8px;letter-spacing:0.3px;">\u97F3\u91CF\u9762\u677F\u4FA7</div>
           <div id="navVolSideList" style="display:flex;gap:10px;"></div>
           <div class="md3-card" style="margin-top:12px;padding:13px 16px;display:flex;align-items:center;gap:10px;">
             <svg viewBox="0 0 24 24" style="width:20px;height:20px;fill:var(--md-primary,hsl(var(--md-h,215) 80% 55%));flex:none;" aria-hidden="true"><path d="M18.5 12c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM5 9v6h4l5 5V4L9 9H5z"/></svg>
@@ -892,7 +892,7 @@ import{ICONS as t}from"../icons.js";import{getAppIconSVG as S}from"../app-icons.
         <script>`+Y+"<\/script>"},{title:"\u684C\u9762\u4E0E Dock",content:`<div style="padding:16px 0;">
         <div class="md3-card md3-card-elevated" style="margin:4px 0 16px;padding:16px;">
           <div style="font-size:15px;font-weight:500;color:var(--md-on-surface);">\u56FE\u6807\u7F51\u683C</div>
-          <div style="font-size:13px;color:var(--md-on-surface-variant);line-height:1.6;margin:6px 0 14px;">
+          <div style="font-size:var(--md-typescale-body-small-size);color:var(--md-on-surface-variant);line-height:1.6;margin:6px 0 14px;">
             \u8C03\u6574\u684C\u9762\u56FE\u6807\u7684\u5217\u6570\u4E0E\u884C\u6570\u3002\u300C\u81EA\u52A8\u300D\u8DDF\u968F\u8BBE\u5907\u5F62\u6001\uFF08\u624B\u673A\u7AD6\u5C4F 4\xD76\uFF0C\u5E73\u677F/\u6A2A\u5C4F 6\xD74\uFF09\u3002
             \u7F29\u5C0F\u7F51\u683C\u65F6\u8D85\u51FA\u5BB9\u91CF\u7684\u56FE\u6807\u4F1A\u6309\u987A\u5E8F\u987A\u5EF6\u5230\u4E0B\u4E00\u9875\uFF0C\u6392\u5217\u6B21\u5E8F\u4FDD\u6301\u4E0D\u53D8\u3002
           </div>
@@ -904,7 +904,7 @@ import{ICONS as t}from"../icons.js";import{getAppIconSVG as S}from"../app-icons.
 
         <div class="md3-card md3-card-elevated" style="margin:0 0 16px;padding:16px;">
           <div style="font-size:15px;font-weight:500;color:var(--md-on-surface);">Dock</div>
-          <div style="font-size:13px;color:var(--md-on-surface-variant);line-height:1.6;margin:6px 0 4px;">
+          <div style="font-size:var(--md-typescale-body-small-size);color:var(--md-on-surface-variant);line-height:1.6;margin:6px 0 4px;">
             \u684C\u9762\u5E95\u90E8\u7684\u5E38\u9A7B\u5E94\u7528\u680F\u3002\u6570\u91CF\u4E0A\u9650 6 \u4E2A\uFF1B\u5E73\u677F\u5C3A\u5BF8\u4E0B\u6700\u53F3\u4FA7\u8FFD\u52A0\u6700\u591A 3 \u4E2A\u300C\u6700\u8FD1\u6253\u5F00\u5E94\u7528\u300D\u4F4D\u3002
             \u957F\u6309 Dock \u4E0A\u7684\u56FE\u6807\u53EF\u5C06\u5176\u79FB\u9664\u3002
           </div>
@@ -931,7 +931,7 @@ import{ICONS as t}from"../icons.js";import{getAppIconSVG as S}from"../app-icons.
             <span class="md3-list-item-text">\u653E\u5927\u500D\u7387</span>
             <span style="display:flex;align-items:center;gap:10px;">
               <input type="range" id="dpMagnify" min="1.4" max="2.8" step="0.05" class="mdslider" style="width:130px">
-              <span id="dpMagnifyVal" style="font-size:13px;font-weight:500;min-width:46px;text-align:right;color:var(--md-on-surface);">2.25\xD7</span>
+              <span id="dpMagnifyVal" style="font-size:var(--md-typescale-body-small-size);font-weight:500;min-width:46px;text-align:right;color:var(--md-on-surface);">2.25\xD7</span>
             </span>
           </div>
           <div style="font-size:12px;color:var(--md-on-surface-variant);line-height:1.5;padding:0 16px 10px;">
@@ -943,7 +943,7 @@ import{ICONS as t}from"../icons.js";import{getAppIconSVG as S}from"../app-icons.
 
         <div class="md3-card md3-card-elevated" style="margin:0 0 16px;padding:16px;">
           <div style="font-size:15px;font-weight:500;color:var(--md-on-surface);">\u5E73\u677F\u4EFB\u52A1\u680F\uFF08Taskbar\uFF09</div>
-          <div style="font-size:13px;color:var(--md-on-surface-variant);line-height:1.6;margin:6px 0 4px;">
+          <div style="font-size:var(--md-typescale-body-small-size);color:var(--md-on-surface-variant);line-height:1.6;margin:6px 0 4px;">
             \u5E73\u677F\u5C3A\u5BF8\uFF08\u5BBD\u5EA6 \u2265768px\uFF09\u4E0B\u542F\u7528 Android \u5F0F\u5E95\u90E8\u4EFB\u52A1\u680F\uFF1A\u56FA\u5B9A\u5E94\u7528 + \u8FD0\u884C\u4E2D\u5E94\u7528\uFF08\u5E26\u6307\u793A\u6761\uFF09
             + All Apps \u5165\u53E3 + \u8FD4\u56DE/Home/\u6982\u89C8\u5BFC\u822A\u4E09\u952E\u3002\u5E94\u7528\u5185\u65E0\u89E6\u6478 5 \u79D2\u81EA\u52A8\u6536\u7EB3\u4E3A\u5E95\u90E8\u624B\u67C4\uFF0C
             \u60AC\u6D6E/\u70B9\u51FB/\u4E0A\u6ED1\u624B\u67C4\u5524\u51FA\u3002\u5F00\u542F\u65F6\u5E73\u677F\u65AD\u70B9\u4E0E Dock \u4E92\u65A5\uFF08\u624B\u673A\u65AD\u70B9\u4ECD\u8D70 Dock\uFF09\u3002
@@ -956,7 +956,7 @@ import{ICONS as t}from"../icons.js";import{getAppIconSVG as S}from"../app-icons.
 
         <div class="md3-card md3-card-elevated" style="margin:0 0 16px;padding:16px;">
           <div style="font-size:15px;font-weight:500;color:var(--md-on-surface);">\u540E\u53F0\u591A\u4EFB\u52A1</div>
-          <div style="font-size:13px;color:var(--md-on-surface-variant);line-height:1.6;margin:6px 0 14px;">
+          <div style="font-size:var(--md-typescale-body-small-size);color:var(--md-on-surface-variant);line-height:1.6;margin:6px 0 14px;">
             \u540E\u53F0\u5361\u7247\u7684\u5E03\u5C40\u98CE\u683C\u30023D \u8F6E\u64AD\u4E3A Material Expressive \u6DF1\u5EA6\u5806\u53E0\uFF08\u4FA7\u5361\u540E\u4EF0\u3001\u666F\u6DF1\u9519\u843D\uFF09\uFF1B
             \u7ECF\u5178\u5E73\u94FA\u4E3A\u4F20\u7EDF\u5B89\u5353\u6837\u5F0F\uFF08Android 5\u20139 \u540C\u6784\uFF09\uFF1A\u5361\u7247\u6B63\u5BF9\u955C\u5934\u5E73\u9762\u6A2A\u5411\u4F9D\u6B21\u6392\u5217\uFF0C\u5168\u7A0B\u4E0D\u505A\u865A\u5316\u3002
           </div>
@@ -966,7 +966,7 @@ import{ICONS as t}from"../icons.js";import{getAppIconSVG as S}from"../app-icons.
 
         <div class="md3-card md3-card-elevated" style="margin:0 0 16px;padding:16px;">
           <div style="font-size:15px;font-weight:500;color:var(--md-on-surface);">Dock \u5E94\u7528\u7BA1\u7406</div>
-          <div style="font-size:13px;color:var(--md-on-surface-variant);line-height:1.6;margin:6px 0 12px;">
+          <div style="font-size:var(--md-typescale-body-small-size);color:var(--md-on-surface-variant);line-height:1.6;margin:6px 0 12px;">
             \u5F53\u524D\u56FA\u5B9A\u5728 Dock \u4E0A\u7684\u5E94\u7528\u3002\u70B9\u300C\xD7\u300D\u79FB\u9664\uFF1B\u4E0B\u65B9\u70B9\u5E94\u7528\u56FE\u6807\u5373\u53EF\u6DFB\u52A0\uFF08\u4E0A\u9650 <span id="dpDockMaxHint">6</span> \u4E2A\uFF09\u3002
           </div>
           <div id="dpDockItems" style="display:flex;gap:12px;flex-wrap:wrap;padding:0 2px 12px;"></div>
@@ -1459,7 +1459,7 @@ import{ICONS as t}from"../icons.js";import{getAppIconSVG as S}from"../app-icons.
             <span style="flex:1;min-width:0;"><span style="display:block;font-size:15px;">Build \u53F7</span><span style="display:block;font-size:13px;color:var(--md-on-surface-variant,#9a9b9e);" id="aboutBuildSub"></span></span>
           </div>
         </div>
-        <script>`+v+"<\/script>"},{title:"\u578B\u53F7",content:`
+        <script>`+x+"<\/script>"},{title:"\u578B\u53F7",content:`
         <div style="padding:8px 4px;">
           <div style="font-size:24px;font-weight:500;padding:8px 12px 4px;">\u578B\u53F7</div>
           <div style="font-size:14px;color:var(--md-on-surface-variant,#9a9b9e);padding:0 12px 12px;">\u578B\u53F7\u4E0E\u786C\u4EF6\u4FE1\u606F\uFF08AOSP hardware_info\uFF0C\u6D4F\u89C8\u5668 API \u586B\u5145\uFF09</div>
@@ -1494,7 +1494,7 @@ import{ICONS as t}from"../icons.js";import{getAppIconSVG as S}from"../app-icons.
             <span style="flex:1;min-width:0;"><span style="display:block;font-size:15px;">\u5B58\u50A8</span><span style="display:block;font-size:13px;color:var(--md-on-surface-variant,#9a9b9e);" id="aboutHwStorage"></span></span>
           </div>
         </div>
-        <script>`+v+"<\/script>"},{title:"Android \u7248\u672C",content:`
+        <script>`+x+"<\/script>"},{title:"Android \u7248\u672C",content:`
         <div style="padding:8px 4px;">
           <div style="font-size:24px;font-weight:500;padding:8px 12px 4px;">Android \u7248\u672C</div>
           <div style="font-size:14px;color:var(--md-on-surface-variant,#9a9b9e);padding:0 12px 12px;">\u8F6F\u4EF6\u7248\u672C\u4FE1\u606F\uFF08AOSP firmware_version\uFF0C\u6D4F\u89C8\u5668 API \u586B\u5145\uFF09</div>
@@ -1525,7 +1525,7 @@ import{ICONS as t}from"../icons.js";import{getAppIconSVG as S}from"../app-icons.
             <span style="flex:1;min-width:0;"><span style="display:block;font-size:15px;">Build \u53F7</span><span style="display:block;font-size:13px;color:var(--md-on-surface-variant,#9a9b9e);" id="aboutBuild2"></span></span>
           </div>
         </div>
-        <script>`+v+"<\/script>"},{title:"\u4F4D\u7F6E\u4FE1\u606F",content:`
+        <script>`+x+"<\/script>"},{title:"\u4F4D\u7F6E\u4FE1\u606F",content:`
         <div style="padding:8px 4px;">
           <div style="font-size:24px;font-weight:500;padding:8px 12px 4px;">\u4F4D\u7F6E\u4FE1\u606F</div>
           <div style="font-size:14px;color:var(--md-on-surface-variant,#9a9b9e);padding:0 12px 12px;">\u8FD1\u671F\u8BBF\u95EE\u3001\u6743\u9650\u4E0E\u670D\u52A1\uFF08AOSP location_settings\uFF0C\u6D4F\u89C8\u5668 API \u9002\u914D\uFF09</div>
@@ -1577,8 +1577,8 @@ import{ICONS as t}from"../icons.js";import{getAppIconSVG as S}from"../app-icons.
         <!-- location_footer\uFF08FooterPreference\uFF09\uFF1ALocationSettingsFooterPreferenceController \u53CC\u5F62\u6001
             \u52A8\u6001\u2014\u2014\u5F00=location_settings_footer_general/\u5173=location_settings_footer_location_off
             \uFF08\u7D27\u6025\u547C\u53EB\u4F8B\u5916\u8BED\u4E49\u9010\u5B57\uFF09 -->
-        <div style="font-size:13px;color:var(--md-on-surface-variant,#9a9b9e);padding:16px 16px 24px;line-height:1.5;" id="locFooter"></div>
-        <script>`+f+"<\/script>"},{title:"\u8FD1\u671F\u4F4D\u7F6E\u4FE1\u606F\u8BBF\u95EE",content:`
+        <div style="font-size:var(--md-typescale-body-small-size);color:var(--md-on-surface-variant,#9a9b9e);padding:16px 16px 24px;line-height:1.5;" id="locFooter"></div>
+        <script>`+y+"<\/script>"},{title:"\u8FD1\u671F\u4F4D\u7F6E\u4FE1\u606F\u8BBF\u95EE",content:`
         <div style="padding:8px 4px;">
           <div style="font-size:24px;font-weight:500;padding:8px 12px 4px;">\u8FD1\u671F\u4F4D\u7F6E\u4FE1\u606F\u8BBF\u95EE</div>
           <div style="font-size:14px;color:var(--md-on-surface-variant,#9a9b9e);padding:0 12px 12px;">\u8FD1\u671F\u8BBF\u95EE\u8FC7\u4F4D\u7F6E\u4FE1\u606F\u7684\u5E94\u7528\uFF08AOSP RecentLocationAccessSeeAllFragment\uFF0C\u5168\u91CF\u5217\u8868\uFF09</div>
@@ -1586,7 +1586,7 @@ import{ICONS as t}from"../icons.js";import{getAppIconSVG as S}from"../app-icons.
               \u5168\u91CF\u6E32\u67D3\uFF08\u65E0 MAX_APPS \u622A\u65AD\uFF09\uFF0C\u884C\u5F62\u6001\u4E0E\u9875 24 \u52A8\u6001\u884C\u540C\u6784\uFF08icon+\u5E94\u7528\u540D+\u76F8\u5BF9\u65F6\u95F4\uFF09 -->
           <div id="locRecentAll"></div>
         </div>
-        <script>`+f+"<\/script>"},{title:"\u4F4D\u7F6E\u4FE1\u606F\u670D\u52A1",content:`
+        <script>`+y+"<\/script>"},{title:"\u4F4D\u7F6E\u4FE1\u606F\u670D\u52A1",content:`
         <div style="padding:8px 4px;">
           <div style="font-size:24px;font-weight:500;padding:8px 12px 4px;">\u4F4D\u7F6E\u4FE1\u606F\u670D\u52A1</div>
           <div style="font-size:14px;color:var(--md-on-surface-variant,#9a9b9e);padding:0 12px 12px;">\u626B\u63CF\u670D\u52A1\u5F00\u5173\uFF08AOSP location_services\uFF0CSettingInjectorService \u6CE8\u5165\uFF09</div>
@@ -1606,7 +1606,7 @@ import{ICONS as t}from"../icons.js";import{getAppIconSVG as S}from"../app-icons.
             <label class="md3-switch"><input type="checkbox" id="locBtScan"><span class="slider"><span class="thumb"></span></span></label>
           </div>
         </div>
-        <script>`+f+"<\/script>"},{title:"\u6A21\u5F0F",content:`
+        <script>`+y+"<\/script>"},{title:"\u6A21\u5F0F",content:`
         <div style="padding:8px 4px;">
           <div style="font-size:24px;font-weight:500;padding:8px 12px 4px;">\u6A21\u5F0F</div>
           <div style="font-size:14px;color:var(--md-on-surface-variant,#9a9b9e);padding:0 12px 12px;">\u52FF\u6270\u4E0E\u4E13\u6CE8\u6A21\u5F0F\uFF08AOSP modes_list_settings\uFF0C\u6781\u7B80\u58F3 1:1\uFF09</div>
@@ -1632,7 +1632,7 @@ import{ICONS as t}from"../icons.js";import{getAppIconSVG as S}from"../app-icons.
             <span style="flex:1;min-width:0;"><span style="display:block;font-size:15px;">\u521B\u5EFA\u60A8\u7684\u4E13\u5C5E\u6A21\u5F0F</span></span>
           </div>
         </div>
-        <script>`+k+"<\/script>"},{title:"\u5B89\u5168\u548C\u9690\u79C1",content:`
+        <script>`+z+"<\/script>"},{title:"\u5B89\u5168\u548C\u9690\u79C1",content:`
         <div style="padding:8px 4px;">
           <div style="font-size:24px;font-weight:500;padding:8px 12px 4px;">\u5B89\u5168\u548C\u9690\u79C1</div>
           <!-- safety_center_summary \u6743\u5A01\u503C\uFF08\u4E00\u7EA7\u83DC\u5355 sub \u540C\u6E90\uFF09 -->
@@ -1641,7 +1641,7 @@ import{ICONS as t}from"../icons.js";import{getAppIconSVG as S}from"../app-icons.
               \u72B6\u6001\u5361 = SafetyCenter Protection status \u5408\u6D41\u8BED\u4E49\uFF08PermissionController
               SafetyCenterActivity\u2014\u2014\u955C\u50CF 404\xD73 \u4E0D\u53EF\u8FBE\uFF0C#22\u2464\u300C\u5361\u7247\u53EF\u865A\u6784\u5B89\u5168\u72B6\u6001\u300D\u8BB8\u53EF
               \u786E\u5B9A\u6027\u865A\u6784\uFF1A\u76FE\u724C topSafety + \u300C\u5DF2\u53D7\u5230\u4FDD\u62A4\u300D+\u300C\u91CD\u65B0\u626B\u63CF\u300D\u786E\u5B9A\u6027 toast\uFF09 -->
-          <div style="font-size:13px;color:var(--md-on-surface-variant,#9a9b9e);padding:4px 12px 8px;">\u5B89\u5168\u72B6\u6001</div>
+          <div style="font-size:var(--md-typescale-body-small-size);color:var(--md-on-surface-variant,#9a9b9e);padding:4px 12px 8px;">\u5B89\u5168\u72B6\u6001</div>
           <div style="margin:0 8px 12px;padding:16px;border-radius:16px;background:var(--md-primary-container,#d3e3fd);color:var(--md-on-primary-container,#041e49);display:flex;align-items:center;gap:14px;">
             <span style="width:40px;height:40px;flex:none;display:inline-flex;align-items:center;justify-content:center;color:var(--md-primary,#0b57d0);">${e.topSafety||""}</span>
             <span style="flex:1;min-width:0;">
@@ -1668,7 +1668,7 @@ import{ICONS as t}from"../icons.js";import{getAppIconSVG as S}from"../app-icons.
               Web \u65E0\u751F\u7269\u8BC6\u522B\u786C\u4EF6 \u2192 \u9690\u85CF\u6CE8\u8BB0\uFF08v8.01 SIM \u95E8\u63A7 + v8.30 \u7ED3\u6784\u6027\u914D\u7F6E\u96F6\u865A\u6784\u540C\u5F8B\uFF1B
               key\uFF1Afingerprint_settings\u300C\u6307\u7EB9\u300D/ face_settings\u300C\u4EBA\u8138\u89E3\u9501\u300D/
               biometric_settings\u300C\u4EBA\u8138\u89E3\u9501\u548C\u6307\u7EB9\u89E3\u9501\u300Dzh \u6743\u5A01\u503C\u5B9E\u62C9\u7559\u75D5\uFF09 -->
-          <div style="font-size:13px;color:var(--md-on-surface-variant,#9a9b9e);padding:8px 12px 8px;">\u8BBE\u5907\u5B89\u5168\u6027</div>
+          <div style="font-size:var(--md-typescale-body-small-size);color:var(--md-on-surface-variant,#9a9b9e);padding:8px 12px 8px;">\u8BBE\u5907\u5B89\u5168\u6027</div>
           <div class="md3-list-item" role="button" tabindex="0" onclick="window.__settingsSafetyV831 && window.__settingsSafetyV831.openPinSetup()" style="min-height:64px;display:flex;align-items:center;gap:16px;border-radius:16px;">
             <span style="width:32px;height:32px;flex:none;display:inline-flex;align-items:center;justify-content:center;color:var(--md-primary,#0b57d0);">${e.topSecurity||""}</span>
             <span style="flex:1;min-width:0;"><span style="display:block;font-size:15px;">\u5C4F\u5E55\u9501\u5B9A</span><span id="lockMethodSummary" style="display:block;font-size:13px;color:var(--md-on-surface-variant,#9a9b9e);">\u65E0</span></span>
@@ -1679,7 +1679,7 @@ import{ICONS as t}from"../icons.js";import{getAppIconSVG as S}from"../app-icons.
               \u6CE8\u5165\u9762\uFF08esc \u7EAA\u5F8B\u540C\u6E90\uFF09\uFF1BM3 \u4EE4\u724C\u96F6\u88F8\u8272\uFF08\u51C6\u5165\u2460\uFF09 -->
           <div id="lockPinCard" hidden style="margin:0 12px 12px;padding:16px;border-radius:16px;background:var(--md-surface-container,#f3edf7);">
             <div style="font-size:14px;font-weight:500;margin-bottom:8px;color:var(--md-on-surface,#1d1b20);">\u8BBE\u7F6E\u5C4F\u5E55\u9501\u5B9A PIN</div>
-            <div id="lockPinWarning" role="alert" style="display:none;font-size:13px;color:var(--md-tertiary,#7d5260);margin-bottom:8px;"></div>
+            <div id="lockPinWarning" role="alert" style="display:none;font-size:var(--md-typescale-body-small-size);color:var(--md-tertiary,#7d5260);margin-bottom:8px;"></div>
             <input id="lockPinInput" type="password" inputmode="numeric" maxlength="16" placeholder="\u8F93\u5165 PIN\uFF08\u81F3\u5C11 4 \u4F4D\u6570\u5B57\uFF09" autocomplete="off" style="width:100%;box-sizing:border-box;padding:10px 12px;border-radius:12px;border:1px solid var(--md-outline-variant,#cac4d0);background:var(--md-surface,#ffffff);color:var(--md-on-surface,#1d1b20);font-size:15px;margin-bottom:8px;">
             <input id="lockPinConfirm" type="password" inputmode="numeric" maxlength="16" placeholder="\u786E\u8BA4 PIN" autocomplete="off" style="width:100%;box-sizing:border-box;padding:10px 12px;border-radius:12px;border:1px solid var(--md-outline-variant,#cac4d0);background:var(--md-surface,#ffffff);color:var(--md-on-surface,#1d1b20);font-size:15px;margin-bottom:12px;">
             <div style="display:flex;gap:8px;">
@@ -1740,7 +1740,7 @@ import{ICONS as t}from"../icons.js";import{getAppIconSVG as S}from"../app-icons.
               \uFF08\u7EAF\u51C0 aosp-mirror \u65E0 GMS \u51ED\u636E\u670D\u52A1\u5546\uFF09\u2192 title=credman_app_list_preference_none
               \u300C\u672A\u9009\u62E9\u4EFB\u4F55\u5185\u5BB9\u300D/icon=null/summary=null\uFF08L109-121 \u5B9E\u62C9\uFF09\uFF1B\u70B9\u51FB =
               DefaultAutofillPicker \u6311\u9009\u5668 Web \u7B49\u4EF7 toast -->
-          <div style="font-size:13px;color:var(--md-on-surface-variant,#9a9b9e);padding:8px 12px 8px;">\u9996\u9009\u670D\u52A1</div>
+          <div style="font-size:var(--md-typescale-body-small-size);color:var(--md-on-surface-variant,#9a9b9e);padding:8px 12px 8px;">\u9996\u9009\u670D\u52A1</div>
           <div class="md3-list-item" role="button" tabindex="0" onclick="window.__settingsAccountsV833 && window.__settingsAccountsV833.toastPickProvider()" style="min-height:64px;display:flex;align-items:center;gap:16px;border-radius:16px;">
             <span style="flex:1;min-width:0;"><span style="display:block;font-size:15px;">\u672A\u9009\u62E9\u4EFB\u4F55\u5185\u5BB9</span></span>
             <span style="color:var(--md-on-surface-variant,#9a9b9e);">\u203A</span>
@@ -1755,7 +1755,7 @@ import{ICONS as t}from"../icons.js";import{getAppIconSVG as S}from"../app-icons.
               \u4EC5 add_account \u884C\uFF08newAddAccountPreference L458-459\uFF1Aadd_account_label
               \u300C\u6DFB\u52A0\u8D26\u53F7\u300D+ ic_add_24dp=devAdd \u9010\u5B57\u79FB\u690D\u590D\u7528\uFF09\uFF1B#22\u2468 \u6CE8\u8BB0\u300C\u53EF\u63A5 mail/contacts
               \u65E2\u6709\u8D26\u53F7\u6570\u636E\u300D\u6838\u9A8C\u7ED3\u8BBA = \u4E24\u5E94\u7528\u96F6\u7ED3\u6784\u5316\u8D26\u53F7\u771F\u6E90 \u2192 \u4E0D\u865A\u6784\u5217\u8868 -->
-          <div style="font-size:13px;color:var(--md-on-surface-variant,#9a9b9e);padding:8px 12px 8px;">\u8D26\u53F7</div>
+          <div style="font-size:var(--md-typescale-body-small-size);color:var(--md-on-surface-variant,#9a9b9e);padding:8px 12px 8px;">\u8D26\u53F7</div>
           <div class="md3-list-item" role="button" tabindex="0" onclick="window.__settingsAccountsV833 && window.__settingsAccountsV833.toastAddAccount()" style="min-height:64px;display:flex;align-items:center;gap:16px;border-radius:16px;">
             <span style="width:32px;height:32px;flex:none;display:inline-flex;align-items:center;justify-content:center;color:var(--md-primary,#0b57d0);">${e.devAdd||""}</span>
             <span style="flex:1;min-width:0;"><span style="display:block;font-size:15px;">\u6DFB\u52A0\u8D26\u53F7</span></span>
@@ -1795,7 +1795,7 @@ import{ICONS as t}from"../icons.js";import{getAppIconSVG as S}from"../app-icons.
           <div id="sbIconSlotList"></div>
           <div style="font-size:12px;color:var(--md-on-surface-variant,#9a9b9e);padding:12px;line-height:1.6;">\u70ED\u70B9 / \u6D41\u91CF\u8282\u7701 / \u8033\u673A\u7B49\u5360\u4F4D\u56FE\u6807\u4F4D\u6682\u65E0\u4FE1\u53F7\u6E90\uFF0C\u4E8B\u4EF6\u53D1\u751F\u524D\u4E0D\u4F1A\u51FA\u73B0\uFF08AOSP PhoneStatusBarPolicy \u540C\u6784\u5224\u5B9A\uFF0C\u5360\u4F4D\u7B56\u7565\u8BDA\u5B9E\u6807\u6CE8\uFF09\u3002</div>
         </div>
-        <script>`+z+"<\/script>"},{title:"\u8272\u5F69\u548C\u52A8\u753B",content:`
+        <script>`+k+"<\/script>"},{title:"\u8272\u5F69\u548C\u52A8\u753B",content:`
         <div style="padding:8px 4px;">
           <div style="font-size:24px;font-weight:500;padding:8px 12px 4px;">\u8272\u5F69\u548C\u52A8\u753B</div>
           <div style="font-size:14px;color:var(--md-on-surface-variant,#9a9b9e);padding:0 12px 12px;">\u8272\u5F69\u6821\u6B63 \xB7 \u989C\u8272\u53CD\u8F6C \xB7 \u79FB\u9664\u52A8\u753B\uFF08AOSP accessibility_color_and_motion\uFF09</div>
@@ -1850,7 +1850,7 @@ import{ICONS as t}from"../icons.js";import{getAppIconSVG as S}from"../app-icons.
             <span style="width:32px;height:32px;flex:none;display:inline-flex;align-items:center;justify-content:center;color:var(--md-primary,#0b57d0);">\u2212</span>
             <span style="flex:1;min-width:0;"><span style="display:block;font-size:15px;">\u5B57\u4F53\u5927\u5C0F</span><span style="display:block;font-size:13px;color:var(--md-on-surface-variant,#9a9b9e);">\u653E\u5927\u6216\u7F29\u5C0F\u6587\u5B57</span></span>
             <input type="range" id="a11yFontScale" min="85" max="150" step="5" class="mdslider" style="width:130px">
-            <span id="a11yFontScaleVal" style="font-size:13px;font-weight:500;min-width:44px;text-align:right;color:var(--md-on-surface);">100%</span>
+            <span id="a11yFontScaleVal" style="font-size:var(--md-typescale-body-small-size);font-weight:500;min-width:44px;text-align:right;color:var(--md-on-surface);">100%</span>
             <span style="width:32px;height:32px;flex:none;display:inline-flex;align-items:center;justify-content:center;color:var(--md-primary,#0b57d0);">\uFF0B</span>
           </div>
           <!-- display_size\uFF08order 3\uFF09\uFF1ALabeledSeekBar\u2014\u2014md3 = .app-body zoom \u901A\u9053
@@ -1859,7 +1859,7 @@ import{ICONS as t}from"../icons.js";import{getAppIconSVG as S}from"../app-icons.
             <span style="width:32px;height:32px;flex:none;display:inline-flex;align-items:center;justify-content:center;color:var(--md-primary,#0b57d0);">\u2212</span>
             <span style="flex:1;min-width:0;"><span style="display:block;font-size:15px;">\u663E\u793A\u5927\u5C0F</span><span style="display:block;font-size:13px;color:var(--md-on-surface-variant,#9a9b9e);">\u653E\u5927\u6216\u7F29\u5C0F\u6240\u6709\u5185\u5BB9</span></span>
             <input type="range" id="a11yDisplayScale" min="85" max="130" step="5" class="mdslider" style="width:130px">
-            <span id="a11yDisplayScaleVal" style="font-size:13px;font-weight:500;min-width:44px;text-align:right;color:var(--md-on-surface);">100%</span>
+            <span id="a11yDisplayScaleVal" style="font-size:var(--md-typescale-body-small-size);font-weight:500;min-width:44px;text-align:right;color:var(--md-on-surface);">100%</span>
             <span style="width:32px;height:32px;flex:none;display:inline-flex;align-items:center;justify-content:center;color:var(--md-primary,#0b57d0);">\uFF0B</span>
           </div>
           <!-- toggle_force_bold_text\uFF08order 4\uFF09\uFF1AFontWeightAdjustmentPreferenceController\u2014\u2014
@@ -1907,7 +1907,7 @@ import{ICONS as t}from"../icons.js";import{getAppIconSVG as S}from"../app-icons.
           <div class="md3-list-item" id="a11yDaltonizerSatRow" style="min-height:64px;display:flex;align-items:center;gap:16px;border-radius:16px;">
             <span style="flex:1;min-width:0;"><span style="display:block;font-size:15px;">\u5F3A\u5EA6</span><span style="display:block;font-size:13px;color:var(--md-on-surface-variant,#9a9b9e);" id="a11yDaltonizerSatSub"></span></span>
             <input type="range" id="a11yDaltonizerSat" min="1" max="10" step="1" class="mdslider" style="width:130px">
-            <span id="a11yDaltonizerSatVal" style="font-size:13px;font-weight:500;min-width:44px;text-align:right;color:var(--md-on-surface);">7/10</span>
+            <span id="a11yDaltonizerSatVal" style="font-size:var(--md-typescale-body-small-size);font-weight:500;min-width:44px;text-align:right;color:var(--md-on-surface);">7/10</span>
           </div>
           <div style="font-size:12px;color:var(--md-on-surface-variant,#9a9b9e);padding:12px 16px;line-height:1.6;">
             \u7BA1\u7EBF\u6CE8\u8BB0\uFF1AAOSP \u8272\u5F69\u6821\u6B63\u7531 SurfaceFlinger \u9010\u5E27\u8272\u5F69\u53D8\u6362\uFF1Bmd3 \u4EE5 SVG feColorMatrix\uFF08Machado \u540C\u6E90\u77E9\u9635\uFF09\u8FD1\u4F3C\u5B9E\u73B0\uFF0C\u8BED\u4E49\u7B49\u4EF7\u3001\u7BA1\u7EBF\u5DEE\u5F02\u5728\u5F55\u3002
@@ -1930,7 +1930,7 @@ import{ICONS as t}from"../icons.js";import{getAppIconSVG as S}from"../app-icons.
         <style>
           /* #96 \u51C6\u5165\u2461\uFF1A\u7A84\u5C4F\u6392\u884C\u884C\u65F6\u957F\u6458\u8981\u6362\u884C\uFF08@media \u65AD\u70B9\u2014\u2014\u624B\u673A/\u5E73\u677F\u4E24\u6001\uFF09 */
           @media (max-width: 480px) {
-            #wellbeingRanking .md3-list-item span[style*="flex:1"] { font-size: 13px; }
+            #wellbeingRanking .md3-list-item span[style*="flex:1"] { font-size: var(--md-typescale-body-small-size); }
           }
         </style>
         <div style="padding:8px 4px;">

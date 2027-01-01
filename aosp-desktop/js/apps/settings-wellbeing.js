@@ -149,7 +149,7 @@ function renderFocusBlock() {
       padding:6px 14px;border-radius:999px;border:1px solid ${inList.has(id) ? 'var(--md-primary,#a8c7fa)' : 'var(--md-outline-variant,#3a3b3e)'};
       background:${inList.has(id) ? 'var(--md-primary-container,#26418f)' : 'transparent'};
       color:${inList.has(id) ? 'var(--md-on-primary-container,#d3e3fd)' : 'var(--md-on-surface,#e2e2e9)'};
-      font-size:13px;cursor:pointer;">${esc(resolveAppName(id))}</button>`).join('');
+      font-size:var(--md-typescale-body-small-size);cursor:pointer;">${esc(resolveAppName(id))}</button>`).join('');
   listEl.querySelectorAll('[data-test="wellbeing-focus-chip"]').forEach((chip) => {
     chip.addEventListener('click', () => {
       const id = chip.getAttribute('data-app');
@@ -200,7 +200,7 @@ function renderTimersBlock() {
         ${statusHtml}
         <button type="button" data-test="wellbeing-timer-btn" data-app="${esc(id)}"
           style="flex:none;padding:6px 12px;border-radius:999px;border:1px solid var(--md-outline-variant,#3a3b3e);
-          background:transparent;color:var(--md-primary,#a8c7fa);font-size:13px;cursor:pointer;">${esc(formatLimitMin(limit))}</button>
+          background:transparent;color:var(--md-primary,#a8c7fa);font-size:var(--md-typescale-body-small-size);cursor:pointer;">${esc(formatLimitMin(limit))}</button>
       </div>`;
   }).join('');
   boxEl.querySelectorAll('[data-test="wellbeing-timer-btn"]').forEach((btn) => {
@@ -255,7 +255,7 @@ export function renderWellbeingPage() {
         <span style="display:flex;align-items:center;gap:12px;">
           <span aria-hidden="true" style="width:12px;height:12px;border-radius:50%;flex:none;background:${ringColor(i)};"></span>
           <span style="flex:1;min-width:0;font-size:var(--md-typescale-body-medium-size);">${esc(resolveAppName(r.appId))}</span>
-          <span style="font-size:13px;color:var(--md-on-surface-variant,#9a9b9e);">${esc(formatUsageMs(r.ms))} · 打开 ${r.opens} 次</span>
+          <span style="font-size:var(--md-typescale-body-small-size);color:var(--md-on-surface-variant,#9a9b9e);">${esc(formatUsageMs(r.ms))} · 打开 ${r.opens} 次</span>
         </span>
         <span aria-hidden="true" style="display:block;height:6px;border-radius:3px;background:var(--md-outline-variant,#3a3b3e);overflow:hidden;">
           <span style="display:block;height:100%;width:${pct}%;border-radius:3px;background:${ringColor(i)};"></span>

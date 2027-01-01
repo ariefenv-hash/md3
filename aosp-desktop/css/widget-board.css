@@ -46,12 +46,12 @@
 .wb-weather { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; height: 100%; }
 .wb-weather-icon svg, .wb-weather-icon { width: 34px; height: 34px; }
 .wb-weather-temp { font-size: 26px; font-weight: var(--md-typescale-title-medium-weight); }
-.wb-weather-cond { font-size: 13px; opacity: 0.88; }
+.wb-weather-cond { font-size: var(--md-typescale-body-small-size); opacity: 0.88; }
 .wb-weather-aqi { font-size: var(--md-typescale-label-small-size); opacity: 0.6; }
 
 /* ---------- 4. 日程卡 ---------- */
 .wb-schedule { display: flex; flex-direction: column; justify-content: center; gap: 6px; height: 100%; min-width: 0; }
-.wb-schedule-head { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: var(--md-typescale-title-medium-weight); opacity: 0.95; }
+.wb-schedule-head { display: flex; align-items: center; gap: 6px; font-size: var(--md-typescale-body-small-size); font-weight: var(--md-typescale-title-medium-weight); opacity: 0.95; }
 .wb-schedule-head svg { width: 16px; height: 16px; }
 .wb-schedule-item { font-size: 14px; opacity: 0.85; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
@@ -149,7 +149,7 @@
   border: 1.5px solid rgba(242, 110, 104, 0.75);
   color: rgba(255, 255, 255, 0.9);
   display: flex; align-items: center; gap: 8px;
-  font-size: 13px; font-weight: var(--md-typescale-title-medium-weight);
+  font-size: var(--md-typescale-body-small-size); font-weight: var(--md-typescale-title-medium-weight);
   z-index: 10001;
   opacity: 0;
   pointer-events: none;
@@ -265,13 +265,13 @@
 .wp-preview .wb-mctrl-main { width: 26px; height: 26px; }
 .wp-preview .wb-mctrl svg { width: 12px; height: 12px; }
 .wp-preview .wb-mctrl-main svg { width: 14px; height: 14px; }
-.wp-preview .wb-battery-level { font-size: 15px; }
+.wp-preview .wb-battery-level { font-size: var(--md-typescale-body-medium-size); }
 .wp-preview .wb-battery-bolt svg { width: 14px; height: 14px; }
 .wp-preview .wb-sc { font-size: 9px; gap: 2px; border-radius: 10px; }
 .wp-preview .wb-sc svg { width: 13px; height: 13px; }
 .wp-preview-dead { pointer-events: none; }
 .wp-meta { display: flex; align-items: center; justify-content: space-between; color: #fff; }
-.wp-name { font-size: 13px; font-weight: var(--md-typescale-title-medium-weight); }
+.wp-name { font-size: var(--md-typescale-body-small-size); font-weight: var(--md-typescale-title-medium-weight); }
 .wp-span {
   font-size: var(--md-typescale-label-small-size); opacity: 0.7;
   background: rgba(255, 255, 255, 0.1);
@@ -302,11 +302,11 @@
   background: rgba(255, 255, 255, 0.04);
   border: 1px dashed rgba(255, 255, 255, 0.16);
 }
-.wp-hidden-name { font-size: 13px; font-weight: var(--md-typescale-title-medium-weight); color: #fff; }
+.wp-hidden-name { font-size: var(--md-typescale-body-small-size); font-weight: var(--md-typescale-title-medium-weight); color: #fff; }
 .wp-restore-btn {
   border: none;
   cursor: pointer;
-  font-size: 13px;
+  font-size: var(--md-typescale-body-small-size);
   font-weight: var(--md-typescale-title-medium-weight);
   font-family: inherit;
   border-radius: 999px;

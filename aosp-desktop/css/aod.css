@@ -41,7 +41,7 @@
 }
 
 .aod-date {
-  font-size: 15px;
+  font-size: var(--md-typescale-body-medium-size);
   opacity: 0.6;
   margin-top: 2px;
 }

@@ -635,7 +635,7 @@
             if (!bar && els.mediaGrid && els.mediaGrid.parentNode) {
                 bar = document.createElement('div');
                 bar.id = 'photosAclBanner';
-                bar.style.cssText = 'display:flex;align-items:center;gap:10px;margin:0 0 14px;padding:12px 16px;border-radius:14px;background:var(--md-error-container,hsl(0 60% 50% / 0.14));color:var(--md-on-surface,#e2e2e9);font-size:13px;line-height:1.5;';
+                bar.style.cssText = 'display:flex;align-items:center;gap:10px;margin:0 0 14px;padding:12px 16px;border-radius:14px;background:var(--md-error-container,hsl(0 60% 50% / 0.14));color:var(--md-on-surface,#e2e2e9);font-size:var(--md-typescale-body-small-size);line-height:1.5;';
                 bar.textContent = '相册权限被拒绝：无法查看或导入照片和视频。可在 设置 › 应用权限管理 中恢复。';
                 els.mediaGrid.parentNode.insertBefore(bar, els.mediaGrid);
             }

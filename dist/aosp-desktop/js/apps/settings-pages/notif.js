@@ -42,14 +42,14 @@ export const NOTIF_PAGE_SCRIPT=`
               if (!panel || !listEl || panel.style.display === 'none') return;
               var list = realNotifs();
               if (!list.length) {
-                listEl.innerHTML = '<div style="font-size:13px;color:var(--md-on-surface-variant,#9a9b9e);padding:10px 12px;">\u6CA1\u6709\u8FD1\u671F\u901A\u77E5</div>';
+                listEl.innerHTML = '<div style="font-size:var(--md-typescale-body-small-size);color:var(--md-on-surface-variant,#9a9b9e);padding:10px 12px;">\u6CA1\u6709\u8FD1\u671F\u901A\u77E5</div>';
                 return;
               }
               listEl.innerHTML = list.map(function(n) {
                 return '<div class="md3-list-item" style="min-height:60px;display:flex;flex-direction:column;justify-content:center;gap:2px;border-radius:16px;background:var(--md-surface-container,#f3f5f8);margin:4px 4px;">'
                   + '<span style="display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--md-on-surface-variant,#9a9b9e);"><span>' + escapeHtml(n.app || '') + '</span><span>' + escapeHtml(n.time || '') + '</span></span>'
                   + '<span style="font-size:var(--md-typescale-body-medium-size);font-weight:var(--md-typescale-title-medium-weight);">' + escapeHtml(n.title || '') + '</span>'
-                  + (n.desc ? '<span style="font-size:13px;color:var(--md-on-surface-variant,#9a9b9e);">' + escapeHtml(n.desc) + '</span>' : '')
+                  + (n.desc ? '<span style="font-size:var(--md-typescale-body-small-size);color:var(--md-on-surface-variant,#9a9b9e);">' + escapeHtml(n.desc) + '</span>' : '')
                   + '</div>';
               }).join('');
             }

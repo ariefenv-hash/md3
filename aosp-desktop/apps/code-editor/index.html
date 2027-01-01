@@ -36,7 +36,7 @@
         .ce-app { position: absolute; inset: 0; display: flex; flex-direction: column; }
         .ce-head { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; padding: 10px 14px 8px; flex: 0 0 auto; }
         .ce-title { margin: 0; font-size: var(--md-typescale-body-large-size); font-weight: 700; letter-spacing: .3px; white-space: nowrap; }
-        .ce-file { flex: 1; min-width: 0; font-family: var(--ce-mono); font-size: 11.5px; color: var(--ce-dim);
+        .ce-file { flex: 1; min-width: 0; font-family: var(--ce-mono); font-size: var(--md-typescale-label-small-size); color: var(--ce-dim);
                    overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: flex; align-items: center; gap: 6px; }
         .ce-dirtydot { width: 7px; height: 7px; border-radius: 50%; background: var(--ce-ok); flex: 0 0 auto;
                        opacity: 0; transition: opacity var(--md-duration-short); }
@@ -56,12 +56,12 @@
         .ce-side-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex: 0 0 auto; }
         .ce-side-label { font-size: 9.5px; color: var(--ce-dim); letter-spacing: 1.2px; }
         .ce-side-refresh { transition: transform var(--md-duration-fast-effects,150ms) var(--md-easing-spring-fast-effects, cubic-bezier(0.31,0.94,0.34,1)); border: none; background: transparent; color: var(--ce-dim); cursor: pointer;
-                           font-size: 13px; padding: 2px 5px; border-radius: var(--md-r-xs); line-height: 1; }
+                           font-size: var(--md-typescale-body-small-size); padding: 2px 5px; border-radius: var(--md-r-xs); line-height: 1; }
         .ce-side-refresh:hover { background: var(--md-state-hover); }
         .ce-side-refresh:active { transform: scale(.88); }
         .ce-tree { display: flex; flex-direction: column; gap: 1px; }
         .ce-node { display: flex; align-items: center; gap: 6px; padding: 5px 7px; border-radius: var(--md-r-xs);
-                   font-family: var(--ce-mono); font-size: 11.5px; color: var(--ce-text); cursor: pointer;
+                   font-family: var(--ce-mono); font-size: var(--md-typescale-label-small-size); color: var(--ce-text); cursor: pointer;
                    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-height: 26px; }
         .ce-node:hover { background: var(--md-state-hover); }
         .ce-node.active { background: var(--ce-chip); color: var(--ce-chip-text); }
@@ -79,7 +79,7 @@
                     text-align: center; line-height: 1.7; z-index: 5; pointer-events: none;
                     animation: ce-empty-in var(--md-duration-slow-effects, 300ms) var(--md-easing-emphasized-decelerate, cubic-bezier(0.05,0.7,0.1,1)) both; }
         .ce-empty.hide { display: none; }
-        .ce-empty b { font-size: 15px; color: var(--ce-text); }
+        .ce-empty b { font-size: var(--md-typescale-body-medium-size); color: var(--ce-text); }
         .ce-empty .kbd { font-family: var(--ce-mono); font-size: var(--md-typescale-label-small-size); border: 1px solid var(--ce-line);
                          border-radius: 6px; padding: 2px 7px; }
         .ce-host .cm-editor { height: 100%; }
@@ -96,7 +96,7 @@
         .ce-sheet { animation: ce-sheet-in var(--md-duration-fast-spatial,350ms) var(--md-easing-emphasized-decelerate, cubic-bezier(0.05,0.7,0.1,1)) both; background: var(--md-surface-container, #211f26); border: 1px solid var(--ce-line);
                     border-radius: var(--md-r-lg); padding: 18px 18px 16px; width: min(360px, 92vw); display: flex;
                     flex-direction: column; gap: 10px; }
-        .ce-sheet h2 { margin: 0; font-size: 15px; font-weight: 700; }
+        .ce-sheet h2 { margin: 0; font-size: var(--md-typescale-body-medium-size); font-weight: 700; }
         .ce-sheet .hint { font-size: var(--md-typescale-label-small-size); color: var(--ce-dim); line-height: 1.6; margin: 0; }
         .ce-sheet input { background: color-mix(in srgb, var(--md-scrim) 40%, transparent); border: 1px solid var(--ce-line); color: var(--ce-text);
                           border-radius: var(--md-r-sm); padding: 9px 12px; font-family: var(--ce-mono); font-size: var(--md-typescale-body-small-size);

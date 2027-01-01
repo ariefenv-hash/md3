@@ -944,7 +944,7 @@ export function initWallpaperPage(container) {
            Web 侧解析命中唯一内建选择器「壁纸和样式」；AOSP 行点击跳出 Picker 应用，
            Web 行内滚动直达下方内嵌选择器（铁律#2 合法超越：功能内嵌不跳失）。 -->
       <div class="theme-section" style="margin-bottom:16px;" data-test="wallpaper-source-section">
-        <div class="theme-section-label" style="font-size:13px;font-weight:var(--md-typescale-title-medium-weight);color:var(--md-primary);margin:0 4px 8px;">壁纸来源</div>
+        <div class="theme-section-label" style="font-size:var(--md-typescale-body-small-size);font-weight:var(--md-typescale-title-medium-weight);color:var(--md-primary);margin:0 4px 8px;">壁纸来源</div>
         <div style="background:var(--md-surface-container,#232529);border-radius:16px;overflow:hidden;">
           <div class="md3-list-item" id="setWallpaperSourceRow" data-test="wallpaper-source-row" role="button" tabindex="0" style="cursor:pointer;">
             <span class="md3-list-item-text">
@@ -968,7 +968,7 @@ export function initWallpaperPage(container) {
         <div class="theme-nav-row static" id="setNavWallpaperRow" style="display:flex;align-items:center;gap:14px;padding:12px 16px;background:var(--md-surface-container,#232529);border-radius:18px;">
           <div class="theme-nav-preview" id="setNavWallpaperThumb" style="width:54px;height:72px;border-radius:10px;background-size:cover;background-position:center;border:1px solid var(--md-outline-variant,rgba(255,255,255,0.12));flex:none;"></div>
           <div class="theme-nav-texts" style="flex:1;">
-            <div class="theme-nav-title" style="font-size:15px;font-weight:var(--md-typescale-title-medium-weight);color:var(--md-on-surface);">当前壁纸</div>
+            <div class="theme-nav-title" style="font-size:var(--md-typescale-body-medium-size);font-weight:var(--md-typescale-title-medium-weight);color:var(--md-on-surface);">当前壁纸</div>
             <div class="theme-nav-sub" id="setNavWallpaperSub" style="font-size:12px;color:var(--md-on-surface-variant);margin-top:3px;">静态 / 动态 / 视频</div>
           </div>
         </div>
@@ -976,17 +976,17 @@ export function initWallpaperPage(container) {
 
       <!-- 外观模式 -->
       <div class="theme-section theme-mode-section" style="margin-bottom:20px;">
-        <div class="theme-section-label" style="font-size:13px;font-weight:var(--md-typescale-title-medium-weight);color:var(--md-primary);margin:0 4px 8px;">外观模式</div>
+        <div class="theme-section-label" style="font-size:var(--md-typescale-body-small-size);font-weight:var(--md-typescale-title-medium-weight);color:var(--md-primary);margin:0 4px 8px;">外观模式</div>
         <div class="theme-mode-row" id="setThemeModeRow" style="display:flex;gap:8px;background:var(--md-surface-container,#232529);padding:4px;border-radius:14px;">
-          <div class="theme-mode-opt" data-mode="auto" style="flex:1;text-align:center;padding:10px 0;font-size:13px;font-weight:var(--md-typescale-title-medium-weight);border-radius:10px;cursor:pointer;color:var(--md-on-surface-variant);">跟随系统</div>
-          <div class="theme-mode-opt" data-mode="light" style="flex:1;text-align:center;padding:10px 0;font-size:13px;font-weight:var(--md-typescale-title-medium-weight);border-radius:10px;cursor:pointer;color:var(--md-on-surface-variant);">浅色</div>
-          <div class="theme-mode-opt" data-mode="dark" style="flex:1;text-align:center;padding:10px 0;font-size:13px;font-weight:var(--md-typescale-title-medium-weight);border-radius:10px;cursor:pointer;color:var(--md-on-surface-variant);">深色</div>
+          <div class="theme-mode-opt" data-mode="auto" style="flex:1;text-align:center;padding:10px 0;font-size:var(--md-typescale-body-small-size);font-weight:var(--md-typescale-title-medium-weight);border-radius:10px;cursor:pointer;color:var(--md-on-surface-variant);">跟随系统</div>
+          <div class="theme-mode-opt" data-mode="light" style="flex:1;text-align:center;padding:10px 0;font-size:var(--md-typescale-body-small-size);font-weight:var(--md-typescale-title-medium-weight);border-radius:10px;cursor:pointer;color:var(--md-on-surface-variant);">浅色</div>
+          <div class="theme-mode-opt" data-mode="dark" style="flex:1;text-align:center;padding:10px 0;font-size:var(--md-typescale-body-small-size);font-weight:var(--md-typescale-title-medium-weight);border-radius:10px;cursor:pointer;color:var(--md-on-surface-variant);">深色</div>
         </div>
       </div>
 
       <!-- v7.81 壁纸实时模糊（全局开关） -->
       <div class="theme-section" style="margin-bottom:20px;">
-        <div class="theme-section-label" style="font-size:13px;font-weight:var(--md-typescale-title-medium-weight);color:var(--md-primary);margin:0 4px 8px;">壁纸实时模糊</div>
+        <div class="theme-section-label" style="font-size:var(--md-typescale-body-small-size);font-weight:var(--md-typescale-title-medium-weight);color:var(--md-primary);margin:0 4px 8px;">壁纸实时模糊</div>
         <div style="background:var(--md-surface-container,#232529);border-radius:16px;overflow:hidden;">
           <div class="md3-list-item" style="cursor:default;">
             <span class="md3-list-item-text">
@@ -1005,11 +1005,11 @@ export function initWallpaperPage(container) {
 
       <!-- v9.94 #33 Monet 动态取色（AOSP SystemUI monеt ColorScheme / Material You） -->
       <div class="theme-section" style="margin-bottom:20px;" data-test="monet-section">
-        <div class="theme-section-label" style="font-size:13px;font-weight:var(--md-typescale-title-medium-weight);color:var(--md-primary);margin:0 4px 8px;">动态取色</div>
+        <div class="theme-section-label" style="font-size:var(--md-typescale-body-small-size);font-weight:var(--md-typescale-title-medium-weight);color:var(--md-primary);margin:0 4px 8px;">动态取色</div>
         <div style="background:var(--md-surface-container,#232529);border-radius:18px;padding:14px 16px;">
           <div style="display:flex;align-items:center;gap:12px;">
             <div style="flex:1;min-width:0;">
-              <div style="font-size:15px;font-weight:var(--md-typescale-title-medium-weight);color:var(--md-on-surface);">壁纸取色主题</div>
+              <div style="font-size:var(--md-typescale-body-medium-size);font-weight:var(--md-typescale-title-medium-weight);color:var(--md-on-surface);">壁纸取色主题</div>
               <div id="setMonetSub" style="font-size:12px;color:var(--md-on-surface-variant);margin-top:3px;">从壁纸提取调色板，全系统 UI 跟随（Material You）</div>
             </div>
             <label class="md3-switch"><input type="checkbox" id="setMonetSwitch" data-test="monet-switch" aria-label="Monet 动态取色"><span class="slider"><span class="thumb"></span></span></label>
@@ -1024,11 +1024,11 @@ export function initWallpaperPage(container) {
 
       <!-- v11.50 #50 ColorBlendr 式主题色自定义（手动配色覆盖层，优先于壁纸取色） -->
       <div class="theme-section" style="margin-bottom:20px;" data-test="theme-color-section">
-        <div class="theme-section-label" style="font-size:13px;font-weight:var(--md-typescale-title-medium-weight);color:var(--md-primary);margin:0 4px 8px;">主题色</div>
+        <div class="theme-section-label" style="font-size:var(--md-typescale-body-small-size);font-weight:var(--md-typescale-title-medium-weight);color:var(--md-primary);margin:0 4px 8px;">主题色</div>
         <div style="background:var(--md-surface-container,#232529);border-radius:18px;padding:14px 16px;">
           <div style="display:flex;align-items:center;gap:12px;">
             <div style="flex:1;min-width:0;">
-              <div style="font-size:15px;font-weight:var(--md-typescale-title-medium-weight);color:var(--md-on-surface);">自定义配色</div>
+              <div style="font-size:var(--md-typescale-body-medium-size);font-weight:var(--md-typescale-title-medium-weight);color:var(--md-on-surface);">自定义配色</div>
               <div id="setThemeColorSub" data-test="theme-color-sub" style="font-size:12px;color:var(--md-on-surface-variant);margin-top:3px;">手动配色覆盖 Material You 取色（ColorBlendr 式）</div>
             </div>
             <label class="md3-switch"><input type="checkbox" id="setThemeColorSwitch" data-test="theme-color-switch" aria-label="自定义配色"><span class="slider"><span class="thumb"></span></span></label>
@@ -1041,7 +1041,7 @@ export function initWallpaperPage(container) {
               <input type="color" id="setThemeColorBlendA" value="#0B57D0" aria-label="端色 A" style="width:36px;height:36px;border:none;border-radius:8px;background:none;cursor:pointer;padding:0;">
               <span style="font-size:12px;color:var(--md-on-surface-variant);">→</span>
               <input type="color" id="setThemeColorBlendB" value="#984061" aria-label="端色 B" style="width:36px;height:36px;border:none;border-radius:8px;background:none;cursor:pointer;padding:0;">
-              <button id="setThemeColorBlendApply" data-test="theme-color-blend-apply" style="margin-left:auto;padding:7px 14px;border-radius:999px;border:1px solid var(--md-outline-variant,rgba(255,255,255,0.2));background:transparent;color:var(--md-on-surface);font-size:13px;cursor:pointer;">用中点色</button>
+              <button id="setThemeColorBlendApply" data-test="theme-color-blend-apply" style="margin-left:auto;padding:7px 14px;border-radius:999px;border:1px solid var(--md-outline-variant,rgba(255,255,255,0.2));background:transparent;color:var(--md-on-surface);font-size:var(--md-typescale-body-small-size);cursor:pointer;">用中点色</button>
             </div>
             <div id="setThemeColorBlendStrip" data-test="theme-color-blend-strip" style="display:flex;height:18px;border-radius:6px;overflow:hidden;margin-top:8px;"></div>
           </div>
@@ -1053,8 +1053,8 @@ export function initWallpaperPage(container) {
           </div>
           <input type="file" id="setThemeColorImport" accept=".json,application/json" hidden data-test="theme-color-import">
           <div style="display:flex;gap:8px;margin-top:14px;">
-            <button id="setThemeColorImportBtn" data-test="theme-color-import-btn" style="flex:1;padding:10px 12px;border-radius:12px;border:1px solid var(--md-outline-variant,rgba(255,255,255,0.2));background:var(--md-surface-container-high,#2f3136);color:var(--md-on-surface);font-size:13px;cursor:pointer;">导入社区主题 .json</button>
-            <button id="setThemeColorResetBtn" data-test="theme-color-reset-btn" style="flex:1;padding:10px 12px;border-radius:12px;border:1px solid var(--md-outline-variant,rgba(255,255,255,0.2));background:transparent;color:var(--md-on-surface);font-size:13px;cursor:pointer;">重置为壁纸取色</button>
+            <button id="setThemeColorImportBtn" data-test="theme-color-import-btn" style="flex:1;padding:10px 12px;border-radius:12px;border:1px solid var(--md-outline-variant,rgba(255,255,255,0.2));background:var(--md-surface-container-high,#2f3136);color:var(--md-on-surface);font-size:var(--md-typescale-body-small-size);cursor:pointer;">导入社区主题 .json</button>
+            <button id="setThemeColorResetBtn" data-test="theme-color-reset-btn" style="flex:1;padding:10px 12px;border-radius:12px;border:1px solid var(--md-outline-variant,rgba(255,255,255,0.2));background:transparent;color:var(--md-on-surface);font-size:var(--md-typescale-body-small-size);cursor:pointer;">重置为壁纸取色</button>
           </div>
           <div class="theme-section-hint" style="font-size:var(--md-typescale-label-small-size);color:var(--md-on-surface-variant);margin:8px 4px 0;opacity:0.8;line-height:1.6;">
             ColorBlendr（GPL-3.0）语义移植：预设八色 / MONET 十风格（≈ 为 web 近似档）/ 双端 HCT 混色 /
@@ -1066,7 +1066,7 @@ export function initWallpaperPage(container) {
 
       <!-- 程序化动态壁纸 -->
       <div class="theme-section" style="margin-bottom:20px;">
-        <div class="theme-section-label" style="font-size:13px;font-weight:var(--md-typescale-title-medium-weight);color:var(--md-primary);margin:0 4px 8px;display:flex;align-items:center;justify-content:space-between;">
+        <div class="theme-section-label" style="font-size:var(--md-typescale-body-small-size);font-weight:var(--md-typescale-title-medium-weight);color:var(--md-primary);margin:0 4px 8px;display:flex;align-items:center;justify-content:space-between;">
           <span>程序化动态壁纸</span>
           <span class="theme-live-badge" style="font-size:var(--md-typescale-label-small-size);padding:2px 6px;border-radius:6px;background:hsl(var(--md-h,215) 80% 55% / 0.18);color:hsl(var(--md-h,215) 85% 65%);">实时渲染 · 高清</span>
         </div>
@@ -1076,13 +1076,13 @@ export function initWallpaperPage(container) {
 
       <!-- 静态壁纸精选库 -->
       <div class="theme-section" style="margin-bottom:20px;">
-        <div class="theme-section-label" style="font-size:13px;font-weight:var(--md-typescale-title-medium-weight);color:var(--md-primary);margin:0 4px 8px;">静态壁纸 · 精选库</div>
+        <div class="theme-section-label" style="font-size:var(--md-typescale-body-small-size);font-weight:var(--md-typescale-title-medium-weight);color:var(--md-primary);margin:0 4px 8px;">静态壁纸 · 精选库</div>
         <div class="theme-wallpapers-grid compact" id="setWallpapersGrid" style="display:grid;grid-template-columns:repeat(3, 1fr);gap:10px;"></div>
       </div>
 
       <!-- 自定义壁纸 -->
       <div class="theme-section" style="margin-bottom:20px;">
-        <div class="theme-section-label" style="font-size:13px;font-weight:var(--md-typescale-title-medium-weight);color:var(--md-primary);margin:0 4px 8px;">自定义壁纸</div>
+        <div class="theme-section-label" style="font-size:var(--md-typescale-body-small-size);font-weight:var(--md-typescale-title-medium-weight);color:var(--md-primary);margin:0 4px 8px;">自定义壁纸</div>
         <button class="theme-upload-zone" id="setUploadBtn" style="width:100%;display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--md-surface-container,#232529);border:1.5px dashed var(--md-outline-variant,rgba(255,255,255,0.2));border-radius:16px;cursor:pointer;color:var(--md-on-surface);text-align:left;">
           ${ICONS.folder}
           <span style="display:flex;flex-direction:column;gap:3px;">
@@ -1094,13 +1094,13 @@ export function initWallpaperPage(container) {
 
       <!-- v9.94 #187 自定义字体：单文件 + zip 多字重字体包（JSZip 复用既有 vendor） -->
       <div class="theme-section" style="margin-bottom:20px;" data-test="font-section">
-        <div class="theme-section-label" style="font-size:13px;font-weight:var(--md-typescale-title-medium-weight);color:var(--md-primary);margin:0 4px 8px;">字体</div>
+        <div class="theme-section-label" style="font-size:var(--md-typescale-body-small-size);font-weight:var(--md-typescale-title-medium-weight);color:var(--md-primary);margin:0 4px 8px;">字体</div>
         <div style="background:var(--md-surface-container,#232529);border-radius:18px;padding:12px 16px;display:flex;align-items:center;gap:14px;margin-bottom:10px;">
           <div style="flex:1;min-width:0;">
-            <div style="font-size:15px;font-weight:var(--md-typescale-title-medium-weight);color:var(--md-on-surface);">当前字体</div>
+            <div style="font-size:var(--md-typescale-body-medium-size);font-weight:var(--md-typescale-title-medium-weight);color:var(--md-on-surface);">当前字体</div>
             <div id="setFontSub" data-test="font-status" style="font-size:12px;color:var(--md-on-surface-variant);margin-top:3px;">系统默认</div>
           </div>
-          <button id="setFontClearBtn" data-test="font-clear" style="display:none;flex:none;padding:7px 14px;border-radius:999px;border:1px solid var(--md-outline-variant,rgba(255,255,255,0.2));background:transparent;color:var(--md-on-surface);font-size:13px;cursor:pointer;">恢复默认</button>
+          <button id="setFontClearBtn" data-test="font-clear" style="display:none;flex:none;padding:7px 14px;border-radius:999px;border:1px solid var(--md-outline-variant,rgba(255,255,255,0.2));background:transparent;color:var(--md-on-surface);font-size:var(--md-typescale-body-small-size);cursor:pointer;">恢复默认</button>
         </div>
         <button class="theme-upload-zone" id="setFontUploadBtn" data-test="font-upload" style="width:100%;display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--md-surface-container,#232529);border:1.5px dashed var(--md-outline-variant,rgba(255,255,255,0.2));border-radius:16px;cursor:pointer;color:var(--md-on-surface);text-align:left;">
           ${ICONS.folder}
@@ -1119,7 +1119,7 @@ export function initWallpaperPage(container) {
            路径映射；本 sheet 即二级菜单元，双节内点选即时应用、锁定屏实时反映）。
            写路径 window.__lockClockFaces（lock-screen.js 暴露唯一持久化入口，零 import）。 -->
       <div class="theme-section" style="margin-bottom:20px;" data-test="lockclock-section">
-        <div class="theme-section-label" style="font-size:13px;font-weight:var(--md-typescale-title-medium-weight);color:var(--md-primary);margin:0 4px 8px;">锁屏时钟</div>
+        <div class="theme-section-label" style="font-size:var(--md-typescale-body-small-size);font-weight:var(--md-typescale-title-medium-weight);color:var(--md-primary);margin:0 4px 8px;">锁屏时钟</div>
         <div style="background:var(--md-surface-container,#232529);border-radius:18px;padding:12px 16px;">
           <div style="font-size:var(--md-typescale-body-medium-size);font-weight:var(--md-typescale-title-medium-weight);color:var(--md-on-surface);margin-bottom:10px;">时钟样式</div>
           <div id="lockFaceGrid" data-test="lockface-grid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;"></div>
@@ -1753,16 +1753,16 @@ export function initWallpaperPage(container) {
         /* 2026-12-12 全库去旧改新：.axis-slider 自定义 6×40 竖柄 / 4px 轨道整段退役，
    几何唯一取自 _shared/m3e-controls.css 的 .mdslider（实验田 4×44 / 16dp / 6dp 间隙）。 */
 #clockAxesPanel .axis-slider { flex: 1; min-width: 0; }
-        #clockAxesPanel .axis-chip { border: 1.5px solid var(--md-outline-variant, rgba(128,128,128,0.35)); background: var(--md-surface-container, rgba(128,128,128,0.08)); color: var(--md-on-surface); border-radius: 999px; padding: 5px 12px; font-size: 11.5px; cursor: pointer; white-space: nowrap; }
+        #clockAxesPanel .axis-chip { border: 1.5px solid var(--md-outline-variant, rgba(128,128,128,0.35)); background: var(--md-surface-container, rgba(128,128,128,0.08)); color: var(--md-on-surface); border-radius: 999px; padding: 5px 12px; font-size: var(--md-typescale-label-small-size); cursor: pointer; white-space: nowrap; }
         #clockAxesPanel .axis-chip:active { transform: scale(0.96); }
         #clockAxesPanel .axis-row { display: flex; align-items: center; gap: 12px; }
-        #clockAxesPanel .axis-label { width: 64px; font-size: 11.5px; color: var(--md-on-surface-variant); flex-shrink: 0; }
-        #clockAxesPanel .axis-val { width: 44px; text-align: right; font-size: 11.5px; font-variant-numeric: tabular-nums; color: var(--md-on-surface-variant); flex-shrink: 0; }
+        #clockAxesPanel .axis-label { width: 64px; font-size: var(--md-typescale-label-small-size); color: var(--md-on-surface-variant); flex-shrink: 0; }
+        #clockAxesPanel .axis-val { width: 44px; text-align: right; font-size: var(--md-typescale-label-small-size); font-variant-numeric: tabular-nums; color: var(--md-on-surface-variant); flex-shrink: 0; }
       </style>
       <div id="clockAxesPanel" data-test="clock-axes-panel" style="margin-top:14px;padding:14px;border-radius:16px;background:var(--md-surface-container-low,rgba(128,128,128,0.06));">
         <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;">
-          <div style="font-size:13px;font-weight:var(--md-typescale-title-medium-weight);color:var(--md-on-surface);">五轴自由调节<span style="font-size:var(--md-typescale-label-small-size);font-weight:var(--md-typescale-body-large-weight);color:var(--md-on-surface-variant);margin-left:8px;">Google Sans Flex 可变字体 · 锁屏大时钟与时钟应用全局同步</span></div>
-          <button id="axesResetBtn" data-test="axes-reset" style="border:none;background:transparent;color:var(--md-primary);font-size:11.5px;cursor:pointer;flex-shrink:0;">恢复默认</button>
+          <div style="font-size:var(--md-typescale-body-small-size);font-weight:var(--md-typescale-title-medium-weight);color:var(--md-on-surface);">五轴自由调节<span style="font-size:var(--md-typescale-label-small-size);font-weight:var(--md-typescale-body-large-weight);color:var(--md-on-surface-variant);margin-left:8px;">Google Sans Flex 可变字体 · 锁屏大时钟与时钟应用全局同步</span></div>
+          <button id="axesResetBtn" data-test="axes-reset" style="border:none;background:transparent;color:var(--md-primary);font-size:var(--md-typescale-label-small-size);cursor:pointer;flex-shrink:0;">恢复默认</button>
         </div>
         <div style="display:flex;align-items:center;gap:16px;margin:10px 0 12px;">
           <div id="axesPreview" data-test="axes-preview" style="min-width:150px;padding:10px 16px;border-radius:14px;background:var(--md-surface-container-high,rgba(128,128,128,0.10));font-family:'GoogleSansFlex',monospace;font-size:var(--md-typescale-display-medium-size);line-height:1.1;font-variant-numeric:tabular-nums;color:var(--md-on-surface);">10:08</div>

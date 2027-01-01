@@ -24,7 +24,7 @@ export default {
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
             <div class="md3-card" style="padding:16px;text-align:left;position:relative;overflow:hidden;">
               <div style="display:flex;justify-content:space-between;align-items:center;">
-                <span style="font-size:13px;color:var(--md-on-surface-variant,#9a9b9e);font-weight:var(--md-typescale-title-medium-weight);">步数</span>
+                <span style="font-size:var(--md-typescale-body-small-size);color:var(--md-on-surface-variant,#9a9b9e);font-weight:var(--md-typescale-title-medium-weight);">步数</span>
                 <span style="font-size:var(--md-typescale-body-large-size);">${ICONS.directions_walk}</span>
               </div>
               <div style="font-size:var(--md-typescale-headline-medium-size);font-weight:var(--md-typescale-title-large-weight);color:var(--md-accent,#ff7597);font-family:var(--md-font-num);margin:8px 0 2px;">8,427</div>
@@ -36,7 +36,7 @@ export default {
 
             <div class="md3-card" style="padding:16px;text-align:left;position:relative;overflow:hidden;">
               <div style="display:flex;justify-content:space-between;align-items:center;">
-                <span style="font-size:13px;color:var(--md-on-surface-variant,#9a9b9e);font-weight:var(--md-typescale-title-medium-weight);">运动距离</span>
+                <span style="font-size:var(--md-typescale-body-small-size);color:var(--md-on-surface-variant,#9a9b9e);font-weight:var(--md-typescale-title-medium-weight);">运动距离</span>
                 <span style="font-size:var(--md-typescale-body-large-size);">${ICONS.location_on}</span>
               </div>
               <div style="font-size:var(--md-typescale-headline-medium-size);font-weight:var(--md-typescale-title-large-weight);color:var(--md-primary,hsl(var(--md-h,215) 85% 70%));font-family:var(--md-font-num);margin:8px 0 2px;">5.6 <span style="font-size:var(--md-typescale-body-medium-size);font-weight:var(--md-typescale-title-medium-weight);">km</span></div>
@@ -48,7 +48,7 @@ export default {
 
             <div class="md3-card" style="padding:16px;text-align:left;position:relative;overflow:hidden;">
               <div style="display:flex;justify-content:space-between;align-items:center;">
-                <span style="font-size:13px;color:var(--md-on-surface-variant,#9a9b9e);font-weight:var(--md-typescale-title-medium-weight);">活动千卡</span>
+                <span style="font-size:var(--md-typescale-body-small-size);color:var(--md-on-surface-variant,#9a9b9e);font-weight:var(--md-typescale-title-medium-weight);">活动千卡</span>
                 <span style="font-size:var(--md-typescale-body-large-size);">${ICONS.local_fire_department}</span>
               </div>
               <div style="font-size:var(--md-typescale-headline-medium-size);font-weight:var(--md-typescale-title-large-weight);color:#ffb74d;font-family:var(--md-font-num);margin:8px 0 2px;">372 <span style="font-size:var(--md-typescale-body-medium-size);font-weight:var(--md-typescale-title-medium-weight);">kcal</span></div>
@@ -60,7 +60,7 @@ export default {
 
             <div class="md3-card" style="padding:16px;text-align:left;position:relative;overflow:hidden;">
               <div style="display:flex;justify-content:space-between;align-items:center;">
-                <span style="font-size:13px;color:var(--md-on-surface-variant,#9a9b9e);font-weight:var(--md-typescale-title-medium-weight);">睡眠分析</span>
+                <span style="font-size:var(--md-typescale-body-small-size);color:var(--md-on-surface-variant,#9a9b9e);font-weight:var(--md-typescale-title-medium-weight);">睡眠分析</span>
                 <span style="font-size:var(--md-typescale-body-large-size);">${ICONS.bedtime}</span>
               </div>
               <div style="font-size:var(--md-typescale-headline-medium-size);font-weight:var(--md-typescale-title-large-weight);color:var(--md-success,#a8f5bb);font-family:var(--md-font-num);margin:8px 0 2px;">7h 22m</div>

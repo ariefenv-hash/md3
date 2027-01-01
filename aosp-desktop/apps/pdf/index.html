@@ -61,8 +61,8 @@
     font-variant-numeric: tabular-nums; font-family: var(--md-font-num, var(--md-font, system-ui, sans-serif));
   }
   #pageInput:focus { border-color: var(--accent); }
-  #pageTotal { font-size: 11.5px; color: var(--text-sub); font-variant-numeric: tabular-nums; flex: 0 0 auto; font-family: var(--md-font-num, var(--md-font, system-ui, sans-serif)); }
-  #zoomLabel { font-size: 11.5px; color: var(--text-sub); min-width: 40px; text-align: center;
+  #pageTotal { font-size: var(--md-typescale-label-small-size); color: var(--text-sub); font-variant-numeric: tabular-nums; flex: 0 0 auto; font-family: var(--md-font-num, var(--md-font, system-ui, sans-serif)); }
+  #zoomLabel { font-size: var(--md-typescale-label-small-size); color: var(--text-sub); min-width: 40px; text-align: center;
                font-variant-numeric: tabular-nums; flex: 0 0 auto; }
   #searchBox {
     width: 150px; flex: 0 0 auto; background: var(--panel); color: var(--text);
@@ -89,7 +89,7 @@
   #main { flex: 1; display: flex; min-height: 0; }
   .pane { flex: 1 1 50%; min-width: 0; display: flex; flex-direction: column; }
   .pane h2 {
-    font-size: 11.5px; font-weight: var(--md-typescale-title-medium-weight); color: var(--text-sub); letter-spacing: .6px;
+    font-size: var(--md-typescale-label-small-size); font-weight: var(--md-typescale-title-medium-weight); color: var(--text-sub); letter-spacing: .6px;
     padding: 4px 12px 6px; text-transform: uppercase;
   }
   #sidePane { padding: 0 8px 8px 10px; }
@@ -120,7 +120,7 @@
   .empty { color: var(--text-sub); font-size: 12px; text-align: center; padding: 18px 12px; animation: pdf-empty-in var(--md-duration-slow-effects, 300ms) var(--md-easing-emphasized-decelerate, cubic-bezier(0.05,0.7,0.1,1)) both; }
   .dirhead {
     display: flex; align-items: center; gap: 8px; padding: 9px 10px 5px;
-    color: var(--accent); font-size: 11.5px; font-weight: 700; letter-spacing: .5px;
+    color: var(--accent); font-size: var(--md-typescale-label-small-size); font-weight: 700; letter-spacing: .5px;
   }
 
   #viewPane { padding: 0 10px 8px 8px; }
@@ -168,7 +168,7 @@
     #tabs { display: none; }
     /* 平板真分栏：左文件/目录/搜索 | 右阅读区（准入③） */
   }
-  #statline { padding: 0 14px 6px; font-size: 11.5px; color: var(--text-sub); display: flex; gap: 12px; flex-wrap: wrap; }
+  #statline { padding: 0 14px 6px; font-size: var(--md-typescale-label-small-size); color: var(--text-sub); display: flex; gap: 12px; flex-wrap: wrap; }
 
   #toast {
     position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%) translateY(8px);

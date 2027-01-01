@@ -58,8 +58,8 @@
                    gap: 10px; padding: 22px 20px; box-shadow: 0 6px 22px rgba(0,0,0,.16); }
         .wd-face.back { transform: rotateY(180deg); }
         .wd-word { font-size: clamp(30px, 8.4vw, 42px); font-weight: 700; letter-spacing: .4px; line-height: 1.1; text-align: center; }
-        .wd-uk { font-size: 13px; color: var(--wd-dim); letter-spacing: .3px; min-height: 16px; }
-        .wd-pos { font-size: 13px; color: var(--wd-dim); font-style: italic; }
+        .wd-uk { font-size: var(--md-typescale-body-small-size); color: var(--wd-dim); letter-spacing: .3px; min-height: 16px; }
+        .wd-pos { font-size: var(--md-typescale-body-small-size); color: var(--wd-dim); font-style: italic; }
         .wd-meaning { font-size: clamp(19px, 5.2vw, 25px); font-weight: 700; text-align: center; line-height: 1.4; }
         .wd-reminder { font-size: var(--md-typescale-body-small-size); color: var(--wd-dim); }
         .wd-hint { position: absolute; bottom: 14px; left: 0; right: 0; text-align: center;
@@ -79,7 +79,7 @@
         /* ---------- 三键：认识 / 模糊 / 不认识（#28 原文） ---------- */
         .wd-actions { display: flex; gap: 10px; }
         .wd-btn { flex: 1; height: 48px; border-radius: var(--md-r-full, 999px); border: none; cursor: pointer;
-                  font-size: 15px; font-weight: 700; font-family: inherit;
+                  font-size: var(--md-typescale-body-medium-size); font-weight: 700; font-family: inherit;
                   transition: transform 130ms var(--md-easing-spring-legacy, cubic-bezier(.34,1.56,.64,1)), filter 130ms; }
         /* §7.30：按压反馈已由下方 V4 状态层（#306 批 2）承担，退役叠加的裸亮度 */
         .wd-btn:active { transform: scale(.94); }
@@ -93,7 +93,7 @@
         .wd-app[data-wd-state="done"] .wd-cardzone,
         .wd-app[data-wd-state="done"] .wd-actions { display: none; }
         .wd-done-title { font-size: var(--md-typescale-headline-small-size); font-weight: 700; }
-        .wd-done-sub { font-size: 13px; color: var(--wd-dim); line-height: 1.8; }
+        .wd-done-sub { font-size: var(--md-typescale-body-small-size); color: var(--wd-dim); line-height: 1.8; }
         .wd-done-sub b { color: var(--wd-accent); }
         /* 新卡入场（rx-pop 同款手感） */
         @keyframes wd-pop { 0% { transform: scale(.92); opacity: .4; } 62% { transform: scale(1.03); opacity: 1; } 100% { transform: scale(1); } }

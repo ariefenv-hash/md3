@@ -359,7 +359,7 @@ html, body {
   border-radius: 10px;
   display: flex; align-items: center; justify-content: center;
 }
-.info-card-title { font-size: 13px; font-weight: var(--md-typescale-title-medium-weight); color: var(--md-on-surface); }
+.info-card-title { font-size: var(--md-typescale-body-small-size); font-weight: var(--md-typescale-title-medium-weight); color: var(--md-on-surface); }
 .info-card-value { font-family: 'Google Sans'; font-size: 26px; font-weight: var(--md-typescale-title-medium-weight); color: var(--md-on-surface); line-height: 1.1; }
 .info-card-sub { font-size: var(--md-typescale-body-small-size); color: var(--md-on-surface-variant); margin-top: 4px; }
 
@@ -488,7 +488,7 @@ html, body {
       <div style="width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,var(--primary),var(--tertiary));display:flex;align-items:center;justify-content:center;box-shadow:0 1px 3px rgba(0,0,0,0.15);">
         <span class="material-symbols-rounded" style="font-size:var(--md-typescale-body-large-size);color:var(--on-primary)">language</span>
       </div>
-      <span style="font-family:'Google Sans';font-weight:var(--md-typescale-title-medium-weight);font-size:13px;color:var(--on-surface)">Mirror</span>
+      <span style="font-family:'Google Sans';font-weight:var(--md-typescale-title-medium-weight);font-size:var(--md-typescale-body-small-size);color:var(--on-surface)">Mirror</span>
     </div>
     <!-- 标签列表 -->
     <div id="tabList" class="tab-list"></div>
@@ -575,7 +575,7 @@ html, body {
         <!-- Logo -->
         <div class="text-center mb-8">
           <div class="logo mb-2">Mirror</div>
-          <p style="color:var(--on-surface-variant);font-size:13px;letter-spacing:0.02em;">Material Design 3 · 极简浏览体验</p>
+          <p style="color:var(--on-surface-variant);font-size:var(--md-typescale-body-small-size);letter-spacing:0.02em;">Material Design 3 · 极简浏览体验</p>
         </div>
         
         <!-- 搜索栏 -->
@@ -745,7 +745,7 @@ function renderTabs() {
     return `
       <div class="tab ${isActive ? 'active' : ''}" data-id="${t.id}" onclick="switchTab(${t.id})" title="${t.url === 'about:blank' ? '新标签页' : t.url}" aria-label="${t.url === 'about:blank' ? '新标签页' : t.url}">
         <span class="tab-icon"><span class="material-symbols-rounded">${t.favicon || 'language'}</span></span>
-        <span style="flex:1;font-weight:${isActive ? '500' : '400'};font-size:13px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${t.title}</span>
+        <span style="flex:1;font-weight:${isActive ? '500' : '400'};font-size:var(--md-typescale-body-small-size);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${t.title}</span>
         <button class="tab-close" onclick="event.stopPropagation();closeTab(${t.id})" title="关闭" aria-label="关闭标签页">
           <span class="material-symbols-rounded">close</span>
         </button>

@@ -12,11 +12,11 @@ import{ICONS as a}from"../icons.js";window.__mailFabMenu=function(t){var i=t.clo
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
                 <div style="display:flex;align-items:center;gap:8px;">
                   <div class="mail-unread" style="width:8px;height:8px;border-radius:50%;background:var(--md-primary);"></div>
-                  <span style="font-size:15px;font-weight:var(--md-typescale-title-medium-weight);color:var(--md-on-surface);">GitHub</span>
+                  <span style="font-size:var(--md-typescale-body-medium-size);font-weight:var(--md-typescale-title-medium-weight);color:var(--md-on-surface);">GitHub</span>
                 </div>
                 <span style="font-size:12px;color:var(--md-on-surface-variant);">09:24</span>
               </div>
-              <div style="font-size:13px;font-weight:var(--md-typescale-title-medium-weight);color:var(--md-primary);margin-bottom:2px;">[PR] Fix spring animation overflow bug \u2014 \u5DF2\u5408\u5E76</div>
+              <div style="font-size:var(--md-typescale-body-small-size);font-weight:var(--md-typescale-title-medium-weight);color:var(--md-primary);margin-bottom:2px;">[PR] Fix spring animation overflow bug \u2014 \u5DF2\u5408\u5E76</div>
               <div style="font-size:12px;color:var(--md-on-surface-variant);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">\u4F60\u7684 Pull Request #142 \u5DF2\u88AB\u6279\u51C6\u5E76\u5408\u5E76\u5230 main \u5206\u652F...</div>
             </div>
 
@@ -24,11 +24,11 @@ import{ICONS as a}from"../icons.js";window.__mailFabMenu=function(t){var i=t.clo
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
                 <div style="display:flex;align-items:center;gap:8px;">
                   <div class="mail-unread" style="width:8px;height:8px;border-radius:50%;background:transparent;"></div>
-                  <span style="font-size:15px;font-weight:var(--md-typescale-title-medium-weight);color:var(--md-on-surface);">Apple / Google Security</span>
+                  <span style="font-size:var(--md-typescale-body-medium-size);font-weight:var(--md-typescale-title-medium-weight);color:var(--md-on-surface);">Apple / Google Security</span>
                 </div>
                 <span style="font-size:12px;color:var(--md-on-surface-variant);">\u6628\u5929</span>
               </div>
-              <div style="font-size:13px;font-weight:var(--md-typescale-title-medium-weight);color:var(--md-on-surface);margin-bottom:2px;">\u60A8\u7684\u8D26\u53F7\u5728\u65B0\u8BBE\u5907\u4E0A\u767B\u5F55</div>
+              <div style="font-size:var(--md-typescale-body-small-size);font-weight:var(--md-typescale-title-medium-weight);color:var(--md-on-surface);margin-bottom:2px;">\u60A8\u7684\u8D26\u53F7\u5728\u65B0\u8BBE\u5907\u4E0A\u767B\u5F55</div>
               <div style="font-size:12px;color:var(--md-on-surface-variant);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">\u60A8\u7684\u8D26\u53F7\u4E8E 2026-08-12 14:20 \u5728 MacBook Pro (M3) \u4E0A\u6210\u529F\u767B\u5F55...</div>
             </div>
 
@@ -36,11 +36,11 @@ import{ICONS as a}from"../icons.js";window.__mailFabMenu=function(t){var i=t.clo
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
                 <div style="display:flex;align-items:center;gap:8px;">
                   <div class="mail-unread" style="width:8px;height:8px;border-radius:50%;background:transparent;"></div>
-                  <span style="font-size:15px;font-weight:var(--md-typescale-title-medium-weight);color:var(--md-on-surface);">\u56E2\u961F\u5468\u62A5</span>
+                  <span style="font-size:var(--md-typescale-body-medium-size);font-weight:var(--md-typescale-title-medium-weight);color:var(--md-on-surface);">\u56E2\u961F\u5468\u62A5</span>
                 </div>
                 <span style="font-size:12px;color:var(--md-on-surface-variant);">\u5468\u4E00</span>
               </div>
-              <div style="font-size:13px;font-weight:var(--md-typescale-title-medium-weight);color:var(--md-on-surface);margin-bottom:2px;">\u7B2C 32 \u5468\u5DE5\u4F5C\u603B\u7ED3\u4E0E\u4E0B\u5468\u8BA1\u5212</div>
+              <div style="font-size:var(--md-typescale-body-small-size);font-weight:var(--md-typescale-title-medium-weight);color:var(--md-on-surface);margin-bottom:2px;">\u7B2C 32 \u5468\u5DE5\u4F5C\u603B\u7ED3\u4E0E\u4E0B\u5468\u8BA1\u5212</div>
               <div style="font-size:12px;color:var(--md-on-surface-variant);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">1. \u684C\u9762\u6A21\u62DF\u5668\u52A8\u753B\u5F15\u64CE\u91CD\u6784\u5B8C\u6210\uFF1B2. MD3 \u8868\u8FBE\u6027\u6ED1\u5757\u4E0A\u7EBF...</div>
             </div>
           </div>
@@ -78,7 +78,7 @@ import{ICONS as a}from"../icons.js";window.__mailFabMenu=function(t){var i=t.clo
             </div>
             <div style="padding-top:16px;font-size:var(--md-typescale-body-medium-size);line-height:1.6;color:var(--md-on-surface);">
               <p>Hi,</p>
-              <p style="margin:10px 0;">\u4F60\u7684 Pull Request <strong>#142</strong> \u5DF2\u88AB\u6279\u51C6\u5E76\u5408\u5E76\u5230 <code style="background:var(--md-surface-container-highest);padding:2px 8px;border-radius:6px;font-size:13px;color:var(--md-primary);">main</code> \u5206\u652F\u3002</p>
+              <p style="margin:10px 0;">\u4F60\u7684 Pull Request <strong>#142</strong> \u5DF2\u88AB\u6279\u51C6\u5E76\u5408\u5E76\u5230 <code style="background:var(--md-surface-container-highest);padding:2px 8px;border-radius:6px;font-size:var(--md-typescale-body-small-size);color:var(--md-primary);">main</code> \u5206\u652F\u3002</p>
               <p style="margin:10px 0;">\u4FEE\u6539\u5185\u5BB9\uFF1A\u91CD\u6784\u7269\u7406\u5F39\u7C27\u5F15\u64CE\uFF0C\u4F18\u5316\u6587\u4EF6\u5939\u6253\u5F00/\u8FD4\u56DE\u52A8\u753B\u8FDE\u7EED\u6027\uFF0C\u5168\u9762\u9002\u914D Material Design 3 \u8868\u8FBE\u6027\u8BBE\u8BA1\u7CFB\u7EDF\u4E0E\u5B9A\u5236\u5706\u89D2\u95F4\u9699\u6ED1\u5757\u3002</p>
               <p style="margin-top:16px;">\u611F\u8C22\u4F60\u7684\u5353\u8D8A\u8D21\u732E\uFF01${a.auto_awesome}</p>
               <p style="color:var(--md-on-surface-variant);font-size:12px;margin-top:20px;">\u2014 GitHub Notifications</p>
@@ -91,7 +91,7 @@ import{ICONS as a}from"../icons.js";window.__mailFabMenu=function(t){var i=t.clo
             <h2 style="font-size:18px;font-weight:var(--md-typescale-title-medium-weight);line-height:1.4;color:var(--md-on-surface);margin-bottom:12px;">\u60A8\u7684\u8D26\u53F7\u5728\u65B0\u8BBE\u5907\u4E0A\u767B\u5F55</h2>
             <div style="font-size:12px;color:var(--md-on-surface-variant);margin-bottom:16px;">Apple &lt;no_reply@email.apple.com&gt; \xB7 \u6628\u5929 14:30</div>
             <p style="font-size:var(--md-typescale-body-medium-size);line-height:1.6;color:var(--md-on-surface);">\u5C0A\u656C\u7684\u7528\u6237\uFF0C\u60A8\u7684\u8D26\u53F7\u5DF2\u4E8E\u4EE5\u4E0B\u65F6\u95F4\u5728\u4E00\u53F0\u65B0\u8BBE\u5907\u4E0A\u767B\u5F55\uFF1A</p>
-            <div style="background:var(--md-surface-container-high);border-radius:var(--md-r-md);padding:14px;margin:14px 0;font-size:13px;line-height:1.8;">
+            <div style="background:var(--md-surface-container-high);border-radius:var(--md-r-md);padding:14px;margin:14px 0;font-size:var(--md-typescale-body-small-size);line-height:1.8;">
               <div><strong>\u65E5\u671F\uFF1A</strong>2026 \u5E74 8 \u6708 12 \u65E5 14:20</div>
               <div><strong>\u8BBE\u5907\uFF1A</strong>MacBook Pro (M3 Max)</div>
               <div><strong>\u4F4D\u7F6E\uFF1A</strong>\u4E2D\u56FD\u4E0A\u6D77 (IP: 218.80.xxx.xxx)</div>

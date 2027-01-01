@@ -1,4 +1,4 @@
-import{ICONS as e}from"../icons.js";const t=e;import{normalizeCatalog as a,isUsableCatalog as i,CATALOG_URL as r,CDN_CATALOG_URL as s,catalogFetchChain as n,compareVersions as o}from"../pkg/pkg-catalog.js";import{filterChainByHealth as d,blockSource as l,reviveSource as c}from"../pkg/cdn-health.js";typeof window<"u"&&(window.__asCatalogCore={normalizeCatalog:a,isUsableCatalog:i,CATALOG_URL:r,CDN_CATALOG_URL:s,catalogFetchChain:n,compareVersions:o,filterChainByHealth:d,blockSource:l,reviveSource:c});export default{id:"appstore",name:"\u5E94\u7528\u5546\u5E97",pages:[{title:"\u5E94\u7528\u5546\u5E97",content:`
+import{ICONS as e}from"../icons.js";const t=e;import{normalizeCatalog as a,isUsableCatalog as i,CATALOG_URL as s,CDN_CATALOG_URL as r,catalogFetchChain as n,compareVersions as o}from"../pkg/pkg-catalog.js";import{filterChainByHealth as d,blockSource as l,reviveSource as c}from"../pkg/cdn-health.js";typeof window<"u"&&(window.__asCatalogCore={normalizeCatalog:a,isUsableCatalog:i,CATALOG_URL:s,CDN_CATALOG_URL:r,catalogFetchChain:n,compareVersions:o,filterChainByHealth:d,blockSource:l,reviveSource:c});export default{id:"appstore",name:"\u5E94\u7528\u5546\u5E97",pages:[{title:"\u5E94\u7528\u5546\u5E97",content:`
         <style>
           .as-grid { display: grid; grid-template-columns: 1fr; gap: 16px; padding: 16px 0; }
           @media (min-width: 768px) {
@@ -11,14 +11,14 @@ import{ICONS as e}from"../icons.js";const t=e;import{normalizeCatalog as a,isUsa
             background:var(--md-primary, #a8c8ff); }
           .as-state[data-as-mode="down"] .as-dot { background:var(--md-error, #b3261e); }
           .as-state[data-as-mode="loading"] .as-dot { opacity:.45; }
-          .as-sec-title { font-size:15px; font-weight:var(--md-typescale-title-medium-weight); color:var(--md-on-surface, #e8eaf0); margin:2px 0 10px; }
+          .as-sec-title { font-size:var(--md-typescale-body-medium-size); font-weight:var(--md-typescale-title-medium-weight); color:var(--md-on-surface, #e8eaf0); margin:2px 0 10px; }
           .as-row { cursor:pointer; }
           .as-thumb { width:44px; height:44px; border-radius:12px; flex:none; display:flex; align-items:center;
             justify-content:center; font-size:20px; font-weight:var(--md-typescale-title-medium-weight); color:var(--md-on-primary, #062e5f);
             background:hsl(var(--md-h, 215) 60% 45%); overflow:hidden; }
           .as-thumb svg { width:26px; height:26px; }
           .as-get { padding:6px 14px; font-size:12px; }
-          .as-empty { padding:22px 16px; text-align:center; color:var(--md-on-surface-variant, #49454f); font-size:13px; }
+          .as-empty { padding:22px 16px; text-align:center; color:var(--md-on-surface-variant, #49454f); font-size:var(--md-typescale-body-small-size); }
           .as-import { display:flex; align-items:center; gap:12px; margin-top:14px; padding:14px 16px; cursor:pointer;
             border-radius:var(--md-r-md, 16px); background:var(--md-surface-container, #211f26);
             border:1px solid var(--md-outline-variant, #47464f); }
@@ -27,7 +27,7 @@ import{ICONS as e}from"../icons.js";const t=e;import{normalizeCatalog as a,isUsa
           .as-import-sub { font-size:12px; color:var(--md-on-surface-variant, #49454f); margin-top:2px; }
           .as-toast { position:absolute; left:50%; bottom:22px; transform:translateX(-50%) translateY(8px);
             background:var(--md-surface-container-highest, #36343b); color:var(--md-on-surface, #e8eaf0);
-            padding:9px 18px; border-radius:var(--md-r-full, 999px); font-size:13px; opacity:0; pointer-events:none;
+            padding:9px 18px; border-radius:var(--md-r-full, 999px); font-size:var(--md-typescale-body-small-size); opacity:0; pointer-events:none;
             transition:opacity .2s ease, transform .2s ease; box-shadow:var(--md-shadow-1, 0 1px 3px rgba(0,0,0,.3)); max-width:82%; }
           .as-toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
           .as-confirm-ov { position:absolute; inset:0; background:rgba(0,0,0,.5); display:flex; align-items:center;
@@ -61,7 +61,7 @@ import{ICONS as e}from"../icons.js";const t=e;import{normalizeCatalog as a,isUsa
             </div>
             <div style="display:flex;align-items:center;justify-content:space-between;margin-top:16px;">
               <div class="as-sec-title" style="margin-bottom:10px;">\u5916\u90E8\u9879\u76EE</div>
-              <div style="font-size:11.5px;color:var(--md-on-surface-variant,#49454f);padding:4px 8px;">\u8F7B\u91CF\u58F3 \xB7 \u65E0\u7CFB\u7EDF\u6743\u9650</div>
+              <div style="font-size:var(--md-typescale-label-small-size);color:var(--md-on-surface-variant,#49454f);padding:4px 8px;">\u8F7B\u91CF\u58F3 \xB7 \u65E0\u7CFB\u7EDF\u6743\u9650</div>
             </div>
             <div class="md3-card" style="padding:4px 0;overflow:hidden;">
               <div id="as-ext-home" data-test="as-ext-home"></div>
@@ -72,7 +72,7 @@ import{ICONS as e}from"../icons.js";const t=e;import{normalizeCatalog as a,isUsa
         <div class="as-confirm-ov" data-as-ext-confirm hidden data-test="as-ext-confirm">
           <div class="as-confirm-card">
             <div style="font-size:var(--md-typescale-body-large-size);font-weight:var(--md-typescale-title-medium-weight);">\u79FB\u9664\u8FD9\u4E2A\u5916\u90E8\u9879\u76EE\uFF1F</div>
-            <div style="font-size:13px;color:var(--md-on-surface-variant,#49454f);margin-top:6px;">\u4EC5\u79FB\u9664\u684C\u9762\u5165\u53E3\u4E0E\u672C\u5730\u8BB0\u5F55\uFF0C\u4E0D\u5F71\u54CD\u5916\u90E8\u7AD9\u70B9\u672C\u8EAB\u3002</div>
+            <div style="font-size:var(--md-typescale-body-small-size);color:var(--md-on-surface-variant,#49454f);margin-top:6px;">\u4EC5\u79FB\u9664\u684C\u9762\u5165\u53E3\u4E0E\u672C\u5730\u8BB0\u5F55\uFF0C\u4E0D\u5F71\u54CD\u5916\u90E8\u7AD9\u70B9\u672C\u8EAB\u3002</div>
             <div class="m3e-btngroup" style="display:flex; margin-top:18px; width:100%;">
               <button class="m3e-bg-seg" data-as-ext-cancel style="flex:1; justify-content:center; height:40px;" data-test="as-ext-cancel">\u53D6\u6D88</button>
               <button class="m3e-bg-seg" data-as-ext-ok style="flex:1; justify-content:center; height:40px; color:var(--md-error,#b3261e);" data-test="as-ext-ok">\u79FB\u9664</button>
@@ -329,14 +329,14 @@ import{ICONS as e}from"../icons.js";const t=e;import{normalizeCatalog as a,isUsa
                 + '<div class="md3-card md3-card-elevated" style="text-align:center;padding:24px 20px;">'
                 + '<div style="width:80px;height:80px;border-radius:20px;margin:0 auto 14px;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:var(--md-typescale-display-small-size);font-weight:var(--md-typescale-title-medium-weight);color:var(--md-on-primary,#062e5f);background:hsl(var(--md-h,215) 60% 45%);box-shadow:var(--md-shadow-2,0 2px 6px rgba(0,0,0,.3));">' + (r.iconHTML || esc((r.name || '?').charAt(0).toUpperCase())) + '</div>'
                 + '<div style="font-size:20px;font-weight:var(--md-typescale-title-medium-weight);color:var(--md-on-surface,#e8eaf0);">' + esc(r.name) + '</div>'
-                + '<div style="font-size:13px;color:var(--md-on-surface-variant,#49454f);margin-top:2px;">' + esc(r.author || '\u672C\u5730\u5B89\u88C5\u5305\u5E94\u7528') + '</div>'
+                + '<div style="font-size:var(--md-typescale-body-small-size);color:var(--md-on-surface-variant,#49454f);margin-top:2px;">' + esc(r.author || '\u672C\u5730\u5B89\u88C5\u5305\u5E94\u7528') + '</div>'
                 + '<div style="font-size:var(--md-typescale-body-small-size);color:var(--md-on-surface-variant,#49454f);margin-top:10px;">\u5305\u540D <span style="font-family:monospace;">' + esc(r.pkgId || r.appId) + '</span> \xB7 v' + esc(r.version || '\u2014') + ' \xB7 ' + fmtSize(r.size) + '</div>'
                 + '<div style="font-size:12px;color:var(--md-on-surface-variant,#49454f);margin-top:4px;">\u5B89\u88C5\u4E8E ' + esc(new Date(r.installedAt || Date.now()).toLocaleDateString()) + '</div>'
                 + '<button class="md3-btn md3-btn-filled" style="width:100%;margin-top:20px;background:var(--md-error,#b3261e);color:var(--md-on-error,#ffffff);" data-test="as-uninstall-btn" onclick="__asAskUninstall && __asAskUninstall()">\u5378\u8F7D</button>'
                 + '</div>'
-                + '<div class="md3-card" style="margin-top:16px;"><div style="font-size:15px;font-weight:var(--md-typescale-title-medium-weight);color:var(--md-on-surface,#e8eaf0);margin-bottom:8px;">\u6743\u9650\u58F0\u660E</div>'
+                + '<div class="md3-card" style="margin-top:16px;"><div style="font-size:var(--md-typescale-body-medium-size);font-weight:var(--md-typescale-title-medium-weight);color:var(--md-on-surface,#e8eaf0);margin-bottom:8px;">\u6743\u9650\u58F0\u660E</div>'
                 + '<div style="display:flex;flex-wrap:wrap;gap:8px;">' + perms + '</div></div>'
-                + (r.description ? '<div class="md3-card" style="margin-top:16px;"><div style="font-size:15px;font-weight:var(--md-typescale-title-medium-weight);color:var(--md-on-surface,#e8eaf0);margin-bottom:8px;">\u5E94\u7528\u7B80\u4ECB</div><p style="font-size:13px;color:var(--md-on-surface-variant,#49454f);line-height:1.6;margin:0;">' + esc(r.description) + '</p></div>' : '');
+                + (r.description ? '<div class="md3-card" style="margin-top:16px;"><div style="font-size:var(--md-typescale-body-medium-size);font-weight:var(--md-typescale-title-medium-weight);color:var(--md-on-surface,#e8eaf0);margin-bottom:8px;">\u5E94\u7528\u7B80\u4ECB</div><p style="font-size:var(--md-typescale-body-small-size);color:var(--md-on-surface-variant,#49454f);line-height:1.6;margin:0;">' + esc(r.description) + '</p></div>' : '');
             }
             function openDetail(appId) {
               var r = findInstalled(appId);
@@ -504,7 +504,7 @@ import{ICONS as e}from"../icons.js";const t=e;import{normalizeCatalog as a,isUsa
         <div id="as-confirm" hidden data-test="as-confirm">
           <div class="as-confirm-card">
             <div style="font-size:var(--md-typescale-body-large-size);font-weight:var(--md-typescale-title-medium-weight);">\u5378\u8F7D\u8FD9\u4E2A\u5E94\u7528\uFF1F</div>
-            <div style="font-size:13px;color:var(--md-on-surface-variant,#49454f);margin-top:6px;">\u5E94\u7528\u53CA\u5176\u6570\u636E\u5C06\u4ECE\u672C\u673A\u79FB\u9664\uFF0C\u6B64\u64CD\u4F5C\u4E0D\u53EF\u64A4\u9500\u3002</div>
+            <div style="font-size:var(--md-typescale-body-small-size);color:var(--md-on-surface-variant,#49454f);margin-top:6px;">\u5E94\u7528\u53CA\u5176\u6570\u636E\u5C06\u4ECE\u672C\u673A\u79FB\u9664\uFF0C\u6B64\u64CD\u4F5C\u4E0D\u53EF\u64A4\u9500\u3002</div>
             <div class="m3e-btngroup" style="display:flex; margin-top:18px; width:100%;">
               <button class="m3e-bg-seg" id="as-confirm-cancel" style="flex:1; justify-content:center; height:40px;" data-test="as-confirm-cancel">\u53D6\u6D88</button>
               <button class="m3e-bg-seg" id="as-confirm-ok" style="flex:1; justify-content:center; height:40px; color:var(--md-error,#b3261e);" data-test="as-confirm-ok">\u5378\u8F7D</button>
@@ -518,7 +518,7 @@ import{ICONS as e}from"../icons.js";const t=e;import{normalizeCatalog as a,isUsa
           </div>
           <div style="display:flex;align-items:center;justify-content:space-between;margin-top:16px;">
             <div class="as-sec-title" style="margin-bottom:10px;">\u5916\u90E8\u9879\u76EE</div>
-            <div style="font-size:11.5px;color:var(--md-on-surface-variant,#49454f);padding:4px 8px;">\u8F7B\u91CF\u58F3 \xB7 \u65E0\u7CFB\u7EDF\u6743\u9650</div>
+            <div style="font-size:var(--md-typescale-label-small-size);color:var(--md-on-surface-variant,#49454f);padding:4px 8px;">\u8F7B\u91CF\u58F3 \xB7 \u65E0\u7CFB\u7EDF\u6743\u9650</div>
           </div>
           <div class="md3-card" style="padding:4px 0;overflow:hidden;">
             <div id="as-ext-full" data-test="as-ext-full"></div>
@@ -533,7 +533,7 @@ import{ICONS as e}from"../icons.js";const t=e;import{normalizeCatalog as a,isUsa
         <div class="as-confirm-ov" data-as-ext-confirm hidden>
           <div class="as-confirm-card" style="background:var(--md-surface-container-high, #e6e1e5); color:var(--md-on-surface, #e8eaf0); border-radius:var(--md-r-xl, 28px); padding:22px 20px 16px; width:min(320px, 86%); box-shadow:var(--md-shadow-2, 0 2px 6px rgba(0,0,0,.4));">
             <div style="font-size:var(--md-typescale-body-large-size);font-weight:var(--md-typescale-title-medium-weight);">\u79FB\u9664\u8FD9\u4E2A\u5916\u90E8\u9879\u76EE\uFF1F</div>
-            <div style="font-size:13px;color:var(--md-on-surface-variant,#49454f);margin-top:6px;">\u4EC5\u79FB\u9664\u684C\u9762\u5165\u53E3\u4E0E\u672C\u5730\u8BB0\u5F55\uFF0C\u4E0D\u5F71\u54CD\u5916\u90E8\u7AD9\u70B9\u672C\u8EAB\u3002</div>
+            <div style="font-size:var(--md-typescale-body-small-size);color:var(--md-on-surface-variant,#49454f);margin-top:6px;">\u4EC5\u79FB\u9664\u684C\u9762\u5165\u53E3\u4E0E\u672C\u5730\u8BB0\u5F55\uFF0C\u4E0D\u5F71\u54CD\u5916\u90E8\u7AD9\u70B9\u672C\u8EAB\u3002</div>
             <div class="m3e-btngroup" style="display:flex; margin-top:18px; width:100%;">
               <button class="m3e-bg-seg" data-as-ext-cancel style="flex:1; justify-content:center; height:40px;">\u53D6\u6D88</button>
               <button class="m3e-bg-seg" data-as-ext-ok style="flex:1; justify-content:center; height:40px; color:var(--md-error,#b3261e);">\u79FB\u9664</button>
@@ -543,8 +543,8 @@ import{ICONS as e}from"../icons.js";const t=e;import{normalizeCatalog as a,isUsa
         <style>
           .as-confirm-ov { position:absolute; inset:0; background:rgba(0,0,0,.5); display:flex; align-items:center; justify-content:center; z-index:30; }
           .as-confirm-ov[hidden] { display:none; }
-          .as-sec-title { font-size:15px; font-weight:var(--md-typescale-title-medium-weight); color:var(--md-on-surface, #e8eaf0); margin:2px 0 10px; }
-          .as-empty { padding:22px 16px; text-align:center; color:var(--md-on-surface-variant, #49454f); font-size:13px; }
+          .as-sec-title { font-size:var(--md-typescale-body-medium-size); font-weight:var(--md-typescale-title-medium-weight); color:var(--md-on-surface, #e8eaf0); margin:2px 0 10px; }
+          .as-empty { padding:22px 16px; text-align:center; color:var(--md-on-surface-variant, #49454f); font-size:var(--md-typescale-body-small-size); }
         </style>
         <script>
           (function () {

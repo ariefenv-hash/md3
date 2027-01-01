@@ -22,11 +22,11 @@ export const APPS_INSTALLED_PAGE_SCRIPT=`
               var isSystem = app.id === 'settings';
               var btn = isSystem
                 ? '<span style="font-size:12px;color:var(--md-on-surface-variant,#9a9b9e);opacity:.7;">\u7CFB\u7EDF\u5E94\u7528</span>'
-                : '<button class="md3-btn ' + (danger ? 'md3-btn-tonal' : 'md3-btn-filled') + '" style="padding:6px 18px;font-size:13px;' + (danger ? 'color:#ff8a8a;' : '') + '" data-app-id="' + esc(app.id) + '" data-act="' + actionType + '">' + actionLabel + '</button>';
+                : '<button class="md3-btn ' + (danger ? 'md3-btn-tonal' : 'md3-btn-filled') + '" style="padding:6px 18px;font-size:var(--md-typescale-body-small-size);' + (danger ? 'color:#ff8a8a;' : '') + '" data-app-id="' + esc(app.id) + '" data-act="' + actionType + '">' + actionLabel + '</button>';
               return '<div class="md3-card" style="display:flex;align-items:center;gap:14px;padding:12px 16px;margin-bottom:10px;">' +
                 iconHtml(app) +
-                '<div style="flex:1;min-width:0;"><div style="font-size:15px;font-weight:var(--md-typescale-title-medium-weight);color:var(--md-on-surface,#e2e2e9);">' + esc(app.name) + '</div>' +
-                '<div style="font-size:11.5px;color:var(--md-on-surface-variant,#9a9b9e);margin-top:1px;">' + esc(app.id) + '</div></div>' +
+                '<div style="flex:1;min-width:0;"><div style="font-size:var(--md-typescale-body-medium-size);font-weight:var(--md-typescale-title-medium-weight);color:var(--md-on-surface,#e2e2e9);">' + esc(app.name) + '</div>' +
+                '<div style="font-size:var(--md-typescale-label-small-size);color:var(--md-on-surface-variant,#9a9b9e);margin-top:1px;">' + esc(app.id) + '</div></div>' +
                 btn + '</div>';
             }
             function render() {
@@ -34,7 +34,7 @@ export const APPS_INSTALLED_PAGE_SCRIPT=`
               installedBox.innerHTML = '';
               removedBox.innerHTML = '';
               if (!st || !Array.isArray(st.pagesApps)) {
-                installedBox.innerHTML = '<div style="text-align:center;padding:40px 0;color:var(--md-on-surface-variant,#9a9b9e);font-size:13px;">\u684C\u9762\u72B6\u6001\u5C1A\u672A\u5C31\u7EEA</div>';
+                installedBox.innerHTML = '<div style="text-align:center;padding:40px 0;color:var(--md-on-surface-variant,#9a9b9e);font-size:var(--md-typescale-body-small-size);">\u684C\u9762\u72B6\u6001\u5C1A\u672A\u5C31\u7EEA</div>';
                 return;
               }
               // \u5DF2\u5B89\u88C5\uFF1A\u62CD\u5E73 pagesApps\uFF0C\u6309 id \u53BB\u91CD\uFF08\u6587\u4EF6\u5939\u5185\u7684\u5E94\u7528\u540C\u6837\u7EB3\u5165\uFF09
@@ -58,9 +58,9 @@ export const APPS_INSTALLED_PAGE_SCRIPT=`
                   addApp(app);
                 });
               });
-              removedBox.innerHTML = '<div style="font-size:13px;font-weight:var(--md-typescale-title-medium-weight);color:var(--md-primary,hsl(var(--md-h,215) 80% 32%));margin:18px 4px 10px;">\u5DF2\u5378\u8F7D\uFF08\u70B9\u51FB\u6062\u590D\uFF09</div>';
+              removedBox.innerHTML = '<div style="font-size:var(--md-typescale-body-small-size);font-weight:var(--md-typescale-title-medium-weight);color:var(--md-primary,hsl(var(--md-h,215) 80% 32%));margin:18px 4px 10px;">\u5DF2\u5378\u8F7D\uFF08\u70B9\u51FB\u6062\u590D\uFF09</div>';
               if (!(st.removedApps || []).length) {
-                removedBox.insertAdjacentHTML('beforeend', '<div style="text-align:center;padding:22px 0;color:var(--md-on-surface-variant,#9a9b9e);font-size:13px;">\u6CA1\u6709\u5DF2\u5378\u8F7D\u7684\u5E94\u7528</div>');
+                removedBox.insertAdjacentHTML('beforeend', '<div style="text-align:center;padding:22px 0;color:var(--md-on-surface-variant,#9a9b9e);font-size:var(--md-typescale-body-small-size);">\u6CA1\u6709\u5DF2\u5378\u8F7D\u7684\u5E94\u7528</div>');
               } else {
                 st.removedApps.forEach(function(app) {
                   removedBox.insertAdjacentHTML('beforeend', appCard(app, '\u6062\u590D', 'restore', false));

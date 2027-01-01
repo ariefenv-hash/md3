@@ -534,7 +534,7 @@
   justify-content: space-between;
   margin-bottom: 10px;
   color: #fff;
-  font-size: 15px;
+  font-size: var(--md-typescale-body-medium-size);
   font-weight: var(--md-typescale-title-medium-weight);
 }
 .folder-add-close {
@@ -589,7 +589,7 @@
 .folder-add-empty {
   grid-column: 1 / -1;
   color: hsla(0, 0%, 100%, 0.6);
-  font-size: 13px;
+  font-size: var(--md-typescale-body-small-size);
   text-align: center;
   padding: 18px 0;
 }
@@ -736,7 +736,7 @@
     margin-top: 2px;
   }
   .pixel-at-a-glance {
-    font-size: 13px;
+    font-size: var(--md-typescale-body-small-size);
   }
   .glance-chip {
     font-size: var(--md-typescale-label-small-size);

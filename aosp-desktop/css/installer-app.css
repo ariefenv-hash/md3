@@ -30,12 +30,12 @@
 .pkg-title-icon svg, .pkg-title-icon img { width: 100%; height: 100%; display: block; }
 .pkg-title-wrap { flex: 1; min-width: 0; }
 .pkg-title { margin: 0; font-size: 19px; font-weight: var(--md-typescale-title-medium-weight); line-height: 1.25; }
-.pkg-sub { font-size: 11.5px; color: var(--md-on-surface-variant, #9a9b9e); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pkg-sub { font-size: var(--md-typescale-label-small-size); color: var(--md-on-surface-variant, #9a9b9e); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .pkg-import-pill {
   flex: none;
   padding: 7px 16px;
   border-radius: 18px;
-  font-size: 13px;
+  font-size: var(--md-typescale-body-small-size);
   font-weight: var(--md-typescale-title-medium-weight);
   color: var(--md-on-primary-container, #e8e0ff);
   background: var(--md-primary-container, hsl(var(--md-h, 215) 60% 42%));
@@ -144,7 +144,7 @@
   background: var(--md-surface-container, #1d1e24);
   color: var(--md-on-surface-variant, #7c7d82);
 }
-.pkg-empty-t { font-size: 15px; font-weight: var(--md-typescale-title-medium-weight); color: var(--md-on-surface, #d6d6dc); }
+.pkg-empty-t { font-size: var(--md-typescale-body-medium-size); font-weight: var(--md-typescale-title-medium-weight); color: var(--md-on-surface, #d6d6dc); }
 .pkg-empty-s { font-size: var(--md-typescale-body-small-size); margin-top: 6px; line-height: 1.6; }
 
 /* ---------- FAB ---------- */
@@ -235,7 +235,7 @@
 
 .pkg-sheet-warns { margin: 8px 0 2px; }
 .pkg-sheet-warn {
-  font-size: 11.5px;
+  font-size: var(--md-typescale-label-small-size);
   color: hsl(var(--md-h, 215) 70% 74%);
   background: hsl(var(--md-h, 215) 60% 50% / 0.12);
   border-radius: 9px;
@@ -265,7 +265,7 @@
   color: hsl(var(--md-h, 215) 70% 72%);
 }
 .pkg-perm-txt { flex: 1; min-width: 0; }
-.pkg-perm-name { font-size: 13px; font-weight: var(--md-typescale-title-medium-weight); color: var(--md-on-surface, #dededf); }
+.pkg-perm-name { font-size: var(--md-typescale-body-small-size); font-weight: var(--md-typescale-title-medium-weight); color: var(--md-on-surface, #dededf); }
 .pkg-perm-desc { font-size: var(--md-typescale-label-small-size); color: var(--md-on-surface-variant, #9a9b9e); margin-top: 1px; }
 .pkg-perm-none { font-size: var(--md-typescale-body-small-size); color: var(--md-on-surface-variant, #9a9b9e); padding: 8px 2px; }
 
@@ -293,7 +293,7 @@
 @media (max-width: 360px) {
   .pkg-card { padding: 11px 12px; gap: 10px; }
   .pkg-ic { width: 42px; height: 42px; }
-  .pkg-card-btns .pkg-btn { padding: 5px 10px; font-size: 11.5px; }
+  .pkg-card-btns .pkg-btn { padding: 5px 10px; font-size: var(--md-typescale-label-small-size); }
 }
 
 /* ==================== v7.57：配置讲解 + AI 提示词（帮助面板） ==================== */
@@ -335,7 +335,7 @@
   border-bottom: 1px solid var(--md-outline-variant, rgba(255,255,255,0.08));
 }
 .pkg-help-title { font-size: var(--md-typescale-body-large-size); font-weight: 700; }
-.pkg-help-sub { font-size: 11.5px; color: var(--md-on-surface-variant, #9a9b9e); margin-top: 2px; }
+.pkg-help-sub { font-size: var(--md-typescale-label-small-size); color: var(--md-on-surface-variant, #9a9b9e); margin-top: 2px; }
 .pkg-help-body {
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -343,7 +343,7 @@
   -webkit-overflow-scrolling: touch;
 }
 .pkg-help-sec {
-  font-size: 13px;
+  font-size: var(--md-typescale-body-small-size);
   font-weight: 700;
   color: var(--md-primary, hsl(var(--md-h, 215) 70% 70%));
   margin: 16px 0 7px;

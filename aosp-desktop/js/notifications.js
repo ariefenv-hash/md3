@@ -542,7 +542,7 @@ function renderSnoozedSection(container, snoozedNotis) {
         </div>
         <div class="noti-card-title">${escapeHtml(item.title)}</div>
         <div class="noti-card-desc">${escapeHtml(item.desc)} · 到期自动恢复</div>
-        <button type="button" class="noti-snooze-undo" data-test="noti-snooze-undo" style="margin-top:8px;border:none;background:transparent;color:var(--md-primary,#a8c7fa);font-size:13px;font-weight:var(--md-typescale-title-medium-weight);padding:4px 0;cursor:pointer;">恢复</button>
+        <button type="button" class="noti-snooze-undo" data-test="noti-snooze-undo" style="margin-top:8px;border:none;background:transparent;color:var(--md-primary,#a8c7fa);font-size:var(--md-typescale-body-small-size);font-weight:var(--md-typescale-title-medium-weight);padding:4px 0;cursor:pointer;">恢复</button>
       </div>
     `;
     const undoBtn = card.querySelector('.noti-snooze-undo');
@@ -888,8 +888,8 @@ function openChannelEditor(appId, appName) {
       <div role="dialog" aria-label="通知类别" style="width:min(86vw,360px);max-height:70vh;overflow:auto;background:var(--md-surface-container-high,#f0f2f6);border-radius:28px;padding:20px 22px;color:var(--md-on-surface,#1f1f1f);">
         <div style="font-size:var(--md-typescale-body-large-size);font-weight:var(--md-typescale-title-medium-weight);margin-bottom:4px;">全部类别</div>
         <div style="font-size:12px;color:var(--md-on-surface-variant,#9a9b9e);margin-bottom:10px;">${escapeHtml(appName || appId || '')}</div>
-        ${rowHtml || '<div style="padding:18px 0;font-size:13px;color:var(--md-on-surface-variant,#9a9b9e);">该应用未声明任何通知渠道</div>'}
-        <div style="margin-top:12px;font-size:11.5px;color:var(--md-on-surface-variant,#9a9b9e);line-height:1.5;">已删除的渠道无法恢复；应用重新创建同名渠道时将恢复原设置</div>
+        ${rowHtml || '<div style="padding:18px 0;font-size:var(--md-typescale-body-small-size);color:var(--md-on-surface-variant,#9a9b9e);">该应用未声明任何通知渠道</div>'}
+        <div style="margin-top:12px;font-size:var(--md-typescale-label-small-size);color:var(--md-on-surface-variant,#9a9b9e);line-height:1.5;">已删除的渠道无法恢复；应用重新创建同名渠道时将恢复原设置</div>
         <div style="display:flex;justify-content:flex-end;margin-top:14px;">
           <button type="button" class="ch-editor-close" style="border:none;background:transparent;color:var(--md-primary,#0b57d0);font-size:var(--md-typescale-body-medium-size);font-weight:var(--md-typescale-title-medium-weight);padding:6px 12px;border-radius:999px;cursor:pointer;">完成</button>
         </div>
@@ -1135,7 +1135,7 @@ function showHeadsUpBanner(item) {
         <span style="font-size:12px;font-weight:var(--md-typescale-title-medium-weight);color:var(--md-primary,#7df8db);">${escapeHtml(item.app)}</span>
         <span style="font-size:var(--md-typescale-label-small-size);opacity:0.6;">${escapeHtml(item.time)}</span>
       </div>
-      <div style="font-size:13px;font-weight:var(--md-typescale-title-medium-weight);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(item.title)}</div>
+      <div style="font-size:var(--md-typescale-body-small-size);font-weight:var(--md-typescale-title-medium-weight);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(item.title)}</div>
       <div style="font-size:12px;opacity:0.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(item.desc)}</div>
     </div>
   `;

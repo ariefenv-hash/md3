@@ -78,7 +78,7 @@ body.light-theme:has(#pullPanelsOverlay.active) .status-bar .battery-pill {
   align-items: center;
   gap: 5px;
   opacity: 0.85;
-  font-size: 13px;
+  font-size: var(--md-typescale-body-small-size);
 }
 .status-noti-icons svg {
   width: 14px;
@@ -110,7 +110,7 @@ body.light-theme:has(#pullPanelsOverlay.active) .status-bar .battery-pill {
 }
 /* L2 状态栏图标单源口径：普通图标统一 16×16 方盒（--md-sb-icon-size 唯一出口）；
    移动数据徽章沿用 AOSP ic_5g_mobiledata 族宽扁 20×13 视口，不被方盒拉伸失真。
-   退役 index.html 两处 11px 纯文本 5G，统一由 status-bar.js renderMobileBadge 填矢量。 */
+   退役 index.html 两处小字号纯文本 5G（label-small 档），统一由 status-bar.js renderMobileBadge 填矢量。 */
 .status-bar,
 .app-window-status-bar,
 .panel-status-bar { --md-sb-icon-size: 16px; }
@@ -133,7 +133,7 @@ body.light-theme:has(#pullPanelsOverlay.active) .status-bar .battery-pill {
   background: rgba(255, 255, 255, 0.18);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  font-size: 11.5px;
+  font-size: var(--md-typescale-label-small-size);
   font-weight: 700;
   font-family: var(--md-font-num, 'Roboto', system-ui);
   line-height: 1;

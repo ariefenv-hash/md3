@@ -88,7 +88,7 @@
         .st-hint { font-size: var(--md-typescale-label-small-size); color: var(--st-dim); }
         /* ---------- 横幅（降级/权限/错误） ---------- */
         .st-banner { display: none; border: 1px solid var(--st-err); color: var(--st-err);
-                     border-radius: var(--md-r-lg, 12px); padding: 9px 12px; font-size: 11.5px; line-height: 1.55;
+                     border-radius: var(--md-r-lg, 12px); padding: 9px 12px; font-size: var(--md-typescale-label-small-size); line-height: 1.55;
                      background: color-mix(in srgb, var(--md-scrim, #000) 20%, transparent); flex: 0 0 auto; }
         .st-banner.show { display: block; }
         .st-banner.info { border-color: var(--st-line); color: var(--st-dim); }
@@ -97,7 +97,7 @@
                           background: color-mix(in srgb, var(--md-scrim, #000) 14%, transparent); padding: 7px 10px 8px; min-height: 52px; }
         .st-arealabel { display: flex; justify-content: space-between; font-size: 9.5px; color: var(--st-dim);
                         letter-spacing: 1px; margin-bottom: 4px; }
-        .st-interim { font-size: 13px; line-height: 1.6; color: var(--st-dim); font-style: italic;
+        .st-interim { font-size: var(--md-typescale-body-small-size); line-height: 1.6; color: var(--st-dim); font-style: italic;
                       min-height: 1.2em; word-break: break-word; }
         .st-interim.live { color: var(--st-text); }
         /* ---------- 分段卡列表 ---------- */
@@ -110,7 +110,7 @@
         .st-clear:active { background: var(--st-card); }
         .st-segs { flex: 1; overflow: auto; padding: 2px 10px 10px; display: flex; flex-direction: column; gap: 6px; }
         .st-seg { border: 1px solid var(--st-line); border-radius: var(--md-r-md, 10px); background: var(--st-card); padding: 7px 9px; }
-        .st-segtext { font-size: 13px; line-height: 1.6; word-break: break-word; }
+        .st-segtext { font-size: var(--md-typescale-body-small-size); line-height: 1.6; word-break: break-word; }
         .st-segmeta { display: flex; align-items: center; gap: 8px; margin-top: 4px; }
         .st-segmeta span { font-size: 9.5px; color: var(--st-dim); font-family: var(--md-font-num, ui-monospace, 'DejaVu Sans Mono', monospace); }
         .st-segcopy { margin-left: auto; border: 1px solid var(--st-line); background: none; color: var(--st-dim);
@@ -129,7 +129,7 @@
                         border: 1px solid var(--st-line); background: var(--st-card); color: var(--st-dim);
                         border-radius: 999px; padding: 4px 10px; font-size: var(--md-typescale-label-small-size); cursor: pointer; font-family: inherit; }
         .st-hist-chip:active { background: var(--st-chip); color: var(--st-chip-text); }
-        .st-copyall { flex: 1; border: none; border-radius: 999px; padding: 10px 18px; font-size: 13px; font-weight: 700;
+        .st-copyall { flex: 1; border: none; border-radius: 999px; padding: 10px 18px; font-size: var(--md-typescale-body-small-size); font-weight: 700;
                       color: var(--st-on-accent); background: var(--st-accent); cursor: pointer; font-family: inherit;
                       transition: transform 130ms var(--md-easing-spring-legacy, cubic-bezier(.34,1.56,.64,1)); }
         .st-copyall:active { transform: scale(.97); }

@@ -51,7 +51,7 @@
       "direction": "down",
       "target": null,
       "source": "同上",
-      "value": 11858,
+      "value": 11537,
       "status": "单调守护"
     },
     {
@@ -60,7 +60,7 @@
       "direction": "up",
       "target": 80,
       "source": "var(--md-typescale-*) / 可令牌化四轴声明（裸数值含 px 或 typescale var；结构写法除外，§7.43）",
-      "value": 35,
+      "value": 45,
       "status": "收敛中"
     }
   ],
@@ -70,32 +70,32 @@
     "sizeUnique": 158,
     "sizeTop": [
       {
+        "value": "var(--md-typescale-body-small-size)",
+        "count": 362
+      },
+      {
         "value": "12px",
         "count": 311
       },
       {
-        "value": "13px",
-        "count": 298
+        "value": "var(--md-typescale-label-small-size)",
+        "count": 247
+      },
+      {
+        "value": "var(--md-typescale-body-medium-size)",
+        "count": 157
       },
       {
         "value": "15px",
-        "count": 207
-      },
-      {
-        "value": "var(--md-typescale-label-small-size)",
-        "count": 194
-      },
-      {
-        "value": "var(--md-typescale-body-small-size)",
-        "count": 151
+        "count": 150
       },
       {
         "value": "14px",
         "count": 126
       },
       {
-        "value": "var(--md-typescale-body-medium-size)",
-        "count": 100
+        "value": "13px",
+        "count": 87
       },
       {
         "value": "var(--md-typescale-body-large-size)",
@@ -106,8 +106,8 @@
         "count": 74
       },
       {
-        "value": "11.5px",
-        "count": 54
+        "value": "18px",
+        "count": 49
       }
     ],
     "weightTop": [
@@ -160,7 +160,7 @@
     ],
     "axisDecl": 3049,
     "structAxisDecl": 405,
-    "consumption": 1055,
+    "consumption": 1376,
     "tokenDefinitions": [
       "--md-typescale-body-large-font",
       "--md-typescale-body-large-line-height",

@@ -53,7 +53,7 @@
 .mini-title {
   flex: 1;
   min-width: 0;
-  font-size: 13px;
+  font-size: var(--md-typescale-body-small-size);
   font-weight: var(--md-typescale-title-medium-weight);
   color: var(--md-on-surface, #e2e2e9);
   white-space: nowrap;

@@ -89,7 +89,7 @@ body.light-theme {
 
 /* 分组标题与分组卡（窄态沿用 md3-card 语言） */
 .tp-group {
-  font-size: 13px;
+  font-size: var(--md-typescale-body-small-size);
   font-weight: var(--md-typescale-title-medium-weight);
   color: var(--md-primary, hsl(var(--md-h, 215) 80% 32%));
   margin: 0 12px 8px;
@@ -140,7 +140,7 @@ body.light-theme {
   min-width: 0;
 }
 .tp-row-label {
-  font-size: 15px;
+  font-size: var(--md-typescale-body-medium-size);
   font-weight: var(--md-typescale-title-medium-weight);
   color: var(--md-on-surface, #e2e2e9);
   line-height: 1.3;
@@ -302,7 +302,7 @@ background: color-mix(in srgb, var(--md-primary, #7df8db) 26%, transparent);
   height: 30px;
 }
 .tp-empty .tp-empty-t {
-  font-size: 15px;
+  font-size: var(--md-typescale-body-medium-size);
   font-weight: var(--md-typescale-title-medium-weight);
   color: var(--md-on-surface-variant, #9a9b9e);
 }

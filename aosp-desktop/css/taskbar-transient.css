@@ -126,7 +126,7 @@ body.light-theme .tbt-allapps { color: rgba(20, 22, 28, 0.85); }
   border-radius: 999px;
   background: rgba(32, 34, 40, 0.92);
   color: rgba(255, 255, 255, 0.92);
-  font-size: 13px;
+  font-size: var(--md-typescale-body-small-size);
   letter-spacing: 0.2px;
   white-space: nowrap;
   opacity: 0;

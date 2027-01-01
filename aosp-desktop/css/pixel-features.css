@@ -38,7 +38,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 15px;
+  font-size: var(--md-typescale-body-medium-size);
   font-weight: var(--md-typescale-title-medium-weight);
   cursor: pointer;
   padding: 4px 10px;
@@ -147,7 +147,7 @@
 }
 
 .search-placeholder {
-  font-size: 13px;
+  font-size: var(--md-typescale-body-small-size);
   color: rgba(255, 255, 255, 0.8);
   white-space: nowrap;
   overflow: hidden;
@@ -244,7 +244,7 @@
   border: none;
   outline: none;
   color: #ffffff;
-  font-size: 15px;
+  font-size: var(--md-typescale-body-medium-size);
 }
 .search-input-box input::placeholder {
   color: rgba(255, 255, 255, 0.4);
@@ -361,7 +361,7 @@
 }
 
 .search-item-enter {
-  font-size: 13px;
+  font-size: var(--md-typescale-body-small-size);
   color: rgba(255, 255, 255, 0.3);
   font-family: monospace;
 }
@@ -413,7 +413,7 @@
   object-fit: cover;
 }
 .menu-header-title {
-  font-size: 13px;
+  font-size: var(--md-typescale-body-small-size);
   font-weight: 700;
   color: #fff;
 }
@@ -523,7 +523,7 @@
   margin-bottom: 18px;
 }
 .theme-section-label {
-  font-size: 13px;
+  font-size: var(--md-typescale-body-small-size);
   font-weight: var(--md-typescale-title-medium-weight);
   color: rgba(255, 255, 255, 0.6);
   margin-bottom: 10px;
@@ -614,7 +614,7 @@
   background: var(--md-primary, #006B5A);
   color: #fff;
   border: none;
-  font-size: 13px;
+  font-size: var(--md-typescale-body-small-size);
   font-weight: var(--md-typescale-title-medium-weight);
   cursor: pointer;
   display: flex;
@@ -768,7 +768,7 @@
 }
 .theme-upload-zone svg { width: 22px; height: 22px; flex-shrink: 0; color: var(--md-primary, #7df8db); }
 .theme-upload-zone-texts { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-.theme-upload-zone-title { font-size: 13px; font-weight: var(--md-typescale-title-medium-weight); }
+.theme-upload-zone-title { font-size: var(--md-typescale-body-small-size); font-weight: var(--md-typescale-title-medium-weight); }
 .theme-upload-zone-sub { font-size: var(--md-typescale-label-small-size); color: rgba(255, 255, 255, 0.55); }
 .theme-upload-zone.active {
   border-style: solid;
@@ -923,7 +923,7 @@ background: color-mix(in srgb, var(--md-primary, #7df8db) 14%, transparent);
   object-fit: cover;
 }
 .recent-card-title {
-  font-size: 13px;
+  font-size: var(--md-typescale-body-small-size);
   font-weight: var(--md-typescale-title-medium-weight);
   color: var(--md-on-surface, #fff);
   flex: 1;
@@ -1013,7 +1013,7 @@ background: color-mix(in srgb, var(--md-primary, #7df8db) 14%, transparent);
   align-items: center;
   justify-content: space-between;
   padding: 8px 16px 4px;
-  font-size: 13px;
+  font-size: var(--md-typescale-body-small-size);
   font-weight: var(--md-typescale-title-medium-weight);
   color: var(--md-on-surface, #fff);
   background: transparent;
@@ -1045,7 +1045,7 @@ background: color-mix(in srgb, var(--md-primary, #7df8db) 14%, transparent);
   background: var(--md-surface-container-high, rgba(255, 255, 255, 0.12));
   border: 1px solid var(--md-outline-variant, rgba(255, 255, 255, 0.18));
   color: var(--md-on-surface, #fff);
-  font-size: 13px;
+  font-size: var(--md-typescale-body-small-size);
   font-weight: var(--md-typescale-title-medium-weight);
   cursor: pointer;
   display: flex;
@@ -1068,7 +1068,7 @@ background: color-mix(in srgb, var(--md-primary, #7df8db) 14%, transparent);
   background: rgba(239, 68, 68, 0.22);
   border: 1px solid rgba(239, 68, 68, 0.4);
   color: #fca5a5;
-  font-size: 13px;
+  font-size: var(--md-typescale-body-small-size);
   font-weight: var(--md-typescale-title-medium-weight);
   cursor: pointer;
   display: flex;
@@ -1126,7 +1126,7 @@ background: color-mix(in srgb, var(--md-primary, #7df8db) 14%, transparent);
     top: max(30px, calc(env(safe-area-inset-top, 0px) + 2px));
   }
   .glance-date {
-    font-size: 15px;
+    font-size: var(--md-typescale-body-medium-size);
   }
   .glance-sub-row {
     display: none; /* 超紧凑高度下收起次级小胶囊 */
@@ -1358,7 +1358,7 @@ body.light-theme .uiv-nav-radio-label.uiv-nav-radio-on .uiv-nav-radio-text {
   color: var(--md-on-surface-variant, #c4c7c5);
   cursor: pointer;
   padding: 0 8px;
-  font-size: 13px;
+  font-size: var(--md-typescale-body-small-size);
 }
 .markup-layer .mk-btn:disabled { opacity: 0.35; cursor: default; }
 .markup-layer .mk-btn.active { background: hsl(var(--md-h, 215) 80% 60% / 0.28); color: var(--md-on-surface, #fff); }

@@ -64,7 +64,7 @@
         .mp-empty { flex: 1 1 auto; display: flex; flex-direction: column; align-items: center;
                     justify-content: center; gap: 8px; color: var(--mp-dim); text-align: center; }
         .mp-empty b { font-size: var(--md-typescale-body-medium-size); color: var(--mp-text); }
-        .mp-empty span { font-size: 11.5px; line-height: 1.7; }
+        .mp-empty span { font-size: var(--md-typescale-label-small-size); line-height: 1.7; }
 
         /* 移出 .mp-body 成为 .mp-app 直接子级后：自带水平 padding 保手机态视觉（原 body 12px + 自身 2px） */
         .mp-samples { flex: 0 0 auto; display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
@@ -90,13 +90,13 @@
                     padding: 14px 16px calc(14px + env(safe-area-inset-bottom, 0px));
                     box-shadow: 0 -8px 40px color-mix(in srgb, var(--md-scrim, #000) 50%, transparent);
                     max-height: 76%; display: flex; flex-direction: column; gap: 10px; }
-        .mp-sheet h2 { margin: 0; font-size: 15px; }
+        .mp-sheet h2 { margin: 0; font-size: var(--md-typescale-body-medium-size); }
         .mp-sheet .hint { margin: 0; font-size: var(--md-typescale-label-small-size); color: var(--mp-dim); line-height: 1.6; }
         .mp-sheet-actions { display: flex; gap: 8px; align-items: center; }
         .mp-vfs-list { flex: 1 1 auto; min-height: 80px; max-height: 240px; overflow: auto; display: flex;
                        flex-direction: column; gap: 2px; }
         .mp-vfs-row { animation: mp-row-in var(--md-duration-medium,400ms) var(--md-easing-emphasized-decelerate, cubic-bezier(0.05,0.7,0.1,1)) both; display: flex; align-items: center; gap: 8px; padding: 7px 9px; border-radius: var(--md-r-sm, 9px);
-                      font-size: 11.5px; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+                      font-size: var(--md-typescale-label-small-size); cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .mp-vfs-row:hover { background: var(--md-state-hover, color-mix(in srgb, var(--md-on-surface, #fff) 5%, transparent)); }
         .mp-vfs-row .sz { margin-left: auto; color: var(--mp-dim); font-size: var(--md-typescale-label-small-size); flex: 0 0 auto; }
         .mp-vfs-empty { color: var(--mp-dim); font-size: var(--md-typescale-label-small-size); padding: 10px 6px; }

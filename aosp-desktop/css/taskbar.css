@@ -171,7 +171,7 @@ body.taskbar-on .taskbar { display: flex; }
   border-radius: 10px;
   background: transparent;
   color: var(--md-on-surface, #e2e2e9);
-  font-size: 13px;
+  font-size: var(--md-typescale-body-small-size);
   cursor: pointer;
   text-align: left;
 }

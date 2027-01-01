@@ -188,7 +188,7 @@ function ensureDismissHint() {
     hint.id = 'bubbleDismissHint';
     hint.setAttribute('data-test', 'bubble-dismiss-hint');
     hint.textContent = '松手移除气泡并清除通知';
-    hint.style.cssText = 'position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(24px);padding:8px 18px;border-radius:999px;background:var(--md-error-container,#f9dedc);color:var(--md-on-error-container,#410e0b);font-size:13px;opacity:0;transition:opacity 140ms,transform 140ms;pointer-events:none;z-index:579;';
+    hint.style.cssText = 'position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(24px);padding:8px 18px;border-radius:999px;background:var(--md-error-container,#f9dedc);color:var(--md-on-error-container,#410e0b);font-size:var(--md-typescale-body-small-size);opacity:0;transition:opacity 140ms,transform 140ms;pointer-events:none;z-index:579;';
     document.body.appendChild(hint);
   }
   return hint;

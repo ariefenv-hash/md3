@@ -297,7 +297,7 @@
 
 .lock-noti-empty {
   text-align: center;
-  font-size: 13px;
+  font-size: var(--md-typescale-body-small-size);
   opacity: 0.65;
   padding: 18px 0;
 }
@@ -323,7 +323,7 @@
   gap: 4px;
   min-height: var(--kg-indication-text-min-height);
   padding: var(--kg-indication-text-padding);
-  font-size: 13px;
+  font-size: var(--md-typescale-body-small-size);
   font-weight: var(--md-typescale-title-medium-weight);
   opacity: 0.88;
   text-shadow: 0 1px 6px rgba(0, 0, 0, 0.4);
@@ -481,7 +481,7 @@
   }
   .lock-date {
     margin-top: 6px;
-    font-size: 15px;
+    font-size: var(--md-typescale-body-medium-size);
   }
   .lock-notifications {
     margin-top: 12px;
@@ -896,7 +896,7 @@ stroke: color-mix(in srgb, var(--md-on-surface, #fff) 62%, transparent); stroke-
 }
 .lock-bouncer-msg {
   min-height: 18px;
-  font-size: 13px;
+  font-size: var(--md-typescale-body-small-size);
   color: var(--md-error, #f2b8b5);
   text-align: center;
 }

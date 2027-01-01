@@ -417,9 +417,9 @@ function showPermissionDialog({ appId, appName, group, permissions, kind }) {
           <div style="font-size:var(--md-typescale-body-medium-size);font-weight:var(--md-typescale-title-medium-weight);color:var(--md-on-surface,#e2e2e9);margin-bottom:8px;">${isMore ? '选择更多要共享的照片和视频（已勾选为当前共享集合）' : '选择要共享的照片和视频'}</div>
           <div data-role="picker-list" style="max-height:260px;overflow-y:auto;border-radius:12px;background:var(--md-surface-variant,hsl(var(--md-h,215) 20% 25% / 0.35));padding:8px;font-size:var(--md-typescale-body-small-size);color:var(--md-on-surface-variant,#9a9b9e);">加载中…</div>
           <div style="display:flex;gap:8px;justify-content:space-between;align-items:center;margin-top:10px;">
-            <button data-picker-back style="background:none;border:none;color:var(--md-on-surface-variant,#9a9b9e);font-size:13px;font-weight:var(--md-typescale-title-medium-weight);padding:8px 12px;border-radius:20px;cursor:pointer;">返回</button>
+            <button data-picker-back style="background:none;border:none;color:var(--md-on-surface-variant,#9a9b9e);font-size:var(--md-typescale-body-small-size);font-weight:var(--md-typescale-title-medium-weight);padding:8px 12px;border-radius:20px;cursor:pointer;">返回</button>
             <div style="display:flex;gap:8px;align-items:center;">
-              <button data-picker-all style="background:none;border:none;color:hsl(var(--md-h,215) 80% 64%);font-size:13px;font-weight:var(--md-typescale-title-medium-weight);padding:8px 12px;border-radius:20px;cursor:pointer;">全选</button>
+              <button data-picker-all style="background:none;border:none;color:hsl(var(--md-h,215) 80% 64%);font-size:var(--md-typescale-body-small-size);font-weight:var(--md-typescale-title-medium-weight);padding:8px 12px;border-radius:20px;cursor:pointer;">全选</button>
               <button data-picker-confirm style="background:hsl(var(--md-h,215) 80% 55%);border:none;color:#fff;font-size:var(--md-typescale-body-medium-size);font-weight:var(--md-typescale-title-medium-weight);padding:10px 18px;border-radius:20px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,0.25);">确认选择（<span data-role="picker-count">0</span>）</button>
             </div>
           </div>

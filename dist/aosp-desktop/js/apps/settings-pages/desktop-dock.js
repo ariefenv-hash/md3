@@ -10,7 +10,7 @@ export const DESKTOP_DOCK_PAGE_SCRIPT=`
                 ' style="padding:8px 16px;border-radius:999px;border:1.5px solid ' + (on ? 'hsl(var(--md-h,215) 85% 60%)' : 'var(--md-outline-variant,transparent)') +
                 ';background:' + (on ? 'hsl(var(--md-h,215) 80% 55% / .16)' : 'var(--md-surface-container,#232529)') +
                 ';color:' + (on ? 'hsl(var(--md-h,215) 85% 70%)' : 'var(--md-on-surface,#e2e2e9)') +
-                ';font-size:13px;font-weight:var(--md-typescale-title-medium-weight);cursor:pointer;">' + label + '</button>';
+                ';font-size:var(--md-typescale-body-small-size);font-weight:var(--md-typescale-title-medium-weight);cursor:pointer;">' + label + '</button>';
             }
 
             function appTile(id, name, removable, iconSvg) {
@@ -19,7 +19,7 @@ export const DESKTOP_DOCK_PAGE_SCRIPT=`
                 '<div style="width:52px;height:52px;border-radius:13px;overflow:hidden;">' + iconSvg + '</div>' +
                 (removable ? '<button type="button" class="dp-dock-remove" data-id="' + id + '" aria-label="\u79FB\u9664 ' + name + '"' +
                   ' style="position:absolute;top:-6px;right:-6px;width:20px;height:20px;border-radius:50%;border:none;cursor:pointer;' +
-                  'background:hsl(var(--md-h,215) 70% 55%);color:#fff;font-size:13px;line-height:var(--md-typescale-body-medium-line-height);text-align:center;">\xD7</button>' : '') +
+                  'background:hsl(var(--md-h,215) 70% 55%);color:#fff;font-size:var(--md-typescale-body-small-size);line-height:var(--md-typescale-body-medium-line-height);text-align:center;">\xD7</button>' : '') +
                 '</div>' +
                 '<span style="font-size:var(--md-typescale-label-small-size);color:var(--md-on-surface-variant);max-width:64px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + name + '</span>' +
                 '</div>';

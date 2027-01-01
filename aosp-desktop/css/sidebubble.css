@@ -108,7 +108,7 @@
   padding: 14px 16px 10px;
 }
 .sb-title {
-  font-size: 15px;
+  font-size: var(--md-typescale-body-medium-size);
   font-weight: var(--md-typescale-title-medium-weight);
   color: var(--md-on-surface);
 }
@@ -169,7 +169,7 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-size: 13px;
+  font-size: var(--md-typescale-body-small-size);
 }
 
 .sb-item-tag {

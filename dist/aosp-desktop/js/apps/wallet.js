@@ -16,7 +16,7 @@ import{ICONS as i}from"../icons.js";export default{id:"wallet",name:"Google \u94
             </div>
           </div>
 
-          <div style="text-align:center;margin:12px 0 20px;color:var(--md-on-surface-variant);font-size:13px;display:flex;align-items:center;justify-content:center;gap:6px;">
+          <div style="text-align:center;margin:12px 0 20px;color:var(--md-on-surface-variant);font-size:var(--md-typescale-body-small-size);display:flex;align-items:center;justify-content:center;gap:6px;">
             <span style="color:var(--md-primary);">${i.auto_awesome}</span>
             <span>\u9760\u8FD1\u611F\u5E94\u533A\u5373\u53EF\u5B8C\u6210\u652F\u4ED8</span>
           </div>
@@ -38,7 +38,7 @@ import{ICONS as i}from"../icons.js";export default{id:"wallet",name:"Google \u94
         </div>
       `},{title:"\u4EA4\u6613\u8BB0\u5F55",content:`
         <div style="padding:16px 0;">
-          <div style="font-size:13px;font-weight:var(--md-typescale-title-medium-weight);color:var(--md-primary);margin:0 8px 10px;">\u4ECA\u5929</div>
+          <div style="font-size:var(--md-typescale-body-small-size);font-weight:var(--md-typescale-title-medium-weight);color:var(--md-primary);margin:0 8px 10px;">\u4ECA\u5929</div>
           <div class="md3-card" style="padding:4px 0;margin-bottom:18px;overflow:hidden;">
             <div class="md3-list-item">
               <div class="md3-list-item-icon">${i.coffee}</div>
@@ -46,7 +46,7 @@ import{ICONS as i}from"../icons.js";export default{id:"wallet",name:"Google \u94
                 <div>\u661F\u5DF4\u514B\u81FB\u9009</div>
                 <div class="md3-list-item-subtext">09:12 \xB7 \u9759\u5B89\u533A\u95E8\u5E97</div>
               </div>
-              <span style="font-size:15px;font-weight:var(--md-typescale-title-medium-weight);color:var(--md-error,#f2b8b5);">-\xA538.00</span>
+              <span style="font-size:var(--md-typescale-body-medium-size);font-weight:var(--md-typescale-title-medium-weight);color:var(--md-error,#f2b8b5);">-\xA538.00</span>
             </div>
             <div style="height:1px;background:var(--md-outline-variant);margin:0 16px;"></div>
             <div class="md3-list-item">
@@ -55,11 +55,11 @@ import{ICONS as i}from"../icons.js";export default{id:"wallet",name:"Google \u94
                 <div>\u4E0A\u6D77\u4EA4\u901A\u5361\u81EA\u52A8\u5145\u503C</div>
                 <div class="md3-list-item-subtext">08:30 \xB7 \u4E58\u8F66\u7801</div>
               </div>
-              <span style="font-size:15px;font-weight:var(--md-typescale-title-medium-weight);color:var(--md-error,#f2b8b5);">-\xA550.00</span>
+              <span style="font-size:var(--md-typescale-body-medium-size);font-weight:var(--md-typescale-title-medium-weight);color:var(--md-error,#f2b8b5);">-\xA550.00</span>
             </div>
           </div>
 
-          <div style="font-size:13px;font-weight:var(--md-typescale-title-medium-weight);color:var(--md-primary);margin:0 8px 10px;">\u6628\u5929</div>
+          <div style="font-size:var(--md-typescale-body-small-size);font-weight:var(--md-typescale-title-medium-weight);color:var(--md-primary);margin:0 8px 10px;">\u6628\u5929</div>
           <div class="md3-card" style="padding:4px 0;overflow:hidden;">
             <div class="md3-list-item">
               <div class="md3-list-item-icon">${i.paid}</div>
@@ -67,7 +67,7 @@ import{ICONS as i}from"../icons.js";export default{id:"wallet",name:"Google \u94
                 <div>\u5DE5\u8D44\u85AA\u916C\u53D1\u653E</div>
                 <div class="md3-list-item-subtext">18:00 \xB7 \u62DB\u5546\u94F6\u884C\u6C47\u5165</div>
               </div>
-              <span style="font-size:15px;font-weight:var(--md-typescale-title-medium-weight);color:var(--md-success,#a8f5bb);">+\xA515,800.00</span>
+              <span style="font-size:var(--md-typescale-body-medium-size);font-weight:var(--md-typescale-title-medium-weight);color:var(--md-success,#a8f5bb);">+\xA515,800.00</span>
             </div>
           </div>
         </div>

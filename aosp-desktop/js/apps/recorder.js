@@ -95,7 +95,7 @@ export default {
             /* 麦克风诊断芯片 */
             .rec-mic {
               display: inline-flex; align-items: center; gap: 5px;
-              font-size: 11.5px; color: var(--md-on-surface-variant, #9a9ba3); opacity: .9;
+              font-size: var(--md-typescale-label-small-size); color: var(--md-on-surface-variant, #9a9ba3); opacity: .9;
             }
             .rec-mic .rec-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex: none; }
             .rec-mic.is-denied { color: #E5484D; opacity: 1; }
@@ -182,7 +182,7 @@ export default {
           <div id="recDialog" style="display:none;position:absolute;inset:0;z-index:80;background:rgba(0,0,0,.45);align-items:center;justify-content:center;padding:28px;">
             <div class="md3-card md3-card-elevated" style="width:100%;max-width:340px;padding:22px 20px 14px;">
               <div id="recDialogTitle" style="font-size:var(--md-typescale-body-large-size);font-weight:var(--md-typescale-title-medium-weight);color:var(--md-on-surface);margin-bottom:6px;"></div>
-              <div id="recDialogMsg" style="font-size:13px;color:var(--md-on-surface-variant);margin-bottom:10px;white-space:pre-wrap;display:none;line-height:1.6;"></div>
+              <div id="recDialogMsg" style="font-size:var(--md-typescale-body-small-size);color:var(--md-on-surface-variant);margin-bottom:10px;white-space:pre-wrap;display:none;line-height:1.6;"></div>
               <input id="recDialogInput" type="text" style="width:100%;box-sizing:border-box;background:var(--md-surface-container-high,#2a2a32);border:1px solid var(--md-outline-variant);border-radius:12px;color:var(--md-on-surface);font-size:var(--md-typescale-body-medium-size);padding:11px 12px;outline:none;display:none;" />
               <div style="display:flex;justify-content:flex-end;gap:6px;margin-top:14px;">
                 <button class="md3-btn-tonal" id="recDialogCancel">取消</button>
@@ -551,7 +551,7 @@ export default {
                   + '<button class="md3-btn-tonal" data-act="play" title="播放" style="min-width:0;width:44px;height:44px;padding:0;border-radius:50%;flex:none;">' + (isActive && audio && !audio.paused ? '${ICONS.pause}' : '${ICONS.play}') + '</button>'
                   + '<div style="flex:1;min-width:0;">'
                   +   '<div style="font-size:var(--md-typescale-body-medium-size);font-weight:var(--md-typescale-title-medium-weight);color:var(--md-on-surface);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + esc(e.name) + '</div>'
-                  +   '<div data-role="meta" style="font-size:11.5px;color:var(--md-on-surface-variant);margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + (dur ? '<span style="font-weight:var(--md-typescale-title-medium-weight);">' + dur + '</span> · ' : '') + size + ' · ' + fmtDate(e.modified) + '</div>'
+                  +   '<div data-role="meta" style="font-size:var(--md-typescale-label-small-size);color:var(--md-on-surface-variant);margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + (dur ? '<span style="font-weight:var(--md-typescale-title-medium-weight);">' + dur + '</span> · ' : '') + size + ' · ' + fmtDate(e.modified) + '</div>'
                   +   '<div class="rec-prog" data-role="prog" style="' + (isActive && audio ? '' : 'visibility:hidden;') + '"><span class="rec-prog-fill" data-role="progfill" style="width:' + (isActive && audio && audio.duration > 0 ? Math.min(100, (audio.currentTime / audio.duration) * 100).toFixed(1) : '0') + '%"></span></div>'
                   + '</div>'
                   + '<button class="md3-btn-tonal" data-act="share" title="分享" style="min-width:0;width:36px;height:36px;padding:0;border-radius:50%;flex:none;">${ICONS.quick_share}</button>'

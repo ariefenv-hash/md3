@@ -44,7 +44,7 @@
   #fileName {
     width: 128px; flex: 0 0 auto; background: var(--panel); color: var(--text);
     border: 1px solid var(--outline); border-radius: var(--md-r-md, 10px); padding: 7px 10px;
-    font-size: 13px; font-weight: var(--md-typescale-title-medium-weight); outline: none;
+    font-size: var(--md-typescale-body-small-size); font-weight: var(--md-typescale-title-medium-weight); outline: none;
   }
   #fileName:focus { border-color: var(--accent); }
   .tbtn {
@@ -57,12 +57,12 @@
   .tbtn:hover { background: var(--md-state-hover, var(--panel-highest)); }
   .tbtn:active { transform: scale(0.94); background: var(--md-state-pressed, var(--panel-highest)); }
   .tbtn.primary { background: var(--accent); color: var(--on-accent); font-weight: var(--md-typescale-title-medium-weight); }
-  #savedHint { margin-left: auto; flex: 0 0 auto; font-size: 11.5px; color: var(--text-sub); white-space: nowrap; }
+  #savedHint { margin-left: auto; flex: 0 0 auto; font-size: var(--md-typescale-label-small-size); color: var(--text-sub); white-space: nowrap; }
 
   /* 字号滑条（带手柄）——见 .mdslider 段 */
   #sizeWrap { display: flex; align-items: center; gap: 7px; flex: 0 0 auto; padding: 0 4px; }
   #sizeWrap .lab { font-size: var(--md-typescale-label-small-size); color: var(--text-sub); white-space: nowrap; }
-  #sizeVal { font-size: 11.5px; color: var(--text); font-variant-numeric: tabular-nums; min-width: 26px; font-family: var(--md-font-num, var(--md-font, system-ui, sans-serif)); }
+  #sizeVal { font-size: var(--md-typescale-label-small-size); color: var(--text); font-variant-numeric: tabular-nums; min-width: 26px; font-family: var(--md-font-num, var(--md-font, system-ui, sans-serif)); }
 
   /* ==================== 带手柄滑条（M3 Handle（SliderTokens.HandleWidth/Height）） ====================
      默认态手柄为细竖条（常态），hover/拖动展开为胶囊柄 —— 不用浏览器默认圆点滑块（准入⑤）。
@@ -80,7 +80,7 @@
   .kbtn {
     flex: 0 0 auto; min-width: 44px; height: 44px; padding: 0 9px; /* v11.22 #294 处置 3：命中区 38×34→44×44 双轴直升（新增组达标线 17/20→20/20） */
     border: 1px solid var(--outline); cursor: pointer; color: var(--text);
-    background: var(--panel); border-radius: var(--md-r-md, 10px); font-size: 13px; font-weight: var(--md-typescale-title-medium-weight);
+    background: var(--panel); border-radius: var(--md-r-md, 10px); font-size: var(--md-typescale-body-small-size); font-weight: var(--md-typescale-title-medium-weight);
     font-family: var(--md-font-num, ui-monospace, 'SF Mono', Menlo, Consolas, monospace);
     -webkit-tap-highlight-color: transparent; touch-action: none; user-select: none;
     /* 联动回弹（JS 按压时叠加位移/圆角/缩放，抬指归零） */
@@ -118,7 +118,7 @@
     border: 1px solid var(--outline); background: var(--panel); color: var(--text-sub); cursor: pointer;
   }
   #tabs .tb.on { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
-  #statline { padding: 0 14px 6px; font-size: 11.5px; color: var(--text-sub); display: flex; gap: 12px; }
+  #statline { padding: 0 14px 6px; font-size: var(--md-typescale-label-small-size); color: var(--text-sub); display: flex; gap: 12px; }
 
   @media (max-width: 759.98px) {
     #tabs { display: flex; }
@@ -180,14 +180,14 @@
   }
   #drawerCard .dh {
     display: flex; align-items: center; gap: 8px; padding: 12px 14px;
-    border-bottom: 1px solid var(--outline); font-size: 13px; font-weight: 700;
+    border-bottom: 1px solid var(--outline); font-size: var(--md-typescale-body-small-size); font-weight: 700;
   }
   #drawerCard .dh .x { margin-left: auto; }
   #docList { overflow-y: auto; padding: 8px; }
   #docList .doc {
     display: flex; align-items: center; gap: 10px; width: 100%; text-align: left;
     background: var(--panel-high); border: 1px solid var(--outline); border-radius: var(--md-r-lg, 12px);
-    color: var(--text); padding: 10px 12px; margin-bottom: 6px; cursor: pointer; font-size: 13px;
+    color: var(--text); padding: 10px 12px; margin-bottom: 6px; cursor: pointer; font-size: var(--md-typescale-body-small-size);
     animation: md-doc-in var(--md-duration-medium, 400ms) var(--md-easing-emphasized-decelerate, cubic-bezier(0.05,0.7,0.1,1)) both;
     transition: background var(--md-duration-fast-effects, 150ms) var(--md-easing-standard, cubic-bezier(0.2,0,0,1));
   }
@@ -207,7 +207,7 @@
   #docList .doc:hover { background: var(--md-state-hover, var(--panel-highest)); }
   #docList .doc:active { background: var(--md-state-pressed, var(--panel-highest)); }
   #docList .doc .nm { font-weight: var(--md-typescale-title-medium-weight); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  #docList .doc .sz { margin-left: auto; color: var(--text-sub); font-size: 11.5px; flex: 0 0 auto; }
+  #docList .doc .sz { margin-left: auto; color: var(--text-sub); font-size: var(--md-typescale-label-small-size); flex: 0 0 auto; }
   #docList .empty { color: var(--text-sub); font-size: var(--md-typescale-body-small-size); text-align: center; padding: 22px 0; animation: md-empty-in var(--md-duration-slow-effects, 300ms) var(--md-easing-emphasized-decelerate, cubic-bezier(0.05,0.7,0.1,1)) both; }
 
   /* toast */ /* #268 组件统一化：样式单源迁移 _shared/md3-toast.js（M3 inverse-surface 语义

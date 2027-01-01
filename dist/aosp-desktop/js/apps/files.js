@@ -1202,7 +1202,7 @@ var s={home:'<path d="M4 11l8-7 8 7"/><path d="M6 9.5V20h12V9.5"/>',sparkle:'<pa
               } else if (mime.indexOf('text/') === 0 || mime === 'application/json') {
                 previewText = await V().readText(path);
                 html = '<div style="width:100%;">'
-                  + '<pre style="width:100%;white-space:pre-wrap;word-break:break-word;font-size:13px;line-height:1.7;color:var(--md-on-surface);margin:0;font-family:inherit;">' + esc(previewText == null ? '\uFF08\u7A7A\u6587\u4EF6\uFF09' : previewText) + '</pre>'
+                  + '<pre style="width:100%;white-space:pre-wrap;word-break:break-word;font-size:var(--md-typescale-body-small-size);line-height:1.7;color:var(--md-on-surface);margin:0;font-family:inherit;">' + esc(previewText == null ? '\uFF08\u7A7A\u6587\u4EF6\uFF09' : previewText) + '</pre>'
                   + '<div style="display:flex;justify-content:center;margin-top:14px;"><button class="fj-btn" id="fjCopyText">' + ic('copy') + '\u590D\u5236\u5168\u6587</button></div>'
                   + '</div>';
               } else {

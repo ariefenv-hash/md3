@@ -21,7 +21,7 @@ export const PROFILES_PAGE_SCRIPT = `
                 card.style.cssText = 'display:flex;align-items:center;gap:14px;padding:16px 18px;margin-bottom:12px;cursor:pointer;' + (p.active ? 'border:1.5px solid hsl(' + (p.hue || 215) + ' 70% 55%);' : '');
                 card.innerHTML =
                   '<div style="width:44px;height:44px;border-radius:14px;flex-shrink:0;background:hsl(' + (p.hue || 215) + ' 75% 40%);display:flex;align-items:center;justify-content:center;color:var(--md-on-primary,#fff);font-size:18px;font-weight:var(--md-typescale-title-medium-weight);">' + (p.name || '?').charAt(0) + '</div>' +
-                  '<div style="flex:1;"><div style="font-size:15px;font-weight:var(--md-typescale-title-medium-weight);color:var(--md-on-surface,#e2e2e9);">' + p.name + '模式</div>' +
+                  '<div style="flex:1;"><div style="font-size:var(--md-typescale-body-medium-size);font-weight:var(--md-typescale-title-medium-weight);color:var(--md-on-surface,#e2e2e9);">' + p.name + '模式</div>' +
                   '<div style="font-size:12px;color:var(--md-on-surface-variant,#9a9b9e);margin-top:2px;">主题色相 ' + (p.hue || 215) + '°</div></div>' +
                   (p.active
                     ? '<span style="font-size:12px;font-weight:var(--md-typescale-title-medium-weight);color:hsl(' + (p.hue || 215) + ' 80% 65%);">当前使用</span>'

@@ -80,7 +80,7 @@ export function renderAppNotifPage() {
     cards.push(`
       <div class="md3-card" data-test="appnotif-app-card" data-app="${esc(appId)}" style="padding:4px 0;margin-top:12px;overflow:hidden;text-align:left;">
         <div class="md3-list-item" style="cursor:default;min-height:56px;">
-          <span style="flex:1;min-width:0;"><span style="display:block;font-size:15px;font-weight:var(--md-typescale-title-medium-weight);">${esc(appName)}</span><span style="display:block;font-size:12px;color:var(--md-on-surface-variant,#9a9b9e);">${recs.length} 个渠道 · ${on} 个已开启</span></span>
+          <span style="flex:1;min-width:0;"><span style="display:block;font-size:var(--md-typescale-body-medium-size);font-weight:var(--md-typescale-title-medium-weight);">${esc(appName)}</span><span style="display:block;font-size:12px;color:var(--md-on-surface-variant,#9a9b9e);">${recs.length} 个渠道 · ${on} 个已开启</span></span>
         </div>
         <div style="height:1px;background:var(--md-outline-variant);margin:0 16px;"></div>
         ${rows}

@@ -9,8 +9,8 @@
 | T2 | 越界数值字重声明数（非 400/500/700） | 越小越好 | 0 | 1 | 收敛中 |
 | T3 | typescale 令牌唯一定义数（15 档 × 5 轴） | 越大越好 | 75 | 75 | 达标 |
 | T4 | 等效断点组数（4 权威阈值 + 760 真值豁免） | 越小越好 | 5 | 21 | 收敛中 |
-| T5 | px 字面量数（存量长程收敛，单调守护） | 越小越好 | 单调守护 | 11858 | 单调守护 |
-| T6 | 四轴令牌化率（百分点整数） | 越大越好 | 80 | 35 | 收敛中 |
+| T5 | px 字面量数（存量长程收敛，单调守护） | 越小越好 | 单调守护 | 11537 | 单调守护 |
+| T6 | 四轴令牌化率（百分点整数） | 越大越好 | 80 | 45 | 收敛中 |
 
 达标 1 / 6；其余由基线回退闸守护，只许朝目标收敛。
 基线单独存于 `scripts/typography-scale-baseline.json`，**不参与生成件内容**——避免改基线即触发逐字节漂移，让回退闸可被独立负向验证。
@@ -26,16 +26,16 @@
 
 ## 字号分布（T1 前十）
 
+- `var(--md-typescale-body-small-size)` × 362
 - `12px` × 311
-- `13px` × 298
-- `15px` × 207
-- `var(--md-typescale-label-small-size)` × 194
-- `var(--md-typescale-body-small-size)` × 151
+- `var(--md-typescale-label-small-size)` × 247
+- `var(--md-typescale-body-medium-size)` × 157
+- `15px` × 150
 - `14px` × 126
-- `var(--md-typescale-body-medium-size)` × 100
+- `13px` × 87
 - `var(--md-typescale-body-large-size)` × 81
 - `11px` × 74
-- `11.5px` × 54
+- `18px` × 49
 
 ## 字重分布（T2 前十）
 
@@ -59,7 +59,7 @@
 
 ## 令牌层（T3 / T6）
 
-- 定义 75 项 / 目标 75（15 档 × 5 轴）；四轴声明 3049 处，令牌消费 1055 处。
+- 定义 75 项 / 目标 75（15 档 × 5 轴）；四轴声明 3049 处，令牌消费 1376 处。
   - `--md-typescale-body-large-font`
   - `--md-typescale-body-large-line-height`
   - `--md-typescale-body-large-size`

@@ -1275,7 +1275,7 @@ export default {
               } else if (mime.indexOf('text/') === 0 || mime === 'application/json') {
                 previewText = await V().readText(path);
                 html = '<div style="width:100%;">'
-                  + '<pre style="width:100%;white-space:pre-wrap;word-break:break-word;font-size:13px;line-height:1.7;color:var(--md-on-surface);margin:0;font-family:inherit;">' + esc(previewText == null ? '（空文件）' : previewText) + '</pre>'
+                  + '<pre style="width:100%;white-space:pre-wrap;word-break:break-word;font-size:var(--md-typescale-body-small-size);line-height:1.7;color:var(--md-on-surface);margin:0;font-family:inherit;">' + esc(previewText == null ? '（空文件）' : previewText) + '</pre>'
                   + '<div style="display:flex;justify-content:center;margin-top:14px;"><button class="fj-btn" id="fjCopyText">' + ic('copy') + '复制全文</button></div>'
                   + '</div>';
               } else {

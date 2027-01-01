@@ -114,7 +114,7 @@
   padding: 20px;
 }
 .split-pane .split-pane-title {
-  font-size: 15px;
+  font-size: var(--md-typescale-body-medium-size);
   font-weight: var(--md-typescale-title-medium-weight);
   color: var(--md-on-surface, #e2e2e9);
   overflow: hidden;
@@ -244,7 +244,7 @@
   border-radius: 999px;
   background: var(--md-primary-container, #004D40);
   color: var(--md-on-primary-container, #CFF8E8);
-  font-size: 13px;
+  font-size: var(--md-typescale-body-small-size);
   font-weight: var(--md-typescale-title-medium-weight);
   letter-spacing: 0.3px;
   white-space: nowrap;

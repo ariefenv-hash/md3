@@ -28,9 +28,9 @@ export const LOCATION_PAGE_SCRIPT=`
   }
   function recentRow(a) {
     return '<div class="md3-list-item" style="min-height:64px;display:flex;align-items:center;gap:16px;border-radius:16px;">' +
-      '<span style="width:32px;height:32px;flex:none;display:inline-flex;align-items:center;justify-content:center;background:' + a.color + ';border-radius:50%;color:#fff;font-size:13px;">' + a.name.charAt(0) + '</span>' +
-      '<span style="flex:1;min-width:0;"><span style="display:block;font-size:15px;">' + a.name + '</span></span>' +
-      '<span style="font-size:13px;color:var(--md-on-surface-variant,#9a9b9e);">' + relTime(a.mins) + '</span></div>';
+      '<span style="width:32px;height:32px;flex:none;display:inline-flex;align-items:center;justify-content:center;background:' + a.color + ';border-radius:50%;color:#fff;font-size:var(--md-typescale-body-small-size);">' + a.name.charAt(0) + '</span>' +
+      '<span style="flex:1;min-width:0;"><span style="display:block;font-size:var(--md-typescale-body-medium-size);">' + a.name + '</span></span>' +
+      '<span style="font-size:var(--md-typescale-body-small-size);color:var(--md-on-surface-variant,#9a9b9e);">' + relTime(a.mins) + '</span></div>';
   }
   function refresh() {
     var s = load();

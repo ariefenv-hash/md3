@@ -5,7 +5,7 @@ import{channelStore as l,IMPORTANCE_LABELS as d}from"../aosp/notification-channe
       </div>`).join("");s.push(`
       <div class="md3-card" data-test="appnotif-app-card" data-app="${o(n)}" style="padding:4px 0;margin-top:12px;overflow:hidden;text-align:left;">
         <div class="md3-list-item" style="cursor:default;min-height:56px;">
-          <span style="flex:1;min-width:0;"><span style="display:block;font-size:15px;font-weight:var(--md-typescale-title-medium-weight);">${o(c)}</span><span style="display:block;font-size:12px;color:var(--md-on-surface-variant,#9a9b9e);">${p.length} \u4E2A\u6E20\u9053 \xB7 ${r} \u4E2A\u5DF2\u5F00\u542F</span></span>
+          <span style="flex:1;min-width:0;"><span style="display:block;font-size:var(--md-typescale-body-medium-size);font-weight:var(--md-typescale-title-medium-weight);">${o(c)}</span><span style="display:block;font-size:12px;color:var(--md-on-surface-variant,#9a9b9e);">${p.length} \u4E2A\u6E20\u9053 \xB7 ${r} \u4E2A\u5DF2\u5F00\u542F</span></span>
         </div>
         <div style="height:1px;background:var(--md-outline-variant);margin:0 16px;"></div>
         ${m}

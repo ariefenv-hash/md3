@@ -48,7 +48,7 @@
         /* ---------- 科目/模式 chips ---------- */
         .dv-segrow { display: flex; gap: 6px; align-items: center; flex: 0 0 auto; flex-wrap: nowrap; }
         .dv-chip { flex: 1 1 0; min-width: 0; border: 1px solid var(--dv-line); border-radius: var(--md-r-full);
-                   background: transparent; color: var(--dv-dim); font-size: 11.5px; padding: 6px 4px;
+                   background: transparent; color: var(--dv-dim); font-size: var(--md-typescale-label-small-size); padding: 6px 4px;
                    cursor: pointer; font-family: inherit; white-space: nowrap; overflow: hidden;
                    text-overflow: ellipsis; transition: background var(--md-duration-short), color var(--md-duration-short), border-color var(--md-duration-short); }
         .dv-chip:hover { background: var(--md-state-hover); }
@@ -60,7 +60,7 @@
         .dv-stats { display: flex; gap: 6px; flex: 0 0 auto; }
         .dv-stat { flex: 1 1 0; min-width: 0; border: 1px solid var(--dv-line); border-radius: 10px;
                    background: var(--dv-card); padding: 6px 8px; text-align: center; }
-        .dv-stat b { display: block; font-size: 13px; font-weight: 700; }
+        .dv-stat b { display: block; font-size: var(--md-typescale-body-small-size); font-weight: 700; }
         .dv-stat span { display: block; font-size: 9px; color: var(--dv-dim); margin-top: 2px;
                         white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         /* ---------- 模拟考栏 ---------- */
@@ -126,7 +126,7 @@
         .dv-confirm.show { display: block; }
         .dv-confirm:active { transform: scale(.98); }
         .dv-confirm:disabled { opacity: .4; cursor: not-allowed; }
-        .dv-exp { display: none; flex: 0 0 auto; max-height: 34%; overflow-y: auto; font-size: 11.5px;
+        .dv-exp { display: none; flex: 0 0 auto; max-height: 34%; overflow-y: auto; font-size: var(--md-typescale-label-small-size);
                   line-height: 1.65; border-radius: 10px; padding: 8px 10px;
                   background: color-mix(in srgb, var(--md-scrim) 40%, transparent);
                   color: var(--dv-dim); }
@@ -157,7 +157,7 @@
         .dv-verdict { font-size: 14px; font-weight: 700; }
         .dv-verdict.pass { color: var(--dv-ok); }
         .dv-verdict.nopass { color: var(--dv-err); }
-        .dv-summary { font-size: 11.5px; color: var(--dv-dim); line-height: 1.8; text-align: center; }
+        .dv-summary { font-size: var(--md-typescale-label-small-size); color: var(--dv-dim); line-height: 1.8; text-align: center; }
         .dv-donebtns { display: flex; gap: 9px; margin-top: 6px; }
         .dv-donebtns button { border: none; border-radius: var(--md-r-full); padding: 10px 22px; font-size: var(--md-typescale-body-small-size);
                               font-weight: 700; cursor: pointer; font-family: inherit; }

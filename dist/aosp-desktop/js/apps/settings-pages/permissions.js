@@ -16,7 +16,7 @@ export const PERMISSIONS_PAGE_SCRIPT=`
               var P = window.__permissions;
               list.innerHTML = '';
               if (!P) {
-                list.innerHTML = '<div style="text-align:center;padding:40px 0;color:var(--md-on-surface-variant,#9a9b9e);font-size:13px;">\u6743\u9650\u670D\u52A1\u5C1A\u672A\u5C31\u7EEA</div>';
+                list.innerHTML = '<div style="text-align:center;padding:40px 0;color:var(--md-on-surface-variant,#9a9b9e);font-size:var(--md-typescale-body-small-size);">\u6743\u9650\u670D\u52A1\u5C1A\u672A\u5C31\u7EEA</div>';
                 return;
               }
               var all = P.getAllPermissions();
@@ -47,7 +47,7 @@ export const PERMISSIONS_PAGE_SCRIPT=`
                 card.style.cssText = 'padding:10px 16px;margin-bottom:12px;';
                 card.innerHTML =
                   '<div style="display:flex;align-items:center;gap:12px;padding:4px 0 8px;">' + iconHtml +
-                  '<span style="flex:1;font-size:15px;font-weight:var(--md-typescale-title-medium-weight);color:var(--md-on-surface,#e2e2e9);">' + esc(appName) + '</span>' +
+                  '<span style="flex:1;font-size:var(--md-typescale-body-medium-size);font-weight:var(--md-typescale-title-medium-weight);color:var(--md-on-surface,#e2e2e9);">' + esc(appName) + '</span>' +
                   '<span style="font-size:var(--md-typescale-label-small-size);color:var(--md-on-surface-variant,#9a9b9e);">' + perms.length + ' \u9879\u6743\u9650</span></div>' +
                   '<div style="display:flex;flex-wrap:wrap;gap:0 10px;">' + chipRows + '</div>';
                 list.appendChild(card);

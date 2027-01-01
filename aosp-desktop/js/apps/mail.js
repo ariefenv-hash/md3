@@ -63,11 +63,11 @@ export default {
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
                 <div style="display:flex;align-items:center;gap:8px;">
                   <div class="mail-unread" style="width:8px;height:8px;border-radius:50%;background:var(--md-primary);"></div>
-                  <span style="font-size:15px;font-weight:var(--md-typescale-title-medium-weight);color:var(--md-on-surface);">GitHub</span>
+                  <span style="font-size:var(--md-typescale-body-medium-size);font-weight:var(--md-typescale-title-medium-weight);color:var(--md-on-surface);">GitHub</span>
                 </div>
                 <span style="font-size:12px;color:var(--md-on-surface-variant);">09:24</span>
               </div>
-              <div style="font-size:13px;font-weight:var(--md-typescale-title-medium-weight);color:var(--md-primary);margin-bottom:2px;">[PR] Fix spring animation overflow bug — 已合并</div>
+              <div style="font-size:var(--md-typescale-body-small-size);font-weight:var(--md-typescale-title-medium-weight);color:var(--md-primary);margin-bottom:2px;">[PR] Fix spring animation overflow bug — 已合并</div>
               <div style="font-size:12px;color:var(--md-on-surface-variant);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">你的 Pull Request #142 已被批准并合并到 main 分支...</div>
             </div>
 
@@ -75,11 +75,11 @@ export default {
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
                 <div style="display:flex;align-items:center;gap:8px;">
                   <div class="mail-unread" style="width:8px;height:8px;border-radius:50%;background:transparent;"></div>
-                  <span style="font-size:15px;font-weight:var(--md-typescale-title-medium-weight);color:var(--md-on-surface);">Apple / Google Security</span>
+                  <span style="font-size:var(--md-typescale-body-medium-size);font-weight:var(--md-typescale-title-medium-weight);color:var(--md-on-surface);">Apple / Google Security</span>
                 </div>
                 <span style="font-size:12px;color:var(--md-on-surface-variant);">昨天</span>
               </div>
-              <div style="font-size:13px;font-weight:var(--md-typescale-title-medium-weight);color:var(--md-on-surface);margin-bottom:2px;">您的账号在新设备上登录</div>
+              <div style="font-size:var(--md-typescale-body-small-size);font-weight:var(--md-typescale-title-medium-weight);color:var(--md-on-surface);margin-bottom:2px;">您的账号在新设备上登录</div>
               <div style="font-size:12px;color:var(--md-on-surface-variant);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">您的账号于 2026-08-12 14:20 在 MacBook Pro (M3) 上成功登录...</div>
             </div>
 
@@ -87,11 +87,11 @@ export default {
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
                 <div style="display:flex;align-items:center;gap:8px;">
                   <div class="mail-unread" style="width:8px;height:8px;border-radius:50%;background:transparent;"></div>
-                  <span style="font-size:15px;font-weight:var(--md-typescale-title-medium-weight);color:var(--md-on-surface);">团队周报</span>
+                  <span style="font-size:var(--md-typescale-body-medium-size);font-weight:var(--md-typescale-title-medium-weight);color:var(--md-on-surface);">团队周报</span>
                 </div>
                 <span style="font-size:12px;color:var(--md-on-surface-variant);">周一</span>
               </div>
-              <div style="font-size:13px;font-weight:var(--md-typescale-title-medium-weight);color:var(--md-on-surface);margin-bottom:2px;">第 32 周工作总结与下周计划</div>
+              <div style="font-size:var(--md-typescale-body-small-size);font-weight:var(--md-typescale-title-medium-weight);color:var(--md-on-surface);margin-bottom:2px;">第 32 周工作总结与下周计划</div>
               <div style="font-size:12px;color:var(--md-on-surface-variant);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">1. 桌面模拟器动画引擎重构完成；2. MD3 表达性滑块上线...</div>
             </div>
           </div>
@@ -133,7 +133,7 @@ export default {
             </div>
             <div style="padding-top:16px;font-size:var(--md-typescale-body-medium-size);line-height:1.6;color:var(--md-on-surface);">
               <p>Hi,</p>
-              <p style="margin:10px 0;">你的 Pull Request <strong>#142</strong> 已被批准并合并到 <code style="background:var(--md-surface-container-highest);padding:2px 8px;border-radius:6px;font-size:13px;color:var(--md-primary);">main</code> 分支。</p>
+              <p style="margin:10px 0;">你的 Pull Request <strong>#142</strong> 已被批准并合并到 <code style="background:var(--md-surface-container-highest);padding:2px 8px;border-radius:6px;font-size:var(--md-typescale-body-small-size);color:var(--md-primary);">main</code> 分支。</p>
               <p style="margin:10px 0;">修改内容：重构物理弹簧引擎，优化文件夹打开/返回动画连续性，全面适配 Material Design 3 表达性设计系统与定制圆角间隙滑块。</p>
               <p style="margin-top:16px;">感谢你的卓越贡献！${ICONS.auto_awesome}</p>
               <p style="color:var(--md-on-surface-variant);font-size:12px;margin-top:20px;">— GitHub Notifications</p>
@@ -150,7 +150,7 @@ export default {
             <h2 style="font-size:18px;font-weight:var(--md-typescale-title-medium-weight);line-height:1.4;color:var(--md-on-surface);margin-bottom:12px;">您的账号在新设备上登录</h2>
             <div style="font-size:12px;color:var(--md-on-surface-variant);margin-bottom:16px;">Apple &lt;no_reply@email.apple.com&gt; · 昨天 14:30</div>
             <p style="font-size:var(--md-typescale-body-medium-size);line-height:1.6;color:var(--md-on-surface);">尊敬的用户，您的账号已于以下时间在一台新设备上登录：</p>
-            <div style="background:var(--md-surface-container-high);border-radius:var(--md-r-md);padding:14px;margin:14px 0;font-size:13px;line-height:1.8;">
+            <div style="background:var(--md-surface-container-high);border-radius:var(--md-r-md);padding:14px;margin:14px 0;font-size:var(--md-typescale-body-small-size);line-height:1.8;">
               <div><strong>日期：</strong>2026 年 8 月 12 日 14:20</div>
               <div><strong>设备：</strong>MacBook Pro (M3 Max)</div>
               <div><strong>位置：</strong>中国上海 (IP: 218.80.xxx.xxx)</div>

@@ -43,7 +43,7 @@ export const STATUSBAR_PAGE_SCRIPT = `
     host.innerHTML = SB_SLOTS.map(function (s) {
       var on = blocked.indexOf(s.id) < 0;
       return '<div class="md3-list-item" data-test="sb-slot-' + s.id + '" style="min-height:64px;display:flex;align-items:center;gap:16px;border-radius:16px;">'
-        + '<span style="flex:1;min-width:0;"><span style="display:block;font-size:15px;">' + s.label + '</span><span style="display:block;font-size:13px;color:var(--md-on-surface-variant,#9a9b9e);">' + s.desc + '</span></span>'
+        + '<span style="flex:1;min-width:0;"><span style="display:block;font-size:var(--md-typescale-body-medium-size);">' + s.label + '</span><span style="display:block;font-size:13px;color:var(--md-on-surface-variant,#9a9b9e);">' + s.desc + '</span></span>'
         + '<label class="md3-switch"><input type="checkbox" data-sb-slot="' + s.id + '"' + (on ? ' checked' : '') + '><span class="slider"><span class="thumb"></span></span></label>'
         + '</div>';
     }).join('');
