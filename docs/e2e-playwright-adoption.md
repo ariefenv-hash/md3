@@ -286,3 +286,11 @@ CI 面由直跑通道+定时 sweep run 覆盖同面。**复评触发条件**（�
 | `e2e-v1159-picker.mjs` | A | 头注实读「v11.59 闹钟时间选择器双样式 + 面板表面 + 首击音效 真实浏览器核验」：时钟 iframe 在场 → 新建闹钟表单 → 修改 → 表盘样式在场（12 刻度 SVG/时/分单位/上午下午/键盘默认隐藏）→ 拖转表盘改写小时（03:00）+ 小时拖定自动进到分钟 → 键盘样式切换（输入框现/表盘隐）→ 键盘直输 21:45 → 确定回写闹钟表单大钟 → 保存后闹钟卡 21:45 → __sfx API → 手机 shade 面板表面非透明 + 圆角 46px + shade 打开状态栏转深色字 → 平板面板截图 → 零 pageerror；退出码 0/1；自建 http 静态服（源码档）；未接 npm scripts / workflows CI 直跑通道 → 会话级按需取证（同 clock93 系列） | **A→B** |
 
 清单随树再生：**total 223→224（新增 1 件）/ A=5 不变（文件名 v1159 在中部不入 vNNN- 前缀规则，与 ring/settings/v1158 同律）/ B=218→219 / C=0 规则性不变**（F2 锚按 total 224 / A 5 / B 219 演进并保留防裸改断言；评审批裁决 A→B 记档）。生成件 `docs/audits/e2e-inventory.json` 已随树再生入库。
+
+### §7.3 新脚本入库评审批（2027-01-01 · §7.41 排版令牌收敛卷）
+
+| 脚本 | 机械档 | 实读依据 | 裁决 |
+| --- | --- | --- | --- |
+| `e2e-typography-t1.mjs` | A | 头注实读「P1 排版收敛浏览器实拍探针」：412×915 无头 Chromium 跑 4 个 iframe 应用 + 宿主，逐项硬断言 `--md-typescale-body-small-size` 解析 `12px`、宿主镜像 `500`/`14px`、computed 字重仅 400/500/700（HTML 语义 `bolder` 登记豁免）、零横向溢出、零 pageerror；`expect` 计数 + 退出码 0/1；`e2e:typography` 已挂 npm 现役通道，清单 `referencedByNpm=true`；写出 `result.json` 与逐应用截图证据件 | **A 维持** |
+
+清单随树再生：**A 5→6 / B 215→215 / total 220→221（新增 1 件）/ C=0 规则性不变**。`tests/e2e-playwright-skeleton.test.js` F2 终态值锚按标题既有注记「升格批命中时随评审卷演进重锚」同步为 `221 / 6 / 215 / 0`，防裸改断言保留；E4 算术闭合为动态锚，零改动自动通过。生成件 `docs/audits/e2e-inventory.json` 已随树再生入库。

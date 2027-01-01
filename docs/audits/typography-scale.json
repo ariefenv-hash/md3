@@ -24,7 +24,7 @@
       "direction": "down",
       "target": 0,
       "source": "同上",
-      "value": 3,
+      "value": 1,
       "status": "收敛中"
     },
     {
@@ -51,7 +51,7 @@
       "direction": "down",
       "target": null,
       "source": "同上",
-      "value": 12378,
+      "value": 12396,
       "status": "单调守护"
     },
     {
@@ -60,7 +60,7 @@
       "direction": "up",
       "target": 80,
       "source": "var(--md-typescale-*) / 四轴声明",
-      "value": 3,
+      "value": 2,
       "status": "收敛中"
     }
   ],
@@ -71,7 +71,7 @@
     "sizeTop": [
       {
         "value": "12px",
-        "count": 370
+        "count": 382
       },
       {
         "value": "13px",
@@ -83,7 +83,7 @@
       },
       {
         "value": "11px",
-        "count": 199
+        "count": 205
       },
       {
         "value": "14px",
@@ -113,19 +113,19 @@
     "weightTop": [
       {
         "value": "500",
-        "count": 594
+        "count": 605
       },
       {
         "value": "700",
         "count": 189
       },
       {
-        "value": "var(--md-typescale-title-medium-weight)",
-        "count": 24
-      },
-      {
         "value": "400",
         "count": 17
+      },
+      {
+        "value": "var(--md-typescale-title-medium-weight)",
+        "count": 15
       },
       {
         "value": "normal",
@@ -134,10 +134,6 @@
       {
         "value": "bold",
         "count": 4
-      },
-      {
-        "value": "600",
-        "count": 3
       },
       {
         "value": "100 900",
@@ -150,16 +146,20 @@
       {
         "value": "100 1000",
         "count": 2
+      },
+      {
+        "value": "100 700",
+        "count": 2
       }
     ],
     "strayWeightKinds": [
       {
         "value": "600",
-        "count": 3
+        "count": 1
       }
     ],
     "axisDecl": 3456,
-    "consumption": 105,
+    "consumption": 78,
     "tokenDefinitions": [
       "--md-typescale-body-large-font",
       "--md-typescale-body-large-line-height",
