@@ -36,29 +36,29 @@
 /* ---------- 2. 时钟卡 ---------- */
 .wb-clock { display: flex; flex-direction: column; justify-content: center; height: 100%; }
 .wb-clock-time {
-  font-size: 44px; font-weight: 500; letter-spacing: -0.5px; line-height: 1.05;
+  font-size: 44px; font-weight: var(--md-typescale-title-medium-weight); letter-spacing: -0.5px; line-height: 1.05;
   text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
   font-variant-numeric: tabular-nums;
 }
-.wb-clock-date { font-size: 14px; font-weight: 500; opacity: 0.86; margin-top: 4px; }
+.wb-clock-date { font-size: 14px; font-weight: var(--md-typescale-title-medium-weight); opacity: 0.86; margin-top: 4px; }
 
 /* ---------- 3. 天气卡 ---------- */
 .wb-weather { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; height: 100%; }
 .wb-weather-icon svg, .wb-weather-icon { width: 34px; height: 34px; }
-.wb-weather-temp { font-size: 26px; font-weight: 500; }
+.wb-weather-temp { font-size: 26px; font-weight: var(--md-typescale-title-medium-weight); }
 .wb-weather-cond { font-size: 13px; opacity: 0.88; }
-.wb-weather-aqi { font-size: 11px; opacity: 0.6; }
+.wb-weather-aqi { font-size: var(--md-typescale-label-small-size); opacity: 0.6; }
 
 /* ---------- 4. 日程卡 ---------- */
 .wb-schedule { display: flex; flex-direction: column; justify-content: center; gap: 6px; height: 100%; min-width: 0; }
-.wb-schedule-head { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 500; opacity: 0.95; }
+.wb-schedule-head { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: var(--md-typescale-title-medium-weight); opacity: 0.95; }
 .wb-schedule-head svg { width: 16px; height: 16px; }
 .wb-schedule-item { font-size: 14px; opacity: 0.85; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 /* ---------- 5. 音乐控制卡 ---------- */
 .wb-music { display: flex; flex-direction: column; justify-content: space-between; height: 100%; gap: 8px; min-width: 0; }
 .wb-music-info { min-width: 0; }
-.wb-music-title { font-size: 16px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wb-music-title { font-size: var(--md-typescale-body-large-size); font-weight: var(--md-typescale-title-medium-weight); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .wb-music-artist { font-size: 12.5px; opacity: 0.72; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .wb-music-controls { display: flex; align-items: center; gap: 10px; }
 .wb-mctrl {
@@ -79,8 +79,8 @@
 .wb-battery-bolt { display: inline-flex; opacity: 0.35; }
 .wb-battery-bolt svg { width: 22px; height: 22px; }
 .wb-battery-bolt.charging { opacity: 1; color: #7df8db; }
-.wb-battery-level { font-size: 24px; font-weight: 500; font-variant-numeric: tabular-nums; }
-.wb-battery-label { font-size: 12px; opacity: 0.66; margin-left: auto; }
+.wb-battery-level { font-size: var(--md-typescale-headline-small-size); font-weight: var(--md-typescale-title-medium-weight); font-variant-numeric: tabular-nums; }
+.wb-battery-label { font-size: var(--md-typescale-body-small-size); opacity: 0.66; margin-left: auto; }
 .widget-card.wb-charging { border-color: rgba(125, 248, 219, 0.45); }
 
 /* ---------- 7. 快捷指令卡 ---------- */
@@ -90,7 +90,7 @@
   border: none; border-radius: 16px; cursor: pointer;
   background: rgba(255, 255, 255, 0.1); color: #fff;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
-  font-size: 11px; font-weight: 500;
+  font-size: var(--md-typescale-label-small-size); font-weight: var(--md-typescale-title-medium-weight);
   transition: background 0.2s var(--m3-standard, var(--md-easing-emphasized, cubic-bezier(0.2, 0, 0, 1))), transform 0.12s ease;
 }
 .wb-sc:hover { background: rgba(255, 255, 255, 0.2); }
@@ -103,7 +103,7 @@
   width: 24px; height: 24px; border-radius: 50%;
   background: rgba(3, 3, 3, 0.72); color: #fff;
   display: flex; align-items: center; justify-content: center;
-  font-size: 16px; line-height: 1; cursor: pointer; z-index: 5;
+  font-size: var(--md-typescale-body-large-size); line-height: 1; cursor: pointer; z-index: 5;
   border: 1.5px solid rgba(255, 255, 255, 0.8);
 }
 .widget-resize-grip {
@@ -149,7 +149,7 @@
   border: 1.5px solid rgba(242, 110, 104, 0.75);
   color: rgba(255, 255, 255, 0.9);
   display: flex; align-items: center; gap: 8px;
-  font-size: 13px; font-weight: 500;
+  font-size: 13px; font-weight: var(--md-typescale-title-medium-weight);
   z-index: 10001;
   opacity: 0;
   pointer-events: none;
@@ -181,7 +181,7 @@
 .wsm-item {
   display: flex; align-items: center; gap: 12px;
   padding: 11px 14px; border-radius: 13px;
-  font-size: 14px; font-weight: 500; color: #fff;
+  font-size: 14px; font-weight: var(--md-typescale-title-medium-weight); color: #fff;
   cursor: pointer;
   transition: background 0.15s ease;
 }
@@ -219,7 +219,7 @@
 }
 .wp-header-icon { display: inline-flex; opacity: 0.9; }
 .wp-header-icon svg { width: 20px; height: 20px; }
-.wp-header-title { font-size: 18px; font-weight: 500; flex: 1; }
+.wp-header-title { font-size: 18px; font-weight: var(--md-typescale-title-medium-weight); flex: 1; }
 .wp-close {
   width: 36px; height: 36px; border-radius: 50%;
   border: none; cursor: pointer; color: #fff;
@@ -257,10 +257,10 @@
 .wp-preview .widget-inner { padding: 8px 10px; }
 .wp-preview .wb-clock-time { font-size: 20px; }
 .wp-preview .wb-clock-date, .wp-preview .wb-weather-cond, .wp-preview .wb-weather-aqi { display: none; }
-.wp-preview .wb-weather-temp { font-size: 16px; }
+.wp-preview .wb-weather-temp { font-size: var(--md-typescale-body-large-size); }
 .wp-preview .wb-weather-icon, .wp-preview .wb-weather-icon svg { width: 20px; height: 20px; }
-.wp-preview .wb-schedule-item { font-size: 11px; }
-.wp-preview .wb-music-title { font-size: 12px; }
+.wp-preview .wb-schedule-item { font-size: var(--md-typescale-label-small-size); }
+.wp-preview .wb-music-title { font-size: var(--md-typescale-body-small-size); }
 .wp-preview .wb-mctrl { width: 22px; height: 22px; }
 .wp-preview .wb-mctrl-main { width: 26px; height: 26px; }
 .wp-preview .wb-mctrl svg { width: 12px; height: 12px; }
@@ -271,9 +271,9 @@
 .wp-preview .wb-sc svg { width: 13px; height: 13px; }
 .wp-preview-dead { pointer-events: none; }
 .wp-meta { display: flex; align-items: center; justify-content: space-between; color: #fff; }
-.wp-name { font-size: 13px; font-weight: 500; }
+.wp-name { font-size: 13px; font-weight: var(--md-typescale-title-medium-weight); }
 .wp-span {
-  font-size: 11px; opacity: 0.7;
+  font-size: var(--md-typescale-label-small-size); opacity: 0.7;
   background: rgba(255, 255, 255, 0.1);
   border-radius: 8px; padding: 2px 7px;
   font-variant-numeric: tabular-nums;
@@ -285,9 +285,9 @@
   margin-top: 6px;
   padding-top: 12px;
   border-top: 1px solid rgba(255, 255, 255, 0.1);
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.4px;
+  font-size: var(--md-typescale-body-small-size);
+  font-weight: var(--md-typescale-title-medium-weight);
+  letter-spacing: var(--md-typescale-body-small-tracking);
   text-align: left;
   color: var(--md-on-surface-variant, rgba(255, 255, 255, 0.7));
 }
@@ -302,12 +302,12 @@
   background: rgba(255, 255, 255, 0.04);
   border: 1px dashed rgba(255, 255, 255, 0.16);
 }
-.wp-hidden-name { font-size: 13px; font-weight: 500; color: #fff; }
+.wp-hidden-name { font-size: 13px; font-weight: var(--md-typescale-title-medium-weight); color: #fff; }
 .wp-restore-btn {
   border: none;
   cursor: pointer;
   font-size: 13px;
-  font-weight: 500;
+  font-weight: var(--md-typescale-title-medium-weight);
   font-family: inherit;
   border-radius: 999px;
   padding: 7px 16px;

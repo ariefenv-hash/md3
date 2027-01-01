@@ -190,7 +190,7 @@ const AOSP_TOP_LEVEL = [
 
 // ---------- 左栏 HTML 生成（settings.js 页面模板直接内插） ----------
 // v7.98：homepage_preference_v2 权威行形态——72dp 行高、40dp 图标、
-// 标题 16px + 摘要 14px(onSurfaceVariant)、无 chevron、行间无分隔线。
+// 标题走 body-large 档 + 摘要走 body-medium 档(onSurfaceVariant)、无 chevron、行间无分隔线。
 // v8.24 #47：A17 expressive 彩色圆底回潮——40dp 圆容器（border-radius 50%，
 // adaptive 圆形）+ 24dp glyph 居中（inset 8dp 恰居中）；底色/字色逐项 TP_PLATE
 // → CSS 变量 --tpc-{family}(-fg)（settings-two-pane.css 定义，body.light-theme 切日间）。
@@ -212,8 +212,8 @@ function navRow(item) {
               style="min-height:72px;display:flex;align-items:center;border-radius:0;">
               <span class="tp-home-icon" style="width:40px;height:40px;flex:none;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:var(--tpc-${plate},var(--tpc-blue));color:var(--tpc-${plate}-fg,var(--tpc-blue-fg));margin-left:16px;margin-right:8px;">${AOSP_ICONS[item.icon] || ''}</span>
               <span style="flex:1;min-width:0;padding-block:16px;">
-                <span class="tp-row-label" style="display:block;font-size:16px;">${item.label}</span>
-                <span class="tp-row-sub"${subId} style="display:block;font-size:14px;color:var(--md-on-surface-variant,#9a9b9e);">${item.sub || ''}</span>
+                <span class="tp-row-label" style="display:block;font-size:var(--md-typescale-body-large-size);">${item.label}</span>
+                <span class="tp-row-sub"${subId} style="display:block;font-size:var(--md-typescale-body-medium-size);color:var(--md-on-surface-variant,#9a9b9e);">${item.sub || ''}</span>
               </span>
               ${hint}
             </div>`;
@@ -533,7 +533,7 @@ export function applySearch(st, q) {
     empty.className = 'tp-search-empty';
     empty.textContent = '没有匹配的设置项';
     empty.style.cssText =
-      'display:none;padding:28px 20px;text-align:center;font-size:14px;color:var(--md-on-surface-variant,#9a9b9e);';
+      'display:none;padding:28px 20px;text-align:center;font-size:var(--md-typescale-body-medium-size);color:var(--md-on-surface-variant,#9a9b9e);';
     const left = st.root.querySelector('.tp-left');
     (left || st.root).appendChild(empty);
   }

@@ -51,7 +51,7 @@
       "direction": "down",
       "target": null,
       "source": "同上",
-      "value": 12396,
+      "value": 12033,
       "status": "单调守护"
     },
     {
@@ -60,7 +60,7 @@
       "direction": "up",
       "target": 80,
       "source": "var(--md-typescale-*) / 四轴声明",
-      "value": 2,
+      "value": 26,
       "status": "收敛中"
     }
   ],
@@ -71,7 +71,7 @@
     "sizeTop": [
       {
         "value": "12px",
-        "count": 382
+        "count": 309
       },
       {
         "value": "13px",
@@ -82,50 +82,54 @@
         "count": 207
       },
       {
-        "value": "11px",
-        "count": 205
+        "value": "var(--md-typescale-label-small-size)",
+        "count": 141
       },
       {
         "value": "14px",
-        "count": 181
+        "count": 125
+      },
+      {
+        "value": "var(--md-typescale-body-small-size)",
+        "count": 89
+      },
+      {
+        "value": "11px",
+        "count": 72
       },
       {
         "value": "12.5px",
         "count": 70
       },
       {
-        "value": "11.5px",
-        "count": 54
+        "value": "var(--md-typescale-body-medium-size)",
+        "count": 67
       },
       {
-        "value": "10px",
-        "count": 50
-      },
-      {
-        "value": "18px",
-        "count": 49
-      },
-      {
-        "value": "24px",
-        "count": 42
+        "value": "var(--md-typescale-body-large-size)",
+        "count": 55
       }
     ],
     "weightTop": [
       {
+        "value": "var(--md-typescale-title-medium-weight)",
+        "count": 396
+      },
+      {
         "value": "500",
-        "count": 605
+        "count": 224
       },
       {
         "value": "700",
-        "count": 189
+        "count": 142
       },
       {
-        "value": "400",
+        "value": "var(--md-typescale-title-large-weight)",
+        "count": 47
+      },
+      {
+        "value": "var(--md-typescale-body-large-weight)",
         "count": 17
-      },
-      {
-        "value": "var(--md-typescale-title-medium-weight)",
-        "count": 15
       },
       {
         "value": "normal",
@@ -146,10 +150,6 @@
       {
         "value": "100 1000",
         "count": 2
-      },
-      {
-        "value": "100 700",
-        "count": 2
       }
     ],
     "strayWeightKinds": [
@@ -159,7 +159,7 @@
       }
     ],
     "axisDecl": 3456,
-    "consumption": 78,
+    "consumption": 885,
     "tokenDefinitions": [
       "--md-typescale-body-large-font",
       "--md-typescale-body-large-line-height",

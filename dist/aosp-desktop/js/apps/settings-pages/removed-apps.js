@@ -18,7 +18,7 @@ export const REMOVED_APPS_PAGE_SCRIPT=`
               try { removed = JSON.parse(localStorage.getItem('aosp-desktop:removed-apps') || '[]'); } catch(e) {}
               list.innerHTML = '';
               if (removed.length === 0) {
-                list.innerHTML = '<div style="text-align:center;padding:48px 0;color:var(--md-on-surface-variant,#9a9b9e);font-size:14px;">\u6682\u65E0\u5DF2\u79FB\u9664\u7684\u5E94\u7528</div>';
+                list.innerHTML = '<div style="text-align:center;padding:48px 0;color:var(--md-on-surface-variant,#9a9b9e);font-size:var(--md-typescale-body-medium-size);">\u6682\u65E0\u5DF2\u79FB\u9664\u7684\u5E94\u7528</div>';
                 return;
               }
               removed.forEach(function(app) {
@@ -27,7 +27,7 @@ export const REMOVED_APPS_PAGE_SCRIPT=`
                 item.style.cssText = 'display:flex;align-items:center;gap:14px;padding:14px 18px;margin-bottom:12px;';
                 // \u56FE\u6807\u4E0E\u684C\u9762\u540C\u6E90\uFF1A\u672C\u5730 SVG\uFF08app-icons.js\uFF09\uFF0C\u4E0D\u518D\u8BFB\u9057\u7559\u7F51\u7EDC\u56FE app.iconUrl
                 var iconHTML = '<div style="width:42px;height:42px;border-radius:12px;overflow:hidden;flex-shrink:0;">' + window.__getAppIconSVG(app.id) + '</div>';
-                item.innerHTML = iconHTML + '<span style="flex:1;font-size:15px;font-weight:500;color:var(--md-on-surface,hsl(var(--md-h,215) 10% 90%));">'+app.name+'</span><button class="md3-btn md3-btn-filled" style="padding:6px 18px;font-size:13px;" data-app-id="'+app.id+'" data-act="restore">\u6062\u590D</button>';
+                item.innerHTML = iconHTML + '<span style="flex:1;font-size:15px;font-weight:var(--md-typescale-title-medium-weight);color:var(--md-on-surface,hsl(var(--md-h,215) 10% 90%));">'+app.name+'</span><button class="md3-btn md3-btn-filled" style="padding:6px 18px;font-size:13px;" data-app-id="'+app.id+'" data-act="restore">\u6062\u590D</button>';
                 item.querySelector('[data-act="restore"]').addEventListener('click', function() {
                   var appId = this.getAttribute('data-app-id');
                   postRestore(appId);

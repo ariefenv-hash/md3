@@ -83,8 +83,8 @@ export function buildColdTaskHTML(app, statusBarHTML, navBarHTML) {
       ${statusBarHTML}
       <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;">
         <div style="width:84px;height:84px;opacity:0.94;">${iconHTML}</div>
-        <div style="font-size:17px;font-weight:500;color:var(--md-on-surface,#fff);">${app.name}</div>
-        <div style="font-size:11px;font-weight:500;letter-spacing:0.4px;color:var(--md-on-surface-variant,#9a9b9e);background:rgba(255,255,255,0.07);padding:4px 12px;border-radius:999px;">未在运行</div>
+        <div style="font-size:17px;font-weight:var(--md-typescale-title-medium-weight);color:var(--md-on-surface,#fff);">${app.name}</div>
+        <div style="font-size:var(--md-typescale-label-small-size);font-weight:var(--md-typescale-title-medium-weight);letter-spacing:var(--md-typescale-body-small-tracking);color:var(--md-on-surface-variant,#9a9b9e);background:rgba(255,255,255,0.07);padding:4px 12px;border-radius:999px;">未在运行</div>
       </div>
       ${navBarHTML}
     </div>
@@ -118,7 +118,7 @@ export function getAppPreviewContentHTML(app, baseW, baseH) {
   const statusBarHTML = `
     <div class="recent-preview-status-bar">
       <span>${timeStr}</span>
-      <div style="display:flex;gap:6px;align-items:center;font-size:11px;">
+      <div style="display:flex;gap:6px;align-items:center;font-size:var(--md-typescale-label-small-size);">
         <span>5G</span>
         <span>100%</span>
       </div>
@@ -217,7 +217,7 @@ export function getAppPreviewContentHTML(app, baseW, baseH) {
       <div style="width:100%;height:100%;display:flex;flex-direction:column;position:relative;background:var(--md-surface,#121418);overflow:hidden;">
         ${statusBarHTML}
         <div class="recent-preview-native-body" style="flex:1;overflow:hidden;">
-          <div style="font-size:22px;font-weight:700;margin-bottom:12px;color:var(--md-primary);">${app.name}</div>
+          <div style="font-size:22px;font-weight:var(--md-typescale-title-large-weight);margin-bottom:12px;color:var(--md-primary);">${app.name}</div>
           ${app.pages[0].content}
         </div>
         ${navBarHTML}
@@ -230,7 +230,7 @@ export function getAppPreviewContentHTML(app, baseW, baseH) {
   return `
     <div style="width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--md-surface,#121418);">
       <div style="width:72px;height:72px;margin-bottom:14px;">${iconHTML}</div>
-      <div style="font-size:18px;font-weight:500;color:var(--md-on-surface,#fff);">${app.name}</div>
+      <div style="font-size:18px;font-weight:var(--md-typescale-title-medium-weight);color:var(--md-on-surface,#fff);">${app.name}</div>
     </div>
   `;
 }

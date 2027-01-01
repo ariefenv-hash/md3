@@ -42,7 +42,7 @@
                        opacity: 0; transition: opacity var(--md-duration-short); }
         .ce-dirtydot.on { opacity: 1; }
         .ce-btn { border: 1px solid var(--ce-line); background: transparent; color: var(--ce-dim);
-                  font-size: 11px; padding: 5px 11px; border-radius: var(--md-r-full); cursor: pointer; font-family: inherit;
+                  font-size: var(--md-typescale-label-small-size); padding: 5px 11px; border-radius: var(--md-r-full); cursor: pointer; font-family: inherit;
                   white-space: nowrap; transition: transform var(--md-duration-short) var(--md-easing-standard), color var(--md-duration-short), border-color var(--md-duration-short); }
         .ce-btn:hover { background: var(--md-state-hover); }
         .ce-btn:focus-visible { outline: 2px solid var(--md-primary); outline-offset: 1px; }
@@ -65,7 +65,7 @@
                    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-height: 26px; }
         .ce-node:hover { background: var(--md-state-hover); }
         .ce-node.active { background: var(--ce-chip); color: var(--ce-chip-text); }
-        .ce-node .ico { flex: 0 0 auto; font-size: 11px; width: 14px; text-align: center; }
+        .ce-node .ico { flex: 0 0 auto; font-size: var(--md-typescale-label-small-size); width: 14px; text-align: center; }
         .ce-node.dir .ico { color: var(--ce-accent); }
         .ce-node.file .ico { color: var(--ce-dim); }
         .ce-node .nm { overflow: hidden; text-overflow: ellipsis; }
@@ -97,15 +97,15 @@
                     border-radius: var(--md-r-lg); padding: 18px 18px 16px; width: min(360px, 92vw); display: flex;
                     flex-direction: column; gap: 10px; }
         .ce-sheet h2 { margin: 0; font-size: 15px; font-weight: 700; }
-        .ce-sheet .hint { font-size: 11px; color: var(--ce-dim); line-height: 1.6; margin: 0; }
+        .ce-sheet .hint { font-size: var(--md-typescale-label-small-size); color: var(--ce-dim); line-height: 1.6; margin: 0; }
         .ce-sheet input { background: color-mix(in srgb, var(--md-scrim) 40%, transparent); border: 1px solid var(--ce-line); color: var(--ce-text);
                           border-radius: var(--md-r-sm); padding: 9px 12px; font-family: var(--ce-mono); font-size: 12.5px;
                           outline: none; width: 100%; }
         .ce-sheet input:focus { border-color: var(--ce-accent); }
         .ce-sheet .row { display: flex; gap: 8px; justify-content: flex-end; margin-top: 2px; }
-        .ce-err { font-size: 11px; color: var(--ce-err); min-height: 1.2em; font-family: var(--ce-mono); }
+        .ce-err { font-size: var(--md-typescale-label-small-size); color: var(--ce-err); min-height: 1.2em; font-family: var(--ce-mono); }
         .ce-toast { position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%) translateY(8px);
-                    background: var(--ce-chip); color: var(--ce-chip-text); font-size: 12px; padding: 8px 16px;
+                    background: var(--ce-chip); color: var(--ce-chip-text); font-size: var(--md-typescale-body-small-size); padding: 8px 16px;
                     border-radius: var(--md-r-full); opacity: 0; pointer-events: none;
                     transition: opacity var(--md-duration-short) var(--md-easing-emphasized-accelerate, cubic-bezier(0.3,0,0.8,0.15)), transform var(--md-duration-short) var(--md-easing-emphasized-decelerate, cubic-bezier(0.05,0.7,0.1,1));
                     max-width: 82vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; z-index: 50; }

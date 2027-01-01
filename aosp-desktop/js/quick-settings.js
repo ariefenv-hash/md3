@@ -184,8 +184,8 @@ export function initQuickSettings() {
   // 绑定电源按钮
   // v9.94 #111：AOSP 电源键双语义落地（PhoneWindowManager：短按 = sleep/lock、
   // 长按 ≥0.5s = GlobalActionsDialog 电源菜单）。pointer 系接管原 click：
-  //   短按（<500ms 释放）→ lockNow（AOSP POWER_KEY 短按 sleep 同义，#35 AOD 链复用）
-  //   长按（≥500ms）→ openPowerDialog（带 toast 标注长按语义 + 震动）
+  //   短按（未及 POWER_LONG_PRESS_MS 释放）→ lockNow（AOSP POWER_KEY 短按 sleep 同义，#35 AOD 链复用）
+  //   长按（≥ POWER_LONG_PRESS_MS）→ openPowerDialog（带 toast 标注长按语义 + 震动）
   //   pointerleave/cancel → 取消（移出按钮即弃，防误触）
   // 原 click 语义（开电源对话）由长按分支承接；v785 HTML 结构锚零变化。
   const powerBtn = document.getElementById('qsPowerBtn');
@@ -754,7 +754,7 @@ function toggleTorch(active) {
     `;
     torchLayer.innerHTML = `
       <div style="font-size:48px;margin-bottom:12px;">${ICONS.torch}</div>
-      <div style="font-size:18px;font-weight:500;">屏幕手电筒高亮中</div>
+      <div style="font-size:18px;font-weight:var(--md-typescale-title-medium-weight);">屏幕手电筒高亮中</div>
       <div style="font-size:13px;opacity:0.6;margin-top:6px;">点击任意位置退出</div>
     `;
     torchLayer.addEventListener('click', () => {
@@ -798,7 +798,7 @@ function toggleScreenRecord(active) {
       recIndicator.id = 'statusRecIndicator';
       recIndicator.style.cssText = `
         display: flex; align-items: center; gap: 4px; background: rgba(239, 68, 68, 0.2);
-        color: #ef4444; font-size: 11px; font-weight: bold; padding: 2px 8px;
+        color: #ef4444; font-size: var(--md-typescale-label-small-size); font-weight: bold; padding: 2px 8px;
         border-radius: 12px; animation: pulse 1.5s infinite;
       `;
       recIndicator.innerHTML = `<span style="width:7px;height:7px;background:#ef4444;border-radius:50%;"></span><span id="recTimerText">00:01</span>`;
@@ -937,7 +937,7 @@ export function showSystemToast(msg, iconSvg) {
     toast.style.cssText = `
       position: fixed; bottom: 85px; left: 50%; transform: translateX(-50%) translateY(20px);
       background: rgba(23, 29, 27, 0.92); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
-      color: #FFFFFF; font-size: 13px; font-weight: 500; padding: 10px 20px; border-radius: 24px;
+      color: #FFFFFF; font-size: 13px; font-weight: var(--md-typescale-title-medium-weight); padding: 10px 20px; border-radius: 24px;
       display: flex; align-items: center; justify-content: center; gap: 8px;
       box-shadow: 0 8px 24px rgba(0,0,0,0.2); z-index: 10000; opacity: 0; pointer-events: none;
       transition: all 0.25s cubic-bezier(0.2, 0.9, 0.3, 1);

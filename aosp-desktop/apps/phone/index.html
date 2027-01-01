@@ -74,8 +74,8 @@
         }
 
         h1 {
-            font-size: 22px;
-            font-weight: 500;
+            font-size: var(--md-typescale-title-large-size);
+            font-weight: var(--md-typescale-title-medium-weight);
             margin: 0;
             color: var(--md-sys-color-on-surface);
             letter-spacing: 0.2px;
@@ -116,7 +116,7 @@
 
         .number-input {
             font-size: 48px;
-            font-weight: 400;
+            font-weight: var(--md-typescale-body-large-weight);
             text-align: center;
             color: var(--md-sys-color-on-surface);
             letter-spacing: -0.5px;
@@ -130,18 +130,18 @@
 
         .number-input.placeholder {
             color: var(--md-sys-color-surface-variant);
-            font-size: 28px;
-            font-weight: 400;
+            font-size: var(--md-typescale-headline-medium-size);
+            font-weight: var(--md-typescale-body-large-weight);
         }
 
         .contact-match {
-            font-size: 16px;
+            font-size: var(--md-typescale-body-large-size);
             color: var(--md-sys-color-primary);
             height: 24px;
             margin-bottom: 8px;
             opacity: 0;
             transition: opacity 0.25s ease;
-            font-weight: 500;
+            font-weight: var(--md-typescale-title-medium-weight);
         }
 
         .contact-match.visible {
@@ -189,14 +189,14 @@
         }
 
         .dial-btn .digit {
-            font-size: 32px;
-            font-weight: 400;
+            font-size: var(--md-typescale-headline-large-size);
+            font-weight: var(--md-typescale-body-large-weight);
             line-height: 1;
         }
 
         .dial-btn .letters {
             font-size: 10px;
-            font-weight: 500;
+            font-weight: var(--md-typescale-title-medium-weight);
             letter-spacing: 1.2px;
             margin-top: 1px;
             opacity: 0.7;
@@ -306,7 +306,7 @@
                 --keypad-gap: 8px;
             }
             .dial-btn .digit {
-                font-size: 28px;
+                font-size: var(--md-typescale-headline-medium-size);
             }
             .call-btn {
                 width: 72px;
@@ -321,7 +321,7 @@
                 min-height: 50px;
             }
             .number-input.placeholder {
-                font-size: 24px;
+                font-size: var(--md-typescale-headline-small-size);
             }
             .backspace-btn svg {
                 width: 24px;
@@ -335,7 +335,7 @@
                 --keypad-gap: 6px;
             }
             .dial-btn .digit {
-                font-size: 24px;
+                font-size: var(--md-typescale-headline-small-size);
             }
             .call-btn {
                 width: 64px;

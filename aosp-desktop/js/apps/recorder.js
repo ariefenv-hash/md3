@@ -84,7 +84,7 @@ export default {
               display: inline-flex; align-items: center; gap: 6px;
               padding: 5px 13px; border-radius: 999px;
               background: var(--md-surface-container-high, #2a2b32);
-              font-size: 12.5px; font-weight: 500; color: var(--md-on-surface-variant, #9a9ba3);
+              font-size: 12.5px; font-weight: var(--md-typescale-title-medium-weight); color: var(--md-on-surface-variant, #9a9ba3);
             }
             .rec-chip .rec-dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; flex: none; }
             .rec-chip.is-rec { color: #E5484D; background: rgba(229,72,77,.12); }
@@ -120,7 +120,7 @@ export default {
           <!-- 录音主卡 -->
           <div class="md3-card md3-card-elevated" style="margin:4px 0 16px;padding:24px 18px 22px;text-align:center;background:linear-gradient(165deg, var(--md-surface-container-lowest, #202126), var(--md-surface-container-low, #26272e) 60%, var(--md-surface-container, #2a2b33));">
             <span id="recStatus" class="rec-chip"><span class="rec-dot"></span><span id="recStatusText">就绪</span></span>
-            <div id="recTimer" style="font-size:52px;font-weight:700;color:var(--md-on-surface);font-variant-numeric:tabular-nums;letter-spacing:1px;margin:10px 0 6px;line-height:1.05;">00:00<span id="recTenth" style="font-size:24px;font-weight:500;color:var(--md-on-surface-variant);opacity:.8;">.0</span></div>
+            <div id="recTimer" style="font-size:52px;font-weight:var(--md-typescale-title-large-weight);color:var(--md-on-surface);font-variant-numeric:tabular-nums;letter-spacing:1px;margin:10px 0 6px;line-height:1.05;">00:00<span id="recTenth" style="font-size:var(--md-typescale-headline-small-size);font-weight:var(--md-typescale-title-medium-weight);color:var(--md-on-surface-variant);opacity:.8;">.0</span></div>
             <!-- 电平条（录音中由 AnalyserNode 驱动，镜像居中式） -->
             <!-- v7.6：显隐改用 opacity 而非 visibility —— visibility:visible 是唯一能击穿
                  祖先 visibility:hidden 的属性，此前关闭应用后音波条会穿透隐藏的窗口悬浮在桌面上 -->
@@ -146,7 +146,7 @@ export default {
                 <span id="recPauseIcon" style="display:flex;width:20px;height:20px;font-size:18px;">${ICONS.pause}</span>
               </button>
               <button id="recBtn" class="rec-shape" title="开始录音">
-                <span id="recBtnIcon" style="display:flex;align-items:center;justify-content:center;width:36px;height:36px;font-size:32px;">${ICONS.mic}</span>
+                <span id="recBtnIcon" style="display:flex;align-items:center;justify-content:center;width:36px;height:36px;font-size:var(--md-typescale-headline-large-size);">${ICONS.mic}</span>
               </button>
             </div>
             <div id="recHint" style="font-size:12px;color:var(--md-on-surface-variant);margin-top:14px;opacity:.85;">录音会保存到「文件」应用的 recordings 目录</div>
@@ -158,13 +158,13 @@ export default {
           <!-- 录音列表 -->
           <div class="md3-card" style="padding:0;overflow:hidden;">
             <div style="display:flex;align-items:center;justify-content:space-between;padding:13px 16px 9px;">
-              <div style="font-size:14px;font-weight:700;color:var(--md-on-surface);">我的录音</div>
+              <div style="font-size:var(--md-typescale-body-medium-size);font-weight:var(--md-typescale-title-large-weight);color:var(--md-on-surface);">我的录音</div>
               <div id="recCount" style="font-size:12px;color:var(--md-on-surface-variant);"></div>
             </div>
             <div id="recList"></div>
             <div id="recEmpty" style="padding:38px 20px;text-align:center;color:var(--md-on-surface-variant);">
               <div style="width:64px;height:64px;margin:0 auto 12px;border-radius:50%;background:hsl(var(--md-h,215) 80% 50% / .12);display:flex;align-items:center;justify-content:center;color:hsl(var(--md-h,215) 80% 62%);"><span style="display:flex;align-items:center;justify-content:center;width:30px;height:30px;">${ICONS.recorder}</span></div>
-              <div style="font-size:14px;font-weight:500;color:var(--md-on-surface);">还没有录音</div>
+              <div style="font-size:var(--md-typescale-body-medium-size);font-weight:var(--md-typescale-title-medium-weight);color:var(--md-on-surface);">还没有录音</div>
               <div style="font-size:12px;margin-top:5px;opacity:.8;">点上方麦克风按钮，开始第一段录音</div>
             </div>
           </div>
@@ -172,7 +172,7 @@ export default {
           <!-- 分享面板 -->
           <div id="recShareSheet" style="display:none;position:absolute;inset:0;z-index:70;background:rgba(0,0,0,.45);">
             <div style="position:absolute;left:0;right:0;bottom:0;background:var(--md-surface-container,#1e1e24);border-radius:24px 24px 0 0;padding:18px 16px 26px;">
-              <div style="font-size:14px;font-weight:500;color:var(--md-on-surface);margin:0 4px 12px;" id="recShareTitle">分享</div>
+              <div style="font-size:var(--md-typescale-body-medium-size);font-weight:var(--md-typescale-title-medium-weight);color:var(--md-on-surface);margin:0 4px 12px;" id="recShareTitle">分享</div>
               <div id="recShareTargets"></div>
               <button class="md3-btn-tonal" id="recShareCancel" style="width:100%;margin-top:6px;">取消</button>
             </div>
@@ -181,9 +181,9 @@ export default {
           <!-- 通用对话框（重命名 / 删除确认 / 权限诊断引导） -->
           <div id="recDialog" style="display:none;position:absolute;inset:0;z-index:80;background:rgba(0,0,0,.45);align-items:center;justify-content:center;padding:28px;">
             <div class="md3-card md3-card-elevated" style="width:100%;max-width:340px;padding:22px 20px 14px;">
-              <div id="recDialogTitle" style="font-size:17px;font-weight:500;color:var(--md-on-surface);margin-bottom:6px;"></div>
+              <div id="recDialogTitle" style="font-size:17px;font-weight:var(--md-typescale-title-medium-weight);color:var(--md-on-surface);margin-bottom:6px;"></div>
               <div id="recDialogMsg" style="font-size:13px;color:var(--md-on-surface-variant);margin-bottom:10px;white-space:pre-wrap;display:none;line-height:1.6;"></div>
-              <input id="recDialogInput" type="text" style="width:100%;box-sizing:border-box;background:var(--md-surface-container-high,#2a2a32);border:1px solid var(--md-outline-variant);border-radius:12px;color:var(--md-on-surface);font-size:14px;padding:11px 12px;outline:none;display:none;" />
+              <input id="recDialogInput" type="text" style="width:100%;box-sizing:border-box;background:var(--md-surface-container-high,#2a2a32);border:1px solid var(--md-outline-variant);border-radius:12px;color:var(--md-on-surface);font-size:var(--md-typescale-body-medium-size);padding:11px 12px;outline:none;display:none;" />
               <div style="display:flex;justify-content:flex-end;gap:6px;margin-top:14px;">
                 <button class="md3-btn-tonal" id="recDialogCancel">取消</button>
                 <button class="md3-btn-filled" id="recDialogOk">确定</button>
@@ -550,8 +550,8 @@ export default {
                 return '<div class="md3-list-item" data-path="' + esc(e.path) + '" style="display:flex;align-items:center;gap:12px;padding:11px 14px;position:relative;' + (isActive ? 'background:hsl(var(--md-h,215) 80% 50% / .1);' : '') + '">'
                   + '<button class="md3-btn-tonal" data-act="play" title="播放" style="min-width:0;width:44px;height:44px;padding:0;border-radius:50%;flex:none;">' + (isActive && audio && !audio.paused ? '${ICONS.pause}' : '${ICONS.play}') + '</button>'
                   + '<div style="flex:1;min-width:0;">'
-                  +   '<div style="font-size:14px;font-weight:500;color:var(--md-on-surface);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + esc(e.name) + '</div>'
-                  +   '<div data-role="meta" style="font-size:11.5px;color:var(--md-on-surface-variant);margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + (dur ? '<span style="font-weight:500;">' + dur + '</span> · ' : '') + size + ' · ' + fmtDate(e.modified) + '</div>'
+                  +   '<div style="font-size:var(--md-typescale-body-medium-size);font-weight:var(--md-typescale-title-medium-weight);color:var(--md-on-surface);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + esc(e.name) + '</div>'
+                  +   '<div data-role="meta" style="font-size:11.5px;color:var(--md-on-surface-variant);margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + (dur ? '<span style="font-weight:var(--md-typescale-title-medium-weight);">' + dur + '</span> · ' : '') + size + ' · ' + fmtDate(e.modified) + '</div>'
                   +   '<div class="rec-prog" data-role="prog" style="' + (isActive && audio ? '' : 'visibility:hidden;') + '"><span class="rec-prog-fill" data-role="progfill" style="width:' + (isActive && audio && audio.duration > 0 ? Math.min(100, (audio.currentTime / audio.duration) * 100).toFixed(1) : '0') + '%"></span></div>'
                   + '</div>'
                   + '<button class="md3-btn-tonal" data-act="share" title="分享" style="min-width:0;width:36px;height:36px;padding:0;border-radius:50%;flex:none;">${ICONS.quick_share}</button>'

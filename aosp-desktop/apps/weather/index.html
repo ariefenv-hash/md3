@@ -89,7 +89,7 @@
             background: var(--md-sys-color-surface-container-high);
             color: var(--md-sys-color-on-surface);
             font-size: 13px;
-            font-weight: 500;
+            font-weight: var(--md-typescale-title-medium-weight);
             white-space: nowrap;
             cursor: pointer;
             transition: all 0.2s var(--md-easing-emphasized, cubic-bezier(0.2, 0, 0, 1));
@@ -206,8 +206,8 @@
            ⑤形态语言：城市胶囊整排按压联动（pressRipple，tile-bounce 轻量版 ζ=1）
              + 静默重定位间隔带手柄滑条（.mdslider，localStorage 持久化）。 */
         .refresh-row { display: flex; align-items: center; gap: 8px; padding: 2px 0 0; }
-        .refresh-row .lab { font-size: 12px; color: var(--md-sys-color-on-surface-variant); white-space: nowrap; }
-        .refresh-row #refreshVal { font-size: 12px; color: var(--md-sys-color-primary); font-variant-numeric: tabular-nums; min-width: 36px; }
+        .refresh-row .lab { font-size: var(--md-typescale-body-small-size); color: var(--md-sys-color-on-surface-variant); white-space: nowrap; }
+        .refresh-row #refreshVal { font-size: var(--md-typescale-body-small-size); color: var(--md-sys-color-primary); font-variant-numeric: tabular-nums; min-width: 36px; }
         /* v11.22 #227 滑块单源化：几何/轨道/拇指/focus/disabled 视觉规范已收编
            _shared/idle-slider.css（单一组件源，audit D 门禁禁止本地滑块伪元素）；
            此处仅保留布局与应用主题令牌映射 */

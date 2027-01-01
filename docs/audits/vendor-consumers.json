@@ -18,10 +18,10 @@
   "precacheManifest": "dist/precache-manifest.json（dist 全产物扫描自动纳入，vite.config.js copyStaticAndPrecache）",
   "totals": {
     "files": 21,
-    "sourceBytes": 19256729,
-    "distBytes": 18387428,
+    "sourceBytes": 19256799,
+    "distBytes": 18387498,
     "precacheEntries": 9,
-    "precacheBytes": 3033263,
+    "precacheBytes": 3033333,
     "orphans": 0,
     "singleConsumer": 11,
     "shared": 10
@@ -93,9 +93,9 @@
     },
     {
       "path": "vendor/github-dark.min.css",
-      "bytes": 1571,
+      "bytes": 1641,
       "distPath": "dist/aosp-desktop/apps/_shared/vendor/github-dark.min.css",
-      "distBytes": 1065,
+      "distBytes": 1135,
       "precache": true,
       "resolution": "literal",
       "consumers": [

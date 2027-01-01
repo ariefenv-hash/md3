@@ -52,7 +52,7 @@ import{ICONS as t}from"../icons.js";import{getAppIconSVG as S}from"../app-icons.
             <div style="flex:1;min-width:0;">
               <div style="display:flex;justify-content:space-between;align-items:center;">
                 <span style="font-size:15px;">\u4EAE\u5EA6</span>
-                <span id="dspBriVal" style="font-size:13px;color:var(--md-primary);font-weight:700;font-variant-numeric:tabular-nums;">80%</span>
+                <span id="dspBriVal" style="font-size:13px;color:var(--md-primary);font-weight:var(--md-typescale-title-large-weight);font-variant-numeric:tabular-nums;">80%</span>
               </div>
               <div class="md3-slider" id="dspBriSlider" style="margin-top:6px;">
                 <div class="md3-slider-line"></div>
@@ -195,7 +195,7 @@ import{ICONS as t}from"../icons.js";import{getAppIconSVG as S}from"../app-icons.
             setBottomSummary("") \u5E95\u90E8\u6458\u8981\u7F6E\u7A7A\u2014\u2014\u8FDB\u5EA6\u6761\u4E0B\u4E0D\u653E\u6458\u8981\u884C\uFF0Cbattery_header_text \u72EC\u7ACB\u6210\u884C\uFF09\uFF1B
             \u5B9E\u65F6\u5355\u4E00\u771F\u6E90 battery-service\uFF08v7.50 \u62C6\u5206\u7BA1\u7EBF\u4FDD\u7559\uFF09 -->
         <div data-test="battery-header" style="position:relative;display:inline-block;">
-          <div id="settingsBatteryPct" style="font-size:56px;font-weight:400;color:var(--md-success,#a8f5bb);font-family:var(--md-font-num);transition:color .4s;">87%</div>
+          <div id="settingsBatteryPct" style="font-size:56px;font-weight:var(--md-typescale-body-large-weight);color:var(--md-success,#a8f5bb);font-family:var(--md-font-num);transition:color .4s;">87%</div>
           <span id="settingsBatteryChargeBadge" style="display:none;position:absolute;top:2px;right:-34px;font-size:22px;color:var(--md-primary,#7df8db);">${t.battery_charging}</span>
         </div>
         <div style="max-width:260px;margin:14px auto 0;height:8px;border-radius:99px;background:var(--md-surface-container-high,#353639);overflow:hidden;">
@@ -211,7 +211,7 @@ import{ICONS as t}from"../icons.js";import{getAppIconSVG as S}from"../app-icons.
           <div style="font-size:15px;font-weight:500;color:var(--md-on-error-container,#f9dedc);">\u7535\u6C60\u7535\u91CF\u4F4E</div>
           <div style="font-size:13px;color:var(--md-on-error-container,#f9dedc);opacity:.85;margin-top:2px;">\u5F00\u542F\u7701\u7535\u6A21\u5F0F\u53EF\u5EF6\u957F\u7535\u6C60\u7EED\u822A\u65F6\u95F4</div>
         </div>
-        <div id="settingsBatterySource" style="font-size:11px;color:var(--md-outline,#6a6b6e);margin-top:8px;">\u6570\u636E\u6765\u6E90\uFF1A\u8BBE\u5907\u7535\u6C60\uFF08\u5B9E\u65F6\uFF09</div>
+        <div id="settingsBatterySource" style="font-size:var(--md-typescale-label-small-size);color:var(--md-outline,#6a6b6e);margin-top:8px;">\u6570\u636E\u6765\u6E90\uFF1A\u8BBE\u5907\u7535\u6C60\uFF08\u5B9E\u65F6\uFF09</div>
 
         <!-- \u2463\u2464\u2465\u2466 AOSP \u6761\u76EE\u5361\uFF08XML \u6743\u5A01\u5E8F\uFF09\uFF1Abattery_usage_summary \u2192 battery_saver_summary \u2192
             smart_battery_manager \u2192 status_bar_show_battery_percent -->
@@ -367,7 +367,7 @@ import{ICONS as t}from"../icons.js";import{getAppIconSVG as S}from"../app-icons.
             <div style="flex:1;min-width:0;">
               <div style="display:flex;justify-content:space-between;align-items:center;">
                 <span style="font-size:15px;">\u5A92\u4F53\u97F3\u91CF</span>
-                <span id="sndMediaVal" style="font-size:13px;color:var(--md-primary);font-weight:700;font-variant-numeric:tabular-nums;">60%</span>
+                <span id="sndMediaVal" style="font-size:13px;color:var(--md-primary);font-weight:var(--md-typescale-title-large-weight);font-variant-numeric:tabular-nums;">60%</span>
               </div>
               <div class="md3-slider" id="sndMediaSlider" style="margin-top:6px;">
                 <div class="md3-slider-line"></div>
@@ -391,7 +391,7 @@ import{ICONS as t}from"../icons.js";import{getAppIconSVG as S}from"../app-icons.
             <div style="flex:1;min-width:0;">
               <div style="display:flex;justify-content:space-between;align-items:center;">
                 <span style="font-size:15px;">\u901A\u8BDD\u97F3\u91CF</span>
-                <span id="sndCallVal" style="font-size:13px;color:var(--md-primary);font-weight:700;font-variant-numeric:tabular-nums;">50%</span>
+                <span id="sndCallVal" style="font-size:13px;color:var(--md-primary);font-weight:var(--md-typescale-title-large-weight);font-variant-numeric:tabular-nums;">50%</span>
               </div>
               <div class="md3-slider" id="sndCallSlider" style="margin-top:6px;">
                 <div class="md3-slider-line"></div>
@@ -409,7 +409,7 @@ import{ICONS as t}from"../icons.js";import{getAppIconSVG as S}from"../app-icons.
             <div style="flex:1;min-width:0;">
               <div style="display:flex;justify-content:space-between;align-items:center;">
                 <span style="font-size:15px;">\u94C3\u58F0\u97F3\u91CF</span>
-                <span id="sndRingVal" style="font-size:13px;color:var(--md-primary);font-weight:700;font-variant-numeric:tabular-nums;">70%</span>
+                <span id="sndRingVal" style="font-size:13px;color:var(--md-primary);font-weight:var(--md-typescale-title-large-weight);font-variant-numeric:tabular-nums;">70%</span>
               </div>
               <div class="md3-slider" id="sndRingSlider" style="margin-top:6px;">
                 <div class="md3-slider-line"></div>
@@ -426,7 +426,7 @@ import{ICONS as t}from"../icons.js";import{getAppIconSVG as S}from"../app-icons.
             <div style="flex:1;min-width:0;">
               <div style="display:flex;justify-content:space-between;align-items:center;">
                 <span style="font-size:15px;">\u901A\u77E5\u97F3\u91CF</span>
-                <span id="sndNotifVal" style="font-size:13px;color:var(--md-primary);font-weight:700;font-variant-numeric:tabular-nums;">70%</span>
+                <span id="sndNotifVal" style="font-size:13px;color:var(--md-primary);font-weight:var(--md-typescale-title-large-weight);font-variant-numeric:tabular-nums;">70%</span>
               </div>
               <div class="md3-slider" id="sndNotifSlider" style="margin-top:6px;">
                 <div class="md3-slider-line"></div>
@@ -443,7 +443,7 @@ import{ICONS as t}from"../icons.js";import{getAppIconSVG as S}from"../app-icons.
             <div style="flex:1;min-width:0;">
               <div style="display:flex;justify-content:space-between;align-items:center;">
                 <span style="font-size:15px;">\u95F9\u949F\u97F3\u91CF</span>
-                <span id="sndAlarmVal" style="font-size:13px;color:var(--md-primary);font-weight:700;font-variant-numeric:tabular-nums;">70%</span>
+                <span id="sndAlarmVal" style="font-size:13px;color:var(--md-primary);font-weight:var(--md-typescale-title-large-weight);font-variant-numeric:tabular-nums;">70%</span>
               </div>
               <div class="md3-slider" id="sndAlarmSlider" style="margin-top:6px;">
                 <div class="md3-slider-line"></div>
@@ -550,7 +550,7 @@ import{ICONS as t}from"../icons.js";import{getAppIconSVG as S}from"../app-icons.
             <div style="font-size:13px;font-weight:500;color:var(--md-on-surface-variant,#9a9b9e);margin-bottom:10px;">\u7CFB\u7EDF\u97F3\u6548\uFF08Web \u6269\u5C55 \xB7 AOSP \u65E0\u5BF9\u5E94\u6761\u76EE\uFF09</div>
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
               <span style="font-size:14px;">\u97F3\u6548\u97F3\u91CF</span>
-              <span id="sfxVolVal" style="font-size:13px;color:var(--md-primary);font-weight:700;font-variant-numeric:tabular-nums;">50%</span>
+              <span id="sfxVolVal" style="font-size:13px;color:var(--md-primary);font-weight:var(--md-typescale-title-large-weight);font-variant-numeric:tabular-nums;">50%</span>
             </div>
             <div class="md3-slider" id="sfxVolSlider">
               <div class="md3-slider-line"></div>
@@ -665,7 +665,7 @@ import{ICONS as t}from"../icons.js";import{getAppIconSVG as S}from"../app-icons.
               \uFF08postMessage uninstall/restore \u94FE + \u6587\u4EF6\u5939\u6210\u5458 __settingsFolderUninstall \u6865\uFF0C
               fix(audit-E) \u9012\u5F52\u5C55\u5F00\uFF09\uFF0C\u975E AOSP 1:1 \u8303\u7574\uFF0C\u7279\u6B64\u6807\u6CE8 -->
           <div data-test="apps-mgmt" style="margin-top:18px;">
-            <div style="font-size:14px;font-weight:500;color:var(--md-on-surface-variant,#9a9b9e);padding:0 12px 6px;">\u5E94\u7528\u7BA1\u7406<span style="margin-left:8px;font-size:11px;padding:2px 8px;border-radius:999px;background:var(--md-secondary-container,#e8def8);color:var(--md-on-secondary-container,#1d192b);vertical-align:middle;">Web \u6269\u5C55 \xB7 \u5408\u6CD5\u8D85\u8D8A</span></div>
+            <div style="font-size:14px;font-weight:500;color:var(--md-on-surface-variant,#9a9b9e);padding:0 12px 6px;">\u5E94\u7528\u7BA1\u7406<span style="margin-left:8px;font-size:var(--md-typescale-label-small-size);padding:2px 8px;border-radius:999px;background:var(--md-secondary-container,#e8def8);color:var(--md-on-secondary-container,#1d192b);vertical-align:middle;">Web \u6269\u5C55 \xB7 \u5408\u6CD5\u8D85\u8D8A</span></div>
             <div style="font-size:13px;color:var(--md-on-surface-variant,#9a9b9e);margin:0 12px 12px;">\u5378\u8F7D\u5C06\u4ECE\u684C\u9762\u79FB\u9664\u5E94\u7528\uFF08\u53EF\u968F\u65F6\u6062\u590D\uFF09\uFF1B\u7CFB\u7EDF\u5E94\u7528\u4E0D\u53EF\u5378\u8F7D</div>
             <div id="installedAppsList" style="padding:0 4px;"></div>
             <div id="appMgmtRemovedSection" style="padding:0 4px;"></div>
@@ -718,7 +718,7 @@ import{ICONS as t}from"../icons.js";import{getAppIconSVG as S}from"../app-icons.
         <div class="md3-card" style="margin-bottom:16px;">
           <div style="font-size:14px;font-weight:500;color:var(--md-on-surface);margin-bottom:2px;display:flex;justify-content:space-between;">
             <span>\u52A8\u753B\u500D\u7387</span>
-            <span id="devAnimSpeedVal" style="color:var(--md-primary);font-weight:700;font-variant-numeric:tabular-nums;">1\xD7</span>
+            <span id="devAnimSpeedVal" style="color:var(--md-primary);font-weight:var(--md-typescale-title-large-weight);font-variant-numeric:tabular-nums;">1\xD7</span>
           </div>
           <div style="font-size:11.5px;color:var(--md-on-surface-variant,#9a9b9e);line-height:1.6;margin-bottom:10px;">
             \u5E94\u7528\u5F00\u5408 / \u5207\u6362\u9000\u573A / \u5B50\u9875\u5BFC\u822A\u7684\u7269\u7406\u5F39\u7C27\u901F\u5EA6 \xB7 \u5373\u65F6\u751F\u6548\uFF08\u8FD0\u884C\u4E2D\u7684\u52A8\u753B\u70ED\u6362\u66F2\u7EBF\u4E0D\u8DF3\u53D8\uFF09
@@ -896,9 +896,9 @@ import{ICONS as t}from"../icons.js";import{getAppIconSVG as S}from"../app-icons.
             \u8C03\u6574\u684C\u9762\u56FE\u6807\u7684\u5217\u6570\u4E0E\u884C\u6570\u3002\u300C\u81EA\u52A8\u300D\u8DDF\u968F\u8BBE\u5907\u5F62\u6001\uFF08\u624B\u673A\u7AD6\u5C4F 4\xD76\uFF0C\u5E73\u677F/\u6A2A\u5C4F 6\xD74\uFF09\u3002
             \u7F29\u5C0F\u7F51\u683C\u65F6\u8D85\u51FA\u5BB9\u91CF\u7684\u56FE\u6807\u4F1A\u6309\u987A\u5E8F\u987A\u5EF6\u5230\u4E0B\u4E00\u9875\uFF0C\u6392\u5217\u6B21\u5E8F\u4FDD\u6301\u4E0D\u53D8\u3002
           </div>
-          <div style="font-size:12px;font-weight:500;letter-spacing:0.4px;color:var(--md-on-surface-variant);margin-bottom:8px;">\u5217\u6570</div>
+          <div style="font-size:12px;font-weight:500;letter-spacing:var(--md-typescale-body-small-tracking);color:var(--md-on-surface-variant);margin-bottom:8px;">\u5217\u6570</div>
           <div id="dpColChips" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;"></div>
-          <div style="font-size:12px;font-weight:500;letter-spacing:0.4px;color:var(--md-on-surface-variant);margin-bottom:8px;">\u884C\u6570</div>
+          <div style="font-size:12px;font-weight:500;letter-spacing:var(--md-typescale-body-small-tracking);color:var(--md-on-surface-variant);margin-bottom:8px;">\u884C\u6570</div>
           <div id="dpRowChips" style="display:flex;gap:8px;flex-wrap:wrap;"></div>
         </div>
 
@@ -937,7 +937,7 @@ import{ICONS as t}from"../icons.js";import{getAppIconSVG as S}from"../app-icons.
           <div style="font-size:12px;color:var(--md-on-surface-variant);line-height:1.5;padding:0 16px 10px;">
             \u4E0E macOS \u7CFB\u7EDF\u8BBE\u7F6E\u7684 Magnification \u6ED1\u6746\u540C\u6E90\uFF08\u9ED8\u8BA4 2.25\xD7\uFF0C\u8303\u56F4 1.4\xD7\u20132.8\xD7\uFF09\u3002
           </div>
-          <div style="font-size:12px;font-weight:500;letter-spacing:0.4px;color:var(--md-on-surface-variant);margin:6px 0 8px;padding:0 16px;">\u56FE\u6807\u6570\u91CF\uFF081\u20136\uFF09</div>
+          <div style="font-size:12px;font-weight:500;letter-spacing:var(--md-typescale-body-small-tracking);color:var(--md-on-surface-variant);margin:6px 0 8px;padding:0 16px;">\u56FE\u6807\u6570\u91CF\uFF081\u20136\uFF09</div>
           <div id="dpCountChips" style="display:flex;gap:8px;flex-wrap:wrap;padding:0 16px;margin-bottom:6px;"></div>
         </div>
 
@@ -960,7 +960,7 @@ import{ICONS as t}from"../icons.js";import{getAppIconSVG as S}from"../app-icons.
             \u540E\u53F0\u5361\u7247\u7684\u5E03\u5C40\u98CE\u683C\u30023D \u8F6E\u64AD\u4E3A Material Expressive \u6DF1\u5EA6\u5806\u53E0\uFF08\u4FA7\u5361\u540E\u4EF0\u3001\u666F\u6DF1\u9519\u843D\uFF09\uFF1B
             \u7ECF\u5178\u5E73\u94FA\u4E3A\u4F20\u7EDF\u5B89\u5353\u6837\u5F0F\uFF08Android 5\u20139 \u540C\u6784\uFF09\uFF1A\u5361\u7247\u6B63\u5BF9\u955C\u5934\u5E73\u9762\u6A2A\u5411\u4F9D\u6B21\u6392\u5217\uFF0C\u5168\u7A0B\u4E0D\u505A\u865A\u5316\u3002
           </div>
-          <div style="font-size:12px;font-weight:500;letter-spacing:0.4px;color:var(--md-on-surface-variant);margin-bottom:8px;">\u5361\u7247\u5E03\u5C40</div>
+          <div style="font-size:12px;font-weight:500;letter-spacing:var(--md-typescale-body-small-tracking);color:var(--md-on-surface-variant);margin-bottom:8px;">\u5361\u7247\u5E03\u5C40</div>
           <div id="dpRecentsStyleChips" style="display:flex;gap:8px;flex-wrap:wrap;"></div>
         </div>
 
@@ -971,7 +971,7 @@ import{ICONS as t}from"../icons.js";import{getAppIconSVG as S}from"../app-icons.
           </div>
           <div id="dpDockItems" style="display:flex;gap:12px;flex-wrap:wrap;padding:0 2px 12px;"></div>
           <div style="height:1px;background:var(--md-outline-variant);margin:0 2px 12px;"></div>
-          <div style="font-size:12px;font-weight:500;letter-spacing:0.4px;color:var(--md-on-surface-variant);margin-bottom:10px;">\u53EF\u6DFB\u52A0</div>
+          <div style="font-size:12px;font-weight:500;letter-spacing:var(--md-typescale-body-small-tracking);color:var(--md-on-surface-variant);margin-bottom:10px;">\u53EF\u6DFB\u52A0</div>
           <div id="dpDockPool" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:10px;"></div>
         </div>
 
@@ -1237,7 +1237,7 @@ import{ICONS as t}from"../icons.js";import{getAppIconSVG as S}from"../app-icons.
             \u4EE3\u7801\u52A8\u6001\u6CE8\u5165\u7684 Web \u7B49\u4EF7\u7269\uFF1B\u9875\u5185 overlay\uFF0C\u9009\u62E9\u5199\u56DE\u5355\u6E90\u5E76\u8054\u52A8\u6458\u8981\u4E0E\u654F\u611F\u901A\u77E5\u5F00\u5173\uFF09 -->
         <div id="notifLockDialog" style="display:none;position:absolute;inset:0;z-index:30;background:rgba(0,0,0,.4);align-items:center;justify-content:center;padding:24px;">
           <div style="background:var(--md-surface-container-high,#eceff4);border-radius:28px;max-width:360px;width:100%;padding:24px;">
-            <div style="font-size:16px;font-weight:500;padding-bottom:12px;">\u60A8\u5E0C\u671B\u9501\u5B9A\u7684\u5C4F\u5E55\u663E\u793A\u4EC0\u4E48\u5185\u5BB9\uFF1F</div>
+            <div style="font-size:var(--md-typescale-body-large-size);font-weight:500;padding-bottom:12px;">\u60A8\u5E0C\u671B\u9501\u5B9A\u7684\u5C4F\u5E55\u663E\u793A\u4EC0\u4E48\u5185\u5BB9\uFF1F</div>
             <div class="md3-list-item notif-lock-opt" role="button" tabindex="0" data-opt="show" style="min-height:52px;display:flex;align-items:center;gap:12px;border-radius:16px;cursor:pointer;">
               <span class="notif-opt-dot" style="width:20px;height:20px;flex:none;border-radius:50%;border:2px solid var(--md-primary,#0b57d0);display:inline-flex;align-items:center;justify-content:center;"></span>
               <span style="font-size:15px;">\u663E\u793A\u6240\u6709\u901A\u77E5\u5185\u5BB9</span>
@@ -1645,7 +1645,7 @@ import{ICONS as t}from"../icons.js";import{getAppIconSVG as S}from"../app-icons.
           <div style="margin:0 8px 12px;padding:16px;border-radius:16px;background:var(--md-primary-container,#d3e3fd);color:var(--md-on-primary-container,#041e49);display:flex;align-items:center;gap:14px;">
             <span style="width:40px;height:40px;flex:none;display:inline-flex;align-items:center;justify-content:center;color:var(--md-primary,#0b57d0);">${e.topSafety||""}</span>
             <span style="flex:1;min-width:0;">
-              <span style="display:block;font-size:16px;font-weight:500;">\u5DF2\u53D7\u5230\u4FDD\u62A4</span>
+              <span style="display:block;font-size:var(--md-typescale-body-large-size);font-weight:500;">\u5DF2\u53D7\u5230\u4FDD\u62A4</span>
               <span style="display:block;font-size:13px;opacity:0.8;margin-top:2px;">\u60A8\u7684\u8BBE\u5907\u5DF2\u901A\u8FC7\u5B89\u5168\u68C0\u67E5</span>
             </span>
             <button id="safetyRescanBtn" role="button" tabindex="0" onclick="window.__settingsSafetyV831 && window.__settingsSafetyV831.rescan()" style="flex:none;border:none;background:transparent;color:var(--md-primary,#0b57d0);font-size:14px;font-weight:500;padding:8px 10px;border-radius:20px;cursor:pointer;">\u91CD\u65B0\u626B\u63CF</button>
@@ -1780,7 +1780,7 @@ import{ICONS as t}from"../icons.js";import{getAppIconSVG as S}from"../app-icons.
             title/message \u7531 ACCOUNTS_PAGE_SCRIPT.openSyncDialog \u6309 enabling \u5206\u652F\u6CE8\u5165\uFF09 -->
         <div id="acSyncDialog" style="display:none;position:absolute;inset:0;z-index:30;background:rgba(0,0,0,.4);align-items:center;justify-content:center;padding:24px;">
           <div style="background:var(--md-surface-container-high,#eceff4);border-radius:28px;max-width:360px;width:100%;padding:24px;">
-            <div id="acSyncDlgTitle" style="font-size:16px;font-weight:500;padding-bottom:12px;"></div>
+            <div id="acSyncDlgTitle" style="font-size:var(--md-typescale-body-large-size);font-weight:500;padding-bottom:12px;"></div>
             <div id="acSyncDlgMsg" style="font-size:14px;color:var(--md-on-surface-variant,#9a9b9e);padding-bottom:20px;white-space:pre-line;line-height:1.5;"></div>
             <div style="display:flex;justify-content:flex-end;gap:8px;">
               <button role="button" tabindex="0" onclick="window.__settingsAccountsV833 && window.__settingsAccountsV833.cancelSync()" style="border:none;background:transparent;color:var(--md-primary,#0b57d0);font-size:14px;font-weight:500;padding:10px 12px;border-radius:20px;cursor:pointer;">\u53D6\u6D88</button>

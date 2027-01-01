@@ -1281,7 +1281,7 @@ export default {
               } else {
                 html = '<div style="text-align:center;color:var(--md-on-surface-variant);">'
                   + '<div style="opacity:.5;margin-bottom:14px;">' + ic('file', 'width:60px;height:60px;') + '</div>'
-                  + '<div style="font-size:14px;color:var(--md-on-surface);">' + esc(entry.name) + '</div>'
+                  + '<div style="font-size:var(--md-typescale-body-medium-size);color:var(--md-on-surface);">' + esc(entry.name) + '</div>'
                   + '<div style="font-size:12px;margin-top:4px;">' + esc(mime || '未知类型') + ' · ' + fmtBytes(entry.size) + '</div>'
                   + '<div style="font-size:12px;margin-top:10px;opacity:.8;">此类文件暂不支持预览，可导出到电脑查看</div>'
                   + '</div>';

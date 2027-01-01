@@ -65,7 +65,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  letter-spacing: 0.5px;
+  letter-spacing: var(--md-typescale-body-large-tracking);
   position: relative;
 }
 

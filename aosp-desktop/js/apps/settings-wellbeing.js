@@ -194,7 +194,7 @@ function renderTimersBlock() {
           : '';
     return `
       <div class="md3-list-item" data-test="wellbeing-timer-row" data-app="${esc(id)}" style="display:flex;align-items:center;gap:12px;min-height:52px;border-radius:14px;padding:8px 10px;">
-        <span style="flex:1;min-width:0;font-size:14px;">${esc(resolveAppName(id))}
+        <span style="flex:1;min-width:0;font-size:var(--md-typescale-body-medium-size);">${esc(resolveAppName(id))}
           <span style="display:block;font-size:12px;color:var(--md-on-surface-variant,#9a9b9e);padding-top:2px;">今日已用 ${esc(formatUsageMs(used))}</span>
         </span>
         ${statusHtml}
@@ -254,7 +254,7 @@ export function renderWellbeingPage() {
       <div class="md3-list-item" data-test="wellbeing-app-row" data-app="${esc(r.appId)}" style="min-height:64px;display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:6px;border-radius:16px;padding:10px 12px;">
         <span style="display:flex;align-items:center;gap:12px;">
           <span aria-hidden="true" style="width:12px;height:12px;border-radius:50%;flex:none;background:${ringColor(i)};"></span>
-          <span style="flex:1;min-width:0;font-size:14px;">${esc(resolveAppName(r.appId))}</span>
+          <span style="flex:1;min-width:0;font-size:var(--md-typescale-body-medium-size);">${esc(resolveAppName(r.appId))}</span>
           <span style="font-size:13px;color:var(--md-on-surface-variant,#9a9b9e);">${esc(formatUsageMs(r.ms))} · 打开 ${r.opens} 次</span>
         </span>
         <span aria-hidden="true" style="display:block;height:6px;border-radius:3px;background:var(--md-outline-variant,#3a3b3e);overflow:hidden;">

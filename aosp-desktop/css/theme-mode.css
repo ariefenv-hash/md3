@@ -110,7 +110,7 @@ body.light-theme .dot.active { background: rgba(0, 0, 0, 0.75); box-shadow: 0 0 
   padding: 4px; border-radius: 999px;
 }
 .theme-mode-opt {
-  flex: 1; text-align: center; padding: 8px 0; font-size: 12.5px; font-weight: 500;
+  flex: 1; text-align: center; padding: 8px 0; font-size: 12.5px; font-weight: var(--md-typescale-title-medium-weight);
   border-radius: 999px; cursor: pointer; color: var(--md-on-surface-variant);
   transition: background 0.2s, color 0.2s; -webkit-user-select: none; user-select: none;
 }

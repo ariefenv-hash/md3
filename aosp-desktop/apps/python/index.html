@@ -34,7 +34,7 @@
         /* ---------- 顶栏 ---------- */
         .py-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
         .py-title { margin: 0; font-size: 19px; font-weight: 700; letter-spacing: .4px; }
-        .py-sub { margin: 0; font-size: 11px; color: var(--py-dim); }
+        .py-sub { margin: 0; font-size: var(--md-typescale-label-small-size); color: var(--py-dim); }
         .py-badge { font-family: var(--py-mono); font-size: 10px; color: var(--py-dim);
                     border: 1px solid var(--py-line); border-radius: 999px; padding: 3px 9px; white-space: nowrap;
                     transition: color 160ms, border-color 160ms; }
@@ -59,13 +59,13 @@
         .py-run:active { transform: scale(.92); background: color-mix(in srgb, var(--py-accent) 84%, var(--md-state-pressed, transparent)); }
         .py-run[disabled] { opacity: .55; cursor: default; }
         .py-chip { border: 1px solid var(--py-line); background: transparent; color: var(--py-dim);
-                   font-size: 11px; padding: 6px 11px; border-radius: var(--md-r-full, 999px); cursor: pointer; font-family: var(--md-font, inherit);
+                   font-size: var(--md-typescale-label-small-size); padding: 6px 11px; border-radius: var(--md-r-full, 999px); cursor: pointer; font-family: var(--md-font, inherit);
                    transition: transform 130ms var(--md-easing-spring-legacy, cubic-bezier(.34,1.56,.64,1)); }
         .py-chip:hover { background: var(--md-state-hover, transparent); }
         .py-chip:active { transform: scale(.9); background: var(--md-state-pressed, transparent); }
         .py-pkgrow { display: flex; align-items: center; gap: 6px; margin-left: auto; }
         .py-pkg { background: var(--py-well); color: var(--py-text); border: 1px solid var(--py-line);
-                  border-radius: 999px; font-size: 11px; padding: 6px 10px; font-family: var(--py-mono);
+                  border-radius: 999px; font-size: var(--md-typescale-label-small-size); padding: 6px 10px; font-family: var(--py-mono);
                   outline: none; width: 128px; }
         .py-pkg:focus { border-color: var(--py-accent); }
         .py-pkgmsg { font-family: var(--py-mono); font-size: 10px; color: var(--py-dim);
@@ -83,21 +83,21 @@
         .py-line.err { color: var(--py-err); }
         .py-line.ret { color: var(--py-ok); }
         .py-line.sys { color: var(--py-dim); }
-        .py-empty { color: var(--py-dim); font-size: 11px; font-family: var(--py-mono); padding: 2px 0; }
+        .py-empty { color: var(--py-dim); font-size: var(--md-typescale-label-small-size); font-family: var(--py-mono); padding: 2px 0; }
         /* ---------- 历史 ---------- */
         .py-hist { flex: 0 0 auto; display: flex; flex-direction: column; gap: 5px; }
         .py-hist-head { display: flex; justify-content: space-between; font-size: 10px; color: var(--py-dim); letter-spacing: 1px; }
         .py-chips { display: flex; gap: 6px; flex-wrap: wrap; max-height: 52px; overflow-y: auto; }
         .py-hchip { display: inline-flex; align-items: center; gap: 5px; }
         .py-hmark { font-size: 10px; }
-        .py-hx { border: none; background: transparent; color: var(--py-dim); font-size: 12px;
+        .py-hx { border: none; background: transparent; color: var(--py-dim); font-size: var(--md-typescale-body-small-size);
                  cursor: pointer; padding: 0 1px; line-height: 1; font-family: var(--md-font, inherit); }
         /* ---------- 底栏 / toast ---------- */
         .py-foot { display: flex; justify-content: space-between; gap: 8px; font-family: var(--py-mono);
                    font-size: 10px; color: var(--py-dim); }
         .py-toast { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%) translateY(8px);
                     background: var(--md-inverse-surface, #e6e1e5); color: var(--md-inverse-on-surface, #313033);
-                    font-size: 12px; border-radius: var(--md-r-full, 999px); padding: 8px 16px; opacity: 0; pointer-events: none;
+                    font-size: var(--md-typescale-body-small-size); border-radius: var(--md-r-full, 999px); padding: 8px 16px; opacity: 0; pointer-events: none;
                     transition: opacity 160ms, transform 160ms var(--md-easing-spring-legacy, cubic-bezier(.34,1.56,.64,1)); }
         .py-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
@@ -113,11 +113,11 @@
   .py-app{animation:py-app-in var(--md-duration-medium,400ms) var(--md-easing-emphasized-decelerate, cubic-bezier(0.05,0.7,0.1,1)) both}
         @media (max-width:400px) {
             .py-app { padding: 8px 10px; gap: 7px; }
-            .py-title { font-size: 16px; }
+            .py-title { font-size: var(--md-typescale-body-large-size); }
             .py-code { min-height: 92px; max-height: 150px; font-size: 12px; padding: 8px 9px; }
-            .py-run { padding: 7px 14px; font-size: 12px; }
+            .py-run { padding: 7px 14px; font-size: var(--md-typescale-body-small-size); }
             .py-pkg { width: 108px; }
-            .py-out { font-size: 11px; }
+            .py-out { font-size: var(--md-typescale-label-small-size); }
             .py-chips { max-height: 44px; }
         }
         @media (min-width:760px) {

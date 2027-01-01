@@ -32,7 +32,7 @@ export const PERMISSIONS_PAGE_SCRIPT = `
                 return Object.keys(rec).some(function(k) { return k[0] !== '_'; });
               });
               if (!appIds.length) {
-                list.innerHTML = '<div style="text-align:center;padding:48px 0;color:var(--md-on-surface-variant,#9a9b9e);font-size:14px;line-height:1.8;">暂无权限申请记录<br><span style="font-size:12px;opacity:0.8;">应用首次使用相机 / 位置等能力时会出现在这里</span></div>';
+                list.innerHTML = '<div style="text-align:center;padding:48px 0;color:var(--md-on-surface-variant,#9a9b9e);font-size:var(--md-typescale-body-medium-size);line-height:1.8;">暂无权限申请记录<br><span style="font-size:12px;opacity:0.8;">应用首次使用相机 / 位置等能力时会出现在这里</span></div>';
                 return;
               }
               appIds.forEach(function(appId) {
@@ -54,8 +54,8 @@ export const PERMISSIONS_PAGE_SCRIPT = `
                 card.style.cssText = 'padding:10px 16px;margin-bottom:12px;';
                 card.innerHTML =
                   '<div style="display:flex;align-items:center;gap:12px;padding:4px 0 8px;">' + iconHtml +
-                  '<span style="flex:1;font-size:15px;font-weight:500;color:var(--md-on-surface,#e2e2e9);">' + esc(appName) + '</span>' +
-                  '<span style="font-size:11px;color:var(--md-on-surface-variant,#9a9b9e);">' + perms.length + ' 项权限</span></div>' +
+                  '<span style="flex:1;font-size:15px;font-weight:var(--md-typescale-title-medium-weight);color:var(--md-on-surface,#e2e2e9);">' + esc(appName) + '</span>' +
+                  '<span style="font-size:var(--md-typescale-label-small-size);color:var(--md-on-surface-variant,#9a9b9e);">' + perms.length + ' 项权限</span></div>' +
                   '<div style="display:flex;flex-wrap:wrap;gap:0 10px;">' + chipRows + '</div>';
                 list.appendChild(card);
               });

@@ -88,18 +88,18 @@ button:focus-visible,.column:focus-visible{outline:2px solid var(--sol-primary);
   border:1.5px solid var(--glass-border);background:var(--glass-card-bg);box-shadow:0 2px 6px color-mix(in srgb,hsl(var(--sol-h) 80% 20%) 7%,transparent);
 }
 .score-box.bump{animation:bump .35s var(--ease-back)}
-.score-label{font-size:9px;font-weight:500;letter-spacing:1px;color:var(--text-secondary)}
-.score-value{font-size:16px;font-weight:700;color:var(--sol-primary);font-variant-numeric:tabular-nums}
+.score-label{font-size:9px;font-weight:var(--md-typescale-title-medium-weight);letter-spacing:1px;color:var(--text-secondary)}
+.score-value{font-size:var(--md-typescale-body-large-size);font-weight:var(--md-typescale-title-large-weight);color:var(--sol-primary);font-variant-numeric:tabular-nums}
 
 .sub-bar{display:flex;gap:6px;align-items:stretch;margin-bottom:8px}
 .mode-toggle-btn{
   display:flex;align-items:center;gap:5px;height:44px;padding:0 8px;border-radius:10px;
-  border:1.5px solid var(--glass-border);background:var(--glass-card-bg);font-size:11px;font-weight:700;
+  border:1.5px solid var(--glass-border);background:var(--glass-card-bg);font-size:var(--md-typescale-label-small-size);font-weight:var(--md-typescale-title-large-weight);
 }
 .mode-tag{background:var(--sol-primary);color:#fff;padding:1px 5px;border-radius: var(--md-r-sm, 12px);font-size:9px}
 .banner-tip{
   flex:1;min-width:0;display:flex;align-items:center;justify-content:center;padding:4px 8px;border-radius:10px;
-  border:1px dashed var(--glass-hairline);background:color-mix(in srgb,var(--md-surface-bright,#fff) 45%,transparent);font-size:11px;font-weight:500;
+  border:1px dashed var(--glass-hairline);background:color-mix(in srgb,var(--md-surface-bright,#fff) 45%,transparent);font-size:var(--md-typescale-label-small-size);font-weight:var(--md-typescale-title-medium-weight);
   color:var(--text-secondary);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
 }
 [data-theme-mode="dark"] .banner-tip{background:color-mix(in srgb,hsl(var(--sol-h) 30% 26%) 55%,transparent)}
@@ -129,7 +129,7 @@ button:focus-visible,.column:focus-visible{outline:2px solid var(--sol-primary);
 /* 卡牌 */
 .card{
   --fs:20px;position:absolute;left:50%;width:var(--card-w);height:var(--card-h);margin-left:calc(var(--card-w)/-2);
-  display:grid;place-items:center;border-radius: var(--md-r-xs, 8px);font-size:var(--fs);font-weight:700;border:1px solid rgba(255,255,255,.6);
+  display:grid;place-items:center;border-radius: var(--md-r-xs, 8px);font-size:var(--fs);font-weight:var(--md-typescale-title-large-weight);border:1px solid rgba(255,255,255,.6);
   background:#FAF6EE;box-shadow:0 4px 10px rgba(0,64,96,.12);transition:top .22s var(--ease),transform .2s;will-change:top;
 }
 .column .card{--fs:calc(var(--card-h) * .32)}
@@ -159,7 +159,7 @@ button:focus-visible,.column:focus-visible{outline:2px solid var(--sol-primary);
 .tool-btn:disabled{opacity:.35;cursor:not-allowed;filter:grayscale(90%)}
 .tool-badge{
   position:absolute;top:-5px;right:-5px;min-width:16px;height:16px;padding:0 3px;display:grid;place-items:center;
-  border-radius:10px;background:var(--sol-primary);color:#fff;font-size:10px;font-weight:700;line-height:1;border:1px solid #fff;
+  border-radius:10px;background:var(--sol-primary);color:#fff;font-size:10px;font-weight:var(--md-typescale-title-large-weight);line-height:1;border:1px solid #fff;
 }
 .hand-container{
   grid-column:2;grid-row:1/span 2;position:relative;display:flex;align-items:center;justify-content:center;
@@ -176,7 +176,7 @@ button:focus-visible,.column:focus-visible{outline:2px solid var(--sol-primary);
 
 /* 动效与弹窗 */
 .floating-score{
-  position:absolute;display:flex;align-items:center;gap:3px;font-size:18px;font-weight:700;color:var(--sol-primary);
+  position:absolute;display:flex;align-items:center;gap:3px;font-size:18px;font-weight:var(--md-typescale-title-large-weight);color:var(--sol-primary);
   pointer-events:none;z-index:1200;animation:floatScore .85s var(--ease) forwards;
 }
 .floating-score.combo{color:color-mix(in srgb,var(--sol-primary) 78%,#00303f);font-size:20px}
@@ -192,12 +192,12 @@ button:focus-visible,.column:focus-visible{outline:2px solid var(--sol-primary);
   background:var(--glass-card-bg);text-align:center;box-shadow:0 20px 50px color-mix(in srgb,var(--md-scrim,#000) 25%,transparent);transform:scale(.94);transition:.25s var(--ease-back);
 }
 .modal-overlay.active .modal-content{transform:scale(1)}
-.modal-title{font-size:18px;font-weight:700;margin-bottom:10px}
+.modal-title{font-size:18px;font-weight:var(--md-typescale-title-large-weight);margin-bottom:10px}
 .modal-desc{font-size:12px;line-height:1.6;color:var(--text-secondary);text-align:left;white-space:pre-line;background:color-mix(in srgb,var(--md-surface-bright,#fff) 50%,transparent);padding:10px;border-radius: var(--md-r-xs, 8px);margin-bottom:10px}
 [data-theme-mode="dark"] .modal-desc{background:color-mix(in srgb,hsl(var(--sol-h) 30% 26%) 55%,transparent)}
 .modal-actions{display:flex;gap:8px;margin-top:12px}
 .modal-btn{
-  flex:1;padding:9px;border-radius:9px;font-size:13px;font-weight:500;background:var(--sol-primary);color:#fff;
+  flex:1;padding:9px;border-radius:9px;font-size:13px;font-weight:var(--md-typescale-title-medium-weight);background:var(--sol-primary);color:#fff;
   border:1px solid color-mix(in srgb,var(--md-surface-bright,#fff) 30%,transparent);transition:.15s;
 }
 .modal-btn.secondary{background:color-mix(in srgb,var(--md-surface-bright,#fff) 70%,transparent);color:var(--text-primary);border-color:var(--glass-border)}
@@ -227,7 +227,7 @@ button:focus-visible,.column:focus-visible{outline:2px solid var(--sol-primary);
   .icon-btn{width:30px;height:30px;border-radius:8px}
   .ui-svg,.ui-svg-fill{width:16px;height:16px}
   .score-box{min-width:52px;padding:3px 6px}
-  .score-value{font-size:14px}
+  .score-value{font-size:var(--md-typescale-body-medium-size)}
   .sub-bar{margin-bottom:6px;gap:4px}
   .board{gap:4px;padding:4px;border-radius:12px}
   .bottom-area{margin-top:8px;height:108px;gap:4px}
@@ -247,7 +247,7 @@ button:focus-visible,.column:focus-visible{outline:2px solid var(--sol-primary);
     padding:12px;border-radius:14px;border:1.5px solid var(--glass-border);
     background:color-mix(in srgb,var(--md-surface-bright,#fff) 30%,transparent);overflow-y:auto;
   }
-  .side-title{font-size:12px;font-weight:700;letter-spacing:1px;color:var(--text-secondary)}
+  .side-title{font-size:12px;font-weight:var(--md-typescale-title-large-weight);letter-spacing:1px;color:var(--text-secondary)}
   .side-panel .badge-row{margin-top:0}
   .side-hint{font-size:10px;line-height:1.6;color:var(--text-secondary)}
 }
@@ -667,10 +667,10 @@ $('#btn-stats').onclick = () => {
       <div class="stats-box"><span>最高连击</span><strong>${stats.maxCombo}</strong></div>
     </div>
     <div class="badge-row ${stats.has2048?'':'locked'}">
-      <div>🏅</div><div><div style="font-weight:700;font-size:12px">莫奈传奇 2048</div><div style="font-size:10px;color:var(--text-secondary)">单局成功合成出 2048 卡牌</div></div>
+      <div>🏅</div><div><div style="font-weight:var(--md-typescale-title-large-weight);font-size:12px">莫奈传奇 2048</div><div style="font-size:10px;color:var(--text-secondary)">单局成功合成出 2048 卡牌</div></div>
     </div>
     <div class="badge-row ${stats.maxCombo>=5?'':'locked'}">
-      <div>🔥</div><div><div style="font-weight:700;font-size:12px">连击宗师</div><div style="font-size:10px;color:var(--text-secondary)">达成 5 次以上单次出牌连环合并</div></div>
+      <div>🔥</div><div><div style="font-weight:var(--md-typescale-title-large-weight);font-size:12px">连击宗师</div><div style="font-size:10px;color:var(--text-secondary)">达成 5 次以上单次出牌连环合并</div></div>
     </div>`;
   showModal("战绩与成就", "", "关闭", null, false, bHtml);
 };
@@ -734,10 +734,10 @@ function renderSidePanel(){
     <div class="stats-box"><span>最高连击</span><strong>${stats.maxCombo}</strong></div>`;
   const badges = $('#side-badges'); if(badges) badges.innerHTML = `
     <div class="badge-row ${stats.has2048?'':'locked'}">
-      <div>🏅</div><div><div style="font-weight:700;font-size:12px">莫奈传奇 2048</div><div style="font-size:10px;color:var(--text-secondary)">单局成功合成出 2048 卡牌</div></div>
+      <div>🏅</div><div><div style="font-weight:var(--md-typescale-title-large-weight);font-size:12px">莫奈传奇 2048</div><div style="font-size:10px;color:var(--text-secondary)">单局成功合成出 2048 卡牌</div></div>
     </div>
     <div class="badge-row ${stats.maxCombo>=5?'':'locked'}">
-      <div>🔥</div><div><div style="font-weight:700;font-size:12px">连击宗师</div><div style="font-size:10px;color:var(--text-secondary)">达成 5 次以上单次出牌连环合并</div></div>
+      <div>🔥</div><div><div style="font-weight:var(--md-typescale-title-large-weight);font-size:12px">连击宗师</div><div style="font-size:10px;color:var(--text-secondary)">达成 5 次以上单次出牌连环合并</div></div>
     </div>`;
   const hint = $('#side-hint'); if(hint) hint.textContent = `最高分纪录：${highScore} · ${gameMode==='normal'?'普通':'困难'}模式`;
 }

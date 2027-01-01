@@ -1367,3 +1367,23 @@ SpringAnimation/Choreographer → rAF + 1/240s 子步解析积分；mainHandler.
 2. `cd-layer-p2-complete.test.js` 的「18 家 CSS 块与 shortcuts 逐字相同」暴露**本批越界改动**：第一批等值令牌化把 `reminders / translate / threes` 的 `<style data-cd="1">` 共享内容层范式也一起替换了（块内 `font-size:12px` → `var(...)`），而该块是 18 家逐字同源的注入范式，不属于单家排版债务。已把 3 家注入块**恢复为 shortcuts 原文**，只保留块外等值令牌化；撤销后 consumption 105→78、T6 3→2、T5 12378→12396（块内 px 回归）。同时把 `clock-app` 两处内容层 `font-weight:600→500`（同属注入范式，非 9.3 真值面），保留 `.g93-nav-label` 的 600 真值；T2 3→1。
    - 这次是**撤销越界改动**，不是功能回退：按 `--write-baseline` 的「显式更新」语义重锚为实况 `162/1/75/21/12396/2`，闸仍比 §7.41 之前被并发污染的假基线更紧，且范式逐字同源契约恢复。
    - 教训写进后续批次纪律：**等值令牌化必须先划「共享注入块」豁免面**（`<style data-cd="1">` / `<script data-cd="1">` 及其宿主模板文件），只动块外应用自有四轴声明；否则会让逐字同源契约与内容密度判据同时失义。
+
+#### §7.42 P1 第二批：块外四轴大面等值令牌化
+
+承 §7.41 纪律「先划共享注入块豁免面、按应用分批、改完即验」：
+
+**豁免面（三重）**
+1. `<style data-cd="1">` / `<script data-cd="1">` 共享注入块整段占位，逐字同源契约不碰（§7.41 越界改动的直接教训）
+2. `apps/clock-app/`（9.3 真值还原面）、`md3-tokens.css` / `md3-theme.css`（令牌定义层）、`assets/fonts/`（@font-face 范围描述符）
+3. **测试/探针锚**：从 `tests/**/*.js` 与 `scripts/**/*.mjs` 提取所有含 `font-size:`/`font-weight:` 的完整字符串字面量（29 条），在替换前占位保护；`e2e-v826-about-device` / `e2e-v799-network-subpage` 用 `div[style*="font-size:24px"]` 等属性选择器定位 settings about 页，故 `js/apps/settings.js` 内 14/24px 与 500 字重保留裸值，其余文件放行。
+
+**收敛量**：两轮共 **807 处**精确等值替换（字号 342 / 字重 444 / 字距 19 / 行高 2），覆盖 79 文件；全部取 15 baseline 档的逐字等值（`12px → --md-typescale-body-small-size`=12px、`500 → --md-typescale-title-medium-weight`=500），零视觉漂移、零 DOM 契约改动。T6 **2→26**、T5 12396→12033、consumption 78→885；T1 仍 162、T2 仍 1（clock-app 真值）、T3 75 达标、T4 21 未动。
+
+**抓到并修掉的三类**
+- `check:comments` 报 3 处新增失配：注释里的裸数值原先靠同文件 `font-weight:500` / `font-size:14px` 恰好"借"到代码区而通过，令牌化后暴露。`settings-two-pane.js` 改述为 body-large/body-medium 档，`quick-settings.js` 两处 `500ms` 改述为 `POWER_LONG_PRESS_MS` 常量名（阈值真值在 `aosp/key-dispatcher.js`，本就不该由字重声明背书）。**零 allowlist 新增、零断言降级**。
+- `v286-test-coverage-matrix.test.js` B 组 15s 超时：全树 I/O 实测 27.8s（沙箱负载），按 §7.14 `monolith-gate` 先例给该 `it` 加 60s 余量，`--check` 逐字节判据零变化。
+- `gen-vendor-audit` 生成件随文本变化需 `--write`（非 `--check` 模式），按依赖顺序补跑。
+
+**验收**：定向 23 文件 348/348（含超时余量后）、`e2e:typography` 4 应用 + 宿主全 PASS（令牌解析、computed 字重仅 400/500/700、零溢出、零 pageerror）、全集生成件 `--check` 零漂移、十项门禁 + typecheck、build / verify-dist / `e2e-dist 38/38`。
+
+**剩余**：T6 26→80 还需约 1900 处消费（当前 settings.js 211 处受选择器契约保护，其余非等值档归并会改视觉，属 T1 收敛的实质工作需单独实拍裁决）；T4 21→5 断点收敛未动；T1 162→15 需把 13px/15px/12.5px 等非档字号按档归并。

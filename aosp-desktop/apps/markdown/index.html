@@ -44,24 +44,24 @@
   #fileName {
     width: 128px; flex: 0 0 auto; background: var(--panel); color: var(--text);
     border: 1px solid var(--outline); border-radius: var(--md-r-md, 10px); padding: 7px 10px;
-    font-size: 13px; font-weight: 500; outline: none;
+    font-size: 13px; font-weight: var(--md-typescale-title-medium-weight); outline: none;
   }
   #fileName:focus { border-color: var(--accent); }
   .tbtn {
     border: none; cursor: pointer; color: var(--text); background: var(--panel-high);
-    border-radius: var(--md-r-lg, 12px); padding: 8px 12px; font-size: 12.5px; font-weight: 500;
+    border-radius: var(--md-r-lg, 12px); padding: 8px 12px; font-size: 12.5px; font-weight: var(--md-typescale-title-medium-weight);
     white-space: nowrap; -webkit-tap-highlight-color: transparent;
     font-family: var(--md-font, inherit);
     transition: transform var(--md-duration-short, 160ms) var(--md-easing-emphasized, cubic-bezier(.2,0,0,1)), border-radius var(--md-duration-short, 160ms) var(--md-easing-emphasized, cubic-bezier(.2,0,0,1)), background var(--md-duration-short, 160ms);
   }
   .tbtn:hover { background: var(--md-state-hover, var(--panel-highest)); }
   .tbtn:active { transform: scale(0.94); background: var(--md-state-pressed, var(--panel-highest)); }
-  .tbtn.primary { background: var(--accent); color: var(--on-accent); font-weight: 500; }
+  .tbtn.primary { background: var(--accent); color: var(--on-accent); font-weight: var(--md-typescale-title-medium-weight); }
   #savedHint { margin-left: auto; flex: 0 0 auto; font-size: 11.5px; color: var(--text-sub); white-space: nowrap; }
 
   /* 字号滑条（带手柄）——见 .mdslider 段 */
   #sizeWrap { display: flex; align-items: center; gap: 7px; flex: 0 0 auto; padding: 0 4px; }
-  #sizeWrap .lab { font-size: 11px; color: var(--text-sub); white-space: nowrap; }
+  #sizeWrap .lab { font-size: var(--md-typescale-label-small-size); color: var(--text-sub); white-space: nowrap; }
   #sizeVal { font-size: 11.5px; color: var(--text); font-variant-numeric: tabular-nums; min-width: 26px; font-family: var(--md-font-num, var(--md-font, system-ui, sans-serif)); }
 
   /* ==================== 带手柄滑条（M3 Handle（SliderTokens.HandleWidth/Height）） ====================
@@ -80,14 +80,14 @@
   .kbtn {
     flex: 0 0 auto; min-width: 44px; height: 44px; padding: 0 9px; /* v11.22 #294 处置 3：命中区 38×34→44×44 双轴直升（新增组达标线 17/20→20/20） */
     border: 1px solid var(--outline); cursor: pointer; color: var(--text);
-    background: var(--panel); border-radius: var(--md-r-md, 10px); font-size: 13px; font-weight: 500;
+    background: var(--panel); border-radius: var(--md-r-md, 10px); font-size: 13px; font-weight: var(--md-typescale-title-medium-weight);
     font-family: var(--md-font-num, ui-monospace, 'SF Mono', Menlo, Consolas, monospace);
     -webkit-tap-highlight-color: transparent; touch-action: none; user-select: none;
     /* 联动回弹（JS 按压时叠加位移/圆角/缩放，抬指归零） */
     transition: transform var(--md-duration-short, 180ms) var(--md-easing-emphasized, cubic-bezier(.2,0,0,1)), border-radius var(--md-duration-short, 180ms) var(--md-easing-emphasized, cubic-bezier(.2,0,0,1)), background var(--md-duration-short, 180ms);
   }
   .kbtn:hover { background: var(--md-state-hover, var(--panel-high)); }
-  .kbtn.w { font-family: var(--md-font, system-ui, 'Noto Sans SC', sans-serif); font-size: 12px; }
+  .kbtn.w { font-family: var(--md-font, system-ui, 'Noto Sans SC', sans-serif); font-size: var(--md-typescale-body-small-size); }
   .kbtn.on { background: var(--accent-soft); border-color: var(--accent); color: var(--text); }
 
   /* ==================== 主区：平板双栏 / 手机 tab ==================== */
@@ -114,7 +114,7 @@
   /* 手机态：<760px 单栏 + tab 切换（准入②响应式） */
   #tabs { display: none; gap: 8px; padding: 0 10px 6px; }
   #tabs .tb {
-    flex: 1; text-align: center; padding: 8px 0; border-radius: 12px; font-size: 12.5px; font-weight: 500;
+    flex: 1; text-align: center; padding: 8px 0; border-radius: 12px; font-size: 12.5px; font-weight: var(--md-typescale-title-medium-weight);
     border: 1px solid var(--outline); background: var(--panel); color: var(--text-sub); cursor: pointer;
   }
   #tabs .tb.on { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
@@ -160,7 +160,7 @@
   #preview img { max-width: 100%; border-radius: 10px; }
   #preview table { border-collapse: collapse; margin: .8em 0; width: 100%; }
   #preview th, #preview td { border: 1px solid var(--outline); padding: 6px 10px; font-size: .95em; }
-  #preview th { background: var(--panel-high); font-weight: 500; }
+  #preview th { background: var(--panel-high); font-weight: var(--md-typescale-title-medium-weight); }
   #preview hr { border: none; border-top: 1px solid var(--outline); margin: 1.1em 0; }
   #preview kbd { background: var(--panel-highest); border: 1px solid var(--outline); border-bottom-width: 2px;
                  border-radius: 6px; padding: .08em .45em; font-size: .85em; }
@@ -206,7 +206,7 @@
   #docList .doc:nth-child(8) { animation-delay: 252ms; }
   #docList .doc:hover { background: var(--md-state-hover, var(--panel-highest)); }
   #docList .doc:active { background: var(--md-state-pressed, var(--panel-highest)); }
-  #docList .doc .nm { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #docList .doc .nm { font-weight: var(--md-typescale-title-medium-weight); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   #docList .doc .sz { margin-left: auto; color: var(--text-sub); font-size: 11.5px; flex: 0 0 auto; }
   #docList .empty { color: var(--text-sub); font-size: 12.5px; text-align: center; padding: 22px 0; animation: md-empty-in var(--md-duration-slow-effects, 300ms) var(--md-easing-emphasized-decelerate, cubic-bezier(0.05,0.7,0.1,1)) both; }
 

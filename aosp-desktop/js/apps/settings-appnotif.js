@@ -74,13 +74,13 @@ export function renderAppNotifPage() {
     const on = recs.filter((r) => r.importance !== 0).length;
     const rows = recs.map((r) => `
       <div class="md3-list-item" data-test="appnotif-channel-row" data-app="${esc(r.appId)}" data-ch="${esc(r.channelId)}" style="min-height:56px;display:flex;align-items:center;gap:16px;border-radius:16px;">
-        <span style="flex:1;min-width:0;"><span style="display:block;font-size:14px;">${esc(r.name)}</span><span style="display:block;font-size:12px;color:var(--md-on-surface-variant,#9a9b9e);" data-role="imp">${IMPORTANCE_LABELS[r.importance] || '默认'}</span></span>
+        <span style="flex:1;min-width:0;"><span style="display:block;font-size:var(--md-typescale-body-medium-size);">${esc(r.name)}</span><span style="display:block;font-size:12px;color:var(--md-on-surface-variant,#9a9b9e);" data-role="imp">${IMPORTANCE_LABELS[r.importance] || '默认'}</span></span>
         <label class="md3-switch"><input type="checkbox" class="appnotif-ch-switch" data-app="${esc(r.appId)}" data-ch="${esc(r.channelId)}" ${r.importance !== 0 ? 'checked' : ''}><span class="slider"><span class="thumb"></span></span></label>
       </div>`).join('');
     cards.push(`
       <div class="md3-card" data-test="appnotif-app-card" data-app="${esc(appId)}" style="padding:4px 0;margin-top:12px;overflow:hidden;text-align:left;">
         <div class="md3-list-item" style="cursor:default;min-height:56px;">
-          <span style="flex:1;min-width:0;"><span style="display:block;font-size:15px;font-weight:500;">${esc(appName)}</span><span style="display:block;font-size:12px;color:var(--md-on-surface-variant,#9a9b9e);">${recs.length} 个渠道 · ${on} 个已开启</span></span>
+          <span style="flex:1;min-width:0;"><span style="display:block;font-size:15px;font-weight:var(--md-typescale-title-medium-weight);">${esc(appName)}</span><span style="display:block;font-size:12px;color:var(--md-on-surface-variant,#9a9b9e);">${recs.length} 个渠道 · ${on} 个已开启</span></span>
         </div>
         <div style="height:1px;background:var(--md-outline-variant);margin:0 16px;"></div>
         ${rows}

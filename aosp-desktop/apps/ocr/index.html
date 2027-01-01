@@ -41,7 +41,7 @@
         .oc-title { margin: 0; font-size: 17px; font-weight: 700; letter-spacing: .3px; white-space: nowrap; }
         .oc-sp { flex: 1; }
         .oc-btn { border: 1px solid var(--oc-line); background: transparent; color: var(--oc-dim);
-                  font-size: 11px; padding: 5px 11px; border-radius: var(--md-r-full, 999px); cursor: pointer; font-family: var(--md-font, inherit);
+                  font-size: var(--md-typescale-label-small-size); padding: 5px 11px; border-radius: var(--md-r-full, 999px); cursor: pointer; font-family: var(--md-font, inherit);
                   white-space: nowrap; transition: transform 130ms var(--md-easing-spring-legacy, cubic-bezier(.34,1.56,.64,1)), color var(--md-duration-short, 160ms), border-color var(--md-duration-short, 160ms), background var(--md-duration-short, 160ms); }
         .oc-btn:not(:disabled):hover { background: var(--md-state-hover, var(--oc-hover)); }
         .oc-btn:not(:disabled):active { transform: scale(.92); background: var(--md-state-pressed, var(--oc-hover)); }
@@ -54,11 +54,11 @@
         .oc-langs { flex: 0 0 auto; display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
                     padding: 0 14px 8px; }
         .oc-lang { border: 1px solid var(--oc-line); background: transparent; color: var(--oc-dim);
-                   border-radius: var(--md-r-full, 999px); padding: 4px 12px; font-size: 11px; cursor: pointer; font-family: var(--md-font, inherit);
+                   border-radius: var(--md-r-full, 999px); padding: 4px 12px; font-size: var(--md-typescale-label-small-size); cursor: pointer; font-family: var(--md-font, inherit);
                    transition: transform 130ms var(--md-easing-spring-legacy, cubic-bezier(.34,1.56,.64,1)), background var(--md-duration-short, 160ms), color var(--md-duration-short, 160ms); }
         .oc-lang:hover { background: var(--md-state-hover, var(--oc-hover)); }
         .oc-lang:active { transform: scale(.9); background: var(--md-state-pressed, var(--oc-hover)); }
-        .oc-lang.active { background: var(--oc-chip); color: var(--oc-chip-text); border-color: var(--oc-accent); font-weight: 500; }
+        .oc-lang.active { background: var(--oc-chip); color: var(--oc-chip-text); border-color: var(--oc-accent); font-weight: var(--md-typescale-title-medium-weight); }
 
         /* ---- 预览区 ---- */
         .oc-stage { flex: 1 1 auto; min-height: 0; margin: 0 12px; border: 1px solid var(--oc-line);
@@ -88,7 +88,7 @@
         .oc-ptrack { flex: 1; height: 8px; border-radius: var(--md-r-full, 999px); background: var(--oc-track); overflow: hidden; }
         .oc-pfill { height: 100%; width: 0%; border-radius: var(--md-r-full, 999px); background: var(--oc-accent);
                     transition: width 200ms ease; }
-        .oc-ptext { font-size: 11px; color: var(--oc-dim); font-variant-numeric: tabular-nums; min-width: 118px; text-align: right; font-family: var(--md-font-num, var(--md-font, sans-serif)); }
+        .oc-ptext { font-size: var(--md-typescale-label-small-size); color: var(--oc-dim); font-variant-numeric: tabular-nums; min-width: 118px; text-align: right; font-family: var(--md-font-num, var(--md-font, sans-serif)); }
 
         /* ---- 结果区（一键复制，#58 执行要点③） ---- */
         .oc-result { flex: 0 0 auto; margin: 6px 12px 0; display: flex; flex-direction: column; gap: 6px; }
@@ -105,7 +105,7 @@
         .oc-info { flex: 0 0 auto; display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
                    padding: 8px 14px; font-size: 10.5px; color: var(--oc-dim);
                    font-variant-numeric: tabular-nums; font-family: var(--md-font-num, var(--md-font, sans-serif)); }
-        .oc-info .cell b { color: var(--oc-text); font-weight: 500; }
+        .oc-info .cell b { color: var(--oc-text); font-weight: var(--md-typescale-title-medium-weight); }
 
         /* ---- 导入 sheet（#55 取消路径纪律） ---- */
         .oc-sheet-mask { position: absolute; inset: 0; background: var(--oc-scrim); display: none;
@@ -115,7 +115,7 @@
                     padding: 14px 16px calc(14px + env(safe-area-inset-bottom, 0px)); box-shadow: 0 -8px 40px color-mix(in srgb, var(--md-scrim, #000) 50%, transparent);
                     max-height: 76%; display: flex; flex-direction: column; gap: 10px; }
         .oc-sheet h2 { margin: 0; font-size: 15px; }
-        .oc-sheet .hint { margin: 0; font-size: 11px; color: var(--oc-dim); line-height: 1.6; }
+        .oc-sheet .hint { margin: 0; font-size: var(--md-typescale-label-small-size); color: var(--oc-dim); line-height: 1.6; }
         .oc-sheet-actions { display: flex; gap: 8px; align-items: center; }
         .oc-vfs-list { flex: 1 1 auto; min-height: 80px; max-height: 240px; overflow: auto; display: flex;
                        flex-direction: column; gap: 2px; }
@@ -123,10 +123,10 @@
                       font-size: 11.5px; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .oc-vfs-row:hover { background: var(--oc-hover); }
         .oc-vfs-row .sz { margin-left: auto; color: var(--oc-dim); font-size: 10px; flex: 0 0 auto; }
-        .oc-vfs-empty { color: var(--oc-dim); font-size: 11px; padding: 10px 6px; }
+        .oc-vfs-empty { color: var(--oc-dim); font-size: var(--md-typescale-label-small-size); padding: 10px 6px; }
         .oc-toast { position: absolute; left: 50%; bottom: 58px; transform: translateX(-50%) translateY(8px);
                     background: var(--oc-chip); color: var(--oc-chip-text); padding: 8px 16px; border-radius: 999px;
-                    font-size: 12px; opacity: 0; pointer-events: none; transition: opacity 180ms, transform 180ms;
+                    font-size: var(--md-typescale-body-small-size); opacity: 0; pointer-events: none; transition: opacity 180ms, transform 180ms;
                     max-width: 82%; text-align: center; z-index: 40; }
         .oc-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
@@ -147,11 +147,11 @@
         .oc-hist-list { flex: 0 1 auto; min-height: 60px; max-height: 200px; overflow: auto; display: flex;
                         flex-direction: column; gap: 2px; }
         .oc-hist-row { display: flex; align-items: center; gap: 8px; padding: 7px 9px; border-radius: var(--md-r-sm, 9px);
-                       font-size: 11px; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+                       font-size: var(--md-typescale-label-small-size); cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .oc-hist-row:hover { background: var(--oc-hover); }
         .oc-hist-row .meta { color: var(--oc-dim); font-size: 10px; flex: 0 0 auto; font-variant-numeric: tabular-nums; }
         .oc-hist-row .prev { overflow: hidden; text-overflow: ellipsis; }
-        .oc-hist-empty { color: var(--oc-dim); font-size: 11px; padding: 8px 6px; }
+        .oc-hist-empty { color: var(--oc-dim); font-size: var(--md-typescale-label-small-size); padding: 8px 6px; }
 
   /* 开屏入场动效（#308 批 4；曲线令牌消费口径同 #239 组） */
   @keyframes oc-app-in{from{opacity:0;transform:translateY(8px)}}

@@ -83,7 +83,7 @@
     .title-box h1 {
       font-size: 19px;
       font-weight: 700;
-      letter-spacing: 0.5px;
+      letter-spacing: var(--md-typescale-body-large-tracking);
       color: var(--md-on-surface);
       display: flex;
       align-items: center;
@@ -92,7 +92,7 @@
     .title-box .badge-11 {
       background: linear-gradient(135deg, #f59e0b, #ec4899);
       color: #fff;
-      font-size: 11px;
+      font-size: var(--md-typescale-label-small-size);
       font-weight: 700;
       padding: 2px 7px;
       border-radius: 9999px;
@@ -102,7 +102,7 @@
       font-size: 10.5px;
       color: var(--md-on-surface-variant);
       margin-top: 1px;
-      font-weight: 500;
+      font-weight: var(--md-typescale-title-medium-weight);
     }
 
     .header-right {
@@ -138,7 +138,7 @@
       background: var(--md-surface-container-low);
       padding: 7px 12px;
       border-radius: 14px;
-      font-size: 12px;
+      font-size: var(--md-typescale-body-small-size);
     }
     .target-gem-preview {
       display: flex;
@@ -182,7 +182,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 11px;
+      font-size: var(--md-typescale-label-small-size);
       font-weight: 700;
       color: var(--md-on-surface);
     }
@@ -205,7 +205,7 @@
       align-items: center;
       gap: 4px;
       cursor: pointer;
-      font-size: 11px;
+      font-size: var(--md-typescale-label-small-size);
       font-weight: 700;
       color: var(--md-on-surface);
       transition: all 0.2s var(--md-easing-spring-legacy, cubic-bezier(0.34, 1.56, 0.64, 1));
@@ -424,7 +424,7 @@
     .floating-text {
       position: absolute;
       pointer-events: none;
-      font-size: 16px;
+      font-size: var(--md-typescale-body-large-size);
       font-weight: 700;
       color: var(--md-accent);
       text-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
@@ -472,7 +472,7 @@
     @media (max-width: 400px) {
       body { padding: 8px 10px 62px; }
       .header { padding: 8px 12px; }
-      .title-box h1 { font-size: 16px; }
+      .title-box h1 { font-size: var(--md-typescale-body-large-size); }
       .board-wrapper { padding: 8px; border-radius: 18px; }
       .board-grid { gap: 5px; }
       .powerup-btn { padding: 6px 2px; }
@@ -1126,8 +1126,8 @@
         previewEl.innerHTML = `
           <div style="display:flex;align-items:center;gap:6px;">
             <span>合成目标:</span>
-            <span class="badge-11" style="font-size:11px;">Lv.${Math.min(nextLvl, 11)} ${GEM_NAMES[Math.min(nextLvl, 11)] || '奇点'}</span>
-            <span style="color: var(--accent-primary);font-weight:700;">+${gain}分</span>
+            <span class="badge-11" style="font-size:var(--md-typescale-label-small-size);">Lv.${Math.min(nextLvl, 11)} ${GEM_NAMES[Math.min(nextLvl, 11)] || '奇点'}</span>
+            <span style="color: var(--accent-primary);font-weight:var(--md-typescale-title-large-weight);">+${gain}分</span>
           </div>
         `;
       }
@@ -1194,7 +1194,7 @@
       currentPath = [];
       updateGemSelection();
       renderFlowPath();
-      previewEl.innerHTML = `<span style="color: var(--accent-primary);font-weight:700;"><svg viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-0.15em;fill:currentColor"><path d="M19 9l1.25-2.75L23 5l-2.75-1.25L19 1l-1.25 2.75L15 5l2.75 1.25L19 9zm-7.5.5L9 4 6.5 9.5 1 12l5.5 2.5L9 20l2.5-5.5L17 12l-5.5-2.5zM19 15l-1.25 2.75L15 19l2.75 1.25L19 23l1.25-2.75L23 19l-2.75-1.25L19 15z"/></svg> 成功合成 Lv.${nextLvl}！</span>`;
+      previewEl.innerHTML = `<span style="color: var(--accent-primary);font-weight:var(--md-typescale-title-large-weight);"><svg viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-0.15em;fill:currentColor"><path d="M19 9l1.25-2.75L23 5l-2.75-1.25L19 1l-1.25 2.75L15 5l2.75 1.25L19 9zm-7.5.5L9 4 6.5 9.5 1 12l5.5 2.5L9 20l2.5-5.5L17 12l-5.5-2.5zM19 15l-1.25 2.75L15 19l2.75 1.25L19 23l1.25-2.75L23 19l-2.75-1.25L19 15z"/></svg> 成功合成 Lv.${nextLvl}！</span>`;
 
       // 物理重力下落与补充新晶石
       applyGravityAndRefill();

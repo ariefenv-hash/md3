@@ -507,7 +507,7 @@ export function renderRecentCards() {
     deck.innerHTML = `
       <div class="recent-empty-state">
         <div class="recent-empty-illustration">${VECTOR_ICONS.emptyDeck}</div>
-        <div style="font-size:16px;font-weight:500;letter-spacing:0.2px;">暂无运行中的后台任务</div>
+        <div style="font-size:var(--md-typescale-body-large-size);font-weight:var(--md-typescale-title-medium-weight);letter-spacing:0.2px;">暂无运行中的后台任务</div>
         <!-- v7.47：副标题 opacity 0.65 在深色壁纸/暗化遮罩上几乎不可读（issue #6 img4）
              → 提到 0.82 并显式指定 on-surface 色 -->
         <div style="font-size:13px;opacity:0.82;color:var(--md-on-surface,#fff);margin-top:6px;">打开的应用将在此处以等比微缩视口呈现</div>

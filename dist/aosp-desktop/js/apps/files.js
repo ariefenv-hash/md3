@@ -1208,7 +1208,7 @@ var s={home:'<path d="M4 11l8-7 8 7"/><path d="M6 9.5V20h12V9.5"/>',sparkle:'<pa
               } else {
                 html = '<div style="text-align:center;color:var(--md-on-surface-variant);">'
                   + '<div style="opacity:.5;margin-bottom:14px;">' + ic('file', 'width:60px;height:60px;') + '</div>'
-                  + '<div style="font-size:14px;color:var(--md-on-surface);">' + esc(entry.name) + '</div>'
+                  + '<div style="font-size:var(--md-typescale-body-medium-size);color:var(--md-on-surface);">' + esc(entry.name) + '</div>'
                   + '<div style="font-size:12px;margin-top:4px;">' + esc(mime || '\u672A\u77E5\u7C7B\u578B') + ' \xB7 ' + fmtBytes(entry.size) + '</div>'
                   + '<div style="font-size:12px;margin-top:10px;opacity:.8;">\u6B64\u7C7B\u6587\u4EF6\u6682\u4E0D\u652F\u6301\u9884\u89C8\uFF0C\u53EF\u5BFC\u51FA\u5230\u7535\u8111\u67E5\u770B</div>'
                   + '</div>';

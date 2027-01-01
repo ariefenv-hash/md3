@@ -26,12 +26,12 @@ export const STORAGE_PAGE_SCRIPT = `
             aosp.innerHTML =
               /* storage_summary(2)：UsageProgressBarPreference 等价 */
               '<div class="md3-card" data-test="storage-summary" style="padding:18px 18px 14px;margin-bottom:12px;">' +
-                '<div style="font-size:34px;font-weight:700;color:var(--md-on-surface,#e2e2e9);line-height:1.1;"><span id="stgSummaryPct">--</span></div>' +
+                '<div style="font-size:34px;font-weight:var(--md-typescale-title-large-weight);color:var(--md-on-surface,#e2e2e9);line-height:1.1;"><span id="stgSummaryPct">--</span></div>' +
                 '<div id="stgSummaryBar" style="margin-top:10px;"></div>' +
                 '<div style="font-size:12px;color:var(--md-on-surface-variant,#9a9b9e);margin-top:8px;" id="stgSummaryLine">正在统计…</div>' +
               '</div>' +
               /* storage_spinner(1)：单卷隐藏注记（setVisible(getCount()>1) 门控实拉） */
-              '<div class="theme-section-hint" data-test="storage-spinner-note" style="font-size:11px;color:var(--md-on-surface-variant,#9a9b9e);margin:0 4px 10px;opacity:0.8;line-height:1.6;">' +
+              '<div class="theme-section-hint" data-test="storage-spinner-note" style="font-size:var(--md-typescale-label-small-size);color:var(--md-on-surface-variant,#9a9b9e);margin:0 4px 10px;opacity:0.8;line-height:1.6;">' +
                 '存储选择器（storage_spinner）：本机为单一内置卷，多卷选择不适用——AOSP 单卷设备 setVisible(false) 同构，注记呈现。</div>' +
               /* toggle_asm(3)：存储空间管理器（PrimarySwitch；Web 无 Storage Manager 备份后端→开关禁用注记） */
               '<div class="md3-card" style="padding:4px 0;overflow:hidden;margin-bottom:12px;">' +
@@ -45,7 +45,7 @@ export const STORAGE_PAGE_SCRIPT = `
               '</div>' +
               /* free_up_space(4)：CardPreference → Web 真实跳转内建文件应用（AOSP 跳文件极客） */
               '<div class="md3-card md3-card-elevated" data-test="storage-free-up" id="stgFreeUpBtn" role="button" tabindex="0" style="padding:14px 18px;margin-bottom:14px;cursor:pointer;">' +
-                '<div style="font-size:14px;font-weight:500;color:var(--md-primary,hsl(var(--md-h,215) 80% 55%));">释放空间</div>' +
+                '<div style="font-size:var(--md-typescale-body-medium-size);font-weight:var(--md-typescale-title-medium-weight);color:var(--md-primary,hsl(var(--md-h,215) 80% 55%));">释放空间</div>' +
                 '<div style="font-size:12.5px;color:var(--md-on-surface-variant,#9a9b9e);margin-top:4px;">前往文件应用管理和释放空间</div>' +
               '</div>' +
               /* 分类 9 行（StorageItemPreference；icon 逐 path 实证 icons-aosp stg* 键） */
@@ -69,14 +69,14 @@ export const STORAGE_PAGE_SCRIPT = `
                 '<div class="md3-list-item" style="cursor:default;"><div class="md3-list-item-icon" style="color:var(--md-primary,hsl(var(--md-h,215) 80% 55%));">${AOSP_ICONS.stgTrash || ''}</div><span class="md3-list-item-text">回收站<span id="stgSizeTrash" style="display:block;font-size:12px;color:var(--md-on-surface-variant,#9a9b9e);margin-top:3px;">…</span></span></div>' +
               '</div>' +
               /* storage_category_splitter(201)「系统」：pref_system + temporary_files */
-              '<div style="font-size:13px;font-weight:500;color:var(--md-primary,hsl(var(--md-h,215) 80% 32%));margin:0 4px 8px;" data-test="storage-system-label">系统</div>' +
+              '<div style="font-size:13px;font-weight:var(--md-typescale-title-medium-weight);color:var(--md-primary,hsl(var(--md-h,215) 80% 32%));margin:0 4px 8px;" data-test="storage-system-label">系统</div>' +
               '<div class="md3-card" data-test="storage-system" style="padding:4px 0;overflow:hidden;margin-bottom:12px;">' +
                 '<div class="md3-list-item" style="cursor:default;"><div class="md3-list-item-icon" style="color:var(--md-primary,hsl(var(--md-h,215) 80% 55%));">${AOSP_ICONS.stgAndroid || ''}</div><span class="md3-list-item-text">Android 17<span id="stgSizeSystem" style="display:block;font-size:12px;color:var(--md-on-surface-variant,#9a9b9e);margin-top:3px;">…</span></span></div>' +
                 '<div style="height:1px;background:var(--md-outline-variant);margin:0 16px;"></div>' +
                 '<div class="md3-list-item" style="cursor:default;"><div class="md3-list-item-icon" style="color:var(--md-primary,hsl(var(--md-h,215) 80% 55%));">${AOSP_ICONS.stgDatabase || ''}</div><span class="md3-list-item-text">临时系统文件<span id="stgSizeTemp" style="display:block;font-size:12px;color:var(--md-on-surface-variant,#9a9b9e);margin-top:3px;">…</span></span></div>' +
               '</div>' +
               /* pref_non_current_users(204)：单用户空分类注记 */
-              '<div class="theme-section-hint" data-test="storage-other-users-note" style="font-size:11px;color:var(--md-on-surface-variant,#9a9b9e);margin:0 4px 12px;opacity:0.8;line-height:1.6;">' +
+              '<div class="theme-section-hint" data-test="storage-other-users-note" style="font-size:var(--md-typescale-label-small-size);color:var(--md-on-surface-variant,#9a9b9e);margin:0 4px 12px;opacity:0.8;line-height:1.6;">' +
                 '其他用户（pref_non_current_users）：本机为单用户形态，NonCurrentUserController 返回空列表分类不渲染（AOSP 多用户设备才显示），注记呈现。</div>';
             // 释放空间卡 → 内建文件应用（AOSP 跳「文件极客」，OPEN_APP 深链语义）
             var freeUp = document.getElementById('stgFreeUpBtn');
@@ -138,16 +138,16 @@ export const STORAGE_PAGE_SCRIPT = `
                 // ---- 以下 Web 扩展卡（铁律#2 保留） ----
                 var idbPct = s.idb.quota ? Math.min(100, (s.idb.usage / s.idb.quota) * 100) : 0;
                 ov.innerHTML =
-                  '<div style="font-size:13px;font-weight:500;color:var(--md-primary,hsl(var(--md-h,215) 80% 32%));margin:14px 4px 8px;">Web 扩展 · 存储介质明细（合法超越）</div>' +
+                  '<div style="font-size:13px;font-weight:var(--md-typescale-title-medium-weight);color:var(--md-primary,hsl(var(--md-h,215) 80% 32%));margin:14px 4px 8px;">Web 扩展 · 存储介质明细（合法超越）</div>' +
                   '<div class="md3-card" style="padding:16px 18px;margin-bottom:12px;">' +
-                    '<div style="display:flex;justify-content:space-between;font-size:14px;font-weight:500;color:var(--md-on-surface,#e2e2e9);"><span>localStorage</span><span>' + fmt(s.ls.total) + ' · ' + s.ls.keys + ' 键</span></div>' +
+                    '<div style="display:flex;justify-content:space-between;font-size:var(--md-typescale-body-medium-size);font-weight:var(--md-typescale-title-medium-weight);color:var(--md-on-surface,#e2e2e9);"><span>localStorage</span><span>' + fmt(s.ls.total) + ' · ' + s.ls.keys + ' 键</span></div>' +
                     bar(s.ls.total / 5242880 * 100, 215) +
-                    '<div style="font-size:11px;color:var(--md-on-surface-variant,#9a9b9e);margin-top:6px;opacity:.8;">约 5MB 配额</div>' +
+                    '<div style="font-size:var(--md-typescale-label-small-size);color:var(--md-on-surface-variant,#9a9b9e);margin-top:6px;opacity:.8;">约 5MB 配额</div>' +
                   '</div>' +
                   '<div class="md3-card" style="padding:16px 18px;margin-bottom:14px;">' +
-                    '<div style="display:flex;justify-content:space-between;font-size:14px;font-weight:500;color:var(--md-on-surface,#e2e2e9);"><span>IndexedDB（含壁纸/字体文件）</span><span>' + (s.idb.available ? fmt(s.idb.usage) + (s.idb.quota ? ' / ' + fmt(s.idb.quota) : '') : '不可用') + '</span></div>' +
+                    '<div style="display:flex;justify-content:space-between;font-size:var(--md-typescale-body-medium-size);font-weight:var(--md-typescale-title-medium-weight);color:var(--md-on-surface,#e2e2e9);"><span>IndexedDB（含壁纸/字体文件）</span><span>' + (s.idb.available ? fmt(s.idb.usage) + (s.idb.quota ? ' / ' + fmt(s.idb.quota) : '') : '不可用') + '</span></div>' +
                     bar(idbPct, 155) +
-                    '<div style="font-size:11px;color:var(--md-on-surface-variant,#9a9b9e);margin-top:6px;opacity:.8;">配额一般为磁盘可用空间的 60%</div>' +
+                    '<div style="font-size:var(--md-typescale-label-small-size);color:var(--md-on-surface-variant,#9a9b9e);margin-top:6px;opacity:.8;">配额一般为磁盘可用空间的 60%</div>' +
                   '</div>';
                 if (!s.byOwner.length) { byOwnerBox.innerHTML = '<div style="text-align:center;padding:20px 0;color:var(--md-on-surface-variant,#9a9b9e);font-size:13px;">暂无数据</div>'; return; }
                 var maxB = s.byOwner[0].bytes || 1;
@@ -157,13 +157,13 @@ export const STORAGE_PAGE_SCRIPT = `
                     bar(o.bytes / maxB * 100, (o.owner === '__system' ? 215 : (o.owner === '__other' ? 35 : 155 + i * 37) % 360)) +
                     '</div>';
                 }).join('');
-                byOwnerBox.innerHTML = '<div class="md3-card" style="padding:14px 18px 8px;margin-bottom:12px;"><div style="font-size:13px;font-weight:500;color:var(--md-primary,hsl(var(--md-h,215) 80% 32%));margin-bottom:4px;">按应用归属</div>' + rows + '</div>';
+                byOwnerBox.innerHTML = '<div class="md3-card" style="padding:14px 18px 8px;margin-bottom:12px;"><div style="font-size:13px;font-weight:var(--md-typescale-title-medium-weight);color:var(--md-primary,hsl(var(--md-h,215) 80% 32%));margin-bottom:4px;">按应用归属</div>' + rows + '</div>';
                 var top = s.ls.items.slice(0, 8).map(function(it) {
                   return '<div style="display:flex;justify-content:space-between;gap:10px;padding:8px 2px;border-bottom:1px solid var(--md-outline-variant);font-size:12.5px;">' +
                     '<span style="color:var(--md-on-surface-variant,#9a9b9e);word-break:break-all;">' + esc(it.key) + '</span>' +
                     '<span style="color:var(--md-on-surface,#e2e2e9);flex-shrink:0;">' + fmt(it.bytes) + '</span></div>';
                 }).join('');
-                topBox.innerHTML = '<div class="md3-card" style="padding:14px 18px;margin-bottom:12px;"><div style="font-size:13px;font-weight:500;color:var(--md-primary,hsl(var(--md-h,215) 80% 32%));margin-bottom:2px;">占用最大的 localStorage 键（前 8）</div>' + (top || '<div style="padding:10px 0;color:var(--md-on-surface-variant,#9a9b9e);font-size:13px;">空</div>') + '</div>';
+                topBox.innerHTML = '<div class="md3-card" style="padding:14px 18px;margin-bottom:12px;"><div style="font-size:13px;font-weight:var(--md-typescale-title-medium-weight);color:var(--md-primary,hsl(var(--md-h,215) 80% 32%));margin-bottom:2px;">占用最大的 localStorage 键（前 8）</div>' + (top || '<div style="padding:10px 0;color:var(--md-on-surface-variant,#9a9b9e);font-size:13px;">空</div>') + '</div>';
               }).catch(function() {
                 ov.innerHTML = '<div style="text-align:center;padding:30px 0;color:#ff8a8a;font-size:13px;">统计失败，请重试</div>';
               });

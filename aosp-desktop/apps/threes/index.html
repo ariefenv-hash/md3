@@ -231,11 +231,11 @@
     </div>
 
     <footer class="footer">
-      <div id="statusHint" style="display:flex; align-items:center; gap:4px; font-size:var(--md-typescale-body-small-size); font-weight:700; opacity:0.85;">
+      <div id="statusHint" style="display:flex; align-items:center; gap:4px; font-size:var(--md-typescale-body-small-size); font-weight:var(--md-typescale-title-large-weight); opacity:0.85;">
         <span class="material-symbols-rounded" style="font-size:var(--md-typescale-body-large-size);">drag_pan</span>
         <span>慢拖移动推演 / 快滑下棋</span>
       </div>
-      <div style="font-size:var(--md-typescale-body-small-size); font-weight:700; opacity:0.85;">1 + 2 = 3</div>
+      <div style="font-size:var(--md-typescale-body-small-size); font-weight:var(--md-typescale-title-large-weight); opacity:0.85;">1 + 2 = 3</div>
     </footer>
   </main>
 
@@ -279,10 +279,10 @@
     <div class="dialog">
       <h3><span class="material-symbols-rounded">tune</span>个性化与 AI</h3>
       <div class="dialog-body">
-        <label style="font-size:var(--md-typescale-body-small-size); font-weight:700;">AI 推演步频 (<span id="spdTxt">40ms</span>)</label>
+        <label style="font-size:var(--md-typescale-body-small-size); font-weight:var(--md-typescale-title-large-weight);">AI 推演步频 (<span id="spdTxt">40ms</span>)</label>
         <input type="range" id="aiSpeed" class="mdslider" min="10" max="300" value="40" step="5" aria-label="AI 推演速度" />
         
-        <label style="font-size:var(--md-typescale-body-small-size); font-weight:700;">毛玻璃强度</label>
+        <label style="font-size:var(--md-typescale-body-small-size); font-weight:var(--md-typescale-title-large-weight);">毛玻璃强度</label>
         <!-- §7.38：本地字体上传 / 优先字体输入 / 自定义壁纸与模糊强度二次实现退役，
              字体链由 --md-text-font 与宿主 set-font 广播接管，主题色由 set-theme-hue 接管 -->
         <button class="btn btn-p" style="align-self:flex-end; margin-top:4px;" onclick="toggleModal('#setModal', 0)">完成</button>

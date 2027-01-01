@@ -40,7 +40,7 @@
         .mp-title { margin: 0; font-size: 17px; font-weight: 700; letter-spacing: .3px; white-space: nowrap; }
         .mp-sp { flex: 1; }
         .mp-btn { border: 1px solid var(--mp-line); background: transparent; color: var(--mp-dim);
-                  font-size: 11px; padding: 5px 11px; border-radius: var(--md-r-full, 999px); cursor: pointer; font-family: var(--md-font, inherit);
+                  font-size: var(--md-typescale-label-small-size); padding: 5px 11px; border-radius: var(--md-r-full, 999px); cursor: pointer; font-family: var(--md-font, inherit);
                   white-space: nowrap; transition: transform 130ms var(--md-easing-spring-legacy, cubic-bezier(.34,1.56,.64,1)), color 160ms, border-color 160ms; }
         .mp-btn.primary { background: var(--mp-accent); color: var(--mp-on-accent); border-color: transparent; font-weight: 700; }
         .mp-btn:not(:disabled):hover { background: var(--md-state-hover, transparent); }
@@ -53,7 +53,7 @@
                     border: 1px solid var(--mp-line); border-radius: var(--md-r-lg, 14px); background: var(--mp-panel);
                     padding: 10px 12px; }
         .mp-stage.hide, .mp-empty.hide { display: none; }
-        midi-player { width: 100%; --midi-player-font-size: 12px; }
+        midi-player { width: 100%; --midi-player-font-size: var(--md-typescale-body-small-size); }
         midi-player::part(control-panel) { background: var(--mp-well); border: 1px solid var(--mp-line); }
         midi-player::part(play-button) { color: var(--mp-text); }
         midi-player::part(current-time), midi-player::part(total-time) { color: var(--mp-dim);
@@ -71,7 +71,7 @@
                       padding: 2px 14px 8px; }
         .mp-samples-label { font-size: 9.5px; color: var(--mp-dim); letter-spacing: 1.2px; margin-right: 2px; }
         .mp-chip { border: 1px solid var(--mp-line); background: var(--mp-chip); color: var(--mp-chip-text);
-                   border-radius: var(--md-r-full, 999px); padding: 4px 12px; font-size: 11px; cursor: pointer; font-family: var(--md-font, inherit);
+                   border-radius: var(--md-r-full, 999px); padding: 4px 12px; font-size: var(--md-typescale-label-small-size); cursor: pointer; font-family: var(--md-font, inherit);
                    transition: transform 130ms var(--md-easing-spring-legacy, cubic-bezier(.34,1.56,.64,1)); }
         .mp-chip:hover { background: var(--md-state-hover, transparent); }
         .mp-chip:active { transform: scale(.9); background: var(--md-state-pressed, transparent); }
@@ -80,7 +80,7 @@
         .mp-info { flex: 0 0 auto; display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
                    padding: 8px 12px; border-top: 1px solid var(--mp-line); font-size: 10.5px; color: var(--mp-dim);
                    font-variant-numeric: tabular-nums; }
-        .mp-info .cell b { color: var(--mp-text); font-weight: 500; }
+        .mp-info .cell b { color: var(--mp-text); font-weight: var(--md-typescale-title-medium-weight); }
 
         /* ---- 导入 sheet（#55 取消路径纪律：取消按钮/Escape/背景点击/input oncancel 全收起） ---- */
         .mp-sheet-mask { position: absolute; inset: 0; background: var(--mp-mask); display: none;
@@ -91,7 +91,7 @@
                     box-shadow: 0 -8px 40px color-mix(in srgb, var(--md-scrim, #000) 50%, transparent);
                     max-height: 76%; display: flex; flex-direction: column; gap: 10px; }
         .mp-sheet h2 { margin: 0; font-size: 15px; }
-        .mp-sheet .hint { margin: 0; font-size: 11px; color: var(--mp-dim); line-height: 1.6; }
+        .mp-sheet .hint { margin: 0; font-size: var(--md-typescale-label-small-size); color: var(--mp-dim); line-height: 1.6; }
         .mp-sheet-actions { display: flex; gap: 8px; align-items: center; }
         .mp-vfs-list { flex: 1 1 auto; min-height: 80px; max-height: 240px; overflow: auto; display: flex;
                        flex-direction: column; gap: 2px; }
@@ -99,10 +99,10 @@
                       font-size: 11.5px; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .mp-vfs-row:hover { background: var(--md-state-hover, color-mix(in srgb, var(--md-on-surface, #fff) 5%, transparent)); }
         .mp-vfs-row .sz { margin-left: auto; color: var(--mp-dim); font-size: 10px; flex: 0 0 auto; }
-        .mp-vfs-empty { color: var(--mp-dim); font-size: 11px; padding: 10px 6px; }
+        .mp-vfs-empty { color: var(--mp-dim); font-size: var(--md-typescale-label-small-size); padding: 10px 6px; }
         .mp-toast { position: absolute; left: 50%; bottom: 58px; transform: translateX(-50%) translateY(8px);
                     background: var(--mp-chip); color: var(--mp-chip-text); padding: 8px 16px; border-radius: var(--md-r-full, 999px);
-                    font-size: 12px; opacity: 0; pointer-events: none; transition: opacity 180ms var(--md-easing-emphasized-accelerate, cubic-bezier(0.3,0,0.8,0.15)), transform 180ms var(--md-easing-emphasized-decelerate, cubic-bezier(0.05,0.7,0.1,1));
+                    font-size: var(--md-typescale-body-small-size); opacity: 0; pointer-events: none; transition: opacity 180ms var(--md-easing-emphasized-accelerate, cubic-bezier(0.3,0,0.8,0.15)), transform 180ms var(--md-easing-emphasized-decelerate, cubic-bezier(0.05,0.7,0.1,1));
                     max-width: 82%; text-align: center; z-index: 40; }
         .mp-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 

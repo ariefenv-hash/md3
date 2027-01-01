@@ -267,7 +267,7 @@ export function renderNotificationsList() {
 
   if (activeNotis.length === 0) {
     container.innerHTML = `
-      <div style="text-align:center;padding:50px 20px;opacity:0.6;font-size:14px;display:flex;flex-direction:column;align-items:center;gap:10px;">
+      <div style="text-align:center;padding:50px 20px;opacity:0.6;font-size:var(--md-typescale-body-medium-size);display:flex;flex-direction:column;align-items:center;gap:10px;">
         <div style="color:var(--md-primary,#a8c7fa);">${ICONS.sound_notifications}</div>
         <span>暂无待处理的新通知</span>
       </div>
@@ -290,7 +290,7 @@ export function renderNotificationsList() {
     titleEl.className = 'noti-section-header';
     titleEl.innerHTML = `
       <span>${escapeHtml(cat)}</span>
-      <span style="font-size:11px;opacity:0.7;">${categories[cat].length} 条</span>
+      <span style="font-size:var(--md-typescale-label-small-size);opacity:0.7;">${categories[cat].length} 条</span>
     `;
     container.appendChild(titleEl);
 
@@ -520,7 +520,7 @@ function renderSnoozedSection(container, snoozedNotis) {
   header.dataset.test = 'noti-snoozed-header';
   header.innerHTML = `
     <span>已延后</span>
-    <span style="font-size:11px;opacity:0.7;">${snoozedNotis.length} 条</span>
+    <span style="font-size:var(--md-typescale-label-small-size);opacity:0.7;">${snoozedNotis.length} 条</span>
   `;
   container.appendChild(header);
   const groupEl = document.createElement('div');
@@ -542,7 +542,7 @@ function renderSnoozedSection(container, snoozedNotis) {
         </div>
         <div class="noti-card-title">${escapeHtml(item.title)}</div>
         <div class="noti-card-desc">${escapeHtml(item.desc)} · 到期自动恢复</div>
-        <button type="button" class="noti-snooze-undo" data-test="noti-snooze-undo" style="margin-top:8px;border:none;background:transparent;color:var(--md-primary,#a8c7fa);font-size:13px;font-weight:500;padding:4px 0;cursor:pointer;">恢复</button>
+        <button type="button" class="noti-snooze-undo" data-test="noti-snooze-undo" style="margin-top:8px;border:none;background:transparent;color:var(--md-primary,#a8c7fa);font-size:13px;font-weight:var(--md-typescale-title-medium-weight);padding:4px 0;cursor:pointer;">恢复</button>
       </div>
     `;
     const undoBtn = card.querySelector('.noti-snooze-undo');
@@ -878,7 +878,7 @@ function openChannelEditor(appId, appName) {
       const label = IMPORTANCE_LABELS[r.importance] || IMPORTANCE_LABELS[3];
       return `<label style="display:flex;align-items:center;gap:10px;padding:12px 4px;border-bottom:1px solid var(--md-outline-variant,#c4c7c5);cursor:pointer;">
         <span style="flex:1;min-width:0;">
-          <span style="display:block;font-size:14px;color:var(--md-on-surface,#1f1f1f);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(r.name)}</span>
+          <span style="display:block;font-size:var(--md-typescale-body-medium-size);color:var(--md-on-surface,#1f1f1f);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(r.name)}</span>
           <span style="display:block;font-size:12px;color:var(--md-on-surface-variant,#9a9b9e);">${label}${r.userBlocked ? ' · 已关闭' : ''}</span>
         </span>
         <input type="checkbox" class="ch-editor-sw" data-ch="${escapeHtml(r.channelId)}" ${on ? 'checked' : ''} aria-label="渠道开关">
@@ -886,12 +886,12 @@ function openChannelEditor(appId, appName) {
     }).join('');
     channelEditorEl.innerHTML = `
       <div role="dialog" aria-label="通知类别" style="width:min(86vw,360px);max-height:70vh;overflow:auto;background:var(--md-surface-container-high,#f0f2f6);border-radius:28px;padding:20px 22px;color:var(--md-on-surface,#1f1f1f);">
-        <div style="font-size:16px;font-weight:500;margin-bottom:4px;">全部类别</div>
+        <div style="font-size:var(--md-typescale-body-large-size);font-weight:var(--md-typescale-title-medium-weight);margin-bottom:4px;">全部类别</div>
         <div style="font-size:12px;color:var(--md-on-surface-variant,#9a9b9e);margin-bottom:10px;">${escapeHtml(appName || appId || '')}</div>
         ${rowHtml || '<div style="padding:18px 0;font-size:13px;color:var(--md-on-surface-variant,#9a9b9e);">该应用未声明任何通知渠道</div>'}
         <div style="margin-top:12px;font-size:11.5px;color:var(--md-on-surface-variant,#9a9b9e);line-height:1.5;">已删除的渠道无法恢复；应用重新创建同名渠道时将恢复原设置</div>
         <div style="display:flex;justify-content:flex-end;margin-top:14px;">
-          <button type="button" class="ch-editor-close" style="border:none;background:transparent;color:var(--md-primary,#0b57d0);font-size:14px;font-weight:500;padding:6px 12px;border-radius:999px;cursor:pointer;">完成</button>
+          <button type="button" class="ch-editor-close" style="border:none;background:transparent;color:var(--md-primary,#0b57d0);font-size:var(--md-typescale-body-medium-size);font-weight:var(--md-typescale-title-medium-weight);padding:6px 12px;border-radius:999px;cursor:pointer;">完成</button>
         </div>
       </div>`;
     channelEditorEl.querySelectorAll('.ch-editor-sw').forEach((sw) => {
@@ -1132,10 +1132,10 @@ function showHeadsUpBanner(item) {
     </div>
     <div style="flex:1;min-width:0;">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:2px;">
-        <span style="font-size:12px;font-weight:500;color:var(--md-primary,#7df8db);">${escapeHtml(item.app)}</span>
-        <span style="font-size:11px;opacity:0.6;">${escapeHtml(item.time)}</span>
+        <span style="font-size:12px;font-weight:var(--md-typescale-title-medium-weight);color:var(--md-primary,#7df8db);">${escapeHtml(item.app)}</span>
+        <span style="font-size:var(--md-typescale-label-small-size);opacity:0.6;">${escapeHtml(item.time)}</span>
       </div>
-      <div style="font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(item.title)}</div>
+      <div style="font-size:13px;font-weight:var(--md-typescale-title-medium-weight);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(item.title)}</div>
       <div style="font-size:12px;opacity:0.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(item.desc)}</div>
     </div>
   `;
@@ -1301,7 +1301,7 @@ function showHeadsUpPill(msg) {
       position: fixed; top: 16px; left: 50%; transform: translateX(-50%) translateY(-60px);
       background: rgba(0, 107, 90, 0.9); backdrop-filter: blur(16px);
       color: #FFFFFF; border-radius: 20px; padding: 6px 16px; z-index: 10006;
-      font-size: 12px; font-weight: 500; box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+      font-size: var(--md-typescale-body-small-size); font-weight: var(--md-typescale-title-medium-weight); box-shadow: 0 4px 16px rgba(0,0,0,0.2);
       transition: all 0.25s cubic-bezier(0.2, 0.9, 0.3, 1); pointer-events: none;
     `;
     document.body.appendChild(pill);

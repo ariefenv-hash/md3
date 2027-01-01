@@ -24,7 +24,7 @@
     .ch-toolbar { display: flex; gap: 6px; width: 100%; max-width: 400px; margin-bottom: 10px; }
     .ch-btn {
       flex: 1; border: 1px solid var(--md-outline-variant); background: var(--md-surface-container);
-      color: var(--md-on-surface); border-radius: var(--md-r-full); padding: 8px 4px; font-size: 12px; cursor: pointer;
+      color: var(--md-on-surface); border-radius: var(--md-r-full); padding: 8px 4px; font-size: var(--md-typescale-body-small-size); cursor: pointer;
       transition: transform .15s cubic-bezier(.2,.8,.2,1), border-radius .15s, background .15s;
     }
     .ch-btn.ch-on { background: var(--md-primary-container); color: var(--md-on-primary-container); border-color: transparent; }
@@ -74,12 +74,12 @@
       width: 100%; max-width: 400px; background: var(--md-surface-container);
       border-radius: 16px; padding: 10px 12px;
     }
-    .ch-panel h3 { margin: 0 0 6px; font-size: 13px; color: var(--md-on-surface-variant); font-weight: 500; }
-    .ch-moves { display: grid; grid-template-columns: 28px 1fr 1fr; gap: 2px 6px; font-size: 12px; max-height: 180px; overflow-y: auto; }
+    .ch-panel h3 { margin: 0 0 6px; font-size: 13px; color: var(--md-on-surface-variant); font-weight: var(--md-typescale-title-medium-weight); }
+    .ch-moves { display: grid; grid-template-columns: 28px 1fr 1fr; gap: 2px 6px; font-size: var(--md-typescale-body-small-size); max-height: 180px; overflow-y: auto; }
     .ch-no { color: var(--md-outline); }
-    .ch-san { font-family: monospace; font-size: 12px; color: var(--md-on-surface); }
+    .ch-san { font-family: monospace; font-size: var(--md-typescale-body-small-size); color: var(--md-on-surface); }
     /* #314 V7 空状态：着法史空态占位（真 UX；grid 跨列铺满三栏） */
-    .ch-moves-empty { grid-column: 1 / -1; color: var(--md-on-surface-variant); font-size: 12px; padding: 4px 2px; }
+    .ch-moves-empty { grid-column: 1 / -1; color: var(--md-on-surface-variant); font-size: var(--md-typescale-body-small-size); padding: 4px 2px; }
     /* 升变四选择底部弹层（v11.50 #237②）——MD3 bottom sheet，全 --md-* 令牌无裸色 */
     .ch-sheet-mask {
       position: fixed; inset: 0; z-index: 40; display: flex; align-items: flex-end; justify-content: center;
@@ -105,8 +105,8 @@
       transform: scale(.92); border-radius: 20px;
       background: var(--md-secondary-container); color: var(--md-on-secondary-container);
     }
-    .ch-promo-glyph { font-size: 28px; line-height: 1; }
-    .ch-promo-name { font-size: 12px; color: var(--md-on-surface-variant); }
+    .ch-promo-glyph { font-size: var(--md-typescale-headline-medium-size); line-height: 1; }
+    .ch-promo-name { font-size: var(--md-typescale-body-small-size); color: var(--md-on-surface-variant); }
     /* 平板分栏（准入③）：≥600px 棋盘左 + 棋谱右，对齐 tp-wide 范式 */
     @media (min-width: 600px) {
       body { padding: 20px; }

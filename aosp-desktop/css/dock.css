@@ -113,7 +113,7 @@
 }
 
 .dock-empty-hint {
-  font-size: 12px;
+  font-size: var(--md-typescale-body-small-size);
   color: rgba(255, 255, 255, 0.6);
   letter-spacing: 0.2px;
   padding: 0 8px;
@@ -134,8 +134,8 @@
   backdrop-filter: blur(18px) saturate(160%);
   border: 1px solid rgba(255, 255, 255, 0.16);
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
-  font-size: 12px;
-  font-weight: 500;
+  font-size: var(--md-typescale-body-small-size);
+  font-weight: var(--md-typescale-title-medium-weight);
   letter-spacing: 0.2px;
   color: rgba(255, 255, 255, 0.95);
   white-space: nowrap;

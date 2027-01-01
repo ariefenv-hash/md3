@@ -161,7 +161,7 @@ const PRIVACY_ARIA = {
 function buildPrivacyChipHtml() {
   const types = [...new Set(privacyItems.map((i) => i.privacyType))].filter((t) => PRIVACY_ICONS[t]).sort();
   const icons = types.map((t) => `<span class="privacy-chip-item" title="${t}" aria-label="${PRIVACY_ARIA[t] || t}" role="img">${ICONS[PRIVACY_ICONS[t]] || ''}</span>`).join('');
-  return `<span class="privacy-chip" style="display:${types.length ? 'inline-flex' : 'none'};align-items:center;gap:3px;margin-left:6px;padding:1px 6px;border-radius:9px;background:hsl(var(--md-h,215) 80% 60% / 0.16);font-size:11px;color:var(--md-primary,#7df8db);vertical-align:middle;">${icons}</span>`;
+  return `<span class="privacy-chip" style="display:${types.length ? 'inline-flex' : 'none'};align-items:center;gap:3px;margin-left:6px;padding:1px 6px;border-radius:9px;background:hsl(var(--md-h,215) 80% 60% / 0.16);font-size:var(--md-typescale-label-small-size);color:var(--md-primary,#7df8db);vertical-align:middle;">${icons}</span>`;
 }
 
 /** 属性转义（通知 id / 应用名为应用可控文本，插入 title/data 属性前必须转义） */

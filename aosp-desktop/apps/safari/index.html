@@ -97,7 +97,7 @@ html, body {
 .icon-btn.filled:hover { background: color-mix(in srgb, var(--md-primary) 92%, var(--md-state-hover, transparent)); }
 .icon-btn.tonal { background: var(--md-secondary-container); color: var(--md-on-secondary-container); }
 .icon-btn.tonal:hover { background: color-mix(in srgb, var(--md-secondary-container) 92%, var(--md-state-hover, transparent)); }
-.icon-btn .material-symbols-rounded { font-size: 22px; }
+.icon-btn .material-symbols-rounded { font-size: var(--md-typescale-title-large-size); }
 
 /* ===== Tab ===== */
 .tab {
@@ -128,7 +128,7 @@ html, body {
   color: var(--md-on-surface-variant);
   flex-shrink: 0;
 }
-.tab-icon .material-symbols-rounded { font-size: 16px; }
+.tab-icon .material-symbols-rounded { font-size: var(--md-typescale-body-large-size); }
 .tab-close {
   width: 44px; height: 44px;
   border-radius: 50%;
@@ -220,7 +220,7 @@ html, body {
 }
 .menu-item:hover { background: var(--md-surface-container-high); }
 .menu-item .material-symbols-rounded { font-size: 20px; color: var(--md-on-surface-variant); }
-.menu-shortcut { margin-left: auto; font-size: 11px; color: var(--md-on-surface-variant); opacity: 0.7; }
+.menu-shortcut { margin-left: auto; font-size: var(--md-typescale-label-small-size); color: var(--md-on-surface-variant); opacity: 0.7; }
 .menu-divider { height: 1px; background: var(--md-outline-variant); margin: 4px 0; }
 
 /* ===== Shortcut ===== */
@@ -243,16 +243,16 @@ html, body {
   border-radius: 14px;
   display: flex; align-items: center; justify-content: center;
   color: white;
-  font-weight: 500;
-  font-size: 22px;
+  font-weight: var(--md-typescale-title-medium-weight);
+  font-size: var(--md-typescale-title-large-size);
   font-family: 'Google Sans';
   box-shadow: 0 2px 6px rgba(0,0,0,0.18);
 }
 .shortcut-label {
-  font-size: 11px;
+  font-size: var(--md-typescale-label-small-size);
   color: var(--md-on-surface-variant);
   text-align: center;
-  font-weight: 500;
+  font-weight: var(--md-typescale-title-medium-weight);
 }
 
 /* ===== Chip ===== */
@@ -263,12 +263,12 @@ html, body {
   padding: 4px 10px;
   border-radius: var(--md-r-xs, 8px);
   background: var(--md-surface-container-high);
-  font-size: 11px;
+  font-size: var(--md-typescale-label-small-size);
   color: var(--md-on-surface-variant);
-  font-weight: 500;
+  font-weight: var(--md-typescale-title-medium-weight);
   white-space: nowrap;
 }
-.chip .material-symbols-rounded { font-size: 12px; }
+.chip .material-symbols-rounded { font-size: var(--md-typescale-body-small-size); }
 .chip-button {
   cursor: pointer;
   border: none;
@@ -325,7 +325,7 @@ html, body {
 /* ===== Clock ===== */
 .clock {
   font-family: 'Google Sans';
-  font-weight: 400;
+  font-weight: var(--md-typescale-body-large-weight);
   font-size: 80px;
   letter-spacing: -0.04em;
   color: var(--md-on-surface);
@@ -335,7 +335,7 @@ html, body {
   font-size: 14px;
   color: var(--md-on-surface-variant);
   margin-top: 8px;
-  font-weight: 500;
+  font-weight: var(--md-typescale-title-medium-weight);
   letter-spacing: 0.02em;
 }
 
@@ -359,9 +359,9 @@ html, body {
   border-radius: 10px;
   display: flex; align-items: center; justify-content: center;
 }
-.info-card-title { font-size: 13px; font-weight: 500; color: var(--md-on-surface); }
-.info-card-value { font-family: 'Google Sans'; font-size: 26px; font-weight: 500; color: var(--md-on-surface); line-height: 1.1; }
-.info-card-sub { font-size: 12px; color: var(--md-on-surface-variant); margin-top: 4px; }
+.info-card-title { font-size: 13px; font-weight: var(--md-typescale-title-medium-weight); color: var(--md-on-surface); }
+.info-card-value { font-family: 'Google Sans'; font-size: 26px; font-weight: var(--md-typescale-title-medium-weight); color: var(--md-on-surface); line-height: 1.1; }
+.info-card-sub { font-size: var(--md-typescale-body-small-size); color: var(--md-on-surface-variant); margin-top: 4px; }
 
 /* ===== Tabs container ===== */
 .tab-list {
@@ -395,11 +395,11 @@ html, body {
   align-items: center;
   justify-content: space-between;
   padding: 0 12px;
-  font-size: 11px;
+  font-size: var(--md-typescale-label-small-size);
   background: var(--md-surface-container-low);
   color: var(--md-on-surface-variant);
   border-top: 1px solid var(--md-outline-variant);
-  font-weight: 500;
+  font-weight: var(--md-typescale-title-medium-weight);
   height: 24px;
 }
 .status-bar-section { display: flex; align-items: center; gap: 8px; }
@@ -426,7 +426,7 @@ html, body {
   .material-icons-rounded, .material-icons-outlined {
     font-weight: normal;
     font-style: normal;
-    font-size: 24px;
+    font-size: var(--md-typescale-headline-small-size);
     line-height: 1;
     letter-spacing: normal;
     text-transform: none;
@@ -486,9 +486,9 @@ html, body {
     <!-- 品牌标识 -->
     <div class="flex items-center gap-2 mb-1 px-2 flex-shrink-0">
       <div style="width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,var(--primary),var(--tertiary));display:flex;align-items:center;justify-content:center;box-shadow:0 1px 3px rgba(0,0,0,0.15);">
-        <span class="material-symbols-rounded" style="font-size:16px;color:var(--on-primary)">language</span>
+        <span class="material-symbols-rounded" style="font-size:var(--md-typescale-body-large-size);color:var(--on-primary)">language</span>
       </div>
-      <span style="font-family:'Google Sans';font-weight:500;font-size:13px;color:var(--on-surface)">Mirror</span>
+      <span style="font-family:'Google Sans';font-weight:var(--md-typescale-title-medium-weight);font-size:13px;color:var(--on-surface)">Mirror</span>
     </div>
     <!-- 标签列表 -->
     <div id="tabList" class="tab-list"></div>
@@ -554,7 +554,7 @@ html, body {
       <span class="material-symbols-rounded">menu_book</span>
     </button>
     <button class="icon-btn tonal" onclick="showAccountInfo()" title="账户" aria-label="账户">
-      <span style="font-size:14px;font-weight:500;font-family:'Google Sans';">M</span>
+      <span style="font-size:var(--md-typescale-body-medium-size);font-weight:var(--md-typescale-title-medium-weight);font-family:'Google Sans';">M</span>
     </button>
     <div class="loading-bar" id="loadingBar"></div>
   </div>
@@ -593,7 +593,7 @@ html, body {
         <!-- 快捷入口 -->
         <div class="mb-10">
           <div class="flex items-center justify-between mb-3">
-            <h3 style="font-size:11px;text-transform:uppercase;letter-spacing:0.12em;font-weight:500;color:var(--on-surface-variant);">常用网站</h3>
+            <h3 style="font-size:var(--md-typescale-label-small-size);text-transform:uppercase;letter-spacing:0.12em;font-weight:var(--md-typescale-title-medium-weight);color:var(--on-surface-variant);">常用网站</h3>
             <button class="chip chip-button" onclick="showSnackbar('编辑快捷方式')">
               <span class="material-symbols-rounded">edit</span>编辑
             </button>
@@ -631,7 +631,7 @@ html, body {
   <!-- ========== 状态栏 ========== -->
   <div class="status-bar">
     <div class="status-bar-section">
-      <span class="material-symbols-rounded" style="font-size:14px;" id="statusIcon">check_circle</span>
+      <span class="material-symbols-rounded" style="font-size:var(--md-typescale-body-medium-size);" id="statusIcon">check_circle</span>
       <span id="statusText">就绪</span>
       <span style="opacity:0.5">·</span>
       <span id="urlInfo" style="opacity:0.8;">about:blank</span>

@@ -30,8 +30,8 @@ export const ANIMATION_PAGE_SCRIPT=`
                     '<div style="width:42px;height:42px;border-radius:12px;flex:none;display:flex;align-items:center;justify-content:center;font-size:22px;' +
                     'background:' + (active ? 'hsl(var(--md-h,215) 80% 55% / .22)' : 'var(--md-surface-container-high,#2f3136)') + ';">' + p.emoji + '</div>' +
                     '<div style="flex:1;min-width:0;">' +
-                    '<div style="font-size:15px;font-weight:500;color:var(--md-on-surface);display:flex;align-items:center;gap:8px;">' + p.name +
-                    (active ? '<span style="font-size:11px;font-weight:500;color:hsl(var(--md-h,215) 85% 65%);background:hsl(var(--md-h,215) 80% 55% / .16);padding:2px 8px;border-radius:999px;">\u5F53\u524D</span>' : '') +
+                    '<div style="font-size:15px;font-weight:var(--md-typescale-title-medium-weight);color:var(--md-on-surface);display:flex;align-items:center;gap:8px;">' + p.name +
+                    (active ? '<span style="font-size:var(--md-typescale-label-small-size);font-weight:var(--md-typescale-title-medium-weight);color:hsl(var(--md-h,215) 85% 65%);background:hsl(var(--md-h,215) 80% 55% / .16);padding:2px 8px;border-radius:999px;">\u5F53\u524D</span>' : '') +
                     '</div>' +
                     '<div style="font-size:12px;color:var(--md-on-surface-variant);margin-top:3px;line-height:1.5;">' + p.desc + '</div>' +
                     '</div>' +
@@ -51,8 +51,8 @@ export const ANIMATION_PAGE_SCRIPT=`
                     'background:var(--md-surface-container,#232529);border:1.5px solid ' + (active ? 'hsl(var(--md-h,215) 85% 60%)' : 'transparent') + ';">' +
                     '<div class="unlock-prev" aria-hidden="true">' + prevDots + '</div>' +
                     '<div style="flex:1;min-width:0;">' +
-                    '<div style="font-size:15px;font-weight:500;color:var(--md-on-surface);display:flex;align-items:center;gap:8px;">' + s.name +
-                    (active ? '<span style="font-size:11px;font-weight:500;color:hsl(var(--md-h,215) 85% 65%);background:hsl(var(--md-h,215) 80% 55% / .16);padding:2px 8px;border-radius:999px;">\u5F53\u524D</span>' : '') +
+                    '<div style="font-size:15px;font-weight:var(--md-typescale-title-medium-weight);color:var(--md-on-surface);display:flex;align-items:center;gap:8px;">' + s.name +
+                    (active ? '<span style="font-size:var(--md-typescale-label-small-size);font-weight:var(--md-typescale-title-medium-weight);color:hsl(var(--md-h,215) 85% 65%);background:hsl(var(--md-h,215) 80% 55% / .16);padding:2px 8px;border-radius:999px;">\u5F53\u524D</span>' : '') +
                     '</div>' +
                     '<div style="font-size:12px;color:var(--md-on-surface-variant);margin-top:3px;line-height:1.5;">' + s.desc + '</div>' +
                     '</div>' +

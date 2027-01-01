@@ -54,12 +54,12 @@
   flex: 1;
   min-width: 0;
   font-size: 13px;
-  font-weight: 500;
+  font-weight: var(--md-typescale-title-medium-weight);
   color: var(--md-on-surface, #e2e2e9);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  letter-spacing: 0.1px;
+  letter-spacing: var(--md-typescale-title-small-tracking);
 }
 .mini-btn {
   -webkit-appearance: none;

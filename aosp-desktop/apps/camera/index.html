@@ -303,7 +303,7 @@
   .mode-chip {
     padding: 6px 14px;
     font-size: 13px;
-    font-weight: 500;
+    font-weight: var(--md-typescale-title-medium-weight);
     color: rgba(255, 255, 255, 0.6);
     border-radius: 999px;
     cursor: pointer;
@@ -352,7 +352,7 @@
     object-fit: cover;
   }
   .gallery-preview .empty-icon {
-    font-size: 22px;
+    font-size: var(--md-typescale-title-large-size);
     color: rgba(255, 255, 255, 0.7);
   }
 
@@ -420,7 +420,7 @@
     place-items: center;
     cursor: pointer;
     color: #fff;
-    font-size: 24px;
+    font-size: var(--md-typescale-headline-small-size);
     transition: transform 0.3s var(--md-easing-spring-legacy, cubic-bezier(0.34, 1.56, 0.64, 1)), background 0.2s;
   }
   .switch-cam-btn:active {
@@ -470,7 +470,7 @@
     overflow: hidden;
     display: grid;
     place-items: center;
-    font-size: 16px;
+    font-size: var(--md-typescale-body-large-size);
     transition: border-color 0.2s, transform 0.2s;
   }
   .filter-item.active .filter-thumb {
@@ -479,7 +479,7 @@
   }
   .filter-name {
     font-size: 10px;
-    font-weight: 500;
+    font-weight: var(--md-typescale-title-medium-weight);
     color: var(--md-on-surface-variant);
   }
   .filter-item.active .filter-name {
@@ -543,12 +543,12 @@
     flex-direction: column;
     align-items: center;
     gap: 4px;
-    font-size: 11px;
-    font-weight: 500;
+    font-size: var(--md-typescale-label-small-size);
+    font-weight: var(--md-typescale-title-medium-weight);
     cursor: pointer;
   }
   .modal-btn span.material-symbols-rounded {
-    font-size: 24px;
+    font-size: var(--md-typescale-headline-small-size);
   }
 
   /* 提示 Toast */
@@ -562,8 +562,8 @@
     color: #fff;
     padding: 6px 16px;
     border-radius: 999px;
-    font-size: 12px;
-    font-weight: 500;
+    font-size: var(--md-typescale-body-small-size);
+    font-weight: var(--md-typescale-title-medium-weight);
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.25s, transform 0.25s;
@@ -583,9 +583,9 @@
     .top-pill { gap: 6px; padding: 4px 10px; }
     .icon-action-btn { width: 28px; height: 28px; font-size: 18px; }
     .icon-action-btn .material-symbols-rounded { font-size: 19px; }
-    .recording-indicator { font-size: 11px; padding: 3px 10px; }
+    .recording-indicator { font-size: var(--md-typescale-label-small-size); padding: 3px 10px; }
     .timer-countdown-overlay { font-size: 72px; }
-    .mode-chip { padding: 5px 10px; font-size: 12px; }
+    .mode-chip { padding: 5px 10px; font-size: var(--md-typescale-body-small-size); }
     .bottom-controls { padding: 8px 14px 22px; }
     .gallery-preview { width: 44px; height: 44px; }
     .switch-cam-btn { width: 44px; height: 44px; font-size: 20px; }
@@ -633,7 +633,7 @@
   .material-icons-rounded, .material-icons-outlined {
     font-weight: normal;
     font-style: normal;
-    font-size: 24px;
+    font-size: var(--md-typescale-headline-small-size);
     line-height: 1;
     letter-spacing: normal;
     text-transform: none;
@@ -649,7 +649,7 @@
   .material-icons-rounded { font-family: 'Material Icons Rounded', sans-serif; }
   .material-icons-outlined { font-family: 'Material Icons Outlined', sans-serif; }
 /* 顶栏/底部控制图标按钮统一 22px（原 20px 写在按钮上，线上会被 Google 基线 24px 覆盖，现固定 22px 与全局一致） */
-  .icon-action-btn .material-symbols-rounded { font-size: 22px; }
+  .icon-action-btn .material-symbols-rounded { font-size: var(--md-typescale-title-large-size); }
   
 
     /* V4 状态层（#306 批 2）：按压态令牌（#262 批 1 photos 先例同款），悬停/静态零变化 */
@@ -815,7 +815,7 @@
       <button class="icon-action-btn" id="closeModalBtn">
         <span class="material-symbols-rounded">arrow_back</span>
       </button>
-      <span id="modalMediaTime" style="font-size:14px;font-weight:500;">照片预览</span>
+      <span id="modalMediaTime" style="font-size:var(--md-typescale-body-medium-size);font-weight:var(--md-typescale-title-medium-weight);">照片预览</span>
       <button class="icon-action-btn" id="deleteMediaBtn" style="color:var(--error);">
         <span class="material-symbols-rounded">delete</span>
       </button>

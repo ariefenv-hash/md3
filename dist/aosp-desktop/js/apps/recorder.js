@@ -33,7 +33,7 @@ import{iframeAppContent as r}from"../iframe-app.js";import{sttPage as a}from"./s
               display: inline-flex; align-items: center; gap: 6px;
               padding: 5px 13px; border-radius: 999px;
               background: var(--md-surface-container-high, #2a2b32);
-              font-size: 12.5px; font-weight: 500; color: var(--md-on-surface-variant, #9a9ba3);
+              font-size: 12.5px; font-weight: var(--md-typescale-title-medium-weight); color: var(--md-on-surface-variant, #9a9ba3);
             }
             .rec-chip .rec-dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; flex: none; }
             .rec-chip.is-rec { color: #E5484D; background: rgba(229,72,77,.12); }
@@ -69,7 +69,7 @@ import{iframeAppContent as r}from"../iframe-app.js";import{sttPage as a}from"./s
           <!-- \u5F55\u97F3\u4E3B\u5361 -->
           <div class="md3-card md3-card-elevated" style="margin:4px 0 16px;padding:24px 18px 22px;text-align:center;background:linear-gradient(165deg, var(--md-surface-container-lowest, #202126), var(--md-surface-container-low, #26272e) 60%, var(--md-surface-container, #2a2b33));">
             <span id="recStatus" class="rec-chip"><span class="rec-dot"></span><span id="recStatusText">\u5C31\u7EEA</span></span>
-            <div id="recTimer" style="font-size:52px;font-weight:700;color:var(--md-on-surface);font-variant-numeric:tabular-nums;letter-spacing:1px;margin:10px 0 6px;line-height:1.05;">00:00<span id="recTenth" style="font-size:24px;font-weight:500;color:var(--md-on-surface-variant);opacity:.8;">.0</span></div>
+            <div id="recTimer" style="font-size:52px;font-weight:var(--md-typescale-title-large-weight);color:var(--md-on-surface);font-variant-numeric:tabular-nums;letter-spacing:1px;margin:10px 0 6px;line-height:1.05;">00:00<span id="recTenth" style="font-size:var(--md-typescale-headline-small-size);font-weight:var(--md-typescale-title-medium-weight);color:var(--md-on-surface-variant);opacity:.8;">.0</span></div>
             <!-- \u7535\u5E73\u6761\uFF08\u5F55\u97F3\u4E2D\u7531 AnalyserNode \u9A71\u52A8\uFF0C\u955C\u50CF\u5C45\u4E2D\u5F0F\uFF09 -->
             <!-- v7.6\uFF1A\u663E\u9690\u6539\u7528 opacity \u800C\u975E visibility \u2014\u2014 visibility:visible \u662F\u552F\u4E00\u80FD\u51FB\u7A7F
                  \u7956\u5148 visibility:hidden \u7684\u5C5E\u6027\uFF0C\u6B64\u524D\u5173\u95ED\u5E94\u7528\u540E\u97F3\u6CE2\u6761\u4F1A\u7A7F\u900F\u9690\u85CF\u7684\u7A97\u53E3\u60AC\u6D6E\u5728\u684C\u9762\u4E0A -->
@@ -95,7 +95,7 @@ import{iframeAppContent as r}from"../iframe-app.js";import{sttPage as a}from"./s
                 <span id="recPauseIcon" style="display:flex;width:20px;height:20px;font-size:18px;">${e.pause}</span>
               </button>
               <button id="recBtn" class="rec-shape" title="\u5F00\u59CB\u5F55\u97F3">
-                <span id="recBtnIcon" style="display:flex;align-items:center;justify-content:center;width:36px;height:36px;font-size:32px;">${e.mic}</span>
+                <span id="recBtnIcon" style="display:flex;align-items:center;justify-content:center;width:36px;height:36px;font-size:var(--md-typescale-headline-large-size);">${e.mic}</span>
               </button>
             </div>
             <div id="recHint" style="font-size:12px;color:var(--md-on-surface-variant);margin-top:14px;opacity:.85;">\u5F55\u97F3\u4F1A\u4FDD\u5B58\u5230\u300C\u6587\u4EF6\u300D\u5E94\u7528\u7684 recordings \u76EE\u5F55</div>
@@ -107,13 +107,13 @@ import{iframeAppContent as r}from"../iframe-app.js";import{sttPage as a}from"./s
           <!-- \u5F55\u97F3\u5217\u8868 -->
           <div class="md3-card" style="padding:0;overflow:hidden;">
             <div style="display:flex;align-items:center;justify-content:space-between;padding:13px 16px 9px;">
-              <div style="font-size:14px;font-weight:700;color:var(--md-on-surface);">\u6211\u7684\u5F55\u97F3</div>
+              <div style="font-size:var(--md-typescale-body-medium-size);font-weight:var(--md-typescale-title-large-weight);color:var(--md-on-surface);">\u6211\u7684\u5F55\u97F3</div>
               <div id="recCount" style="font-size:12px;color:var(--md-on-surface-variant);"></div>
             </div>
             <div id="recList"></div>
             <div id="recEmpty" style="padding:38px 20px;text-align:center;color:var(--md-on-surface-variant);">
               <div style="width:64px;height:64px;margin:0 auto 12px;border-radius:50%;background:hsl(var(--md-h,215) 80% 50% / .12);display:flex;align-items:center;justify-content:center;color:hsl(var(--md-h,215) 80% 62%);"><span style="display:flex;align-items:center;justify-content:center;width:30px;height:30px;">${e.recorder}</span></div>
-              <div style="font-size:14px;font-weight:500;color:var(--md-on-surface);">\u8FD8\u6CA1\u6709\u5F55\u97F3</div>
+              <div style="font-size:var(--md-typescale-body-medium-size);font-weight:var(--md-typescale-title-medium-weight);color:var(--md-on-surface);">\u8FD8\u6CA1\u6709\u5F55\u97F3</div>
               <div style="font-size:12px;margin-top:5px;opacity:.8;">\u70B9\u4E0A\u65B9\u9EA6\u514B\u98CE\u6309\u94AE\uFF0C\u5F00\u59CB\u7B2C\u4E00\u6BB5\u5F55\u97F3</div>
             </div>
           </div>
@@ -121,7 +121,7 @@ import{iframeAppContent as r}from"../iframe-app.js";import{sttPage as a}from"./s
           <!-- \u5206\u4EAB\u9762\u677F -->
           <div id="recShareSheet" style="display:none;position:absolute;inset:0;z-index:70;background:rgba(0,0,0,.45);">
             <div style="position:absolute;left:0;right:0;bottom:0;background:var(--md-surface-container,#1e1e24);border-radius:24px 24px 0 0;padding:18px 16px 26px;">
-              <div style="font-size:14px;font-weight:500;color:var(--md-on-surface);margin:0 4px 12px;" id="recShareTitle">\u5206\u4EAB</div>
+              <div style="font-size:var(--md-typescale-body-medium-size);font-weight:var(--md-typescale-title-medium-weight);color:var(--md-on-surface);margin:0 4px 12px;" id="recShareTitle">\u5206\u4EAB</div>
               <div id="recShareTargets"></div>
               <button class="md3-btn-tonal" id="recShareCancel" style="width:100%;margin-top:6px;">\u53D6\u6D88</button>
             </div>
@@ -130,9 +130,9 @@ import{iframeAppContent as r}from"../iframe-app.js";import{sttPage as a}from"./s
           <!-- \u901A\u7528\u5BF9\u8BDD\u6846\uFF08\u91CD\u547D\u540D / \u5220\u9664\u786E\u8BA4 / \u6743\u9650\u8BCA\u65AD\u5F15\u5BFC\uFF09 -->
           <div id="recDialog" style="display:none;position:absolute;inset:0;z-index:80;background:rgba(0,0,0,.45);align-items:center;justify-content:center;padding:28px;">
             <div class="md3-card md3-card-elevated" style="width:100%;max-width:340px;padding:22px 20px 14px;">
-              <div id="recDialogTitle" style="font-size:17px;font-weight:500;color:var(--md-on-surface);margin-bottom:6px;"></div>
+              <div id="recDialogTitle" style="font-size:17px;font-weight:var(--md-typescale-title-medium-weight);color:var(--md-on-surface);margin-bottom:6px;"></div>
               <div id="recDialogMsg" style="font-size:13px;color:var(--md-on-surface-variant);margin-bottom:10px;white-space:pre-wrap;display:none;line-height:1.6;"></div>
-              <input id="recDialogInput" type="text" style="width:100%;box-sizing:border-box;background:var(--md-surface-container-high,#2a2a32);border:1px solid var(--md-outline-variant);border-radius:12px;color:var(--md-on-surface);font-size:14px;padding:11px 12px;outline:none;display:none;" />
+              <input id="recDialogInput" type="text" style="width:100%;box-sizing:border-box;background:var(--md-surface-container-high,#2a2a32);border:1px solid var(--md-outline-variant);border-radius:12px;color:var(--md-on-surface);font-size:var(--md-typescale-body-medium-size);padding:11px 12px;outline:none;display:none;" />
               <div style="display:flex;justify-content:flex-end;gap:6px;margin-top:14px;">
                 <button class="md3-btn-tonal" id="recDialogCancel">\u53D6\u6D88</button>
                 <button class="md3-btn-filled" id="recDialogOk">\u786E\u5B9A</button>
@@ -499,8 +499,8 @@ import{iframeAppContent as r}from"../iframe-app.js";import{sttPage as a}from"./s
                 return '<div class="md3-list-item" data-path="' + esc(e.path) + '" style="display:flex;align-items:center;gap:12px;padding:11px 14px;position:relative;' + (isActive ? 'background:hsl(var(--md-h,215) 80% 50% / .1);' : '') + '">'
                   + '<button class="md3-btn-tonal" data-act="play" title="\u64AD\u653E" style="min-width:0;width:44px;height:44px;padding:0;border-radius:50%;flex:none;">' + (isActive && audio && !audio.paused ? '${e.pause}' : '${e.play}') + '</button>'
                   + '<div style="flex:1;min-width:0;">'
-                  +   '<div style="font-size:14px;font-weight:500;color:var(--md-on-surface);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + esc(e.name) + '</div>'
-                  +   '<div data-role="meta" style="font-size:11.5px;color:var(--md-on-surface-variant);margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + (dur ? '<span style="font-weight:500;">' + dur + '</span> \xB7 ' : '') + size + ' \xB7 ' + fmtDate(e.modified) + '</div>'
+                  +   '<div style="font-size:var(--md-typescale-body-medium-size);font-weight:var(--md-typescale-title-medium-weight);color:var(--md-on-surface);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + esc(e.name) + '</div>'
+                  +   '<div data-role="meta" style="font-size:11.5px;color:var(--md-on-surface-variant);margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + (dur ? '<span style="font-weight:var(--md-typescale-title-medium-weight);">' + dur + '</span> \xB7 ' : '') + size + ' \xB7 ' + fmtDate(e.modified) + '</div>'
                   +   '<div class="rec-prog" data-role="prog" style="' + (isActive && audio ? '' : 'visibility:hidden;') + '"><span class="rec-prog-fill" data-role="progfill" style="width:' + (isActive && audio && audio.duration > 0 ? Math.min(100, (audio.currentTime / audio.duration) * 100).toFixed(1) : '0') + '%"></span></div>'
                   + '</div>'
                   + '<button class="md3-btn-tonal" data-act="share" title="\u5206\u4EAB" style="min-width:0;width:36px;height:36px;padding:0;border-radius:50%;flex:none;">${e.quick_share}</button>'

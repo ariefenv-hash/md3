@@ -62,7 +62,7 @@
     body[data-view="calendar"] #exportBtn, body[data-view="calendar"] #delNoteBtn,
     body[data-view="day"] #exportBtn, body[data-view="day"] #delNoteBtn { display: none; }
     .app-bar__title {
-      font-size: 1.375rem; font-weight: 500; flex: 1;
+      font-size: 1.375rem; font-weight: var(--md-typescale-title-medium-weight); flex: 1;
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
     .app-bar__actions { display: flex; gap: 4px; }
@@ -121,14 +121,14 @@
       display: flex; align-items: center; justify-content: space-between;
       padding: 12px 16px 4px;
     }
-    .calendar__month { font-weight: 500; font-size: 1.0625rem; }
+    .calendar__month { font-weight: var(--md-typescale-title-medium-weight); font-size: 1.0625rem; }
     .calendar__nav { display: flex; gap: 4px; }
     .calendar__weekdays {
       display: grid; grid-template-columns: repeat(7,1fr);
       padding: 0 8px; margin-bottom: 4px;
     }
     .calendar__weekday {
-      text-align: center; font-size: .75rem; font-weight: 500;
+      text-align: center; font-size: .75rem; font-weight: var(--md-typescale-title-medium-weight);
       color: var(--md-on-surface-variant); padding: 10px 0 6px;
     }
     .calendar__grid {
@@ -172,7 +172,7 @@
     .date-cell--today .date-cell__count { background: var(--md-on-primary); color: var(--md-primary); }
     .recent { width: 100%; max-width: 620px; margin: 0 auto; padding: 6px 12px 24px; }
     .recent__title {
-      font-size: .875rem; font-weight: 500;
+      font-size: .875rem; font-weight: var(--md-typescale-title-medium-weight);
       color: var(--md-on-surface-variant); padding: 10px 8px 6px;
     }
     .recent__item {
@@ -185,7 +185,7 @@
     }
     .recent__item:hover { background: var(--md-surface-container-high); }
     .recent__date {
-      font-size: .75rem; font-weight: 500;
+      font-size: .75rem; font-weight: var(--md-typescale-title-medium-weight);
       color: var(--md-primary); white-space: nowrap;
       background: var(--md-primary-container); color: var(--md-on-primary-container);
       padding: 4px 8px; border-radius: 6px;
@@ -193,7 +193,7 @@
     }
     .recent__body { flex: 1; min-width: 0; }
     .recent__name {
-      font-size: .9375rem; font-weight: 500;
+      font-size: .9375rem; font-weight: var(--md-typescale-title-medium-weight);
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
     .recent__preview {
@@ -218,10 +218,10 @@
       padding: 8px 12px; border-radius: var(--md-r-sm, 12px);
       min-width: 56px; flex-shrink: 0;
     }
-    .day-badge__day { font-size: 1.5rem; font-weight: 500; line-height: 1; }
-    .day-badge__month { font-size: .75rem; font-weight: 500; }
+    .day-badge__day { font-size: 1.5rem; font-weight: var(--md-typescale-title-medium-weight); line-height: 1; }
+    .day-badge__month { font-size: .75rem; font-weight: var(--md-typescale-title-medium-weight); }
     .day-info { flex: 1; min-width: 0; }
-    .day-info__full { font-weight: 500; }
+    .day-info__full { font-weight: var(--md-typescale-title-medium-weight); }
     .day-info__sub { font-size: .8125rem; color: var(--md-on-surface-variant); }
     .day-list { flex: 1; padding: 4px 16px 96px; }
     .day-note-card {
@@ -237,7 +237,7 @@
     .day-note-card:hover { background: var(--md-surface-container-high); }
     .day-note-card__body { flex: 1; min-width: 0; }
     .day-note-card__title {
-      font-size: .9375rem; font-weight: 500;
+      font-size: .9375rem; font-weight: var(--md-typescale-title-medium-weight);
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
     .day-note-card__preview {
@@ -282,7 +282,7 @@
     /* ==================== v7.76 日程（calevents_v1：真日程，可同步到时钟） ==================== */
     .day-events { max-width: 720px; width: 100%; margin: 0 auto 18px; padding: 0 20px; }
     .day-events__head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
-    .day-events__title { font-size: .8125rem; font-weight: 500; color: var(--md-on-surface-variant); letter-spacing: .02em; }
+    .day-events__title { font-size: .8125rem; font-weight: var(--md-typescale-title-medium-weight); color: var(--md-on-surface-variant); letter-spacing: .02em; }
     .day-events__add {
       display: inline-flex; align-items: center; gap: 4px;
       border: none; cursor: pointer; border-radius: 999px;
@@ -300,11 +300,11 @@
     }
     .ev-card__time {
       font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums;
-      font-size: .9375rem; font-weight: 500; color: var(--md-primary);
+      font-size: .9375rem; font-weight: var(--md-typescale-title-medium-weight); color: var(--md-primary);
       min-width: 48px; flex-shrink: 0;
     }
     .ev-card__body { flex: 1; min-width: 0; }
-    .ev-card__name { font-size: .9375rem; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .ev-card__name { font-size: .9375rem; font-weight: var(--md-typescale-title-medium-weight); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .ev-card__note { font-size: .75rem; color: var(--md-on-surface-variant); margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .ev-card__past { opacity: .55; }
     .ev-card__del {
@@ -389,7 +389,7 @@
       flex: 1; display: flex; flex-direction: column; min-width: 0;
     }
     .editor-wrap__label, .preview-wrap__label {
-      font-size: .75rem; font-weight: 500;
+      font-size: .75rem; font-weight: var(--md-typescale-title-medium-weight);
       color: var(--md-on-surface-variant); padding: 8px 0;
     }
     .editor {
@@ -411,9 +411,9 @@
     }
     .preview h1,.preview h2,.preview h3 { color: var(--md-on-surface); margin: 1.5em 0 .75em; line-height: 1.3; }
     .preview h1:first-child,.preview h2:first-child { margin-top: 0; }
-    .preview h1 { font-size: 2rem; font-weight: 400; }
-    .preview h2 { font-size: 1.5rem; font-weight: 400; }
-    .preview h3 { font-size: 1.25rem; font-weight: 500; }
+    .preview h1 { font-size: 2rem; font-weight: var(--md-typescale-body-large-weight); }
+    .preview h2 { font-size: 1.5rem; font-weight: var(--md-typescale-body-large-weight); }
+    .preview h3 { font-size: 1.25rem; font-weight: var(--md-typescale-title-medium-weight); }
     .preview p { margin: 1em 0; }
     .preview a { color: var(--md-primary); text-decoration: underline; }
     .preview code {
@@ -461,7 +461,7 @@
       transition: transform .3s;
     }
     .dialog-overlay.active .dialog { transform: scale(1); }
-    .dialog__title { font-size: 1.25rem; font-weight: 500; margin-bottom: 12px; }
+    .dialog__title { font-size: 1.25rem; font-weight: var(--md-typescale-title-medium-weight); margin-bottom: 12px; }
     .dialog__text { font-size: .875rem; color: var(--md-on-surface-variant); margin-bottom: 20px; line-height: 1.6; }
     .dialog__actions { display: flex; justify-content: flex-end; gap: 8px; }
     .btn {

@@ -39,7 +39,7 @@
         /* ---------- 顶栏 ---------- */
         .dv-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex: 0 0 auto; }
         .dv-title { margin: 0; font-size: 19px; font-weight: 700; letter-spacing: .4px; }
-        .dv-sub { margin: 2px 0 0; font-size: 11px; color: var(--dv-dim); }
+        .dv-sub { margin: 2px 0 0; font-size: var(--md-typescale-label-small-size); color: var(--dv-dim); }
         .dv-badge { font-size: 10px; color: var(--dv-dim); border: 1px solid var(--dv-line);
                     border-radius: var(--md-r-full); padding: 3px 9px; white-space: nowrap;
                     transition: color var(--md-duration-short), border-color var(--md-duration-short); }
@@ -70,8 +70,8 @@
         .dv-clock { font-size: 21px; font-weight: 700; font-family: ui-monospace, 'DejaVu Sans Mono', monospace;
                     letter-spacing: 1px; color: var(--dv-accent); min-width: 74px; }
         .dv-clock.low { color: var(--dv-err); }
-        .dv-eprog { flex: 1; font-size: 11px; color: var(--dv-dim); text-align: right; }
-        .dv-submit { border: none; border-radius: 10px; padding: 8px 16px; font-size: 12px; font-weight: 700;
+        .dv-eprog { flex: 1; font-size: var(--md-typescale-label-small-size); color: var(--dv-dim); text-align: right; }
+        .dv-submit { border: none; border-radius: 10px; padding: 8px 16px; font-size: var(--md-typescale-body-small-size); font-weight: 700;
                      background: var(--dv-chip); color: var(--dv-chip-text); cursor: pointer; font-family: inherit; }
         .dv-submit:active { transform: scale(.96); }
         /* ---------- 开考覆盖 ---------- */
@@ -79,7 +79,7 @@
                         justify-content: center; gap: 10px; border: 1px dashed var(--dv-line); border-radius: 14px;
                         background: color-mix(in srgb, var(--md-scrim) 23%, transparent); }
         .dv-startwrap.show { display: flex; }
-        .dv-startwrap p { margin: 0; font-size: 12px; color: var(--dv-dim); line-height: 1.7; text-align: center; }
+        .dv-startwrap p { margin: 0; font-size: var(--md-typescale-body-small-size); color: var(--dv-dim); line-height: 1.7; text-align: center; }
         .dv-start { border: none; border-radius: var(--md-r-full); padding: 11px 30px; font-size: 14px; font-weight: 700;
                     background: var(--dv-accent); color: var(--dv-on-accent); cursor: pointer; font-family: inherit; }
         .dv-start:focus-visible { outline: 2px solid var(--md-primary); outline-offset: 2px; }
@@ -101,7 +101,7 @@
                    background: rgba(255,255,255,.92); }
         .dv-sign.show { display: block; }
         .dv-sign svg { display: block; width: 92px; height: 92px; }
-        .dv-stem { font-size: 14px; font-weight: 500; line-height: 1.6; flex: 0 0 auto;
+        .dv-stem { font-size: 14px; font-weight: var(--md-typescale-title-medium-weight); line-height: 1.6; flex: 0 0 auto;
                    max-height: 30%; overflow-y: auto; }
         .dv-opts { flex: 0 1 auto; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; }
         .dv-opt { border: 1px solid var(--dv-line); border-radius: 10px; background: transparent;
@@ -111,7 +111,7 @@
         .dv-opt:hover { background: var(--md-state-hover); }
         .dv-opt:focus-visible { outline: 2px solid var(--md-primary); outline-offset: 1px; }
         .dv-opt:active { background: var(--md-state-pressed); }
-        .dv-opt .dv-letter { flex: 0 0 auto; font-weight: 700; color: var(--dv-dim); font-size: 12px; }
+        .dv-opt .dv-letter { flex: 0 0 auto; font-weight: 700; color: var(--dv-dim); font-size: var(--md-typescale-body-small-size); }
         .dv-opt .dv-otext { flex: 1 1 auto; min-width: 0; }
         .dv-opt.picked { border-color: var(--dv-accent); background: var(--md-state-hover); }
         .dv-opt.picked .dv-letter { color: var(--dv-accent); }
@@ -143,7 +143,7 @@
         .dv-nav button:focus-visible { outline: 2px solid var(--md-primary); outline-offset: 1px; }
         .dv-nav button:active { background: var(--md-state-pressed); }
         .dv-nav button:disabled { opacity: .35; cursor: not-allowed; }
-        .dv-progress { flex: 0 0 auto; font-size: 11px; color: var(--dv-dim);
+        .dv-progress { flex: 0 0 auto; font-size: var(--md-typescale-label-small-size); color: var(--dv-dim);
                        font-family: ui-monospace, 'DejaVu Sans Mono', monospace; min-width: 62px; text-align: center; }
         /* ---------- 成绩卡 ---------- */
         .dv-done { flex: 1 1 auto; min-height: 0; display: none; flex-direction: column; align-items: center;
@@ -167,7 +167,7 @@
         /* ---------- 空态 / Toast ---------- */
         .dv-empty { flex: 1 1 auto; display: none; flex-direction: column; align-items: center;
                     justify-content: center; gap: 8px; border: 1px dashed var(--dv-line); border-radius: 14px;
-                    background: color-mix(in srgb, var(--md-scrim) 23%, transparent); color: var(--dv-dim); font-size: 12px; text-align: center;
+                    background: color-mix(in srgb, var(--md-scrim) 23%, transparent); color: var(--dv-dim); font-size: var(--md-typescale-body-small-size); text-align: center;
                     padding: 16px; line-height: 1.8; }
         .dv-empty.show { display: flex; }
         /* ---------- Toast ---------- #268 组件统一化：样式单源迁移 _shared/md3-toast.js

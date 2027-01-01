@@ -25,7 +25,7 @@ export const PERMISSIONS_PAGE_SCRIPT=`
                 return Object.keys(rec).some(function(k) { return k[0] !== '_'; });
               });
               if (!appIds.length) {
-                list.innerHTML = '<div style="text-align:center;padding:48px 0;color:var(--md-on-surface-variant,#9a9b9e);font-size:14px;line-height:1.8;">\u6682\u65E0\u6743\u9650\u7533\u8BF7\u8BB0\u5F55<br><span style="font-size:12px;opacity:0.8;">\u5E94\u7528\u9996\u6B21\u4F7F\u7528\u76F8\u673A / \u4F4D\u7F6E\u7B49\u80FD\u529B\u65F6\u4F1A\u51FA\u73B0\u5728\u8FD9\u91CC</span></div>';
+                list.innerHTML = '<div style="text-align:center;padding:48px 0;color:var(--md-on-surface-variant,#9a9b9e);font-size:var(--md-typescale-body-medium-size);line-height:1.8;">\u6682\u65E0\u6743\u9650\u7533\u8BF7\u8BB0\u5F55<br><span style="font-size:12px;opacity:0.8;">\u5E94\u7528\u9996\u6B21\u4F7F\u7528\u76F8\u673A / \u4F4D\u7F6E\u7B49\u80FD\u529B\u65F6\u4F1A\u51FA\u73B0\u5728\u8FD9\u91CC</span></div>';
                 return;
               }
               appIds.forEach(function(appId) {
@@ -47,8 +47,8 @@ export const PERMISSIONS_PAGE_SCRIPT=`
                 card.style.cssText = 'padding:10px 16px;margin-bottom:12px;';
                 card.innerHTML =
                   '<div style="display:flex;align-items:center;gap:12px;padding:4px 0 8px;">' + iconHtml +
-                  '<span style="flex:1;font-size:15px;font-weight:500;color:var(--md-on-surface,#e2e2e9);">' + esc(appName) + '</span>' +
-                  '<span style="font-size:11px;color:var(--md-on-surface-variant,#9a9b9e);">' + perms.length + ' \u9879\u6743\u9650</span></div>' +
+                  '<span style="flex:1;font-size:15px;font-weight:var(--md-typescale-title-medium-weight);color:var(--md-on-surface,#e2e2e9);">' + esc(appName) + '</span>' +
+                  '<span style="font-size:var(--md-typescale-label-small-size);color:var(--md-on-surface-variant,#9a9b9e);">' + perms.length + ' \u9879\u6743\u9650</span></div>' +
                   '<div style="display:flex;flex-wrap:wrap;gap:0 10px;">' + chipRows + '</div>';
                 list.appendChild(card);
               });

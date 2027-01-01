@@ -96,7 +96,7 @@
 .lock-date {
   margin-top: 0;
   font-size: 19px;
-  font-weight: 500;
+  font-weight: var(--md-typescale-title-medium-weight);
   letter-spacing: 0.3px;
   opacity: 0.94;
   text-shadow: 0 1px 8px rgba(0, 0, 0, 0.4);
@@ -109,7 +109,7 @@
      由 RobotoFlex 覆盖，中文日期仍走下方衬线栈（.lock-date 独立规则不受影响） */
   font-family: 'RobotoFlex', 'Noto Serif SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   font-size: clamp(64px, 21vw, 88px);
-  font-weight: 400;
+  font-weight: var(--md-typescale-body-large-weight);
   /* v9.26 #186 一期：四轴兜底值（与 lock-screen.js applyClockVariation 管线注入
      同值双保险：CSS 先垫底保证字体加载前后视觉恒定，JS 消费 FontVariationUtils
      管线为 AOSP 同构链路实证；wght 300 对齐原细体 / opsz 96 大字号光学尺寸域 8~144；
@@ -139,7 +139,7 @@
   pointer-events: none;
   font-family: 'RobotoFlex', 'Noto Serif SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   font-size: clamp(96px, 26vw, 132px);
-  font-weight: 400;
+  font-weight: var(--md-typescale-body-large-weight);
   /* 四轴兜底值与 .lock-clock 同值双保险（lock-screen.js applyClockVariation 双容器同链路） */
   font-variation-settings: 'wght' 300, 'wdth' 100, 'opsz' 96;
   line-height: 1.05;
@@ -156,7 +156,7 @@
   max-width: 78vw;
   font-family: 'Noto Serif SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   font-size: clamp(13px, 3.4vw, 16px);
-  font-weight: 400;
+  font-weight: var(--md-typescale-body-large-weight);
   line-height: 1.55;
   color: rgba(255, 255, 255, 0.92);
   text-shadow: 0 1px 10px rgba(0, 0, 0, 0.45);
@@ -169,8 +169,8 @@
 
 .lock-quote-src {
   margin-top: 3px;
-  font-size: 12px;
-  letter-spacing: 0.5px;
+  font-size: var(--md-typescale-body-small-size);
+  letter-spacing: var(--md-typescale-body-large-tracking);
   color: rgba(255, 255, 255, 0.72);
 }
 
@@ -247,12 +247,12 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 12px;
+  font-size: var(--md-typescale-body-small-size);
   opacity: 0.78;
 }
 
 .lock-noti-app {
-  font-weight: 500;
+  font-weight: var(--md-typescale-title-medium-weight);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -266,7 +266,7 @@
 .lock-noti-title {
   margin-top: 2px;
   font-size: 14px;
-  font-weight: 500;
+  font-weight: var(--md-typescale-title-medium-weight);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -285,7 +285,7 @@
 /* v10.20 #206：脱敏卡（needsRedaction 3×3 矩阵命中）——内容不可达语义降档（#206 §4
    AOSP fallback 形态：应用名+图标可见，正文「内容已隐藏」；色彩一律 var(--md-*) 令牌） */
 .lock-noti-card--redacted .lock-noti-title {
-  font-weight: 400;
+  font-weight: var(--md-typescale-body-large-weight);
   color: var(--md-on-surface-variant, rgba(255, 255, 255, 0.72));
 }
 .lock-noti-card--redacted .lock-noti-desc {
@@ -324,7 +324,7 @@
   min-height: var(--kg-indication-text-min-height);
   padding: var(--kg-indication-text-padding);
   font-size: 13px;
-  font-weight: 500;
+  font-weight: var(--md-typescale-title-medium-weight);
   opacity: 0.88;
   text-shadow: 0 1px 6px rgba(0, 0, 0, 0.4);
 }
@@ -420,7 +420,7 @@
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   color: #fff;
-  font-size: 22px;
+  font-size: var(--md-typescale-title-large-size);
 }
 
 .kg-lock-icon svg {
@@ -908,8 +908,8 @@ stroke: color-mix(in srgb, var(--md-on-surface, #fff) 62%, transparent); stroke-
   border-radius: 28px; /* AOSP keyguard 数字键胶囊形态（M3 full rounding） */
   background: var(--md-surface-container-high, rgba(255, 255, 255, 0.12));
   color: var(--md-on-surface, #fff);
-  font-size: 22px;
-  font-weight: 500;
+  font-size: var(--md-typescale-title-large-size);
+  font-weight: var(--md-typescale-title-medium-weight);
   cursor: pointer;
   transition: transform 0.08s ease, background 0.15s ease;
 }

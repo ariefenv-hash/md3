@@ -43,7 +43,7 @@
   cursor: pointer;
   font: inherit;
   font-size: 14px;
-  font-weight: 500;
+  font-weight: var(--md-typescale-title-medium-weight);
   color: inherit;
   background: transparent;
   transition: background-color 0.2s var(--md-easing-emphasized, cubic-bezier(0.2, 0, 0, 1));
@@ -111,7 +111,7 @@
 .m3e-btngroup .m3e-bg-seg.on {
   background: hsl(var(--md-h, 215) 45% 48% / 0.3); /* secondary-container 语义 */
   color: hsl(var(--md-h, 215) 90% 78%);
-  font-weight: 500;
+  font-weight: var(--md-typescale-title-medium-weight);
 }
 /* 按压内角变形（官方 connected group：inner corners change shape for pressed） */
 .m3e-btngroup .m3e-bg-seg:active { border-radius: 15px; }

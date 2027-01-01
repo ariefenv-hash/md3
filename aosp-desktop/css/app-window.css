@@ -169,8 +169,8 @@
   justify-content: center;
   background: var(--md-surface, #1a1b1e);
   position: relative;
-  font-size: 16px;
-  font-weight: 500;
+  font-size: var(--md-typescale-body-large-size);
+  font-weight: var(--md-typescale-title-medium-weight);
   color: var(--md-on-surface, #e2e2e9);
   flex-shrink: 0;
   z-index: 2;
@@ -189,8 +189,8 @@
   background: none;
   border: none;
   color: var(--md-on-surface, #e2e2e9);
-  font-size: 22px;
-  font-weight: 500;
+  font-size: var(--md-typescale-title-large-size);
+  font-weight: var(--md-typescale-title-medium-weight);
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -313,7 +313,7 @@
   justify-content: space-between;
   align-items: center;
   font-size: 15px;
-  font-weight: 500;
+  font-weight: var(--md-typescale-title-medium-weight);
   color: var(--md-on-surface, #e2e2e9);
   cursor: pointer;
   transition: background 0.15s;
@@ -336,7 +336,7 @@
   text-align: center;
   cursor: pointer;
   margin-top: 15px;
-  font-weight: 500;
+  font-weight: var(--md-typescale-title-medium-weight);
 }
 .upload-card:active {
   background: hsl(var(--md-h, 215) 30% 25%);

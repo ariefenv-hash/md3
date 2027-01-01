@@ -32,16 +32,16 @@
         /* ---------- 顶栏：标题 + 统计 ---------- */
         .wd-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
         .wd-title { font-size: 19px; font-weight: 700; letter-spacing: .3px; }
-        .wd-stats { font-size: 12px; color: var(--wd-dim); text-align: right; line-height: 1.5; }
+        .wd-stats { font-size: var(--md-typescale-body-small-size); color: var(--wd-dim); text-align: right; line-height: 1.5; }
         .wd-stats b { color: var(--wd-accent); font-weight: 700; }
         .wd-bar { height: 4px; border-radius: 2px; background: var(--md-surface-container-highest, rgba(128,128,128,.25)); overflow: hidden; }
         .wd-bar > i { display: block; height: 100%; width: 0; border-radius: 2px; background: var(--wd-accent);
                       transition: width 320ms cubic-bezier(.2,.8,.2,1); }
         /* ---------- 工具行：词书切换 + 界面语言（#154） ---------- */
         .wd-toolbar { display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; }
-        .wd-toolbar-label { font-size: 11px; color: var(--wd-dim); flex-shrink: 0; }
+        .wd-toolbar-label { font-size: var(--md-typescale-label-small-size); color: var(--wd-dim); flex-shrink: 0; }
         .wd-book { border: 1px solid var(--md-outline-variant, transparent); background: transparent;
-                   color: var(--wd-dim); font-size: 11px; padding: 4px 9px; border-radius: 999px; cursor: pointer;
+                   color: var(--wd-dim); font-size: var(--md-typescale-label-small-size); padding: 4px 9px; border-radius: 999px; cursor: pointer;
                    font-family: inherit; white-space: nowrap; }
         .wd-book.on { background: var(--wd-chip); color: var(--wd-chip-text); border-color: transparent; font-weight: 700; }
         .wd-book:disabled { opacity: .5; cursor: default; }
@@ -61,9 +61,9 @@
         .wd-uk { font-size: 13px; color: var(--wd-dim); letter-spacing: .3px; min-height: 16px; }
         .wd-pos { font-size: 13px; color: var(--wd-dim); font-style: italic; }
         .wd-meaning { font-size: clamp(19px, 5.2vw, 25px); font-weight: 700; text-align: center; line-height: 1.4; }
-        .wd-reminder { font-size: 12px; color: var(--wd-dim); }
+        .wd-reminder { font-size: var(--md-typescale-body-small-size); color: var(--wd-dim); }
         .wd-hint { position: absolute; bottom: 14px; left: 0; right: 0; text-align: center;
-                   font-size: 11px; color: var(--wd-dim); opacity: .75; }
+                   font-size: var(--md-typescale-label-small-size); color: var(--wd-dim); opacity: .75; }
         /* ---------- 发音行：🔊 图标钮 + 双声 chip ---------- */
         .wd-speakrow { display: flex; align-items: center; gap: 8px; }
         .wd-speak { width: 44px; height: 44px; border-radius: 50%; border: none; cursor: pointer; /* v11.50 #294 处置 3：命中区 42×42→44×44 直升 */
@@ -73,7 +73,7 @@
         .wd-speak:active { transform: scale(.88); }
         .wd-speak svg { width: 21px; height: 21px; }
         .wd-chip { border: 1px solid var(--md-outline-variant, transparent); background: transparent;
-                   color: var(--wd-dim); font-size: 11px; padding: 4px 9px; border-radius: 999px; cursor: pointer;
+                   color: var(--wd-dim); font-size: var(--md-typescale-label-small-size); padding: 4px 9px; border-radius: 999px; cursor: pointer;
                    font-family: inherit; }
         .wd-chip.on { background: var(--wd-chip); color: var(--wd-chip-text); border-color: transparent; font-weight: 700; }
         /* ---------- 三键：认识 / 模糊 / 不认识（#28 原文） ---------- */
@@ -92,7 +92,7 @@
         .wd-app[data-wd-state="done"] .wd-done { display: flex; }
         .wd-app[data-wd-state="done"] .wd-cardzone,
         .wd-app[data-wd-state="done"] .wd-actions { display: none; }
-        .wd-done-title { font-size: 24px; font-weight: 700; }
+        .wd-done-title { font-size: var(--md-typescale-headline-small-size); font-weight: 700; }
         .wd-done-sub { font-size: 13px; color: var(--wd-dim); line-height: 1.8; }
         .wd-done-sub b { color: var(--wd-accent); }
         /* 新卡入场（rx-pop 同款手感） */

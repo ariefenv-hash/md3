@@ -43,7 +43,7 @@
     '  color:var(--md-inverse-on-surface, #313033);',
     '  border-radius:4px;',
     '  padding:14px 16px;',
-    '  font-size:14px;line-height:20px;',
+    '  font-size:var(--md-typescale-body-medium-size);line-height:var(--md-typescale-body-medium-line-height);',
     '  box-shadow:var(--md-shadow-2, 0 3px 8px rgba(0,0,0,.25), 0 2px 4px rgba(0,0,0,.15));',
     '  opacity:0;pointer-events:none;',
     '  transition:opacity var(--md-duration-short, 200ms) var(--md-easing-standard, ease),',
@@ -58,7 +58,7 @@
     '.md3-toast.md3-toast-top:not(.md3-toast-show){transform:translateX(-50%) translateY(-12px);}',
     '.md3-toast .md3-toast-msg{flex:1 1 auto;}',
     '.md3-toast .md3-toast-action{flex:0 0 auto;background:none;border:0;padding:4px 8px;',
-    '  margin:-4px -8px -4px 0;font:inherit;font-weight:500;cursor:pointer;',
+    '  margin:-4px -8px -4px 0;font:inherit;font-weight:var(--md-typescale-title-medium-weight);cursor:pointer;',
     '  color:var(--md-inverse-primary, #6750a4);border-radius:4px;}',
     '.md3-toast .md3-toast-action:active{opacity:.7;}'
   ].join('');

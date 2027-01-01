@@ -53,10 +53,10 @@ export default {
         <div id="musicImportOverlay" style="position:absolute;inset:0;z-index:500;background:rgba(0,0,0,0.7);backdrop-filter:blur(20px);display:none;align-items:center;justify-content:center;opacity:0;transition:opacity 0.25s;" onclick="if(event.target===this){var s=this; s.style.opacity='0'; setTimeout(function(){s.style.display='none';},250);}">
           <div style="background:var(--md-surface-container,hsl(var(--md-h,215) 18% 12%));border-radius:24px;padding:24px;width:80%;max-width:340px;text-align:center;">
             <div style="font-size:48px;margin-bottom:12px;">${ICONS.music_note}</div>
-            <div style="font-size:18px;font-weight:500;color:var(--md-on-surface,#e2e2e9);margin-bottom:8px;">导入本地音乐</div>
-            <div style="font-size:14px;color:var(--md-on-surface-variant,#9a9b9e);margin-bottom:20px;">支持 MP3 / WAV / FLAC / M4A，以及 ZIP / TAR 音乐压缩包（含封面·歌词）</div>
-            <div style="background:var(--md-primary,hsl(var(--md-h,215) 80% 25%));color:var(--md-on-primary,#fff);padding:14px;border-radius:9999px;font-size:15px;font-weight:500;cursor:pointer;margin-bottom:12px;" onclick="var p=this.closest('.app-page'); var f=p&&p.querySelector('#musicFileInput'); if(f)f.click();">选择音乐文件</div>
-            <div style="color:var(--md-on-surface-variant,#9a9b9e);font-size:14px;cursor:pointer;padding:8px;" onclick="var o=this.closest('.app-page'); o=o&&o.querySelector('#musicImportOverlay'); if(o){o.style.opacity='0';setTimeout(function(){o.style.display='none';},250);}">取消</div>
+            <div style="font-size:18px;font-weight:var(--md-typescale-title-medium-weight);color:var(--md-on-surface,#e2e2e9);margin-bottom:8px;">导入本地音乐</div>
+            <div style="font-size:var(--md-typescale-body-medium-size);color:var(--md-on-surface-variant,#9a9b9e);margin-bottom:20px;">支持 MP3 / WAV / FLAC / M4A，以及 ZIP / TAR 音乐压缩包（含封面·歌词）</div>
+            <div style="background:var(--md-primary,hsl(var(--md-h,215) 80% 25%));color:var(--md-on-primary,#fff);padding:14px;border-radius:9999px;font-size:15px;font-weight:var(--md-typescale-title-medium-weight);cursor:pointer;margin-bottom:12px;" onclick="var p=this.closest('.app-page'); var f=p&&p.querySelector('#musicFileInput'); if(f)f.click();">选择音乐文件</div>
+            <div style="color:var(--md-on-surface-variant,#9a9b9e);font-size:var(--md-typescale-body-medium-size);cursor:pointer;padding:8px;" onclick="var o=this.closest('.app-page'); o=o&&o.querySelector('#musicImportOverlay'); if(o){o.style.opacity='0';setTimeout(function(){o.style.display='none';},250);}">取消</div>
           </div>
         </div>
         <input type="file" id="musicFileInput" accept="audio/*,.zip,.tar,.tgz,.lrc,.txt,.jpg,.jpeg,.png,.webp" multiple style="display:none;" onchange="

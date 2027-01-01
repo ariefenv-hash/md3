@@ -30,7 +30,7 @@
 /* 呼吸式时钟（opacity 循环即「低亮度常显」观感；reduced-motion 免动画） */
 .aod-clock {
   font-size: clamp(64px, 18vw, 96px);
-  font-weight: 400;
+  font-weight: var(--md-typescale-body-large-weight);
   letter-spacing: 2px;
   line-height: 1;
   animation: aod-breathe 3.2s ease-in-out infinite alternate;
@@ -58,7 +58,7 @@
 
 .aod-hint {
   margin-top: 26px;
-  font-size: 12px;
+  font-size: var(--md-typescale-body-small-size);
   opacity: 0.28;
   letter-spacing: 1px;
 }

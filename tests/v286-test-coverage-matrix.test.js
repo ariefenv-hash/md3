@@ -41,7 +41,7 @@ describe('v286 · B 生成件对账', () => {
     expect(existsSync(MD_PATH)).toBe(true);
     expect(existsSync(JSON_PATH)).toBe(true);
     execSync('node scripts/test-coverage-matrix.mjs --check', { cwd: ROOT, stdio: 'pipe' });
-  });
+  }, 60000); // 沙箱全树 I/O 实测 27.8s；与 §7.14 monolith-gate beforeAll 余量同款，断言判据零变化
 });
 
 describe('v286 · C 汇总对账', () => {

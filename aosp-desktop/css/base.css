@@ -46,7 +46,7 @@ img, svg {
   justify-content: space-between;
   padding: 0 25px;
   font-size: 14px;
-  font-weight: 500;
+  font-weight: var(--md-typescale-title-medium-weight);
   color: #fff;
   z-index: 900;
   pointer-events: none;
