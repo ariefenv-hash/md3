@@ -14,6 +14,7 @@
     "new-app": "node scripts/new-app.mjs",
     "check:dist": "node scripts/verify-dist.mjs",
     "e2e:dist": "node scripts/e2e-dist-smoke.mjs",
+    "e2e:typography": "node scripts/e2e-typography-t1.mjs",
     "e2e:sweep": "node scripts/e2e-app-sweep.mjs",
     "e2e:pw": "playwright test",
     "sweep:write-baseline": "node scripts/e2e-app-sweep.mjs --write-baseline",

@@ -89,7 +89,7 @@
         .rd-scale-legend { position: absolute; inset: auto 0 0 0; display: flex; justify-content: space-between;
                            align-items: baseline; font-size: 9px; letter-spacing: .12em; color: var(--rd-dim);
                            font-family: var(--md-font-num, ui-monospace, monospace); }
-        .rd-scale-legend b { font-weight: 600; color: var(--rd-accent); letter-spacing: .08em; }
+        .rd-scale-legend b { font-weight: 500; color: var(--rd-accent); letter-spacing: .08em; }
         /* 当前节目行：RadioMetadata 语义（PROGRAM_NAME / RDS_PS / TITLE / ARTIST / BITRATE） */
         .rd-nowrow { display: flex; align-items: center; gap: 10px; min-width: 0; }
         .rd-dial { width: 46px; height: 46px; flex: 0 0 auto; position: relative;
@@ -180,7 +180,7 @@
         .rd-station.live { background: var(--md-primary-container); color: var(--md-on-primary-container); }
         .rd-station.live::before { color: var(--md-on-primary-container); opacity: 1; }
         .rd-sinfo { min-width: 0; flex: 1; }
-        .rd-sname { font-size: 12.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .rd-sname { font-size: 12.5px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .rd-smeta { font-size: 9.5px; color: var(--rd-dim); margin-top: 3px;
                     font-family: var(--md-font-num, ui-monospace, monospace); }
         .rd-station.live .rd-smeta { color: var(--md-on-primary-container); opacity: .8; }
@@ -240,12 +240,12 @@
 .cd-hide{display:none!important}
 .cd-nav{display:flex;gap:6px;flex:0 0 auto}
 .cd-tab{flex:1;min-height:44px;padding:0 10px;border:1px solid var(--md-outline-variant);border-radius:var(--md-r-full,999px);background:transparent;color:var(--md-on-surface-variant);font:inherit;font-size:12px;cursor:pointer}
-.cd-tab.on{background:var(--md-primary);color:var(--md-on-primary);border-color:transparent;font-weight:600}
+.cd-tab.on{background:var(--md-primary);color:var(--md-on-primary);border-color:transparent;font-weight:500}
 .cd-pane{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:8px}
 .cd-stat{flex:0 0 auto;padding:2px 2px 8px;border-bottom:1px solid var(--md-outline-variant);font-size:11px;color:var(--md-on-surface-variant);font-variant-numeric:tabular-nums;letter-spacing:.04em}
 .cd-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:6px}
 .cd-item{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:var(--md-r-lg,14px);background:var(--md-surface-container);color:var(--md-on-surface);font-size:12px}
-.cd-item b{flex:0 0 auto;color:var(--md-primary);font-weight:600;font-family:var(--md-font-num,ui-monospace,monospace)}
+.cd-item b{flex:0 0 auto;color:var(--md-primary);font-weight:500;font-family:var(--md-font-num,ui-monospace,monospace)}
 .cd-item span{color:var(--md-on-surface-variant);text-align:right}
 .cd-em{color:var(--md-on-surface);font-weight:500}
 .cd-detail{flex:0 0 auto;padding:8px 10px;border-radius:var(--md-r-md,12px);background:var(--md-surface-container-high);font-size:11px;color:var(--md-on-surface-variant);line-height:1.6}

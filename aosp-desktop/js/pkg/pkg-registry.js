@@ -470,7 +470,7 @@ function buildExternalIconHTML(rec) {
     return `<img src="${String(rec.icon).replace(/"/g, '&quot;')}" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:26%;display:block;">`;
   }
   const ch = String(rec.name || '外').trim().charAt(0).toUpperCase();
-  return `<div style="width:100%;height:100%;border-radius:26%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--md-primary-container,#d8e2ff),var(--md-secondary-container,#e3e1ec));color:var(--md-on-primary-container,#0b2a7e);font-size:1.6em;font-weight:600;">${ch}</div>`;
+  return `<div style="width:100%;height:100%;border-radius:26%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--md-primary-container,#d8e2ff),var(--md-secondary-container,#e3e1ec));color:var(--md-on-primary-container,#0b2a7e);font-size:1.6em;font-weight:500;">${ch}</div>`;
 }
 
 /** 外部记录 → initialApps 应用定义（pages content = iframeAppContent(url) 直载） */

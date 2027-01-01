@@ -267,11 +267,11 @@ const settingsApp = {
           <div class="tp-left">
           <!-- 用户个人资料卡片 MD3 Elevated Card -->
           <div class="md3-card md3-card-elevated" style="margin:4px 0 16px;display:flex;align-items:center;gap:16px;">
-            <div style="width:52px;height:52px;border-radius:50%;background:var(--md-primary);display:flex;align-items:center;justify-content:center;color:var(--md-on-primary,#fff);font-size:20px;font-weight:600;">
+            <div style="width:52px;height:52px;border-radius:50%;background:var(--md-primary);display:flex;align-items:center;justify-content:center;color:var(--md-on-primary,#fff);font-size:20px;font-weight:500;">
               A
             </div>
             <div style="display:flex;flex-direction:column;flex:1;">
-              <span style="font-size:17px;font-weight:600;color:var(--md-on-surface,#e2e2e9);">Android / MD3 用户</span>
+              <span style="font-size:17px;font-weight:500;color:var(--md-on-surface,#e2e2e9);">Android / MD3 用户</span>
               <span style="font-size:13px;color:var(--md-on-surface-variant,#9a9b9e);margin-top:2px;">Google 账号 · 同步与个性化</span>
             </div>
             <span style="color:var(--md-on-surface-variant,#9a9b9e);font-size:18px;">›</span>
@@ -534,7 +534,7 @@ const settingsApp = {
             setBottomSummary("") 底部摘要置空——进度条下不放摘要行，battery_header_text 独立成行）；
             实时单一真源 battery-service（v7.50 拆分管线保留） -->
         <div data-test="battery-header" style="position:relative;display:inline-block;">
-          <div id="settingsBatteryPct" style="font-size:56px;font-weight:200;color:var(--md-success,#a8f5bb);font-family:var(--md-font-num);transition:color .4s;">87%</div>
+          <div id="settingsBatteryPct" style="font-size:56px;font-weight:400;color:var(--md-success,#a8f5bb);font-family:var(--md-font-num);transition:color .4s;">87%</div>
           <span id="settingsBatteryChargeBadge" style="display:none;position:absolute;top:2px;right:-34px;font-size:22px;color:var(--md-primary,#7df8db);">${ICONS.battery_charging}</span>
         </div>
         <div style="max-width:260px;margin:14px auto 0;height:8px;border-radius:99px;background:var(--md-surface-container-high,#353639);overflow:hidden;">
@@ -547,7 +547,7 @@ const settingsApp = {
             LowBatteryDetector 条件渲染：discharging && level<=15 && !isPowerSaveMode；
             点击 → BatterySaverAction 开启省电模式 -->
         <div id="settingsBatteryTipCard" data-test="battery-tip" style="display:none;margin:18px 0 0;padding:14px 18px;border-radius:16px;background:var(--md-error-container,#5c1a1b);cursor:pointer;text-align:left;">
-          <div style="font-size:15px;font-weight:600;color:var(--md-on-error-container,#f9dedc);">电池电量低</div>
+          <div style="font-size:15px;font-weight:500;color:var(--md-on-error-container,#f9dedc);">电池电量低</div>
           <div style="font-size:13px;color:var(--md-on-error-container,#f9dedc);opacity:.85;margin-top:2px;">开启省电模式可延长电池续航时间</div>
         </div>
         <div id="settingsBatterySource" style="font-size:11px;color:var(--md-outline,#6a6b6e);margin-top:8px;">数据来源：设备电池（实时）</div>
@@ -624,7 +624,7 @@ const settingsApp = {
           <div class="md3-list-item" style="cursor:default;align-items:flex-start;">
             <div class="md3-list-item-icon" style="margin-top:10px;">${ICONS.battery_full}</div>
             <div style="flex:1;min-width:0;">
-              <div class="md3-list-item-text" style="padding-top:8px;display:flex;align-items:center;gap:8px;">电池健康<span id="settingsBatteryHealthStatus" style="font-size:12px;font-weight:600;">良好</span></div>
+              <div class="md3-list-item-text" style="padding-top:8px;display:flex;align-items:center;gap:8px;">电池健康<span id="settingsBatteryHealthStatus" style="font-size:12px;font-weight:500;">良好</span></div>
               <div style="font-size:12px;color:var(--md-on-surface-variant,#9a9b9e);margin:2px 0 8px;">相对设计容量（模拟数据：浏览器 Battery API 不提供健康度，按充电吞吐模型估算）</div>
               <div style="max-width:220px;height:6px;border-radius:99px;background:var(--md-surface-container-high,#353639);overflow:hidden;">
                 <div id="settingsBatteryHealthBar" style="width:100%;height:100%;border-radius:99px;background:var(--md-success,#a8f5bb);transition:width .6s var(--md-easing-emphasized-decelerate);"></div>
@@ -662,7 +662,7 @@ const settingsApp = {
               <div class="md3-list-item-text" style="padding-top:8px;">充电涟漪</div>
               <div style="font-size:12px;color:var(--md-on-surface-variant,#9a9b9e);margin:2px 0 8px;">接入充电器时从充电口扩散的 Expressive 涟漪</div>
             </div>
-            <button id="ripplePreviewBtn" style="border:0;border-radius:999px;padding:8px 18px;font:inherit;font-size:13px;font-weight:600;background:var(--md-primary-container,var(--md-primary,#a8c7fa));color:var(--md-on-primary-container,var(--md-on-primary,#042e4e));cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none;">预览</button>
+            <button id="ripplePreviewBtn" style="border:0;border-radius:999px;padding:8px 18px;font:inherit;font-size:13px;font-weight:500;background:var(--md-primary-container,var(--md-primary,#a8c7fa));color:var(--md-on-primary-container,var(--md-on-primary,#042e4e));cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none;">预览</button>
           </div>
           <div style="padding:2px 16px 0;">
             <div style="font-size:12px;color:var(--md-outline,#6a6b6e);margin:6px 0 8px;">手机充电口位置（竖屏）</div>
@@ -895,7 +895,7 @@ const settingsApp = {
 
           <!-- Web 扩展卡（铁律#2 合法超越：AOSP XML 无对应条目，保留 v7.34 既有真实功能） -->
           <div class="md3-card" style="margin-top:16px;padding:14px 16px;">
-            <div style="font-size:13px;font-weight:600;color:var(--md-on-surface-variant,#9a9b9e);margin-bottom:10px;">系统音效（Web 扩展 · AOSP 无对应条目）</div>
+            <div style="font-size:13px;font-weight:500;color:var(--md-on-surface-variant,#9a9b9e);margin-bottom:10px;">系统音效（Web 扩展 · AOSP 无对应条目）</div>
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
               <span style="font-size:14px;">音效音量</span>
               <span id="sfxVolVal" style="font-size:13px;color:var(--md-primary);font-weight:700;font-variant-numeric:tabular-nums;">50%</span>
@@ -928,7 +928,7 @@ const settingsApp = {
         <div style="font-size:14px;color:var(--md-on-surface-variant,#9a9b9e);margin-bottom:16px;line-height:1.6;">应用在首次使用相机、麦克风、位置信息等敏感能力时会向您申请授权，可随时在此查看与改判；关闭后应用调用相关能力时将被拒绝。<br>注意：应用内授权与浏览器层真实权限相互独立——即使此处选择允许，浏览器仍可能弹出自家的原生授权框，需要您在浏览器里再允许一次，属正常行为。</div>
         <div id="permAppsList"></div>
         <div style="text-align:center;margin-top:22px;">
-          <button id="permResetBtn" style="background:none;border:1px solid var(--md-outline-variant);color:hsl(var(--md-h,215) 80% 64%);font-size:13.5px;font-weight:600;padding:10px 26px;border-radius:20px;cursor:pointer;">重置全部权限</button>
+          <button id="permResetBtn" style="background:none;border:1px solid var(--md-outline-variant);color:hsl(var(--md-h,215) 80% 64%);font-size:13.5px;font-weight:500;padding:10px 26px;border-radius:20px;cursor:pointer;">重置全部权限</button>
         </div>
         <script>` + PERMISSIONS_PAGE_SCRIPT + `</script>
       </div>`,
@@ -1161,7 +1161,7 @@ const settingsApp = {
         </div>
         <!-- v7.18：动画倍率（开发者）—— 慢放逐帧检视 ↔ 极速验收手感 -->
         <div class="md3-card" style="margin-bottom:16px;">
-          <div style="font-size:14px;font-weight:600;color:var(--md-on-surface);margin-bottom:2px;display:flex;justify-content:space-between;">
+          <div style="font-size:14px;font-weight:500;color:var(--md-on-surface);margin-bottom:2px;display:flex;justify-content:space-between;">
             <span>动画倍率</span>
             <span id="devAnimSpeedVal" style="color:var(--md-primary);font-weight:700;font-variant-numeric:tabular-nums;">1\u00d7</span>
           </div>
@@ -1227,7 +1227,7 @@ const settingsApp = {
       title: '动画与动效',
       content: `<div style="padding:16px 0;">
         <div class="md3-card md3-card-elevated" style="margin:4px 0 16px;padding:16px;">
-          <div style="font-size:15px;font-weight:600;color:var(--md-on-surface);margin-bottom:6px;">应用开 / 关动画曲线</div>
+          <div style="font-size:15px;font-weight:500;color:var(--md-on-surface);margin-bottom:6px;">应用开 / 关动画曲线</div>
           <div style="font-size:13px;color:var(--md-on-surface-variant);line-height:1.6;">
             选择应用从图标展开 / 收回时的弹簧手感（旧版拟物 液态玻璃 · macOS 吸入融合风格）。
             切换即时生效：正在播放的动画会无缝换曲线，不会跳变；选择会被记住。
@@ -1238,7 +1238,7 @@ const settingsApp = {
 
         <!-- 锁屏解锁入场动效风格（v7.13 高保真复刻双风格 + 卡内微缩预演） -->
         <div class="md3-card md3-card-elevated" style="margin:20px 0 16px;padding:16px;">
-          <div style="font-size:15px;font-weight:600;color:var(--md-on-surface);margin-bottom:6px;">锁屏解锁桌面入场动效</div>
+          <div style="font-size:15px;font-weight:500;color:var(--md-on-surface);margin-bottom:6px;">锁屏解锁桌面入场动效</div>
           <div style="font-size:13px;color:var(--md-on-surface-variant);line-height:1.6;">
             复刻两大原生解锁动效：AOSP 图标自屏幕底缘一整排一整排错峰飞入；
             Android 以屏幕中心为波源的涟漪式向外扩散淡入。切换即时生效并持久保存，
@@ -1248,7 +1248,7 @@ const settingsApp = {
 
         <div id="unlockAnimList" style="display:flex;flex-direction:column;gap:10px;"></div>
 
-        <button id="unlockTryBtn" type="button" style="width:100%;margin-top:12px;display:flex;align-items:center;justify-content:center;gap:8px;padding:13px 16px;border:none;border-radius:16px;cursor:pointer;font-size:14px;font-weight:600;color:var(--md-on-primary,#fff);background:var(--md-primary);">
+        <button id="unlockTryBtn" type="button" style="width:100%;margin-top:12px;display:flex;align-items:center;justify-content:center;gap:8px;padding:13px 16px;border:none;border-radius:16px;cursor:pointer;font-size:14px;font-weight:500;color:var(--md-on-primary,#fff);background:var(--md-primary);">
           <svg viewBox="0 0 24 24" style="width:19px;height:19px;fill:currentColor;flex:none;" aria-hidden="true"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>
           立即锁屏体验当前效果
         </button>
@@ -1267,7 +1267,7 @@ const settingsApp = {
       title: '后台与多任务',
       content: `<div style="padding:16px 0;">
         <div class="md3-card md3-card-elevated" style="margin:4px 0 16px;padding:16px;">
-          <div style="font-size:15px;font-weight:600;color:var(--md-on-surface);margin-bottom:6px;">后台运行策略</div>
+          <div style="font-size:15px;font-weight:500;color:var(--md-on-surface);margin-bottom:6px;">后台运行策略</div>
           <div style="font-size:13px;color:var(--md-on-surface-variant);line-height:1.6;">
             决定多任务后台里各应用实例的运行方式。切换即时生效；正在播放媒体（音频 / 视频 / 录音）
             的任务在任何模式下都不会被冻结。
@@ -1291,7 +1291,7 @@ const settingsApp = {
       title: '系统导航',
       content: `<div style="padding:16px 0;">
         <div class="md3-card md3-card-elevated" style="margin:4px 0 16px;padding:16px;">
-          <div style="font-size:15px;font-weight:600;color:var(--md-on-surface);margin-bottom:6px;">导航方式</div>
+          <div style="font-size:15px;font-weight:500;color:var(--md-on-surface);margin-bottom:6px;">导航方式</div>
           <div style="font-size:13px;color:var(--md-on-surface-variant);line-height:1.6;">
             手势导航为默认方案；开启三键导航后全新矢量三键（勾角返回 · 悬挑屋顶主屏 · 三横线多任务）悬浮于屏幕底部，
             且手势导航仍然保持运作 —— 两套方案融合共存，互不干扰。
@@ -1301,10 +1301,10 @@ const settingsApp = {
         <div id="navModeList" style="display:flex;flex-direction:column;gap:10px;"></div>
 
         <div id="navPosSection" style="display:none;margin-top:16px;">
-          <div style="font-size:13px;font-weight:600;color:var(--md-primary,hsl(var(--md-h,215) 80% 32%));margin:0 12px 8px;letter-spacing:0.3px;">三键栏位置</div>
+          <div style="font-size:13px;font-weight:500;color:var(--md-primary,hsl(var(--md-h,215) 80% 32%));margin:0 12px 8px;letter-spacing:0.3px;">三键栏位置</div>
           <div id="navPosList" style="display:flex;gap:10px;"></div>
           <div id="navVkeysSection" style="display:none;margin-top:16px;">
-            <div style="font-size:13px;font-weight:600;color:var(--md-primary,hsl(var(--md-h,215) 80% 32%));margin:0 12px 8px;letter-spacing:0.3px;">导航栏附加键</div>
+            <div style="font-size:13px;font-weight:500;color:var(--md-primary,hsl(var(--md-h,215) 80% 32%));margin:0 12px 8px;letter-spacing:0.3px;">导航栏附加键</div>
             <div id="navVkeysList" style="display:flex;gap:10px;flex-wrap:wrap;"></div>
             <div class="md3-card" style="margin-top:12px;padding:13px 16px;display:flex;align-items:center;gap:10px;">
               <svg viewBox="0 0 24 24" style="width:20px;height:20px;fill:var(--md-primary,hsl(var(--md-h,215) 80% 55%));flex:none;" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
@@ -1324,7 +1324,7 @@ const settingsApp = {
         </div>
 
         <div id="navVolSideSection" style="margin-top:16px;">
-          <div style="font-size:13px;font-weight:600;color:var(--md-primary,hsl(var(--md-h,215) 80% 32%));margin:0 12px 8px;letter-spacing:0.3px;">音量面板侧</div>
+          <div style="font-size:13px;font-weight:500;color:var(--md-primary,hsl(var(--md-h,215) 80% 32%));margin:0 12px 8px;letter-spacing:0.3px;">音量面板侧</div>
           <div id="navVolSideList" style="display:flex;gap:10px;"></div>
           <div class="md3-card" style="margin-top:12px;padding:13px 16px;display:flex;align-items:center;gap:10px;">
             <svg viewBox="0 0 24 24" style="width:20px;height:20px;fill:var(--md-primary,hsl(var(--md-h,215) 80% 55%));flex:none;" aria-hidden="true"><path d="M18.5 12c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM5 9v6h4l5 5V4L9 9H5z"/></svg>
@@ -1366,19 +1366,19 @@ const settingsApp = {
       title: '桌面与 Dock',
       content: `<div style="padding:16px 0;">
         <div class="md3-card md3-card-elevated" style="margin:4px 0 16px;padding:16px;">
-          <div style="font-size:15px;font-weight:600;color:var(--md-on-surface);">图标网格</div>
+          <div style="font-size:15px;font-weight:500;color:var(--md-on-surface);">图标网格</div>
           <div style="font-size:13px;color:var(--md-on-surface-variant);line-height:1.6;margin:6px 0 14px;">
             调整桌面图标的列数与行数。「自动」跟随设备形态（手机竖屏 4×6，平板/横屏 6×4）。
             缩小网格时超出容量的图标会按顺序顺延到下一页，排列次序保持不变。
           </div>
-          <div style="font-size:12px;font-weight:600;letter-spacing:0.4px;color:var(--md-on-surface-variant);margin-bottom:8px;">列数</div>
+          <div style="font-size:12px;font-weight:500;letter-spacing:0.4px;color:var(--md-on-surface-variant);margin-bottom:8px;">列数</div>
           <div id="dpColChips" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;"></div>
-          <div style="font-size:12px;font-weight:600;letter-spacing:0.4px;color:var(--md-on-surface-variant);margin-bottom:8px;">行数</div>
+          <div style="font-size:12px;font-weight:500;letter-spacing:0.4px;color:var(--md-on-surface-variant);margin-bottom:8px;">行数</div>
           <div id="dpRowChips" style="display:flex;gap:8px;flex-wrap:wrap;"></div>
         </div>
 
         <div class="md3-card md3-card-elevated" style="margin:0 0 16px;padding:16px;">
-          <div style="font-size:15px;font-weight:600;color:var(--md-on-surface);">Dock</div>
+          <div style="font-size:15px;font-weight:500;color:var(--md-on-surface);">Dock</div>
           <div style="font-size:13px;color:var(--md-on-surface-variant);line-height:1.6;margin:6px 0 4px;">
             桌面底部的常驻应用栏。数量上限 6 个；平板尺寸下最右侧追加最多 3 个「最近打开应用」位。
             长按 Dock 上的图标可将其移除。
@@ -1406,18 +1406,18 @@ const settingsApp = {
             <span class="md3-list-item-text">放大倍率</span>
             <span style="display:flex;align-items:center;gap:10px;">
               <input type="range" id="dpMagnify" min="1.4" max="2.8" step="0.05" class="mdslider" style="width:130px">
-              <span id="dpMagnifyVal" style="font-size:13px;font-weight:600;min-width:46px;text-align:right;color:var(--md-on-surface);">2.25×</span>
+              <span id="dpMagnifyVal" style="font-size:13px;font-weight:500;min-width:46px;text-align:right;color:var(--md-on-surface);">2.25×</span>
             </span>
           </div>
           <div style="font-size:12px;color:var(--md-on-surface-variant);line-height:1.5;padding:0 16px 10px;">
             与 macOS 系统设置的 Magnification 滑杆同源（默认 2.25×，范围 1.4×–2.8×）。
           </div>
-          <div style="font-size:12px;font-weight:600;letter-spacing:0.4px;color:var(--md-on-surface-variant);margin:6px 0 8px;padding:0 16px;">图标数量（1–6）</div>
+          <div style="font-size:12px;font-weight:500;letter-spacing:0.4px;color:var(--md-on-surface-variant);margin:6px 0 8px;padding:0 16px;">图标数量（1–6）</div>
           <div id="dpCountChips" style="display:flex;gap:8px;flex-wrap:wrap;padding:0 16px;margin-bottom:6px;"></div>
         </div>
 
         <div class="md3-card md3-card-elevated" style="margin:0 0 16px;padding:16px;">
-          <div style="font-size:15px;font-weight:600;color:var(--md-on-surface);">平板任务栏（Taskbar）</div>
+          <div style="font-size:15px;font-weight:500;color:var(--md-on-surface);">平板任务栏（Taskbar）</div>
           <div style="font-size:13px;color:var(--md-on-surface-variant);line-height:1.6;margin:6px 0 4px;">
             平板尺寸（宽度 ≥768px）下启用 Android 式底部任务栏：固定应用 + 运行中应用（带指示条）
             + All Apps 入口 + 返回/Home/概览导航三键。应用内无触摸 5 秒自动收纳为底部手柄，
@@ -1430,23 +1430,23 @@ const settingsApp = {
         </div>
 
         <div class="md3-card md3-card-elevated" style="margin:0 0 16px;padding:16px;">
-          <div style="font-size:15px;font-weight:600;color:var(--md-on-surface);">后台多任务</div>
+          <div style="font-size:15px;font-weight:500;color:var(--md-on-surface);">后台多任务</div>
           <div style="font-size:13px;color:var(--md-on-surface-variant);line-height:1.6;margin:6px 0 14px;">
             后台卡片的布局风格。3D 轮播为 Material Expressive 深度堆叠（侧卡后仰、景深错落）；
             经典平铺为传统安卓样式（Android 5–9 同构）：卡片正对镜头平面横向依次排列，全程不做虚化。
           </div>
-          <div style="font-size:12px;font-weight:600;letter-spacing:0.4px;color:var(--md-on-surface-variant);margin-bottom:8px;">卡片布局</div>
+          <div style="font-size:12px;font-weight:500;letter-spacing:0.4px;color:var(--md-on-surface-variant);margin-bottom:8px;">卡片布局</div>
           <div id="dpRecentsStyleChips" style="display:flex;gap:8px;flex-wrap:wrap;"></div>
         </div>
 
         <div class="md3-card md3-card-elevated" style="margin:0 0 16px;padding:16px;">
-          <div style="font-size:15px;font-weight:600;color:var(--md-on-surface);">Dock 应用管理</div>
+          <div style="font-size:15px;font-weight:500;color:var(--md-on-surface);">Dock 应用管理</div>
           <div style="font-size:13px;color:var(--md-on-surface-variant);line-height:1.6;margin:6px 0 12px;">
             当前固定在 Dock 上的应用。点「×」移除；下方点应用图标即可添加（上限 <span id="dpDockMaxHint">6</span> 个）。
           </div>
           <div id="dpDockItems" style="display:flex;gap:12px;flex-wrap:wrap;padding:0 2px 12px;"></div>
           <div style="height:1px;background:var(--md-outline-variant);margin:0 2px 12px;"></div>
-          <div style="font-size:12px;font-weight:600;letter-spacing:0.4px;color:var(--md-on-surface-variant);margin-bottom:10px;">可添加</div>
+          <div style="font-size:12px;font-weight:500;letter-spacing:0.4px;color:var(--md-on-surface-variant);margin-bottom:10px;">可添加</div>
           <div id="dpDockPool" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:10px;"></div>
         </div>
 
@@ -2716,7 +2716,7 @@ const settingsApp = {
           <!-- preview（TextReadingPreviewPreference 等价）：双通道全真实演示 -->
           <div id="a11yTextPreview" style="margin:4px 12px 8px;padding:16px;border-radius:16px;background:var(--md-surface-container,#1c1c1e);overflow:hidden;">
             <div id="a11yTextPreviewInner" style="line-height:1.6;color:var(--md-on-surface,#fff);">
-              <span style="display:block;font-weight:600;padding-bottom:4px;">字体大小预览</span>
+              <span style="display:block;font-weight:500;padding-bottom:4px;">字体大小预览</span>
               这段文字会随下方两个滑杆实时变化。放大或缩小文字与所有内容，找到最适合你的显示效果。
             </div>
           </div>
@@ -2726,7 +2726,7 @@ const settingsApp = {
             <span style="width:32px;height:32px;flex:none;display:inline-flex;align-items:center;justify-content:center;color:var(--md-primary,#0b57d0);">−</span>
             <span style="flex:1;min-width:0;"><span style="display:block;font-size:15px;">字体大小</span><span style="display:block;font-size:13px;color:var(--md-on-surface-variant,#9a9b9e);">放大或缩小文字</span></span>
             <input type="range" id="a11yFontScale" min="85" max="150" step="5" class="mdslider" style="width:130px">
-            <span id="a11yFontScaleVal" style="font-size:13px;font-weight:600;min-width:44px;text-align:right;color:var(--md-on-surface);">100%</span>
+            <span id="a11yFontScaleVal" style="font-size:13px;font-weight:500;min-width:44px;text-align:right;color:var(--md-on-surface);">100%</span>
             <span style="width:32px;height:32px;flex:none;display:inline-flex;align-items:center;justify-content:center;color:var(--md-primary,#0b57d0);">＋</span>
           </div>
           <!-- display_size（order 3）：LabeledSeekBar——md3 = .app-body zoom 通道
@@ -2735,7 +2735,7 @@ const settingsApp = {
             <span style="width:32px;height:32px;flex:none;display:inline-flex;align-items:center;justify-content:center;color:var(--md-primary,#0b57d0);">−</span>
             <span style="flex:1;min-width:0;"><span style="display:block;font-size:15px;">显示大小</span><span style="display:block;font-size:13px;color:var(--md-on-surface-variant,#9a9b9e);">放大或缩小所有内容</span></span>
             <input type="range" id="a11yDisplayScale" min="85" max="130" step="5" class="mdslider" style="width:130px">
-            <span id="a11yDisplayScaleVal" style="font-size:13px;font-weight:600;min-width:44px;text-align:right;color:var(--md-on-surface);">100%</span>
+            <span id="a11yDisplayScaleVal" style="font-size:13px;font-weight:500;min-width:44px;text-align:right;color:var(--md-on-surface);">100%</span>
             <span style="width:32px;height:32px;flex:none;display:inline-flex;align-items:center;justify-content:center;color:var(--md-primary,#0b57d0);">＋</span>
           </div>
           <!-- toggle_force_bold_text（order 4）：FontWeightAdjustmentPreferenceController——
@@ -2795,7 +2795,7 @@ const settingsApp = {
           <div class="md3-list-item" id="a11yDaltonizerSatRow" style="min-height:64px;display:flex;align-items:center;gap:16px;border-radius:16px;">
             <span style="flex:1;min-width:0;"><span style="display:block;font-size:15px;">强度</span><span style="display:block;font-size:13px;color:var(--md-on-surface-variant,#9a9b9e);" id="a11yDaltonizerSatSub"></span></span>
             <input type="range" id="a11yDaltonizerSat" min="1" max="10" step="1" class="mdslider" style="width:130px">
-            <span id="a11yDaltonizerSatVal" style="font-size:13px;font-weight:600;min-width:44px;text-align:right;color:var(--md-on-surface);">7/10</span>
+            <span id="a11yDaltonizerSatVal" style="font-size:13px;font-weight:500;min-width:44px;text-align:right;color:var(--md-on-surface);">7/10</span>
           </div>
           <div style="font-size:12px;color:var(--md-on-surface-variant,#9a9b9e);padding:12px 16px;line-height:1.6;">
             管线注记：AOSP 色彩校正由 SurfaceFlinger 逐帧色彩变换；md3 以 SVG feColorMatrix（Machado 同源矩阵）近似实现，语义等价、管线差异在录。
@@ -2848,18 +2848,18 @@ const settingsApp = {
           <div style="font-size:14px;color:var(--md-on-surface-variant,#9a9b9e);padding:0 12px 12px;">屏幕使用时间与应用排行（AOSP Digital Wellbeing 对标，本机使用记录口径）</div>
           <div class="md3-card" data-test="wellbeing-ring-card" style="margin:8px 0;padding:20px 16px;text-align:center;">
             <div id="wellbeingRing" data-test="wellbeing-ring" style="display:flex;align-items:center;justify-content:center;min-height:148px;"></div>
-            <div data-test="wellbeing-total" id="wellbeingTotal" style="font-size:22px;font-weight:600;color:var(--md-on-surface,#e2e2e9);padding-top:8px;">不足 1 分钟</div>
+            <div data-test="wellbeing-total" id="wellbeingTotal" style="font-size:22px;font-weight:500;color:var(--md-on-surface,#e2e2e9);padding-top:8px;">不足 1 分钟</div>
             <div data-test="wellbeing-count" id="wellbeingCount" style="font-size:12px;color:var(--md-on-surface-variant,#9a9b9e);padding-top:2px;">0 个应用</div>
           </div>
           <div id="wellbeingRanking" data-test="wellbeing-ranking"></div>
           <!-- v11.50 #96 二期：设备级统计卡（AOSP Wellbeing 解锁次数/通知接收数双卡同构） -->
           <div style="display:flex;gap:12px;margin-top:12px;">
             <div class="md3-card" data-test="wellbeing-stat-unlocks" style="flex:1;padding:16px;text-align:center;">
-              <div id="wellbeingUnlocks" style="font-size:24px;font-weight:600;color:var(--md-on-surface,#e2e2e9);">0</div>
+              <div id="wellbeingUnlocks" style="font-size:24px;font-weight:500;color:var(--md-on-surface,#e2e2e9);">0</div>
               <div style="font-size:12px;color:var(--md-on-surface-variant,#9a9b9e);padding-top:4px;">今日解锁</div>
             </div>
             <div class="md3-card" data-test="wellbeing-stat-notifs" style="flex:1;padding:16px;text-align:center;">
-              <div id="wellbeingNotifs" style="font-size:24px;font-weight:600;color:var(--md-on-surface,#e2e2e9);">0</div>
+              <div id="wellbeingNotifs" style="font-size:24px;font-weight:500;color:var(--md-on-surface,#e2e2e9);">0</div>
               <div style="font-size:12px;color:var(--md-on-surface-variant,#9a9b9e);padding-top:4px;">今日通知</div>
             </div>
           </div>

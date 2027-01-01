@@ -9,10 +9,10 @@
   },
   "read_only_pledge": "本清单为只读盘点：对 230 家裸脚本（生成时点现值）零删除零改写零改名；既有三通道（npm e2e:dist / npm e2e:sweep / 直跑）零触碰",
   "counts": {
-    "A": 5,
+    "A": 6,
     "B": 215,
     "C": 0,
-    "total": 220
+    "total": 221
   },
   "scripts": [
     {
@@ -576,6 +576,21 @@
       "referencedByNpm": false,
       "referencedByWorkflows": false,
       "head": "N 组：新组件独立帧预算复验（R15/R19/R23/R27 判据原样）"
+    },
+    {
+      "file": "scripts/e2e-typography-t1.mjs",
+      "basename": "e2e-typography-t1.mjs",
+      "tier": "A",
+      "tierOverride": "",
+      "vPrefix": false,
+      "lines": 89,
+      "importsPlaywright": true,
+      "writesArtifacts": [
+        "writeFileSync("
+      ],
+      "referencedByNpm": true,
+      "referencedByWorkflows": false,
+      "head": ""
     },
     {
       "file": "scripts/e2e-u11-f1f3-r36.mjs",

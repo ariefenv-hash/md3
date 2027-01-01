@@ -48,21 +48,21 @@
         /* 变色瞬间 scale 脉冲（#29 执行要点：接 tile-bounce 果冻手感先例） */
         .rx-stage.rx-pulse { animation: rx-pulse 200ms var(--md-easing-emphasized, cubic-bezier(0.2, 0, 0, 1)); }
         @keyframes rx-pulse { 0% { transform: scale(1); } 42% { transform: scale(1.045); } 100% { transform: scale(1); } }
-        .rx-title { font-size: 0.82rem; font-weight: 800; letter-spacing: 3px; color: var(--rx-text-dim);
+        .rx-title { font-size: 0.82rem; font-weight: 700; letter-spacing: 3px; color: var(--rx-text-dim);
                     text-transform: uppercase; position: relative; }
-        .rx-hint { font-size: 0.95rem; font-weight: 600; color: var(--rx-text-dim); position: relative; text-align: center; }
-        .rx-big { font-family: var(--rx-mono); font-weight: 800; font-size: clamp(3.4rem, 17vw, 6.2rem);
+        .rx-hint { font-size: 0.95rem; font-weight: 500; color: var(--rx-text-dim); position: relative; text-align: center; }
+        .rx-big { font-family: var(--rx-mono); font-weight: 700; font-size: clamp(3.4rem, 17vw, 6.2rem);
                   line-height: 1; letter-spacing: -1px; position: relative;
                   font-variant-numeric: tabular-nums; }
         .rx-big small { font-size: 0.32em; font-weight: 700; opacity: 0.72; margin-left: 2px; }
         .rx-stage[data-state="result"] .rx-big, .rx-stage[data-state="summary"] .rx-big { animation: rx-pop 240ms var(--md-easing-emphasized, cubic-bezier(0.2, 0, 0, 1)); }
         @keyframes rx-pop { 0% { transform: scale(0.86); opacity: 0.4; } 100% { transform: scale(1); opacity: 1; } }
-        .rx-word { font-size: clamp(1.6rem, 8vw, 2.4rem); font-weight: 900; letter-spacing: 2px; position: relative; }
+        .rx-word { font-size: clamp(1.6rem, 8vw, 2.4rem); font-weight: 700; letter-spacing: 2px; position: relative; }
         .rx-chip { position: relative; padding: 6px 18px; border-radius: 999px; background: var(--rx-chip);
-                   color: var(--rx-chip-text); font-size: 0.86rem; font-weight: 800; }
+                   color: var(--rx-chip-text); font-size: 0.86rem; font-weight: 700; }
         .rx-chip .u { font-family: var(--rx-mono); }
         .rx-foul { position: relative; padding: 8px 20px; border-radius: var(--md-r-md, 14px); background: var(--md-error-container);
-                   color: var(--md-on-error-container); font-weight: 800; font-size: 0.92rem; }
+                   color: var(--md-on-error-container); font-weight: 700; font-size: 0.92rem; }
         /* 轮次进度点 */
         .rx-dots { display: flex; gap: 9px; position: relative; }
         .rx-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--md-outline-variant); transition: 180ms; }
@@ -72,11 +72,11 @@
         .rx-cards { display: flex; gap: 10px; position: relative; width: 100%; max-width: 420px; }
         .rx-card { flex: 1; border-radius: var(--md-r-lg, 18px); padding: 12px 8px 10px; text-align: center;
                    background: var(--md-surface-container-high); }
-        .rx-card b { display: block; font-family: var(--rx-mono); font-size: 1.5rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+        .rx-card b { display: block; font-family: var(--rx-mono); font-size: 1.5rem; font-weight: 700; font-variant-numeric: tabular-nums; }
         .rx-card span { font-size: 0.7rem; font-weight: 700; color: var(--rx-text-dim); letter-spacing: 1px; }
         /* 历史近 20 次迷你柱图 */
         .rx-history { position: relative; width: 100%; max-width: 420px; }
-        .rx-history h4 { margin: 0 0 6px 2px; font-size: 0.72rem; font-weight: 800; letter-spacing: 1.5px;
+        .rx-history h4 { margin: 0 0 6px 2px; font-size: 0.72rem; font-weight: 700; letter-spacing: 1.5px;
                          color: var(--rx-text-dim); }
         .rx-bars { display: flex; align-items: flex-end; gap: 3px; height: 54px; padding: 6px 8px;
                    border-radius: var(--md-r-md, 14px); background: var(--md-surface-container-high); }
@@ -85,7 +85,7 @@
         .rx-empty { font-size: 0.78rem; color: var(--rx-text-dim); position: relative; }
         .rx-start-btn { position: relative; padding: 14px 46px; border: none; border-radius: 999px; cursor: pointer;
                         background: var(--rx-accent); color: var(--md-on-primary);
-                        font-size: 1.02rem; font-weight: 900; letter-spacing: 2px;
+                        font-size: 1.02rem; font-weight: 700; letter-spacing: 2px;
                         box-shadow: var(--md-elev-level2, 0 2px 8px rgba(0,0,0,0.35)); }
         .rx-start-btn:active { transform: scale(0.97); }
         /* #261 批 4 I 面：状态层令牌破零（chess .ch-btn 同款 color-mix；与既有 :active scale 并存零冲突） */
@@ -118,12 +118,12 @@
 .cd-hide{display:none!important}
 .cd-nav{display:flex;gap:6px;flex:0 0 auto}
 .cd-tab{flex:1;min-height:44px;padding:0 10px;border:1px solid var(--md-outline-variant);border-radius:var(--md-r-full,999px);background:transparent;color:var(--md-on-surface-variant);font:inherit;font-size:12px;cursor:pointer}
-.cd-tab.on{background:var(--md-primary);color:var(--md-on-primary);border-color:transparent;font-weight:600}
+.cd-tab.on{background:var(--md-primary);color:var(--md-on-primary);border-color:transparent;font-weight:500}
 .cd-pane{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:8px}
 .cd-stat{flex:0 0 auto;padding:2px 2px 8px;border-bottom:1px solid var(--md-outline-variant);font-size:11px;color:var(--md-on-surface-variant);font-variant-numeric:tabular-nums;letter-spacing:.04em}
 .cd-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:6px}
 .cd-item{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:var(--md-r-lg,14px);background:var(--md-surface-container);color:var(--md-on-surface);font-size:12px}
-.cd-item b{flex:0 0 auto;color:var(--md-primary);font-weight:600;font-family:var(--md-font-num,ui-monospace,monospace)}
+.cd-item b{flex:0 0 auto;color:var(--md-primary);font-weight:500;font-family:var(--md-font-num,ui-monospace,monospace)}
 .cd-item span{color:var(--md-on-surface-variant);text-align:right}
 .cd-em{color:var(--md-on-surface);font-weight:500}
 .cd-detail{flex:0 0 auto;padding:8px 10px;border-radius:var(--md-r-md,12px);background:var(--md-surface-container-high);font-size:11px;color:var(--md-on-surface-variant);line-height:1.6}

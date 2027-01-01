@@ -58,7 +58,7 @@
     '.md3-toast.md3-toast-top:not(.md3-toast-show){transform:translateX(-50%) translateY(-12px);}',
     '.md3-toast .md3-toast-msg{flex:1 1 auto;}',
     '.md3-toast .md3-toast-action{flex:0 0 auto;background:none;border:0;padding:4px 8px;',
-    '  margin:-4px -8px -4px 0;font:inherit;font-weight:600;cursor:pointer;',
+    '  margin:-4px -8px -4px 0;font:inherit;font-weight:500;cursor:pointer;',
     '  color:var(--md-inverse-primary, #6750a4);border-radius:4px;}',
     '.md3-toast .md3-toast-action:active{opacity:.7;}'
   ].join('');

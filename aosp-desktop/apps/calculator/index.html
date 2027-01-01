@@ -62,7 +62,7 @@
     .badge-chip.target { background: var(--md-tertiary-container); color: var(--md-on-tertiary-container); border: 1px solid var(--calc-glass-outline); }
     .badge-chip.moves { background: var(--calc-key-strong); color: var(--md-on-surface); border: 1px solid var(--calc-glass-outline); }
     .badge-chip.moves.warning { background: var(--md-error-container); color: var(--md-on-error-container); animation: pulse 0.5s ease-in-out infinite alternate; }
-    .display-history { font-size: 1rem; color: var(--md-secondary); min-height: 24px; word-break: break-all; opacity: 0.85; font-weight: 600; }
+    .display-history { font-size: 1rem; color: var(--md-secondary); min-height: 24px; word-break: break-all; opacity: 0.85; font-weight: 500; }
     .display-main { font-size: clamp(2.4rem, 6vh, 4.5rem); font-weight: 700; color: var(--md-on-primary-container); word-break: break-all; line-height: 1.1; overflow-x: auto; }
 
     /* Sub-navs & Memory */
@@ -70,7 +70,7 @@
     .mem-btn { flex: 1; border: none; background: transparent; font-size: 0.8rem; font-weight: 700; color: var(--md-primary); padding: 4px; border-radius: var(--radius-s); cursor: pointer; }
     .tabs-nav { display: flex; background: rgba(0,0,0,0.03); padding: 6px 12px; gap: 6px; overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid var(--calc-glass-outline); }
     .tabs-nav::-webkit-scrollbar { display: none; }
-    .tab-btn { flex: 1; min-width: 0; padding: 8px 10px; border: none; background: transparent; border-radius: var(--radius-l); font-size: 0.9rem; font-weight: 600; color: var(--md-on-surface-variant); cursor: pointer; white-space: nowrap; transition: var(--transition); text-align: center; }
+    .tab-btn { flex: 1; min-width: 0; padding: 8px 10px; border: none; background: transparent; border-radius: var(--radius-l); font-size: 0.9rem; font-weight: 500; color: var(--md-on-surface-variant); cursor: pointer; white-space: nowrap; transition: var(--transition); text-align: center; }
     .tab-btn.active { background: var(--md-primary); color: var(--md-on-primary); box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
 
     /* Views & Keypad Grid */
@@ -82,7 +82,7 @@
     .grid-5x7 { grid-template-columns: repeat(5, 1fr); grid-template-rows: repeat(7, 1fr); }
 
     /* Buttons */
-    .btn { border: 1px solid var(--calc-glass-outline); outline: none; border-radius: var(--radius-m); font-size: calc(clamp(1.1rem, 2.3vh, 1.7rem) * var(--btn-font-scale, 1)); font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; transition: var(--transition); background: var(--calc-key); color: var(--md-on-surface); }
+    .btn { border: 1px solid var(--calc-glass-outline); outline: none; border-radius: var(--radius-m); font-size: calc(clamp(1.1rem, 2.3vh, 1.7rem) * var(--btn-font-scale, 1)); font-weight: 500; cursor: pointer; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; transition: var(--transition); background: var(--calc-key); color: var(--md-on-surface); }
     .btn:hover { background: var(--calc-key-hover); transform: translateY(-2px); }
     .btn:active { transform: translateY(1px); }
     .btn.op { background: var(--md-secondary-container); color: var(--md-on-secondary-container); border-color: transparent; }
@@ -115,18 +115,18 @@
 
     /* Other Sub-modes */
     .converter-categories { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: none; }
-    .cat-chip { padding: 8px 16px; border-radius: var(--radius-l); background: var(--calc-glass-variant); color: var(--md-on-surface-variant); font-size: 0.85rem; font-weight: 600; border: none; cursor: pointer; white-space: nowrap; }
+    .cat-chip { padding: 8px 16px; border-radius: var(--radius-l); background: var(--calc-glass-variant); color: var(--md-on-surface-variant); font-size: 0.85rem; font-weight: 500; border: none; cursor: pointer; white-space: nowrap; }
     .cat-chip.active { background: var(--md-tertiary); color: var(--md-on-primary); }
     .converter-box { background: var(--calc-key-soft); border-radius: var(--radius-m); padding: 12px 18px; display: flex; justify-content: space-between; align-items: center; border: 1px solid var(--calc-glass-outline); }
     .converter-input { border: none; background: transparent; font-size: 1.8rem; font-weight: 700; width: 50%; outline: none; color: var(--md-primary); }
-    .unit-select { border: 1px solid var(--calc-glass-outline); background: var(--md-secondary-container); color: var(--md-on-secondary-container); padding: 8px 12px; border-radius: var(--radius-s); font-size: 0.9rem; font-weight: 600; outline: none; }
+    .unit-select { border: 1px solid var(--calc-glass-outline); background: var(--md-secondary-container); color: var(--md-on-secondary-container); padding: 8px 12px; border-radius: var(--radius-s); font-size: 0.9rem; font-weight: 500; outline: none; }
     .base-indicators { display: flex; flex-direction: column; gap: 4px; background: var(--calc-key-soft); padding: 10px 14px; border-radius: var(--radius-m); border: 1px solid var(--calc-glass-outline); font-family: monospace; font-size: 0.9rem; }
     .base-row { display: flex; justify-content: space-between; padding: 4px 8px; border-radius: var(--radius-s); cursor: pointer; }
     .base-row.active { background: var(--md-primary-container); color: var(--md-on-primary-container); font-weight: bold; }
     .date-card { background: var(--calc-key-soft); border-radius: var(--radius-m); padding: 16px; display: flex; flex-direction: column; gap: 12px; border: 1px solid var(--calc-glass-outline); }
     .date-field { display: flex; flex-direction: column; gap: 4px; }
-    .date-field label { font-size: 0.85rem; font-weight: 600; color: var(--md-secondary); }
-    .date-field input { padding: 10px; border-radius: var(--radius-s); border: 1px solid var(--calc-glass-outline); background: var(--calc-key-strong); font-size: 0.95rem; font-weight: 600; }
+    .date-field label { font-size: 0.85rem; font-weight: 500; color: var(--md-secondary); }
+    .date-field input { padding: 10px; border-radius: var(--radius-s); border: 1px solid var(--calc-glass-outline); background: var(--calc-key-strong); font-size: 0.95rem; font-weight: 500; }
     .result-card { background: var(--md-primary-container); color: var(--md-on-primary-container); padding: 16px; border-radius: var(--radius-m); text-align: center; font-weight: 700; font-size: 1.15rem; }
 
     /* Drawers & Modals */
@@ -136,13 +136,13 @@
     .drawer.open { transform: translateX(0); }
     .drawer-header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 12px; border-bottom: 1px solid var(--calc-glass-outline); margin-bottom: 12px; color: var(--md-primary); }
     .drawer-list { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
-    .drawer-item { padding: 12px 16px; border-radius: var(--radius-m); display: flex; align-items: center; gap: 12px; cursor: pointer; transition: var(--transition); font-size: 1rem; font-weight: 600; }
+    .drawer-item { padding: 12px 16px; border-radius: var(--radius-m); display: flex; align-items: center; gap: 12px; cursor: pointer; transition: var(--transition); font-size: 1rem; font-weight: 500; }
     .drawer-item:hover { background: var(--md-primary-container); color: var(--md-on-primary-container); }
 
     /* #311 V7 空状态：历史记录为空时的引导块（--md-outline/--md-secondary 令牌面，零新色） */
     .empty-state { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 24px 12px; text-align: center; }
     .empty-state .es-icon { font-size: 1.5rem; color: var(--md-outline); opacity: .7; }
-    .empty-state .es-main { font-size: 0.9rem; font-weight: 600; color: var(--md-secondary); }
+    .empty-state .es-main { font-size: 0.9rem; font-weight: 500; color: var(--md-secondary); }
     .empty-state .es-sub { font-size: 0.78rem; color: var(--md-secondary); opacity: .8; line-height: 1.6; }
 
     .modal-overlay { position: fixed; inset: 0; background: var(--md-scrim, rgba(0,0,0,0.4)); backdrop-filter: blur(6px);-webkit-backdrop-filter: blur(6px); z-index: 200; display: none; align-items: center; justify-content: center; padding: 16px; }
@@ -211,12 +211,12 @@
 .cd-hide{display:none!important}
 .cd-nav{display:flex;gap:6px;flex:0 0 auto}
 .cd-tab{flex:1;min-height:44px;padding:0 10px;border:1px solid var(--md-outline-variant);border-radius:var(--md-r-full,999px);background:transparent;color:var(--md-on-surface-variant);font:inherit;font-size:12px;cursor:pointer}
-.cd-tab.on{background:var(--md-primary);color:var(--md-on-primary);border-color:transparent;font-weight:600}
+.cd-tab.on{background:var(--md-primary);color:var(--md-on-primary);border-color:transparent;font-weight:500}
 .cd-pane{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:8px}
 .cd-stat{flex:0 0 auto;padding:2px 2px 8px;border-bottom:1px solid var(--md-outline-variant);font-size:11px;color:var(--md-on-surface-variant);font-variant-numeric:tabular-nums;letter-spacing:.04em}
 .cd-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:6px}
 .cd-item{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:var(--md-r-lg,14px);background:var(--md-surface-container);color:var(--md-on-surface);font-size:12px}
-.cd-item b{flex:0 0 auto;color:var(--md-primary);font-weight:600;font-family:var(--md-font-num,ui-monospace,monospace)}
+.cd-item b{flex:0 0 auto;color:var(--md-primary);font-weight:500;font-family:var(--md-font-num,ui-monospace,monospace)}
 .cd-item span{color:var(--md-on-surface-variant);text-align:right}
 .cd-em{color:var(--md-on-surface);font-weight:500}
 .cd-detail{flex:0 0 auto;padding:8px 10px;border-radius:var(--md-r-md,12px);background:var(--md-surface-container-high);font-size:11px;color:var(--md-on-surface-variant);line-height:1.6}
@@ -339,7 +339,7 @@
         <div class="converter-box"><input type="number" class="converter-input" id="conv-input-1" value="1"><select class="unit-select" id="conv-unit-1"></select></div>
         <div style="display:flex; justify-content:center; margin:-6px 0;"><button class="icon-btn" id="btn-swap-units" aria-label="交换单位"><span class="material-symbols-outlined">swap_vert</span></button></div>
         <div class="converter-box" style="margin-bottom:8px;"><input type="number" class="converter-input" id="conv-input-2" value="0" readonly><select class="unit-select" id="conv-unit-2"></select></div>
-        <div id="fx-status" style="display:none;align-items:center;justify-content:center;gap:6px;font-size:0.78rem;font-weight:600;color:var(--md-on-surface-variant);margin:-2px 0 4px;"><span id="fx-status-text">汇率加载中…</span><button class="icon-btn" id="fx-refresh" aria-label="刷新汇率" style="width:30px;height:30px;"><span class="material-symbols-outlined" style="font-size:1rem;">sync</span></button></div>
+        <div id="fx-status" style="display:none;align-items:center;justify-content:center;gap:6px;font-size:0.78rem;font-weight:500;color:var(--md-on-surface-variant);margin:-2px 0 4px;"><span id="fx-status-text">汇率加载中…</span><button class="icon-btn" id="fx-refresh" aria-label="刷新汇率" style="width:30px;height:30px;"><span class="material-symbols-outlined" style="font-size:1rem;">sync</span></button></div>
         <!-- #27 v8.38：货币搜索过滤（code/中文名，仅 currency 分类显示） -->
         <input type="text" id="fx-search" placeholder="搜索货币（代码/中文名）" style="display:none;width:100%;box-sizing:border-box;padding:9px 14px;margin:0 0 8px;border:none;border-radius:14px;background:rgba(255,255,255,0.55);font-size:0.9rem;color:var(--md-primary);outline:none;" maxlength="20">
         <div class="keypad-grid grid-4x6">
@@ -428,24 +428,24 @@
     <div class="modal-content">
       <h3 style="color:var(--md-primary);">界面配置</h3>
       <div class="md-switch-wrapper">
-        <span style="font-size:0.9rem; font-weight:600;">按键震动反馈</span>
+        <span style="font-size:0.9rem; font-weight:500;">按键震动反馈</span>
         <label class="md-switch"><input type="checkbox" id="switch-vibrate" checked><span class="md-switch-track"><span class="md-switch-thumb"></span></span></label>
       </div>
       <div class="md-switch-wrapper">
-        <span style="font-size:0.9rem; font-weight:600;">毛玻璃透光视角</span>
+        <span style="font-size:0.9rem; font-weight:500;">毛玻璃透光视角</span>
         <label class="md-switch"><input type="checkbox" id="switch-glass" checked><span class="md-switch-track"><span class="md-switch-thumb"></span></span></label>
       </div>
       <!-- §7.38：字体/壁纸/主题色改由系统设置接管，应用内上传与预设调色盘退役 -->
       <div class="md-slider-container">
         <div style="display:flex; justify-content:space-between; align-items:center;">
-          <label style="font-size:0.85rem; font-weight:600; color: var(--md-secondary);">背景 Blur</label>
+          <label style="font-size:0.85rem; font-weight:500; color: var(--md-secondary);">背景 Blur</label>
           <span id="blur-val-text" style="font-size:0.85rem; font-weight:700; color:var(--md-primary);">0px</span>
         </div>
         <div class="md-slider-box"><input type="range" class="mdslider" id="blur-slider" min="0" max="30" value="0"></div>
       </div>
       <div class="md-slider-container">
         <div style="display:flex; justify-content:space-between; align-items:center;">
-          <label style="font-size:0.85rem; font-weight:600; color: var(--md-secondary);">按键字号</label>
+          <label style="font-size:0.85rem; font-weight:500; color: var(--md-secondary);">按键字号</label>
           <span id="btnfont-val-text" style="font-size:0.85rem; font-weight:700; color:var(--md-primary);">1.00×</span>
         </div>
         <div style="display:flex; align-items:center; gap:8px;"><input type="range" class="mdslider" id="btnfont-slider" min="0.85" max="1.5" step="0.05" value="1" aria-label="按键字号">

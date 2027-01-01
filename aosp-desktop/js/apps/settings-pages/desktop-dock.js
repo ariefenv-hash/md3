@@ -17,7 +17,7 @@ export const DESKTOP_DOCK_PAGE_SCRIPT = `
                 ' style="padding:8px 16px;border-radius:999px;border:1.5px solid ' + (on ? 'hsl(var(--md-h,215) 85% 60%)' : 'var(--md-outline-variant,transparent)') +
                 ';background:' + (on ? 'hsl(var(--md-h,215) 80% 55% / .16)' : 'var(--md-surface-container,#232529)') +
                 ';color:' + (on ? 'hsl(var(--md-h,215) 85% 70%)' : 'var(--md-on-surface,#e2e2e9)') +
-                ';font-size:13px;font-weight:600;cursor:pointer;">' + label + '</button>';
+                ';font-size:13px;font-weight:500;cursor:pointer;">' + label + '</button>';
             }
 
             function appTile(id, name, removable, iconSvg) {

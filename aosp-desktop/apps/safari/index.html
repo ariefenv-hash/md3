@@ -243,7 +243,7 @@ html, body {
   border-radius: 14px;
   display: flex; align-items: center; justify-content: center;
   color: white;
-  font-weight: 600;
+  font-weight: 500;
   font-size: 22px;
   font-family: 'Google Sans';
   box-shadow: 0 2px 6px rgba(0,0,0,0.18);
@@ -325,7 +325,7 @@ html, body {
 /* ===== Clock ===== */
 .clock {
   font-family: 'Google Sans';
-  font-weight: 200;
+  font-weight: 400;
   font-size: 80px;
   letter-spacing: -0.04em;
   color: var(--md-on-surface);
@@ -359,8 +359,8 @@ html, body {
   border-radius: 10px;
   display: flex; align-items: center; justify-content: center;
 }
-.info-card-title { font-size: 13px; font-weight: 600; color: var(--md-on-surface); }
-.info-card-value { font-family: 'Google Sans'; font-size: 26px; font-weight: 600; color: var(--md-on-surface); line-height: 1.1; }
+.info-card-title { font-size: 13px; font-weight: 500; color: var(--md-on-surface); }
+.info-card-value { font-family: 'Google Sans'; font-size: 26px; font-weight: 500; color: var(--md-on-surface); line-height: 1.1; }
 .info-card-sub { font-size: 12px; color: var(--md-on-surface-variant); margin-top: 4px; }
 
 /* ===== Tabs container ===== */
@@ -466,12 +466,12 @@ html, body {
 .cd-hide{display:none!important}
 .cd-nav{display:flex;gap:6px;flex:0 0 auto}
 .cd-tab{flex:1;min-height:44px;padding:0 10px;border:1px solid var(--md-outline-variant);border-radius:var(--md-r-full,999px);background:transparent;color:var(--md-on-surface-variant);font:inherit;font-size:12px;cursor:pointer}
-.cd-tab.on{background:var(--md-primary);color:var(--md-on-primary);border-color:transparent;font-weight:600}
+.cd-tab.on{background:var(--md-primary);color:var(--md-on-primary);border-color:transparent;font-weight:500}
 .cd-pane{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:8px}
 .cd-stat{flex:0 0 auto;padding:2px 2px 8px;border-bottom:1px solid var(--md-outline-variant);font-size:11px;color:var(--md-on-surface-variant);font-variant-numeric:tabular-nums;letter-spacing:.04em}
 .cd-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:6px}
 .cd-item{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:var(--md-r-lg,14px);background:var(--md-surface-container);color:var(--md-on-surface);font-size:12px}
-.cd-item b{flex:0 0 auto;color:var(--md-primary);font-weight:600;font-family:var(--md-font-num,ui-monospace,monospace)}
+.cd-item b{flex:0 0 auto;color:var(--md-primary);font-weight:500;font-family:var(--md-font-num,ui-monospace,monospace)}
 .cd-item span{color:var(--md-on-surface-variant);text-align:right}
 .cd-em{color:var(--md-on-surface);font-weight:500}
 .cd-detail{flex:0 0 auto;padding:8px 10px;border-radius:var(--md-r-md,12px);background:var(--md-surface-container-high);font-size:11px;color:var(--md-on-surface-variant);line-height:1.6}
@@ -488,7 +488,7 @@ html, body {
       <div style="width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,var(--primary),var(--tertiary));display:flex;align-items:center;justify-content:center;box-shadow:0 1px 3px rgba(0,0,0,0.15);">
         <span class="material-symbols-rounded" style="font-size:16px;color:var(--on-primary)">language</span>
       </div>
-      <span style="font-family:'Google Sans';font-weight:600;font-size:13px;color:var(--on-surface)">Mirror</span>
+      <span style="font-family:'Google Sans';font-weight:500;font-size:13px;color:var(--on-surface)">Mirror</span>
     </div>
     <!-- 标签列表 -->
     <div id="tabList" class="tab-list"></div>
@@ -554,7 +554,7 @@ html, body {
       <span class="material-symbols-rounded">menu_book</span>
     </button>
     <button class="icon-btn tonal" onclick="showAccountInfo()" title="账户" aria-label="账户">
-      <span style="font-size:14px;font-weight:600;font-family:'Google Sans';">M</span>
+      <span style="font-size:14px;font-weight:500;font-family:'Google Sans';">M</span>
     </button>
     <div class="loading-bar" id="loadingBar"></div>
   </div>
@@ -593,7 +593,7 @@ html, body {
         <!-- 快捷入口 -->
         <div class="mb-10">
           <div class="flex items-center justify-between mb-3">
-            <h3 style="font-size:11px;text-transform:uppercase;letter-spacing:0.12em;font-weight:600;color:var(--on-surface-variant);">常用网站</h3>
+            <h3 style="font-size:11px;text-transform:uppercase;letter-spacing:0.12em;font-weight:500;color:var(--on-surface-variant);">常用网站</h3>
             <button class="chip chip-button" onclick="showSnackbar('编辑快捷方式')">
               <span class="material-symbols-rounded">edit</span>编辑
             </button>

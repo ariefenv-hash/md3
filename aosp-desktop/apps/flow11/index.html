@@ -82,7 +82,7 @@
 
     .title-box h1 {
       font-size: 19px;
-      font-weight: 800;
+      font-weight: 700;
       letter-spacing: 0.5px;
       color: var(--md-on-surface);
       display: flex;
@@ -93,7 +93,7 @@
       background: linear-gradient(135deg, #f59e0b, #ec4899);
       color: #fff;
       font-size: 11px;
-      font-weight: 900;
+      font-weight: 700;
       padding: 2px 7px;
       border-radius: 9999px;
       box-shadow: 0 2px 6px rgba(245, 158, 11, 0.3);
@@ -126,7 +126,7 @@
     }
     .score-badge .value {
       font-size: 14px;
-      font-weight: 800;
+      font-weight: 700;
       color: var(--md-on-surface);
     }
 
@@ -292,7 +292,7 @@
       position: relative;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12); /* §7.27 去高光：白顶/黑底双内阴影退役，棋子改扁平实色 */
       font-size: 15px;
-      font-weight: 800;
+      font-weight: 700;
       color: #ffffff;
       text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
       transition: transform 0.18s var(--md-easing-spring-legacy, cubic-bezier(0.34, 1.56, 0.64, 1)), box-shadow 0.18s;
@@ -357,7 +357,7 @@
       background: linear-gradient(135deg, #d97706, #fbbf24, #fef08a);
       box-shadow: 0 0 16px rgba(251, 191, 36, 0.7);
       font-size: 13px;
-      font-weight: 900;
+      font-weight: 700;
       color: #78350f !important;
       text-shadow: none !important;
     }
@@ -414,7 +414,7 @@
     .powerup-count {
       font-size: 10px;
       color: var(--accent-primary);
-      font-weight: 800;
+      font-weight: 700;
       background: var(--md-surface);
       padding: 1px 5px;
       border-radius: 999px;
@@ -425,7 +425,7 @@
       position: absolute;
       pointer-events: none;
       font-size: 16px;
-      font-weight: 900;
+      font-weight: 700;
       color: var(--md-accent);
       text-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
       animation: floatUpFade 0.8s ease-out forwards;
@@ -455,7 +455,7 @@
     }
     .vol-row .vol-val {
       font-size: 10.5px;
-      font-weight: 800;
+      font-weight: 700;
       color: var(--accent-primary);
       min-width: 34px;
       text-align: right;
@@ -525,12 +525,12 @@
 .cd-hide{display:none!important}
 .cd-nav{display:flex;gap:6px;flex:0 0 auto}
 .cd-tab{flex:1;min-height:44px;padding:0 10px;border:1px solid var(--md-outline-variant);border-radius:var(--md-r-full,999px);background:transparent;color:var(--md-on-surface-variant);font:inherit;font-size:12px;cursor:pointer}
-.cd-tab.on{background:var(--md-primary);color:var(--md-on-primary);border-color:transparent;font-weight:600}
+.cd-tab.on{background:var(--md-primary);color:var(--md-on-primary);border-color:transparent;font-weight:500}
 .cd-pane{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:8px}
 .cd-stat{flex:0 0 auto;padding:2px 2px 8px;border-bottom:1px solid var(--md-outline-variant);font-size:11px;color:var(--md-on-surface-variant);font-variant-numeric:tabular-nums;letter-spacing:.04em}
 .cd-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:6px}
 .cd-item{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:var(--md-r-lg,14px);background:var(--md-surface-container);color:var(--md-on-surface);font-size:12px}
-.cd-item b{flex:0 0 auto;color:var(--md-primary);font-weight:600;font-family:var(--md-font-num,ui-monospace,monospace)}
+.cd-item b{flex:0 0 auto;color:var(--md-primary);font-weight:500;font-family:var(--md-font-num,ui-monospace,monospace)}
 .cd-item span{color:var(--md-on-surface-variant);text-align:right}
 .cd-em{color:var(--md-on-surface);font-weight:500}
 .cd-detail{flex:0 0 auto;padding:8px 10px;border-radius:var(--md-r-md,12px);background:var(--md-surface-container-high);font-size:11px;color:var(--md-on-surface-variant);line-height:1.6}
@@ -1127,7 +1127,7 @@
           <div style="display:flex;align-items:center;gap:6px;">
             <span>合成目标:</span>
             <span class="badge-11" style="font-size:11px;">Lv.${Math.min(nextLvl, 11)} ${GEM_NAMES[Math.min(nextLvl, 11)] || '奇点'}</span>
-            <span style="color: var(--accent-primary);font-weight:800;">+${gain}分</span>
+            <span style="color: var(--accent-primary);font-weight:700;">+${gain}分</span>
           </div>
         `;
       }

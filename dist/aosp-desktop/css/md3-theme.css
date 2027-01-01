@@ -93,6 +93,86 @@
    * --md-font-num 保持数字专用的 tabular 语义（时钟走字，豁免项） */
   --md-font: 'Google Sans Text', 'Noto Sans CJK SC', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', 'WenQuanYi Micro Hei', sans-serif;
   --md-font-num: 'Roboto', 'Quicksand', system-ui, tabular-nums;
+
+  /* ---- 排版 scale 令牌（15 baseline 档 × 5 轴 = 75；M3 type scale 权威值表逐字）----
+   * T0 §7.40 口径：四轴单一真源；emphasized 15 档本批不启用；字重只取 400/500/700。
+   * font 轴统一 var(--md-font)（本层别名与宿主镜像解析同栈）；禁止应用侧再硬编码字号/字重。 */
+  --md-typescale-display-large-font: var(--md-font);
+  --md-typescale-display-large-line-height: 64px;
+  --md-typescale-display-large-size: 57px;
+  --md-typescale-display-large-tracking: -0.25px;
+  --md-typescale-display-large-weight: 400;
+  --md-typescale-display-medium-font: var(--md-font);
+  --md-typescale-display-medium-line-height: 52px;
+  --md-typescale-display-medium-size: 45px;
+  --md-typescale-display-medium-tracking: 0px;
+  --md-typescale-display-medium-weight: 400;
+  --md-typescale-display-small-font: var(--md-font);
+  --md-typescale-display-small-line-height: 44px;
+  --md-typescale-display-small-size: 36px;
+  --md-typescale-display-small-tracking: 0px;
+  --md-typescale-display-small-weight: 400;
+  --md-typescale-headline-large-font: var(--md-font);
+  --md-typescale-headline-large-line-height: 40px;
+  --md-typescale-headline-large-size: 32px;
+  --md-typescale-headline-large-tracking: 0px;
+  --md-typescale-headline-large-weight: 400;
+  --md-typescale-headline-medium-font: var(--md-font);
+  --md-typescale-headline-medium-line-height: 36px;
+  --md-typescale-headline-medium-size: 28px;
+  --md-typescale-headline-medium-tracking: 0px;
+  --md-typescale-headline-medium-weight: 400;
+  --md-typescale-headline-small-font: var(--md-font);
+  --md-typescale-headline-small-line-height: 32px;
+  --md-typescale-headline-small-size: 24px;
+  --md-typescale-headline-small-tracking: 0px;
+  --md-typescale-headline-small-weight: 400;
+  --md-typescale-title-large-font: var(--md-font);
+  --md-typescale-title-large-line-height: 28px;
+  --md-typescale-title-large-size: 22px;
+  --md-typescale-title-large-tracking: 0px;
+  --md-typescale-title-large-weight: 400;
+  --md-typescale-title-medium-font: var(--md-font);
+  --md-typescale-title-medium-line-height: 24px;
+  --md-typescale-title-medium-size: 16px;
+  --md-typescale-title-medium-tracking: 0.15px;
+  --md-typescale-title-medium-weight: 500;
+  --md-typescale-title-small-font: var(--md-font);
+  --md-typescale-title-small-line-height: 20px;
+  --md-typescale-title-small-size: 14px;
+  --md-typescale-title-small-tracking: 0.1px;
+  --md-typescale-title-small-weight: 500;
+  --md-typescale-body-large-font: var(--md-font);
+  --md-typescale-body-large-line-height: 24px;
+  --md-typescale-body-large-size: 16px;
+  --md-typescale-body-large-tracking: 0.5px;
+  --md-typescale-body-large-weight: 400;
+  --md-typescale-body-medium-font: var(--md-font);
+  --md-typescale-body-medium-line-height: 20px;
+  --md-typescale-body-medium-size: 14px;
+  --md-typescale-body-medium-tracking: 0.25px;
+  --md-typescale-body-medium-weight: 400;
+  --md-typescale-body-small-font: var(--md-font);
+  --md-typescale-body-small-line-height: 16px;
+  --md-typescale-body-small-size: 12px;
+  --md-typescale-body-small-tracking: 0.4px;
+  --md-typescale-body-small-weight: 400;
+  --md-typescale-label-large-font: var(--md-font);
+  --md-typescale-label-large-line-height: 20px;
+  --md-typescale-label-large-size: 14px;
+  --md-typescale-label-large-tracking: 0.1px;
+  --md-typescale-label-large-weight: 500;
+  --md-typescale-label-medium-font: var(--md-font);
+  --md-typescale-label-medium-line-height: 16px;
+  --md-typescale-label-medium-size: 12px;
+  --md-typescale-label-medium-tracking: 0.5px;
+  --md-typescale-label-medium-weight: 500;
+  --md-typescale-label-small-font: var(--md-font);
+  --md-typescale-label-small-line-height: 16px;
+  --md-typescale-label-small-size: 11px;
+  --md-typescale-label-small-tracking: 0.5px;
+  --md-typescale-label-small-weight: 500;
+/* typescale 定义数：75 */
 }
 
 /* ==================== MD3 开关组件 (Draggable Switch) ====================
@@ -613,7 +693,7 @@
   background: var(--md-secondary-container);
   color: var(--md-on-secondary-container);
   border-color: transparent;
-  font-weight: 600;
+  font-weight: 500;
 }
 
 /* ==================== MD3 底部导航栏 (Bottom Navigation) ==================== */
@@ -653,7 +733,7 @@
 }
 .md3-nav-item.active {
   color: var(--md-on-surface);
-  font-weight: 600;
+  font-weight: 500;
 }
 .md3-nav-label {
   font-size: 12px;
@@ -665,7 +745,7 @@
   background: var(--md-primary-container, #a8c7fa) !important;
   color: var(--md-on-primary-container, #042e4e) !important;
   border-color: transparent !important;
-  font-weight: 600;
+  font-weight: 500;
 }
 .ripple-swatch[aria-pressed="true"] {
   border-color: var(--md-on-surface, #e8eaed) !important;

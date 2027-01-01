@@ -754,7 +754,7 @@ function toggleTorch(active) {
     `;
     torchLayer.innerHTML = `
       <div style="font-size:48px;margin-bottom:12px;">${ICONS.torch}</div>
-      <div style="font-size:18px;font-weight:600;">屏幕手电筒高亮中</div>
+      <div style="font-size:18px;font-weight:500;">屏幕手电筒高亮中</div>
       <div style="font-size:13px;opacity:0.6;margin-top:6px;">点击任意位置退出</div>
     `;
     torchLayer.addEventListener('click', () => {

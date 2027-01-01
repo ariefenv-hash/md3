@@ -289,7 +289,7 @@
 .app-icon span {
   color: #fff;
   font-size: clamp(10px, 2.9vw, 11px);
-  font-weight: 600;
+  font-weight: 500;
   text-shadow: 0 1px 3px rgba(0, 0, 0, .7);
   margin-top: 4px;
   white-space: nowrap;
@@ -399,7 +399,7 @@
 .app-folder span {
   color: #fff;
   font-size: 11px;
-  font-weight: 600;
+  font-weight: 500;
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
   margin-top: 4px;
   white-space: nowrap;
@@ -448,7 +448,7 @@
 
 .folder-title {
   font-size: 17px;
-  font-weight: 600;
+  font-weight: 500;
   color: #fff;
   text-align: center;
   margin-bottom: 0;
@@ -470,7 +470,7 @@
   border-radius: 12px;
   padding: 4px 10px;
   font-size: 16px;
-  font-weight: 600;
+  font-weight: 500;
   text-align: center;
   outline: none;
 }
@@ -535,7 +535,7 @@
   margin-bottom: 10px;
   color: #fff;
   font-size: 15px;
-  font-weight: 600;
+  font-weight: 500;
 }
 .folder-add-close {
   border: none;

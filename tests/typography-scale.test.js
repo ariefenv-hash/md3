@@ -2,7 +2,8 @@
 // A 生成器结构锚 / B 生成件 --check 实跑 / C 开卡自洽与纯函数 / D 基线回退闸负向钩子 / E package 闸
 // 本测试刻意不写死开卡水位，全部由生成件读取并做自洽断言（水位动态算术锚范式）。
 import { describe, it, expect } from 'vitest';
-import { readFileSync, existsSync, writeFileSync } from 'node:fs';
+import { readFileSync, existsSync, writeFileSync, mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { execSync } from 'node:child_process';
 import { clusterBreakpoints, breakpointGroup, SCALE_KEYS, SCALE_META, ALLOWED_WEIGHTS } from '../scripts/gen-typography-scale.mjs';
@@ -98,10 +99,17 @@ describe('T0 · C 等效断点聚类纯函数', () => {
   });
 });
 
-describe('T0 · D 基线回退闸负向钩子', () => {
-  it('注入 down 维更小 / up 维更大的假基线不改变 rc=0，注入回退基线即非零', () => {
+describe('T0 · D 基线回退闸负向钩子（临时基线，零仓库写入）', () => {
+  // 首版钩子直接改仓库基线文件；全量 vitest 与定向集合并发跑时两进程互相覆盖，
+  // `finally` 恢复的不是自己写入的那份，导致开卡基线被污染成假值并随提交上线。
+  // 现改用 TYPOGRAPHY_BASELINE 指向 OS 临时目录副本：仓库基线始终只读，并发安全。
+  it('朝目标方向的假基线放行；回退基线即判红；仓库基线逐字节未变', () => {
     const raw = readFileSync(BASELINE, 'utf8');
+    const tmpDir = mkdtempSync(join(tmpdir(), 'typo-scale-'));
+    const tmpBase = join(tmpDir, 'baseline.json');
     const b = JSON.parse(raw);
+    const env = { ...process.env, TYPOGRAPHY_BASELINE: tmpBase };
+    const check = () => execSync('node scripts/gen-typography-scale.mjs --check', { cwd: ROOT, stdio: 'pipe', env });
     let failed = false;
     try {
       // 朝目标方向的假基线（down 更小 / up 更大）应放行
@@ -109,17 +117,24 @@ describe('T0 · D 基线回退闸负向钩子', () => {
         const dir = SCALE_META[k].direction;
         b.values[k] = val(k) + (dir === 'down' ? 10 : -10);
       }
-      writeFileSync(BASELINE, JSON.stringify(b, null, 2) + '\n');
-      execSync('node scripts/gen-typography-scale.mjs --check', { cwd: ROOT, stdio: 'pipe' });
+      writeFileSync(tmpBase, JSON.stringify(b, null, 2) + '\n');
+      check();
       // 反向：down 维回退（基线小于当前）应判红
       b.values.T1 = val('T1') - 1;
-      writeFileSync(BASELINE, JSON.stringify(b, null, 2) + '\n');
-      try { execSync('node scripts/gen-typography-scale.mjs --check', { cwd: ROOT, stdio: 'pipe' }); }
-      catch { failed = true; }
-    } finally { writeFileSync(BASELINE, raw); }
+      writeFileSync(tmpBase, JSON.stringify(b, null, 2) + '\n');
+      try { check(); } catch { failed = true; }
+    } finally { rmSync(tmpDir, { recursive: true, force: true }); }
     expect(failed).toBe(true);
+    expect(readFileSync(BASELINE, 'utf8')).toBe(raw); // 并发安全的核心断言
     execSync('node scripts/gen-typography-scale.mjs --check', { cwd: ROOT, stdio: 'pipe' });
   }, 60000);
+  it('仓库基线各维非负、且与生成件实况方向一致（防假基线上线）', () => {
+    for (const k of SCALE_KEYS) {
+      expect(baseline.values[k]).toBeGreaterThanOrEqual(0);
+      expect(baseline.dimensions[k]).toBe(SCALE_META[k].direction);
+    }
+    expect(gen).toContain('TYPOGRAPHY_BASELINE');
+  });
 });
 
 describe('T0 · E package 挂闸', () => {

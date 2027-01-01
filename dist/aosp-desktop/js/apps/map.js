@@ -20,7 +20,7 @@ import{ICONS as i}from"../icons.js";export default{id:"map",name:"\u5730\u56FE",
           </div>
 
           <!-- \u6536\u85CF\u5730\u70B9 MD3 Cards -->
-          <div style="font-size:14px;font-weight:600;color:var(--md-on-surface);margin-bottom:10px;">\u5FEB\u6377\u8DEF\u7EBF\u4E0E\u6536\u85CF</div>
+          <div style="font-size:14px;font-weight:500;color:var(--md-on-surface);margin-bottom:10px;">\u5FEB\u6377\u8DEF\u7EBF\u4E0E\u6536\u85CF</div>
           <div class="md3-card" style="padding:4px 0;overflow:hidden;">
             <div class="md3-list-item" onclick="pushSubPage(1)">
               <div class="md3-list-item-icon">${i.home}</div>
@@ -28,7 +28,7 @@ import{ICONS as i}from"../icons.js";export default{id:"map",name:"\u5730\u56FE",
                 <div>\u5BB6</div>
                 <div class="md3-list-item-subtext">\u6D66\u4E1C\u65B0\u533A \xB7 12 \u516C\u91CC</div>
               </div>
-              <span style="color:var(--md-primary);font-weight:600;font-size:13px;margin-right:4px;">32 \u5206\u949F</span>
+              <span style="color:var(--md-primary);font-weight:500;font-size:13px;margin-right:4px;">32 \u5206\u949F</span>
               <span style="color:var(--md-on-surface-variant);font-size:18px;">\u203A</span>
             </div>
             <div style="height:1px;background:var(--md-outline-variant);margin:0 16px;"></div>
@@ -38,7 +38,7 @@ import{ICONS as i}from"../icons.js";export default{id:"map",name:"\u5730\u56FE",
                 <div>\u516C\u53F8</div>
                 <div class="md3-list-item-subtext">\u5F90\u6C47\u533A \xB7 3.2 \u516C\u91CC</div>
               </div>
-              <span style="color:var(--md-primary);font-weight:600;font-size:13px;margin-right:4px;">28 \u5206\u949F</span>
+              <span style="color:var(--md-primary);font-weight:500;font-size:13px;margin-right:4px;">28 \u5206\u949F</span>
               <span style="color:var(--md-on-surface-variant);font-size:18px;">\u203A</span>
             </div>
           </div>
@@ -47,7 +47,7 @@ import{ICONS as i}from"../icons.js";export default{id:"map",name:"\u5730\u56FE",
         <div style="padding:16px 0;">
           <div class="md3-card md3-card-elevated" style="margin-bottom:16px;">
             <div style="font-size:13px;color:var(--md-on-surface-variant);margin-bottom:6px;">\u6700\u4F73\u63A8\u8350\u5BFC\u822A\u8DEF\u7EBF</div>
-            <div style="font-size:16px;font-weight:600;color:var(--md-on-surface);">${i.work} \u516C\u53F8 \u2192 ${i.home} \u5BB6</div>
+            <div style="font-size:16px;font-weight:500;color:var(--md-on-surface);">${i.work} \u516C\u53F8 \u2192 ${i.home} \u5BB6</div>
             <div style="font-size:36px;font-weight:700;color:var(--md-primary);font-family:var(--md-font-num);margin:12px 0 4px;">32 <span style="font-size:18px;font-weight:500;">\u5206\u949F</span></div>
             <div style="font-size:13px;color:var(--md-on-surface-variant);">12 \u516C\u91CC \xB7 \u7545\u901A\u65E0\u62E5\u5835</div>
           </div>
@@ -56,7 +56,7 @@ import{ICONS as i}from"../icons.js";export default{id:"map",name:"\u5730\u56FE",
             <div class="md3-list-item">
               <div class="md3-list-item-icon">${i.directions_car}</div>
               <div class="md3-list-item-text">\u9A7E\u8F66 / \u6253\u8F66</div>
-              <span style="color:var(--md-primary);font-weight:600;font-size:14px;">32 \u5206\u949F</span>
+              <span style="color:var(--md-primary);font-weight:500;font-size:14px;">32 \u5206\u949F</span>
             </div>
             <div style="height:1px;background:var(--md-outline-variant);margin:0 16px;"></div>
             <div class="md3-list-item">
@@ -77,7 +77,7 @@ import{ICONS as i}from"../icons.js";export default{id:"map",name:"\u5730\u56FE",
         <div style="padding:16px 0;">
           <div class="md3-card md3-card-elevated" style="margin-bottom:16px;">
             <div style="font-size:13px;color:var(--md-on-surface-variant);margin-bottom:6px;">\u6668\u95F4\u901A\u52E4\u5EFA\u8BAE</div>
-            <div style="font-size:16px;font-weight:600;color:var(--md-on-surface);">${i.home} \u5BB6 \u2192 ${i.work} \u516C\u53F8</div>
+            <div style="font-size:16px;font-weight:500;color:var(--md-on-surface);">${i.home} \u5BB6 \u2192 ${i.work} \u516C\u53F8</div>
             <div style="font-size:36px;font-weight:700;color:var(--md-primary);font-family:var(--md-font-num);margin:12px 0 4px;">28 <span style="font-size:18px;font-weight:500;">\u5206\u949F</span></div>
             <div style="font-size:13px;color:var(--md-on-surface-variant);">3.2 \u516C\u91CC \xB7 \u9014\u7ECF\u5EF6\u5B89\u9AD8\u67B6\u8DEF</div>
           </div>
@@ -86,7 +86,7 @@ import{ICONS as i}from"../icons.js";export default{id:"map",name:"\u5730\u56FE",
             <div class="md3-list-item">
               <div class="md3-list-item-icon">${i.directions_car}</div>
               <div class="md3-list-item-text">\u9A7E\u8F66</div>
-              <span style="color:var(--md-primary);font-weight:600;font-size:14px;">28 \u5206\u949F</span>
+              <span style="color:var(--md-primary);font-weight:500;font-size:14px;">28 \u5206\u949F</span>
             </div>
             <div style="height:1px;background:var(--md-outline-variant);margin:0 16px;"></div>
             <div class="md3-list-item">

@@ -1,7 +1,7 @@
 import{ICONS as i}from"../icons.js";export default{id:"health",name:"Fit",pages:[{title:"Fit",content:`
         <div style="padding:16px 0;">
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
-            <h2 style="font-size:20px;font-weight:600;color:var(--md-on-surface,#e2e2e9);">\u4ECA\u65E5\u6458\u8981</h2>
+            <h2 style="font-size:20px;font-weight:500;color:var(--md-on-surface,#e2e2e9);">\u4ECA\u65E5\u6458\u8981</h2>
             <span style="font-size:12px;font-weight:500;padding:4px 10px;border-radius:12px;background:var(--md-secondary-container);color:var(--md-on-secondary-container);">\u5B9E\u65F6\u540C\u6B65</span>
           </div>
 
@@ -67,14 +67,14 @@ import{ICONS as i}from"../icons.js";export default{id:"health",name:"Fit",pages:
             <div class="md3-list-item">
               <div class="md3-list-item-icon">${i.favorite}</div>
               <div class="md3-list-item-text">\u9759\u606F\u5FC3\u7387</div>
-              <span style="color:var(--md-primary,hsl(var(--md-h,215) 85% 70%));font-weight:600;font-size:14px;margin-right:6px;">72 bpm</span>
+              <span style="color:var(--md-primary,hsl(var(--md-h,215) 85% 70%));font-weight:500;font-size:14px;margin-right:6px;">72 bpm</span>
               <span style="color:var(--md-on-surface-variant,#9a9b9e);font-size:18px;">\u203A</span>
             </div>
             <div style="height:1px;background:var(--md-outline-variant);margin:0 16px;"></div>
             <div class="md3-list-item">
               <div class="md3-list-item-icon">${i.water_drop}</div>
               <div class="md3-list-item-text">\u8840\u6DB2\u6C27\u6C14\u9971\u548C\u5EA6</div>
-              <span style="color:var(--md-success,#a8f5bb);font-weight:600;font-size:14px;margin-right:6px;">98%</span>
+              <span style="color:var(--md-success,#a8f5bb);font-weight:500;font-size:14px;margin-right:6px;">98%</span>
               <span style="color:var(--md-on-surface-variant,#9a9b9e);font-size:18px;">\u203A</span>
             </div>
           </div>
@@ -82,7 +82,7 @@ import{ICONS as i}from"../icons.js";export default{id:"health",name:"Fit",pages:
       `},{title:"\u672C\u5468\u8D8B\u52BF",content:`
         <div style="padding:16px 0;">
           <div class="md3-card">
-            <h2 style="font-size:16px;font-weight:600;color:var(--md-on-surface,#e2e2e9);margin-bottom:16px;">\u672C\u5468\u6B65\u6570\u7EDF\u8BA1</h2>
+            <h2 style="font-size:16px;font-weight:500;color:var(--md-on-surface,#e2e2e9);margin-bottom:16px;">\u672C\u5468\u6B65\u6570\u7EDF\u8BA1</h2>
             <div style="display:flex;align-items:flex-end;justify-content:space-between;height:160px;padding:12px 0;gap:8px;">
               <div style="display:flex;flex-direction:column;align-items:center;gap:6px;flex:1;">
                 <div style="width:100%;height:55%;background:var(--md-primary);border-radius:6px;opacity:0.6;"></div>

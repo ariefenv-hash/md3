@@ -16,7 +16,7 @@ export default {
       content: `
         <div style="padding:16px 0;">
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
-            <h2 style="font-size:20px;font-weight:600;color:var(--md-on-surface,#e2e2e9);">今日摘要</h2>
+            <h2 style="font-size:20px;font-weight:500;color:var(--md-on-surface,#e2e2e9);">今日摘要</h2>
             <span style="font-size:12px;font-weight:500;padding:4px 10px;border-radius:12px;background:var(--md-secondary-container);color:var(--md-on-secondary-container);">实时同步</span>
           </div>
 
@@ -82,14 +82,14 @@ export default {
             <div class="md3-list-item">
               <div class="md3-list-item-icon">${ICONS.favorite}</div>
               <div class="md3-list-item-text">静息心率</div>
-              <span style="color:var(--md-primary,hsl(var(--md-h,215) 85% 70%));font-weight:600;font-size:14px;margin-right:6px;">72 bpm</span>
+              <span style="color:var(--md-primary,hsl(var(--md-h,215) 85% 70%));font-weight:500;font-size:14px;margin-right:6px;">72 bpm</span>
               <span style="color:var(--md-on-surface-variant,#9a9b9e);font-size:18px;">›</span>
             </div>
             <div style="height:1px;background:var(--md-outline-variant);margin:0 16px;"></div>
             <div class="md3-list-item">
               <div class="md3-list-item-icon">${ICONS.water_drop}</div>
               <div class="md3-list-item-text">血液氧气饱和度</div>
-              <span style="color:var(--md-success,#a8f5bb);font-weight:600;font-size:14px;margin-right:6px;">98%</span>
+              <span style="color:var(--md-success,#a8f5bb);font-weight:500;font-size:14px;margin-right:6px;">98%</span>
               <span style="color:var(--md-on-surface-variant,#9a9b9e);font-size:18px;">›</span>
             </div>
           </div>
@@ -101,7 +101,7 @@ export default {
       content: `
         <div style="padding:16px 0;">
           <div class="md3-card">
-            <h2 style="font-size:16px;font-weight:600;color:var(--md-on-surface,#e2e2e9);margin-bottom:16px;">本周步数统计</h2>
+            <h2 style="font-size:16px;font-weight:500;color:var(--md-on-surface,#e2e2e9);margin-bottom:16px;">本周步数统计</h2>
             <div style="display:flex;align-items:flex-end;justify-content:space-between;height:160px;padding:12px 0;gap:8px;">
               <div style="display:flex;flex-direction:column;align-items:center;gap:6px;flex:1;">
                 <div style="width:100%;height:55%;background:var(--md-primary);border-radius:6px;opacity:0.6;"></div>

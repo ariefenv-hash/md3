@@ -26,7 +26,7 @@ export default {
             <div style="position:absolute;bottom:10px;left:14px;font-size:11px;color:var(--md-on-surface-variant);">定位网络已连接 · 2 台在线 · 1 台在附近</div>
           </div>
 
-          <div style="font-size:14px;font-weight:600;color:var(--md-on-surface);margin-bottom:10px;">我的设备</div>
+          <div style="font-size:14px;font-weight:500;color:var(--md-on-surface);margin-bottom:10px;">我的设备</div>
           <div class="md3-card" style="padding:4px 0;overflow:hidden;">
             <div class="md3-list-item">
               <div class="md3-list-item-icon">${ICONS.smartphone}</div>
@@ -34,7 +34,7 @@ export default {
                 <div>Pixel 9 Pro / 当前设备</div>
                 <div class="md3-list-item-subtext" id="findmyThisDeviceBattery">在此设备上 · 电量 87%</div>
               </div>
-              <span style="color:var(--md-success);font-size:12px;font-weight:600;">在线</span>
+              <span style="color:var(--md-success);font-size:12px;font-weight:500;">在线</span>
             </div>
             <div style="height:1px;background:var(--md-outline-variant);margin:0 16px;"></div>
             <div class="md3-list-item">
@@ -43,7 +43,7 @@ export default {
                 <div>Chromebook Plus</div>
                 <div class="md3-list-item-subtext">家 · 刚刚活跃</div>
               </div>
-              <span style="color:var(--md-success);font-size:12px;font-weight:600;">在线</span>
+              <span style="color:var(--md-success);font-size:12px;font-weight:500;">在线</span>
             </div>
             <div style="height:1px;background:var(--md-outline-variant);margin:0 16px;"></div>
             <div class="md3-list-item">

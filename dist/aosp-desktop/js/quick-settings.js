@@ -11,7 +11,7 @@ import"./state.js";import"./aosp/a11y-settings.js";import"./dom.js";import{openA
       flex-direction: column; color: #000; font-family: sans-serif;
     `,n.innerHTML=`
       <div style="font-size:48px;margin-bottom:12px;">${l.torch}</div>
-      <div style="font-size:18px;font-weight:600;">\u5C4F\u5E55\u624B\u7535\u7B52\u9AD8\u4EAE\u4E2D</div>
+      <div style="font-size:18px;font-weight:500;">\u5C4F\u5E55\u624B\u7535\u7B52\u9AD8\u4EAE\u4E2D</div>
       <div style="font-size:13px;opacity:0.6;margin-top:6px;">\u70B9\u51FB\u4EFB\u610F\u4F4D\u7F6E\u9000\u51FA</div>
     `,n.addEventListener("click",()=>{const t=activeTiles.find(i=>i.id==="torch");t&&(t.active=!1),renderQuickSettingsGrid(),ve(!1)}),n.__torchKeyExit=t=>{n.style.pointerEvents==="auto"&&(t.key==="Escape"||t.key==="Enter"||t.key===" ")&&(t.preventDefault(),t.stopPropagation(),n.click())},window.addEventListener("keydown",n.__torchKeyExit,!0),document.body.appendChild(n)),e?(n.style.pointerEvents="auto",n.style.opacity="0.96"):(n.style.opacity="0",n.style.pointerEvents="none")}function nt(e){const n=document.getElementById("statusBar");if(!n)return;let t=document.getElementById("statusRecIndicator");if(e){t||(t=document.createElement("div"),t.id="statusRecIndicator",t.style.cssText=`
         display: flex; align-items: center; gap: 4px; background: rgba(239, 68, 68, 0.2);

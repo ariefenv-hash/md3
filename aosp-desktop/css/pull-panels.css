@@ -197,7 +197,7 @@
 }
 .csh-clock {
   font-size: 14px; /* 源码 status_bar_shade_header_text_size_sp=14sp */
-  font-weight: 600; /* variable-display-small-emphasized → emphasized 中量级 */
+  font-weight: 500; /* variable-display-small-emphasized → emphasized 中量级 */
   font-family: var(--md-font, 'Google Sans Text', sans-serif);
   letter-spacing: 0.01em; /* 源码 letterSpacing 0.01 */
   color: var(--md-on-surface, #ffffff);
@@ -709,7 +709,7 @@
   background: var(--md-error-container, #8c1d18);
   color: var(--md-on-error-container, #f9dedc);
   font-size: 13.5px;
-  font-weight: 600;
+  font-weight: 500;
   letter-spacing: 0.4px;
   cursor: pointer;
 }
@@ -800,7 +800,7 @@
 
 .qs-sheet-title {
   font-size: 16px;
-  font-weight: 600;
+  font-weight: 500;
   padding: 0 8px 12px 8px;
 }
 
@@ -941,7 +941,7 @@
 
 .qs-tile-title {
   font-size: 13.5px;
-  font-weight: 600;
+  font-weight: 500;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1109,7 +1109,7 @@
 
 .qs-media-title {
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 500;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1253,7 +1253,7 @@ body[data-media-host="qs"] .noti-media-card { display: none !important; }
 
 .noti-media-title {
   font-size: 15px;
-  font-weight: 600;
+  font-weight: 500;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1328,7 +1328,7 @@ body[data-media-host="qs"] .noti-media-card { display: none !important; }
 /* 通知卡片列表 */
 .noti-section-header {
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 500;
   opacity: 0.85;
   margin: 14px 4px 8px 4px;
   color: var(--md-on-surface-variant, #c4c7c5);
@@ -1398,7 +1398,7 @@ body[data-media-host="qs"] .noti-media-card { display: none !important; }
 
 .noti-card-appname {
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 500;
   opacity: 0.85;
   color: var(--md-primary, #a8c7fa);
 }
@@ -1410,7 +1410,7 @@ body[data-media-host="qs"] .noti-media-card { display: none !important; }
 
 .noti-card-title {
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 500;
   margin-top: 2px;
 }
 
@@ -1440,7 +1440,7 @@ body[data-media-host="qs"] .noti-media-card { display: none !important; }
   color: var(--md-on-surface, #ffffff);
   border: none;
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 500;
   cursor: pointer;
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
 }
@@ -1541,7 +1541,7 @@ body[data-media-host="qs"] .noti-media-card { display: none !important; }
 
 .edit-tiles-title {
   font-size: 20px;
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .edit-tiles-undo {
@@ -1554,7 +1554,7 @@ body[data-media-host="qs"] .noti-media-card { display: none !important; }
   color: var(--md-on-secondary-container, #c2e7ff);
   border: none;
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 500;
   cursor: pointer;
 }
 
@@ -1604,7 +1604,7 @@ body[data-media-host="qs"] .noti-media-card { display: none !important; }
 
 .edit-category-title {
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--md-primary, #a8c7fa);
   display: flex;
   align-items: center;
@@ -1690,7 +1690,7 @@ body[data-media-host="qs"] .noti-media-card { display: none !important; }
 
 .ga-title {
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--md-on-surface-variant, #c4c6c0);
   padding: 8px 14px 6px;
   letter-spacing: 0.2px;
@@ -1769,7 +1769,7 @@ body[data-media-host="qs"] .noti-media-card { display: none !important; }
 
 .ga-confirm-title {
   font-size: 16px;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--md-on-surface, #fff);
 }
 
@@ -2096,7 +2096,7 @@ body[data-shade-mode="dual"] .dual-invocation-zone {
 
 .panels-popover .pp-title {
   font-size: 16px;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--md-on-surface, #fff);
   padding-bottom: 4px;
 }
@@ -2138,7 +2138,7 @@ body[data-shade-mode="dual"] .dual-invocation-zone {
 }
 
 .panels-popover .pp-texts { display: flex; flex-direction: column; gap: 4px; }
-.panels-popover .pp-texts b { font-size: 14px; font-weight: 600; }
+.panels-popover .pp-texts b { font-size: 14px; font-weight: 500; }
 .panels-popover .pp-texts small {
   font-size: 12px;
   line-height: 1.5;

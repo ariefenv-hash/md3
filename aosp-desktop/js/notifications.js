@@ -886,7 +886,7 @@ function openChannelEditor(appId, appName) {
     }).join('');
     channelEditorEl.innerHTML = `
       <div role="dialog" aria-label="通知类别" style="width:min(86vw,360px);max-height:70vh;overflow:auto;background:var(--md-surface-container-high,#f0f2f6);border-radius:28px;padding:20px 22px;color:var(--md-on-surface,#1f1f1f);">
-        <div style="font-size:16px;font-weight:600;margin-bottom:4px;">全部类别</div>
+        <div style="font-size:16px;font-weight:500;margin-bottom:4px;">全部类别</div>
         <div style="font-size:12px;color:var(--md-on-surface-variant,#9a9b9e);margin-bottom:10px;">${escapeHtml(appName || appId || '')}</div>
         ${rowHtml || '<div style="padding:18px 0;font-size:13px;color:var(--md-on-surface-variant,#9a9b9e);">该应用未声明任何通知渠道</div>'}
         <div style="margin-top:12px;font-size:11.5px;color:var(--md-on-surface-variant,#9a9b9e);line-height:1.5;">已删除的渠道无法恢复；应用重新创建同名渠道时将恢复原设置</div>
@@ -1132,10 +1132,10 @@ function showHeadsUpBanner(item) {
     </div>
     <div style="flex:1;min-width:0;">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:2px;">
-        <span style="font-size:12px;font-weight:600;color:var(--md-primary,#7df8db);">${escapeHtml(item.app)}</span>
+        <span style="font-size:12px;font-weight:500;color:var(--md-primary,#7df8db);">${escapeHtml(item.app)}</span>
         <span style="font-size:11px;opacity:0.6;">${escapeHtml(item.time)}</span>
       </div>
-      <div style="font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(item.title)}</div>
+      <div style="font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(item.title)}</div>
       <div style="font-size:12px;opacity:0.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(item.desc)}</div>
     </div>
   `;

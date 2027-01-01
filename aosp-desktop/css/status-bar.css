@@ -8,7 +8,7 @@
   justify-content: space-between;
   padding: 0 18px;
   font-size: 13.5px;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--md-on-surface, #ffffff);
   font-family: var(--md-font, 'Google Sans Text', sans-serif);
   letter-spacing: 0.1px;
@@ -68,7 +68,7 @@ body.light-theme:has(#pullPanelsOverlay.active) .status-bar .battery-pill {
   gap: 8px;
 }
 .status-time {
-  font-weight: 600;
+  font-weight: 500;
   font-size: 14px;
   font-family: var(--md-font-num, 'Roboto', system-ui);
   letter-spacing: -0.2px;
@@ -88,7 +88,7 @@ body.light-theme:has(#pullPanelsOverlay.active) .status-bar .battery-pill {
 /* v7.28 溢出计数（第 5 条起以 +N 计数呈现） */
 .noti-st-more {
   font-size: 11px;
-  font-weight: 600;
+  font-weight: 500;
   opacity: 0.75;
   line-height: 1;
   letter-spacing: 0;

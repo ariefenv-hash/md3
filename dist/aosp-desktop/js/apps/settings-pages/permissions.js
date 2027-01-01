@@ -47,7 +47,7 @@ export const PERMISSIONS_PAGE_SCRIPT=`
                 card.style.cssText = 'padding:10px 16px;margin-bottom:12px;';
                 card.innerHTML =
                   '<div style="display:flex;align-items:center;gap:12px;padding:4px 0 8px;">' + iconHtml +
-                  '<span style="flex:1;font-size:15px;font-weight:600;color:var(--md-on-surface,#e2e2e9);">' + esc(appName) + '</span>' +
+                  '<span style="flex:1;font-size:15px;font-weight:500;color:var(--md-on-surface,#e2e2e9);">' + esc(appName) + '</span>' +
                   '<span style="font-size:11px;color:var(--md-on-surface-variant,#9a9b9e);">' + perms.length + ' \u9879\u6743\u9650</span></div>' +
                   '<div style="display:flex;flex-wrap:wrap;gap:0 10px;">' + chipRows + '</div>';
                 list.appendChild(card);

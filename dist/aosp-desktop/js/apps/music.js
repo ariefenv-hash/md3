@@ -4,9 +4,9 @@ import{iframeAppContent as a}from"../iframe-app.js";import{ICONS as o}from"../ic
         <div id="musicImportOverlay" style="position:absolute;inset:0;z-index:500;background:rgba(0,0,0,0.7);backdrop-filter:blur(20px);display:none;align-items:center;justify-content:center;opacity:0;transition:opacity 0.25s;" onclick="if(event.target===this){var s=this; s.style.opacity='0'; setTimeout(function(){s.style.display='none';},250);}">
           <div style="background:var(--md-surface-container,hsl(var(--md-h,215) 18% 12%));border-radius:24px;padding:24px;width:80%;max-width:340px;text-align:center;">
             <div style="font-size:48px;margin-bottom:12px;">${o.music_note}</div>
-            <div style="font-size:18px;font-weight:600;color:var(--md-on-surface,#e2e2e9);margin-bottom:8px;">\u5BFC\u5165\u672C\u5730\u97F3\u4E50</div>
+            <div style="font-size:18px;font-weight:500;color:var(--md-on-surface,#e2e2e9);margin-bottom:8px;">\u5BFC\u5165\u672C\u5730\u97F3\u4E50</div>
             <div style="font-size:14px;color:var(--md-on-surface-variant,#9a9b9e);margin-bottom:20px;">\u652F\u6301 MP3 / WAV / FLAC / M4A\uFF0C\u4EE5\u53CA ZIP / TAR \u97F3\u4E50\u538B\u7F29\u5305\uFF08\u542B\u5C01\u9762\xB7\u6B4C\u8BCD\uFF09</div>
-            <div style="background:var(--md-primary,hsl(var(--md-h,215) 80% 25%));color:var(--md-on-primary,#fff);padding:14px;border-radius:9999px;font-size:15px;font-weight:600;cursor:pointer;margin-bottom:12px;" onclick="var p=this.closest('.app-page'); var f=p&&p.querySelector('#musicFileInput'); if(f)f.click();">\u9009\u62E9\u97F3\u4E50\u6587\u4EF6</div>
+            <div style="background:var(--md-primary,hsl(var(--md-h,215) 80% 25%));color:var(--md-on-primary,#fff);padding:14px;border-radius:9999px;font-size:15px;font-weight:500;cursor:pointer;margin-bottom:12px;" onclick="var p=this.closest('.app-page'); var f=p&&p.querySelector('#musicFileInput'); if(f)f.click();">\u9009\u62E9\u97F3\u4E50\u6587\u4EF6</div>
             <div style="color:var(--md-on-surface-variant,#9a9b9e);font-size:14px;cursor:pointer;padding:8px;" onclick="var o=this.closest('.app-page'); o=o&&o.querySelector('#musicImportOverlay'); if(o){o.style.opacity='0';setTimeout(function(){o.style.display='none';},250);}">\u53D6\u6D88</div>
           </div>
         </div>

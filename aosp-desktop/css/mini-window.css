@@ -54,7 +54,7 @@
   flex: 1;
   min-width: 0;
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--md-on-surface, #e2e2e9);
   white-space: nowrap;
   overflow: hidden;

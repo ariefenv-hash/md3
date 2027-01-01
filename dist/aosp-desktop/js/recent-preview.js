@@ -3,8 +3,8 @@ import{getAppIconSVG as p}from"./app-icons.js";import{createDynamicIconHTML as h
       ${c}
       <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;">
         <div style="width:84px;height:84px;opacity:0.94;">${a}</div>
-        <div style="font-size:17px;font-weight:600;color:var(--md-on-surface,#fff);">${e.name}</div>
-        <div style="font-size:11px;font-weight:600;letter-spacing:0.4px;color:var(--md-on-surface-variant,#9a9b9e);background:rgba(255,255,255,0.07);padding:4px 12px;border-radius:999px;">\u672A\u5728\u8FD0\u884C</div>
+        <div style="font-size:17px;font-weight:500;color:var(--md-on-surface,#fff);">${e.name}</div>
+        <div style="font-size:11px;font-weight:500;letter-spacing:0.4px;color:var(--md-on-surface-variant,#9a9b9e);background:rgba(255,255,255,0.07);padding:4px 12px;border-radius:999px;">\u672A\u5728\u8FD0\u884C</div>
       </div>
       ${n}
     </div>
@@ -46,6 +46,6 @@ import{getAppIconSVG as p}from"./app-icons.js";import{createDynamicIconHTML as h
     `}return`
     <div style="width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--md-surface,#121418);">
       <div style="width:72px;height:72px;margin-bottom:14px;">${e.type?h(e.type,!1):p(e.id)}</div>
-      <div style="font-size:18px;font-weight:600;color:var(--md-on-surface,#fff);">${e.name}</div>
+      <div style="font-size:18px;font-weight:500;color:var(--md-on-surface,#fff);">${e.name}</div>
     </div>
   `}

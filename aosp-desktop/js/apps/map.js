@@ -30,7 +30,7 @@ export default {
           </div>
 
           <!-- 收藏地点 MD3 Cards -->
-          <div style="font-size:14px;font-weight:600;color:var(--md-on-surface);margin-bottom:10px;">快捷路线与收藏</div>
+          <div style="font-size:14px;font-weight:500;color:var(--md-on-surface);margin-bottom:10px;">快捷路线与收藏</div>
           <div class="md3-card" style="padding:4px 0;overflow:hidden;">
             <div class="md3-list-item" onclick="pushSubPage(1)">
               <div class="md3-list-item-icon">${ICONS.home}</div>
@@ -38,7 +38,7 @@ export default {
                 <div>家</div>
                 <div class="md3-list-item-subtext">浦东新区 · 12 公里</div>
               </div>
-              <span style="color:var(--md-primary);font-weight:600;font-size:13px;margin-right:4px;">32 分钟</span>
+              <span style="color:var(--md-primary);font-weight:500;font-size:13px;margin-right:4px;">32 分钟</span>
               <span style="color:var(--md-on-surface-variant);font-size:18px;">›</span>
             </div>
             <div style="height:1px;background:var(--md-outline-variant);margin:0 16px;"></div>
@@ -48,7 +48,7 @@ export default {
                 <div>公司</div>
                 <div class="md3-list-item-subtext">徐汇区 · 3.2 公里</div>
               </div>
-              <span style="color:var(--md-primary);font-weight:600;font-size:13px;margin-right:4px;">28 分钟</span>
+              <span style="color:var(--md-primary);font-weight:500;font-size:13px;margin-right:4px;">28 分钟</span>
               <span style="color:var(--md-on-surface-variant);font-size:18px;">›</span>
             </div>
           </div>
@@ -61,7 +61,7 @@ export default {
         <div style="padding:16px 0;">
           <div class="md3-card md3-card-elevated" style="margin-bottom:16px;">
             <div style="font-size:13px;color:var(--md-on-surface-variant);margin-bottom:6px;">最佳推荐导航路线</div>
-            <div style="font-size:16px;font-weight:600;color:var(--md-on-surface);">${ICONS.work} 公司 → ${ICONS.home} 家</div>
+            <div style="font-size:16px;font-weight:500;color:var(--md-on-surface);">${ICONS.work} 公司 → ${ICONS.home} 家</div>
             <div style="font-size:36px;font-weight:700;color:var(--md-primary);font-family:var(--md-font-num);margin:12px 0 4px;">32 <span style="font-size:18px;font-weight:500;">分钟</span></div>
             <div style="font-size:13px;color:var(--md-on-surface-variant);">12 公里 · 畅通无拥堵</div>
           </div>
@@ -70,7 +70,7 @@ export default {
             <div class="md3-list-item">
               <div class="md3-list-item-icon">${ICONS.directions_car}</div>
               <div class="md3-list-item-text">驾车 / 打车</div>
-              <span style="color:var(--md-primary);font-weight:600;font-size:14px;">32 分钟</span>
+              <span style="color:var(--md-primary);font-weight:500;font-size:14px;">32 分钟</span>
             </div>
             <div style="height:1px;background:var(--md-outline-variant);margin:0 16px;"></div>
             <div class="md3-list-item">
@@ -95,7 +95,7 @@ export default {
         <div style="padding:16px 0;">
           <div class="md3-card md3-card-elevated" style="margin-bottom:16px;">
             <div style="font-size:13px;color:var(--md-on-surface-variant);margin-bottom:6px;">晨间通勤建议</div>
-            <div style="font-size:16px;font-weight:600;color:var(--md-on-surface);">${ICONS.home} 家 → ${ICONS.work} 公司</div>
+            <div style="font-size:16px;font-weight:500;color:var(--md-on-surface);">${ICONS.home} 家 → ${ICONS.work} 公司</div>
             <div style="font-size:36px;font-weight:700;color:var(--md-primary);font-family:var(--md-font-num);margin:12px 0 4px;">28 <span style="font-size:18px;font-weight:500;">分钟</span></div>
             <div style="font-size:13px;color:var(--md-on-surface-variant);">3.2 公里 · 途经延安高架路</div>
           </div>
@@ -104,7 +104,7 @@ export default {
             <div class="md3-list-item">
               <div class="md3-list-item-icon">${ICONS.directions_car}</div>
               <div class="md3-list-item-text">驾车</div>
-              <span style="color:var(--md-primary);font-weight:600;font-size:14px;">28 分钟</span>
+              <span style="color:var(--md-primary);font-weight:500;font-size:14px;">28 分钟</span>
             </div>
             <div style="height:1px;background:var(--md-outline-variant);margin:0 16px;"></div>
             <div class="md3-list-item">

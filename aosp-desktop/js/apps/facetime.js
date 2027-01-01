@@ -27,10 +27,10 @@ export default {
             </button>
           </div>
 
-          <div style="font-size:14px;font-weight:600;color:var(--md-on-surface);margin-bottom:10px;">最近通话记录</div>
+          <div style="font-size:14px;font-weight:500;color:var(--md-on-surface);margin-bottom:10px;">最近通话记录</div>
           <div class="md3-card" style="padding:4px 0;overflow:hidden;">
             <div class="md3-list-item">
-              <div style="width:40px;height:40px;border-radius:50%;background:hsl(var(--md-h,215) 60% 40%);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:600;font-size:16px;">张</div>
+              <div style="width:40px;height:40px;border-radius:50%;background:hsl(var(--md-h,215) 60% 40%);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:500;font-size:16px;">张</div>
               <div class="md3-list-item-text">
                 <div>张明</div>
                 <div class="md3-list-item-subtext">${ICONS.videocam} 传入视频 · 18 分钟前</div>
@@ -39,7 +39,7 @@ export default {
             </div>
             <div style="height:1px;background:var(--md-outline-variant);margin:0 16px;"></div>
             <div class="md3-list-item">
-              <div style="width:40px;height:40px;border-radius:50%;background:hsl(calc(var(--md-h,215) + 60) 60% 40%);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:600;font-size:16px;">李</div>
+              <div style="width:40px;height:40px;border-radius:50%;background:hsl(calc(var(--md-h,215) + 60) 60% 40%);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:500;font-size:16px;">李</div>
               <div class="md3-list-item-text">
                 <div>李华</div>
                 <div class="md3-list-item-subtext">${ICONS.mic} 语音通话 · 昨天 20:15</div>

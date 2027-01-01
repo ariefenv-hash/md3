@@ -15,7 +15,7 @@
       "direction": "down",
       "target": 15,
       "source": "aosp-desktop/**/*.{js,mjs,css,html}",
-      "value": 156,
+      "value": 162,
       "status": "收敛中"
     },
     {
@@ -24,17 +24,17 @@
       "direction": "down",
       "target": 0,
       "source": "同上",
-      "value": 436,
+      "value": 3,
       "status": "收敛中"
     },
     {
       "key": "T3",
-      "label": "typescale 令牌定义数（15 档 × 5 轴）",
+      "label": "typescale 令牌唯一定义数（15 档 × 5 轴）",
       "direction": "up",
       "target": 75,
-      "source": "同上",
-      "value": 0,
-      "status": "收敛中"
+      "source": "同上（共享层 + 宿主镜像按名去重）",
+      "value": 75,
+      "status": "达标"
     },
     {
       "key": "T4",
@@ -51,7 +51,7 @@
       "direction": "down",
       "target": null,
       "source": "同上",
-      "value": 12458,
+      "value": 12378,
       "status": "单调守护"
     },
     {
@@ -60,42 +60,38 @@
       "direction": "up",
       "target": 80,
       "source": "var(--md-typescale-*) / 四轴声明",
-      "value": 0,
+      "value": 3,
       "status": "收敛中"
     }
   ],
   "breakdown": {
     "files": 422,
     "scanRoot": "aosp-desktop",
-    "sizeUnique": 156,
+    "sizeUnique": 162,
     "sizeTop": [
       {
         "value": "12px",
-        "count": 398
+        "count": 370
       },
       {
         "value": "13px",
         "count": 298
       },
       {
-        "value": "11px",
-        "count": 213
-      },
-      {
         "value": "15px",
         "count": 207
       },
       {
+        "value": "11px",
+        "count": 199
+      },
+      {
         "value": "14px",
-        "count": 192
+        "count": 181
       },
       {
         "value": "12.5px",
         "count": 70
-      },
-      {
-        "value": "16px",
-        "count": 55
       },
       {
         "value": "11.5px",
@@ -106,34 +102,30 @@
         "count": 50
       },
       {
-        "value": "24px",
+        "value": "18px",
         "count": 49
+      },
+      {
+        "value": "24px",
+        "count": 42
       }
     ],
     "weightTop": [
       {
-        "value": "600",
-        "count": 380
-      },
-      {
         "value": "500",
-        "count": 240
+        "count": 594
       },
       {
         "value": "700",
-        "count": 140
+        "count": 189
       },
       {
-        "value": "800",
-        "count": 28
-      },
-      {
-        "value": "900",
-        "count": 21
+        "value": "var(--md-typescale-title-medium-weight)",
+        "count": 24
       },
       {
         "value": "400",
-        "count": 12
+        "count": 17
       },
       {
         "value": "normal",
@@ -144,43 +136,107 @@
         "count": 4
       },
       {
-        "value": "200",
+        "value": "600",
         "count": 3
       },
       {
-        "value": "300",
+        "value": "100 900",
         "count": 3
+      },
+      {
+        "value": "inherit",
+        "count": 2
+      },
+      {
+        "value": "100 1000",
+        "count": 2
       }
     ],
     "strayWeightKinds": [
       {
         "value": "600",
-        "count": 380
-      },
-      {
-        "value": "800",
-        "count": 28
-      },
-      {
-        "value": "900",
-        "count": 21
-      },
-      {
-        "value": "200",
         "count": 3
-      },
-      {
-        "value": "300",
-        "count": 3
-      },
-      {
-        "value": "450",
-        "count": 1
       }
     ],
-    "axisDecl": 3426,
-    "consumption": 0,
-    "tokenDefinitions": [],
+    "axisDecl": 3456,
+    "consumption": 105,
+    "tokenDefinitions": [
+      "--md-typescale-body-large-font",
+      "--md-typescale-body-large-line-height",
+      "--md-typescale-body-large-size",
+      "--md-typescale-body-large-tracking",
+      "--md-typescale-body-large-weight",
+      "--md-typescale-body-medium-font",
+      "--md-typescale-body-medium-line-height",
+      "--md-typescale-body-medium-size",
+      "--md-typescale-body-medium-tracking",
+      "--md-typescale-body-medium-weight",
+      "--md-typescale-body-small-font",
+      "--md-typescale-body-small-line-height",
+      "--md-typescale-body-small-size",
+      "--md-typescale-body-small-tracking",
+      "--md-typescale-body-small-weight",
+      "--md-typescale-display-large-font",
+      "--md-typescale-display-large-line-height",
+      "--md-typescale-display-large-size",
+      "--md-typescale-display-large-tracking",
+      "--md-typescale-display-large-weight",
+      "--md-typescale-display-medium-font",
+      "--md-typescale-display-medium-line-height",
+      "--md-typescale-display-medium-size",
+      "--md-typescale-display-medium-tracking",
+      "--md-typescale-display-medium-weight",
+      "--md-typescale-display-small-font",
+      "--md-typescale-display-small-line-height",
+      "--md-typescale-display-small-size",
+      "--md-typescale-display-small-tracking",
+      "--md-typescale-display-small-weight",
+      "--md-typescale-headline-large-font",
+      "--md-typescale-headline-large-line-height",
+      "--md-typescale-headline-large-size",
+      "--md-typescale-headline-large-tracking",
+      "--md-typescale-headline-large-weight",
+      "--md-typescale-headline-medium-font",
+      "--md-typescale-headline-medium-line-height",
+      "--md-typescale-headline-medium-size",
+      "--md-typescale-headline-medium-tracking",
+      "--md-typescale-headline-medium-weight",
+      "--md-typescale-headline-small-font",
+      "--md-typescale-headline-small-line-height",
+      "--md-typescale-headline-small-size",
+      "--md-typescale-headline-small-tracking",
+      "--md-typescale-headline-small-weight",
+      "--md-typescale-label-large-font",
+      "--md-typescale-label-large-line-height",
+      "--md-typescale-label-large-size",
+      "--md-typescale-label-large-tracking",
+      "--md-typescale-label-large-weight",
+      "--md-typescale-label-medium-font",
+      "--md-typescale-label-medium-line-height",
+      "--md-typescale-label-medium-size",
+      "--md-typescale-label-medium-tracking",
+      "--md-typescale-label-medium-weight",
+      "--md-typescale-label-small-font",
+      "--md-typescale-label-small-line-height",
+      "--md-typescale-label-small-size",
+      "--md-typescale-label-small-tracking",
+      "--md-typescale-label-small-weight",
+      "--md-typescale-title-large-font",
+      "--md-typescale-title-large-line-height",
+      "--md-typescale-title-large-size",
+      "--md-typescale-title-large-tracking",
+      "--md-typescale-title-large-weight",
+      "--md-typescale-title-medium-font",
+      "--md-typescale-title-medium-line-height",
+      "--md-typescale-title-medium-size",
+      "--md-typescale-title-medium-tracking",
+      "--md-typescale-title-medium-weight",
+      "--md-typescale-title-small-font",
+      "--md-typescale-title-small-line-height",
+      "--md-typescale-title-small-size",
+      "--md-typescale-title-small-tracking",
+      "--md-typescale-title-small-weight"
+    ],
     "breakpointGroups": [
       340,
       360,
@@ -300,6 +356,6 @@
   },
   "totals": {
     "dimensions": 6,
-    "reached": 0
+    "reached": 1
   }
 }

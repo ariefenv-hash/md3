@@ -245,7 +245,7 @@
   background: var(--md-primary-container, #004D40);
   color: var(--md-on-primary-container, #CFF8E8);
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 500;
   letter-spacing: 0.3px;
   white-space: nowrap;
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
@@ -432,7 +432,7 @@
 
 .pane-swap-hint .pane-swap-name {
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 500;
   letter-spacing: 0.2px;
   max-width: 92%;
   white-space: nowrap;

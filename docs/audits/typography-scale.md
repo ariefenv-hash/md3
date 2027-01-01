@@ -5,14 +5,14 @@
 
 | 键 | 维度 | 方向 | 目标 | 当前 | 状态 |
 |---|---|---|---|---|---|
-| T1 | 唯一 font-size 值数 | 越小越好 | 15 | 156 | 收敛中 |
-| T2 | 越界数值字重声明数（非 400/500/700） | 越小越好 | 0 | 436 | 收敛中 |
-| T3 | typescale 令牌定义数（15 档 × 5 轴） | 越大越好 | 75 | 0 | 收敛中 |
+| T1 | 唯一 font-size 值数 | 越小越好 | 15 | 162 | 收敛中 |
+| T2 | 越界数值字重声明数（非 400/500/700） | 越小越好 | 0 | 3 | 收敛中 |
+| T3 | typescale 令牌唯一定义数（15 档 × 5 轴） | 越大越好 | 75 | 75 | 达标 |
 | T4 | 等效断点组数（4 权威阈值 + 760 真值豁免） | 越小越好 | 5 | 21 | 收敛中 |
-| T5 | px 字面量数（存量长程收敛，单调守护） | 越小越好 | 单调守护 | 12458 | 单调守护 |
-| T6 | 四轴令牌化率（百分点整数） | 越大越好 | 80 | 0 | 收敛中 |
+| T5 | px 字面量数（存量长程收敛，单调守护） | 越小越好 | 单调守护 | 12378 | 单调守护 |
+| T6 | 四轴令牌化率（百分点整数） | 越大越好 | 80 | 3 | 收敛中 |
 
-达标 0 / 6；其余由基线回退闸守护，只许朝目标收敛。
+达标 1 / 6；其余由基线回退闸守护，只许朝目标收敛。
 基线单独存于 `scripts/typography-scale-baseline.json`，**不参与生成件内容**——避免改基线即触发逐字节漂移，让回退闸可被独立负向验证。
 
 ## 开卡裁决（本批只立口径，不改视觉）
@@ -26,29 +26,29 @@
 
 ## 字号分布（T1 前十）
 
-- `12px` × 398
+- `12px` × 370
 - `13px` × 298
-- `11px` × 213
 - `15px` × 207
-- `14px` × 192
+- `11px` × 199
+- `14px` × 181
 - `12.5px` × 70
-- `16px` × 55
 - `11.5px` × 54
 - `10px` × 50
-- `24px` × 49
+- `18px` × 49
+- `24px` × 42
 
 ## 字重分布（T2 前十）
 
-- `600` × 380
-- `500` × 240
-- `700` × 140
-- `800` × 28
-- `900` × 21
-- `400` × 12
+- `500` × 594
+- `700` × 189
+- `var(--md-typescale-title-medium-weight)` × 24
+- `400` × 17
 - `normal` × 11
 - `bold` × 4
-- `200` × 3
-- `300` × 3
+- `600` × 3
+- `100 900` × 3
+- `inherit` × 2
+- `100 1000` × 2
 - 越界只计纯数值写法；`var()` / `bold` / `inherit` 等非数值不计，不误伤。
 
 ## 等效断点组（T4）
@@ -59,7 +59,82 @@
 
 ## 令牌层（T3 / T6）
 
-- 定义 0 项 / 目标 75（15 档 × 5 轴）；四轴声明 3426 处，令牌消费 0 处。
+- 定义 75 项 / 目标 75（15 档 × 5 轴）；四轴声明 3456 处，令牌消费 105 处。
+  - `--md-typescale-body-large-font`
+  - `--md-typescale-body-large-line-height`
+  - `--md-typescale-body-large-size`
+  - `--md-typescale-body-large-tracking`
+  - `--md-typescale-body-large-weight`
+  - `--md-typescale-body-medium-font`
+  - `--md-typescale-body-medium-line-height`
+  - `--md-typescale-body-medium-size`
+  - `--md-typescale-body-medium-tracking`
+  - `--md-typescale-body-medium-weight`
+  - `--md-typescale-body-small-font`
+  - `--md-typescale-body-small-line-height`
+  - `--md-typescale-body-small-size`
+  - `--md-typescale-body-small-tracking`
+  - `--md-typescale-body-small-weight`
+  - `--md-typescale-display-large-font`
+  - `--md-typescale-display-large-line-height`
+  - `--md-typescale-display-large-size`
+  - `--md-typescale-display-large-tracking`
+  - `--md-typescale-display-large-weight`
+  - `--md-typescale-display-medium-font`
+  - `--md-typescale-display-medium-line-height`
+  - `--md-typescale-display-medium-size`
+  - `--md-typescale-display-medium-tracking`
+  - `--md-typescale-display-medium-weight`
+  - `--md-typescale-display-small-font`
+  - `--md-typescale-display-small-line-height`
+  - `--md-typescale-display-small-size`
+  - `--md-typescale-display-small-tracking`
+  - `--md-typescale-display-small-weight`
+  - `--md-typescale-headline-large-font`
+  - `--md-typescale-headline-large-line-height`
+  - `--md-typescale-headline-large-size`
+  - `--md-typescale-headline-large-tracking`
+  - `--md-typescale-headline-large-weight`
+  - `--md-typescale-headline-medium-font`
+  - `--md-typescale-headline-medium-line-height`
+  - `--md-typescale-headline-medium-size`
+  - `--md-typescale-headline-medium-tracking`
+  - `--md-typescale-headline-medium-weight`
+  - `--md-typescale-headline-small-font`
+  - `--md-typescale-headline-small-line-height`
+  - `--md-typescale-headline-small-size`
+  - `--md-typescale-headline-small-tracking`
+  - `--md-typescale-headline-small-weight`
+  - `--md-typescale-label-large-font`
+  - `--md-typescale-label-large-line-height`
+  - `--md-typescale-label-large-size`
+  - `--md-typescale-label-large-tracking`
+  - `--md-typescale-label-large-weight`
+  - `--md-typescale-label-medium-font`
+  - `--md-typescale-label-medium-line-height`
+  - `--md-typescale-label-medium-size`
+  - `--md-typescale-label-medium-tracking`
+  - `--md-typescale-label-medium-weight`
+  - `--md-typescale-label-small-font`
+  - `--md-typescale-label-small-line-height`
+  - `--md-typescale-label-small-size`
+  - `--md-typescale-label-small-tracking`
+  - `--md-typescale-label-small-weight`
+  - `--md-typescale-title-large-font`
+  - `--md-typescale-title-large-line-height`
+  - `--md-typescale-title-large-size`
+  - `--md-typescale-title-large-tracking`
+  - `--md-typescale-title-large-weight`
+  - `--md-typescale-title-medium-font`
+  - `--md-typescale-title-medium-line-height`
+  - `--md-typescale-title-medium-size`
+  - `--md-typescale-title-medium-tracking`
+  - `--md-typescale-title-medium-weight`
+  - `--md-typescale-title-small-font`
+  - `--md-typescale-title-small-line-height`
+  - `--md-typescale-title-small-size`
+  - `--md-typescale-title-small-tracking`
+  - `--md-typescale-title-small-weight`
 
 ## 不列入判据的登记项
 

@@ -58,7 +58,7 @@ export const APPS_INSTALLED_PAGE_SCRIPT=`
                   addApp(app);
                 });
               });
-              removedBox.innerHTML = '<div style="font-size:13px;font-weight:600;color:var(--md-primary,hsl(var(--md-h,215) 80% 32%));margin:18px 4px 10px;">\u5DF2\u5378\u8F7D\uFF08\u70B9\u51FB\u6062\u590D\uFF09</div>';
+              removedBox.innerHTML = '<div style="font-size:13px;font-weight:500;color:var(--md-primary,hsl(var(--md-h,215) 80% 32%));margin:18px 4px 10px;">\u5DF2\u5378\u8F7D\uFF08\u70B9\u51FB\u6062\u590D\uFF09</div>';
               if (!(st.removedApps || []).length) {
                 removedBox.insertAdjacentHTML('beforeend', '<div style="text-align:center;padding:22px 0;color:var(--md-on-surface-variant,#9a9b9e);font-size:13px;">\u6CA1\u6709\u5DF2\u5378\u8F7D\u7684\u5E94\u7528</div>');
               } else {

@@ -90,7 +90,7 @@
   align-items: center;
   justify-content: center;
   font-size: 50cqw;
-  font-weight: 800;
+  font-weight: 700;
   color: hsl(calc(var(--md-h,215) + 2.24) 32.58% 17.45%);
   font-family: -apple-system, Roboto, 'Google Sans', sans-serif;
   margin-top: -2cqw;

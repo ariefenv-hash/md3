@@ -40,7 +40,9 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SCAN_ROOT = join(ROOT, 'aosp-desktop');
 const OUT_JSON = join(ROOT, 'docs/audits/typography-scale.json');
 const OUT_MD = join(ROOT, 'docs/audits/typography-scale.md');
-const BASELINE = join(ROOT, 'scripts/typography-scale-baseline.json');
+const BASELINE = process.env.TYPOGRAPHY_BASELINE
+  ? (process.env.TYPOGRAPHY_BASELINE.startsWith('/') ? process.env.TYPOGRAPHY_BASELINE : join(ROOT, process.env.TYPOGRAPHY_BASELINE))
+  : join(ROOT, 'scripts/typography-scale-baseline.json');
 const CHECK = process.argv.includes('--check');
 const JSON_MODE = process.argv.includes('--json');
 const WRITE_BASELINE = process.argv.includes('--write-baseline');
@@ -54,7 +56,7 @@ export const TYPE_AXES = ['font-size', 'font-weight', 'line-height', 'letter-spa
 export const SCALE_META = {
   T1: { label: '唯一 font-size 值数', direction: 'down', target: 15, source: 'aosp-desktop/**/*.{js,mjs,css,html}' },
   T2: { label: '越界数值字重声明数（非 400/500/700）', direction: 'down', target: 0, source: '同上' },
-  T3: { label: 'typescale 令牌定义数（15 档 × 5 轴）', direction: 'up', target: 75, source: '同上' },
+  T3: { label: 'typescale 令牌唯一定义数（15 档 × 5 轴）', direction: 'up', target: 75, source: '同上（共享层 + 宿主镜像按名去重）' },
   T4: { label: '等效断点组数（4 权威阈值 + 760 真值豁免）', direction: 'down', target: 5, source: '@media 内的 px 值' },
   T5: { label: 'px 字面量数（存量长程收敛，单调守护）', direction: 'down', target: null, source: '同上' },
   T6: { label: '四轴令牌化率（百分点整数）', direction: 'up', target: 80, source: 'var(--md-typescale-*) / 四轴声明' },
@@ -133,8 +135,10 @@ export function measure() {
   const T2 = strayWeights;
 
   // T3 令牌定义 / T6 令牌化率
+  // 判据精确化：唯一真源 md3-tokens.css 与宿主镜像 md3-theme.css 按头注要求逐值同步，
+  // 同一令牌在两层各出现一次。计唯一名才等于「15 档 × 5 轴 = 75」，镜像同步不虚增达标。
   const definitions = [...all.matchAll(/(--md-typescale-[\w-]+)\s*:/g)].map((m) => m[1]);
-  const T3 = definitions.length;
+  const T3 = new Set(definitions).size;
   const axisDecl = (all.match(/(?:font-size|font-weight|line-height|letter-spacing)\s*:/g) || []).length;
   const consumption = (all.match(/var\(\s*--md-typescale-/g) || []).length;
   const T6 = axisDecl ? Math.round(consumption / axisDecl * 100) : 0;
@@ -149,8 +153,10 @@ export function measure() {
   }
   const T4 = groups.length;
 
-  // T5 px 字面量
-  const T5 = (all.match(/(?<![\w-])\d+(?:\.\d+)?px/g) || []).length;
+  // T5 px 字面量：排除 --md-typescale-* 定义行（15 档 × 3 个 px 轴 × 两层 = 90 处权威值表本身，
+  // 不是应用侧 px 债务；令牌层落地不该被判为「单调守护回退」，判据精确化同 S6 真值 easing 豁免）
+  const debtText = all.replace(/^\s*--md-typescale-[\w-]+\s*:[^;]*;\s*$/gm, '');
+  const T5 = (debtText.match(/(?<![\w-])\d+(?:\.\d+)?px/g) || []).length;
 
   const values = { T1, T2, T3, T4, T5, T6 };
   const breakdown = {

@@ -156,7 +156,7 @@ import{dom as $e}from"./dom.js";import{ICONS as S}from"./icons.js";import{AOSP_I
            Web \u4FA7\u89E3\u6790\u547D\u4E2D\u552F\u4E00\u5185\u5EFA\u9009\u62E9\u5668\u300C\u58C1\u7EB8\u548C\u6837\u5F0F\u300D\uFF1BAOSP \u884C\u70B9\u51FB\u8DF3\u51FA Picker \u5E94\u7528\uFF0C
            Web \u884C\u5185\u6EDA\u52A8\u76F4\u8FBE\u4E0B\u65B9\u5185\u5D4C\u9009\u62E9\u5668\uFF08\u94C1\u5F8B#2 \u5408\u6CD5\u8D85\u8D8A\uFF1A\u529F\u80FD\u5185\u5D4C\u4E0D\u8DF3\u5931\uFF09\u3002 -->
       <div class="theme-section" style="margin-bottom:16px;" data-test="wallpaper-source-section">
-        <div class="theme-section-label" style="font-size:13px;font-weight:600;color:var(--md-primary);margin:0 4px 8px;">\u58C1\u7EB8\u6765\u6E90</div>
+        <div class="theme-section-label" style="font-size:13px;font-weight:500;color:var(--md-primary);margin:0 4px 8px;">\u58C1\u7EB8\u6765\u6E90</div>
         <div style="background:var(--md-surface-container,#232529);border-radius:16px;overflow:hidden;">
           <div class="md3-list-item" id="setWallpaperSourceRow" data-test="wallpaper-source-row" role="button" tabindex="0" style="cursor:pointer;">
             <span class="md3-list-item-text">
@@ -180,7 +180,7 @@ import{dom as $e}from"./dom.js";import{ICONS as S}from"./icons.js";import{AOSP_I
         <div class="theme-nav-row static" id="setNavWallpaperRow" style="display:flex;align-items:center;gap:14px;padding:12px 16px;background:var(--md-surface-container,#232529);border-radius:18px;">
           <div class="theme-nav-preview" id="setNavWallpaperThumb" style="width:54px;height:72px;border-radius:10px;background-size:cover;background-position:center;border:1px solid var(--md-outline-variant,rgba(255,255,255,0.12));flex:none;"></div>
           <div class="theme-nav-texts" style="flex:1;">
-            <div class="theme-nav-title" style="font-size:15px;font-weight:600;color:var(--md-on-surface);">\u5F53\u524D\u58C1\u7EB8</div>
+            <div class="theme-nav-title" style="font-size:15px;font-weight:500;color:var(--md-on-surface);">\u5F53\u524D\u58C1\u7EB8</div>
             <div class="theme-nav-sub" id="setNavWallpaperSub" style="font-size:12px;color:var(--md-on-surface-variant);margin-top:3px;">\u9759\u6001 / \u52A8\u6001 / \u89C6\u9891</div>
           </div>
         </div>
@@ -188,7 +188,7 @@ import{dom as $e}from"./dom.js";import{ICONS as S}from"./icons.js";import{AOSP_I
 
       <!-- \u5916\u89C2\u6A21\u5F0F -->
       <div class="theme-section theme-mode-section" style="margin-bottom:20px;">
-        <div class="theme-section-label" style="font-size:13px;font-weight:600;color:var(--md-primary);margin:0 4px 8px;">\u5916\u89C2\u6A21\u5F0F</div>
+        <div class="theme-section-label" style="font-size:13px;font-weight:500;color:var(--md-primary);margin:0 4px 8px;">\u5916\u89C2\u6A21\u5F0F</div>
         <div class="theme-mode-row" id="setThemeModeRow" style="display:flex;gap:8px;background:var(--md-surface-container,#232529);padding:4px;border-radius:14px;">
           <div class="theme-mode-opt" data-mode="auto" style="flex:1;text-align:center;padding:10px 0;font-size:13px;font-weight:500;border-radius:10px;cursor:pointer;color:var(--md-on-surface-variant);">\u8DDF\u968F\u7CFB\u7EDF</div>
           <div class="theme-mode-opt" data-mode="light" style="flex:1;text-align:center;padding:10px 0;font-size:13px;font-weight:500;border-radius:10px;cursor:pointer;color:var(--md-on-surface-variant);">\u6D45\u8272</div>
@@ -198,7 +198,7 @@ import{dom as $e}from"./dom.js";import{ICONS as S}from"./icons.js";import{AOSP_I
 
       <!-- v7.81 \u58C1\u7EB8\u5B9E\u65F6\u6A21\u7CCA\uFF08\u5168\u5C40\u5F00\u5173\uFF09 -->
       <div class="theme-section" style="margin-bottom:20px;">
-        <div class="theme-section-label" style="font-size:13px;font-weight:600;color:var(--md-primary);margin:0 4px 8px;">\u58C1\u7EB8\u5B9E\u65F6\u6A21\u7CCA</div>
+        <div class="theme-section-label" style="font-size:13px;font-weight:500;color:var(--md-primary);margin:0 4px 8px;">\u58C1\u7EB8\u5B9E\u65F6\u6A21\u7CCA</div>
         <div style="background:var(--md-surface-container,#232529);border-radius:16px;overflow:hidden;">
           <div class="md3-list-item" style="cursor:default;">
             <span class="md3-list-item-text">
@@ -217,11 +217,11 @@ import{dom as $e}from"./dom.js";import{ICONS as S}from"./icons.js";import{AOSP_I
 
       <!-- v9.94 #33 Monet \u52A8\u6001\u53D6\u8272\uFF08AOSP SystemUI mon\u0435t ColorScheme / Material You\uFF09 -->
       <div class="theme-section" style="margin-bottom:20px;" data-test="monet-section">
-        <div class="theme-section-label" style="font-size:13px;font-weight:600;color:var(--md-primary);margin:0 4px 8px;">\u52A8\u6001\u53D6\u8272</div>
+        <div class="theme-section-label" style="font-size:13px;font-weight:500;color:var(--md-primary);margin:0 4px 8px;">\u52A8\u6001\u53D6\u8272</div>
         <div style="background:var(--md-surface-container,#232529);border-radius:18px;padding:14px 16px;">
           <div style="display:flex;align-items:center;gap:12px;">
             <div style="flex:1;min-width:0;">
-              <div style="font-size:15px;font-weight:600;color:var(--md-on-surface);">\u58C1\u7EB8\u53D6\u8272\u4E3B\u9898</div>
+              <div style="font-size:15px;font-weight:500;color:var(--md-on-surface);">\u58C1\u7EB8\u53D6\u8272\u4E3B\u9898</div>
               <div id="setMonetSub" style="font-size:12px;color:var(--md-on-surface-variant);margin-top:3px;">\u4ECE\u58C1\u7EB8\u63D0\u53D6\u8C03\u8272\u677F\uFF0C\u5168\u7CFB\u7EDF UI \u8DDF\u968F\uFF08Material You\uFF09</div>
             </div>
             <label class="md3-switch"><input type="checkbox" id="setMonetSwitch" data-test="monet-switch" aria-label="Monet \u52A8\u6001\u53D6\u8272"><span class="slider"><span class="thumb"></span></span></label>
@@ -236,11 +236,11 @@ import{dom as $e}from"./dom.js";import{ICONS as S}from"./icons.js";import{AOSP_I
 
       <!-- v11.50 #50 ColorBlendr \u5F0F\u4E3B\u9898\u8272\u81EA\u5B9A\u4E49\uFF08\u624B\u52A8\u914D\u8272\u8986\u76D6\u5C42\uFF0C\u4F18\u5148\u4E8E\u58C1\u7EB8\u53D6\u8272\uFF09 -->
       <div class="theme-section" style="margin-bottom:20px;" data-test="theme-color-section">
-        <div class="theme-section-label" style="font-size:13px;font-weight:600;color:var(--md-primary);margin:0 4px 8px;">\u4E3B\u9898\u8272</div>
+        <div class="theme-section-label" style="font-size:13px;font-weight:500;color:var(--md-primary);margin:0 4px 8px;">\u4E3B\u9898\u8272</div>
         <div style="background:var(--md-surface-container,#232529);border-radius:18px;padding:14px 16px;">
           <div style="display:flex;align-items:center;gap:12px;">
             <div style="flex:1;min-width:0;">
-              <div style="font-size:15px;font-weight:600;color:var(--md-on-surface);">\u81EA\u5B9A\u4E49\u914D\u8272</div>
+              <div style="font-size:15px;font-weight:500;color:var(--md-on-surface);">\u81EA\u5B9A\u4E49\u914D\u8272</div>
               <div id="setThemeColorSub" data-test="theme-color-sub" style="font-size:12px;color:var(--md-on-surface-variant);margin-top:3px;">\u624B\u52A8\u914D\u8272\u8986\u76D6 Material You \u53D6\u8272\uFF08ColorBlendr \u5F0F\uFF09</div>
             </div>
             <label class="md3-switch"><input type="checkbox" id="setThemeColorSwitch" data-test="theme-color-switch" aria-label="\u81EA\u5B9A\u4E49\u914D\u8272"><span class="slider"><span class="thumb"></span></span></label>
@@ -248,7 +248,7 @@ import{dom as $e}from"./dom.js";import{ICONS as S}from"./icons.js";import{AOSP_I
           <div id="setThemeColorPresets" data-test="theme-color-presets" style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;"></div>
           <div id="setThemeColorStyles" data-test="theme-color-styles" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:12px;"></div>
           <div style="margin-top:14px;">
-            <div style="font-size:12px;font-weight:600;color:var(--md-on-surface);">\u53CC\u7AEF\u6DF7\u8272</div>
+            <div style="font-size:12px;font-weight:500;color:var(--md-on-surface);">\u53CC\u7AEF\u6DF7\u8272</div>
             <div style="display:flex;gap:10px;align-items:center;margin-top:8px;">
               <input type="color" id="setThemeColorBlendA" value="#0B57D0" aria-label="\u7AEF\u8272 A" style="width:36px;height:36px;border:none;border-radius:8px;background:none;cursor:pointer;padding:0;">
               <span style="font-size:12px;color:var(--md-on-surface-variant);">\u2192</span>
@@ -278,7 +278,7 @@ import{dom as $e}from"./dom.js";import{ICONS as S}from"./icons.js";import{AOSP_I
 
       <!-- \u7A0B\u5E8F\u5316\u52A8\u6001\u58C1\u7EB8 -->
       <div class="theme-section" style="margin-bottom:20px;">
-        <div class="theme-section-label" style="font-size:13px;font-weight:600;color:var(--md-primary);margin:0 4px 8px;display:flex;align-items:center;justify-content:space-between;">
+        <div class="theme-section-label" style="font-size:13px;font-weight:500;color:var(--md-primary);margin:0 4px 8px;display:flex;align-items:center;justify-content:space-between;">
           <span>\u7A0B\u5E8F\u5316\u52A8\u6001\u58C1\u7EB8</span>
           <span class="theme-live-badge" style="font-size:10px;padding:2px 6px;border-radius:6px;background:hsl(var(--md-h,215) 80% 55% / 0.18);color:hsl(var(--md-h,215) 85% 65%);">\u5B9E\u65F6\u6E32\u67D3 \xB7 \u9AD8\u6E05</span>
         </div>
@@ -288,17 +288,17 @@ import{dom as $e}from"./dom.js";import{ICONS as S}from"./icons.js";import{AOSP_I
 
       <!-- \u9759\u6001\u58C1\u7EB8\u7CBE\u9009\u5E93 -->
       <div class="theme-section" style="margin-bottom:20px;">
-        <div class="theme-section-label" style="font-size:13px;font-weight:600;color:var(--md-primary);margin:0 4px 8px;">\u9759\u6001\u58C1\u7EB8 \xB7 \u7CBE\u9009\u5E93</div>
+        <div class="theme-section-label" style="font-size:13px;font-weight:500;color:var(--md-primary);margin:0 4px 8px;">\u9759\u6001\u58C1\u7EB8 \xB7 \u7CBE\u9009\u5E93</div>
         <div class="theme-wallpapers-grid compact" id="setWallpapersGrid" style="display:grid;grid-template-columns:repeat(3, 1fr);gap:10px;"></div>
       </div>
 
       <!-- \u81EA\u5B9A\u4E49\u58C1\u7EB8 -->
       <div class="theme-section" style="margin-bottom:20px;">
-        <div class="theme-section-label" style="font-size:13px;font-weight:600;color:var(--md-primary);margin:0 4px 8px;">\u81EA\u5B9A\u4E49\u58C1\u7EB8</div>
+        <div class="theme-section-label" style="font-size:13px;font-weight:500;color:var(--md-primary);margin:0 4px 8px;">\u81EA\u5B9A\u4E49\u58C1\u7EB8</div>
         <button class="theme-upload-zone" id="setUploadBtn" style="width:100%;display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--md-surface-container,#232529);border:1.5px dashed var(--md-outline-variant,rgba(255,255,255,0.2));border-radius:16px;cursor:pointer;color:var(--md-on-surface);text-align:left;">
           ${S.folder}
           <span style="display:flex;flex-direction:column;gap:3px;">
-            <span style="font-size:14px;font-weight:600;">\u4E0A\u4F20\u56FE\u7247 / \u89C6\u9891</span>
+            <span style="font-size:14px;font-weight:500;">\u4E0A\u4F20\u56FE\u7247 / \u89C6\u9891</span>
             <span style="font-size:12px;color:var(--md-on-surface-variant);">\u81EA\u52A8\u8BC6\u522B\uFF1A\u56FE\u7247 \u2192 \u9759\u6001\u58C1\u7EB8\uFF0C\u89C6\u9891 \u2192 \u52A8\u6001\u58C1\u7EB8</span>
           </span>
         </button>
@@ -306,10 +306,10 @@ import{dom as $e}from"./dom.js";import{ICONS as S}from"./icons.js";import{AOSP_I
 
       <!-- v9.94 #187 \u81EA\u5B9A\u4E49\u5B57\u4F53\uFF1A\u5355\u6587\u4EF6 + zip \u591A\u5B57\u91CD\u5B57\u4F53\u5305\uFF08JSZip \u590D\u7528\u65E2\u6709 vendor\uFF09 -->
       <div class="theme-section" style="margin-bottom:20px;" data-test="font-section">
-        <div class="theme-section-label" style="font-size:13px;font-weight:600;color:var(--md-primary);margin:0 4px 8px;">\u5B57\u4F53</div>
+        <div class="theme-section-label" style="font-size:13px;font-weight:500;color:var(--md-primary);margin:0 4px 8px;">\u5B57\u4F53</div>
         <div style="background:var(--md-surface-container,#232529);border-radius:18px;padding:12px 16px;display:flex;align-items:center;gap:14px;margin-bottom:10px;">
           <div style="flex:1;min-width:0;">
-            <div style="font-size:15px;font-weight:600;color:var(--md-on-surface);">\u5F53\u524D\u5B57\u4F53</div>
+            <div style="font-size:15px;font-weight:500;color:var(--md-on-surface);">\u5F53\u524D\u5B57\u4F53</div>
             <div id="setFontSub" data-test="font-status" style="font-size:12px;color:var(--md-on-surface-variant);margin-top:3px;">\u7CFB\u7EDF\u9ED8\u8BA4</div>
           </div>
           <button id="setFontClearBtn" data-test="font-clear" style="display:none;flex:none;padding:7px 14px;border-radius:999px;border:1px solid var(--md-outline-variant,rgba(255,255,255,0.2));background:transparent;color:var(--md-on-surface);font-size:13px;cursor:pointer;">\u6062\u590D\u9ED8\u8BA4</button>
@@ -317,7 +317,7 @@ import{dom as $e}from"./dom.js";import{ICONS as S}from"./icons.js";import{AOSP_I
         <button class="theme-upload-zone" id="setFontUploadBtn" data-test="font-upload" style="width:100%;display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--md-surface-container,#232529);border:1.5px dashed var(--md-outline-variant,rgba(255,255,255,0.2));border-radius:16px;cursor:pointer;color:var(--md-on-surface);text-align:left;">
           ${S.folder}
           <span style="display:flex;flex-direction:column;gap:3px;">
-            <span style="font-size:14px;font-weight:600;">\u5BFC\u5165\u5B57\u4F53 / \u5B57\u4F53\u5305</span>
+            <span style="font-size:14px;font-weight:500;">\u5BFC\u5165\u5B57\u4F53 / \u5B57\u4F53\u5305</span>
             <span style="font-size:12px;color:var(--md-on-surface-variant);">.ttf / .otf / .woff / .woff2 \u5355\u6587\u4EF6\uFF0C\u6216 .zip \u591A\u5B57\u91CD\u5B57\u4F53\u5305</span>
           </span>
         </button>
@@ -331,9 +331,9 @@ import{dom as $e}from"./dom.js";import{ICONS as S}from"./icons.js";import{AOSP_I
            \u8DEF\u5F84\u6620\u5C04\uFF1B\u672C sheet \u5373\u4E8C\u7EA7\u83DC\u5355\u5143\uFF0C\u53CC\u8282\u5185\u70B9\u9009\u5373\u65F6\u5E94\u7528\u3001\u9501\u5B9A\u5C4F\u5B9E\u65F6\u53CD\u6620\uFF09\u3002
            \u5199\u8DEF\u5F84 window.__lockClockFaces\uFF08lock-screen.js \u66B4\u9732\u552F\u4E00\u6301\u4E45\u5316\u5165\u53E3\uFF0C\u96F6 import\uFF09\u3002 -->
       <div class="theme-section" style="margin-bottom:20px;" data-test="lockclock-section">
-        <div class="theme-section-label" style="font-size:13px;font-weight:600;color:var(--md-primary);margin:0 4px 8px;">\u9501\u5C4F\u65F6\u949F</div>
+        <div class="theme-section-label" style="font-size:13px;font-weight:500;color:var(--md-primary);margin:0 4px 8px;">\u9501\u5C4F\u65F6\u949F</div>
         <div style="background:var(--md-surface-container,#232529);border-radius:18px;padding:12px 16px;">
-          <div style="font-size:14px;font-weight:600;color:var(--md-on-surface);margin-bottom:10px;">\u65F6\u949F\u6837\u5F0F</div>
+          <div style="font-size:14px;font-weight:500;color:var(--md-on-surface);margin-bottom:10px;">\u65F6\u949F\u6837\u5F0F</div>
           <div id="lockFaceGrid" data-test="lockface-grid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;"></div>
           <!-- v11.50 #101\uFF1AAI \u751F\u6210\u8868\u76D8\u9762\u677F\uFF08\u751F\u6210\u7ED3\u679C\u843D CLOCK_FACES \u7B2C 5 \u8138 custom\u2014\u2014\u5355\u4E00\u72B6\u6001\u6E90\uFF09 -->
           <div id="watchfaceGenPanel" data-test="watchface-gen-panel" style="margin-top:10px;"></div>
@@ -342,7 +342,7 @@ import{dom as $e}from"./dom.js";import{ICONS as S}from"./icons.js";import{AOSP_I
           </div>
         </div>
         <div style="background:var(--md-surface-container,#232529);border-radius:18px;padding:12px 16px;margin-top:10px;">
-          <div style="font-size:14px;font-weight:600;color:var(--md-on-surface);margin-bottom:10px;">\u65F6\u949F\u5B57\u4F53</div>
+          <div style="font-size:14px;font-weight:500;color:var(--md-on-surface);margin-bottom:10px;">\u65F6\u949F\u5B57\u4F53</div>
           <div id="clockFontGrid" data-test="clockfont-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;"></div>
           <div class="theme-section-hint" style="font-size:11px;color:var(--md-on-surface-variant);margin:8px 2px 0;opacity:0.8;line-height:1.6;">
             \u4E0E\u65F6\u949F\u5E94\u7528\u5B57\u4F53\u9009\u62E9\u5171\u7528\u540C\u4E00\u5B58\u50A8\uFF08\u4E00\u5904\u5B9E\u73B0\u4E09\u5904\u5F15\u7528\uFF09\uFF1B\u9884\u89C8 10:08 \u5B9E\u65F6\u6E32\u67D3\uFF0C
@@ -364,7 +364,7 @@ import{dom as $e}from"./dom.js";import{ICONS as S}from"./icons.js";import{AOSP_I
       <div class="wallpaper-thumb-card proc-card ${m===0?"proc-hero":""} ${u.id===a?"active":""}" data-proc="${u.id}" style="cursor:pointer;position:relative;border-radius:14px;overflow:hidden;border:1.5px solid ${u.id===a?"hsl(var(--md-h,215) 85% 60%)":"transparent"};background:var(--md-surface-container-high,#2f3136);">
         <div data-proc-thumb="${u.id}" style="height:86px;background-color:var(--md-surface-container-high,#2f3136);background-size:cover;background-position:center;"></div>
         <div style="padding:8px 10px;display:flex;justify-content:space-between;align-items:center;">
-          <span style="font-size:12px;font-weight:600;color:var(--md-on-surface);">${u.name}</span>
+          <span style="font-size:12px;font-weight:500;color:var(--md-on-surface);">${u.name}</span>
           <span style="font-size:9px;padding:2px 5px;border-radius:4px;background:hsl(var(--md-h,215) 80% 55% / 0.2);color:hsl(var(--md-h,215) 85% 65%);font-weight:700;">LIVE</span>
         </div>
       </div>
@@ -373,7 +373,7 @@ import{dom as $e}from"./dom.js";import{ICONS as S}from"./icons.js";import{AOSP_I
         <div style="height:90px;background-size:cover;background-position:center;background-image:url('${a.url}');"></div>
         <div style="padding:6px 8px;font-size:11px;font-weight:500;color:var(--md-on-surface);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${a.name}</div>
       </div>
-    `).join(""),le.querySelectorAll(".wallpaper-thumb-card").forEach(a=>{a.addEventListener("click",()=>{const o=parseInt(a.dataset.idx,10),s=PRESET_WALLPAPERS[o];if(s){K(),qe(),J(),Le(),$e.desktop.style.backgroundImage=`url('${s.url}')`;try{localStorage.setItem("aosp-desktop:wallpaper",s.url)}catch{}applyThemeHue(s.hue,!0),document.querySelectorAll("iframe").forEach(d=>{try{d.contentWindow.postMessage({type:"set-wallpaper",url:s.url},"*")}catch{}}),window.showSystemToast&&window.showSystemToast(`\u5DF2\u5E94\u7528\u58C1\u7EB8: ${s.name}`,S.palette),t(),$&&$.querySelectorAll("[data-proc]").forEach(d=>{d.style.borderColor="transparent"})}})}));const Se=e.querySelector("#setUploadBtn");Se&&Se.addEventListener("click",()=>{_e()});const ke=e.querySelector("#setFontUploadBtn");ke&&ke.addEventListener("click",()=>{tt()});const Ee=e.querySelector("#setFontClearBtn");Ee&&Ee.addEventListener("click",async()=>{await at(),window.showSystemToast&&window.showSystemToast("\u5DF2\u6062\u590D\u9ED8\u8BA4\u5B57\u4F53",S.folder),t()});const Te=()=>{if(!e.isConnected){window.removeEventListener("font-changed",Te);return}t()};window.addEventListener("font-changed",Te);const Ze=()=>{if(!e.isConnected)return;const a=e.querySelector("#setDynamicGrid"),o=A();a&&a.querySelectorAll("[data-proc]").forEach(s=>{const d=s.dataset.proc===o&&!(window.__videoWallpaper&&window.__videoWallpaper.isVideoActive());s.style.borderColor=d?"hsl(var(--md-h,215) 85% 60%)":"transparent"}),t()};window.addEventListener("wallpaper-changed",Ze);const G=e.querySelector("#lockFaceGrid"),H=()=>{if(!G)return;let a="double";try{a=JSON.parse(localStorage.getItem(dt)||"{}").id||"double"}catch{}G.innerHTML=Me.map(o=>{const s=o.id===a,d=pt(o,{date:new Date,size:"small",customConfig:o.id==="custom"?L.getConfig():null});return'<button data-lockface="'+o.id+'" data-test="lockface-'+o.id+'" aria-label="\u9501\u5C4F\u65F6\u949F\u6837\u5F0F '+o.label+'" style="display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px 8px;border-radius:14px;border:2px solid '+(s?"hsl(var(--md-h,215) 85% 60%)":"transparent")+";background:"+(s?"hsl(var(--md-h,215) 80% 55% / 0.12)":"var(--md-surface-container-high,rgba(255,255,255,0.05))")+';cursor:pointer;color:var(--md-on-surface);"><span style="display:flex;align-items:center;justify-content:center;height:52px;width:100%;font-size:19px;line-height:1.1;overflow:hidden;">'+d+'</span><span style="font-size:11px;font-weight:600;">'+o.label+"</span></button>"}).join(""),G.querySelectorAll('[data-face="analog"]').forEach(o=>{o.style.setProperty("--analog-size","44px")})};H(),G&&G.addEventListener("click",a=>{const o=a.target.closest("[data-lockface]");if(!o)return;const s=o.getAttribute("data-lockface");if(window.__lockClockFaces&&window.__lockClockFaces.setFace){window.__lockClockFaces.setFace(s);const d=Me.find(y=>y.id===s);window.showSystemToast&&d&&window.showSystemToast("\u9501\u5C4F\u65F6\u949F\u6837\u5F0F\uFF1A"+d.label)}H()});const U=e.querySelector("#watchfaceGenPanel"),de=()=>{if(!U)return;const a=L.getConfig(),o=L.getLocks();U.innerHTML='<div style="border:1px solid var(--md-outline-variant,rgba(255,255,255,0.08));border-radius:14px;padding:10px 12px;"><div style="display:flex;align-items:center;gap:8px;"><span style="font-size:12px;color:var(--md-on-surface-variant);flex:1;min-width:0;">AI \u751F\u6210\u8868\u76D8 \xB7 seed '+a.seed+'\uFF08\u53EF\u590D\u73B0\uFF09</span><button data-wfgen="reroll" data-test="watchface-gen-btn" style="flex:none;padding:6px 14px;border-radius:999px;border:none;background:hsl(var(--md-h,215) 80% 60%);color:#fff;font-size:12px;font-weight:600;cursor:pointer;">\u91CD\u65B0\u751F\u6210</button></div><div style="display:flex;flex-wrap:wrap;gap:6px;padding-top:8px;">'+yt.map(s=>{const d=o[s.key]!==void 0;return'<button data-wfdim="'+s.key+'" data-test="watchface-lock-'+s.key+'" aria-pressed="'+d+'" aria-label="\u9501\u5B9A\u7EF4\u5EA6 '+s.label+'" style="padding:5px 10px;border-radius:999px;border:1px solid '+(d?"hsl(var(--md-h,215) 80% 60%)":"var(--md-outline-variant,rgba(255,255,255,0.14))")+";background:"+(d?"hsl(var(--md-h,215) 80% 55% / 0.16)":"transparent")+';color:var(--md-on-surface);font-size:11px;cursor:pointer;">'+(d?"\u{1F512} ":"")+s.label+"\uFF1A"+gt(s.key,a[s.key])+"</button>"}).join("")+'</div><div style="font-size:10px;color:var(--md-on-surface-variant);opacity:0.75;padding-top:6px;line-height:1.5;">\u70B9\u7EF4\u5EA6\u5361\u9501\u5B9A/\u89E3\u9501\uFF1B\u91CD\u63B7\u4EC5\u968F\u673A\u672A\u9501\u5B9A\u7EF4\u5EA6\uFF1B\u62A4\u680F\u81EA\u52A8\u4FEE\u6B63\u4E0D\u53EF\u8BFB\u7EC4\u5408\u3002\u975E\u771F AI \u6A21\u578B\u2014\u2014\u53C2\u6570\u5316\u751F\u6210\uFF08seed \u53EF\u590D\u73B0\uFF09\u3002</div></div>'};de(),U&&U.addEventListener("click",a=>{const o=a.target.closest("[data-wfdim]");if(o){const d=o.getAttribute("data-wfdim"),y=L.getLocks()[d]!==void 0;L.toggleLock(d,!y),de();return}a.target.closest('[data-wfgen="reroll"]')&&(L.reroll(),window.__lockClockFaces&&window.__lockClockFaces.setFace&&window.__lockClockFaces.setFace("custom"),H(),de(),window.showSystemToast&&window.showSystemToast("\u5DF2\u751F\u6210\u65B0\u8868\u76D8\uFF08seed "+L.getConfig().seed+"\uFF09"))});const O=e.querySelector("#clockFontGrid"),V=()=>{if(!O)return;let a="system";try{a=JSON.parse(localStorage.getItem(ct)||"{}").id||"system"}catch{}O.innerHTML=ze.map(o=>{const s=o.id===a,d=o.id==="user"?"var(--custom-user-font, inherit)":o.family?"'"+o.family+"','RobotoFlex',monospace":"inherit",y=o.id==="user"?X()?"\u5DF2\u5BFC\u5165\uFF1A"+X():"\u672A\u5BFC\u5165\uFF08\u4E0A\u65B9\u5BFC\u5165\u533A\uFF09":o.note;return'<button data-clockfont="'+o.id+'" data-test="clockfont-'+o.id+'" aria-label="\u65F6\u949F\u5B57\u4F53 '+o.label+'" style="display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 6px 8px;border-radius:14px;border:2px solid '+(s?"hsl(var(--md-h,215) 85% 60%)":"transparent")+";background:"+(s?"hsl(var(--md-h,215) 80% 55% / 0.12)":"var(--md-surface-container-high,rgba(255,255,255,0.05))")+';cursor:pointer;color:var(--md-on-surface);min-width:0;"><span style="font-family:'+d+';font-size:24px;line-height:1.15;font-variant-numeric:tabular-nums;">10:08</span><span style="font-size:11px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;">'+o.label+'</span><span style="font-size:9px;color:var(--md-on-surface-variant);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;">'+y+"</span></button>"}).join("")};if(V(),["aclock","acsolid","clockopia","gsflex"].forEach(a=>{xt(a).then(o=>{o&&V()})}),O&&O.addEventListener("click",a=>{const o=a.target.closest("[data-clockfont]");if(!o)return;const s=o.getAttribute("data-clockfont");if(window.__lockClockFaces&&window.__lockClockFaces.setFont){window.__lockClockFaces.setFont(s);const d=ze.find(y=>y.id===s);window.showSystemToast&&d&&window.showSystemToast("\u65F6\u949F\u5B57\u4F53\uFF1A"+d.label)}V()}),O&&!document.getElementById("clockAxesPanel")){const a={ROND:"\u5706\u5EA6",opsz:"\u5149\u5B66\u5C3A\u5BF8",slnt:"\u503E\u659C",wdth:"\u5BBD\u5EA6",wght:"\u5B57\u91CD"},o=Z(),s=p=>(Math.round(p*10)/10).toString();O.insertAdjacentHTML("afterend",`
+    `).join(""),le.querySelectorAll(".wallpaper-thumb-card").forEach(a=>{a.addEventListener("click",()=>{const o=parseInt(a.dataset.idx,10),s=PRESET_WALLPAPERS[o];if(s){K(),qe(),J(),Le(),$e.desktop.style.backgroundImage=`url('${s.url}')`;try{localStorage.setItem("aosp-desktop:wallpaper",s.url)}catch{}applyThemeHue(s.hue,!0),document.querySelectorAll("iframe").forEach(d=>{try{d.contentWindow.postMessage({type:"set-wallpaper",url:s.url},"*")}catch{}}),window.showSystemToast&&window.showSystemToast(`\u5DF2\u5E94\u7528\u58C1\u7EB8: ${s.name}`,S.palette),t(),$&&$.querySelectorAll("[data-proc]").forEach(d=>{d.style.borderColor="transparent"})}})}));const Se=e.querySelector("#setUploadBtn");Se&&Se.addEventListener("click",()=>{_e()});const ke=e.querySelector("#setFontUploadBtn");ke&&ke.addEventListener("click",()=>{tt()});const Ee=e.querySelector("#setFontClearBtn");Ee&&Ee.addEventListener("click",async()=>{await at(),window.showSystemToast&&window.showSystemToast("\u5DF2\u6062\u590D\u9ED8\u8BA4\u5B57\u4F53",S.folder),t()});const Te=()=>{if(!e.isConnected){window.removeEventListener("font-changed",Te);return}t()};window.addEventListener("font-changed",Te);const Ze=()=>{if(!e.isConnected)return;const a=e.querySelector("#setDynamicGrid"),o=A();a&&a.querySelectorAll("[data-proc]").forEach(s=>{const d=s.dataset.proc===o&&!(window.__videoWallpaper&&window.__videoWallpaper.isVideoActive());s.style.borderColor=d?"hsl(var(--md-h,215) 85% 60%)":"transparent"}),t()};window.addEventListener("wallpaper-changed",Ze);const G=e.querySelector("#lockFaceGrid"),H=()=>{if(!G)return;let a="double";try{a=JSON.parse(localStorage.getItem(dt)||"{}").id||"double"}catch{}G.innerHTML=Me.map(o=>{const s=o.id===a,d=pt(o,{date:new Date,size:"small",customConfig:o.id==="custom"?L.getConfig():null});return'<button data-lockface="'+o.id+'" data-test="lockface-'+o.id+'" aria-label="\u9501\u5C4F\u65F6\u949F\u6837\u5F0F '+o.label+'" style="display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px 8px;border-radius:14px;border:2px solid '+(s?"hsl(var(--md-h,215) 85% 60%)":"transparent")+";background:"+(s?"hsl(var(--md-h,215) 80% 55% / 0.12)":"var(--md-surface-container-high,rgba(255,255,255,0.05))")+';cursor:pointer;color:var(--md-on-surface);"><span style="display:flex;align-items:center;justify-content:center;height:52px;width:100%;font-size:19px;line-height:1.1;overflow:hidden;">'+d+'</span><span style="font-size:11px;font-weight:500;">'+o.label+"</span></button>"}).join(""),G.querySelectorAll('[data-face="analog"]').forEach(o=>{o.style.setProperty("--analog-size","44px")})};H(),G&&G.addEventListener("click",a=>{const o=a.target.closest("[data-lockface]");if(!o)return;const s=o.getAttribute("data-lockface");if(window.__lockClockFaces&&window.__lockClockFaces.setFace){window.__lockClockFaces.setFace(s);const d=Me.find(y=>y.id===s);window.showSystemToast&&d&&window.showSystemToast("\u9501\u5C4F\u65F6\u949F\u6837\u5F0F\uFF1A"+d.label)}H()});const U=e.querySelector("#watchfaceGenPanel"),de=()=>{if(!U)return;const a=L.getConfig(),o=L.getLocks();U.innerHTML='<div style="border:1px solid var(--md-outline-variant,rgba(255,255,255,0.08));border-radius:14px;padding:10px 12px;"><div style="display:flex;align-items:center;gap:8px;"><span style="font-size:12px;color:var(--md-on-surface-variant);flex:1;min-width:0;">AI \u751F\u6210\u8868\u76D8 \xB7 seed '+a.seed+'\uFF08\u53EF\u590D\u73B0\uFF09</span><button data-wfgen="reroll" data-test="watchface-gen-btn" style="flex:none;padding:6px 14px;border-radius:999px;border:none;background:hsl(var(--md-h,215) 80% 60%);color:#fff;font-size:12px;font-weight:500;cursor:pointer;">\u91CD\u65B0\u751F\u6210</button></div><div style="display:flex;flex-wrap:wrap;gap:6px;padding-top:8px;">'+yt.map(s=>{const d=o[s.key]!==void 0;return'<button data-wfdim="'+s.key+'" data-test="watchface-lock-'+s.key+'" aria-pressed="'+d+'" aria-label="\u9501\u5B9A\u7EF4\u5EA6 '+s.label+'" style="padding:5px 10px;border-radius:999px;border:1px solid '+(d?"hsl(var(--md-h,215) 80% 60%)":"var(--md-outline-variant,rgba(255,255,255,0.14))")+";background:"+(d?"hsl(var(--md-h,215) 80% 55% / 0.16)":"transparent")+';color:var(--md-on-surface);font-size:11px;cursor:pointer;">'+(d?"\u{1F512} ":"")+s.label+"\uFF1A"+gt(s.key,a[s.key])+"</button>"}).join("")+'</div><div style="font-size:10px;color:var(--md-on-surface-variant);opacity:0.75;padding-top:6px;line-height:1.5;">\u70B9\u7EF4\u5EA6\u5361\u9501\u5B9A/\u89E3\u9501\uFF1B\u91CD\u63B7\u4EC5\u968F\u673A\u672A\u9501\u5B9A\u7EF4\u5EA6\uFF1B\u62A4\u680F\u81EA\u52A8\u4FEE\u6B63\u4E0D\u53EF\u8BFB\u7EC4\u5408\u3002\u975E\u771F AI \u6A21\u578B\u2014\u2014\u53C2\u6570\u5316\u751F\u6210\uFF08seed \u53EF\u590D\u73B0\uFF09\u3002</div></div>'};de(),U&&U.addEventListener("click",a=>{const o=a.target.closest("[data-wfdim]");if(o){const d=o.getAttribute("data-wfdim"),y=L.getLocks()[d]!==void 0;L.toggleLock(d,!y),de();return}a.target.closest('[data-wfgen="reroll"]')&&(L.reroll(),window.__lockClockFaces&&window.__lockClockFaces.setFace&&window.__lockClockFaces.setFace("custom"),H(),de(),window.showSystemToast&&window.showSystemToast("\u5DF2\u751F\u6210\u65B0\u8868\u76D8\uFF08seed "+L.getConfig().seed+"\uFF09"))});const O=e.querySelector("#clockFontGrid"),V=()=>{if(!O)return;let a="system";try{a=JSON.parse(localStorage.getItem(ct)||"{}").id||"system"}catch{}O.innerHTML=ze.map(o=>{const s=o.id===a,d=o.id==="user"?"var(--custom-user-font, inherit)":o.family?"'"+o.family+"','RobotoFlex',monospace":"inherit",y=o.id==="user"?X()?"\u5DF2\u5BFC\u5165\uFF1A"+X():"\u672A\u5BFC\u5165\uFF08\u4E0A\u65B9\u5BFC\u5165\u533A\uFF09":o.note;return'<button data-clockfont="'+o.id+'" data-test="clockfont-'+o.id+'" aria-label="\u65F6\u949F\u5B57\u4F53 '+o.label+'" style="display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 6px 8px;border-radius:14px;border:2px solid '+(s?"hsl(var(--md-h,215) 85% 60%)":"transparent")+";background:"+(s?"hsl(var(--md-h,215) 80% 55% / 0.12)":"var(--md-surface-container-high,rgba(255,255,255,0.05))")+';cursor:pointer;color:var(--md-on-surface);min-width:0;"><span style="font-family:'+d+';font-size:24px;line-height:1.15;font-variant-numeric:tabular-nums;">10:08</span><span style="font-size:11px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;">'+o.label+'</span><span style="font-size:9px;color:var(--md-on-surface-variant);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;">'+y+"</span></button>"}).join("")};if(V(),["aclock","acsolid","clockopia","gsflex"].forEach(a=>{xt(a).then(o=>{o&&V()})}),O&&O.addEventListener("click",a=>{const o=a.target.closest("[data-clockfont]");if(!o)return;const s=o.getAttribute("data-clockfont");if(window.__lockClockFaces&&window.__lockClockFaces.setFont){window.__lockClockFaces.setFont(s);const d=ze.find(y=>y.id===s);window.showSystemToast&&d&&window.showSystemToast("\u65F6\u949F\u5B57\u4F53\uFF1A"+d.label)}V()}),O&&!document.getElementById("clockAxesPanel")){const a={ROND:"\u5706\u5EA6",opsz:"\u5149\u5B66\u5C3A\u5BF8",slnt:"\u503E\u659C",wdth:"\u5BBD\u5EA6",wght:"\u5B57\u91CD"},o=Z(),s=p=>(Math.round(p*10)/10).toString();O.insertAdjacentHTML("afterend",`
       <style>
         /* \u4E94\u8F74\u6ED1\u6746\uFF1A\u7AD6\u6761\u624B\u67C4\uFF08\u94C1\u5F8B\u5408\u89C4\u2014\u20144dp \u5BBD 44dp \u9AD8\u5706\u89D2\u6761\uFF0C\u975E\u9ED8\u8BA4\u5706\u70B9\uFF09 */
         /* 2026-12-12 \u5168\u5E93\u53BB\u65E7\u6539\u65B0\uFF1A.axis-slider \u81EA\u5B9A\u4E49 6\xD740 \u7AD6\u67C4 / 4px \u8F68\u9053\u6574\u6BB5\u9000\u5F79\uFF0C
@@ -387,7 +387,7 @@ import{dom as $e}from"./dom.js";import{ICONS as S}from"./icons.js";import{AOSP_I
       </style>
       <div id="clockAxesPanel" data-test="clock-axes-panel" style="margin-top:14px;padding:14px;border-radius:16px;background:var(--md-surface-container-low,rgba(128,128,128,0.06));">
         <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;">
-          <div style="font-size:13px;font-weight:600;color:var(--md-on-surface);">\u4E94\u8F74\u81EA\u7531\u8C03\u8282<span style="font-size:10.5px;font-weight:400;color:var(--md-on-surface-variant);margin-left:8px;">Google Sans Flex \u53EF\u53D8\u5B57\u4F53 \xB7 \u9501\u5C4F\u5927\u65F6\u949F\u4E0E\u65F6\u949F\u5E94\u7528\u5168\u5C40\u540C\u6B65</span></div>
+          <div style="font-size:13px;font-weight:500;color:var(--md-on-surface);">\u4E94\u8F74\u81EA\u7531\u8C03\u8282<span style="font-size:10.5px;font-weight:400;color:var(--md-on-surface-variant);margin-left:8px;">Google Sans Flex \u53EF\u53D8\u5B57\u4F53 \xB7 \u9501\u5C4F\u5927\u65F6\u949F\u4E0E\u65F6\u949F\u5E94\u7528\u5168\u5C40\u540C\u6B65</span></div>
           <button id="axesResetBtn" data-test="axes-reset" style="border:none;background:transparent;color:var(--md-primary);font-size:11.5px;cursor:pointer;flex-shrink:0;">\u6062\u590D\u9ED8\u8BA4</button>
         </div>
         <div style="display:flex;align-items:center;gap:16px;margin:10px 0 12px;">

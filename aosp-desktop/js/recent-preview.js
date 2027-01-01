@@ -83,8 +83,8 @@ export function buildColdTaskHTML(app, statusBarHTML, navBarHTML) {
       ${statusBarHTML}
       <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;">
         <div style="width:84px;height:84px;opacity:0.94;">${iconHTML}</div>
-        <div style="font-size:17px;font-weight:600;color:var(--md-on-surface,#fff);">${app.name}</div>
-        <div style="font-size:11px;font-weight:600;letter-spacing:0.4px;color:var(--md-on-surface-variant,#9a9b9e);background:rgba(255,255,255,0.07);padding:4px 12px;border-radius:999px;">未在运行</div>
+        <div style="font-size:17px;font-weight:500;color:var(--md-on-surface,#fff);">${app.name}</div>
+        <div style="font-size:11px;font-weight:500;letter-spacing:0.4px;color:var(--md-on-surface-variant,#9a9b9e);background:rgba(255,255,255,0.07);padding:4px 12px;border-radius:999px;">未在运行</div>
       </div>
       ${navBarHTML}
     </div>
@@ -230,7 +230,7 @@ export function getAppPreviewContentHTML(app, baseW, baseH) {
   return `
     <div style="width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--md-surface,#121418);">
       <div style="width:72px;height:72px;margin-bottom:14px;">${iconHTML}</div>
-      <div style="font-size:18px;font-weight:600;color:var(--md-on-surface,#fff);">${app.name}</div>
+      <div style="font-size:18px;font-weight:500;color:var(--md-on-surface,#fff);">${app.name}</div>
     </div>
   `;
 }

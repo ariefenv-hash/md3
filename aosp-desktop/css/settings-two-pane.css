@@ -90,7 +90,7 @@ body.light-theme {
 /* 分组标题与分组卡（窄态沿用 md3-card 语言） */
 .tp-group {
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--md-primary, hsl(var(--md-h, 215) 80% 32%));
   margin: 0 12px 8px;
   letter-spacing: 0.3px;
@@ -303,7 +303,7 @@ background: color-mix(in srgb, var(--md-primary, #7df8db) 26%, transparent);
 }
 .tp-empty .tp-empty-t {
   font-size: 15px;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--md-on-surface-variant, #9a9b9e);
 }
 .tp-empty .tp-empty-s {

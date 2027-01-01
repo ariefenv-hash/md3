@@ -222,7 +222,7 @@ describe('v7.69 · D 文件应用 UI 全面增强（源码锚定）', () => {
     expect(filesCss).toContain('@keyframes fjBarGo { from { transform: scaleX(0); } }');
     expect(filesCss).not.toContain('transition: width');
     expect(filesCss).toContain('.fj-crumbs {');
-    expect(filesCss).toContain('.fj-crumb.cur { color: var(--md-on-surface, #e3e3e3); font-weight: 600; }');
+    expect(filesCss).toContain('.fj-crumb.cur { color: var(--md-on-surface, #e3e3e3); font-weight: 500; }');
     expect(filesCss).toContain('.fj-gitem .gcnt {');
     expect(filesCss).toContain('.fj-screen.on.fj-ax-l { animation: fjAxL 0.32s cubic-bezier(0.2, 0, 0.1, 1); }');
     expect(filesCss).toContain('@keyframes fjAxR { from { opacity: 0; transform: translateX(-28px); } }');

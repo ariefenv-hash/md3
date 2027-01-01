@@ -1339,3 +1339,25 @@ SpringAnimation/Choreographer → rAF + 1/240s 子步解析积分；mainHandler.
 **四项裁决固化在生成件 `verdicts` 段**（后续批次不得凭感觉改）：字体族 Google Sans Text + 系统中文无衬线回退；emphasized 15 样式本批不启用；多字重走数值 `font-weight`、六轴原件只补齐不接入；断点权威 600/840/1200/1600dp，760px 为 9.3 真值分栏适配面显式豁免。
 
 **验收**：守护 12/12（含聚类纯函数、基线自洽、双路径负向钩子、package 挂闸）；生成件 `--check` 逐字节一致；`check:typography` 挂进 npm 门禁；CI 侧 `npx vitest run` 会实跑 `--check`。本批**零视觉改动、零既有阈值改动**。
+
+#### §7.41 P1 第一批：15 baseline 令牌真源 + 全库字重收敛 + 等值令牌化打样
+
+**用户裁决**：按上轮四项倾向继续，P0 之后开工 P1。
+
+**① 令牌真源落地**：`apps/_shared/md3-tokens.css`（唯一真源）与 `css/md3-theme.css`（宿主镜像，头注「禁止单改」）各写 **75 个 `--md-typescale-<scale>-{font,line-height,size,tracking,weight}`**，15 baseline 档取 M3 权威值表逐字；font 轴统一 `var(--md-font)`（两层解析同栈），weight 轴只取 400/500/700。**T3 达标**（0→75）。
+
+判据精确化两处，不改目标：
+- T3 由「定义次数」改为**唯一定义数**——真源与镜像逐值同步本就会各出现一次，计唯一名才等于 15×5，镜像同步不虚增达标。
+- T5 剥离 `--md-typescale-*` 定义行（15 档 × 3 个 px 轴 × 两层 = 90 处权威值表本身），否则令牌层落地反被「单调守护」判为回退；同 S6 真值 easing 豁免口径。
+
+**② 全库字重收敛**：433 处越界数值字重按语义映射（`600→500` 377、`800/900→700` 49、`300/200/100→400` 6、`450→500` 1），覆盖 83 个文件；**排除 `apps/clock-app/` 3 处**（9.3 真值还原面，P3 独立车道，`clock93-aosp17-truth` 有 `not.toContain('font-weight: 700')` 守卫）。@font-face 范围描述符 `100 700` / `100 1000` 不是纯数值，生成器判据本就不计，未动。T2 **436→3**（收敛中，剩 3 处属 P3 车道，不降级判据）。重锚一处：`opfs-files.test.js` 的 `.fj-crumb.cur` 由 600 → 500，按真值改，零断言删除。
+
+**③ 第一批等值令牌化**：`reminders / translate / threes` 三个 iframe 应用共 **105 处**四轴声明换成 `var(--md-typescale-*-{size,line-height,tracking,weight})`，全部取**精确等值**（如 `12px` → `--md-typescale-body-small-size`=12px），零视觉漂移、零 DOM 契约改动。T6 0→3（收敛中）；T1 156→162（var 名作为新唯一值入账，待后续批次整档收敛）；T5 12458→12378。
+
+**抓到并修掉的真问题：T0 基线被并发测试的负向钩子污染并随 `53275a4` 上线**。首版 `typography-scale.test.js` 的 D 组钩子直接改写仓库基线文件、靠 `finally` 恢复；本地全量 vitest 与定向集合并发跑同一测试文件时两进程互相覆盖，最终落盘的是「朝目标方向偏移 10」的假基线（含 `T3:-10` / `T6:-10`），而这类假基线恰好会被回退闸放行，所以 T0 汇报「12/12、`--check` 通过」时没暴露。后果是闸被放宽 10 且开卡值失真。修法：生成器支持 `TYPOGRAPHY_BASELINE` 指向临时副本，钩子改在 `mkdtempSync` 的 OS 临时目录内注入与判红，**仓库基线全程只读**、并发安全，并加「仓库基线逐字节未变」「各维非负、方向与生成器一致」两条硬断言；收敛后用 `--write-baseline` 显式更新为真值（162/3/75/21/12378/3），闸比污染版更紧。
+
+**实拍**：新探针 `scripts/e2e-typography-t1.mjs`（`e2e:typography`）无头 Chromium 412×915 跑 4 应用 + 宿主：令牌 `--md-typescale-body-small-size` 在 iframe 内解析 `12px`、宿主镜像 `500`/`14px` 生效、computed 字重仅 400/500/700、零横向溢出、零 pageerror，`PASS`。calculator 的 `<strong>` 经 Tailwind reset `font-weight:bolder` 相对父级解析为 900，属 HTML 语义而非源码自造字重声明（T2 扫源码文本本就不计），**登记豁免不改 DOM 契约**，探针如实输出 `bolder豁免=1`。
+
+**验收**：定向 8 文件 116/116（修锚后）、守护 12/12 单跑、十项门禁 + typecheck、全集生成件 `--check` 零漂移、`build` / `verify-dist` / `e2e-dist 38/38`；达标 **1/6**（T3），其余五维由更紧的基线闸守护。
+
+**剩余批次**：T1 需把 156 唯一字号按档归并（938 处整数字号可等值令牌化）、T6 要到 80 需四轴大面令牌化、T4 断点 21→5、T2 剩 3 处随 P3 时钟车道。均按「按应用分批、改完即验、不攒批」推进。

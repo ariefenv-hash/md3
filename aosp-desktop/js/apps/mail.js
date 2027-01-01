@@ -63,7 +63,7 @@ export default {
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
                 <div style="display:flex;align-items:center;gap:8px;">
                   <div class="mail-unread" style="width:8px;height:8px;border-radius:50%;background:var(--md-primary);"></div>
-                  <span style="font-size:15px;font-weight:600;color:var(--md-on-surface);">GitHub</span>
+                  <span style="font-size:15px;font-weight:500;color:var(--md-on-surface);">GitHub</span>
                 </div>
                 <span style="font-size:12px;color:var(--md-on-surface-variant);">09:24</span>
               </div>
@@ -75,7 +75,7 @@ export default {
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
                 <div style="display:flex;align-items:center;gap:8px;">
                   <div class="mail-unread" style="width:8px;height:8px;border-radius:50%;background:transparent;"></div>
-                  <span style="font-size:15px;font-weight:600;color:var(--md-on-surface);">Apple / Google Security</span>
+                  <span style="font-size:15px;font-weight:500;color:var(--md-on-surface);">Apple / Google Security</span>
                 </div>
                 <span style="font-size:12px;color:var(--md-on-surface-variant);">昨天</span>
               </div>
@@ -87,7 +87,7 @@ export default {
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
                 <div style="display:flex;align-items:center;gap:8px;">
                   <div class="mail-unread" style="width:8px;height:8px;border-radius:50%;background:transparent;"></div>
-                  <span style="font-size:15px;font-weight:600;color:var(--md-on-surface);">团队周报</span>
+                  <span style="font-size:15px;font-weight:500;color:var(--md-on-surface);">团队周报</span>
                 </div>
                 <span style="font-size:12px;color:var(--md-on-surface-variant);">周一</span>
               </div>
@@ -123,11 +123,11 @@ export default {
       content: `
         <div style="padding:16px 0;">
           <div class="md3-card" style="margin-bottom:16px;">
-            <h2 style="font-size:18px;font-weight:600;line-height:1.4;color:var(--md-on-surface);margin-bottom:10px;">[PR] Fix spring animation overflow bug — approved</h2>
+            <h2 style="font-size:18px;font-weight:500;line-height:1.4;color:var(--md-on-surface);margin-bottom:10px;">[PR] Fix spring animation overflow bug — approved</h2>
             <div style="display:flex;align-items:center;gap:12px;padding-bottom:12px;border-bottom:1px solid var(--md-outline-variant);">
               <div style="width:40px;height:40px;border-radius:50%;background:var(--md-secondary-container);display:flex;align-items:center;justify-content:center;font-size:18px;">${ICONS.code}</div>
               <div style="flex:1;">
-                <div style="font-size:14px;font-weight:600;color:var(--md-on-surface);">GitHub</div>
+                <div style="font-size:14px;font-weight:500;color:var(--md-on-surface);">GitHub</div>
                 <div style="font-size:12px;color:var(--md-on-surface-variant);">noreply@github.com · 09:24</div>
               </div>
             </div>
@@ -147,7 +147,7 @@ export default {
       content: `
         <div style="padding:16px 0;">
           <div class="md3-card">
-            <h2 style="font-size:18px;font-weight:600;line-height:1.4;color:var(--md-on-surface);margin-bottom:12px;">您的账号在新设备上登录</h2>
+            <h2 style="font-size:18px;font-weight:500;line-height:1.4;color:var(--md-on-surface);margin-bottom:12px;">您的账号在新设备上登录</h2>
             <div style="font-size:12px;color:var(--md-on-surface-variant);margin-bottom:16px;">Apple &lt;no_reply@email.apple.com&gt; · 昨天 14:30</div>
             <p style="font-size:14px;line-height:1.6;color:var(--md-on-surface);">尊敬的用户，您的账号已于以下时间在一台新设备上登录：</p>
             <div style="background:var(--md-surface-container-high);border-radius:var(--md-r-md);padding:14px;margin:14px 0;font-size:13px;line-height:1.8;">
@@ -165,10 +165,10 @@ export default {
       content: `
         <div style="padding:16px 0;">
           <div class="md3-card">
-            <h2 style="font-size:18px;font-weight:600;color:var(--md-on-surface);margin-bottom:8px;">第 32 周工作总结与下周计划</h2>
+            <h2 style="font-size:18px;font-weight:500;color:var(--md-on-surface);margin-bottom:8px;">第 32 周工作总结与下周计划</h2>
             <div style="font-size:12px;color:var(--md-on-surface-variant);margin-bottom:16px;">团队周报 &lt;team@company.com&gt; · 周一 10:00</div>
             <div style="font-size:14px;line-height:1.6;color:var(--md-on-surface);">
-              <div style="font-weight:600;color:var(--md-primary);margin-bottom:6px;">本周核心成果：</div>
+              <div style="font-weight:500;color:var(--md-primary);margin-bottom:6px;">本周核心成果：</div>
               <p>1. 桌面模拟器动画引擎重构，实现几何无畸变弹簧回归<br>2. 图标长按拖拽重构，提升 120fps 渲染流畅度<br>3. 文件夹内打开应用保留展开状态并在关闭时准确归位<br>4. Material Design 3 表达性滑块深度适配</p>
             </div>
           </div>

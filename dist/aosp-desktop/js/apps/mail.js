@@ -12,7 +12,7 @@ import{ICONS as o}from"../icons.js";window.__mailFabMenu=function(t){var i=t.clo
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
                 <div style="display:flex;align-items:center;gap:8px;">
                   <div class="mail-unread" style="width:8px;height:8px;border-radius:50%;background:var(--md-primary);"></div>
-                  <span style="font-size:15px;font-weight:600;color:var(--md-on-surface);">GitHub</span>
+                  <span style="font-size:15px;font-weight:500;color:var(--md-on-surface);">GitHub</span>
                 </div>
                 <span style="font-size:12px;color:var(--md-on-surface-variant);">09:24</span>
               </div>
@@ -24,7 +24,7 @@ import{ICONS as o}from"../icons.js";window.__mailFabMenu=function(t){var i=t.clo
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
                 <div style="display:flex;align-items:center;gap:8px;">
                   <div class="mail-unread" style="width:8px;height:8px;border-radius:50%;background:transparent;"></div>
-                  <span style="font-size:15px;font-weight:600;color:var(--md-on-surface);">Apple / Google Security</span>
+                  <span style="font-size:15px;font-weight:500;color:var(--md-on-surface);">Apple / Google Security</span>
                 </div>
                 <span style="font-size:12px;color:var(--md-on-surface-variant);">\u6628\u5929</span>
               </div>
@@ -36,7 +36,7 @@ import{ICONS as o}from"../icons.js";window.__mailFabMenu=function(t){var i=t.clo
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
                 <div style="display:flex;align-items:center;gap:8px;">
                   <div class="mail-unread" style="width:8px;height:8px;border-radius:50%;background:transparent;"></div>
-                  <span style="font-size:15px;font-weight:600;color:var(--md-on-surface);">\u56E2\u961F\u5468\u62A5</span>
+                  <span style="font-size:15px;font-weight:500;color:var(--md-on-surface);">\u56E2\u961F\u5468\u62A5</span>
                 </div>
                 <span style="font-size:12px;color:var(--md-on-surface-variant);">\u5468\u4E00</span>
               </div>
@@ -68,11 +68,11 @@ import{ICONS as o}from"../icons.js";window.__mailFabMenu=function(t){var i=t.clo
       `},{title:"\u90AE\u4EF6\u8BE6\u60C5",content:`
         <div style="padding:16px 0;">
           <div class="md3-card" style="margin-bottom:16px;">
-            <h2 style="font-size:18px;font-weight:600;line-height:1.4;color:var(--md-on-surface);margin-bottom:10px;">[PR] Fix spring animation overflow bug \u2014 approved</h2>
+            <h2 style="font-size:18px;font-weight:500;line-height:1.4;color:var(--md-on-surface);margin-bottom:10px;">[PR] Fix spring animation overflow bug \u2014 approved</h2>
             <div style="display:flex;align-items:center;gap:12px;padding-bottom:12px;border-bottom:1px solid var(--md-outline-variant);">
               <div style="width:40px;height:40px;border-radius:50%;background:var(--md-secondary-container);display:flex;align-items:center;justify-content:center;font-size:18px;">${o.code}</div>
               <div style="flex:1;">
-                <div style="font-size:14px;font-weight:600;color:var(--md-on-surface);">GitHub</div>
+                <div style="font-size:14px;font-weight:500;color:var(--md-on-surface);">GitHub</div>
                 <div style="font-size:12px;color:var(--md-on-surface-variant);">noreply@github.com \xB7 09:24</div>
               </div>
             </div>
@@ -88,7 +88,7 @@ import{ICONS as o}from"../icons.js";window.__mailFabMenu=function(t){var i=t.clo
       `},{title:"Apple ID \u901A\u77E5",content:`
         <div style="padding:16px 0;">
           <div class="md3-card">
-            <h2 style="font-size:18px;font-weight:600;line-height:1.4;color:var(--md-on-surface);margin-bottom:12px;">\u60A8\u7684\u8D26\u53F7\u5728\u65B0\u8BBE\u5907\u4E0A\u767B\u5F55</h2>
+            <h2 style="font-size:18px;font-weight:500;line-height:1.4;color:var(--md-on-surface);margin-bottom:12px;">\u60A8\u7684\u8D26\u53F7\u5728\u65B0\u8BBE\u5907\u4E0A\u767B\u5F55</h2>
             <div style="font-size:12px;color:var(--md-on-surface-variant);margin-bottom:16px;">Apple &lt;no_reply@email.apple.com&gt; \xB7 \u6628\u5929 14:30</div>
             <p style="font-size:14px;line-height:1.6;color:var(--md-on-surface);">\u5C0A\u656C\u7684\u7528\u6237\uFF0C\u60A8\u7684\u8D26\u53F7\u5DF2\u4E8E\u4EE5\u4E0B\u65F6\u95F4\u5728\u4E00\u53F0\u65B0\u8BBE\u5907\u4E0A\u767B\u5F55\uFF1A</p>
             <div style="background:var(--md-surface-container-high);border-radius:var(--md-r-md);padding:14px;margin:14px 0;font-size:13px;line-height:1.8;">
@@ -102,10 +102,10 @@ import{ICONS as o}from"../icons.js";window.__mailFabMenu=function(t){var i=t.clo
       `},{title:"\u56E2\u961F\u5468\u62A5",content:`
         <div style="padding:16px 0;">
           <div class="md3-card">
-            <h2 style="font-size:18px;font-weight:600;color:var(--md-on-surface);margin-bottom:8px;">\u7B2C 32 \u5468\u5DE5\u4F5C\u603B\u7ED3\u4E0E\u4E0B\u5468\u8BA1\u5212</h2>
+            <h2 style="font-size:18px;font-weight:500;color:var(--md-on-surface);margin-bottom:8px;">\u7B2C 32 \u5468\u5DE5\u4F5C\u603B\u7ED3\u4E0E\u4E0B\u5468\u8BA1\u5212</h2>
             <div style="font-size:12px;color:var(--md-on-surface-variant);margin-bottom:16px;">\u56E2\u961F\u5468\u62A5 &lt;team@company.com&gt; \xB7 \u5468\u4E00 10:00</div>
             <div style="font-size:14px;line-height:1.6;color:var(--md-on-surface);">
-              <div style="font-weight:600;color:var(--md-primary);margin-bottom:6px;">\u672C\u5468\u6838\u5FC3\u6210\u679C\uFF1A</div>
+              <div style="font-weight:500;color:var(--md-primary);margin-bottom:6px;">\u672C\u5468\u6838\u5FC3\u6210\u679C\uFF1A</div>
               <p>1. \u684C\u9762\u6A21\u62DF\u5668\u52A8\u753B\u5F15\u64CE\u91CD\u6784\uFF0C\u5B9E\u73B0\u51E0\u4F55\u65E0\u7578\u53D8\u5F39\u7C27\u56DE\u5F52<br>2. \u56FE\u6807\u957F\u6309\u62D6\u62FD\u91CD\u6784\uFF0C\u63D0\u5347 120fps \u6E32\u67D3\u6D41\u7545\u5EA6<br>3. \u6587\u4EF6\u5939\u5185\u6253\u5F00\u5E94\u7528\u4FDD\u7559\u5C55\u5F00\u72B6\u6001\u5E76\u5728\u5173\u95ED\u65F6\u51C6\u786E\u5F52\u4F4D<br>4. Material Design 3 \u8868\u8FBE\u6027\u6ED1\u5757\u6DF1\u5EA6\u9002\u914D</p>
             </div>
           </div>
