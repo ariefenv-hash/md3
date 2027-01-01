@@ -170,6 +170,31 @@ describe('§7.39 A17 pill：七态定量（EdgePanelParams.kt + dimens.xml + Bac
     expect(js).toContain('return this.onActionUp({ committed: false });');
     expect(js).not.toMatch(/commit\(\) \{[\s\S]{0,500}if \(state === 'ENTRY' \|\| state === 'INACTIVE'\)/);
   });
+  test('㉑ 末区真源同步：触觉 / 弹簧落定监听 / failsafe / alpha 收尾链', () => {
+    // performActivated/DeactivatedHapticFeedback（Controller L968-980）
+    expect(js).toMatch(/haptic\('activate'\); \/\/ performActivatedHapticFeedback/);
+    expect(js).toContain("haptic('deactivate'); // performDeactivatedHapticFeedback");
+    expect(js).toMatch(/previousState !== 'ACTIVE'\) haptic\('activate'\)/);
+    expect(js).toContain('typeof navigator.vibrate');
+    // addAnimationEndListener + scheduleFailsafe / onFailsafe（Controller L1008-1023）
+    expect(js).toContain('function addAnimationEndListener(spring, onEnd)');
+    expect(js).toContain('function scheduleFailsafe()');
+    expect(js).toContain("failsafeId = later(() => updateArrowState('GONE', true), FAILSAFE_DELAY_MS);");
+    expect(js).toContain('function cancelFailsafe()');
+    expect(js).toContain('function onEndSetGoneStateListener()');
+    // tick 落定分派（Choreographer 同构位）
+    expect(js).toMatch(/if \(l\.spring\.settled\(\)\) \{ animEndListeners\.splice\(i, 1\); l\.onEnd\(\); \}/);
+    // playWithBackgroundWidthAnimation 真源：落定监听优先，仅加不上才 failsafe
+    expect(js).toContain('if (!addAnimationEndListener(S.w, onEnd)) scheduleFailsafe();');
+    expect(js).not.toContain('later(onEnd, FAILSAFE_DELAY_MS)');
+    // COMMITTED 非 FLUNG 的 onAlphaEndSetGoneStateListener.runnable
+    expect(js).toContain('if (!addAnimationEndListener(S.ba, onEndSetGoneStateListener)) scheduleFailsafe();');
+    expect(js).not.toContain("later(() => updateArrowState('GONE'), MIN_DURATION_COMMITTED_ANIMATION)");
+    // cancelAllPendingAnimations 同构：清监听
+    expect(js).toContain('animEndListeners.length = 0;');
+    // debug 钩子可观测
+    expect(js).toContain('haptics: hapticCount');
+  });
 });
 
 describe('§7.39 pill：视图/挂钩/压制', () => {

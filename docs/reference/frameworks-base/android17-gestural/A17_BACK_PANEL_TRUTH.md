@@ -104,8 +104,25 @@ GitHub `aosp-mirror` 停更在 A16（2025-11 无 17 tag）。真源取 BFSU / TU
 - 真源 `ACTION_UP` 由 `BackPanelController` 自己决定 FLUNG / COMMITTED / CANCELLED，并经
   `backCallback.triggerBack()` 驱动真实返回；Web 侧关窗/弹页由 `gestures.js` 承担，
   pill 只维护 `triggerBack` 状态位与视觉态。二者统一点见 `backPill.onActionUp()`。
-- `mainHandler.postDelayed` / `InteractionJankMonitor` / `VibratorHelper` / `VelocityTracker`
-  在 Web 侧分别为 `setTimeout` / 无对应物（硬件层）/ `ProgressVelocityTracker` 滑窗。
-- `SpringAnimation` + `Choreographer` → rAF + 解析积分 `k(t−x) − c·2√k·v`，`≤1/240s` 子步稳定化。
-- `viewConfiguration.scaledMinimumFlingVelocity` 属 framework res（`frameworks/base` 仓库外），
+- `mainHandler.postDelayed` → `setTimeout`；物理动画 → rAF + 解析积分（≤1/240s 子步稳定化）；
+  `VelocityTracker` → `ProgressVelocityTracker` 100ms 滑窗（#191 归一化进度速度契约，不编造 `computeCurrentVelocity` 的 native 采样窗）。
+- **触觉**：`VibratorHelper.performHapticFeedback(GESTURE_THRESHOLD_ACTIVATE/_DEACTIVATE)`
+  在 Web 侧用 `navigator.vibrate(10ms / 5ms)` 短脉冲近似（`haptic()`）；Android Chrome 在用户手势期可用，
+  桌面 / 无振动硬件静默忽略。**常量语义无等价物**，属明示适配，不视为常量同构。
+- **`InteractionJankMonitor` / `CUJ_BACK_PANEL_ARROW` / `startTrackingShowBackArrowLatency`**
+  Web 无 CUJ 追踪与 FrameMetrics 等价物，**无对应实现**（不用 PerformanceObserver 伪造 begin/end 语义）。
+- **`viewConfiguration.scaledMinimumFlingVelocity` 属 framework res**（`frameworks/base` 仓库外），
   本快照不含其数值；由宿主注入，不编造。
+
+## 五、§7.39 末区落地（2027-01-01 续二）
+
+| 真源路径 | 实现 | 实证 |
+|---|---|---|
+| `performActivatedHapticFeedback` / `performDeactivatedHapticFeedback`（L968-980）+ FLUNG 非 ACTIVE 补触觉（L933-938） | `haptic('activate' / 'deactivate')` → Vibration API 近似；debug 钩子 `haptics` 计数 | e2e T17：`7→8→9` |
+| `addAnimationEndListener(backgroundWidth, onEndSetGoneStateListener)` + `scheduleFailsafe`（L681-693 / L1008-1023） | `animEndListeners` 在 tick 落定分派；`playWithBackgroundWidthAnimation` 落定优先、仅加不上才 failsafe；`cancelPending()` 同构 `cancelAllPendingAnimations` | e2e T18：CANCELLED 全程 `listeners=1`，443ms 落定 → GONE |
+| `onAlphaEndSetGoneStateListener.runnable`（L224-230，COMMITTED 非 FLUNG 分支） | 80ms 后 `updateRestingArrowDimens()` + 等 `backgroundAlpha` 弹簧落定 → GONE | e2e T19：40ms 登记监听，180ms → GONE |
+
+**仍为明示合规偏离**（复核时按此口径，勿再判"完全同构"）：`entrySeeded` 首帧宽度 snap、
+`setTimeout` 代 `postDelayed`、rAF 自积分代 SpringAnimation、100ms 滑窗代 VelocityTracker、
+贝塞尔牛顿迭代、dt 上限 1/30、`predictiveBackTimestampApi` 恒 true、接线层 `committed:false` 门控、
+以及上列触觉常量近似与 jank 监控缺失。其中 jank 监控缺失与触觉常量语义属**浏览器硬限制**。

@@ -1283,3 +1283,28 @@ SpringAnimation/Choreographer → rAF + 1/240s 子步解析积分；mainHandler.
 - **明示的接线层门控**：真源 FLUNG/COMMITTED 语义即 `triggerBack=true`，而 Web 业务关窗另由 `isCommitRoot` 判定；为避免「球收了页面没退」，`onActionUp({committed:false})` 在分派后把提交侧结果收为 CANCELLED。此为 Controller 无对应物的接线层差异，已在 `A17_BACK_PANEL_TRUTH.md §四` 与实现注释双向登记，**不改既有业务判定**（25% 屏宽 / 归一化速度阈值 400/(412−16)）。
 - **验收**：`tests/back-pill.test.js` 新增 ⑳ 标准入口锚 + 接线层接入锚（22/22）；`e2e-v739` 扩到 **16/16**，新增三条实证：ENTRY flung → FLUNG + triggerBack、ACTIVE `committed:false` → CANCELLED（门控）、ACTIVE `committed:true` → COMMITTED；`e2e-v821` 14/14、定向 123/123、十项门禁、`tsc`、`vite build`、`verify-dist` 五通道、`e2e-dist 38/38` 全绿。生成件按 §7.14 全集再生（`docs/index.md` 递归文件 822→828、`e2e-inventory` 按行数重算，F2 水位 220/5/215/0 不变）。
 - 线上回读：GitHub Pages 直连 403（策略拒绝），改由 API 读 `gh-pages` 树与 blob 实证——线上 `assets/desktop-*.js` 压缩产物含七态 springs 分派表、`INACTIVE`/`FLUNG`/`COMMITTED`/`CANCELLED` 分支、`min(α)` 归一与 `interrupt()`，CI 三检查全绿。
+
+#### §7.39 末区（同窗续二）：收尾节奏与触觉对齐 + 浏览器硬限制定界
+
+**用户裁决**：「把侧边小球的最后区域尽可能地做完，由于浏览器限制实在做不到的直接说明」。
+
+最后区域 = R1–R5 落地后剩下的**明示 Web 平台适配 + 真源收尾分支**。逐分支对账 `updateArrowState` / `playWithBackgroundWidthAnimation` / `DelayedOnAnimationEndListener` 后，把能做的三项做完：
+
+| 项 | 真源 | 此前 | 本批 |
+|---|---|---|---|
+| 触觉 | `performActivated/DeactivatedHapticFeedback`（ACTIVE / INACTIVE / FLUNG 且 prev≠ACTIVE） | 全无 | `haptic()` → `navigator.vibrate(10/5ms)` 近似；debug 计数 |
+| 取消收尾 | `addAnimationEndListener(backgroundWidth, onEndSetGoneStateListener)`；`scheduleFailsafe` 仅加不上时启用 | 恒 `later(onEnd, 350)` 硬等 | `animEndListeners` 由 tick 落定分派；`onEndSetGoneStateListener` / `cancelFailsafe` / `onFailsafe` / `cancelAllPendingAnimations` 同构 |
+| COMMITTED 非 FLUNG | 80ms 后 `onAlphaEndSetGoneStateListener.runnable` → 等 `backgroundAlpha` 落定 → GONE | 裸 80ms → GONE | 80ms 后 `updateRestingArrowDimens()` + alpha 落定监听 + failsafe |
+
+**实跑**：`e2e-v739` 扩到 **19/19**（T17 触觉 `7→8→9`；T18 CANCELLED 全程 `listeners=1`、443ms 落定收 GONE；T19 40ms 登记 alpha 监听、180ms 收 GONE）；单测 ㉑ 末区正向/负向锚（23/23）；`e2e-v821 14/14`；触感在桌面无硬件静默，不改变态机。
+
+**浏览器硬限制（明确做不到，不伪装同构）**：
+1. `InteractionJankMonitor` / `CUJ_BACK_PANEL_ARROW` / `startTrackingShowBackArrowLatency` —— Web 无 CUJ 追踪与 FrameMetrics 等价物，**不实现**（也不拿 PerformanceObserver 伪造 begin/end）。
+2. `HapticFeedbackConstants` 的 `GESTURE_THRESHOLD_ACTIVATE/_DEACTIVATE` 常量语义 —— Vibration API 只有时长参数，已做短脉冲近似，桌面/无振动硬件静默；**属近似，不是常量同构**。
+3. `SpringAnimation` + `Choreographer` 原生物理 —— rAF + 解析积分 `k(t−x) − c·2√k·v`、≤1/240s 子步；`mainHandler.postDelayed` → `setTimeout`。
+4. `VelocityTracker.computeCurrentVelocity` 的 native 采样窗 —— `ProgressVelocityTracker` 100ms 滑窗，与 #191 归一化进度速度契约绑定，不擅自换窗。
+5. `viewConfiguration.scaledMinimumFlingVelocity` 在 framework res（快照外），由宿主 `DISMISS_VEL` 注入。
+
+**仍为明示合规偏离（非浏览器限制，是保留的工程裁决）**：`entrySeeded` 首帧宽度 snap（防 `EDGE_CONFIRM_SLOP` 丢弃输入导致的"刚冒头就没了"，退役会重开闪现风险）、`predictiveBackTimestampApi` 恒 true、贝塞尔牛顿迭代、dt 上限 1/30、`min(α)` 归一除法的 ≤0.001 截断、接线层 `committed:false` 门控（真源 `triggerBack()` 驱动返回，Web 业务关窗由 `isCommitRoot` 判定，防"球收了页面没退"）。清单同步进 `A17_BACK_PANEL_TRUTH.md §四/§五`，复核时按此口径判定，**不再表述为"100% 同构"**。
+
+至此 R0–R5 + ACTION_UP 接线统一 + 收尾节奏/触觉全部落地；pill 这块除上列硬限制与保留裁决外，无剩余可修项。

@@ -365,12 +365,50 @@ let totalTouchDeltaActive = 0, totalTouchDeltaInactive = 0, touchDeltaStartX = 0
 let pastThresholdWhileEntryOrInactiveTime = 0, entryToActiveDelay = 0;
 let prevPreThresholdInterp = 'entryWidth';
 const timers = new Set();
+const animEndListeners = [];   // DynamicAnimation.OnAnimationEndListener 同构（tick 落定分派）
+let failsafeId = 0, hapticCount = 0;
 function later(fn, ms) {
   const id = setTimeout(() => { timers.delete(id); fn(); }, ms);
   timers.add(id);
   return id;
 }
-function cancelPending() { for (const id of timers) clearTimeout(id); timers.clear(); }
+/** cancelAllPendingAnimations（Controller L359-365）：清 timers + 落定监听 + failsafe */
+function cancelPending() {
+  for (const id of timers) clearTimeout(id);
+  timers.clear();
+  animEndListeners.length = 0;
+  failsafeId = 0;
+}
+/** addAnimationEndListener：弹簧已 settled → false（调用方 scheduleFailsafe），否则登记 */
+function addAnimationEndListener(spring, onEnd) {
+  if (spring.settled()) return false;
+  animEndListeners.push({ spring, onEnd });
+  return true;
+}
+/** onEndSetGoneStateListener.runnable（Controller L218-222） */
+function onEndSetGoneStateListener() {
+  cancelFailsafe();
+  updateArrowState('GONE');
+}
+/** scheduleFailsafe / cancelFailsafe / onFailsafe（Controller L1008-1023） */
+function scheduleFailsafe() {
+  cancelFailsafe();
+  failsafeId = later(() => updateArrowState('GONE', true), FAILSAFE_DELAY_MS);
+}
+function cancelFailsafe() {
+  if (failsafeId) { clearTimeout(failsafeId); timers.delete(failsafeId); failsafeId = 0; }
+}
+/**
+ * performActivated/DeactivatedHapticFeedback（Controller L968-980）：
+ * HapticFeedbackConstants.GESTURE_THRESHOLD_ACTIVATE/_DEACTIVATE 在 Web 无常量对应物，
+ * 用 Vibration API 的短促脉冲近似；桌面/无振动硬件时 navigator.vibrate 静默，
+ * 不改变态机。Web 平台适配，不伪装源码语义。
+ */
+function haptic(kind) {
+  hapticCount++;
+  if (typeof navigator === 'undefined' || typeof navigator.vibrate !== 'function') return;
+  try { navigator.vibrate(kind === 'activate' ? 10 : 5); } catch { /* 无振动硬件/被策略拒绝 */ }
+}
 const now = () => performance.now();
 const elapsedTimeSinceEntry = () => now() - gestureEntryTime;
 const elapsedTimeSinceInactive = () => now() - gestureInactiveTime;
@@ -428,6 +466,11 @@ function tick(t) {
   let live = false;
   for (const s of Object.values(S)) { s.step(dt); if (!s.settled()) live = true; }
   render();
+  // DynamicAnimation.OnAnimationEndListener 分派：对应弹簧落定即回调（rAF 等价于 Choreographer）
+  for (let i = animEndListeners.length - 1; i >= 0; i--) {
+    const l = animEndListeners[i];
+    if (l.spring.settled()) { animEndListeners.splice(i, 1); l.onEnd(); }
+  }
   // Web 兜底：收尾态弹簧全部落定即回 GONE（源码由 end listener / failsafe 驱动，
   // 上方 later() 定时器已按 MIN_DURATION_* 落位，此处仅防 rAF 空转）
   if (!live && (state === 'COMMITTED' || state === 'CANCELLED')) {
@@ -641,13 +684,11 @@ function updateArrowStateOnMove(yTranslation, xTranslation) {
   }
 }
 
-/** playWithBackgroundWidthAnimation（Controller L681-693）+ failsafe */
+/** playWithBackgroundWidthAnimation（Controller L681-693）：宽度弹簧落定 → onEnd，否则 failsafe */
 function playWithBackgroundWidthAnimation(onEnd, delay) {
   if (delay === 0) {
     updateRestingArrowDimens();
-    // addAnimationEndListener：宽度弹簧仍在跑 → 落定回调；否则立即执行
-    if (!S.w.settled()) later(onEnd, FAILSAFE_DELAY_MS);
-    else onEnd();
+    if (!addAnimationEndListener(S.w, onEnd)) scheduleFailsafe();
   } else {
     later(() => playWithBackgroundWidthAnimation(onEnd, 0), delay);
   }
@@ -681,14 +722,18 @@ function updateArrowState(newState, force = false) {
   } else if (state === 'ACTIVE') {
     previousXTranslationOnActiveOffset = previousXTranslation;
     updateRestingArrowDimens();
+    haptic('activate'); // performActivatedHapticFeedback
     popOffEdge(previousState === 'INACTIVE'
       ? POP_ON_INACTIVE_TO_ACTIVE_VELOCITY : POP_ON_ENTRY_TO_ACTIVE_VELOCITY);
   } else if (state === 'INACTIVE') {
     gestureInactiveTime = now();
     totalTouchDeltaInactive = DEACTIVATION_THRESHOLD;
     popOffEdge(POP_ON_INACTIVE_VELOCITY);
+    haptic('deactivate'); // performDeactivatedHapticFeedback
     updateRestingArrowDimens();
   } else if (state === 'FLUNG') {
+    // 真源：非 ACTIVE 进入 FLUNG 时补一次激活触觉（Controller L933-938）
+    if (previousState !== 'ACTIVE') haptic('activate');
     later(() => popScale(POP_ON_FLING_VELOCITY), POP_ON_FLING_DELAY);
     later(() => updateArrowState('COMMITTED'), MIN_DURATION_FLING_ANIMATION);
     updateRestingArrowDimens();
@@ -698,11 +743,16 @@ function updateArrowState(newState, force = false) {
       later(() => updateArrowState('GONE'), MIN_DURATION_COMMITTED_AFTER_FLING_ANIMATION);
     } else {
       popScale(POP_ON_COMMITTED_VELOCITY);
-      later(() => updateArrowState('GONE'), MIN_DURATION_COMMITTED_ANIMATION);
+      // onAlphaEndSetGoneStateListener.runnable（Controller L224-230）：
+      // 80ms 后 updateRestingArrowDimens + 等 backgroundAlpha 弹簧落定 → GONE
+      later(() => {
+        updateRestingArrowDimens();
+        if (!addAnimationEndListener(S.ba, onEndSetGoneStateListener)) scheduleFailsafe();
+      }, MIN_DURATION_COMMITTED_ANIMATION);
     }
   } else if (state === 'CANCELLED') {
     const delay = Math.max(0, MIN_DURATION_CANCELLED_ANIMATION - elapsedTimeSinceEntry());
-    playWithBackgroundWidthAnimation(() => updateArrowState('GONE'), delay);
+    playWithBackgroundWidthAnimation(onEndSetGoneStateListener, delay);
     const springForceOnCancelled = IND.cancelled.arrow.alphaSpring.get(0).value;
     popArrowAlpha(0, springForceOnCancelled);
   }
@@ -866,5 +916,6 @@ if (typeof window !== 'undefined' && !window.__backPillDebug) {
     lastT: velocityTracker.samples[velocityTracker.samples.length - 1]?.t ?? null,
     totalTouchDeltaActive, totalTouchDeltaInactive,
     previousXTranslationOnActiveOffset,
+    haptics: hapticCount, animEndListeners: animEndListeners.length, failsafe: !!failsafeId,
   });
 }

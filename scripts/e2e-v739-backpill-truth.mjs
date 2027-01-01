@@ -118,6 +118,60 @@ const upCommit = await apiUp('active', { flingDistance: 200, flingVelocity: 900,
 const sCommit = (await dbg())?.state;
 trace.push({ tag: 'onActionUp', upFlung, sFlung, upGated, sGated, upCommit, sCommit });
 
+// ---- 序列 5：触觉计数 + 取消路径宽度弹簧落定节奏（Controller L681-693 / L968-980）----
+await sleep(500);
+const h0 = (await dbg())?.haptics ?? 0;
+// 确定性构造 ENTRY → ACTIVE → INACTIVE（真源 updateArrowStateOnMove 门控）
+await page.evaluate(async () => {
+  const m = await import('./js/back-pill.js');
+  const nap = (ms) => new Promise(r => setTimeout(r, ms));
+  m.backPill.begin('EDGE_LEFT', 400);
+  m.backPill.progress(8, 0);
+  await nap(140);
+  m.backPill.progress(200, 0);   // 首次过阈值
+  await nap(140);
+  m.backPill.progress(220, 0);   // ACTIVE（越过动态延时）
+});
+const hActive = (await dbg())?.haptics ?? 0;
+await sleep(320); // > MIN_DURATION_ACTIVE_BEFORE_INACTIVE_ANIMATION(300)
+await page.evaluate(async () => {
+  const m = await import('./js/back-pill.js');
+  m.backPill.progress(170, 0);   // xDelta=-50 ≤ -32 → INACTIVE
+});
+const hInactive = (await dbg())?.haptics ?? 0;
+const sBeforeCancel = (await dbg())?.state;
+const tCancel0 = Date.now();
+await page.evaluate(async () => {
+  const m = await import('./js/back-pill.js');
+  m.backPill.onActionUp({ flingDistance: 0, flingVelocity: 0, minFlingVelocity: 380, committed: false });
+});
+const cancelTrace = [];
+for (let i = 0; i < 22; i++) {
+  await sleep(20);
+  const d = await dbg();
+  cancelTrace.push({ t: Date.now() - tCancel0, state: d?.state, listeners: d?.animEndListeners, failsafe: d?.failsafe });
+  if (d?.state === 'GONE' && i > 1) break;
+}
+const cancelGoneAt = cancelTrace[cancelTrace.length - 1].t;
+const sawListener = cancelTrace.some(s => s.listeners > 0 || s.failsafe);
+console.log('序列5 触觉:', { h0, hActive, hInactive, sBeforeCancel }, '取消落定:', cancelGoneAt, 'sawListener:', sawListener,
+  '态:', cancelTrace.map(s => `${s.t}:${s.state}/${s.listeners}`).join(' '));
+trace.push({ tag: 'haptic-cancel', h0, hActive, hInactive, sBeforeCancel, cancelGoneAt, sawListener, cancelTrace });
+
+// ---- 序列 6：COMMITTED 非 FLUNG 的 alpha 落定链（Controller L224-230）----
+await sleep(500);
+await apiUp('active', { flingDistance: 200, flingVelocity: 900, minFlingVelocity: 380, committed: true });
+const alphaTrace = [];
+for (let i = 0; i < 20; i++) {
+  await sleep(20);
+  const d = await dbg();
+  alphaTrace.push({ t: i * 20, state: d?.state, listeners: d?.animEndListeners, failsafe: d?.failsafe });
+  if (d?.state === 'GONE') break;
+}
+const sawAlphaListener = alphaTrace.some(s => s.state === 'COMMITTED' && (s.listeners > 0 || s.failsafe));
+console.log('序列6 alpha 链:', alphaTrace.map(s => `${s.t}:${s.state}/${s.listeners}`).join(' '));
+trace.push({ tag: 'alpha-end-chain', sawAlphaListener, alphaTrace });
+
 writeFileSync(join(OUT, 'truth-trace.json'), JSON.stringify(trace, null, 2));
 
 const states = trace.map(t => t.d?.state);
@@ -140,6 +194,9 @@ A('T12 interrupt 后 GONE 无残留（非 GONE 前置）', beforeInterrupt?.stat
 A('T14 onActionUp ENTRY flung → FLUNG + triggerBack=true', sFlung === 'FLUNG' && upFlung === true, `state=${sFlung} tb=${upFlung}`);
 A('T15 onActionUp ACTIVE committed:false → CANCELLED（接线层门控）', sGated === 'CANCELLED' && upGated === false, `state=${sGated} tb=${upGated}`);
 A('T16 onActionUp ACTIVE committed:true → COMMITTED', sCommit === 'COMMITTED' && upCommit === true, `state=${sCommit} tb=${upCommit}`);
+A('T17 触觉：ACTIVE 激活 + INACTIVE 去激活各一次', hActive === h0 + 1 && hInactive === hActive + 1, `${h0}→${hActive}→${hInactive}`);
+A('T18 取消路径登记宽度弹簧落定监听并收 GONE（非恒 350ms 硬等）', sawListener && cancelTrace[cancelTrace.length - 1].state === 'GONE', `at=${cancelGoneAt}ms listeners=${sawListener}`);
+A('T19 COMMITTED 非 FLUNG 走 alpha 落定链（80ms 后登记监听）', sawAlphaListener && alphaTrace[alphaTrace.length - 1].state === 'GONE', `trace=${alphaTrace.map(s => `${s.t}:${s.state}/${s.listeners}`).join(' ')}`);
 A('T13 零 pageerror', errors.length === 0, errors.join(' | ').slice(0, 200));
 console.log(`\n===== §7.39: ${pass} passed, ${fail} failed =====`);
 await browser.close();

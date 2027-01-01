@@ -11,16 +11,19 @@
       "lastT": null,
       "totalTouchDeltaActive": 10,
       "totalTouchDeltaInactive": 10,
-      "previousXTranslationOnActiveOffset": 0
+      "previousXTranslationOnActiveOffset": 0,
+      "haptics": 0,
+      "animEndListeners": 0,
+      "failsafe": false
     },
     "p": {
       "vis": "visible",
       "op": 1,
-      "w": 48.86021041870117,
-      "h": 18.6446533203125,
-      "radius": "0.586105px 1.52152px 1.52152px 0.586105px",
-      "tf": "matrix(0.999378, 0, 0, 0.999378, 0.829472, 326.666)",
-      "origin": "5.94887px 9.32812px",
+      "w": 48.79531478881836,
+      "h": 37.645233154296875,
+      "radius": "1.91339px 4.59426px 4.59426px 1.91339px",
+      "tf": "matrix(0.998051, 0, 0, 0.998051, 1.8163, 317.137)",
+      "origin": "15.9032px 18.8594px",
       "arrowOp": 0,
       "arrowTf": "none"
     }
@@ -31,22 +34,25 @@
       "state": "ACTIVE",
       "previousState": "ENTRY",
       "triggerBack": true,
-      "vel": 0.7575088060407873,
+      "vel": 1.2060543930519634,
       "samples": 2,
-      "firstT": 7127.600000000093,
-      "lastT": 7204.5,
+      "firstT": 7150.699999999953,
+      "lastT": 7199,
       "totalTouchDeltaActive": 212,
       "totalTouchDeltaInactive": 212,
-      "previousXTranslationOnActiveOffset": 34
+      "previousXTranslationOnActiveOffset": 44,
+      "haptics": 1,
+      "animEndListeners": 0,
+      "failsafe": false
     },
     "p": {
       "vis": "visible",
       "op": 1,
-      "w": 48.986122131347656,
-      "h": 47.9405517578125,
-      "radius": "24px 24.0612px 24.0612px 24px",
-      "tf": "matrix(0.998761, 0, 0, 0.998761, 16.9122, 312)",
-      "origin": "48.0088px 24px",
+      "w": 48.60475158691406,
+      "h": 47.949188232421875,
+      "radius": "24px 24.0072px 24.0072px 24px",
+      "tf": "matrix(0.998942, 0, 0, 0.998942, 16.8124, 312)",
+      "origin": "48.0064px 24px",
       "arrowOp": 1,
       "arrowTf": "none"
     }
@@ -57,22 +63,25 @@
       "state": "ACTIVE",
       "previousState": "ENTRY",
       "triggerBack": true,
-      "vel": 0.7575088060407873,
+      "vel": 1.2060543930519634,
       "samples": 2,
-      "firstT": 7127.600000000093,
-      "lastT": 7204.5,
+      "firstT": 7150.699999999953,
+      "lastT": 7199,
       "totalTouchDeltaActive": 212,
       "totalTouchDeltaInactive": 212,
-      "previousXTranslationOnActiveOffset": 34
+      "previousXTranslationOnActiveOffset": 44,
+      "haptics": 1,
+      "animEndListeners": 0,
+      "failsafe": false
     },
     "p": {
       "vis": "visible",
       "op": 1,
-      "w": 48.986122131347656,
-      "h": 47.9405517578125,
-      "radius": "24px 24.0612px 24.0612px 24px",
-      "tf": "matrix(0.998761, 0, 0, 0.998761, 16.9122, 312)",
-      "origin": "48.0088px 24px",
+      "w": 48.60475158691406,
+      "h": 47.949188232421875,
+      "radius": "24px 24.0072px 24.0072px 24px",
+      "tf": "matrix(0.998942, 0, 0, 0.998942, 16.8124, 312)",
+      "origin": "48.0064px 24px",
       "arrowOp": 1,
       "arrowTf": "none"
     }
@@ -83,23 +92,26 @@
       "state": "INACTIVE",
       "previousState": "ACTIVE",
       "triggerBack": false,
-      "vel": -0.08866427273130288,
+      "vel": -0.09728194252583966,
       "samples": 2,
-      "firstT": 7204.5,
-      "lastT": 7642.5,
+      "firstT": 7199,
+      "lastT": 7598.199999999953,
       "totalTouchDeltaActive": -136,
       "totalTouchDeltaInactive": -8,
-      "previousXTranslationOnActiveOffset": 34
+      "previousXTranslationOnActiveOffset": 44,
+      "haptics": 2,
+      "animEndListeners": 0,
+      "failsafe": false
     },
     "p": {
       "vis": "visible",
       "op": 1,
-      "w": 1.4609503746032715,
-      "h": 47.242523193359375,
-      "radius": "3.20249px 8.00275px 8.00275px 3.20249px",
-      "tf": "matrix(0.984219, 0, 0, 0.984219, 4.00039, 312)",
-      "origin": "51.1568px 24px",
-      "arrowOp": 0.000817285,
+      "w": 0.3987717628479004,
+      "h": 47.116424560546875,
+      "radius": "4.04574px 6.83342px 6.83342px 4.04574px",
+      "tf": "matrix(0.981592, 0, 0, 0.981592, 4.00001, 312)",
+      "origin": "51.0449px 24px",
+      "arrowOp": 0,
       "arrowTf": "none"
     }
   },
@@ -109,21 +121,24 @@
       "state": "GONE",
       "previousState": "CANCELLED",
       "triggerBack": false,
-      "vel": -0.08866427273130288,
+      "vel": -0.09728194252583966,
       "samples": 2,
-      "firstT": 7204.5,
-      "lastT": 7642.5,
+      "firstT": 7199,
+      "lastT": 7598.199999999953,
       "totalTouchDeltaActive": -136,
       "totalTouchDeltaInactive": -8,
-      "previousXTranslationOnActiveOffset": 34
+      "previousXTranslationOnActiveOffset": 44,
+      "haptics": 2,
+      "animEndListeners": 0,
+      "failsafe": false
     },
     "p": {
       "vis": "hidden",
-      "op": 0.998305,
+      "op": 0.997302,
       "w": 0,
-      "h": 47.040069580078125,
-      "radius": "5.98503px 6.00316px 6.00316px 5.98503px",
-      "tf": "matrix(0.980001, 0, 0, 0.980001, -47.9976, 312)",
+      "h": 47.0400390625,
+      "radius": "5.96811px 6.00265px 6.00265px 5.96811px",
+      "tf": "matrix(0.980001, 0, 0, 0.980001, -47.9929, 312)",
       "origin": "51px 24px",
       "arrowOp": 0,
       "arrowTf": "none"
@@ -135,23 +150,26 @@
       "state": "ACTIVE",
       "previousState": "ENTRY",
       "triggerBack": true,
-      "vel": 4.050129025543452,
+      "vel": 4.098984622945064,
       "samples": 3,
-      "firstT": 9981.5,
-      "lastT": 10065.399999999907,
+      "firstT": 9719.5,
+      "lastT": 9802.40000000014,
       "totalTouchDeltaActive": 640,
       "totalTouchDeltaInactive": 640,
-      "previousXTranslationOnActiveOffset": 290
+      "previousXTranslationOnActiveOffset": 290,
+      "haptics": 3,
+      "animEndListeners": 0,
+      "failsafe": false
     },
     "p": {
       "vis": "visible",
       "op": 1,
-      "w": 56.5002555847168,
-      "h": 47.9183349609375,
-      "radius": "24.0004px 23.6101px 23.6101px 24.0004px",
-      "tf": "matrix(0.998624, 0, 0, 0.998624, 17.6385, 312)",
-      "origin": "47.8262px 23.9922px",
-      "arrowOp": 0.969534,
+      "w": 56.848140716552734,
+      "h": 48.2000732421875,
+      "radius": "24.0003px 23.4494px 23.4494px 24.0003px",
+      "tf": "matrix(1.0045, 0, 0, 1.0045, 17.6405, 312)",
+      "origin": "47.8447px 23.9922px",
+      "arrowOp": 0.948569,
       "arrowTf": "none"
     }
   },
@@ -161,23 +179,26 @@
       "state": "GONE",
       "previousState": "COMMITTED",
       "triggerBack": true,
-      "vel": 4.050129025543452,
+      "vel": 4.098984622945064,
       "samples": 3,
-      "firstT": 9981.5,
-      "lastT": 10065.399999999907,
+      "firstT": 9719.5,
+      "lastT": 9802.40000000014,
       "totalTouchDeltaActive": 640,
       "totalTouchDeltaInactive": 640,
-      "previousXTranslationOnActiveOffset": 290
+      "previousXTranslationOnActiveOffset": 290,
+      "haptics": 3,
+      "animEndListeners": 0,
+      "failsafe": false
     },
     "p": {
       "vis": "hidden",
-      "op": 1,
-      "w": 0,
-      "h": 47.85693359375,
-      "radius": "4.07365px 3.46953px 3.46953px 4.07365px",
-      "tf": "matrix(0.997019, 0, 0, 0.997019, -48.4087, 312)",
-      "origin": "51.9718px 24px",
-      "arrowOp": 0.130803,
+      "op": 0.00788525,
+      "w": 51.72201156616211,
+      "h": 41.280853271484375,
+      "radius": "24px",
+      "tf": "matrix(0.860018, 0, 0, 0.860018, 17.9185, 312)",
+      "origin": "29.0318px 24px",
+      "arrowOp": 0,
       "arrowTf": "none"
     }
   },
@@ -187,23 +208,26 @@
       "state": "GONE",
       "previousState": "COMMITTED",
       "triggerBack": true,
-      "vel": 4.050129025543452,
+      "vel": 4.098984622945064,
       "samples": 3,
-      "firstT": 9981.5,
-      "lastT": 10065.399999999907,
+      "firstT": 9719.5,
+      "lastT": 9802.40000000014,
       "totalTouchDeltaActive": 640,
       "totalTouchDeltaInactive": 640,
-      "previousXTranslationOnActiveOffset": 290
+      "previousXTranslationOnActiveOffset": 290,
+      "haptics": 3,
+      "animEndListeners": 0,
+      "failsafe": false
     },
     "p": {
       "vis": "hidden",
-      "op": 1,
-      "w": 0,
-      "h": 47.85693359375,
-      "radius": "4.07365px 3.46953px 3.46953px 4.07365px",
-      "tf": "matrix(0.997019, 0, 0, 0.997019, -48.4087, 312)",
-      "origin": "51.9718px 24px",
-      "arrowOp": 0.130803,
+      "op": 0.00788525,
+      "w": 51.72201156616211,
+      "h": 41.280853271484375,
+      "radius": "24px",
+      "tf": "matrix(0.860018, 0, 0, 0.860018, 17.9185, 312)",
+      "origin": "29.0318px 24px",
+      "arrowOp": 0,
       "arrowTf": "none"
     }
   },
@@ -215,5 +239,172 @@
     "sGated": "CANCELLED",
     "upCommit": true,
     "sCommit": "COMMITTED"
+  },
+  {
+    "tag": "haptic-cancel",
+    "h0": 7,
+    "hActive": 8,
+    "hInactive": 9,
+    "sBeforeCancel": "INACTIVE",
+    "cancelGoneAt": 443,
+    "sawListener": true,
+    "cancelTrace": [
+      {
+        "t": 38,
+        "state": "CANCELLED",
+        "listeners": 1,
+        "failsafe": false
+      },
+      {
+        "t": 60,
+        "state": "CANCELLED",
+        "listeners": 1,
+        "failsafe": false
+      },
+      {
+        "t": 89,
+        "state": "CANCELLED",
+        "listeners": 1,
+        "failsafe": false
+      },
+      {
+        "t": 113,
+        "state": "CANCELLED",
+        "listeners": 1,
+        "failsafe": false
+      },
+      {
+        "t": 138,
+        "state": "CANCELLED",
+        "listeners": 1,
+        "failsafe": false
+      },
+      {
+        "t": 162,
+        "state": "CANCELLED",
+        "listeners": 1,
+        "failsafe": false
+      },
+      {
+        "t": 202,
+        "state": "CANCELLED",
+        "listeners": 1,
+        "failsafe": false
+      },
+      {
+        "t": 250,
+        "state": "CANCELLED",
+        "listeners": 1,
+        "failsafe": false
+      },
+      {
+        "t": 290,
+        "state": "CANCELLED",
+        "listeners": 1,
+        "failsafe": false
+      },
+      {
+        "t": 322,
+        "state": "CANCELLED",
+        "listeners": 1,
+        "failsafe": false
+      },
+      {
+        "t": 345,
+        "state": "CANCELLED",
+        "listeners": 1,
+        "failsafe": false
+      },
+      {
+        "t": 372,
+        "state": "CANCELLED",
+        "listeners": 1,
+        "failsafe": false
+      },
+      {
+        "t": 396,
+        "state": "CANCELLED",
+        "listeners": 1,
+        "failsafe": false
+      },
+      {
+        "t": 420,
+        "state": "CANCELLED",
+        "listeners": 1,
+        "failsafe": false
+      },
+      {
+        "t": 443,
+        "state": "GONE",
+        "listeners": 0,
+        "failsafe": false
+      }
+    ]
+  },
+  {
+    "tag": "alpha-end-chain",
+    "sawAlphaListener": true,
+    "alphaTrace": [
+      {
+        "t": 0,
+        "state": "COMMITTED",
+        "listeners": 0,
+        "failsafe": false
+      },
+      {
+        "t": 20,
+        "state": "COMMITTED",
+        "listeners": 0,
+        "failsafe": false
+      },
+      {
+        "t": 40,
+        "state": "COMMITTED",
+        "listeners": 1,
+        "failsafe": false
+      },
+      {
+        "t": 60,
+        "state": "COMMITTED",
+        "listeners": 1,
+        "failsafe": false
+      },
+      {
+        "t": 80,
+        "state": "COMMITTED",
+        "listeners": 1,
+        "failsafe": false
+      },
+      {
+        "t": 100,
+        "state": "COMMITTED",
+        "listeners": 1,
+        "failsafe": false
+      },
+      {
+        "t": 120,
+        "state": "COMMITTED",
+        "listeners": 1,
+        "failsafe": false
+      },
+      {
+        "t": 140,
+        "state": "COMMITTED",
+        "listeners": 1,
+        "failsafe": false
+      },
+      {
+        "t": 160,
+        "state": "COMMITTED",
+        "listeners": 1,
+        "failsafe": false
+      },
+      {
+        "t": 180,
+        "state": "GONE",
+        "listeners": 0,
+        "failsafe": false
+      }
+    ]
   }
 ]
