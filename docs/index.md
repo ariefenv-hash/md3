@@ -43,7 +43,7 @@
 | v210 | 3 | 3 | scripts/e2e-v210-lock-pin.mjs |
 | v220 | 3 | 3 | docs/worklog.md（R118）、scripts/e2e-v220-shade-mode.mjs |
 | v223 | 1 | 1 | docs/worklog.md（R119）、scripts/e2e-v223-version-live.mjs |
-| v739 | 1 | 0 | scripts/e2e-v739-backpill-truth.mjs |
+| v739 | 1 | 0 | docs/e2e-playwright-adoption.md、scripts/e2e-v739-backpill-truth.mjs |
 | v799 | 3 | 3 | —（引用缺失，重编号裁决留 #223） |
 | v800 | 3 | 3 | —（引用缺失，重编号裁决留 #223） |
 | v801 | 3 | 3 | scripts/e2e-v801-notifications-subpage.mjs |

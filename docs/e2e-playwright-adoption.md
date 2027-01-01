@@ -191,6 +191,14 @@ CI 面由直跑通道+定时 sweep run 覆盖同面。**复评触发条件**（�
 - C 档仍规则性 0（逐脚本功能对账批未立，禁机械判删红线维持）。
 
 
+### §7.3 新脚本入库评审批（2027-01-01 · v11.61 §7.39 pill 真源同步卷）
+
+| 脚本 | 机械档 | 实读依据 | 裁决 |
+| --- | --- | --- | --- |
+| `e2e-v739-backpill-truth.mjs` | B | 头注实读「§7.39 真源同步取证」：1280×800 真实鼠标手势 + 公开 API 复现两条路径，采样态序列 `ENTRY → ACTIVE → INACTIVE` 与 `FLUNG → COMMITTED → GONE` 定时链、activeOffset 实时记录、transform-origin / 圆角 / 箭头 alpha、interrupt 前置非 GONE → GONE、零 pageerror；退出码 0/1；写出 `docs/v739/truth-trace.json` 证据件；依赖 `MD3_CHROME` 系统浏览器与 `scripts/serve.mjs` 本地起服，清单 `referencedByNpm=false` / `referencedByWorkflows=false`，未接 CI 直跑通道 → 会话级按需取证（同 e2e-launching-splash 证据采集形态） | **B 维持** |
+
+清单随树再生：**A 5→5 / B 214→215 / total 219→220（新增 1 件）/ C=0 规则性不变**。`tests/e2e-playwright-skeleton.test.js` F2 终态值锚按标题既有注记「升格批命中时随评审卷演进重锚」同步为 `220 / 5 / 215 / 0`，防裸改断言保留；E4 算术闭合为动态锚，零改动自动通过。生成件 `docs/audits/e2e-inventory.json` 已随树再生入库。
+
 ## §8 批 4 收官对账卷（卡面三建议全兑现对账 + 交接锚收束 · R155 窗 16:00 槽抢救重放交付 · v11.15）
 
 > R154 窗 · 2026-11-10 14:00 槽 · Job 2932311 · 第 1 定时消息系列 · 认领帖 6760544132 先于动工
