@@ -182,7 +182,7 @@ describe('v90-E · notifications.js 接线锚', () => {
 
   it('E5 撤销复活即持久化 + 广播', () => {
     const idx = NOTIS.indexOf('noti-snooze-undo');
-    const seg = NOTIS.slice(idx, idx + 600);
+    const seg = NOTIS.slice(idx, idx + 700); // §7.42 四轴令牌化后同段文本 +~40 字符；窗口按实况重锚，三处断言零删除
     expect(seg).toContain('delete item.snoozeUntil');
     expect(seg).toContain('persistNotifications()');
     expect(seg).toContain('scheduleNotificationsChanged()');

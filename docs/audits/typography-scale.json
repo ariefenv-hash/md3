@@ -15,7 +15,7 @@
       "direction": "down",
       "target": 15,
       "source": "aosp-desktop/**/*.{js,mjs,css,html}",
-      "value": 162,
+      "value": 163,
       "status": "收敛中"
     },
     {
@@ -51,7 +51,7 @@
       "direction": "down",
       "target": null,
       "source": "同上",
-      "value": 12033,
+      "value": 12044,
       "status": "单调守护"
     },
     {
@@ -60,18 +60,18 @@
       "direction": "up",
       "target": 80,
       "source": "var(--md-typescale-*) / 四轴声明",
-      "value": 26,
+      "value": 25,
       "status": "收敛中"
     }
   ],
   "breakdown": {
     "files": 422,
     "scanRoot": "aosp-desktop",
-    "sizeUnique": 162,
+    "sizeUnique": 163,
     "sizeTop": [
       {
         "value": "12px",
-        "count": 309
+        "count": 311
       },
       {
         "value": "13px",
@@ -83,19 +83,19 @@
       },
       {
         "value": "var(--md-typescale-label-small-size)",
-        "count": 141
+        "count": 139
       },
       {
         "value": "14px",
-        "count": 125
+        "count": 126
       },
       {
         "value": "var(--md-typescale-body-small-size)",
-        "count": 89
+        "count": 87
       },
       {
         "value": "11px",
-        "count": 72
+        "count": 74
       },
       {
         "value": "12.5px",
@@ -103,21 +103,21 @@
       },
       {
         "value": "var(--md-typescale-body-medium-size)",
-        "count": 67
+        "count": 66
       },
       {
-        "value": "var(--md-typescale-body-large-size)",
-        "count": 55
+        "value": "11.5px",
+        "count": 54
       }
     ],
     "weightTop": [
       {
         "value": "var(--md-typescale-title-medium-weight)",
-        "count": 396
+        "count": 391
       },
       {
         "value": "500",
-        "count": 224
+        "count": 229
       },
       {
         "value": "700",
@@ -159,7 +159,7 @@
       }
     ],
     "axisDecl": 3456,
-    "consumption": 885,
+    "consumption": 869,
     "tokenDefinitions": [
       "--md-typescale-body-large-font",
       "--md-typescale-body-large-line-height",

@@ -1387,3 +1387,9 @@ SpringAnimation/Choreographer → rAF + 1/240s 子步解析积分；mainHandler.
 **验收**：定向 23 文件 348/348（含超时余量后）、`e2e:typography` 4 应用 + 宿主全 PASS（令牌解析、computed 字重仅 400/500/700、零溢出、零 pageerror）、全集生成件 `--check` 零漂移、十项门禁 + typecheck、build / verify-dist / `e2e-dist 38/38`。
 
 **剩余**：T6 26→80 还需约 1900 处消费（当前 settings.js 211 处受选择器契约保护，其余非等值档归并会改视觉，属 T1 收敛的实质工作需单独实拍裁决）；T4 21→5 断点收敛未动；T1 162→15 需把 13px/15px/12.5px 等非档字号按档归并。
+
+**§7.42 CI 红灯收口（首推 `b8bf47d` 后两处）**：
+1. `visual-batch9-v1v3v7` A3 的「camera V1 维持 false」翻转。根因：`checkA` 以 `var(--md-)` 密度 ≥4/100 行为判据，camera 原 **57 处 / 1506 行 = 3.78**（#314 已登记「结构性非缺口登记」，整套 `visual-baseline.json` / `v1-dynamic-color` C1·E1 / `visual-batch9` C1·C2 快照都钉扎此档）；本批 16 处 typescale 消费把它推到 **73 / 4.85**，等于用排版令牌化无意改写了既有视觉审计结论。按 §7.41「撤销越界改动」同款处置：**camera 应用的 16 处令牌化整份恢复 `381f9a6` 原文**，划入「已登记审计档位保护面」，不做批量重锚（重锚会动 5 个快照文件，且属改判据而非收敛）。撤销后 T1 162→163、T6 26→25、consumption 885→869，按 `--write-baseline` 显式更新语义重锚为实况。
+2. `notification-snooze.test.js` E5 用 `NOTIS.slice(idx, idx+600)` 固定窗口验三处调用；`font-weight:500` → `var(--md-typescale-title-medium-weight)` 让同段文本长 ~40 字符，`scheduleNotificationsChanged()` 落到窗口外 612。窗口按实况重锚 **600→700**，三处 `toContain` 断言零删除、语义仍为「同段邻近」。
+
+**新增豁免面口径**：后续令牌化批次除共享注入块外，还须先核对**「已登记审计档位」类应用的 `var(--md-)` 密度余量**（camera/flow11/game2048 等 V1 非缺口登记面），避免消费点增加改写 A/V 评分档位；这与视觉重排是两种性质，不能混批。
