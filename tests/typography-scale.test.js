@@ -6,7 +6,7 @@ import { readFileSync, existsSync, writeFileSync, mkdtempSync, rmSync } from 'no
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { execSync } from 'node:child_process';
-import { clusterBreakpoints, breakpointGroup, SCALE_KEYS, SCALE_META, ALLOWED_WEIGHTS } from '../scripts/gen-typography-scale.mjs';
+import { clusterBreakpoints, breakpointGroup, SCALE_KEYS, SCALE_META, ALLOWED_WEIGHTS, CLOSED_BREAKPOINT_REGISTRY, NEW_BREAKPOINT_ALLOWED } from '../scripts/gen-typography-scale.mjs';
 
 const ROOT = join(import.meta.dirname, '..');
 const GEN = join(ROOT, 'scripts/gen-typography-scale.mjs');
@@ -92,6 +92,19 @@ describe('T0 · C 等效断点聚类纯函数', () => {
       expect(ALLOWED_WEIGHTS.has(x.value)).toBe(false);
     }
   });
+  it('§7.45 断点封存闸：存量组全在登记内，新增只允许权威五档 + 760 豁免', () => {
+    const reg = new Set(CLOSED_BREAKPOINT_REGISTRY);
+    const allowed = new Set(NEW_BREAKPOINT_ALLOWED);
+    expect(data.breakdown.closedBreakpointRegistry).toEqual(CLOSED_BREAKPOINT_REGISTRY);
+    expect(data.breakdown.newBreakpointAllowed).toEqual(NEW_BREAKPOINT_ALLOWED);
+    // 登记是封存快照，不是从当前 groups 动态取（否则闸同义反复）
+    expect(reg.size).toBe(CLOSED_BREAKPOINT_REGISTRY.length);
+    const novel = data.breakdown.breakpointGroups.filter((g) => !reg.has(g));
+    expect(novel.every((g) => allowed.has(g)), `新增断点须落权威档或 760 真值豁免：${novel}`).toBe(true);
+    expect([...allowed].every((g) => g === 760 || data.breakdown.authoritative.includes(g))).toBe(true);
+    expect(data.verdicts.closure).toContain('收口');
+  });
+
   it('不把 760 真值豁免与权威四档混为一谈', () => {
     expect(data.breakdown.authoritative).toEqual([600, 840, 1200, 1600]);
     expect(data.breakdown.truthExempt).toBe(760);

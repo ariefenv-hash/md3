@@ -51,6 +51,11 @@ export const SCALE_KEYS = ['T1', 'T2', 'T3', 'T4', 'T5', 'T6'];
 export const ALLOWED_WEIGHTS = new Set(['400', '500', '700']);
 export const AUTHORITATIVE_BREAKPOINTS = [600, 840, 1200, 1600];
 export const TRUTH_BREAKPOINT_EXEMPT = 760;
+// §7.45 排版层收口：存量组件级断点封存登记（21 组，硬编码快照）。
+// 新增断点必须落在权威五档或 760 真值豁免；超出本登记即由守护测试拦截，
+// 需走「显式更新登记 + 写明 AOSP17 真源依据」，不许机械归并存量或悄悄扩张。
+export const CLOSED_BREAKPOINT_REGISTRY = [340, 360, 370, 400, 420, 480, 500, 520, 560, 580, 600, 640, 720, 760, 768, 800, 900, 1000, 1024, 1280, 1536];
+export const NEW_BREAKPOINT_ALLOWED = [600, 760, 840, 1200, 1600];
 export const TYPE_AXES = ['font-size', 'font-weight', 'line-height', 'letter-spacing'];
 
 export const SCALE_META = {
@@ -184,6 +189,8 @@ export function measure() {
     breakpointGroups: groups,
     rawBreakpoints: Object.entries(rawBp).sort((a, b) => Number(a[0]) - Number(b[0])).map(([v, n]) => ({ group: Number(v), hits: n })),
     authoritative: AUTHORITATIVE_BREAKPOINTS,
+    closedBreakpointRegistry: CLOSED_BREAKPOINT_REGISTRY,
+    newBreakpointAllowed: NEW_BREAKPOINT_ALLOWED,
     truthExempt: TRUTH_BREAKPOINT_EXEMPT,
   };
   return { values, breakdown };
@@ -214,6 +221,7 @@ export function buildReport() {
       emphasized: '15 emphasized 样式本批不启用，先收敛到 400/500/700',
       variableAxes: '多字重走数值 font-weight；全量六轴原件已补齐但不接入（无 AOSP 真源依据扩 SPAC）',
       breakpoints: '权威 600/840/1200/1600dp；760px 为 9.3 真值分栏适配面，显式豁免不改 #300 准入',
+      closure: '排版层收口（§7.45）：T1/T4/T6 剩余项全在契约保护面、结构写法与存量组件级微调里；冻结存量登记，新增面只认 600/840/1200/1600 + 760 豁免，不硬推数值目标',
     },
     dimensions,
     breakdown,
@@ -270,6 +278,15 @@ function renderMd(report) {
   L.push('- 8dp/4dp 网格：px 字面量含 `1px` 描边、字号等非布局量，不与布局度量混算；由 T5 单调守护防增，长程按簇收敛。');
   L.push('- emphasized 15 样式、全量六轴字体接入、状态栏 viewBox/字号单源、A 档 5 家真重排：均属后续批次，本标尺不量。');
   L.push('- 既有 @media 760 分栏准入（#300）：只作真值豁免登记，不改变其判据与基线。');
+  L.push('');
+  L.push('## 排版层收口（§7.45）');
+  L.push('');
+  L.push(`存量等效断点登记 ${b.closedBreakpointRegistry.length} 组（封存快照）：${b.closedBreakpointRegistry.join(' / ')}`);
+  L.push(`新增断点只允许 ${b.newBreakpointAllowed.join(' / ')}；超出登记由守护测试 test 拦截，须显式更新登记并写明 AOSP17 真源依据。`);
+  L.push('- T1/T4/T6 不再硬推数值目标：剩余量级分别为唯一字号 158、等效断点 21 组、令牌化率 45%；');
+  L.push('  继续收敛须先解 `settings.js` 选择器契约、`e2e-v826` 取数方式，或逐处做真值豁免登记，收益低于改判据风险。');
+  L.push('- 契约保护面（全量继承）：共享 `data-cd` 注入块、测试/探针字符串锚、clock-app 9.3 真值面、');
+  L.push('  令牌定义层、`assets/fonts/`、V1 非缺口登记 camera/flow11/game2048、`settings.js` 的 148 处 `font-size:15px`。');
   return L.join('\n') + '\n';
 }
 
