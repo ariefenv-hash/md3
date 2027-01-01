@@ -1272,4 +1272,14 @@ SpringAnimation/Choreographer → rAF + 1/240s 子步解析积分；mainHandler.
 - 浏览器实跑 `scripts/e2e-v739-backpill-truth.mjs`（1280×800 真实鼠标手势 + 公开 API 复现）**13/13**：态序列 `ENTRY → ACTIVE → ACTIVE → INACTIVE → GONE`；API 复现 `FLUNG×4 → COMMITTED×4 → GONE`（160ms FLING → 120ms COMMITTED 定时链）；activeOffset 实时记录 44px；`transform-origin` 承载 scalePivotX；圆角四分量分离；interrupt 前置 ENTRY → GONE；零 pageerror。
 - `e2e-v821-back-pill` 无头回归 **14/14**（宽 48.6 → stretch 60.0、圆角 24px 分离、commit α 衰减、取消回 GONE），旧断言未降级。
 
-**口径边界**：本卡只动 `back-pill.js` / `gestures.js` 一处接线 / 测试与生成件；fling 滑行管线（45/45）、六态 dimens、9 组插值器、箭头几何、垂直橡皮筋、起始 y、颜色层级与全部既有 Web 适配零改动。`docs/reference/` 参考快照未动；用户贴的链接解析服务仍全部失败，结论只取镜像 r1 快照、本地实跑与线上产物回读。
+**口径边界**：本卡只动 `back-pill.js` / `gestures.js` 一处接线 / 测试与生成件；fling 滑行管线（45/45）、六态 dimens、9 组插值器、箭头几何、垂直橡皮筋、起始 y、颜色层级与全部既有 Web 适配零改动。`docs/reference/` 参考快照由本卡续作补齐；用户贴的链接解析服务仍全部失败，结论只取镜像 r1 快照、本地实跑与线上产物回读。
+
+#### §7.39 续（同窗）：R0 真源沉淀 + 接线层 ACTION_UP 统一
+
+**用户裁决**：「继续」——把复核报告 R0（真源全文沉淀 + 执行路径锚）与「接线层形态差异」这一最后一公里收口。
+
+- **R0 沉淀**：`docs/reference/frameworks-base/android17-gestural/` 入库 A17 r1 官方原文四份 kt（EdgePanelParams / BackPanel / BackPanelController / FlingOnBackAnimationCallback，共 90,227B 逐字副本）+ `navigation_edge_*` 实值摘录 + `A17_BACK_PANEL_TRUTH.md`。真值文档按 `android17-ripple/A17_RIPPLE_TRUTH.md` 先例：取证链 → 官方原文逐值表 → **12 条执行路径锚（P1–P12）** → 接线层差异登记；明确「复核时先按路径清单逐分支对账实现，禁止以注释自证」，针对的正是 §7.24 把测试⑥⑲ 正向锚误当权威的病灶。`docs/reference/README.md` 同步登记目录与 `0.86f`/`0.85` 资源层分歧。
+- **接线层统一**：`backPill.onActionUp(ev)` 落地 Controller L291-350 的 ACTION_UP 四分支全分派，含 `isFlungAwayFromEdge`（`minFlingDistance = scaledTouchSlop*3 = 24dp`，L239/L646-657）、`INACTIVE → setTriggerBack(true)+50ms → FLUNG`、`ACTIVE → <100ms / <400ms` 延时门控，返回 `triggerBack` 状态位；`commit()` / `cancel()` 收为兼容包装，杜绝两套分派并存。`gestures.js` 根页面主通道改调该入口，`flingDistance` / `flingVelocity` 按原始事件投影坐标注入、`minFlingVelocity` 由宿主 `DISMISS_VEL` 注入（framework res 在快照外，不编造 `scaledMinimumFlingVelocity`）。
+- **明示的接线层门控**：真源 FLUNG/COMMITTED 语义即 `triggerBack=true`，而 Web 业务关窗另由 `isCommitRoot` 判定；为避免「球收了页面没退」，`onActionUp({committed:false})` 在分派后把提交侧结果收为 CANCELLED。此为 Controller 无对应物的接线层差异，已在 `A17_BACK_PANEL_TRUTH.md §四` 与实现注释双向登记，**不改既有业务判定**（25% 屏宽 / 归一化速度阈值 400/(412−16)）。
+- **验收**：`tests/back-pill.test.js` 新增 ⑳ 标准入口锚 + 接线层接入锚（22/22）；`e2e-v739` 扩到 **16/16**，新增三条实证：ENTRY flung → FLUNG + triggerBack、ACTIVE `committed:false` → CANCELLED（门控）、ACTIVE `committed:true` → COMMITTED；`e2e-v821` 14/14、定向 123/123、十项门禁、`tsc`、`vite build`、`verify-dist` 五通道、`e2e-dist 38/38` 全绿。生成件按 §7.14 全集再生（`docs/index.md` 递归文件 822→828、`e2e-inventory` 按行数重算，F2 水位 220/5/215/0 不变）。
+- 线上回读：GitHub Pages 直连 403（策略拒绝），改由 API 读 `gh-pages` 树与 blob 实证——线上 `assets/desktop-*.js` 压缩产物含七态 springs 分派表、`INACTIVE`/`FLUNG`/`COMMITTED`/`CANCELLED` 分支、`min(α)` 归一与 `interrupt()`，CI 三检查全绿。

@@ -155,6 +155,21 @@ describe('§7.39 A17 pill：七态定量（EdgePanelParams.kt + dimens.xml + Bac
     expect(js).toContain('arrow.style.opacity = String(ba > 0.001 ? Math.min(aa, ba) / ba : 0);');
     expect(js).toContain('const arrowPointsAwayFromEdge = arrowsPointLeft === left;');
   });
+  test('⑳ ACTION_UP 标准入口 onActionUp（Controller L291-350 四分支）+ 接线层门控', () => {
+    expect(js).toContain('const MIN_FLING_DISTANCE = TOUCH_SLOP * 3;');
+    expect(js).toMatch(/onActionUp\(ev = \{\}\) \{/);
+    expect(js).toMatch(/\(ev\.flingDistance \?\? 0\) > MIN_FLING_DISTANCE/);
+    expect(js).toContain('if (flung || previousXTranslation > STATIC_THRESHOLD) next = \'FLUNG\';');
+    expect(js).toContain('delay = MIN_DURATION_INACTIVE_BEFORE_FLUNG_ANIMATION; setTrigger = true;');
+    expect(js).toContain('elapsedTimeSinceEntry() < MIN_DURATION_ENTRY_TO_ACTIVE_CONSIDERED_AS_FLING');
+    expect(js).toContain('elapsedTimeSinceInactive() < MIN_DURATION_INACTIVE_TO_ACTIVE_CONSIDERED_AS_FLING');
+    expect(js).toContain("if (ev.committed === false && (next === 'FLUNG' || next === 'COMMITTED'))");
+    expect(js).toContain('return triggerBack;');
+    // commit/cancel 复用标准入口（防两套分派回潮）
+    expect(js).toContain('return this.onActionUp({ committed: true });');
+    expect(js).toContain('return this.onActionUp({ committed: false });');
+    expect(js).not.toMatch(/commit\(\) \{[\s\S]{0,500}if \(state === 'ENTRY' \|\| state === 'INACTIVE'\)/);
+  });
 });
 
 describe('§7.39 pill：视图/挂钩/压制', () => {
@@ -192,6 +207,12 @@ describe('§7.39 pill：视图/挂钩/压制', () => {
     expect(gest).toMatch(/if \(isCommitPb\) backPill\.commit\(\); else backPill\.cancel\(\);/);
     expect(gest).toMatch(/if \(isCommit\) \{\s*\n\s*backPill\.commit\(\);/);
     expect(gest).toContain('backPill.interrupt(); // §7.39 ACTION_CANCEL 同构');
+    // 根页面主通道：ACTION_UP 标准分派接入（§7.39 接线层统一）
+    expect(gest).toContain('const pillActionUp = (committed) => backPill.onActionUp({');
+    expect(gest).toContain('flingDistance: rawDx,');
+    expect(gest).toContain('minFlingVelocity: DISMISS_VEL,');
+    expect(gest).toMatch(/if \(isCommitRoot\) \{\s*\n\s*pillActionUp\(true\);/);
+    expect(gest).toContain('pillActionUp(false);');
   });
 
   test('⑮ main 接线：backPill.init() 于 init 序列（initTileBounce 后）', () => {

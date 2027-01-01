@@ -1261,8 +1261,17 @@ export function onUp() {
       const progressVelocity = backPill.calculateVelocity(); // progress/s
       const isCommitRoot = rawDx > screenW * 0.25
         || (progressVelocity >= COMMIT_PROGRESS_VELOCITY && rawDx > 30);
+      // §7.39 接线层统一：ACTION_UP 分派交给 pill 按 Controller L291-350 决定
+      // （flingDistance/velocity 按原始事件投影坐标注入，同 isFlungAwayFromEdge 域）。
+      // committed 为宿主业务判定的接线层门控，真源无对应物（见 A17_BACK_PANEL_TRUTH.md §四）。
+      const pillActionUp = (committed) => backPill.onActionUp({
+        flingDistance: rawDx,
+        flingVelocity: state.gestureType === 'EDGE_LEFT' ? vx : -vx,
+        minFlingVelocity: DISMISS_VEL, // scaledMinimumFlingVelocity 由宿主注入（framework res 在快照外）
+        committed,
+      });
       if (isCommitRoot) {
-        backPill.commit();
+        pillActionUp(true);
         // v9.22 #191 差异 3：层可见性延迟到 commit（议题口径），移层挂 app-window-closed
         backBackground.showLayer();
         // #146 四期：commit ≠ 立即关窗 —— FlingOnBackAnimationCallback.onBackInvoked（kt L130-153）：
@@ -1280,7 +1289,7 @@ export function onUp() {
       } else {
         // 用户取消（kt onBackCancelled 同构）：compat 置 flag + reset（清拖拽期喂点残留）
         flingBack.onBackCancelled();
-        backPill.cancel();
+        pillActionUp(false);
         backBackground.removeBackground(); // v9.22 #191：取消拆层复位（幂等）
         const targetX = window.innerWidth / 2 - state.iconCX;
         const targetY = window.innerHeight / 2 - state.iconCY;

@@ -100,6 +100,21 @@
 
 **勘误**：aosp-mirror 无 platform_packages_apps_DeskClock 镜像（Not Found 实证）——统一以 LineageOS lineage-24.0 为权威源（与前八件同源）。
 
+### frameworks-base/android17-gestural/ —— A17 预测性返回 pill 官方原文（2027-01-01 追加，§7.39）
+**来源**：BFSU / TUNA 镜像 `android-17.0.0_r1` 的 `platform/frameworks/base`（`aosp17_truth_snapshot.zip` 逐字导出）
+**服务议题**：**§7.39**（侧边返回小球 A17 真源全量同步移植 / 复核报告 `侧边返回小球_A17真源复核.md`）
+
+| 文件 | 字节 | 关键锚 |
+|---|---|---|
+| `EdgePanelParams.kt` | 16,389 | 七套 BackIndicatorDimens / 9 组 PathInterpolator / createSpring 全量池 / `committedIndicator.scale=0.86f` / Step 阈值 .165 与 factor 1.05 |
+| `BackPanel.kt` | 19,349 | AnimatedFloat 十二维 / setSpring 11 维 / setStretch 9 维 / popOffEdge·popScale·popArrowAlpha / calculateArrowPath 半高 / onDraw 的 min(α) 与 scalePivotX |
+| `BackPanelController.kt` | 48,701 | 七态态机 / ACTION_UP 四分支 / 13 条时序常数 / isFlungAwayFromEdge（minFlingDistance=24dp）/ Step<T> / updateRestingArrowDimens 逐态分派 |
+| `FlingOnBackAnimationCallback.kt` | 5,788 | fling 摩擦滑行回调（§7.24 已移植，逐字对照件） |
+| `dimens-excerpt.md` | — | `navigation_edge_*` 实值摘录（含 committed_scale=0.85 资源层值） |
+| `A17_BACK_PANEL_TRUTH.md` | — | **取证链 + 官方原文逐值表 + 12 条执行路径锚 + 接线层差异登记**；复核时先按路径清单逐分支对账实现，禁止以注释自证 |
+
+**关键裁决**：`dimens.xml:103 navigation_edge_committed_scale=0.85` 在整份快照只有定义、无 Kotlin 消费点；运行时态机走 `0.86f`。§7.24 的「45/45 全一致」核的是资源层，不等于态机同构。
+
 ## 使用规则（对齐仓库铁律）
 1. **只读参考**：本目录代码一律不直接编译进项目；一切以源码考证为准（铁律 1），这些快照就是「考证原料」
 2. **勿手改**：需要标注时在议题评论里引用行号，保持与上游 diff 可对齐
@@ -107,4 +122,4 @@
 4. 上游对应：如需查未入库文件，去 https://github.com/LineageOS/android_packages_apps_Launcher3/tree/lineage-24.0 或 jsDelivr 直链 `https://cdn.jsdelivr.net/gh/LineageOS/android_packages_apps_Launcher3@lineage-24.0/<路径>`
 
 ## 体积纪律
-当前 ~2.1MB（94 源文件 + 5 文档 + 索引：launcher3 59 / frameworks-base 30 / systemui-docs 5）。新增加入前先评估：单文件 >200KB 谨慎、二进制资源不入库（音效/字体走议题内 jsDelivr 直链，由执行议题时拉取）。
+初始水位 ~2.1MB（94 源文件 + 5 文档 + 索引：launcher3 59 / frameworks-base 30 / systemui-docs 5），后续批次陆续追加；§7.39 本批 +4 份 kt 原文 +2 份真值文档（约 95KB）。新增加入前先评估：单文件 >200KB 谨慎、二进制资源不入库（音效/字体走议题内 jsDelivr 直链，由执行议题时拉取）。

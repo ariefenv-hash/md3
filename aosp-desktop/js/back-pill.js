@@ -106,6 +106,7 @@ const RUBBERBAND = 15;         // BackPanelController rubberbandAmount
 const EDGE_PANEL_H = 268;      // navigation_edge_panel_height
 const EDGE_PANEL_W = 105;      // navigation_edge_panel_width（canvas 镜像基准）
 const TOUCH_SLOP = 8;          // ViewConfiguration.scaledTouchSlop ≈ 8dp
+const MIN_FLING_DISTANCE = TOUCH_SLOP * 3; // Controller L239 minFlingDistance = scaledTouchSlop*3 = 24dp
 
 // BackPanelController.kt L60-79 时序门控与 popping 速度（全量同步）
 const MIN_DURATION_ACTIVE_BEFORE_INACTIVE_ANIMATION = 300;
@@ -796,30 +797,50 @@ export const backPill = {
     wake();
   },
   /**
-   * ACTION_UP 提交侧（Controller L291-350 分派）：gestures.js 已判 isCommit，
-   * 此处按当前态与时长门控决定 FLUNG / COMMITTED，不重复触发关窗。
+   * ACTION_UP 标准分派（Controller L291-350 逐分支）——§7.39 接线层统一入口。
+   * @param {{flingDistance?:number, flingVelocity?:number, minFlingVelocity?:number,
+   *          committed?:boolean}} ev 真源 isFlungAwayFromEdge 的两项由宿主按原始事件坐标注入
+   * @returns {boolean} 分派后的 triggerBack 状态位
    */
-  commit() {
-    if (!el || state === 'GONE') return;
-    if (state === 'ENTRY' || state === 'INACTIVE') {
-      // isFlungAwayFromEdge 或 previousXTranslation > 16 → FLUNG
-      updateArrowState('FLUNG');
+  onActionUp(ev = {}) {
+    if (!el || state === 'GONE') return triggerBack;
+    const flung = (ev.flingDistance ?? 0) > MIN_FLING_DISTANCE &&
+      (ev.flingVelocity ?? 0) > (ev.minFlingVelocity ?? 0);
+    let next = 'CANCELLED', delay = 0, setTrigger = false;
+    if (state === 'ENTRY') {
+      // ENTRY: isFlungAwayFromEdge(endX) || previousXTranslation > staticTriggerThreshold → FLUNG
+      if (flung || previousXTranslation > STATIC_THRESHOLD) next = 'FLUNG';
+    } else if (state === 'INACTIVE') {
+      if (flung) {
+        // setTriggerBack(true) 在 updateArrowState 之外（Controller L306-311）
+        next = 'FLUNG'; delay = MIN_DURATION_INACTIVE_BEFORE_FLUNG_ANIMATION; setTrigger = true;
+      }
     } else if (state === 'ACTIVE') {
       if (previousState === 'ENTRY' && elapsedTimeSinceEntry() < MIN_DURATION_ENTRY_TO_ACTIVE_CONSIDERED_AS_FLING) {
-        updateArrowState('FLUNG');
+        next = 'FLUNG';
       } else if (previousState === 'INACTIVE' && elapsedTimeSinceInactive() < MIN_DURATION_INACTIVE_TO_ACTIVE_CONSIDERED_AS_FLING) {
-        later(() => updateArrowState('COMMITTED'), MIN_DURATION_ACTIVE_AFTER_INACTIVE_ANIMATION);
+        next = 'COMMITTED'; delay = MIN_DURATION_ACTIVE_AFTER_INACTIVE_ANIMATION;
       } else {
-        updateArrowState('COMMITTED');
+        next = 'COMMITTED';
       }
-    } else {
-      updateArrowState('CANCELLED');
     }
+    // Web 接线层门控（Controller 无对应物，如实登记）：宿主业务判定不触发返回时，
+    // 真源提交侧分派（triggerBack=true）与业务冲突 → 收 CANCELLED，避免「球收了页面没退」。
+    if (ev.committed === false && (next === 'FLUNG' || next === 'COMMITTED')) {
+      next = 'CANCELLED'; delay = 0; setTrigger = false;
+    }
+    if (setTrigger) triggerBack = true;
+    if (delay) later(() => updateArrowState(next), delay);
+    else updateArrowState(next);
+    return triggerBack;
   },
-  /** ACTION_UP 取消侧 → CANCELLED（含 cancelled 专属形变与最小动画时长） */
+  /** ACTION_UP 提交侧（兼容入口，四通道既有契约）→ onActionUp({committed:true}) */
+  commit() {
+    return this.onActionUp({ committed: true });
+  },
+  /** ACTION_UP 取消侧 → onActionUp({committed:false})（含 cancelled 专属形变与最小动画时长） */
   cancel() {
-    if (!el || state === 'GONE') return;
-    updateArrowState('CANCELLED');
+    return this.onActionUp({ committed: false });
   },
   /** ACTION_CANCEL（Controller L350-356）：别的组件拦截手势 → 立即 GONE，最小动静 */
   interrupt() {

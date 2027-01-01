@@ -68,8 +68,8 @@ await sleep(400);
 await page.evaluate(async () => {
   const m = await import('./js/back-pill.js');
   m.backPill.begin('EDGE_LEFT', 400);
-  m.backPill.progress(10, 0);
-  m.backPill.commit(); // state=ENTRY → FLUNG（isFlungAwayFromEdge / previousXTranslation>16 语义）
+  m.backPill.progress(20, 0);
+  m.backPill.commit(); // state=ENTRY → FLUNG（Controller L295 previousXTranslation > 16 分支）
 });
 const apiFlung = [];
 for (let i = 0; i < 12; i++) { await sleep(30); apiFlung.push((await dbg())?.state); }
@@ -91,6 +91,33 @@ await sleep(200);
 const afterInterrupt = await dbg();
 await page.mouse.up();
 
+// ---- 序列 4：onActionUp 标准入口（Controller L291-350 四分支）三路径实证 ----
+const apiUp = async (setup, ev) => page.evaluate(async ({ setup, ev }) => {
+  const m = await import('./js/back-pill.js');
+  m.backPill.begin('EDGE_LEFT', 400);
+  if (setup === 'entry') m.backPill.progress(8, 0);            // 仍 ENTRY
+  if (setup === 'active') {
+    m.backPill.progress(8, 0);
+    await new Promise(r => setTimeout(r, 140));
+    m.backPill.progress(200, 0);  // 首次过阈值：记录 isPastThresholdToActive 时间
+    await new Promise(r => setTimeout(r, 140));
+    m.backPill.progress(220, 0); // 越过 100ms 动态延时 → ACTIVE
+  }
+  return m.backPill.onActionUp(ev);
+}, { setup, ev });
+// ④a ENTRY + flingDistance/Velocity 达标 → FLUNG（isFlungAwayFromEdge）
+const upFlung = await apiUp('entry', { flingDistance: 200, flingVelocity: 900, minFlingVelocity: 380, committed: true });
+const sFlung = (await dbg())?.state;
+await sleep(400); // 等 FLUNG→COMMITTED→GONE 落定
+// ④b ACTIVE + committed:false → CANCELLED（接线层门控，防「球收了页面没退」）
+const upGated = await apiUp('active', { flingDistance: 200, flingVelocity: 900, minFlingVelocity: 380, committed: false });
+const sGated = (await dbg())?.state;
+await sleep(400);
+// ④c ACTIVE + committed:true → COMMITTED
+const upCommit = await apiUp('active', { flingDistance: 200, flingVelocity: 900, minFlingVelocity: 380, committed: true });
+const sCommit = (await dbg())?.state;
+trace.push({ tag: 'onActionUp', upFlung, sFlung, upGated, sGated, upCommit, sCommit });
+
 writeFileSync(join(OUT, 'truth-trace.json'), JSON.stringify(trace, null, 2));
 
 const states = trace.map(t => t.d?.state);
@@ -110,6 +137,9 @@ A('T9 pill 激活期圆角四分量（11 维分派可见面）', /px/.test((awai
 A('T10 transform-origin 承载 scalePivotX', /px/.test((await pill()).origin || ''), `origin=${(await pill()).origin}`);
 A('T11 箭头 alpha 归一（min(aa,ba) 语义在位）', typeof (await pill()).arrowOp === 'number');
 A('T12 interrupt 后 GONE 无残留（非 GONE 前置）', beforeInterrupt?.state !== 'GONE' && afterInterrupt?.state === 'GONE', `before=${beforeInterrupt?.state} after=${afterInterrupt?.state}`);
+A('T14 onActionUp ENTRY flung → FLUNG + triggerBack=true', sFlung === 'FLUNG' && upFlung === true, `state=${sFlung} tb=${upFlung}`);
+A('T15 onActionUp ACTIVE committed:false → CANCELLED（接线层门控）', sGated === 'CANCELLED' && upGated === false, `state=${sGated} tb=${upGated}`);
+A('T16 onActionUp ACTIVE committed:true → COMMITTED', sCommit === 'COMMITTED' && upCommit === true, `state=${sCommit} tb=${upCommit}`);
 A('T13 零 pageerror', errors.length === 0, errors.join(' | ').slice(0, 200));
 console.log(`\n===== §7.39: ${pass} passed, ${fail} failed =====`);
 await browser.close();
