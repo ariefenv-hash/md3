@@ -174,7 +174,7 @@
 
 .sb-item-tag {
   flex: none;
-  font-size: 10px;
+  font-size: var(--md-typescale-label-small-size);
   color: var(--md-on-surface-variant);
   background: var(--md-surface-container-high, var(--md-surface));
   border-radius: var(--md-r-full, 999px);

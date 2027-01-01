@@ -376,20 +376,20 @@ function showPermissionDialog({ appId, appName, group, permissions, kind }) {
     const isMore = kind === 'SELECT_MORE_PHOTOS'; // #195 三期：SELECT_MORE_PHOTOS 升级对话框
     // 组内多权限列表（同组归并语义可见化）；单权限不展示列表（与既有单权限形态一致）
     const permList = perms.length > 1
-      ? `<div style="margin:10px 0 0;padding:10px 12px;border-radius:12px;background:var(--md-surface-variant,hsl(var(--md-h,215) 20% 25% / 0.35));font-size:12.5px;color:var(--md-on-surface-variant,#9a9b9e);line-height:1.7;">${perms.map((p) => `· ${escapeHtml((PERMISSION_GROUPS[p] || PERMISSION_META[p] || {}).label || p)}`).join('<br>')}</div>`
+      ? `<div style="margin:10px 0 0;padding:10px 12px;border-radius:12px;background:var(--md-surface-variant,hsl(var(--md-h,215) 20% 25% / 0.35));font-size:var(--md-typescale-body-small-size);color:var(--md-on-surface-variant,#9a9b9e);line-height:1.7;">${perms.map((p) => `· ${escapeHtml((PERMISSION_GROUPS[p] || PERMISSION_META[p] || {}).label || p)}`).join('<br>')}</div>`
       : '';
     // location 双态粗精（DIALOG_WITH_BOTH_LOCATIONS=3）：md3 无粗/精权限分体，
     // 选择值仅落元数据 __locationPrecision —— 诚实标注，不冒充锚
     const locationPicker = btns.locationDialog != null
       ? `<div data-role="location-precision" style="margin:10px 0 0;display:flex;gap:6px;">
-          <button data-precision="coarse" style="flex:1;padding:8px 10px;border-radius:14px;border:1.5px solid var(--md-outline,hsl(var(--md-h,215) 30% 55% / 0.5));background:none;color:var(--md-on-surface-variant,#9a9b9e);font-size:12.5px;font-weight:var(--md-typescale-title-medium-weight);cursor:pointer;">大致位置</button>
-          <button data-precision="fine" style="flex:1;padding:8px 10px;border-radius:14px;border:1.5px solid var(--md-outline,hsl(var(--md-h,215) 30% 55% / 0.5));background:none;color:var(--md-on-surface-variant,#9a9b9e);font-size:12.5px;font-weight:var(--md-typescale-title-medium-weight);cursor:pointer;">精确位置</button>
+          <button data-precision="coarse" style="flex:1;padding:8px 10px;border-radius:14px;border:1.5px solid var(--md-outline,hsl(var(--md-h,215) 30% 55% / 0.5));background:none;color:var(--md-on-surface-variant,#9a9b9e);font-size:var(--md-typescale-body-small-size);font-weight:var(--md-typescale-title-medium-weight);cursor:pointer;">大致位置</button>
+          <button data-precision="fine" style="flex:1;padding:8px 10px;border-radius:14px;border:1.5px solid var(--md-outline,hsl(var(--md-h,215) 30% 55% / 0.5));background:none;color:var(--md-on-surface-variant,#9a9b9e);font-size:var(--md-typescale-body-small-size);font-weight:var(--md-typescale-title-medium-weight);cursor:pointer;">精确位置</button>
         </div>`
       : '';
     // #195 二期：按钮序列由 grantButtonsFor 驱动（主按钮=允许/允许全部实底，其余文本钮）
     const btnStyle = (act) => act === 'granted'
-      ? 'background:hsl(var(--md-h,215) 80% 55%);border:none;color:#fff;font-size:13.5px;font-weight:var(--md-typescale-title-medium-weight);padding:10px 20px;border-radius:20px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,0.25);'
-      : 'background:none;border:none;color:hsl(var(--md-h,215) 80% 64%);font-size:13.5px;font-weight:var(--md-typescale-title-medium-weight);padding:10px 14px;border-radius:20px;cursor:pointer;';
+      ? 'background:hsl(var(--md-h,215) 80% 55%);border:none;color:#fff;font-size:var(--md-typescale-body-medium-size);font-weight:var(--md-typescale-title-medium-weight);padding:10px 20px;border-radius:20px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,0.25);'
+      : 'background:none;border:none;color:hsl(var(--md-h,215) 80% 64%);font-size:var(--md-typescale-body-medium-size);font-weight:var(--md-typescale-title-medium-weight);padding:10px 14px;border-radius:20px;cursor:pointer;';
     const actionButtons = btns.buttons
       .map((b) => `<button data-act="${b.act}" style="${btnStyle(b.act)}">${b.label}</button>`)
       .join('\n          ');
@@ -415,12 +415,12 @@ function showPermissionDialog({ appId, appName, group, permissions, kind }) {
         </div>
         <div data-view="picker" style="display:none;">
           <div style="font-size:var(--md-typescale-body-medium-size);font-weight:var(--md-typescale-title-medium-weight);color:var(--md-on-surface,#e2e2e9);margin-bottom:8px;">${isMore ? '选择更多要共享的照片和视频（已勾选为当前共享集合）' : '选择要共享的照片和视频'}</div>
-          <div data-role="picker-list" style="max-height:260px;overflow-y:auto;border-radius:12px;background:var(--md-surface-variant,hsl(var(--md-h,215) 20% 25% / 0.35));padding:8px;font-size:12.5px;color:var(--md-on-surface-variant,#9a9b9e);">加载中…</div>
+          <div data-role="picker-list" style="max-height:260px;overflow-y:auto;border-radius:12px;background:var(--md-surface-variant,hsl(var(--md-h,215) 20% 25% / 0.35));padding:8px;font-size:var(--md-typescale-body-small-size);color:var(--md-on-surface-variant,#9a9b9e);">加载中…</div>
           <div style="display:flex;gap:8px;justify-content:space-between;align-items:center;margin-top:10px;">
             <button data-picker-back style="background:none;border:none;color:var(--md-on-surface-variant,#9a9b9e);font-size:13px;font-weight:var(--md-typescale-title-medium-weight);padding:8px 12px;border-radius:20px;cursor:pointer;">返回</button>
             <div style="display:flex;gap:8px;align-items:center;">
               <button data-picker-all style="background:none;border:none;color:hsl(var(--md-h,215) 80% 64%);font-size:13px;font-weight:var(--md-typescale-title-medium-weight);padding:8px 12px;border-radius:20px;cursor:pointer;">全选</button>
-              <button data-picker-confirm style="background:hsl(var(--md-h,215) 80% 55%);border:none;color:#fff;font-size:13.5px;font-weight:var(--md-typescale-title-medium-weight);padding:10px 18px;border-radius:20px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,0.25);">确认选择（<span data-role="picker-count">0</span>）</button>
+              <button data-picker-confirm style="background:hsl(var(--md-h,215) 80% 55%);border:none;color:#fff;font-size:var(--md-typescale-body-medium-size);font-weight:var(--md-typescale-title-medium-weight);padding:10px 18px;border-radius:20px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,0.25);">确认选择（<span data-role="picker-count">0</span>）</button>
             </div>
           </div>
         </div>

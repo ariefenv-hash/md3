@@ -880,7 +880,7 @@ export default {
                   ? '<div class="fj-vlist">' + lib.map(function(e) {
                       return rowHtml(e, { selectable: false }).replace('<span class="s">', '<span class="s">' + esc(parentOf(e.path) === '/' ? '内部存储' : parentOf(e.path)) + ' · ');
                     }).join('') + '</div>'
-                  : '<div class="ss" style="padding:0 20px;color:var(--md-on-surface-variant);font-size:12.5px;">全库无更多匹配</div>';
+                  : '<div class="ss" style="padding:0 20px;color:var(--md-on-surface-variant);font-size:var(--md-typescale-body-small-size);">全库无更多匹配</div>';
               }
               host.innerHTML = html;
               fillThumbs(host);

@@ -18,7 +18,7 @@ export const PROFILES_PAGE_SCRIPT=`
                   '<div style="font-size:12px;color:var(--md-on-surface-variant,#9a9b9e);margin-top:2px;">\u4E3B\u9898\u8272\u76F8 ' + (p.hue || 215) + '\xB0</div></div>' +
                   (p.active
                     ? '<span style="font-size:12px;font-weight:var(--md-typescale-title-medium-weight);color:hsl(' + (p.hue || 215) + ' 80% 65%);">\u5F53\u524D\u4F7F\u7528</span>'
-                    : '<span style="font-size:12.5px;color:var(--md-on-surface-variant,#9a9b9e);">\u70B9\u6309\u5207\u6362</span>');
+                    : '<span style="font-size:var(--md-typescale-body-small-size);color:var(--md-on-surface-variant,#9a9b9e);">\u70B9\u6309\u5207\u6362</span>');
                 card.addEventListener('click', function() {
                   if (p.active || P.isSwitching && P.isSwitching()) return;
                   P.switchTo(p.id);

@@ -48,10 +48,10 @@ import{ICONS as a}from"../icons.js";window.__mailFabMenu=function(t){var i=t.clo
           <!-- [v7.73] M3E SplitButton\uFF1Alead \u5199\u90AE\u4EF6\uFF08\u76F4\u8FDB\uFF09+ trail \u83DC\u5355\uFF08spin 180\xB0 + \u5185\u89D2\u53D8\u5F62\uFF09 -->
           <div style="position:fixed;bottom:24px;right:24px;z-index:10;display:flex;flex-direction:column;align-items:flex-end;gap:10px;">
             <div class="mail-fab-menu" style="display:none;background:var(--md-surface-container-high,hsl(var(--md-h,215) 18% 17%));border:1px solid var(--md-outline-variant);border-radius:18px;overflow:hidden;box-shadow:0 14px 36px rgba(0,0,0,.5);min-width:168px;">
-              <button style="display:flex;align-items:center;gap:10px;width:100%;padding:12px 16px;border:0;background:transparent;color:var(--md-on-surface,#e2e2e9);font:inherit;font-size:13.5px;cursor:pointer;text-align:left;" onclick="__mailFabAct(this,'search')">
+              <button style="display:flex;align-items:center;gap:10px;width:100%;padding:12px 16px;border:0;background:transparent;color:var(--md-on-surface,#e2e2e9);font:inherit;font-size:var(--md-typescale-body-medium-size);cursor:pointer;text-align:left;" onclick="__mailFabAct(this,'search')">
                 <span style="display:flex;width:18px;height:18px;color:var(--md-on-surface-variant);">${a.search}</span>\u641C\u7D22\u90AE\u4EF6
               </button>
-              <button style="display:flex;align-items:center;gap:10px;width:100%;padding:12px 16px;border:0;border-top:1px solid var(--md-outline-variant);background:transparent;color:var(--md-on-surface,#e2e2e9);font:inherit;font-size:13.5px;cursor:pointer;text-align:left;" onclick="__mailFabAct(this,'readall')">
+              <button style="display:flex;align-items:center;gap:10px;width:100%;padding:12px 16px;border:0;border-top:1px solid var(--md-outline-variant);background:transparent;color:var(--md-on-surface,#e2e2e9);font:inherit;font-size:var(--md-typescale-body-medium-size);cursor:pointer;text-align:left;" onclick="__mailFabAct(this,'readall')">
                 <span style="display:flex;width:18px;height:18px;color:var(--md-on-surface-variant);">${a.done_all||a.check}</span>\u5168\u90E8\u6807\u4E3A\u5DF2\u8BFB
               </button>
             </div>

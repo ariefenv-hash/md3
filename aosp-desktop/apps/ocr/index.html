@@ -38,7 +38,7 @@
                font-family: var(--md-font, var(--md-text-font, system-ui, sans-serif)); }
         .oc-app { position: absolute; inset: 0; display: flex; flex-direction: column; }
         .oc-head { display: flex; align-items: center; gap: 8px; padding: 10px 14px 8px; flex: 0 0 auto; }
-        .oc-title { margin: 0; font-size: 17px; font-weight: 700; letter-spacing: .3px; white-space: nowrap; }
+        .oc-title { margin: 0; font-size: var(--md-typescale-body-large-size); font-weight: 700; letter-spacing: .3px; white-space: nowrap; }
         .oc-sp { flex: 1; }
         .oc-btn { border: 1px solid var(--oc-line); background: transparent; color: var(--oc-dim);
                   font-size: var(--md-typescale-label-small-size); padding: 5px 11px; border-radius: var(--md-r-full, 999px); cursor: pointer; font-family: var(--md-font, inherit);
@@ -71,14 +71,14 @@
         .oc-empty { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center;
                     justify-content: center; gap: 8px; color: var(--oc-dim); text-align: center; padding: 0 20px; }
         .oc-empty.hide { display: none; }
-        .oc-empty b { font-size: 14.5px; color: var(--oc-text); }
+        .oc-empty b { font-size: var(--md-typescale-body-medium-size); color: var(--oc-text); }
         .oc-empty span { font-size: 11.5px; line-height: 1.7; }
 
         /* ---- 缩放条（预览图缩放，#58 执行要点③） ---- */
         .oc-zoombar { flex: 0 0 auto; display: none; align-items: center; gap: 6px; padding: 8px 14px 2px; }
         .oc-zoombar.show { display: flex; }
         .oc-zoom { border: 1px solid var(--oc-line); background: transparent; color: var(--oc-dim);
-                   border-radius: var(--md-r-full, 999px); padding: 3px 10px; font-size: 10.5px; cursor: pointer; font-family: var(--md-font, inherit); }
+                   border-radius: var(--md-r-full, 999px); padding: 3px 10px; font-size: var(--md-typescale-label-small-size); cursor: pointer; font-family: var(--md-font, inherit); }
         .oc-zoom:hover { background: var(--md-state-hover, var(--oc-hover)); }
         .oc-zoom.active { background: var(--oc-chip); color: var(--oc-chip-text); border-color: var(--oc-accent); }
 
@@ -95,7 +95,7 @@
         .oc-result.hide { display: none; }
         .oc-res-head { display: flex; align-items: center; gap: 8px; }
         .oc-res-label { font-size: 9.5px; color: var(--oc-dim); letter-spacing: 1.2px; }
-        .oc-res-count { font-size: 10px; color: var(--oc-dim); font-variant-numeric: tabular-nums; margin-left: auto; font-family: var(--md-font-num, var(--md-font, sans-serif)); }
+        .oc-res-count { font-size: var(--md-typescale-label-small-size); color: var(--oc-dim); font-variant-numeric: tabular-nums; margin-left: auto; font-family: var(--md-font-num, var(--md-font, sans-serif)); }
         .oc-res-area { width: 100%; min-height: 84px; max-height: 30vh; resize: vertical; border-radius: var(--md-r-md, 10px);
                        border: 1px solid var(--oc-line); background: var(--oc-area); color: var(--oc-text);
                        font-size: calc(13px * var(--res-font-scale, 1)); line-height: 1.6; padding: 8px 10px; font-family: var(--md-font, inherit); outline: none; }
@@ -103,7 +103,7 @@
 
         /* ---- 信息栏 ---- */
         .oc-info { flex: 0 0 auto; display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
-                   padding: 8px 14px; font-size: 10.5px; color: var(--oc-dim);
+                   padding: 8px 14px; font-size: var(--md-typescale-label-small-size); color: var(--oc-dim);
                    font-variant-numeric: tabular-nums; font-family: var(--md-font-num, var(--md-font, sans-serif)); }
         .oc-info .cell b { color: var(--oc-text); font-weight: var(--md-typescale-title-medium-weight); }
 
@@ -122,7 +122,7 @@
         .oc-vfs-row { display: flex; align-items: center; gap: 8px; padding: 7px 9px; border-radius: var(--md-r-sm, 9px);
                       font-size: 11.5px; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .oc-vfs-row:hover { background: var(--oc-hover); }
-        .oc-vfs-row .sz { margin-left: auto; color: var(--oc-dim); font-size: 10px; flex: 0 0 auto; }
+        .oc-vfs-row .sz { margin-left: auto; color: var(--oc-dim); font-size: var(--md-typescale-label-small-size); flex: 0 0 auto; }
         .oc-vfs-empty { color: var(--oc-dim); font-size: var(--md-typescale-label-small-size); padding: 10px 6px; }
         .oc-toast { position: absolute; left: 50%; bottom: 58px; transform: translateX(-50%) translateY(8px);
                     background: var(--oc-chip); color: var(--oc-chip-text); padding: 8px 16px; border-radius: 999px;
@@ -149,7 +149,7 @@
         .oc-hist-row { display: flex; align-items: center; gap: 8px; padding: 7px 9px; border-radius: var(--md-r-sm, 9px);
                        font-size: var(--md-typescale-label-small-size); cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .oc-hist-row:hover { background: var(--oc-hover); }
-        .oc-hist-row .meta { color: var(--oc-dim); font-size: 10px; flex: 0 0 auto; font-variant-numeric: tabular-nums; }
+        .oc-hist-row .meta { color: var(--oc-dim); font-size: var(--md-typescale-label-small-size); flex: 0 0 auto; font-variant-numeric: tabular-nums; }
         .oc-hist-row .prev { overflow: hidden; text-overflow: ellipsis; }
         .oc-hist-empty { color: var(--oc-dim); font-size: var(--md-typescale-label-small-size); padding: 8px 6px; }
 

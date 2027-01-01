@@ -546,7 +546,7 @@ main {
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 10px;
+  font-size: var(--md-typescale-label-small-size);
   color: var(--md-on-surface-variant);
   margin-bottom: 6px;
   text-transform: uppercase;
@@ -1188,7 +1188,7 @@ function renderHistory() {
           <span>${srcLang.name}</span>
           <span class="material-symbols-rounded">arrow_forward</span>
           <span>${tgtLang.name}</span>
-          <span style="margin-left:auto;font-size:10px;opacity:0.6">${formatTime(item.timestamp)}</span>
+          <span style="margin-left:auto;font-size:var(--md-typescale-label-small-size);opacity:0.6">${formatTime(item.timestamp)}</span>
         </div>
         <div class="history-item-source">${escapeHtml(item.source)}</div>
         <div class="history-item-target">${escapeHtml(item.target)}</div>

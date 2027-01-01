@@ -1068,7 +1068,7 @@ export function initWallpaperPage(container) {
       <div class="theme-section" style="margin-bottom:20px;">
         <div class="theme-section-label" style="font-size:13px;font-weight:var(--md-typescale-title-medium-weight);color:var(--md-primary);margin:0 4px 8px;display:flex;align-items:center;justify-content:space-between;">
           <span>程序化动态壁纸</span>
-          <span class="theme-live-badge" style="font-size:10px;padding:2px 6px;border-radius:6px;background:hsl(var(--md-h,215) 80% 55% / 0.18);color:hsl(var(--md-h,215) 85% 65%);">实时渲染 · 高清</span>
+          <span class="theme-live-badge" style="font-size:var(--md-typescale-label-small-size);padding:2px 6px;border-radius:6px;background:hsl(var(--md-h,215) 80% 55% / 0.18);color:hsl(var(--md-h,215) 85% 65%);">实时渲染 · 高清</span>
         </div>
         <div class="proc-grid" id="setDynamicGrid" style="display:grid;grid-template-columns:repeat(2, 1fr);gap:10px;"></div>
         <div class="theme-section-hint" style="font-size:var(--md-typescale-label-small-size);color:var(--md-on-surface-variant);margin:6px 4px 0;opacity:0.8;">代码实时绘制，不占存储空间；动态壁纸与静态/视频壁纸二选一</div>
@@ -1671,7 +1671,7 @@ export function initWallpaperPage(container) {
             + (locked ? '🔒 ' : '') + dim.label + '：' + dimensionValueLabel(dim.key, cfg[dim.key]) + '</button>';
         }).join('')
       + '</div>'
-      + '<div style="font-size:10px;color:var(--md-on-surface-variant);opacity:0.75;padding-top:6px;line-height:1.5;">点维度卡锁定/解锁；重掷仅随机未锁定维度；护栏自动修正不可读组合。非真 AI 模型——参数化生成（seed 可复现）。</div>'
+      + '<div style="font-size:var(--md-typescale-label-small-size);color:var(--md-on-surface-variant);opacity:0.75;padding-top:6px;line-height:1.5;">点维度卡锁定/解锁；重掷仅随机未锁定维度；护栏自动修正不可读组合。非真 AI 模型——参数化生成（seed 可复现）。</div>'
       + '</div>';
   };
   renderGenPanel();
@@ -1761,12 +1761,12 @@ export function initWallpaperPage(container) {
       </style>
       <div id="clockAxesPanel" data-test="clock-axes-panel" style="margin-top:14px;padding:14px;border-radius:16px;background:var(--md-surface-container-low,rgba(128,128,128,0.06));">
         <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;">
-          <div style="font-size:13px;font-weight:var(--md-typescale-title-medium-weight);color:var(--md-on-surface);">五轴自由调节<span style="font-size:10.5px;font-weight:var(--md-typescale-body-large-weight);color:var(--md-on-surface-variant);margin-left:8px;">Google Sans Flex 可变字体 · 锁屏大时钟与时钟应用全局同步</span></div>
+          <div style="font-size:13px;font-weight:var(--md-typescale-title-medium-weight);color:var(--md-on-surface);">五轴自由调节<span style="font-size:var(--md-typescale-label-small-size);font-weight:var(--md-typescale-body-large-weight);color:var(--md-on-surface-variant);margin-left:8px;">Google Sans Flex 可变字体 · 锁屏大时钟与时钟应用全局同步</span></div>
           <button id="axesResetBtn" data-test="axes-reset" style="border:none;background:transparent;color:var(--md-primary);font-size:11.5px;cursor:pointer;flex-shrink:0;">恢复默认</button>
         </div>
         <div style="display:flex;align-items:center;gap:16px;margin:10px 0 12px;">
-          <div id="axesPreview" data-test="axes-preview" style="min-width:150px;padding:10px 16px;border-radius:14px;background:var(--md-surface-container-high,rgba(128,128,128,0.10));font-family:'GoogleSansFlex',monospace;font-size:44px;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--md-on-surface);">10:08</div>
-          <div id="axesCssOut" style="font-size:10px;font-variant-numeric:tabular-nums;color:var(--md-on-surface-variant);word-break:break-all;flex:1;min-width:0;"></div>
+          <div id="axesPreview" data-test="axes-preview" style="min-width:150px;padding:10px 16px;border-radius:14px;background:var(--md-surface-container-high,rgba(128,128,128,0.10));font-family:'GoogleSansFlex',monospace;font-size:var(--md-typescale-display-medium-size);line-height:1.1;font-variant-numeric:tabular-nums;color:var(--md-on-surface);">10:08</div>
+          <div id="axesCssOut" style="font-size:var(--md-typescale-label-small-size);font-variant-numeric:tabular-nums;color:var(--md-on-surface-variant);word-break:break-all;flex:1;min-width:0;"></div>
         </div>
         <div style="display:flex;flex-direction:column;gap:6px;">
           ${CLOCK_AXIS_ORDER.map((k) => {
@@ -1779,7 +1779,7 @@ export function initWallpaperPage(container) {
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
           ${CLOCK_AXES_PRESETS.map((p) => '<button class="axis-chip" data-preset="' + p.id + '" data-test="axes-preset-' + p.id + '" title="' + p.note + '">' + p.label + '</button>').join('')}
         </div>
-        <div style="font-size:10px;color:var(--md-on-surface-variant);margin-top:8px;">预设档 = deskclock 9.3 源码轴真值（style 名见 title 悬浮）</div>
+        <div style="font-size:var(--md-typescale-label-small-size);color:var(--md-on-surface-variant);margin-top:8px;">预设档 = deskclock 9.3 源码轴真值（style 名见 title 悬浮）</div>
       </div>
     `);
     const panelEl = document.getElementById('clockAxesPanel');

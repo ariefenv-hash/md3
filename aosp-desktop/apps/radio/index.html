@@ -56,9 +56,9 @@
         .rd-head::before { content: ''; position: absolute; left: 0; top: -10px; right: 0;
                            border-top: 3px dotted var(--rd-line); opacity: .9; }
         .rd-title { margin: 0; font-size: 20px; font-weight: 700; letter-spacing: .5px; line-height: 1.15; }
-        .rd-sub { margin: 3px 0 0; font-size: 10.5px; color: var(--rd-dim); letter-spacing: .04em;
+        .rd-sub { margin: 3px 0 0; font-size: var(--md-typescale-label-small-size); color: var(--rd-dim); letter-spacing: .04em;
                   font-family: var(--md-font-num, ui-monospace, monospace); }
-        .rd-badge { flex: 0 0 auto; font-size: 10px; letter-spacing: .1em; white-space: nowrap;
+        .rd-badge { flex: 0 0 auto; font-size: var(--md-typescale-label-small-size); letter-spacing: .1em; white-space: nowrap;
                     font-family: var(--md-font-num, ui-monospace, monospace);
                     color: var(--rd-dim); background: var(--rd-card-2);
                     border: 1px solid var(--rd-line); border-radius: 4px 14px 4px 4px;
@@ -107,7 +107,7 @@
         .rd-nowinfo { min-width: 0; flex: 1; }
         .rd-nowname { font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden;
                       text-overflow: ellipsis; letter-spacing: .01em; }
-        .rd-nowmeta { font-size: 10.5px; color: var(--rd-dim); margin-top: 3px;
+        .rd-nowmeta { font-size: var(--md-typescale-label-small-size); color: var(--rd-dim); margin-top: 3px;
                       font-family: var(--md-font-num, ui-monospace, monospace); letter-spacing: .02em;
                       white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .rd-nowmeta::before { content: 'META · '; color: var(--rd-accent); }
@@ -127,7 +127,7 @@
         /* v11.22 #227 滑块单源化：_shared/idle-slider.css 统一带手柄；仅做主题令牌映射 */
         .rd-vol { flex: 1; min-width: 0; --md-primary: var(--rd-accent); --md-surface-container-highest: var(--rd-line); }
         .rd-reconnect { display: flex; align-items: center; gap: 7px; flex: 0 0 auto; cursor: pointer;
-                        font-size: 10.5px; color: var(--rd-dim); user-select: none; white-space: nowrap; }
+                        font-size: var(--md-typescale-label-small-size); color: var(--rd-dim); user-select: none; white-space: nowrap; }
         /* 2026-12-12 全库统一：开关几何/图标/动效唯一取自 _shared/m3e-controls.css
            （实验田 AOSP17 真值：52×32 / 24·28dp / 40dp 状态层 / 官方 Material Symbols SVG path）。
            本页只做尺寸与标签排版接线，不再自定义任何 switch 几何或图标。 */
@@ -158,7 +158,7 @@
                        padding: 8px 11px 7px; margin-right: 118px; font-size: 9.5px; color: var(--rd-dim);
                        letter-spacing: .1em; border-bottom: 1px solid var(--rd-line);
                        font-family: var(--md-font-num, ui-monospace, monospace); }
-        .rd-refresh { border: none; background: none; color: var(--rd-dim); font-size: 10.5px; cursor: pointer;
+        .rd-refresh { border: none; background: none; color: var(--rd-dim); font-size: var(--md-typescale-label-small-size); cursor: pointer;
                       font-family: inherit; padding: 3px 6px; border-radius: 8px; flex: 0 0 auto;
                       transition: background var(--rd-motion) var(--rd-ease), color var(--rd-motion) var(--rd-ease); }
         .rd-refresh:hover { color: var(--rd-accent); }
@@ -180,7 +180,7 @@
         .rd-station.live { background: var(--md-primary-container); color: var(--md-on-primary-container); }
         .rd-station.live::before { color: var(--md-on-primary-container); opacity: 1; }
         .rd-sinfo { min-width: 0; flex: 1; }
-        .rd-sname { font-size: 12.5px; font-weight: var(--md-typescale-title-medium-weight); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .rd-sname { font-size: var(--md-typescale-body-small-size); font-weight: var(--md-typescale-title-medium-weight); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .rd-smeta { font-size: 9.5px; color: var(--rd-dim); margin-top: 3px;
                     font-family: var(--md-font-num, ui-monospace, monospace); }
         .rd-station.live .rd-smeta { color: var(--md-on-primary-container); opacity: .8; }
@@ -227,7 +227,7 @@
             .rd-title { font-size: 18px; }
             .rd-play { width: 48px; height: 48px; }
             .rd-dial { width: 42px; height: 42px; }
-            .rd-reconnect span { font-size: 10px; }
+            .rd-reconnect span { font-size: var(--md-typescale-label-small-size); }
             .rd-urlplay { padding: 0 12px; }
         }
     </style>

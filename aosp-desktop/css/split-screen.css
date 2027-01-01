@@ -442,7 +442,7 @@
 }
 
 .pane-swap-hint .pane-swap-tip {
-  font-size: 10.5px;
+  font-size: var(--md-typescale-label-small-size);
   opacity: 0.78;
   padding: 2px 10px;
   border-radius: 9999px;

@@ -41,7 +41,7 @@ function ensureDOM() {
   ].join(';');
   rootEl.innerHTML = `
     <div style="display:flex;align-items:center;gap:10px;">
-      <span id="cbOvIcon" style="flex:none;width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:var(--md-primary-container);color:var(--md-on-primary-container);font-size:17px;">⧉</span>
+      <span id="cbOvIcon" style="flex:none;width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:var(--md-primary-container);color:var(--md-on-primary-container);font-size:var(--md-typescale-body-large-size);">⧉</span>
       <div style="flex:1;min-width:0;">
         <div id="cbOvSummary" style="font-size:13px;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--md-on-surface);"></div>
         <div id="cbOvMeta" style="font-size:var(--md-typescale-label-small-size);margin-top:2px;color:var(--md-on-surface-variant);"></div>

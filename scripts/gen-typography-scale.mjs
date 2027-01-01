@@ -59,7 +59,7 @@ export const SCALE_META = {
   T3: { label: 'typescale 令牌唯一定义数（15 档 × 5 轴）', direction: 'up', target: 75, source: '同上（共享层 + 宿主镜像按名去重）' },
   T4: { label: '等效断点组数（4 权威阈值 + 760 真值豁免）', direction: 'down', target: 5, source: '@media 内的 px 值' },
   T5: { label: 'px 字面量数（存量长程收敛，单调守护）', direction: 'down', target: null, source: '同上' },
-  T6: { label: '四轴令牌化率（百分点整数）', direction: 'up', target: 80, source: 'var(--md-typescale-*) / 四轴声明' },
+  T6: { label: '四轴令牌化率（百分点整数）', direction: 'up', target: 80, source: 'var(--md-typescale-*) / 可令牌化四轴声明（裸数值含 px 或 typescale var；结构写法除外，§7.43）' },
 };
 
 function stripComments(text) {
@@ -139,7 +139,19 @@ export function measure() {
   // 同一令牌在两层各出现一次。计唯一名才等于「15 档 × 5 轴 = 75」，镜像同步不虚增达标。
   const definitions = [...all.matchAll(/(--md-typescale-[\w-]+)\s*:/g)].map((m) => m[1]);
   const T3 = new Set(definitions).size;
-  const axisDecl = (all.match(/(?:font-size|font-weight|line-height|letter-spacing)\s*:/g) || []).length;
+  // T6 判据精确化（§7.43）：分母只取「可令牌化四轴声明」——值为裸数值(px) 或
+  // var(--md-typescale-*) 的声明；calc()/clamp()/inherit/normal/em/rem/%/var(--g93-*) 等
+  // 结构性写法本就不该被令牌化，计入分母会让 80% 在数学上不可达（原口径 3458 条里
+  // 有 386 条结构写法 + 大量跨域 var）。这不是放松闸：消费点判定一字未改，只把标尺
+  // 对齐到真值可动面；structAxisDecl 随 breakdown 落盘供透明核对。
+  const axisValueRe = /(?:font-size|font-weight|line-height|letter-spacing)\s*:\s*([^;}"']+)/g;
+  let tokenizableDecl = 0, structAxisDecl = 0;
+  for (const m of all.matchAll(axisValueRe)) {
+    const v = m[1].trim();
+    if (/^var\(\s*--md-typescale-/.test(v) || /^-?\d+(?:\.\d+)?(?:px)?$/.test(v)) tokenizableDecl++;
+    else structAxisDecl++;
+  }
+  const axisDecl = tokenizableDecl;
   const consumption = (all.match(/var\(\s*--md-typescale-/g) || []).length;
   const T6 = axisDecl ? Math.round(consumption / axisDecl * 100) : 0;
 
@@ -167,7 +179,7 @@ export function measure() {
     weightTop: Object.entries(weights).sort((a, b) => b[1] - a[1]).slice(0, 10).map(([v, n]) => ({ value: v, count: n })),
     strayWeightKinds: Object.entries(weights).filter(([v]) => /^\d+$/.test(v) && !ALLOWED_WEIGHTS.has(v))
       .sort((a, b) => b[1] - a[1]).map(([v, n]) => ({ value: v, count: n })),
-    axisDecl, consumption,
+    axisDecl, structAxisDecl, consumption,
     tokenDefinitions: [...new Set(definitions)].sort(),
     breakpointGroups: groups,
     rawBreakpoints: Object.entries(rawBp).sort((a, b) => Number(a[0]) - Number(b[0])).map(([v, n]) => ({ group: Number(v), hits: n })),

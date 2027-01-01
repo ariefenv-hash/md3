@@ -46,7 +46,7 @@
   .chip {
     animation: tp-chip-in var(--md-duration-fast-spatial,350ms) var(--md-easing-emphasized-decelerate, cubic-bezier(0.05,0.7,0.1,1)) both; border: none; cursor: pointer; color: var(--text);
     background: var(--chip); border-radius: var(--md-r-full, 999px); padding: 7px 14px;
-    font-size: 12.5px; font-weight: var(--md-typescale-title-medium-weight); letter-spacing: 0.2px;
+    font-size: var(--md-typescale-body-small-size); font-weight: var(--md-typescale-title-medium-weight); letter-spacing: 0.2px;
     transition: transform var(--md-duration-short, 0.15s) var(--md-easing-spring-fast-effects, cubic-bezier(0.31,0.94,0.34,1)), background var(--md-duration-short, 0.15s) var(--md-easing-standard, cubic-bezier(0.2,0,0,1));
   }
   .chip:hover { background: var(--md-state-hover); }
@@ -57,7 +57,7 @@
 
   /* 统计条 */
   #stats {
-    display: flex; gap: 14px; padding: 4px 16px 8px; font-size: 12.5px; color: var(--text-sub);
+    display: flex; gap: 14px; padding: 4px 16px 8px; font-size: var(--md-typescale-body-small-size); color: var(--text-sub);
   }
   #stats b { color: var(--text); font-variant-numeric: tabular-nums; }
 
@@ -65,7 +65,7 @@
   #drill {
     flex: 1; overflow-y: auto; padding: 14px 18px 20px;
     font-family: var(--md-font-num, ui-monospace, 'SF Mono', Menlo, Consolas, monospace);
-    font-size: 21px; line-height: 1.75; letter-spacing: var(--md-typescale-body-large-tracking);
+    font-size: var(--md-typescale-title-large-size); line-height: 1.75; letter-spacing: var(--md-typescale-body-large-tracking);
     border-radius: var(--md-r-lg, 16px); margin: 0 10px; background: var(--panel);
     cursor: text; -webkit-tap-highlight-color: transparent;
   }
@@ -148,7 +148,7 @@
   @media (max-width: 759.98px) {
     /* 手机态：单栏流式（#side display:contents 保持原 DOM 视觉零变化） */
   }
-  #card h2 { font-size: 17px; margin-bottom: 4px; }
+  #card h2 { font-size: var(--md-typescale-body-large-size); margin-bottom: 4px; }
   #grade { font-size: 13px; color: var(--accent); font-weight: var(--md-typescale-title-medium-weight); margin-bottom: 14px; }
   .metric { display: flex; justify-content: space-between; padding: 7px 4px; font-size: 14px; }
   .metric span { color: var(--text-sub); }

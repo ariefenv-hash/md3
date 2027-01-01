@@ -7,7 +7,7 @@
   align-items: center;
   justify-content: space-between;
   padding: 0 18px;
-  font-size: 13.5px;
+  font-size: var(--md-typescale-body-medium-size);
   font-weight: var(--md-typescale-title-medium-weight);
   color: var(--md-on-surface, #ffffff);
   font-family: var(--md-font, 'Google Sans Text', sans-serif);

@@ -95,7 +95,7 @@ export const APPS_PAGE_SCRIPT=`
                   '<div style="width:32px;height:4px;border-radius:2px;background:var(--md-on-surface-variant,#9a9b9e);opacity:.4;margin:0 auto 12px;"></div>' +
                   '<div style="display:flex;align-items:center;gap:14px;">' +
                     '<span class="adr-icon" style="width:44px;height:44px;border-radius:12px;overflow:hidden;flex-shrink:0;"></span>' +
-                    '<span class="adr-name" data-test="appinfo-app-name" style="font-size:17px;font-weight:var(--md-typescale-title-medium-weight);color:var(--md-on-surface,#e2e2e9);flex:1;min-width:0;"></span>' +
+                    '<span class="adr-name" data-test="appinfo-app-name" style="font-size:var(--md-typescale-body-large-size);font-weight:var(--md-typescale-title-medium-weight);color:var(--md-on-surface,#e2e2e9);flex:1;min-width:0;"></span>' +
                   '</div>' +
                   '<div class="adr-body" data-test="appinfo-body">' +
                     '<div class="adr-summary" data-test="appinfo-storage-summary" style="font-size:13px;color:var(--md-on-surface-variant,#9a9b9e);margin:10px 0 14px;line-height:1.7;"></div>' +

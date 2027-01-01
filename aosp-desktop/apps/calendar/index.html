@@ -1186,7 +1186,7 @@
       if (!el) {
         el = document.createElement('div');
         el.id = 'calToast';
-        el.style.cssText = 'position:fixed;bottom:90px;left:50%;transform:translateX(-50%) translateY(16px);background:var(--s-c);color:var(--on-s-c);padding:8px 18px;border-radius:20px;font-size:12.5px;z-index:1200;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none;';
+        el.style.cssText = 'position:fixed;bottom:90px;left:50%;transform:translateX(-50%) translateY(16px);background:var(--s-c);color:var(--on-s-c);padding:8px 18px;border-radius:20px;font-size:var(--md-typescale-body-small-size);z-index:1200;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none;';
         document.body.appendChild(el);
       }
       el.textContent = msg;

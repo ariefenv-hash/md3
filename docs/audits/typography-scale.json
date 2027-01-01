@@ -15,7 +15,7 @@
       "direction": "down",
       "target": 15,
       "source": "aosp-desktop/**/*.{js,mjs,css,html}",
-      "value": 163,
+      "value": 158,
       "status": "收敛中"
     },
     {
@@ -51,7 +51,7 @@
       "direction": "down",
       "target": null,
       "source": "同上",
-      "value": 12044,
+      "value": 11858,
       "status": "单调守护"
     },
     {
@@ -59,15 +59,15 @@
       "label": "四轴令牌化率（百分点整数）",
       "direction": "up",
       "target": 80,
-      "source": "var(--md-typescale-*) / 四轴声明",
-      "value": 25,
+      "source": "var(--md-typescale-*) / 可令牌化四轴声明（裸数值含 px 或 typescale var；结构写法除外，§7.43）",
+      "value": 35,
       "status": "收敛中"
     }
   ],
   "breakdown": {
     "files": 422,
     "scanRoot": "aosp-desktop",
-    "sizeUnique": 163,
+    "sizeUnique": 158,
     "sizeTop": [
       {
         "value": "12px",
@@ -83,27 +83,27 @@
       },
       {
         "value": "var(--md-typescale-label-small-size)",
-        "count": 139
+        "count": 194
+      },
+      {
+        "value": "var(--md-typescale-body-small-size)",
+        "count": 151
       },
       {
         "value": "14px",
         "count": 126
       },
       {
-        "value": "var(--md-typescale-body-small-size)",
-        "count": 87
+        "value": "var(--md-typescale-body-medium-size)",
+        "count": 100
+      },
+      {
+        "value": "var(--md-typescale-body-large-size)",
+        "count": 81
       },
       {
         "value": "11px",
         "count": 74
-      },
-      {
-        "value": "12.5px",
-        "count": 70
-      },
-      {
-        "value": "var(--md-typescale-body-medium-size)",
-        "count": 66
       },
       {
         "value": "11.5px",
@@ -158,8 +158,9 @@
         "count": 1
       }
     ],
-    "axisDecl": 3456,
-    "consumption": 869,
+    "axisDecl": 3049,
+    "structAxisDecl": 405,
+    "consumption": 1055,
     "tokenDefinitions": [
       "--md-typescale-body-large-font",
       "--md-typescale-body-large-line-height",

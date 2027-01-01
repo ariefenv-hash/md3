@@ -35,7 +35,7 @@
         .st-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
         .st-title { margin: 0; font-size: 19px; font-weight: 700; letter-spacing: .4px; }
         .st-sub { margin: 2px 0 0; font-size: var(--md-typescale-label-small-size); color: var(--st-dim); }
-        .st-badge { font-size: 10px; color: var(--st-dim); border: 1px solid var(--st-line);
+        .st-badge { font-size: var(--md-typescale-label-small-size); color: var(--st-dim); border: 1px solid var(--st-line);
                     border-radius: var(--md-r-full, 999px); padding: 3px 9px; white-space: nowrap;
                     transition: color var(--md-duration-short, 160ms) ease, border-color var(--md-duration-short, 160ms) ease; }
         .st-badge.listening { color: var(--st-ok); border-color: var(--st-ok); }
@@ -83,9 +83,9 @@
         }
         @media (prefers-reduced-motion: reduce) { .st-mic.listening::after { animation: none; } }
         .st-micinfo { display: flex; flex-direction: column; gap: 3px; min-width: 86px; }
-        .st-dur { font-family: var(--md-font-num, ui-monospace, 'DejaVu Sans Mono', monospace); font-size: 21px; font-weight: 700;
+        .st-dur { font-family: var(--md-font-num, ui-monospace, 'DejaVu Sans Mono', monospace); font-size: var(--md-typescale-title-large-size); font-weight: 700;
                   letter-spacing: 1px; font-variant-numeric: tabular-nums; }
-        .st-hint { font-size: 10.5px; color: var(--st-dim); }
+        .st-hint { font-size: var(--md-typescale-label-small-size); color: var(--st-dim); }
         /* ---------- 横幅（降级/权限/错误） ---------- */
         .st-banner { display: none; border: 1px solid var(--st-err); color: var(--st-err);
                      border-radius: var(--md-r-lg, 12px); padding: 9px 12px; font-size: 11.5px; line-height: 1.55;
@@ -105,7 +105,7 @@
                        border: 1px solid var(--st-line); border-radius: var(--md-r-lg, 12px); background: color-mix(in srgb, var(--md-scrim, #000) 24%, transparent); overflow: hidden; }
         .st-segslabel { display: flex; justify-content: space-between; align-items: center;
                         padding: 7px 10px 5px; font-size: 9.5px; color: var(--st-dim); letter-spacing: 1px; }
-        .st-clear { border: none; background: none; color: var(--st-dim); font-size: 10.5px; cursor: pointer;
+        .st-clear { border: none; background: none; color: var(--st-dim); font-size: var(--md-typescale-label-small-size); cursor: pointer;
                     font-family: inherit; padding: 2px 6px; border-radius: var(--md-r-sm, 8px); }
         .st-clear:active { background: var(--st-card); }
         .st-segs { flex: 1; overflow: auto; padding: 2px 10px 10px; display: flex; flex-direction: column; gap: 6px; }
@@ -114,7 +114,7 @@
         .st-segmeta { display: flex; align-items: center; gap: 8px; margin-top: 4px; }
         .st-segmeta span { font-size: 9.5px; color: var(--st-dim); font-family: var(--md-font-num, ui-monospace, 'DejaVu Sans Mono', monospace); }
         .st-segcopy { margin-left: auto; border: 1px solid var(--st-line); background: none; color: var(--st-dim);
-                      font-size: 10px; border-radius: 999px; padding: 2px 9px; cursor: pointer; font-family: inherit; }
+                      font-size: var(--md-typescale-label-small-size); border-radius: 999px; padding: 2px 9px; cursor: pointer; font-family: inherit; }
         .st-segcopy:active { background: var(--st-chip); color: var(--st-chip-text); }
         .st-empty { color: var(--st-dim); font-size: var(--md-typescale-label-small-size); padding: 4px 2px; }
         /* ---------- 底栏复制全部 ---------- */
@@ -122,7 +122,7 @@
                 /* ---------- v9.94 #177 听写历史 chips ---------- */
         .st-histrow { flex: 0 0 auto; display: flex; align-items: center; gap: 7px; min-width: 0; }
         .st-histrow[hidden] { display: none; }
-        .st-hist-label { font-size: 10.5px; color: var(--st-dim); flex: none; }
+        .st-hist-label { font-size: var(--md-typescale-label-small-size); color: var(--st-dim); flex: none; }
         .st-hist { display: flex; gap: 5px; overflow-x: auto; min-width: 0; scrollbar-width: none; }
         .st-hist::-webkit-scrollbar { display: none; }
         .st-hist-chip { flex: none; max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
@@ -133,7 +133,7 @@
                       color: var(--st-on-accent); background: var(--st-accent); cursor: pointer; font-family: inherit;
                       transition: transform 130ms var(--md-easing-spring-legacy, cubic-bezier(.34,1.56,.64,1)); }
         .st-copyall:active { transform: scale(.97); }
-        .st-count { font-size: 10px; color: var(--st-dim); font-family: ui-monospace, 'DejaVu Sans Mono', monospace;
+        .st-count { font-size: var(--md-typescale-label-small-size); color: var(--st-dim); font-family: ui-monospace, 'DejaVu Sans Mono', monospace;
                     white-space: nowrap; }
         /* ---------- Toast ---------- */
         .st-toast { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%) translateY(8px);

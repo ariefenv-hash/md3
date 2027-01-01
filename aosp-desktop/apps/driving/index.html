@@ -40,7 +40,7 @@
         .dv-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex: 0 0 auto; }
         .dv-title { margin: 0; font-size: 19px; font-weight: 700; letter-spacing: .4px; }
         .dv-sub { margin: 2px 0 0; font-size: var(--md-typescale-label-small-size); color: var(--dv-dim); }
-        .dv-badge { font-size: 10px; color: var(--dv-dim); border: 1px solid var(--dv-line);
+        .dv-badge { font-size: var(--md-typescale-label-small-size); color: var(--dv-dim); border: 1px solid var(--dv-line);
                     border-radius: var(--md-r-full); padding: 3px 9px; white-space: nowrap;
                     transition: color var(--md-duration-short), border-color var(--md-duration-short); }
         .dv-badge.exam { color: var(--dv-accent); border-color: var(--dv-accent); }
@@ -67,7 +67,7 @@
         .dv-exambar { display: none; align-items: center; gap: 10px; border: 1px solid var(--dv-accent);
                       border-radius: 12px; background: color-mix(in srgb, var(--md-scrim) 33%, transparent); padding: 8px 12px; flex: 0 0 auto; }
         .dv-exambar.show { display: flex; }
-        .dv-clock { font-size: 21px; font-weight: 700; font-family: ui-monospace, 'DejaVu Sans Mono', monospace;
+        .dv-clock { font-size: var(--md-typescale-title-large-size); font-weight: 700; font-family: ui-monospace, 'DejaVu Sans Mono', monospace;
                     letter-spacing: 1px; color: var(--dv-accent); min-width: 74px; }
         .dv-clock.low { color: var(--dv-err); }
         .dv-eprog { flex: 1; font-size: var(--md-typescale-label-small-size); color: var(--dv-dim); text-align: right; }
@@ -106,7 +106,7 @@
         .dv-opts { flex: 0 1 auto; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; }
         .dv-opt { border: 1px solid var(--dv-line); border-radius: 10px; background: transparent;
                   color: var(--dv-text); padding: 9px 11px; cursor: pointer; text-align: left; width: 100%;
-                  font-family: inherit; font-size: 12.5px; line-height: 1.5; display: flex; gap: 8px;
+                  font-family: inherit; font-size: var(--md-typescale-body-small-size); line-height: 1.5; display: flex; gap: 8px;
                   align-items: flex-start; transition: border-color var(--md-duration-short), background var(--md-duration-short); }
         .dv-opt:hover { background: var(--md-state-hover); }
         .dv-opt:focus-visible { outline: 2px solid var(--md-primary); outline-offset: 1px; }
@@ -120,7 +120,7 @@
         .dv-opt.wrongpick { border-color: var(--dv-err); }
         .dv-opt.wrongpick .dv-letter { color: var(--dv-err); }
         .dv-opt.locked { pointer-events: none; }
-        .dv-confirm { flex: 0 0 auto; border: none; border-radius: 10px; padding: 9px 0; font-size: 12.5px;
+        .dv-confirm { flex: 0 0 auto; border: none; border-radius: 10px; padding: 9px 0; font-size: var(--md-typescale-body-small-size);
                       font-weight: 700; background: var(--dv-accent); color: var(--dv-on-accent);
                       cursor: pointer; font-family: inherit; display: none; }
         .dv-confirm.show { display: block; }
@@ -137,7 +137,7 @@
         /* ---------- 导航 ---------- */
         .dv-nav { display: flex; align-items: center; gap: 9px; flex: 0 0 auto; }
         .dv-nav button { flex: 1 1 0; border: 1px solid var(--dv-line); border-radius: 10px;
-                         background: transparent; color: var(--dv-text); font-size: 12.5px;
+                         background: transparent; color: var(--dv-text); font-size: var(--md-typescale-body-small-size);
                          padding: 9px 0; cursor: pointer; font-family: inherit; }
         .dv-nav button:hover { background: var(--md-state-hover); }
         .dv-nav button:focus-visible { outline: 2px solid var(--md-primary); outline-offset: 1px; }
@@ -150,7 +150,7 @@
                    justify-content: center; gap: 8px; border: 1px solid var(--dv-line); border-radius: 14px;
                    background: var(--dv-card); padding: 16px; }
         .dv-done.show { display: flex; }
-        .dv-score { font-size: 46px; font-weight: 700; font-family: ui-monospace, 'DejaVu Sans Mono', monospace;
+        .dv-score { font-size: var(--md-typescale-display-medium-size); font-weight: 700; font-family: ui-monospace, 'DejaVu Sans Mono', monospace;
                     letter-spacing: 2px; }
         .dv-score.pass { color: var(--dv-ok); }
         .dv-score.nopass { color: var(--dv-err); }
@@ -159,7 +159,7 @@
         .dv-verdict.nopass { color: var(--dv-err); }
         .dv-summary { font-size: 11.5px; color: var(--dv-dim); line-height: 1.8; text-align: center; }
         .dv-donebtns { display: flex; gap: 9px; margin-top: 6px; }
-        .dv-donebtns button { border: none; border-radius: var(--md-r-full); padding: 10px 22px; font-size: 12.5px;
+        .dv-donebtns button { border: none; border-radius: var(--md-r-full); padding: 10px 22px; font-size: var(--md-typescale-body-small-size);
                               font-weight: 700; cursor: pointer; font-family: inherit; }
         .dv-again { background: var(--dv-accent); color: var(--dv-on-accent); }
         .dv-back { background: var(--dv-chip); color: var(--dv-chip-text); }

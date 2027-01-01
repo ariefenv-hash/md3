@@ -274,7 +274,7 @@
 
 .lock-noti-desc {
   margin-top: 2px;
-  font-size: 12.5px;
+  font-size: var(--md-typescale-body-small-size);
   opacity: 0.82;
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -494,7 +494,7 @@
   .kg-shortcut-btn {
     width: 44px;
     height: 44px;
-    font-size: 17px;
+    font-size: var(--md-typescale-body-large-size);
     bottom: 22px;
   }
 }

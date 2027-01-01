@@ -60,7 +60,7 @@ export default {
           }
           .as-state { display:flex; align-items:center; gap:8px; padding:10px 14px; border-radius:var(--md-r-full, 999px);
             background:var(--md-surface-container-high, #e6e1e5); color:var(--md-on-surface-variant, #49454f);
-            font-size:12.5px; margin-bottom:14px; }
+            font-size:var(--md-typescale-body-small-size); margin-bottom:14px; }
           .as-state .as-dot { width:8px; height:8px; border-radius:50%; flex:none;
             background:var(--md-primary, #a8c8ff); }
           .as-state[data-as-mode="down"] .as-dot { background:var(--md-error, #b3261e); }
@@ -77,7 +77,7 @@ export default {
             border-radius:var(--md-r-md, 16px); background:var(--md-surface-container, #211f26);
             border:1px solid var(--md-outline-variant, #47464f); }
           .as-import svg { width:20px; height:20px; color:var(--md-primary, #a8c8ff); flex:none; }
-          .as-import-title { font-size:13.5px; font-weight:var(--md-typescale-title-medium-weight); color:var(--md-on-surface, #e8eaf0); }
+          .as-import-title { font-size:var(--md-typescale-body-medium-size); font-weight:var(--md-typescale-title-medium-weight); color:var(--md-on-surface, #e8eaf0); }
           .as-import-sub { font-size:12px; color:var(--md-on-surface-variant, #49454f); margin-top:2px; }
           .as-toast { position:absolute; left:50%; bottom:22px; transform:translateX(-50%) translateY(8px);
             background:var(--md-surface-container-highest, #36343b); color:var(--md-on-surface, #e8eaf0);
@@ -377,14 +377,14 @@ export default {
                   perms += '<span class="md3-chip" data-test="as-perm-chip">' + esc(permLabel(r.permissions[i])) + '</span>';
                 }
               } else {
-                perms = '<span style="font-size:12.5px;color:var(--md-on-surface-variant,#49454f);">无权限声明</span>';
+                perms = '<span style="font-size:var(--md-typescale-body-small-size);color:var(--md-on-surface-variant,#49454f);">无权限声明</span>';
               }
               box.innerHTML = ''
                 + '<div class="md3-card md3-card-elevated" style="text-align:center;padding:24px 20px;">'
                 + '<div style="width:80px;height:80px;border-radius:20px;margin:0 auto 14px;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:var(--md-typescale-display-small-size);font-weight:var(--md-typescale-title-medium-weight);color:var(--md-on-primary,#062e5f);background:hsl(var(--md-h,215) 60% 45%);box-shadow:var(--md-shadow-2,0 2px 6px rgba(0,0,0,.3));">' + (r.iconHTML || esc((r.name || '?').charAt(0).toUpperCase())) + '</div>'
                 + '<div style="font-size:20px;font-weight:var(--md-typescale-title-medium-weight);color:var(--md-on-surface,#e8eaf0);">' + esc(r.name) + '</div>'
                 + '<div style="font-size:13px;color:var(--md-on-surface-variant,#49454f);margin-top:2px;">' + esc(r.author || '本地安装包应用') + '</div>'
-                + '<div style="font-size:12.5px;color:var(--md-on-surface-variant,#49454f);margin-top:10px;">包名 <span style="font-family:monospace;">' + esc(r.pkgId || r.appId) + '</span> · v' + esc(r.version || '—') + ' · ' + fmtSize(r.size) + '</div>'
+                + '<div style="font-size:var(--md-typescale-body-small-size);color:var(--md-on-surface-variant,#49454f);margin-top:10px;">包名 <span style="font-family:monospace;">' + esc(r.pkgId || r.appId) + '</span> · v' + esc(r.version || '—') + ' · ' + fmtSize(r.size) + '</div>'
                 + '<div style="font-size:12px;color:var(--md-on-surface-variant,#49454f);margin-top:4px;">安装于 ' + esc(new Date(r.installedAt || Date.now()).toLocaleDateString()) + '</div>'
                 + '<button class="md3-btn md3-btn-filled" style="width:100%;margin-top:20px;background:var(--md-error,#b3261e);color:var(--md-on-error,#ffffff);" data-test="as-uninstall-btn" onclick="__asAskUninstall && __asAskUninstall()">卸载</button>'
                 + '</div>'

@@ -447,7 +447,7 @@
 }
 
 .folder-title {
-  font-size: 17px;
+  font-size: var(--md-typescale-body-large-size);
   font-weight: var(--md-typescale-title-medium-weight);
   color: #fff;
   text-align: center;
@@ -657,7 +657,7 @@
     border-radius: 12px;
   }
   .app-icon span, .app-folder span {
-    font-size: 10px;
+    font-size: var(--md-typescale-label-small-size);
     margin-top: 2px;
   }
   .page-dots {
@@ -700,7 +700,7 @@
     border-radius: 16px;
   }
   .app-icon span, .app-folder span {
-    font-size: 12.5px;
+    font-size: var(--md-typescale-body-small-size);
     margin-top: 6px;
   }
   .page-dots {

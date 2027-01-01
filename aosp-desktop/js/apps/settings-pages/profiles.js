@@ -25,7 +25,7 @@ export const PROFILES_PAGE_SCRIPT = `
                   '<div style="font-size:12px;color:var(--md-on-surface-variant,#9a9b9e);margin-top:2px;">主题色相 ' + (p.hue || 215) + '°</div></div>' +
                   (p.active
                     ? '<span style="font-size:12px;font-weight:var(--md-typescale-title-medium-weight);color:hsl(' + (p.hue || 215) + ' 80% 65%);">当前使用</span>'
-                    : '<span style="font-size:12.5px;color:var(--md-on-surface-variant,#9a9b9e);">点按切换</span>');
+                    : '<span style="font-size:var(--md-typescale-body-small-size);color:var(--md-on-surface-variant,#9a9b9e);">点按切换</span>');
                 card.addEventListener('click', function() {
                   if (p.active || P.isSwitching && P.isSwitching()) return;
                   P.switchTo(p.id);

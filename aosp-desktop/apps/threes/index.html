@@ -48,7 +48,7 @@
     @media (max-height: 600px), (max-width: 360px) { .app { border-radius: 0; border: none; height: 100dvh; padding: 8px 10px; } }
     .header, .footer { display: flex; justify-content: space-between; align-items: center; flex-shrink: 0; }
     .brand { font-size: clamp(18px, 4.5vw, 24px); font-weight: 700; display: flex; align-items: center; gap: 6px; }
-    .badge { font-size: 10px; font-weight: 700; padding: 2px 7px; background: var(--primary); color: var(--md-on-primary); border-radius: 99px; }
+    .badge { font-size: var(--md-typescale-label-small-size); font-weight: 700; padding: 2px 7px; background: var(--primary); color: var(--md-on-primary); border-radius: 99px; }
     .btn-group { display: flex; gap: 4px; }
     .icon-btn {
       width: 44px; height: 44px; border-radius: 99px; border: none;
@@ -104,7 +104,7 @@
     .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .stat-box { background: color-mix(in srgb, var(--md-surface) 76%, transparent); border: 1px solid color-mix(in srgb, var(--md-outline) 25%, transparent); padding: 8px 10px; border-radius: 14px; }
     .stat-box .v { font-size: 18px; font-weight: 700; color: var(--primary); }
-    .stat-box .l { font-size: 10px; font-weight: 700; opacity: 0.75; }
+    .stat-box .l { font-size: var(--md-typescale-label-small-size); font-weight: 700; opacity: 0.75; }
     .hist-list { display: flex; flex-direction: column; gap: 6px; max-height: 180px; overflow-y: auto; }
     .hist-item { background: color-mix(in srgb, var(--md-surface) 76%, transparent); border: 1px solid color-mix(in srgb, var(--md-outline) 25%, transparent); padding: 7px 10px; border-radius: var(--md-r-sm, 12px); display: flex; justify-content: space-between; align-items: center; font-size: 13px; }
     .sign-pad { width: 100%; height: 120px; background: #fff; border-radius: 14px; border: 2px dashed color-mix(in srgb, var(--md-outline) 25%, transparent); position: relative; touch-action: none; }

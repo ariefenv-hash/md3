@@ -84,7 +84,7 @@ export default {
               display: inline-flex; align-items: center; gap: 6px;
               padding: 5px 13px; border-radius: 999px;
               background: var(--md-surface-container-high, #2a2b32);
-              font-size: 12.5px; font-weight: var(--md-typescale-title-medium-weight); color: var(--md-on-surface-variant, #9a9ba3);
+              font-size: var(--md-typescale-body-small-size); font-weight: var(--md-typescale-title-medium-weight); color: var(--md-on-surface-variant, #9a9ba3);
             }
             .rec-chip .rec-dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; flex: none; }
             .rec-chip.is-rec { color: #E5484D; background: rgba(229,72,77,.12); }
@@ -181,7 +181,7 @@ export default {
           <!-- 通用对话框（重命名 / 删除确认 / 权限诊断引导） -->
           <div id="recDialog" style="display:none;position:absolute;inset:0;z-index:80;background:rgba(0,0,0,.45);align-items:center;justify-content:center;padding:28px;">
             <div class="md3-card md3-card-elevated" style="width:100%;max-width:340px;padding:22px 20px 14px;">
-              <div id="recDialogTitle" style="font-size:17px;font-weight:var(--md-typescale-title-medium-weight);color:var(--md-on-surface);margin-bottom:6px;"></div>
+              <div id="recDialogTitle" style="font-size:var(--md-typescale-body-large-size);font-weight:var(--md-typescale-title-medium-weight);color:var(--md-on-surface);margin-bottom:6px;"></div>
               <div id="recDialogMsg" style="font-size:13px;color:var(--md-on-surface-variant);margin-bottom:10px;white-space:pre-wrap;display:none;line-height:1.6;"></div>
               <input id="recDialogInput" type="text" style="width:100%;box-sizing:border-box;background:var(--md-surface-container-high,#2a2a32);border:1px solid var(--md-outline-variant);border-radius:12px;color:var(--md-on-surface);font-size:var(--md-typescale-body-medium-size);padding:11px 12px;outline:none;display:none;" />
               <div style="display:flex;justify-content:flex-end;gap:6px;margin-top:14px;">

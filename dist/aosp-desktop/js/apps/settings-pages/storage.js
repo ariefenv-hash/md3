@@ -37,7 +37,7 @@ import{AOSP_ICONS as e}from"../../icons-aosp.js";export const STORAGE_PAGE_SCRIP
               /* free_up_space(4)\uFF1ACardPreference \u2192 Web \u771F\u5B9E\u8DF3\u8F6C\u5185\u5EFA\u6587\u4EF6\u5E94\u7528\uFF08AOSP \u8DF3\u6587\u4EF6\u6781\u5BA2\uFF09 */
               '<div class="md3-card md3-card-elevated" data-test="storage-free-up" id="stgFreeUpBtn" role="button" tabindex="0" style="padding:14px 18px;margin-bottom:14px;cursor:pointer;">' +
                 '<div style="font-size:var(--md-typescale-body-medium-size);font-weight:var(--md-typescale-title-medium-weight);color:var(--md-primary,hsl(var(--md-h,215) 80% 55%));">\u91CA\u653E\u7A7A\u95F4</div>' +
-                '<div style="font-size:12.5px;color:var(--md-on-surface-variant,#9a9b9e);margin-top:4px;">\u524D\u5F80\u6587\u4EF6\u5E94\u7528\u7BA1\u7406\u548C\u91CA\u653E\u7A7A\u95F4</div>' +
+                '<div style="font-size:var(--md-typescale-body-small-size);color:var(--md-on-surface-variant,#9a9b9e);margin-top:4px;">\u524D\u5F80\u6587\u4EF6\u5E94\u7528\u7BA1\u7406\u548C\u91CA\u653E\u7A7A\u95F4</div>' +
               '</div>' +
               /* \u5206\u7C7B 9 \u884C\uFF08StorageItemPreference\uFF1Bicon \u9010 path \u5B9E\u8BC1 icons-aosp stg* \u952E\uFF09 */
               '<div class="md3-card" data-test="storage-categories" style="padding:4px 0;overflow:hidden;margin-bottom:12px;">' +
@@ -150,7 +150,7 @@ import{AOSP_ICONS as e}from"../../icons-aosp.js";export const STORAGE_PAGE_SCRIP
                 }).join('');
                 byOwnerBox.innerHTML = '<div class="md3-card" style="padding:14px 18px 8px;margin-bottom:12px;"><div style="font-size:13px;font-weight:var(--md-typescale-title-medium-weight);color:var(--md-primary,hsl(var(--md-h,215) 80% 32%));margin-bottom:4px;">\u6309\u5E94\u7528\u5F52\u5C5E</div>' + rows + '</div>';
                 var top = s.ls.items.slice(0, 8).map(function(it) {
-                  return '<div style="display:flex;justify-content:space-between;gap:10px;padding:8px 2px;border-bottom:1px solid var(--md-outline-variant);font-size:12.5px;">' +
+                  return '<div style="display:flex;justify-content:space-between;gap:10px;padding:8px 2px;border-bottom:1px solid var(--md-outline-variant);font-size:var(--md-typescale-body-small-size);">' +
                     '<span style="color:var(--md-on-surface-variant,#9a9b9e);word-break:break-all;">' + esc(it.key) + '</span>' +
                     '<span style="color:var(--md-on-surface,#e2e2e9);flex-shrink:0;">' + fmt(it.bytes) + '</span></div>';
                 }).join('');

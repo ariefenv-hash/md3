@@ -54,7 +54,7 @@ function startFps() {
     canvas.width = 96; canvas.height = 26;
     canvas.style.cssText = 'display:block; margin: 3px 0 2px; width:96px; height:26px;';
     const line2 = document.createElement('div');
-    line2.style.cssText = 'opacity: 0.85; font-size: 10.5px;';
+    line2.style.cssText = 'opacity: 0.85; font-size: var(--md-typescale-label-small-size);';
     fpsOverlay.append(line1, canvas, line2);
     document.body.appendChild(fpsOverlay);
     fpsOverlay.__line1 = line1;

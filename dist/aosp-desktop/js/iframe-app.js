@@ -6,7 +6,7 @@ import{getCurrentThemeHue as c,generateMD3InjectedStylesheet as s}from"./theme-e
     [data-ext-placeholder] .ext-ph-reason{font-size:12px;color:var(--md-on-surface-variant,#49454f);max-width:420px;line-height:1.5;}
     [data-ext-placeholder] .ext-ph-note{font-size:var(--md-typescale-label-small-size);color:var(--md-on-surface-variant,#49454f);opacity:.8;max-width:420px;line-height:1.5;}
     [data-ext-placeholder] [data-ext-retry]{height:38px;padding:0 22px;border:none;border-radius:20px;background:var(--md-primary,#aac7ff);color:var(--md-on-primary,#062e6f);font-size:13px;font-weight:var(--md-typescale-title-medium-weight);cursor:pointer;}
-    @media (min-width:768px){[data-ext-placeholder]{gap:14px;padding:36px 28px;}[data-ext-placeholder] .ext-ph-title{font-size:17px;}[data-ext-placeholder] .ext-ph-reason{font-size:13px;max-width:520px;}}
+    @media (min-width:768px){[data-ext-placeholder]{gap:14px;padding:36px 28px;}[data-ext-placeholder] .ext-ph-title{font-size:var(--md-typescale-body-large-size);}[data-ext-placeholder] .ext-ph-reason{font-size:13px;max-width:520px;}}
   </style>
   <div data-ext-placeholder hidden data-test="ext-placeholder">
     <span class="material-symbols-rounded ext-ph-icon" aria-hidden="true">wifi_off</span>

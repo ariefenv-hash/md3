@@ -807,7 +807,7 @@ var s={home:'<path d="M4 11l8-7 8 7"/><path d="M6 9.5V20h12V9.5"/>',sparkle:'<pa
                   ? '<div class="fj-vlist">' + lib.map(function(e) {
                       return rowHtml(e, { selectable: false }).replace('<span class="s">', '<span class="s">' + esc(parentOf(e.path) === '/' ? '\u5185\u90E8\u5B58\u50A8' : parentOf(e.path)) + ' \xB7 ');
                     }).join('') + '</div>'
-                  : '<div class="ss" style="padding:0 20px;color:var(--md-on-surface-variant);font-size:12.5px;">\u5168\u5E93\u65E0\u66F4\u591A\u5339\u914D</div>';
+                  : '<div class="ss" style="padding:0 20px;color:var(--md-on-surface-variant);font-size:var(--md-typescale-body-small-size);">\u5168\u5E93\u65E0\u66F4\u591A\u5339\u914D</div>';
               }
               host.innerHTML = html;
               fillThumbs(host);

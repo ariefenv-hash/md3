@@ -44,7 +44,7 @@
 /* ---------- 标签（v7.73 换装 M3E connected button group：m3e-btngroup/m3e-bg-seg 出自 m3e.css；
    此处仅保留容器占位与计数角标，皮肤/共享边界/按压内角变形全由 m3e 组件承担） ---------- */
 .pkg-tabs { margin: 12px 0 4px; }
-.pkg-tab { font-size: 12.5px; }
+.pkg-tab { font-size: var(--md-typescale-body-small-size); }
 .pkg-tab-n { font-size: var(--md-typescale-label-small-size); font-weight: 700; opacity: 0.85; }
 
 /* ---------- 列表主体 ---------- */
@@ -83,7 +83,7 @@
 .pkg-ic svg, .pkg-ic img { width: 100%; height: 100%; display: block; }
 
 .pkg-card-main { flex: 1; min-width: 0; }
-.pkg-card-name { font-size: 14.5px; font-weight: var(--md-typescale-title-medium-weight); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pkg-card-name { font-size: var(--md-typescale-body-medium-size); font-weight: var(--md-typescale-title-medium-weight); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .pkg-card-meta { font-size: var(--md-typescale-body-small-size); color: var(--md-on-surface-variant, #9a9b9e); margin-top: 2px; }
 .pkg-card-sub { font-size: var(--md-typescale-label-small-size); color: var(--md-on-surface-variant, #9a9b9e); opacity: 0.85; margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .pkg-warn {
@@ -91,7 +91,7 @@
   margin-top: 5px;
   padding: 2px 8px;
   border-radius: 8px;
-  font-size: 10.5px;
+  font-size: var(--md-typescale-label-small-size);
   color: hsl(var(--md-h, 215) 70% 74%);
   background: hsl(var(--md-h, 215) 60% 50% / 0.14);
   max-width: 100%;
@@ -104,7 +104,7 @@
   flex: none;
   padding: 6px 14px;
   border-radius: 15px;
-  font-size: 12.5px;
+  font-size: var(--md-typescale-body-small-size);
   font-weight: 700;
   color: var(--md-on-primary, #fff);
   background: hsl(var(--md-h, 215) 62% 52%);
@@ -115,7 +115,7 @@
 .pkg-btn {
   padding: 6px 13px;
   border-radius: 14px;
-  font-size: 12.5px;
+  font-size: var(--md-typescale-body-small-size);
   font-weight: var(--md-typescale-title-medium-weight);
   text-align: center;
   transition: filter 0.15s ease;
@@ -176,7 +176,7 @@
   max-width: calc(100% - 48px);
   padding: 10px 18px;
   border-radius: 14px;
-  font-size: 12.5px;
+  font-size: var(--md-typescale-body-small-size);
   background: var(--md-inverse-surface, #e3e2e6);
   color: var(--md-inverse-on-surface, #1b1b1f);
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
@@ -225,11 +225,11 @@
 
 .pkg-sheet-head { display: flex; align-items: center; gap: 13px; }
 .pkg-sheet-head .pkg-ic { width: 52px; height: 52px; border-radius: 14px; }
-.pkg-sheet-name { font-size: 16.5px; font-weight: 700; }
+.pkg-sheet-name { font-size: var(--md-typescale-body-large-size); font-weight: 700; }
 .pkg-sheet-ver { font-size: var(--md-typescale-body-small-size); color: var(--md-on-surface-variant, #9a9b9e); margin-top: 2px; }
 
 .pkg-sheet-body { margin-top: 14px; }
-.pkg-info-row { display: flex; gap: 12px; font-size: 12.5px; padding: 5px 0; }
+.pkg-info-row { display: flex; gap: 12px; font-size: var(--md-typescale-body-small-size); padding: 5px 0; }
 .pkg-info-row span { flex: none; color: var(--md-on-surface-variant, #9a9b9e); }
 .pkg-info-row b { font-weight: var(--md-typescale-title-medium-weight); color: var(--md-on-surface, #d9d9df); word-break: break-all; }
 
@@ -249,10 +249,10 @@
   align-items: baseline;
   gap: 8px;
   margin: 14px 0 8px;
-  font-size: 13.5px;
+  font-size: var(--md-typescale-body-medium-size);
   font-weight: 700;
 }
-.pkg-perm-title span { font-size: 10.5px; font-weight: var(--md-typescale-title-medium-weight); color: var(--md-on-surface-variant, #9a9b9e); }
+.pkg-perm-title span { font-size: var(--md-typescale-label-small-size); font-weight: var(--md-typescale-title-medium-weight); color: var(--md-on-surface-variant, #9a9b9e); }
 
 .pkg-perm-list { display: flex; flex-direction: column; gap: 6px; }
 .pkg-perm-row {
@@ -267,10 +267,10 @@
 .pkg-perm-txt { flex: 1; min-width: 0; }
 .pkg-perm-name { font-size: 13px; font-weight: var(--md-typescale-title-medium-weight); color: var(--md-on-surface, #dededf); }
 .pkg-perm-desc { font-size: var(--md-typescale-label-small-size); color: var(--md-on-surface-variant, #9a9b9e); margin-top: 1px; }
-.pkg-perm-none { font-size: 12.5px; color: var(--md-on-surface-variant, #9a9b9e); padding: 8px 2px; }
+.pkg-perm-none { font-size: var(--md-typescale-body-small-size); color: var(--md-on-surface-variant, #9a9b9e); padding: 8px 2px; }
 
 .pkg-sheet-foot { display: flex; justify-content: flex-end; gap: 9px; margin-top: 18px; }
-.pkg-sheet-foot .pkg-btn { padding: 9px 20px; font-size: 13.5px; border-radius: 18px; }
+.pkg-sheet-foot .pkg-btn { padding: 9px 20px; font-size: var(--md-typescale-body-medium-size); border-radius: 18px; }
 
 /* ---------- 卸载确认（中心小卡） ---------- */
 #pkgConfirmOverlay { align-items: center; justify-content: center; }
@@ -284,8 +284,8 @@
   transition: transform 0.22s cubic-bezier(0.32, 0.72, 0.35, 1);
 }
 .pkg-sheet-overlay.on .pkg-confirm-card { transform: scale(1); }
-.pkg-confirm-t { font-size: 15.5px; font-weight: 700; }
-.pkg-confirm-s { font-size: 12.5px; color: var(--md-on-surface-variant, #9a9b9e); margin-top: 7px; line-height: 1.6; }
+.pkg-confirm-t { font-size: var(--md-typescale-body-large-size); font-weight: 700; }
+.pkg-confirm-s { font-size: var(--md-typescale-body-small-size); color: var(--md-on-surface-variant, #9a9b9e); margin-top: 7px; line-height: 1.6; }
 .pkg-confirm-btns { display: flex; justify-content: flex-end; gap: 9px; margin-top: 16px; }
 .pkg-confirm-btns .pkg-btn { padding: 8px 18px; }
 
@@ -334,7 +334,7 @@
   padding: 16px 18px 10px;
   border-bottom: 1px solid var(--md-outline-variant, rgba(255,255,255,0.08));
 }
-.pkg-help-title { font-size: 16.5px; font-weight: 700; }
+.pkg-help-title { font-size: var(--md-typescale-body-large-size); font-weight: 700; }
 .pkg-help-sub { font-size: 11.5px; color: var(--md-on-surface-variant, #9a9b9e); margin-top: 2px; }
 .pkg-help-body {
   overflow-y: auto;
@@ -348,7 +348,7 @@
   color: var(--md-primary, hsl(var(--md-h, 215) 70% 70%));
   margin: 16px 0 7px;
 }
-.pkg-help-p { font-size: 12.5px; line-height: 1.7; color: var(--md-on-surface-variant, #b8bac0); margin: 0 0 8px; }
+.pkg-help-p { font-size: var(--md-typescale-body-small-size); line-height: 1.7; color: var(--md-on-surface-variant, #b8bac0); margin: 0 0 8px; }
 .pkg-help-p code {
   font-family: ui-monospace, Menlo, monospace;
   font-size: var(--md-typescale-label-small-size);
@@ -361,7 +361,7 @@
   display: flex;
   gap: 10px;
   padding: 6px 0;
-  font-size: 12.5px;
+  font-size: var(--md-typescale-body-small-size);
   line-height: 1.55;
   border-bottom: 1px dashed var(--md-outline-variant, rgba(255,255,255,0.06));
 }

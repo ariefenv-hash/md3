@@ -271,7 +271,7 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-size: 12.5px;
+  font-size: var(--md-typescale-body-small-size);
   font-weight: var(--md-typescale-title-medium-weight);
   opacity: 0.9;
   letter-spacing: 0.2px;
@@ -708,7 +708,7 @@
   border: none;
   background: var(--md-error-container, #8c1d18);
   color: var(--md-on-error-container, #f9dedc);
-  font-size: 13.5px;
+  font-size: var(--md-typescale-body-medium-size);
   font-weight: var(--md-typescale-title-medium-weight);
   letter-spacing: var(--md-typescale-body-small-tracking);
   cursor: pointer;
@@ -848,7 +848,7 @@
 }
 
 .qs-sheet-row-title {
-  font-size: 14.5px;
+  font-size: var(--md-typescale-body-medium-size);
   font-weight: var(--md-typescale-title-medium-weight);
   white-space: nowrap;
   overflow: hidden;
@@ -940,7 +940,7 @@
 }
 
 .qs-tile-title {
-  font-size: 13.5px;
+  font-size: var(--md-typescale-body-medium-size);
   font-weight: var(--md-typescale-title-medium-weight);
   white-space: nowrap;
   overflow: hidden;
@@ -1261,7 +1261,7 @@ body[data-media-host="qs"] .noti-media-card { display: none !important; }
 }
 
 .noti-media-artist {
-  font-size: 12.5px;
+  font-size: var(--md-typescale-body-small-size);
   opacity: 0.75;
   margin-top: 2px;
   white-space: nowrap;
@@ -2494,14 +2494,14 @@ body[data-shade-mode="dual"] .dual-invocation-zone {
 .vd-safety-icon svg { width: 26px; height: 26px; }
 .vd-safety-title {
   margin: 2px 0 0;
-  font-size: 17px;
+  font-size: var(--md-typescale-body-large-size);
   font-weight: var(--md-typescale-title-medium-weight);
   line-height: 1.35;
   letter-spacing: var(--md-typescale-title-small-tracking);
 }
 .vd-safety-text {
   margin: 0;
-  font-size: 13.5px;
+  font-size: var(--md-typescale-body-medium-size);
   line-height: 1.5;
   color: var(--md-on-surface-variant);
 }
@@ -2516,7 +2516,7 @@ body[data-shade-mode="dual"] .dual-invocation-zone {
   border: none;
   background: transparent;
   color: var(--md-primary);
-  font-size: 13.5px;
+  font-size: var(--md-typescale-body-medium-size);
   font-weight: var(--md-typescale-title-medium-weight);
   padding: 9px 14px;
   border-radius: 999px;                   /* M3 全圆 pill 钮；禁 18px/15px（磁贴旧圆角退役值，v7.62/v7.79 审计） */
@@ -2631,7 +2631,7 @@ body[data-shade-mode="dual"] .qs-page-indicator { display: none; }
 .vd-layer-caption {
   width: 60px;
   text-align: center;
-  font-size: 10px;
+  font-size: var(--md-typescale-label-small-size);
   line-height: 1;
   letter-spacing: 0.02em;
   color: var(--md-on-surface-variant);

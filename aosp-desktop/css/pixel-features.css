@@ -507,7 +507,7 @@
   padding: 16px 20px 10px;
 }
 .theme-picker-title {
-  font-size: 17px;
+  font-size: var(--md-typescale-body-large-size);
   font-weight: 700;
   color: #fff;
 }
@@ -740,7 +740,7 @@
 .theme-wallpapers-grid.compact { grid-template-columns: repeat(3, 1fr); }
 .theme-wallpapers-grid.compact .wallpaper-thumb-img { height: 64px; }
 .theme-wallpapers-grid.compact .wallpaper-thumb-name {
-  font-size: 10px;
+  font-size: var(--md-typescale-label-small-size);
   padding: 5px 4px;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1109,10 +1109,10 @@ background: color-mix(in srgb, var(--md-primary, #7df8db) 14%, transparent);
     top: max(38px, calc(env(safe-area-inset-top, 0px) + 6px));
   }
   .glance-date {
-    font-size: 17px;
+    font-size: var(--md-typescale-body-large-size);
   }
   .glance-weather {
-    font-size: 13.5px;
+    font-size: var(--md-typescale-body-medium-size);
     padding: 3px 8px;
   }
   .desktop-search-pill {
@@ -1194,7 +1194,7 @@ background: color-mix(in srgb, var(--md-primary, #7df8db) 14%, transparent);
 }
 .uiv-nav-radio-text {
   color: hsl(var(--md-h, 215) 10% 82%);
-  font-size: 13.5px;
+  font-size: var(--md-typescale-body-medium-size);
   font-weight: var(--md-typescale-title-medium-weight);
   letter-spacing: 0.02em;
   transition: color 0.18s cubic-bezier(0.4, 0, 0.2, 1);
@@ -1274,7 +1274,7 @@ body.light-theme .uiv-nav-radio-label.uiv-nav-radio-on .uiv-nav-radio-text {
 .screenshot-shelf .ss-thumb svg { width: 26px; height: 26px; }
 .screenshot-shelf .ss-meta { display: flex; align-items: center; gap: 8px; }
 .screenshot-shelf .ss-app {
-  font-size: 12.5px;
+  font-size: var(--md-typescale-body-small-size);
   font-weight: var(--md-typescale-title-medium-weight);
   color: var(--md-on-surface, #e2e2e9);
   max-width: 130px;
@@ -1451,7 +1451,7 @@ body.light-theme .uiv-nav-radio-label.uiv-nav-radio-on .uiv-nav-radio-text {
   padding-left: 20px;
   display: grid;
   gap: 8px;
-  font-size: 13.5px;
+  font-size: var(--md-typescale-body-medium-size);
   line-height: 1.5;
   color: var(--md-on-surface-variant, #9a9b9e);
 }

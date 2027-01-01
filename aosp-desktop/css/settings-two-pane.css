@@ -307,7 +307,7 @@ background: color-mix(in srgb, var(--md-primary, #7df8db) 26%, transparent);
   color: var(--md-on-surface-variant, #9a9b9e);
 }
 .tp-empty .tp-empty-s {
-  font-size: 12.5px;
+  font-size: var(--md-typescale-body-small-size);
   opacity: 0.85;
 }
 .tp-right.tp-has-page .tp-empty {

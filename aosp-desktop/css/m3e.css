@@ -98,7 +98,7 @@
   border: 0;
   cursor: pointer;
   font: inherit;
-  font-size: 12.5px;
+  font-size: var(--md-typescale-body-small-size);
   color: var(--md-on-surface-variant, #9a9da1);
   background: transparent;
   transition:
