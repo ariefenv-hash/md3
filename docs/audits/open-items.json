@@ -2,7 +2,7 @@
   "generator": "scripts/gen-open-items.mjs",
   "note": "§7.46 剩余开放项单真源台账；evidence 为仓内机械探针取得，status 由探针推导；与 A–I / V / J / K / D / S / typography-scale 各段并行独立",
   "discipline": "单真源禁手改；--check 逐字节对账；零联网零运行时；新增登记须同步扩 ITEMS 并由守护测试拦截漏登",
-  "historyDeclarations": 22,
+  "historyDeclarations": 23,
   "tally": {
     "closed": 5,
     "needs-decision": 3,
