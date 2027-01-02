@@ -1497,3 +1497,35 @@ SpringAnimation/Choreographer → rAF + 1/240s 子步解析积分；mainHandler.
 `open-items` 守护 10/10、全集生成件 `--check` 零漂移、十项门禁 + 新 `check:open-items` + typecheck、build / verify-dist / `e2e-dist 38/38` 全绿。
 
 **沉淀**：① 历史「不动项」是批次范围声明，**清账先分性质再计数**；② 悬置项要收敛成带机械探针的单一真源，散在十几轮复盘里必然重复登记；③ 「关闭」必须有常态闸或实拍证据，不能只是口头判定；④ 真源不可达就明写 `blocked-by-source`，不拿近似值补位；⑤ 上游要求等待时记 `waiting-upstream`，避免多实例并行漂移。
+
+### §7.47 评价状态更正：R68 增补包到位后 classic-blur 由真源阻塞转关闭（2027-01-02）
+
+**用户口径**：「那稍微修正一下评价状态」。零视觉、零取值、零阈值改动，只把台账与复盘的评价状态对齐到新证据。
+
+##### 一、证据到位（实验田 `md3e-try` 第 68 轮 `39152a7`）
+
+`docs/reference/a17-shade-supplement/` 整包 29 份入库，其中 20 份为 A17 r1/r2 原字节源码与 XML：`ShadeColors.kt`、`BlurUtils.kt`、7 份 `shade_panel_*_color.xml`、`sysui_colors{,_night}.xml`、`sysui_dimens.xml`；另 3 份 r1→r2 统一 diff、16KB 考证报告、`SOURCES_MANIFEST.tsv`（逐文件 tag / bytes / sha256 / URL）、`SHA256SUMS`、`MANIFEST.json` 与 `verify-supplement.mjs`。本侧复算：`SHA256SUMS` **28/28 OK**，`MANIFEST.json` 四个锚点 **4/4 逐位匹配**，20 份来源 URL 全部指向 `android.googlesource.com` 的 `android-17.0.0_r1` / `r2` tag；`ShadeColors.kt` r1 与 LineageOS `lineage-24.0`、r2 与 `lineage-24.2` 分别逐字节相同。
+
+##### 二、对 §7.37 证据边界的终裁（报告 §2.4）
+
+- `shadePanel()` 的 `blurSupported=true` 分支**不含** blur 半径、强度或 saturation，只做 `ColorUtils.compositeColors(fg, bg)` 与可选 `shade_panel_scrim` 合成；r1 的 `shadePanelStandard` / `shadePanelFallback` 函数体完整在册。
+- **`blur(20px)`**：A17 无 20px 直接常量，最接近真值为 `max_window_blur_radius = 23px`（内容层）与 `max_shade_window_blur_radius = 34dp`（窗口层）；确认是 v7.32 由 32 降下来的 Web 性能妥协。
+- **`saturate(1.8)`**：`ShadeColors.kt` 与 `BlurUtils.kt` 的 r1/r2 均 **0 处 `saturat*`**，确属自造强化层。
+- r2 附带真值：浅色面板 alpha `0.32→0.56`、scrim `#404040 0.40 → black 0.32`、几乎所有组件模糊半径统一抬到 **34dp**；`BlurUtils.kt` 新增 `applyBlurThrottling`（30fps 节流）。
+
+按「不改良、无真源不改真值」，**结论明确且维持现状**：不把 20px 改成 23px/34dp，不删 `saturate(1.8)`，不制造「半接 A17」的新错位。真源到位后这一项不再是「做不到」，而是「已核查、有终裁、按纪律不动」。
+
+##### 三、两个 D 层留口的全局复核
+
+- **`DwellRippleShader.kt` 不是缺**：报告说在 `frameworks/base` 四路径与 LineageOS 23.2/24.0 均 404，但真源仓 `md3e-aosp-sources` 的 `aosp17/frameworks_libs_systemui/surfaceeffects/core/.../dwellrippleeffect/DwellRippleShader.kt` 早在录——`A17_SOURCES.tsv` 与 `manifest.a17.sha256` 记 `android-17.0.0_r1`、5,506 B、sha `ca6e992e…`、来源 BFSU `platform/frameworks/libs/systemui.git`。根因是真源仓 README §3.2 已写明的 **A17 仓库拆分**，在 `frameworks/base` 里当然找不到。
+- **`BlurPanelColors.kt` 是 r2-only**：r2 的 `ShadeColors.kt` 把两个私有函数抽成 `com.android.systemui.common.shared.colors.BlurPanelColors.panelColor(context, Boolean)`；r1 基准下 `shadePanel()` 全链无空洞。仅当基线整体升 r2 才需要，不构成 r1 缺口。
+
+其余「看似缺」的仍是取舍或封存：`cs.android.com` 在线检索属通道能力、1,844 份展开件本体在离线归档盘、建议书 §6.2 的 29 模块已决定跳过、`scaledMinimumFlingVelocity` 属浏览器硬限制、17 家族在线字体属封存项。**A17 r1 基准下的考证取证链闭合**。
+
+##### 四、台账状态更正
+
+`classic-blur` 由 `blocked-by-source` 转 **`closed`**：`evidence` 改由 `shadeSupplementVerdict()` 机械探针读本节 §7.47 的真源凭据串推导（删节即回退 `blocked-by-source`，负向钩子），`note` 写明「真源已到位、终裁明确、按无真源不改真值维持现状」。29 份增补包**不整包搬入主仓** `docs/reference/`：按「一条权威实现线、不搬第二份」纪律，实验田那条已可复核，搬入只会改变 docs 递归计数并制造第二份真源副本。
+
+§7.46 第二节「当前 12 项：4 已关闭 / 3 封存 / 1 真源阻塞 / 1 等上游 / 3 需拍板」与第四节 `blocked-by-source` 1 项，**均为当时快照，保留原结论**；现行计数以 `docs/audits/open-items.json` 的 `tally` 为准：**5 已关闭 / 3 封存 / 1 等上游 / 3 需拍板，真源阻塞 0**。守护测试 B/D 组不变，新增一条钉死 `classic-blur` 不得回退。
+
+**沉淀**：① 「真源不可达」与「真源已到但按纪律不改值」是两种状态，前者阻塞、后者关闭，不能都挂 `blocked-by-source`；② 跨仓真源到位后，主仓只需更正评价状态与凭据指针，不必复制第二份原件；③ 找不到文件先查 A17 仓库拆分表，别在旧路径上反复 404。

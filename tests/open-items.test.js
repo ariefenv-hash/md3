@@ -5,7 +5,7 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { execSync } from 'node:child_process';
-import { crossOriginGuard } from '../scripts/gen-open-items.mjs';
+import { crossOriginGuard, shadeSupplementVerdict } from '../scripts/gen-open-items.mjs';
 
 const ROOT = join(import.meta.dirname, '..');
 const GEN = join(ROOT, 'scripts/gen-open-items.mjs');
@@ -55,6 +55,18 @@ describe('§7.46 · B 台账自洽', () => {
     const n = (discipline.match(/\*\*(?:未动\s*\/\s*登记|不动项|未动)\*\*/g) || []).length;
     expect(data.historyDeclarations).toBe(n);
     expect(data.historyDeclarations).toBeGreaterThan(data.items.length);
+  });
+  it('§7.47 真源凭据在册，classic-blur 由真源阻塞转关闭且不回退', () => {
+    const v = shadeSupplementVerdict(discipline);
+    expect(v.total).toBeGreaterThan(10);
+    expect(v.ok).toBe(true);
+    const item = data.items.find((x) => x.id === 'classic-blur');
+    expect(item.decision).toBe('closed');
+    expect(item.status).toBe('closed');
+    expect(item.evidence).toContain(`${v.hits}/${v.total}`);
+    // 负向钩子：凭据段缺失即回退 blocked-by-source
+    const neg = shadeSupplementVerdict(discipline.replace(/### §7\.47[\s\S]*$/, ''));
+    expect(neg.ok).toBe(false);
   });
 });
 

@@ -5,9 +5,8 @@
 
 | 状态 | 条数 |
 |---|---|
-| closed | 4 |
+| closed | 5 |
 | needs-decision | 3 |
-| blocked-by-source | 1 |
 | frozen | 3 |
 | waiting-upstream | 1 |
 
@@ -49,9 +48,9 @@
 
 ## classic-blur · classic 合体态模糊语义（20px / saturate(1.8)）
 
-- **状态**：`blocked-by-source` · **裁决类**：`blocked-by-source`
-- **证据**：本仓 docs/reference 递归 466 文件，ShadeColors.kt / BlurUtils 命中 0；实验田 md3e-try 最新恢复包清单（R57~R59）亦无该文件；§7.37 已证 OverlayShade.kt 有深度模糊真值依据但 shadePanel() 函数体不在 A17 快照
-- **说明**：真源不在这侧可达面，做不到按真值收敛；按「无真源不改真值」只登记证据边界。
+- **状态**：`closed` · **裁决类**：`closed`
+- **证据**：§7.47 真源凭据探针 14/14 命中（无缺）：实验田 R68 增补包 20 份 A17 r1/r2 原字节 ShadeColors.kt / BlurUtils.kt / shade_panel_* / sysui_dimens.xml + 3 份 diff，SHA256SUMS 28/28、四锚点逐位匹配；报告 §2.4 终裁 blurSupported 分支只做 ColorUtils.compositeColors、blur(20px) 无 A17 直接常量（最近 23px / 34dp）、saturate(1.8) 在 r1/r2 均 0 处 saturat*；DwellRippleShader.kt 早已在真源仓 frameworks_libs_systemui，BlurPanelColors.kt 仅 r2。本仓 docs/reference 递归 466 文件、ShadeColors/BlurUtils 文件名命中 0（整包按单真源纪律留在实验田）
+- **说明**：R68 后由「真源阻塞」转「已核查关闭」：真源到位、终裁明确，按「无真源不改真值」维持 20px 与 saturate(1.8) 现状，不冒充同构、不改 A 层取值；探针删节即回退 blocked-by-source。
 
 ## docs-slim · docs 递归瘦身 / v897 42 张 png 归档
 
@@ -85,6 +84,7 @@
 
 ## 口径
 
-- `closed`：已核查落地且有常态闸守护；`frozen`：明确封存；`blocked-by-source`：真源不可达、做不到；
+- `closed`：已核查落地且有常态闸/终裁守护；`frozen`：明确封存；`blocked-by-source`：真源不可达、做不到（§7.47 后 0 项）；
 - `waiting-upstream`：上游要求等待；`needs-decision`：需用户主观拍板，本批一律不动。
+- `classic-blur` 的评价状态由 `shadeSupplementVerdict()` 读复盘 §7.47 真源凭据段推导；真源到位但按纪律不改值属 `closed`，不挂 `blocked-by-source`。
 - 本台账不含视觉/取值改动，不进 ITEM_KEYS / hardFailures，不改任何既有生成件判据。

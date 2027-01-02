@@ -7,7 +7,7 @@
 // 口径分层（与 §7.45 收口裁决一致）：
 //   closed            已核查落地、有常态闸守护，不再列为待办
 //   frozen            明确封存项（字体接入 / 涟漪 1/n / backup 分支 / 试验田组件）
-//   blocked-by-source 真源不在这侧可达面，做不到，不伪装同构
+//   blocked-by-source 真源不在这侧可达面，做不到，不伪装同构（§7.47 后当前 tally 为 0，分层保留）
 //   waiting-upstream  上游仓明确要求等待，不抢跑
 //   needs-decision    需用户主观拍板（结构裁决 / 零搬迁铁律缓议 / 架构边界）
 //
@@ -72,12 +72,28 @@ export function crossOriginGuard() {
   return { files: files.length, reads, bare };
 }
 
+/** §7.47 机械探针：复盘真源凭据段是否完整在册（跨仓 R68 增补包的仓内凭据面） */
+export function shadeSupplementVerdict(disciplineText) {
+  const start = disciplineText.indexOf('### §7.47');
+  const end = start < 0 ? -1 : disciplineText.indexOf('\n### §', start + 1);
+  const seg = start < 0 ? '' : disciplineText.slice(start, end < 0 ? undefined : end);
+  const must = [
+    '§7.47', 'a17-shade-supplement', 'ShadeColors.kt', 'BlurUtils.kt', '28/28 OK',
+    'ColorUtils.compositeColors', 'max_window_blur_radius', '23px', '34dp',
+    'saturate(1.8)', 'DwellRippleShader.kt', 'BlurPanelColors.kt',
+    'android-17.0.0_r1', 'lineage-24.0',
+  ];
+  const missing = must.filter((k) => !seg.includes(k));
+  return { hits: must.length - missing.length, total: must.length, ok: missing.length === 0, missing };
+}
+
 // ---------------- 台账条目：每条 evidence 由探针取得 ----------------
 function items() {
   const co = crossOriginGuard();
   const pane = JSON.parse(read('docs/audits/pane-admission.json'));
   const density = JSON.parse(read('docs/audits/content-density.json'));
   const discipline = read('docs/aosp-porting-discipline.md');
+  const shadeVerdict = shadeSupplementVerdict(discipline);
   const idxSrc = read('scripts/audit-docs-index.mjs');
   const idx = read('docs/index.md');
   const pageStack = read('aosp-desktop/js/page-stack.js');
@@ -139,10 +155,11 @@ function items() {
       note: '首开阻塞已缓解；是否重构实例构建链属需划边界的第 2 项，不擅自混批。',
     },
     {
-      id: 'classic-blur', label: 'classic 合体态模糊语义（20px / saturate(1.8)）', status: 'blocked-by-source',
-      decision: 'blocked-by-source',
-      evidence: `本仓 docs/reference 递归 ${refs.n} 文件，ShadeColors.kt / BlurUtils 命中 ${refs.shade ? '有' : '0'}；实验田 md3e-try 最新恢复包清单（R57~R59）亦无该文件；§7.37 已证 OverlayShade.kt 有深度模糊真值依据但 shadePanel() 函数体不在 A17 快照`,
-      note: '真源不在这侧可达面，做不到按真值收敛；按「无真源不改真值」只登记证据边界。',
+      id: 'classic-blur', label: 'classic 合体态模糊语义（20px / saturate(1.8)）',
+      status: shadeVerdict.ok ? 'closed' : 'blocked-by-source',
+      decision: shadeVerdict.ok ? 'closed' : 'blocked-by-source',
+      evidence: `§7.47 真源凭据探针 ${shadeVerdict.hits}/${shadeVerdict.total} 命中（${shadeVerdict.missing.join(', ') || '无缺'}）：实验田 R68 增补包 20 份 A17 r1/r2 原字节 ShadeColors.kt / BlurUtils.kt / shade_panel_* / sysui_dimens.xml + 3 份 diff，SHA256SUMS 28/28、四锚点逐位匹配；报告 §2.4 终裁 blurSupported 分支只做 ColorUtils.compositeColors、blur(20px) 无 A17 直接常量（最近 23px / 34dp）、saturate(1.8) 在 r1/r2 均 0 处 saturat*；DwellRippleShader.kt 早已在真源仓 frameworks_libs_systemui，BlurPanelColors.kt 仅 r2。本仓 docs/reference 递归 ${refs.n} 文件、ShadeColors/BlurUtils 文件名命中 ${refs.shade ? '有' : '0'}（整包按单真源纪律留在实验田）`,
+      note: 'R68 后由「真源阻塞」转「已核查关闭」：真源到位、终裁明确，按「无真源不改真值」维持 20px 与 saturate(1.8) 现状，不冒充同构、不改 A 层取值；探针删节即回退 blocked-by-source。',
     },
     {
       id: 'docs-slim', label: 'docs 递归瘦身 / v897 42 张 png 归档', status: 'needs-decision',
@@ -215,8 +232,9 @@ function renderMd(d) {
   }
   L.push('## 口径');
   L.push('');
-  L.push('- `closed`：已核查落地且有常态闸守护；`frozen`：明确封存；`blocked-by-source`：真源不可达、做不到；');
+  L.push('- `closed`：已核查落地且有常态闸/终裁守护；`frozen`：明确封存；`blocked-by-source`：真源不可达、做不到（§7.47 后 0 项）；');
   L.push('- `waiting-upstream`：上游要求等待；`needs-decision`：需用户主观拍板，本批一律不动。');
+  L.push('- `classic-blur` 的评价状态由 `shadeSupplementVerdict()` 读复盘 §7.47 真源凭据段推导；真源到位但按纪律不改值属 `closed`，不挂 `blocked-by-source`。');
   L.push('- 本台账不含视觉/取值改动，不进 ITEM_KEYS / hardFailures，不改任何既有生成件判据。');
   return L.join('\n') + '\n';
 }

@@ -4,9 +4,8 @@
   "discipline": "单真源禁手改；--check 逐字节对账；零联网零运行时；新增登记须同步扩 ITEMS 并由守护测试拦截漏登",
   "historyDeclarations": 22,
   "tally": {
-    "closed": 4,
+    "closed": 5,
     "needs-decision": 3,
-    "blocked-by-source": 1,
     "frozen": 3,
     "waiting-upstream": 1
   },
@@ -62,10 +61,10 @@
     {
       "id": "classic-blur",
       "label": "classic 合体态模糊语义（20px / saturate(1.8)）",
-      "status": "blocked-by-source",
-      "decision": "blocked-by-source",
-      "evidence": "本仓 docs/reference 递归 466 文件，ShadeColors.kt / BlurUtils 命中 0；实验田 md3e-try 最新恢复包清单（R57~R59）亦无该文件；§7.37 已证 OverlayShade.kt 有深度模糊真值依据但 shadePanel() 函数体不在 A17 快照",
-      "note": "真源不在这侧可达面，做不到按真值收敛；按「无真源不改真值」只登记证据边界。"
+      "status": "closed",
+      "decision": "closed",
+      "evidence": "§7.47 真源凭据探针 14/14 命中（无缺）：实验田 R68 增补包 20 份 A17 r1/r2 原字节 ShadeColors.kt / BlurUtils.kt / shade_panel_* / sysui_dimens.xml + 3 份 diff，SHA256SUMS 28/28、四锚点逐位匹配；报告 §2.4 终裁 blurSupported 分支只做 ColorUtils.compositeColors、blur(20px) 无 A17 直接常量（最近 23px / 34dp）、saturate(1.8) 在 r1/r2 均 0 处 saturat*；DwellRippleShader.kt 早已在真源仓 frameworks_libs_systemui，BlurPanelColors.kt 仅 r2。本仓 docs/reference 递归 466 文件、ShadeColors/BlurUtils 文件名命中 0（整包按单真源纪律留在实验田）",
+      "note": "R68 后由「真源阻塞」转「已核查关闭」：真源到位、终裁明确，按「无真源不改真值」维持 20px 与 saturate(1.8) 现状，不冒充同构、不改 A 层取值；探针删节即回退 blocked-by-source。"
     },
     {
       "id": "docs-slim",
