@@ -22,6 +22,10 @@
 - **D 层**：录屏逐帧反推、反汇编/私有 API 反推、社区经验值。**只能校核手感，不能冒充真源、不能替换 A 层取值**。
 - 官方 Web 版（`@material/web`、M3 Web 曲线表等）按既定口径已降级为旁证；本分支同样不把任何 Web 复刻值当基准。
 
+## 扩展调研（第二轮）
+
+- `组件展开场景与安卓曲线迁移.md` —— 20+ 个苹果组件展开场景清单；发现 AOSP 侧本来就有「来源 View→dialog/activity」的 A 层真源（`ActivityTransitionAnimator` / `TransitionAnimator` / `DialogTransitionAnimator`，8 份全在 `docs/reference` 在册）；推演把安卓曲线套到各场景的适配度与风险。用户口径：`native` 预设观感待改但留到后面单独一批，本轮不动。
+
 ## 分支纪律
 
 1. 只新增 `research/ios-zoom-morph/` 下文档；**零既有文件修改**，因此不触发 `docs/` 递归计数与 `check:docs-surface` 的既有路径基线。
