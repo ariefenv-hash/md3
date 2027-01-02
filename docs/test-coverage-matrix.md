@@ -9,7 +9,7 @@
 - 应用定义：**43**（iframe 33 / native 10）
 - core 出口（`window.__*Core` 范式）：**40** 个，被 vitest 消费 **40** 个（覆盖率 100%）
 - 应用档位：core-full **34** / core-gap **0** / ref-only **9** / zero-touch **0**（其中高频 P0 **0**）
-- 测试文件：347 个（tests/*.test.js）
+- 测试文件：348 个（tests/*.test.js）
 
 ## 应用 × core × 测试触达矩阵
 
@@ -24,7 +24,7 @@
 | music | 音乐 | iframe | music | `lyricCore` | 1/1 | 10 | 43 | core-full |
 | calculator | 计算器 | iframe | calculator | `fxCore` | 1/1 | 5 | 21 | core-full |
 | camera | 相机 | iframe | camera | `cameraCore` | 1/1 | 8 | 36 | core-full |
-| map | 地图 | native | — | — | — | 0 | 138 | ref-only |
+| map | 地图 | native | — | — | — | 0 | 139 | ref-only |
 | notes | 备忘录 | iframe | notes | `notesCore` | 1/1 | 7 | 33 | core-full |
 | reminders | 提醒 | iframe | reminders | — | — | 6 | 17 | ref-only |
 | health | Fit | native | — | — | — | 0 | 7 | ref-only |
@@ -43,7 +43,7 @@
 | translate | 翻译 | iframe | translate | `translateCore` | 1/1 | 10 | 69 | core-full |
 | game2048 | 2048 接龙 | iframe | game2048 | `game2048Core` | 1/1 | 4 | 18 | core-full |
 | books | 图书 | iframe | books | — | — | 2 | 13 | ref-only |
-| files | 文件 | native | — | `filesCore` | 1/1 | 0 | 55 | core-full |
+| files | 文件 | native | — | `filesCore` | 1/1 | 0 | 56 | core-full |
 | recorder | 录音机 | iframe | stt | `recorderCore`、`sttCore` | 2/2 | 3 | 6 | core-full |
 | installer | 安装包 | native | — | `installerCore` | 1/1 | 0 | 10 | core-full |
 | reaction | 反应力测试 | iframe | reaction | `rxCore` | 1/1 | 1 | 14 | core-full |

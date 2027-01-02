@@ -1454,3 +1454,46 @@ SpringAnimation/Choreographer → rAF + 1/240s 子步解析积分；mainHandler.
 **验收**：`typography-scale` 守护 14/14（含新闸）、全集生成件 `--check` 零漂移、基线回退闸无回退、十项门禁 + typecheck、build / verify-dist / `e2e-dist 38/38` 全绿。
 
 **执行纪律沉淀**（五批通用）：① 判据看**相对上一版的变化**，绝对零值口径会同时产生假阳性与假阴性；② 分母与探针都要**对齐真值可动面**，结构性写法与默认语义标签不该被算进去；③ 门禁裸数字正则的**间接借锚**要按正则本身查，不按完整 token 查；④ 登记类闸必须硬编码快照，动态取自当前值即无效；⑤ 每批先核「已登记审计档位」密度余量再动。
+
+#### §7.46 清账轮：剩余开放项单真源化 + 跨域护栏常态闸（零视觉改动）
+
+**用户口径**：「剩余的工作你先做，你能做的。剩余的到需要拍板的再说」。本批不碰任何结构裁决、取值、阈值、生成件判据，只做**能机械判定、能立闸**的部分，并把剩余项精确圈出来。
+
+##### 一、先纠正一个长期误读：19 处「未动 / 登记」不是 19 个待办
+
+复盘里 `**未动 / 登记**` / `**不动项**` / `**未动**` 共 **19 行**，逐行核过性质：其中 **11 行是各批次当时的「范围声明」**（如「450/375 涟漪真值、勾叉官方 path、4 张 PNG 主图标、41 个 iframe DOM 契约不动」），说明「这轮没碰什么」，**不是遗留缺陷**；真正反复登记的剩余项只有 8 组。以往把它们混在「未动清单」里报数，是剩余工作显得越滚越大的主因。
+
+##### 二、本批新建的单一真源
+
+`scripts/gen-open-items.mjs` → `docs/audits/open-items.{json,md}` + `tests/open-items.test.js` + `check:open-items`。范与 T0 同律：`--check` 逐字节对账、零联网零运行时、报告级并行独立（不进 ITEM_KEYS / hardFailures）、动态算术锚不写死水位。
+
+每条的 `evidence` 由**仓内机械探针**取得，`status` 由探针推导，不靠对话记忆：`crossOriginGuard()` 扫 `aosp-desktop/js` 全域 .js 的 `contentDocument` 读取点；`pane-admission.json` / `content-density.json` / `postmessage-inventory.json` / `docs/index.md` / `page-stack.js` / `clock-axes.js` / `docs/reference` 递归树各自取值。守护测试另做**覆盖性闸**：最新一轮登记里的 15 个核心悬置词必须全部被台账收录，漏登即失败。
+
+状态五类：`closed` / `frozen` / `blocked-by-source` / `waiting-upstream` / `needs-decision`。当前 **12 项：4 已关闭 / 3 封存 / 1 真源阻塞 / 1 等上游 / 3 需拍板**。
+
+##### 三、本批关闭的四项（有常态闸，不再列为待办）
+
+1. **外链 `contentDocument` 跨域边界**：全域 290 个 .js、**10 处读取、0 处裸读**——`main.js` v10.56 整体护栏、`iframe-app.js` / `theme-engine.js` / `bg-freeze.js` / `recent-preview.js` 均 try 包裹。此前只是「登记」，现在由 `crossOriginGuard()` + 守护测试逐文件机械扫描，**新增裸读即 CI 红**。
+2. **`tone-bridge --check` 环境噪声**：`gen-tone-bridge.mjs` 是一次性迁移工具（依赖 `/tmp/tone-keys.json`），全仓 grep 确认**无 package 闸、无测试、无 workflow 调用方**，不参与 `--check` 全集，没有门禁可红。属历史登记噪声而非待办，按「不动一次性迁移工具」保留原样。
+3. **shade 退出相位动态复拍**：§7.26 真实手势链 + 5 档时延逐帧快照已给「结论为干净」，此后又连登数轮，本批关闭。
+4. **待复核 5 家人工复核 / 内容密度剩余 18 家**：`pane-admission` 19 成立 / **0 待复核** / 10 单列声明 / 7 无断点，`content-density` **36/36 达标、偏薄 0、严重 0**。与 §7.45「A 档重排判定过时」同据。
+
+##### 四、做不到 / 不抢跑 / 封存
+
+- **`blocked-by-source` 1 项**：classic 合体态模糊语义。本仓 `docs/reference` 递归 466 文件、`ShadeColors.kt` / `BlurUtils` 命中 **0**；实验田 `md3e-try` 最新恢复包（R57~R59 增补）清单亦无该文件。§7.37 已证 `OverlayShade.kt` 有深度模糊真值依据，但 `shadePanel()` 函数体不在 A17 快照，20px 与 `saturate(1.8)` 仍是项目自造值。**按「无真源不改真值」只守证据边界，不伪装同构**。
+- **`waiting-upstream` 1 项**：试验田 26 组件 / drop-in 接入。对方第 60 轮《主分支后续升级计划》§六明写「等 R62 的 drop-in 稳定后再同步母版，避免多实例并行再次造成声明与实物漂移」；R62 目前只完成第 1、2 项（M3FabMenu / DockedToolbar 行为补全），第 3~5 项未做。不抢跑，也符合本仓「一条权威实现线、不搬第二份」。
+- **`frozen` 3 项**：字体接入 / SPAC 第六轴、涟漪 `1/n` 超越项、28 条 `backup-*` 分支。均需用户明确解封；分支删除属远端破坏性操作，不擅自执行。
+
+##### 五、真正需要拍板的三项（本批一律不动）
+
+| 项 | 卡在哪 |
+|---|---|
+| 谁承担标题 / 104px 叠加带 | §7.36 已把 `.app-header` 52→0、body/iframe 起点 y=42，但顶栏归属与全局几何牵动 iframe 高度 9.3 真值链，属结构裁决 |
+| `page-stack` 架构级卡顿主因 | `deferAppInstanceBuild` 已在场（v11.61 P1 延后两跳 rAF，消解设置 100~300ms 首帧阻塞）；是否重构全量 `innerHTML` 重建链牵动 P2′ 拼接面契约，需先划边界 |
+| docs 递归瘦身 / v897 png 归档 | `audit-docs-index.mjs` 明写「零搬迁铁律」，LFS/压缩归档两案缓议，涉及 worklog/议题评论相对链接断链风险与本侧不可达的远端 git-lfs；门槛 700/20 为提示级不拦发布 |
+
+##### 六、验收与纪律
+
+`open-items` 守护 10/10、全集生成件 `--check` 零漂移、十项门禁 + 新 `check:open-items` + typecheck、build / verify-dist / `e2e-dist 38/38` 全绿。
+
+**沉淀**：① 历史「不动项」是批次范围声明，**清账先分性质再计数**；② 悬置项要收敛成带机械探针的单一真源，散在十几轮复盘里必然重复登记；③ 「关闭」必须有常态闸或实拍证据，不能只是口头判定；④ 真源不可达就明写 `blocked-by-source`，不拿近似值补位；⑤ 上游要求等待时记 `waiting-upstream`，避免多实例并行漂移。
