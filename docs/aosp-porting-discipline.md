@@ -1553,3 +1553,37 @@ SpringAnimation/Choreographer → rAF + 1/240s 子步解析积分；mainHandler.
 ① 「按推荐来尝试」不等于硬推数值目标——推荐本身就是收口口径，尝试的价值是把裁决变成可复核的渲染态数据与 A/B 证据；② 跨树截图对比必须先测同树帧噪声，否则动态内容会把「没改」报成「改了」；③ 探针名单与 HTTP 状态要机械判定，404 页不能包装成真值面豁免（§7.43 差集口径同律）；④ 尝试树与线上源码严格隔离，A/B 只出数据不改仓。
 
 **未动**：三项需主观拍板项（结构裁决 / `page-stack` 架构边界 / docs 缓议）、封存项、任何生成件判据与既有阈值。
+
+### §7.49 A C C 三项裁决落地：结构维持、首开逐帧实证、docs 新增面契约（2027-01-02）
+
+**用户口径**：`A C C` —— 1A 结构裁决维持现状（不动 z 序、不动 iframe 高度 9.3 真值链）；2C `page-stack` 只做逐帧实证，先确认是不是真卡顿主因；3C docs「只减新增面，不改任何既有路径」。零视觉、零取值、零阈值改动，AOSP17 r1 基准不变。
+
+##### 一、1A：零改动确认
+
+`structure-title` 仍登记为 `needs-decision`（维持现状口径，不替用户拍板）；`#page-stack` 相关既有生成件判据、760 真值适配面、104px 叠加带与状态栏双栏同坐标一律未动。复盘连续多轮的「不替用户拍板、未动 z 序与几何」继续成立。
+
+##### 二、2C：设置页首开逐帧实证（结论：不是 page-stack 的锅）
+
+`scripts/page-stack-frame-probe.mjs`（一次性取证工具，**刻意不带 `e2e-` 前缀**：CDP Profiler / devtools.timeline 属原生性能取证，不是 `gen-e2e-inventory` 盘点的 playwright 化三档裸脚本，不扰动既有 e2e 水位）。四路同窗观测：rAF 逐帧间隔、PerformanceObserver longtask、CDP Profiler 自耗时归因、timeline 事件分组；Profiler 的 TimeTicks(µs) 与 `performance.now()` 页面时基差常量偏移，start 后立即取探针值求偏移，把帧 / longtask / CPU 样本 / timeline 事件**统一切到点击之后**，加载期长任务不计入首开。
+
+点击后 1600ms 窗口实测：96 帧、>32ms 24 帧、>50ms 6 帧、最大帧 500ms；longtask 集中在 +267.5ms 那次 486ms。CPU 自耗时 1820.37ms 中 `page-stack` 自身求值 **17.49ms（0.96%）**、`(program)` 原生未归因 1293.2ms、settings/app-window 257.62ms；timeline：ParseHTML **32.21ms**、EvalScript 805.19ms、StyleLayout 744.14ms，主 RunTask 为点击后 +432ms 的 **486.8ms**（内含 FireAnimationFrame 616.7ms 分布、settings-two-pane 两组 `evalWide` 合计约 196ms、Layout 273.91ms + UpdateLayoutTree 216.58ms）。
+
+**结论**：全量 `innerHTML` 重建与内联脚本激活只占 ParseHTML 32.21ms + 自身求值 17.49ms，不落在主长任务量级；首开耗时主体在**设置内容层的双栏求值与布局**，以及 V8/浏览器原生未归因部分。故 2=B「先划重构边界」的前提不成立，按 2=C **只出数据、不重构、不划契约边界**；`deferAppInstanceBuild` 缓解首开阻塞的既有口径保留。原始证据归档 `docs/audits/page-stack-frames.json`（一次性快照，非逐字节可重现生成件）。
+
+证据边界如实登记：headless Chromium 软件光栅 + 沙箱并发负载，绝对毫秒数不代表真机（§7.43 同律），结论只取占比与相对量级；`(program)` 不是本仓可直接下手的面；timeline 同名事件含嵌套，分组为分布口径不相加。
+
+##### 三、3C：把「不改任何既有路径」做成机械契约
+
+`scripts/audit-docs-new-surface.mjs` + 基线 `docs/audits/docs-surface-baseline.json`（835 项，含基线自身），文件枚举与 `audit-docs-index.mjs` 的 `.gitignore` 排除口径逐字同源，`check:docs-surface` 挂 package：
+
+- **硬闸**：基线内既有路径缺失 / 改名 → exit 1，把零搬迁铁律（worklog 与议题评论相对链接不可断）从文档声明变成常态可验；
+- **提示级**：基线外新增文件列出计数，超过 12 项打印瘦身提示，恒不拦发布；
+- 脚本本身**绝不移动 / 删除 / 重命名 / 改写任何既有文件**，`--write` 只写基线自身。
+
+本批新增面恰为 2 项（`page-stack-frames.json` 与基线自身），已随基线一次性登记；`docs/index.md` 按实树 `--write` 再生（递归总数 832→834，提示级 700 阈值未动）。原 docs 缓议两项（828 瘦身候选 / 42 张 png 归档提示）仍只作提示，不搬迁、不解禁 LFS。
+
+##### 四、纪律沉淀
+
+① 「实证」类裁决的价值是把「要不要重构」变成可复核的占比数据，而不是先划边界再动手；② 取证探针命名要避开既有盘点正则，否则新增脚本自身会连锁改一堆生成件水位（§7.14 / §7.25 教训同族）；③ 「只减新增面」的正确落点不是手工收敛存量，而是既有路径硬闸 + 新增面提示；④ 时基不一致的性能归因必须先求偏移再切窗，否则加载期长任务会被算进首开（§7.43 差集口径的同类陷阱）。
+
+**未动**：三项裁决里 1A 的几何与 z 序、任何生成件判据与既有阈值、封存项、等上游项。

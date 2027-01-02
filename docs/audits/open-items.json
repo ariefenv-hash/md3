@@ -2,7 +2,7 @@
   "generator": "scripts/gen-open-items.mjs",
   "note": "§7.46 剩余开放项单真源台账；evidence 为仓内机械探针取得，status 由探针推导；与 A–I / V / J / K / D / S / typography-scale 各段并行独立",
   "discipline": "单真源禁手改；--check 逐字节对账；零联网零运行时；新增登记须同步扩 ITEMS 并由守护测试拦截漏登",
-  "historyDeclarations": 23,
+  "historyDeclarations": 24,
   "tally": {
     "closed": 5,
     "needs-decision": 3,
@@ -71,7 +71,7 @@
       "label": "docs 递归瘦身 / v897 42 张 png 归档",
       "status": "needs-decision",
       "decision": "needs-decision",
-      "evidence": "scripts/audit-docs-index.mjs 明写「零搬迁铁律：绝不移动/删除/重命名任何文件，LFS/压缩归档两案缓议」；docs/index.md 递归文件总数=832、其中 png=280；20 / 700 为提示级不拦发布",
+      "evidence": "scripts/audit-docs-index.mjs 明写「零搬迁铁律：绝不移动/删除/重命名任何文件，LFS/压缩归档两案缓议」；docs/index.md 递归文件总数=834、其中 png=280；20 / 700 为提示级不拦发布",
       "note": "需拍板的第 3 项：缓议案涉及 worklog/议题评论相对链接断链风险与本侧不可达的远端 git-lfs。"
     },
     {

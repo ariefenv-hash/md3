@@ -30,6 +30,7 @@
     "check:manifest": "node scripts/audit-manifest-icons.mjs",
     "check:dist-parity": "node scripts/check-dist-parity.mjs",
     "check:docs-index": "node scripts/audit-docs-index.mjs",
+    "check:docs-surface": "node scripts/audit-docs-new-surface.mjs --check",
     "check:apps-doc": "node scripts/gen-apps-doc.mjs --check",
     "check:pane-admission": "node scripts/gen-pane-admission.mjs --check",
     "check:typography": "node scripts/gen-typography-scale.mjs --check",

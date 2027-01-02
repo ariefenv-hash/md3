@@ -1,0 +1,57 @@
+{
+  "kind": "one-shot-evidence",
+  "section": "§7.49",
+  "decision": "2=C",
+  "scope": "设置页首开逐帧实证：判定 page-stack 全量 innerHTML 重建 + 内联脚本求值是否为卡顿主因",
+  "method": "Playwright headless Chromium 412×915；rAF 逐帧间隔 + PerformanceObserver longtask + CDP Profiler 自耗时归因 + devtools.timeline 事件分组，四路同窗切到点击时刻之后；零源码改动、零阈值改动",
+  "clockDiscipline": "Profiler.startTime 为 TimeTicks(µs)、performance.now() 为页面时基(ms)，start 后立即取探针值求常量偏移；帧 / longtask / CPU 样本 / timeline 事件统一按点击后窗口切分，加载期长任务不计入首开",
+  "evidence": {
+    "frames": 96,
+    "jankOver32ms": 24,
+    "jankOver50ms": 6,
+    "maxFrameMs": 500,
+    "longTasks": [{ "startMs": 4012.3, "durMs": 486 }],
+    "profileSamples": 1833,
+    "profileTotalMs": 1820.37,
+    "pageStackSelfMs": 17.49,
+    "programMs": 1293.2,
+    "settingsAndAppWindowMs": 257.62,
+    "parseHtmlMs": 32.21,
+    "evalScriptMs": 805.19,
+    "styleLayoutMs": 744.14,
+    "timelineEvents": 8523,
+    "topRunTask": { "afterClickMs": 432, "durMs": 486.8 },
+    "errors": 0
+  },
+  "topProfileFrames": [
+    { "fn": "(program)", "pct": 60.22, "ms": 1096.14 },
+    { "fn": "(idle)", "pct": 10.17, "ms": 185.09 },
+    { "fn": "evalWide", "url": "/aosp-desktop/js/apps/settings-two-pane.js", "pct": 5.41, "ms": 98.51 },
+    { "fn": "evalWide", "url": "/aosp-desktop/js/apps/settings-two-pane.js", "pct": 5.37, "ms": 97.71 },
+    { "fn": "replayUnlockPreview", "pct": 3.24, "ms": 59.04 },
+    { "fn": "window.__md3SliderSet", "url": "/aosp-desktop/js/apps/settings.js", "pct": 1.29, "ms": 23.5 },
+    { "fn": "getWidth", "url": "/aosp-desktop/js/scroll-fx.js", "pct": 1.25, "ms": 22.84 },
+    { "fn": "prepareRadialField", "url": "/aosp-desktop/js/app-window-parallel.js", "pct": 1.16, "ms": 21.19 },
+    { "fn": "getWidth", "url": "/aosp-desktop/js/scroll-fx.js", "pct": 1.09, "ms": 19.79 },
+    { "fn": "(anonymous)", "url": "/aosp-desktop/js/page-stack.js", "pct": 0.96, "ms": 17.49 }
+  ],
+  "timelineGroups": [
+    { "name": "RunTask", "count": 3463, "ms": 3071.66, "maxMs": 486.79 },
+    { "name": "v8.callFunction", "count": 486, "ms": 869.54, "maxMs": 442.38 },
+    { "name": "FireAnimationFrame", "count": 88, "ms": 616.7, "maxMs": 442.39 },
+    { "name": "FunctionCall", "count": 310, "ms": 555.38, "maxMs": 376.06 },
+    { "name": "Commit", "count": 38, "ms": 278.6, "maxMs": 30.75 },
+    { "name": "Layout", "count": 120, "ms": 273.91, "maxMs": 78.27 },
+    { "name": "EvaluateScript", "count": 34, "ms": 249.81, "maxMs": 101.29 },
+    { "name": "v8.run", "count": 33, "ms": 242.45, "maxMs": 101.02 },
+    { "name": "UpdateLayoutTree", "count": 172, "ms": 216.58, "maxMs": 39.26 },
+    { "name": "GPUTask", "count": 33, "ms": 195.73, "maxMs": 28.63 }
+  ],
+  "verdict": "page-stack 实例构建链不是首开卡顿主因：其自身求值 17.49ms（0.96%）、innerHTML 解析 ParseHTML 32.21ms，均落在点击后 +432ms 那次 486.8ms RunTask 之外的小量级。主耗时在设置内容层：双栏 settings-two-pane 两组 evalWide 约 196ms、Layout/UpdateLayoutTree 约 490ms、FireAnimationFrame 616.7ms 与 (program) 1096.14ms 的原生未归因部分。因此 2=B 的「重构实例构建链」前提不成立，按 2=C 只出数据、不重构、不划契约边界。",
+  "limits": [
+    "headless Chromium 软件光栅 + 沙箱并发负载，绝对毫秒数不代表真机；结论只取各项占比与相对量级",
+    "(program) 为 V8 / 浏览器原生未归因自耗时，不构成本仓可直接下手的面",
+    "timeline 同名事件含嵌套，分组数值为分布口径，不相加",
+    "证据为一次性快照，不是逐字节可重现生成件；复跑用 scripts/page-stack-frame-probe.mjs"
+  ]
+}
