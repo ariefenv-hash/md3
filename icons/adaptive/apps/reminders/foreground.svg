@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="108" height="108" viewBox="0 0 108 108">
+  <!-- foreground 层 · reminders · 100dp 原设计平移 4 居中 / 透明底 / 坐标与色值一字未改 -->
+  <g transform="translate(4,4)">
+    <rect width="98" height="98" x="1" y="1" rx="23" fill="none" style="stroke:hsl(calc(var(--md-h,215) - 0.71) 31.82% 91.37%)" stroke-width="2"/>
+    <!-- 第 1 条 (蓝色圆) -->
+    <circle cx="28" cy="30" r="8" style="fill:hsl(calc(var(--md-h,215) + 2.22) 91.22% 59.8%)"/>
+    <rect x="42" y="26" width="38" height="8" rx="4" style="fill:hsl(calc(var(--md-h,215) - 0.71) 31.82% 91.37%)"/>
+    <!-- 第 2 条 (红色圆) -->
+    <circle cx="28" cy="50" r="8" style="fill:hsl(calc(var(--md-h,215) - 215) 84.24% 60.2%)"/>
+    <rect x="42" y="46" width="44" height="8" rx="4" style="fill:hsl(calc(var(--md-h,215) - 0.71) 31.82% 91.37%)"/>
+    <!-- 第 3 条 (琥珀圆) -->
+    <circle cx="28" cy="70" r="8" style="fill:hsl(calc(var(--md-h,215) - 177.31) 92.13% 50.2%)"/>
+    <rect x="42" y="66" width="30" height="8" rx="4" style="fill:hsl(calc(var(--md-h,215) - 0.71) 31.82% 91.37%)"/>
+  </g>
+</svg>

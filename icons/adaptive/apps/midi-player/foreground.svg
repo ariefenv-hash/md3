@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="108" height="108" viewBox="0 0 108 108">
+  <!-- foreground 层 · midi-player · 100dp 原设计平移 4 居中 / 透明底 / 坐标与色值一字未改 -->
+  <g transform="translate(4,4)">
+    <rect x="20" y="26" width="12" height="30" rx="3" style="fill:hsl(calc(var(--md-h,215) - 323.3) 100% 68%)"/>
+    <rect x="37" y="18" width="12" height="38" rx="3" style="fill:hsl(calc(var(--md-h,215) - 266.2) 68.2% 65.5%)"/>
+    <rect x="54" y="30" width="12" height="26" rx="3" fill="#FFFFFF"/>
+    <rect x="71" y="22" width="12" height="34" rx="3" style="fill:hsl(calc(var(--md-h,215) - 243.4) 74.8% 79.8%)"/>
+    <rect x="20" y="66" width="63" height="6" rx="3" fill="#FFFFFF"/>
+    <circle cx="51.5" cy="84" r="5" style="fill:hsl(calc(var(--md-h,215) - 20.6) 76.9% 61%)"/>
+  </g>
+</svg>

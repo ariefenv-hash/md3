@@ -1,0 +1,37 @@
+/* ==================== Google Sans Text 本地注册（全局 UI 字体·拉丁/数字） ====================
+ * 源：GoogleSansText-{Regular,Medium,Bold}.woff2（Google Sans Text webfonts，
+ *     github.com/anirudhvalhalla/google-sans-text @ master，OFL 同源发行）；
+ *     opsz=17 光学设计即 "Google Sans Text"（googlefonts/googlesans README：
+ *     "The min optical size design is named Google Sans Text"）。
+ * 覆盖：1177 字形/档，Latin + 拉丁扩展 + 常用符号；**不含 CJK 字形**（fontTools cmap 实测 0）。
+ *     中文按 Android font fallback 同构语义交给 --md-text-font 栈内系统中文无衬线
+ *     （Noto Sans CJK SC / 苹方 / 雅黑 / 文泉驿），unicode-range 只声明 Latin 区，
+ *     不抢占中文码位、不触发 CJK 帧下载。
+ * 字重：400/500/700 三档静态实例（源发行形态），对齐 M3 label/title 的 500 强调口径；
+ *     全局字体契约见 apps/_shared/md3-tokens.css（--md-text-font 唯一真源）。
+ * 零外链：src 为同目录相对路径，宿主与 36 个子应用共用一份。
+ */
+@font-face {
+  font-family: 'Google Sans Text';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(GoogleSansText-Regular.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Google Sans Text';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(GoogleSansText-Medium.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Google Sans Text';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(GoogleSansText-Bold.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}

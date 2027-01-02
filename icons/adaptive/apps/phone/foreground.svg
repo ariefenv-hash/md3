@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="108" height="108" viewBox="0 0 108 108">
+  <!-- foreground 层 · phone · 100dp 原设计平移 4 居中 / 透明底 / 坐标与色值一字未改 -->
+  <g transform="translate(4,4)">
+    <!-- 纯白几何听筒 -->
+    <g transform="rotate(45 50 50)">
+    <circle cx="36" cy="36" r="10" fill="#FFFFFF"/>
+    <circle cx="64" cy="64" r="10" fill="#FFFFFF"/>
+    <path d="M 36 26 C 58 26 74 42 74 64 L 64 64 C 64 48 52 36 36 36 Z" fill="#FFFFFF"/>
+    </g>
+  </g>
+</svg>

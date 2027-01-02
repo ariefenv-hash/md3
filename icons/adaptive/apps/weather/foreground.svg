@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="108" height="108" viewBox="0 0 108 108">
+  <!-- foreground 层 · weather · 100dp 原设计平移 4 居中 / 透明底 / 坐标与色值一字未改 -->
+  <g transform="translate(4,4)">
+    <!-- 金黄太阳实心圆 -->
+    <circle cx="64" cy="38" r="18" style="fill:hsl(calc(var(--md-h,215) - 177.31) 92.13% 50.2%)"/>
+    <!-- 纯白几何云朵 (由三个实心圆与底座圆角矩形组合) -->
+    <circle cx="34" cy="62" r="14" fill="#FFFFFF"/>
+    <circle cx="52" cy="52" r="18" fill="#FFFFFF"/>
+    <circle cx="70" cy="62" r="12" fill="#FFFFFF"/>
+    <rect x="34" y="60" width="48" height="16" fill="#FFFFFF"/>
+  </g>
+</svg>

@@ -1,0 +1,1 @@
+import{iframeAppContent as t}from"../iframe-app.js";export default{id:"code-editor",name:"\u4EE3\u7801\u7F16\u8F91\u5668",pages:[{title:"\u4EE3\u7801\u7F16\u8F91\u5668",content:t("apps/code-editor/index.html")},{title:"PYTHON",content:t("apps/python/index.html")}]};

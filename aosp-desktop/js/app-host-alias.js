@@ -1,0 +1,1 @@
+const o=Object.freeze({pdf:{host:"books",pageIdx:1},zip:{host:"terminal",pageIdx:1},archive:{host:"terminal",pageIdx:1},python:{host:"code-editor",pageIdx:1},stt:{host:"recorder",pageIdx:1}});export function resolveAppHost(t){return!t||typeof t!="string"?null:o[t]||null}export function hostAppId(t){const e=resolveAppHost(t);return e?e.host:t}export const MERGED_HOST_TABLE=o;

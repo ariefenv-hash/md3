@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="108" height="108" viewBox="0 0 108 108">
+  <!-- foreground 层 · ocr · 100dp 原设计平移 4 居中 / 透明底 / 坐标与色值一字未改 -->
+  <g transform="translate(4,4)">
+    <path d="M 24 36 L 24 26 L 34 26" stroke="#FFFFFF" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 66 26 L 76 26 L 76 36" stroke="#FFFFFF" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 76 64 L 76 74 L 66 74" stroke="#FFFFFF" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 34 74 L 24 74 L 24 64" stroke="#FFFFFF" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="38" y="56" font-size="26" font-weight="700" fill="#FFFFFF" font-family="sans-serif">A</text>
+    <text x="54" y="56" font-size="24" font-weight="600" style="fill:hsl(calc(var(--md-h,215) - 51.8) 50.0% 56.1%)" font-family="sans-serif">文</text>
+    <rect x="26" y="49" width="48" height="4.5" rx="2.25" style="fill:hsl(calc(var(--md-h,215) - 25.9) 73.2% 54.7%)"/>
+  </g>
+</svg>

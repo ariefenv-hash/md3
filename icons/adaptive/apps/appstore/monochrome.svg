@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="108" height="108" viewBox="0 0 108 108">
+  <!-- monochrome 层 · appstore · 着色归一 #000000 / 小元素挖空为反白标识位 0 处 / 系统按 alpha tint -->
+  <g>
+    <g transform="translate(4,4)">
+      <!-- Google Play 经典 4 纯色几何切片 (纯色无渐变) -->
+      <polygon points="26,20 26,80 56,50" fill="#000000"/>
+      <polygon points="26,20 56,50 68,38 38,14" fill="#000000"/>
+      <polygon points="26,80 56,50 68,62 38,86" fill="#000000"/>
+      <polygon points="56,50 68,38 82,46 82,54 68,62" fill="#000000"/>
+    </g>
+  </g>
+</svg>

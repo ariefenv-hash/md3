@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="108" height="108" viewBox="0 0 108 108">
+  <!-- foreground 层 · settings · 100dp 原设计平移 4 居中 / 透明底 / 坐标与色值一字未改 -->
+  <g transform="translate(4,4)">
+    <!-- 8 方位几何十字齿轮 (方圆组合) -->
+    <rect x="42" y="16" width="16" height="68" rx="5" style="fill:hsl(calc(var(--md-h,215) - 5) 40% 98.04%)"/>
+    <rect x="16" y="42" width="68" height="16" rx="5" style="fill:hsl(calc(var(--md-h,215) - 5) 40% 98.04%)"/>
+    <rect x="42" y="16" width="16" height="68" rx="5" style="fill:hsl(calc(var(--md-h,215) - 5) 40% 98.04%)" transform="rotate(45 50 50)"/>
+    <rect x="16" y="42" width="68" height="16" rx="5" style="fill:hsl(calc(var(--md-h,215) - 5) 40% 98.04%)" transform="rotate(45 50 50)"/>
+    <!-- 外部白色主圆 -->
+    <circle cx="50" cy="50" r="26" style="fill:hsl(calc(var(--md-h,215) - 5) 40% 98.04%)"/>
+    <!-- 中间纯色深灰圆环 -->
+    <circle cx="50" cy="50" r="16" style="fill:hsl(calc(var(--md-h,215) + 0.29) 25% 26.67%)"/>
+    <!-- 核心翡翠绿圆形指示点 -->
+    <circle cx="50" cy="50" r="9" style="fill:hsl(calc(var(--md-h,215) - 54.88) 84.08% 39.41%)"/>
+  </g>
+</svg>

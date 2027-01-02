@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="108" height="108" viewBox="0 0 108 108">
+  <!-- foreground 层 · clock · 100dp 原设计平移 4 居中 / 透明底 / 坐标与色值一字未改 -->
+  <g transform="translate(4,4)">
+    <!-- 白色纯圆表盘 -->
+    <circle cx="50" cy="50" r="38" fill="#FFFFFF"/>
+    <!-- 4 方位方形刻度 -->
+    <rect x="48" y="18" width="4" height="8" rx="2" fill="#71717A"/>
+    <rect x="48" y="74" width="4" height="8" rx="2" fill="#71717A"/>
+    <rect x="18" y="48" width="8" height="4" rx="2" fill="#71717A"/>
+    <rect x="74" y="48" width="8" height="4" rx="2" fill="#71717A"/>
+    <!-- 纯色时针与分针 -->
+    <rect x="47.5" y="30" width="5" height="24" rx="2.5" fill="#18181B"/>
+    <rect x="48" y="48" width="22" height="4" rx="2" fill="#18181B"/>
+    <!-- 纯色亮橙秒针 -->
+    <circle cx="50" cy="50" r="5" style="fill:hsl(calc(var(--md-h,215) - 190.42) 94.98% 53.14%)"/>
+    <circle cx="50" cy="50" r="2.5" fill="#FFFFFF"/>
+  </g>
+</svg>

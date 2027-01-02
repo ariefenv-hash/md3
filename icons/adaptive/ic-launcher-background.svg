@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="108" height="108" viewBox="0 0 108 108">
+  <!-- background 层 · 06 点阵 · 纯色 squircle 108dp / rx26 / 零渐变零阴影 / hsl(--md-h 78% 42%) 派生 -->
+  <rect width="108" height="108" rx="26" style="fill:hsl(var(--md-h, 215) 78% 42%)"/>
+</svg>

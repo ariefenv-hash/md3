@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="108" height="108" viewBox="0 0 108 108">
+  <!-- foreground 层 · threes · 100dp 原设计平移 4 居中 / 透明底 / 坐标与色值一字未改 -->
+  <g transform="translate(4,4)">
+    <rect x="22" y="28" width="30" height="46" rx="7" transform="rotate(-14 37 51)" style="fill:hsl(calc(var(--md-h,215) + 2.22) 91.22% 59.8%)"/>
+    <rect x="48" y="28" width="30" height="46" rx="7" transform="rotate(14 63 51)" style="fill:hsl(calc(var(--md-h,215) - 215) 84.24% 60.2%)"/>
+    <rect x="34" y="24" width="32" height="50" rx="8" fill="#FFFFFF" style="stroke:hsl(calc(var(--md-h,215) - 0.71) 31.82% 91.37%)" stroke-width="2.5"/>
+    <rect x="40" y="32" width="20" height="6" rx="3" fill="#18181B"/>
+    <rect x="40" y="46" width="20" height="6" rx="3" fill="#18181B"/>
+    <rect x="40" y="60" width="20" height="6" rx="3" fill="#18181B"/>
+    <rect x="54" y="32" width="6" height="34" rx="3" fill="#18181B"/>
+    <path d="M 37 70 L 63 70" fill="none" stroke-width="3" stroke-linecap="round" style="stroke:hsl(calc(var(--md-h,215) + 2.24) 32.58% 17.45%)"/>
+    <circle cx="24" cy="82" r="3.5" style="fill:hsl(calc(var(--md-h,215) + 137.58) 95.7% 81.76%)"/>
+    <circle cx="76" cy="82" r="3.5" style="fill:hsl(calc(var(--md-h,215) + 137.58) 95.7% 81.76%)"/>
+    <rect x="38" y="85" width="24" height="3" rx="1.5" style="fill:hsl(calc(var(--md-h,215) + 2.24) 32.58% 17.45%)"/>
+    <rect x="46" y="90" width="8" height="3" rx="1.5" style="fill:hsl(calc(var(--md-h,215) + 2.24) 32.58% 17.45%)"/>
+  </g>
+</svg>

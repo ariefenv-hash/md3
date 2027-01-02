@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="108" height="108" viewBox="0 0 108 108">
+  <!-- foreground 层 · findmy · 100dp 原设计平移 4 居中 / 透明底 / 坐标与色值一字未改 -->
+  <g transform="translate(4,4)">
+    <!-- 外层雷达圆环 -->
+    <circle cx="50" cy="50" r="34" fill="none" style="stroke:hsl(calc(var(--md-h,215) - 52.07) 93.55% 24.31%)" stroke-width="4"/>
+    <!-- 中层雷达圆环 -->
+    <circle cx="50" cy="50" r="22" fill="none" style="stroke:hsl(calc(var(--md-h,215) - 54.88) 84.08% 39.41%)" stroke-width="4"/>
+    <!-- 雷达扫描纯色 90度 扇区 -->
+    <path d="M 50 50 L 50 16 A 34 34 0 0 1 84 50 Z" style="fill:hsl(calc(var(--md-h,215) - 53.62) 93.55% 30.39%)" opacity="0.6"/>
+    <!-- 核心定位白点圆 -->
+    <circle cx="50" cy="50" r="8" style="fill:hsl(calc(var(--md-h,215) - 56.89) 64.37% 51.57%)"/>
+    <circle cx="50" cy="50" r="4" fill="#FFFFFF"/>
+  </g>
+</svg>
